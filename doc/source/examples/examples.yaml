@@ -280,6 +280,15 @@ examples:
     solvers: [lethe-fluid-matrix-free]
     topics: [turbulence]
     thumbnail: incompressible-flow/3d-turbulent-channel-Re-180/images/turbulent-channel.svg
+  - doc: incompressible-flow/3d-rushton-mixer-mortar/3d-rushton-mixer-mortar
+    title: Rushton Mixer Using the Mortar Method
+    description: A baffled tank stirred by a Rushton turbine, coupled through a sliding mortar interface; torque.
+    category: incompressible-flow
+    subcategory: 3d
+    dimension: [3D]
+    solvers: [lethe-fluid, lethe-fluid-matrix-free]
+    topics: [mixing]
+    thumbnail: incompressible-flow/3d-rushton-mixer-mortar/images/geometry-description.png
 
   # ---------------------------------------------------------------- Multiphysics: CLS
   - doc: multiphysics/dam-break/dam-break

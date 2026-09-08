@@ -26,5 +26,6 @@ Incompressible Flow
     3d-mixer-using-single-rotating-frame/3d-mixer-using-single-rotating-frame
     3d-nitsche-mixer-with-pbt-impeller/nitsche-mixer-with-pbt-impeller
     3d-turbulent-channel-Re-180/3d-turbulent-channel-Re-180
+    3d-rushton-mixer-mortar/3d-rushton-mixer-mortar
 
 .. example-gallery:: incompressible-flow
