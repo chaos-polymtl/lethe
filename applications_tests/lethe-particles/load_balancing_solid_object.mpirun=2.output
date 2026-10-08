@@ -63,10 +63,10 @@ Transient iteration: 4000     Time: 0.04     Time step: 1e-05
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
 | Contact list generation      | 0.0000e+00 | 1.0000e+01 | 6.0000e+00 | 2.4000e+01 | 
-| Velocity magnitude           | 4.1636e-03 | 3.9225e-01 | 3.3780e-01 | 3.3780e+02 | 
-| Angular velocity magnitude   | 0.0000e+00 | 1.7472e+02 | 8.0937e+00 | 8.0937e+03 | 
-| Translational kinetic energy | 2.4508e-10 | 2.1752e-06 | 1.7835e-06 | 1.7835e-03 | 
-| Rotational kinetic energy    | 0.0000e+00 | 7.7681e-07 | 1.4857e-08 | 1.4857e-05 | 
+| Velocity magnitude           | 9.3376e-03 | 3.9225e-01 | 3.3706e-01 | 3.3706e+02 | 
+| Angular velocity magnitude   | 0.0000e+00 | 1.2462e+02 | 8.7277e+00 | 8.7277e+03 | 
+| Translational kinetic energy | 1.2326e-09 | 2.1752e-06 | 1.7801e-06 | 1.7801e-03 | 
+| Rotational kinetic energy    | 0.0000e+00 | 3.9522e-07 | 1.3892e-08 | 1.3892e-05 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -77,10 +77,10 @@ Transient iteration: 5000     Time: 0.05     Time step: 1e-05
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
 | Contact list generation      | 0.0000e+00 | 1.3000e+01 | 7.4000e+00 | 3.7000e+01 | 
-| Velocity magnitude           | 1.8044e-02 | 4.9035e-01 | 4.0696e-01 | 4.0696e+02 | 
-| Angular velocity magnitude   | 0.0000e+00 | 2.1855e+02 | 2.1767e+01 | 2.1767e+04 | 
-| Translational kinetic energy | 4.6026e-09 | 3.3992e-06 | 2.5368e-06 | 2.5368e-03 | 
-| Rotational kinetic energy    | 0.0000e+00 | 1.2154e-06 | 5.3370e-08 | 5.3370e-05 | 
+| Velocity magnitude           | 2.8005e-02 | 4.9035e-01 | 4.0955e-01 | 4.0955e+02 | 
+| Angular velocity magnitude   | 0.0000e+00 | 2.0549e+02 | 2.1231e+01 | 2.1231e+04 | 
+| Translational kinetic energy | 1.1087e-08 | 3.3992e-06 | 2.5557e-06 | 2.5557e-03 | 
+| Rotational kinetic energy    | 0.0000e+00 | 1.0745e-06 | 4.3489e-08 | 4.3489e-05 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -91,10 +91,10 @@ Transient iteration: 6000     Time: 0.06     Time step: 1e-05
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
 | Contact list generation      | 0.0000e+00 | 1.5000e+01 | 8.6667e+00 | 5.2000e+01 | 
-| Velocity magnitude           | 3.4670e-02 | 5.8845e-01 | 4.9655e-01 | 4.9655e+02 | 
-| Angular velocity magnitude   | 0.0000e+00 | 2.1685e+02 | 2.7538e+01 | 2.7538e+04 | 
-| Translational kinetic energy | 1.6993e-08 | 4.8954e-06 | 3.6740e-06 | 3.6740e-03 | 
-| Rotational kinetic energy    | 0.0000e+00 | 1.1966e-06 | 6.2919e-08 | 6.2919e-05 | 
+| Velocity magnitude           | 2.4973e-02 | 5.8845e-01 | 4.9805e-01 | 4.9805e+02 | 
+| Angular velocity magnitude   | 0.0000e+00 | 1.9621e+02 | 2.5955e+01 | 2.5955e+04 | 
+| Translational kinetic energy | 8.8165e-09 | 4.8954e-06 | 3.6885e-06 | 3.6885e-03 | 
+| Rotational kinetic energy    | 0.0000e+00 | 9.7963e-07 | 4.8674e-08 | 4.8674e-05 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -105,10 +105,10 @@ Transient iteration: 7000     Time: 0.07     Time step: 1e-05
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
 | Contact list generation      | 0.0000e+00 | 1.8000e+01 | 1.0000e+01 | 7.0000e+01 | 
-| Velocity magnitude           | 5.3503e-02 | 6.8655e-01 | 5.7535e-01 | 5.7535e+02 | 
-| Angular velocity magnitude   | 0.0000e+00 | 2.3119e+02 | 3.1841e+01 | 3.1841e+04 | 
-| Translational kinetic energy | 4.0469e-08 | 6.6636e-06 | 4.9497e-06 | 4.9497e-03 | 
-| Rotational kinetic energy    | 0.0000e+00 | 1.3601e-06 | 7.2320e-08 | 7.2320e-05 | 
+| Velocity magnitude           | 2.7763e-02 | 6.8655e-01 | 5.7358e-01 | 5.7358e+02 | 
+| Angular velocity magnitude   | 0.0000e+00 | 2.5050e+02 | 3.1688e+01 | 3.1688e+04 | 
+| Translational kinetic energy | 1.0897e-08 | 6.6636e-06 | 4.9433e-06 | 4.9433e-03 | 
+| Rotational kinetic energy    | 0.0000e+00 | 1.5968e-06 | 6.8583e-08 | 6.8583e-05 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -119,10 +119,10 @@ Transient iteration: 8000     Time: 0.08     Time step: 1e-05
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
 | Contact list generation      | 0.0000e+00 | 2.1000e+01 | 1.1375e+01 | 9.1000e+01 | 
-| Velocity magnitude           | 3.1873e-02 | 7.8465e-01 | 6.3134e-01 | 6.3134e+02 | 
-| Angular velocity magnitude   | 0.0000e+00 | 2.8345e+02 | 3.9896e+01 | 3.9896e+04 | 
-| Translational kinetic energy | 1.4362e-08 | 8.7040e-06 | 6.1553e-06 | 6.1553e-03 | 
-| Rotational kinetic energy    | 0.0000e+00 | 2.0445e-06 | 1.0755e-07 | 1.0755e-04 | 
+| Velocity magnitude           | 3.6848e-02 | 7.8465e-01 | 6.3242e-01 | 6.3242e+02 | 
+| Angular velocity magnitude   | 0.0000e+00 | 2.6112e+02 | 3.9278e+01 | 3.9278e+04 | 
+| Translational kinetic energy | 1.9196e-08 | 8.7040e-06 | 6.1934e-06 | 6.1934e-03 | 
+| Rotational kinetic energy    | 0.0000e+00 | 1.7350e-06 | 1.0058e-07 | 1.0058e-04 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -132,11 +132,11 @@ Minimum and maximum number of cells owned by the processors are 2040 and 4028
 Transient iteration: 9000     Time: 0.09     Time step: 1e-05   
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
-| Contact list generation      | 0.0000e+00 | 2.4000e+01 | 1.2778e+01 | 1.1500e+02 | 
-| Velocity magnitude           | 6.7494e-02 | 8.8275e-01 | 6.7401e-01 | 6.7401e+02 | 
-| Angular velocity magnitude   | 0.0000e+00 | 2.8345e+02 | 4.8432e+01 | 4.8432e+04 | 
-| Translational kinetic energy | 6.4401e-08 | 1.1016e-05 | 7.2637e-06 | 7.2637e-03 | 
-| Rotational kinetic energy    | 0.0000e+00 | 2.0445e-06 | 1.4056e-07 | 1.4056e-04 | 
+| Contact list generation      | 0.0000e+00 | 2.3000e+01 | 1.2667e+01 | 1.1400e+02 | 
+| Velocity magnitude           | 1.2577e-02 | 8.8275e-01 | 6.7620e-01 | 6.7620e+02 | 
+| Angular velocity magnitude   | 0.0000e+00 | 2.7222e+02 | 4.8517e+01 | 4.8517e+04 | 
+| Translational kinetic energy | 2.2363e-09 | 1.1016e-05 | 7.3216e-06 | 7.3216e-03 | 
+| Rotational kinetic energy    | 0.0000e+00 | 1.8857e-06 | 1.4525e-07 | 1.4525e-04 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -146,11 +146,11 @@ Minimum and maximum number of cells owned by the processors are 2040 and 4028
 Transient iteration: 10000    Time: 0.1      Time step: 1e-05   
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
-| Contact list generation      | 0.0000e+00 | 2.6000e+01 | 1.4100e+01 | 1.4100e+02 | 
-| Velocity magnitude           | 5.7639e-02 | 9.7585e-01 | 7.0298e-01 | 7.0298e+02 | 
-| Angular velocity magnitude   | 2.3644e-04 | 3.0259e+02 | 5.6085e+01 | 5.6085e+04 | 
-| Translational kinetic energy | 4.6968e-08 | 1.3463e-05 | 8.2485e-06 | 8.2485e-03 | 
-| Rotational kinetic energy    | 1.4225e-18 | 2.3299e-06 | 1.7545e-07 | 1.7545e-04 | 
+| Contact list generation      | 0.0000e+00 | 2.6000e+01 | 1.4000e+01 | 1.4000e+02 | 
+| Velocity magnitude           | 2.4998e-02 | 9.7571e-01 | 6.9968e-01 | 6.9968e+02 | 
+| Angular velocity magnitude   | 3.2072e-02 | 3.0007e+02 | 5.8461e+01 | 5.8461e+04 | 
+| Translational kinetic energy | 8.8341e-09 | 1.3459e-05 | 8.2178e-06 | 8.2178e-03 | 
+| Rotational kinetic energy    | 2.6176e-14 | 2.2914e-06 | 1.9299e-07 | 1.9299e-04 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -160,11 +160,11 @@ Minimum and maximum number of cells owned by the processors are 2040 and 4028
 Transient iteration: 11000    Time: 0.11     Time step: 1e-05   
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
-| Contact list generation      | 0.0000e+00 | 3.0000e+01 | 1.5545e+01 | 1.7100e+02 | 
-| Velocity magnitude           | 3.3776e-02 | 1.0737e+00 | 7.0536e-01 | 7.0536e+02 | 
-| Angular velocity magnitude   | 4.5604e-03 | 3.4401e+02 | 7.0453e+01 | 7.0453e+04 | 
-| Translational kinetic energy | 1.6128e-08 | 1.6296e-05 | 8.7586e-06 | 8.7586e-03 | 
-| Rotational kinetic energy    | 5.2921e-16 | 3.0115e-06 | 2.5098e-07 | 2.5098e-04 | 
+| Contact list generation      | 0.0000e+00 | 3.0000e+01 | 1.5455e+01 | 1.7000e+02 | 
+| Velocity magnitude           | 3.4302e-02 | 1.0783e+00 | 7.0652e-01 | 7.0652e+02 | 
+| Angular velocity magnitude   | 7.5146e-02 | 3.6782e+02 | 7.0893e+01 | 7.0893e+04 | 
+| Translational kinetic energy | 1.6635e-08 | 1.6437e-05 | 8.7785e-06 | 8.7785e-03 | 
+| Rotational kinetic energy    | 1.4370e-13 | 3.4428e-06 | 2.6036e-07 | 2.6036e-04 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -174,11 +174,11 @@ Minimum and maximum number of cells owned by the processors are 2040 and 4028
 Transient iteration: 12000    Time: 0.12     Time step: 1e-05   
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
-| Contact list generation      | 0.0000e+00 | 3.1000e+01 | 1.6833e+01 | 2.0200e+02 | 
-| Velocity magnitude           | 2.8266e-02 | 1.1715e+00 | 6.9583e-01 | 6.9583e+02 | 
-| Angular velocity magnitude   | 4.5604e-03 | 3.4235e+02 | 8.4158e+01 | 8.4158e+04 | 
-| Translational kinetic energy | 1.1295e-08 | 1.9403e-05 | 8.8554e-06 | 8.8554e-03 | 
-| Rotational kinetic energy    | 5.2921e-16 | 2.9824e-06 | 3.2312e-07 | 3.2312e-04 | 
+| Contact list generation      | 0.0000e+00 | 3.2000e+01 | 1.6833e+01 | 2.0200e+02 | 
+| Velocity magnitude           | 2.4064e-02 | 1.1699e+00 | 6.9323e-01 | 6.9323e+02 | 
+| Angular velocity magnitude   | 7.5146e-02 | 3.5241e+02 | 8.1905e+01 | 8.1905e+04 | 
+| Translational kinetic energy | 8.1865e-09 | 1.9348e-05 | 8.9230e-06 | 8.9230e-03 | 
+| Rotational kinetic energy    | 1.4370e-13 | 3.1603e-06 | 3.1411e-07 | 3.1411e-04 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -189,10 +189,10 @@ Transient iteration: 13000    Time: 0.13     Time step: 1e-05
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
 | Contact list generation      | 0.0000e+00 | 3.4000e+01 | 1.8154e+01 | 2.3600e+02 | 
-| Velocity magnitude           | 4.0356e-02 | 1.2672e+00 | 6.5193e-01 | 6.5193e+02 | 
-| Angular velocity magnitude   | 4.5604e-03 | 3.8396e+02 | 9.8332e+01 | 9.8332e+04 | 
-| Translational kinetic energy | 2.3023e-08 | 2.2700e-05 | 8.1853e-06 | 8.1853e-03 | 
-| Rotational kinetic energy    | 5.2921e-16 | 3.7516e-06 | 3.9419e-07 | 3.9419e-04 | 
+| Velocity magnitude           | 2.1628e-02 | 1.2679e+00 | 6.5458e-01 | 6.5458e+02 | 
+| Angular velocity magnitude   | 7.5146e-02 | 3.6099e+02 | 1.0083e+02 | 1.0083e+05 | 
+| Translational kinetic energy | 6.6128e-09 | 2.2728e-05 | 8.2539e-06 | 8.2539e-03 | 
+| Rotational kinetic energy    | 1.4370e-13 | 3.3160e-06 | 4.1088e-07 | 4.1088e-04 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -202,11 +202,11 @@ Minimum and maximum number of cells owned by the processors are 2040 and 4028
 Transient iteration: 14000    Time: 0.14     Time step: 1e-05   
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
-| Contact list generation      | 0.0000e+00 | 3.7000e+01 | 1.9500e+01 | 2.7300e+02 | 
-| Velocity magnitude           | 3.1654e-02 | 1.4028e+00 | 5.9404e-01 | 5.9404e+02 | 
-| Angular velocity magnitude   | 4.5604e-03 | 3.8656e+02 | 1.1598e+02 | 1.1598e+05 | 
-| Translational kinetic energy | 1.4165e-08 | 2.7820e-05 | 6.8301e-06 | 6.8301e-03 | 
-| Rotational kinetic energy    | 5.2921e-16 | 3.8024e-06 | 4.8327e-07 | 4.8327e-04 | 
+| Contact list generation      | 0.0000e+00 | 3.6000e+01 | 1.9429e+01 | 2.7200e+02 | 
+| Velocity magnitude           | 1.9975e-02 | 1.3679e+00 | 5.9786e-01 | 5.9786e+02 | 
+| Angular velocity magnitude   | 7.5146e-02 | 3.8311e+02 | 1.1528e+02 | 1.1528e+05 | 
+| Translational kinetic energy | 5.6407e-09 | 2.6455e-05 | 6.9320e-06 | 6.9320e-03 | 
+| Rotational kinetic energy    | 1.4370e-13 | 3.7348e-06 | 4.7548e-07 | 4.7548e-04 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -216,11 +216,11 @@ Minimum and maximum number of cells owned by the processors are 2040 and 4028
 Transient iteration: 15000    Time: 0.15     Time step: 1e-05   
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
-| Contact list generation      | 0.0000e+00 | 3.9000e+01 | 2.0800e+01 | 3.1200e+02 | 
-| Velocity magnitude           | 2.7866e-02 | 1.4006e+00 | 5.1196e-01 | 5.1196e+02 | 
-| Angular velocity magnitude   | 4.5604e-03 | 3.5338e+02 | 1.2719e+02 | 1.2719e+05 | 
-| Translational kinetic energy | 1.0977e-08 | 2.7733e-05 | 4.8528e-06 | 4.8528e-03 | 
-| Rotational kinetic energy    | 5.2921e-16 | 3.1778e-06 | 5.3485e-07 | 5.3485e-04 | 
+| Contact list generation      | 0.0000e+00 | 3.9000e+01 | 2.0733e+01 | 3.1100e+02 | 
+| Velocity magnitude           | 1.7559e-02 | 1.3941e+00 | 5.1075e-01 | 5.1075e+02 | 
+| Angular velocity magnitude   | 7.5146e-02 | 3.5863e+02 | 1.2507e+02 | 1.2507e+05 | 
+| Translational kinetic energy | 4.3590e-09 | 2.7477e-05 | 4.8612e-06 | 4.8612e-03 | 
+| Rotational kinetic energy    | 1.4370e-13 | 3.2728e-06 | 5.2568e-07 | 5.2568e-04 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -230,11 +230,11 @@ Minimum and maximum number of cells owned by the processors are 2040 and 4028
 Transient iteration: 16000    Time: 0.16     Time step: 1e-05   
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
-| Contact list generation      | 0.0000e+00 | 3.9000e+01 | 2.1875e+01 | 3.5000e+02 | 
-| Velocity magnitude           | 1.6383e-02 | 1.1834e+00 | 4.4650e-01 | 4.4650e+02 | 
-| Angular velocity magnitude   | 9.3859e+00 | 3.7659e+02 | 1.2657e+02 | 1.2657e+05 | 
-| Translational kinetic energy | 3.7945e-09 | 1.9799e-05 | 3.2838e-06 | 3.2838e-03 | 
-| Rotational kinetic energy    | 2.2418e-09 | 3.6089e-06 | 5.1351e-07 | 5.1351e-04 | 
+| Contact list generation      | 0.0000e+00 | 3.9000e+01 | 2.1750e+01 | 3.4800e+02 | 
+| Velocity magnitude           | 1.6368e-02 | 1.0872e+00 | 4.4435e-01 | 4.4435e+02 | 
+| Angular velocity magnitude   | 5.1945e+00 | 3.5951e+02 | 1.2681e+02 | 1.2681e+05 | 
+| Translational kinetic energy | 3.7874e-09 | 1.6710e-05 | 3.2903e-06 | 3.2903e-03 | 
+| Rotational kinetic energy    | 6.8662e-10 | 3.2890e-06 | 5.1866e-07 | 5.1866e-04 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -244,11 +244,11 @@ Minimum and maximum number of cells owned by the processors are 2040 and 4028
 Transient iteration: 17000    Time: 0.17     Time step: 1e-05   
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
-| Contact list generation      | 0.0000e+00 | 3.9000e+01 | 2.2118e+01 | 3.7600e+02 | 
-| Velocity magnitude           | 2.2514e-02 | 8.6768e-01 | 4.0132e-01 | 4.0132e+02 | 
-| Angular velocity magnitude   | 5.1187e+00 | 3.0776e+02 | 1.1327e+02 | 1.1327e+05 | 
-| Translational kinetic energy | 7.1661e-09 | 1.0643e-05 | 2.7118e-06 | 2.7118e-03 | 
-| Rotational kinetic energy    | 6.6674e-10 | 2.4103e-06 | 4.1304e-07 | 4.1304e-04 | 
+| Contact list generation      | 0.0000e+00 | 3.9000e+01 | 2.2059e+01 | 3.7500e+02 | 
+| Velocity magnitude           | 1.6205e-02 | 8.9680e-01 | 4.0215e-01 | 4.0215e+02 | 
+| Angular velocity magnitude   | 6.3742e+00 | 3.3774e+02 | 1.1476e+02 | 1.1476e+05 | 
+| Translational kinetic energy | 3.7126e-09 | 1.1370e-05 | 2.7696e-06 | 2.7696e-03 | 
+| Rotational kinetic energy    | 1.0339e-09 | 2.9027e-06 | 4.2864e-07 | 4.2864e-04 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -259,10 +259,10 @@ Transient iteration: 18000    Time: 0.18     Time step: 1e-05
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
 | Contact list generation      | 0.0000e+00 | 3.9000e+01 | 2.2222e+01 | 4.0000e+02 | 
-| Velocity magnitude           | 1.3213e-02 | 8.7831e-01 | 3.8105e-01 | 3.8105e+02 | 
-| Angular velocity magnitude   | 1.1683e+00 | 2.9168e+02 | 1.0705e+02 | 1.0705e+05 | 
-| Translational kinetic energy | 2.4681e-09 | 1.0906e-05 | 2.4896e-06 | 2.4896e-03 | 
-| Rotational kinetic energy    | 3.4733e-11 | 2.1650e-06 | 3.6910e-07 | 3.6910e-04 | 
+| Velocity magnitude           | 1.6255e-02 | 9.0956e-01 | 3.8225e-01 | 3.8225e+02 | 
+| Angular velocity magnitude   | 5.2873e+00 | 3.2270e+02 | 1.0981e+02 | 1.0981e+05 | 
+| Translational kinetic energy | 3.7356e-09 | 1.1696e-05 | 2.5466e-06 | 2.5466e-03 | 
+| Rotational kinetic energy    | 7.1139e-10 | 2.6499e-06 | 4.0012e-07 | 4.0012e-04 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -272,11 +272,11 @@ Minimum and maximum number of cells owned by the processors are 2040 and 4028
 Transient iteration: 19000    Time: 0.19     Time step: 1e-05   
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
-| Contact list generation      | 0.0000e+00 | 3.9000e+01 | 2.2263e+01 | 4.2300e+02 | 
-| Velocity magnitude           | 9.4891e-03 | 8.2142e-01 | 3.6665e-01 | 3.6665e+02 | 
-| Angular velocity magnitude   | 4.6844e+00 | 3.8351e+02 | 1.0525e+02 | 1.0525e+05 | 
-| Translational kinetic energy | 1.2729e-09 | 9.5388e-06 | 2.3211e-06 | 2.3211e-03 | 
-| Rotational kinetic energy    | 5.5840e-10 | 3.7427e-06 | 3.6752e-07 | 3.6752e-04 | 
+| Contact list generation      | 0.0000e+00 | 3.9000e+01 | 2.2368e+01 | 4.2500e+02 | 
+| Velocity magnitude           | 1.2174e-02 | 8.1902e-01 | 3.6951e-01 | 3.6951e+02 | 
+| Angular velocity magnitude   | 4.3095e+00 | 3.2270e+02 | 1.0891e+02 | 1.0891e+05 | 
+| Translational kinetic energy | 2.0952e-09 | 9.4831e-06 | 2.3736e-06 | 2.3736e-03 | 
+| Rotational kinetic energy    | 4.7260e-10 | 2.6499e-06 | 4.0163e-07 | 4.0163e-04 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -286,11 +286,11 @@ Minimum and maximum number of cells owned by the processors are 2040 and 4028
 Transient iteration: 20000    Time: 0.2      Time step: 1e-05   
 *****************************************************************
 | Variable                     | Min        | Max        | Average    | Total      | 
-| Contact list generation      | 0.0000e+00 | 3.9000e+01 | 2.2300e+01 | 4.4600e+02 | 
-| Velocity magnitude           | 1.5191e-02 | 8.3373e-01 | 3.5513e-01 | 3.5513e+02 | 
-| Angular velocity magnitude   | 8.4916e+00 | 3.8351e+02 | 1.0619e+02 | 1.0619e+05 | 
-| Translational kinetic energy | 3.2623e-09 | 9.8268e-06 | 2.1780e-06 | 2.1780e-03 | 
-| Rotational kinetic energy    | 1.8349e-09 | 3.7427e-06 | 3.8007e-07 | 3.8007e-04 | 
+| Contact list generation      | 0.0000e+00 | 3.9000e+01 | 2.2400e+01 | 4.4800e+02 | 
+| Velocity magnitude           | 8.1139e-03 | 8.2518e-01 | 3.5998e-01 | 3.5998e+02 | 
+| Angular velocity magnitude   | 4.7521e+00 | 3.5861e+02 | 1.1021e+02 | 1.1021e+05 | 
+| Translational kinetic energy | 9.3073e-10 | 9.6264e-06 | 2.2477e-06 | 2.2477e-03 | 
+| Rotational kinetic energy    | 5.7465e-10 | 3.2725e-06 | 4.1360e-07 | 4.1360e-04 | 
 -->Repartitioning triangulation
 Load balance finished 
 Average, minimum and maximum number of particles on the processors are 500 , 0 and 1000
@@ -299,8 +299,8 @@ Minimum and maximum number of cells owned by the processors are 2040 and 4028
 Synchronized particle statistics
 ---------------------------------
 | Variable                     | Min        | Max        | Average    | Total      | 
-| Contact list generation      | 0.0000e+00 | 3.9000e+01 | 2.2350e+01 | 4.4700e+02 | 
-| Velocity magnitude           | 1.5142e-02 | 8.3376e-01 | 3.5512e-01 | 3.5512e+02 | 
-| Angular velocity magnitude   | 8.4916e+00 | 3.8351e+02 | 1.0620e+02 | 1.0620e+05 | 
-| Translational kinetic energy | 3.2415e-09 | 9.8274e-06 | 2.1777e-06 | 2.1777e-03 | 
-| Rotational kinetic energy    | 1.8349e-09 | 3.7427e-06 | 3.8015e-07 | 3.8015e-04 | 
+| Contact list generation      | 0.0000e+00 | 3.9000e+01 | 2.2450e+01 | 4.4900e+02 | 
+| Velocity magnitude           | 8.1591e-03 | 8.2520e-01 | 3.5996e-01 | 3.5996e+02 | 
+| Angular velocity magnitude   | 4.2341e+00 | 3.5861e+02 | 1.1021e+02 | 1.1021e+05 | 
+| Translational kinetic energy | 9.4112e-10 | 9.6268e-06 | 2.2475e-06 | 2.2475e-03 | 
+| Rotational kinetic energy    | 4.5620e-10 | 3.2725e-06 | 4.1359e-07 | 4.1359e-04 | 
