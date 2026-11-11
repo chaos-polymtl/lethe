@@ -260,10 +260,15 @@ TimeHarmonicMaxwellScratchData<dim>::allocate()
   // Cell quadrature
   this->quadrature_points = std::vector<Point<dim>>(n_q_points);
 
-  // Imposed current density at the cell quadrature points
+  // Imposed electric and magnetic current densities at the cell quadrature
+  // points
   this->current_density_function_values =
     std::vector<Vector<double>>(n_q_points, Vector<double>(2 * dim));
   this->current_density_values =
+    std::vector<Tensor<1, dim, std::complex<double>>>(n_q_points);
+  this->magnetic_current_density_function_values =
+    std::vector<Vector<double>>(n_q_points, Vector<double>(2 * dim));
+  this->magnetic_current_density_values =
     std::vector<Tensor<1, dim, std::complex<double>>>(n_q_points);
 
   // Temperature, void fraction and effective properties at the cell quadrature
@@ -502,7 +507,8 @@ void
 TimeHarmonicMaxwellScratchData<dim>::reinit(
   [[maybe_unused]] const typename DoFHandler<dim>::active_cell_iterator &cell,
   [[maybe_unused]] const typename DoFHandler<dim>::active_cell_iterator &cell_test,
-  [[maybe_unused]] const Function<dim> &current_density_function)
+  [[maybe_unused]] const Function<dim> &current_density_function,
+  [[maybe_unused]] const Function<dim> &magnetic_current_density_function)
 {
   // The curl of the test functions and the cross products are only defined in
   // 3D. The dimension is checked at compile time so the 3D operations are not
@@ -533,11 +539,14 @@ TimeHarmonicMaxwellScratchData<dim>::reinit(
       this->quadrature_points =
         this->fe_values_trial_interior.get_quadrature_points();
 
-      // Imposed current density. The first dim components of the function are
-      // the real part of the current density phasor and the last dim
-      // components are its imaginary part.
+      // Imposed electric and magnetic current densities. The first dim
+      // components of each function are the real part of the phasor and the
+      // last dim components are its imaginary part.
       current_density_function.vector_value_list(
         this->quadrature_points, this->current_density_function_values);
+      magnetic_current_density_function.vector_value_list(
+        this->quadrature_points,
+        this->magnetic_current_density_function_values);
 
       for (unsigned int q = 0; q < n_q_points; ++q)
         this->JxW[q] = this->fe_values_trial_interior.JxW(q);
@@ -552,9 +561,14 @@ TimeHarmonicMaxwellScratchData<dim>::reinit(
           this->JxW[q] = this->fe_values_trial_interior.JxW(q);
 
           for (unsigned int d = 0; d < dim; ++d)
-            this->current_density_values[q][d] = {
-              this->current_density_function_values[q][d],
-              this->current_density_function_values[q][d + dim]};
+            {
+              this->current_density_values[q][d] = {
+                this->current_density_function_values[q][d],
+                this->current_density_function_values[q][d + dim]};
+              this->magnetic_current_density_values[q][d] = {
+                this->magnetic_current_density_function_values[q][d],
+                this->magnetic_current_density_function_values[q][d + dim]};
+            }
 
           // Electric test functions F
           for (const unsigned int k : this->test_dofs_electric)

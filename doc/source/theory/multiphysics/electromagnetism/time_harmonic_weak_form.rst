@@ -108,11 +108,11 @@ The starting point is the time-harmonic Maxwell system written in the form
 .. math::
 
    \begin{align}
-   \nabla \times \mathbf{E} - i\omega \mu_{r} \mathbf{H}       &= 0, \\
+   \nabla \times \mathbf{E} - i\omega \mu_{r} \mathbf{H}       &= -\mathbf{M}, \\
    \nabla \times \mathbf{H} + i\omega \varepsilon_{r,\mathrm{eff}} \mathbf{E} &= \mathbf{J},
    \end{align}
 
-where :math:`\varepsilon_{r,\mathrm{eff}} = \varepsilon_r + i \frac{\sigma_e}{\omega \varepsilon_0}`. The system is supplemented with boundary conditions of three kinds:
+where :math:`\varepsilon_{r,\mathrm{eff}} = \varepsilon_r + i \frac{\sigma_e}{\omega \varepsilon_0}`, and :math:`\mathbf{J}` and :math:`\mathbf{M}` are imposed electric and magnetic current densities. The system is supplemented with boundary conditions of three kinds:
 
 .. math::
 
@@ -129,7 +129,7 @@ respectively, and integrated by parts over the mesh :math:`\Omega_h`:
 
    \begin{align}
       (\nabla \times\mathbf{I},\mathbf{E})_{\Omega_h} - ( \mathbf{I}, i\omega \mu_r\mathbf{H})_{\Omega_h} + \langle \mathbf{I}, \mathbf{n}\times \hat{\mathbf{E}} \rangle_{\partial \Omega_h}
-        &= 0 , \\
+        &= -(\mathbf{I},\mathbf{M})_{\Omega_h} , \\
       (\nabla \times \mathbf{F},\mathbf{H})_{\Omega_h} + (\mathbf{F}, i \omega \varepsilon_{r,\text{eff}} \mathbf{E})_{\Omega_h}
       + \langle \mathbf{F} , \mathbf{n}\times \hat{\mathbf{H}}\rangle_{\partial \Omega_h \backslash \Gamma_R }
       - \langle \mathbf{F} ,Y_\mathrm{s} \mathbf{n} \times ( \mathbf{E} \times \mathbf{n})\rangle_{ \Gamma_R }

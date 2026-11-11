@@ -2854,11 +2854,14 @@ TimeHarmonicMaxwell<dim>::assemble_system_matrix()
   this->system_matrix = 0;
   this->system_rhs    = 0;
 
-  // Update the time of the imposed current density. The same time is used
-  // afterwards by the reconstruction of the interior solution, which also
-  // assembles the local DPG systems.
+  // Update the time of the imposed electric and magnetic current densities.
+  // The same time is used afterwards by the reconstruction of the interior
+  // solution, which also assembles the local DPG systems.
   this->simulation_parameters.source_term.electromagnetics_current_density
     ->set_time(this->simulation_control->get_current_time());
+  this->simulation_parameters.source_term
+    .electromagnetics_magnetic_current_density->set_time(
+      this->simulation_control->get_current_time());
 
   setup_assemblers();
 
@@ -2937,7 +2940,9 @@ TimeHarmonicMaxwell<dim>::assemble_local_dpg_system(
   scratch_data.reinit(
     cell,
     cell_test,
-    *this->simulation_parameters.source_term.electromagnetics_current_density);
+    *this->simulation_parameters.source_term.electromagnetics_current_density,
+    *this->simulation_parameters.source_term
+       .electromagnetics_magnetic_current_density);
 
   // The temperature field is only evaluated at the quadrature points if the
   // physical properties of the cell material depend on it.
