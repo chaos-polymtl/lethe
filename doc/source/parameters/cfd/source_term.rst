@@ -34,6 +34,12 @@ If the problem being simulated has a source, it can be added in this section. Th
         set Function expression = 0
       end
     end
+
+    subsection electromagnetics
+      subsection current density
+        set Function expression = 0; 0; 0; 0; 0; 0 #In 3D
+      end
+    end
   end
 
 .. tip::
@@ -67,6 +73,10 @@ If the problem being simulated has a source, it can be added in this section. Th
 * ``subsection cahn hilliard``: defines the parameters for a source term in the Cahn-Hilliard equations. This source term is defined by a ``Function expression`` and can depend on both space (``x``, ``y`` and, if 3D, ``z``) and time (``t``). Both the phase order parameter (first component) and chemical potential (second component) can have source terms, hence the two components. See :ref:`ex function`.
 
 * ``subsection QMOM``: defines the source terms of the scalars and of the moments of the quadrature method of moments, in addition to those handled by QMOMKit. The source terms of the moments are the moments of a particle size distribution, whose number density is in :math:`\text{particles} \cdot \text{m}^{-3} \cdot \text{s}^{-1}`. The format of this subsection is described in :doc:`qmom`. 
+
+* ``subsection electromagnetics``: defines the source terms of the time-harmonic Maxwell equations (see :doc:`./time_harmonic_maxwell`).
+
+  * ``subsection current density``: imposed electric current density :math:`\tilde{\mathbf{J}}`, which enters the dimensionless Ampère law :math:`\nabla \times \tilde{\mathbf{H}} + i \tilde{\omega} \varepsilon_{r,\text{eff}} \tilde{\mathbf{E}} = \tilde{\mathbf{J}}`. It is defined by a ``Function expression`` with six components: the real parts of the :math:`x`, :math:`y` and :math:`z` components, followed by their imaginary parts. It can depend on both space (``x``, ``y`` and ``z``) and time (``t``). See :ref:`ex function`. The current density is a phasor: the physical current is :math:`\Re(\mathbf{J}(\mathbf{x}) e^{-i\omega t})`, so its imaginary part sets its phase relative to the other sources. It is given in the dimensionless system of the solver, :math:`\tilde{\mathbf{J}} = (L Z_0/E_0)\,\mathbf{J}`, and it is zero by default.
 
 
 .. _ex function:

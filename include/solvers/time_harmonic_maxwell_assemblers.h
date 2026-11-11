@@ -268,8 +268,8 @@ compute_robin_power_densities(const Tensor<1, dim, std::complex<double>> &E_T,
  *   \times \mathbf{F}) + (\mathbf{E}, \nabla \times \mathbf{I}) -
  *   (i\omega\mu \mathbf{H}, \mathbf{I})\f$;
  *
- * - the interior load vector \f$l\f$, which is zero since no volume source
- *   term is considered at the moment.
+ * - the imposed current density in the interior load vector \f$l\f$:
+ *   \f$(\mathbf{J}, \mathbf{F})\f$.
  *
  * @tparam dim Number of spatial dimensions.
  *
@@ -302,8 +302,7 @@ public:
                   DPGCopyData &copy_data) override;
 
   /**
-   * @brief Assemble the interior load vector, which is zero since no volume
-   * source term is considered at the moment.
+   * @brief Assemble the imposed current density in the interior load vector.
    *
    * @param[in] scratch_data (see base class)
    *

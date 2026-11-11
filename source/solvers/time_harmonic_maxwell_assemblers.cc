@@ -710,12 +710,9 @@ TimeHarmonicMaxwellAssemblerCore<dim>::assemble_rhs(
 
   Vector<double> &l_vector = copy_data.l_vector;
 
-  // We return early because there are no volume source terms in the
-  // time-harmonic Maxwell equations at the moment.
-  return;
-
-  // Loop over the quadrature points of the cell. No volume source term is
-  // considered at the moment, so the interior load vector is zero.
+  // Loop over the quadrature points of the cell. The imposed current density
+  // only enters the Ampère law, so only the electric test functions F
+  // contribute to the interior load vector, through (J, F).
   for (unsigned int q = 0; q < scratch_data.n_q_points; ++q)
     {
       for (unsigned int i = 0; i < scratch_data.n_base_functions_test; ++i)
@@ -725,6 +722,14 @@ TimeHarmonicMaxwellAssemblerCore<dim>::assemble_rhs(
           l_vector[scratch_data
                      .test_local_dof_index_map[ScratchData::E_imag][i]] += 0.0;
         }
+      const double &JxW = scratch_data.JxW[q];
+
+      const Tensor<1, dim, std::complex<double>> &current_density =
+        scratch_data.current_density_values[q];
+      const auto F_conj = scratch_data.phi_F_conj[q];
+
+      for (const unsigned int i : scratch_data.test_dofs_electric)
+        l_vector[i] += (current_density * F_conj[i] * JxW).real();
     }
 }
 

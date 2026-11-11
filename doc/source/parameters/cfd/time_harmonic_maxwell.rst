@@ -62,7 +62,8 @@ where :math:`\tilde{\mathbf{E}}` and :math:`\tilde{\mathbf{H}}` are the
 dimensionless electric and magnetic fields, :math:`\tilde{\omega}` is the
 dimensionless angular frequency, :math:`\mu_r` is the relative magnetic
 permeability, and :math:`\tilde{\mathbf{J}}` is the dimensionless current
-density.
+density, imposed with the ``current density`` of the ``electromagnetics``
+subsection of the :doc:`./source_term`.
 
 .. note::
 
