@@ -109,9 +109,10 @@ electromagnetic_properties_depend_on(
  * shape functions of the test space (\f$\mathbf{F}\f$ for the electric test
  * functions and \f$\mathbf{I}\f$ for the magnetic ones, with their curls and
  * complex conjugates) and of the interior trial space (\f$\mathbf{E}\f$ and
- * \f$\mathbf{H}\f$), the imposed current density and the effective material
- * properties at the quadrature points. For each face of the cell, it evaluates
- * the test functions and the tangential traces of the skeleton trial space
+ * \f$\mathbf{H}\f$), the imposed electric and magnetic current densities and
+ * the effective material properties at the quadrature points. For each face of
+ * the cell, it evaluates the test functions and the tangential traces of the
+ * skeleton trial space
  * (\f$\hat{\mathbf{E}}\f$ and \f$\hat{\mathbf{H}}\f$) at the face quadrature
  * points. The complex values are stored with their complex conjugates because
  * the conjugate of a complex tensor is not implemented in deal.II.
@@ -274,12 +275,12 @@ public:
   /**
    * @brief Reinitialize the content of the scratch for a cell. It evaluates
    * the shape functions of the test and interior trial spaces and the imposed
-   * current density at the quadrature points. The temperature values are set
-   * to zero and are only overwritten by reinit_temperature when the material
-   * of the cell depends on the temperature. Likewise, the void fraction values
-   * are set to one (pure fluid) and are only overwritten by
-   * reinit_void_fraction when the material of the cell depends on the void
-   * fraction.
+   * electric and magnetic current densities at the quadrature points. The
+   * temperature values are set to zero and are only overwritten by
+   * reinit_temperature when the material of the cell depends on the
+   * temperature. Likewise, the void fraction values are set to one (pure fluid)
+   * and are only overwritten by reinit_void_fraction when the material of the
+   * cell depends on the void fraction.
    *
    * @param[in] cell The cell of the interior trial space DoFHandler over which
    * the assembly is carried out.
@@ -289,11 +290,16 @@ public:
    * @param[in] current_density_function Function of the imposed current
    * density phasor with components (J_x_real, J_y_real, J_z_real, J_x_imag,
    * J_y_imag, J_z_imag).
+   *
+   * @param[in] magnetic_current_density_function Function of the imposed
+   * magnetic current density phasor with components (M_x_real, M_y_real,
+   * M_z_real, M_x_imag, M_y_imag, M_z_imag).
    */
   void
   reinit(const typename DoFHandler<dim>::active_cell_iterator &cell,
          const typename DoFHandler<dim>::active_cell_iterator &cell_test,
-         const Function<dim> &current_density_function);
+         const Function<dim> &current_density_function,
+         const Function<dim> &magnetic_current_density_function);
 
   /**
    * @brief Reinitialize the content of the scratch for a face of the current
@@ -499,6 +505,14 @@ public:
   std::vector<Vector<double>> current_density_function_values;
   // Imposed current density (J_real + i J_imag) at the cell quadrature points
   std::vector<Tensor<1, dim, std::complex<double>>> current_density_values;
+  // Imposed magnetic current density function values at the cell quadrature
+  // points, with components (M_x_real, M_y_real, M_z_real, M_x_imag,
+  // M_y_imag, M_z_imag)
+  std::vector<Vector<double>> magnetic_current_density_function_values;
+  // Imposed magnetic current density (M_real + i M_imag) at the cell
+  // quadrature points
+  std::vector<Tensor<1, dim, std::complex<double>>>
+    magnetic_current_density_values;
 
   // Temperature values at the cell quadrature points
   std::vector<double> temperature_values;

@@ -31,7 +31,8 @@ using the following conventions:
      & \tilde{\mathbf{E}} = \frac{1}{E_0}\mathbf{E}_\mathrm{spatial}, &                                                     & \tilde{\mathbf{H}} = \frac{Z_0}{E_0} \mathbf{H}_\mathrm{spatial},
      &                                                                & \varepsilon_r = \frac{1}{\varepsilon_0}\varepsilon, &                                                                                 & \mu_r = \frac{1}{\mu_0}\mu, \nonumber \\
      & \tilde{\nabla} = L \nabla,                                     &                                                     & \sigma_r = \frac{1}{\omega \varepsilon_0}\sigma,                                &
-     & \tilde{\omega} =  \frac{ L}{c_0}\omega,                        &                                                     & \tilde{ \mathbf{J} } = \frac{L Z_0}{E_0} \mathbf{J}_\mathrm{spatial}. \nonumber
+     & \tilde{\omega} =  \frac{ L}{c_0}\omega,                        &                                                     & \tilde{ \mathbf{J} } = \frac{L Z_0}{E_0} \mathbf{J}_\mathrm{spatial}, \nonumber \\
+     & \tilde{\mathbf{M}} = \frac{L}{E_0} \mathbf{M}_\mathrm{spatial}. \nonumber
   \end{align}
 
 where
@@ -54,16 +55,17 @@ dimensionless form (using the time-harmonic ansatz :math:`\mathbf{E}(\mathbf{x},
 .. math::
 
   \begin{align}
-    \nabla \times \tilde{\mathbf{E}} - i \tilde{\omega} \mu_r \tilde{\mathbf{H}}                      & = 0,                  \\
+    \nabla \times \tilde{\mathbf{E}} - i \tilde{\omega} \mu_r \tilde{\mathbf{H}}                      & = -\tilde{\mathbf{M}}, \\
     \nabla \times \tilde{\mathbf{H}} + i \tilde{\omega} \varepsilon_{r,\text{eff}} \tilde{\mathbf{E}} & = \tilde{\mathbf{J}},
   \end{align}
 
 where :math:`\tilde{\mathbf{E}}` and :math:`\tilde{\mathbf{H}}` are the
 dimensionless electric and magnetic fields, :math:`\tilde{\omega}` is the
 dimensionless angular frequency, :math:`\mu_r` is the relative magnetic
-permeability, and :math:`\tilde{\mathbf{J}}` is the dimensionless current
-density, imposed with the ``current density`` of the ``electromagnetics``
-subsection of the :doc:`./source_term`.
+permeability, and :math:`\tilde{\mathbf{J}}` and :math:`\tilde{\mathbf{M}}`
+are the dimensionless electric and magnetic current densities, imposed with the
+``current density`` and ``magnetic current density`` of the
+``electromagnetics`` subsection of the :doc:`./source_term`.
 
 .. note::
 

@@ -711,8 +711,11 @@ TimeHarmonicMaxwellAssemblerCore<dim>::assemble_rhs(
   Vector<double> &l_vector = copy_data.l_vector;
 
   // Loop over the quadrature points of the cell. The imposed current density
-  // only enters the Ampère law, so only the electric test functions F
-  // contribute to the interior load vector, through (J, F).
+  // J enters the Ampère law, tested with the electric test functions F, and
+  // the imposed magnetic current density M enters the Faraday law, tested with
+  // the magnetic test functions I. Since the Faraday law reads
+  // curl E - i omega mu H = -M, the magnetic current density contributes
+  // -(M, I) to the interior load vector.
   for (unsigned int q = 0; q < scratch_data.n_q_points; ++q)
     {
       for (unsigned int i = 0; i < scratch_data.n_base_functions_test; ++i)
@@ -726,10 +729,16 @@ TimeHarmonicMaxwellAssemblerCore<dim>::assemble_rhs(
 
       const Tensor<1, dim, std::complex<double>> &current_density =
         scratch_data.current_density_values[q];
+      const Tensor<1, dim, std::complex<double>> &magnetic_current_density =
+        scratch_data.magnetic_current_density_values[q];
       const auto F_conj = scratch_data.phi_F_conj[q];
+      const auto I_conj = scratch_data.phi_I_conj[q];
 
       for (const unsigned int i : scratch_data.test_dofs_electric)
         l_vector[i] += (current_density * F_conj[i] * JxW).real();
+
+      for (const unsigned int i : scratch_data.test_dofs_magnetic)
+        l_vector[i] -= (magnetic_current_density * I_conj[i] * JxW).real();
     }
 }
 

@@ -268,8 +268,9 @@ compute_robin_power_densities(const Tensor<1, dim, std::complex<double>> &E_T,
  *   \times \mathbf{F}) + (\mathbf{E}, \nabla \times \mathbf{I}) -
  *   (i\omega\mu \mathbf{H}, \mathbf{I})\f$;
  *
- * - the imposed current density in the interior load vector \f$l\f$:
- *   \f$(\mathbf{J}, \mathbf{F})\f$.
+ * - the imposed electric and magnetic current densities in the interior load
+ *   vector \f$l\f$: \f$(\mathbf{J}, \mathbf{F}) - (\mathbf{M},
+ *   \mathbf{I})\f$.
  *
  * @tparam dim Number of spatial dimensions.
  *
@@ -302,7 +303,8 @@ public:
                   DPGCopyData &copy_data) override;
 
   /**
-   * @brief Assemble the imposed current density in the interior load vector.
+   * @brief Assemble the imposed electric and magnetic current densities in the
+   * interior load vector.
    *
    * @param[in] scratch_data (see base class)
    *

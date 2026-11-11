@@ -39,6 +39,9 @@ If the problem being simulated has a source, it can be added in this section. Th
       subsection current density
         set Function expression = 0; 0; 0; 0; 0; 0 #In 3D
       end
+      subsection magnetic current density
+        set Function expression = 0; 0; 0; 0; 0; 0 #In 3D
+      end
     end
   end
 
@@ -77,6 +80,7 @@ If the problem being simulated has a source, it can be added in this section. Th
 * ``subsection electromagnetics``: defines the source terms of the time-harmonic Maxwell equations (see :doc:`./time_harmonic_maxwell`).
 
   * ``subsection current density``: imposed electric current density :math:`\tilde{\mathbf{J}}`, which enters the dimensionless Ampère law :math:`\nabla \times \tilde{\mathbf{H}} + i \tilde{\omega} \varepsilon_{r,\text{eff}} \tilde{\mathbf{E}} = \tilde{\mathbf{J}}`. It is defined by a ``Function expression`` with six components: the real parts of the :math:`x`, :math:`y` and :math:`z` components, followed by their imaginary parts. It can depend on both space (``x``, ``y`` and ``z``) and time (``t``). See :ref:`ex function`. The current density is a phasor: the physical current is :math:`\Re(\mathbf{J}(\mathbf{x}) e^{-i\omega t})`, so its imaginary part sets its phase relative to the other sources. It is given in the dimensionless system of the solver, :math:`\tilde{\mathbf{J}} = (L Z_0/E_0)\,\mathbf{J}`, and it is zero by default.
+  * ``subsection magnetic current density``: imposed magnetic current density :math:`\tilde{\mathbf{M}}`, which enters the dimensionless Faraday law :math:`\nabla \times \tilde{\mathbf{E}} - i \tilde{\omega} \mu_r \tilde{\mathbf{H}} = -\tilde{\mathbf{M}}`. Its six components follow the same convention as the ``current density``. A magnetic current does not exist physically, but it is used as an equivalent source and to impose the electric and magnetic fields independently in verification tests with manufactured solutions. It is given in the dimensionless system of the solver, :math:`\tilde{\mathbf{M}} = (L/E_0)\,\mathbf{M}`, and it is zero by default.
 
 
 .. _ex function:
