@@ -23,9 +23,9 @@
 #include <deal.II/fe/fe_values_extractors.h>
 #include <deal.II/fe/mapping.h>
 
-#include <array>
 #include <deal.II/lac/vector.h>
 
+#include <array>
 #include <complex>
 #include <map>
 #include <memory>
@@ -97,25 +97,15 @@ electromagnetic_properties_depend_on(
  * time-harmonic Maxwell equations. For each cell, it evaluates the base
  * functions of the test space (\f$\mathbf{F}\f$ and \f$\mathbf{I}\f$) with
  * their curls, the base functions of the interior trial space (\f$\mathbf{E}\f$
- * and \f$\mathbf{H}\f$) and the effective material properties at the quadrature
- * points. Additionally, for each face of the cell, it evaluates the base
- * functions of the tangential traces of the test space and the base functions
- * of the skeleton trial space (\f$\hat{\mathbf{E}}\f$ and
- * \f$\hat{\mathbf{H}}\f$), with their cross products with the normal. Since the
- * Nedelec base functions whose degrees of freedom are not located on a face
- * have a zero tangential trace on this face, only the base functions associated
- * with the face are evaluated.
- * time-harmonic Maxwell equations. For each cell, it evaluates the complex
- * shape functions of the test space (\f$\mathbf{F}\f$ for the electric test
- * functions and \f$\mathbf{I}\f$ for the magnetic ones, with their curls and
- * complex conjugates) and of the interior trial space (\f$\mathbf{E}\f$ and
- * \f$\mathbf{H}\f$), the imposed electric and magnetic current densities and
- * the effective material properties at the quadrature points. For each face of
- * the cell, it evaluates the test functions and the tangential traces of the
- * skeleton trial space
- * (\f$\hat{\mathbf{E}}\f$ and \f$\hat{\mathbf{H}}\f$) at the face quadrature
- * points. The complex values are stored with their complex conjugates because
- * the conjugate of a complex tensor is not implemented in deal.II.
+ * and \f$\mathbf{H}\f$), the imposed electric and magnetic current densities
+ * and the effective material properties at the quadrature points.
+ * Additionally, for each face of the cell, it evaluates the base functions of
+ * the tangential traces of the test space and the base functions of the
+ * skeleton trial space (\f$\hat{\mathbf{E}}\f$ and \f$\hat{\mathbf{H}}\f$),
+ * with their cross products with the normal. Since the Nedelec base functions
+ * whose degrees of freedom are not located on a face have a zero tangential
+ * trace on this face, only the base functions associated with the face are
+ * evaluated.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions. Only
  * dim = 3 is supported.

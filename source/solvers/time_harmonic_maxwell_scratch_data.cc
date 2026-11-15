@@ -549,15 +549,7 @@ TimeHarmonicMaxwellScratchData<dim>::reinit(
         this->magnetic_current_density_function_values);
 
       for (unsigned int q = 0; q < n_q_points; ++q)
-        this->JxW[q] = this->fe_values_trial_interior.JxW(q);
-
-      // Base functions of the test space and their curl. Since the four
-      // fields share the same base functions, they are evaluated with the
-      // E_real shape functions only.
-      for (unsigned int i = 0; i < n_base_functions_test; ++i)
         {
-          const unsigned int k = this->test_local_dof_index_map[E_real][i];
-          for (unsigned int q = 0; q < n_q_points; ++q)
           this->JxW[q] = this->fe_values_trial_interior.JxW(q);
 
           for (unsigned int d = 0; d < dim; ++d)
@@ -569,9 +561,15 @@ TimeHarmonicMaxwellScratchData<dim>::reinit(
                 this->magnetic_current_density_function_values[q][d],
                 this->magnetic_current_density_function_values[q][d + dim]};
             }
+        }
 
-          // Electric test functions F
-          for (const unsigned int k : this->test_dofs_electric)
+      // Base functions of the test space and their curl. Since the four
+      // fields share the same base functions, they are evaluated with the
+      // E_real shape functions only.
+      for (unsigned int i = 0; i < n_base_functions_test; ++i)
+        {
+          const unsigned int k = this->test_local_dof_index_map[E_real][i];
+          for (unsigned int q = 0; q < n_q_points; ++q)
             {
               phi_test[i][q] = fe_values_test[extractor_E_real].value(k, q);
               curl_phi_test[i][q] = fe_values_test[extractor_E_real].curl(k, q);
