@@ -236,6 +236,18 @@ public:
   }
 
   /**
+   * @brief Return the radius of the particle including its layer thickening,
+   * which is the one seen by the contact and lubrication models.
+   *
+   * @return The effective radius plus the layer thickening.
+   */
+  inline double
+  get_thickened_radius() const
+  {
+    return radius + shape->get_layer_thickening();
+  }
+
+  /**
    * @brief Set the proper DOF handler, then compute/update the map of cells
    * and their likely non-null nodes.
    *

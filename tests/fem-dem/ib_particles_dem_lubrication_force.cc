@@ -20,9 +20,9 @@
  * The distance between the centers and the distance from the center to the
  * wall differ from 1, so a force that depends on the length unit is detected.
  *
- * For both, the gap is limited to h_min and the force is zero beyond h_max.
- * The velocity of a moving wall is taken into account and an inverted range is
- * rejected.
+ * For both, the gap is limited to h_min, the force is zero beyond h_max and a
+ * thickened sphere behaves as a sphere of the thickened radius. The velocity
+ * of a moving wall is taken into account and an inverted range is rejected.
  */
 
 // Deal.II includes
@@ -232,7 +232,7 @@ test()
             << std::endl;
   }
 
-  // Variations of the gap and of the wall motion.
+  // Variations of the gap, of the layer thickening and of the wall motion.
   {
     const double         radius_one = 0.1;
     const double         radius_two = 0.25;
@@ -243,13 +243,16 @@ test()
     velocity[0] = -0.3;
     velocity[1] = 0.2;
 
-    const auto pair_is_right = [&](const double surface_gap) {
+    const auto pair_is_right = [&](const double surface_gap,
+                                   const double layer_thickening) {
       std::vector<IBParticle<dim>> particles{
-        make_ib_sphere<dim>(0, radius_one, origin),
+        make_ib_sphere<dim>(0, radius_one - layer_thickening, origin),
         make_ib_sphere<dim>(1,
-                            radius_two,
+                            radius_two - layer_thickening,
                             origin + (radius_one + radius_two + surface_gap) *
                                        direction)};
+      for (auto &particle : particles)
+        particle.set_layer_thickening(layer_thickening);
       particles[0].velocity = velocity;
 
       IBParticlesDEM<dim> ib_dem;
@@ -278,6 +281,7 @@ test()
     dof_handler.distribute_dofs(fe);
 
     const auto wall_is_right = [&](const double        surface_gap,
+                                   const double        layer_thickening,
                                    const Tensor<1, 3> &wall_velocity) {
       auto boundary_conditions =
         std::make_shared<Parameters::Lagrangian::BCDEM>();
@@ -289,7 +293,8 @@ test()
         position[d] = 0.5;
       position[0] = radius_one + surface_gap;
       std::vector<IBParticle<dim>> particles{
-        make_ib_sphere<dim>(0, radius_one, position)};
+        make_ib_sphere<dim>(0, radius_one - layer_thickening, position)};
+      particles[0].set_layer_thickening(layer_thickening);
       particles[0].velocity = velocity;
 
       IBParticlesDEM<dim> ib_dem;
@@ -323,15 +328,20 @@ test()
     const double gap_above_maximum = 1.4 * h_max;
 
     log_check("Particle-particle gap is limited to h_min",
-              pair_is_right(gap_below_minimum));
+              pair_is_right(gap_below_minimum, 0.));
     log_check("Particle-wall gap is limited to h_min",
-              wall_is_right(gap_below_minimum, wall_at_rest));
+              wall_is_right(gap_below_minimum, 0., wall_at_rest));
     log_check("Particle-particle force is zero beyond h_max",
-              pair_is_right(gap_above_maximum));
+              pair_is_right(gap_above_maximum, 0.));
     log_check("Particle-wall force is zero beyond h_max",
-              wall_is_right(gap_above_maximum, wall_at_rest));
+              wall_is_right(gap_above_maximum, 0., wall_at_rest));
+    log_check("Particle-particle gap is between the thickened surfaces",
+              pair_is_right(gap, 0.01) && pair_is_right(gap, -0.01));
+    log_check("Particle-wall gap is from the thickened surface",
+              wall_is_right(gap, 0.01, wall_at_rest) &&
+                wall_is_right(gap, -0.01, wall_at_rest));
     log_check("Particle-wall force accounts for the velocity of the wall",
-              wall_is_right(gap, moving_wall));
+              wall_is_right(gap, 0., moving_wall));
   }
 
   // Inverted range.
