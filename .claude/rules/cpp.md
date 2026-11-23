@@ -129,6 +129,9 @@ The warnings build is Debug with `-Wall -Wextra -Wpedantic -pedantic-errors
    */
   ```
 
+- The `@brief` is one or two short sentences stating what the function does;
+  details (method, assumptions, references) go in a paragraph after it.
+
 - In the Doxygen comments of the headers (`/** ... */` and `///`), write
   equations and math symbols in LaTeX, which Doxygen renders with MathJax:
   `\f$ ... \f$` inline and `\f[ ... \f]` for a displayed equation. Keep code
@@ -138,7 +141,9 @@ The warnings build is Debug with `-Wall -Wextra -Wpedantic -pedantic-errors
 
   ```cpp
   /**
-   * @brief Moments of the log-normal distribution of the nuclei sizes,
+   * @brief Moments of the log-normal distribution of the nuclei sizes.
+   *
+   * The moment of order \f$k\f$ is
    * \f[
    * E[\xi^k] = \exp\left(k \mu + \frac{k^2 s^2}{2}\right),
    * \f]
