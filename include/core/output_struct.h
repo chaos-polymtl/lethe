@@ -12,10 +12,11 @@ using namespace dealii;
 
 /**
  * @brief Struct containing information about the solution output.
- * It is used to pass the information required upon calling
- * add_data_vector() for the DataOut instance without losing track of its
- * attributes such as name and data component interpretation. This version of
- * the struct uses Postprocessors.
+ *
+ * It is used to pass the information required upon calling add_data_vector()
+ * for the DataOut instance without losing track of its attributes such as name
+ * and data component interpretation. This version of the struct uses
+ * Postprocessors.
  */
 template <int dim, typename VectorType>
 struct OutputStructPostprocessor
@@ -43,6 +44,7 @@ struct OutputStructPostprocessor
 
 /**
  * @brief Struct containing information about the solution output.
+ *
  * It is used to pass all the information required upon calling
  * add_data_vector() for the DataOut instance without losing track of its
  * attributes such as name and data component interpretation. This version of
@@ -81,6 +83,7 @@ struct OutputStructSolution
 
 /**
  * @brief Struct containing information about the solution output.
+ *
  * It is used to pass all the information required upon calling
  * add_data_vector() for the DataOut instance without losing track of its
  * attributes such as name and data component interpretation. This version of
@@ -106,6 +109,7 @@ struct OutputStructCellVector
 /**
  * @brief Variant handler of the three output structs
  * (OutputStructPostprocessor, OutputStructSolution and OutputStructCellVector).
+ *
  * This is used to allow the output of both postprocessors with their respective
  * DoF handlers, and the straightforward cell data struct in a single vector of
  * OutputStruct.
@@ -117,10 +121,12 @@ using OutputStruct = std::variant<OutputStructPostprocessor<dim, VectorType>,
 
 /**
  * @brief Struct containing information about the table handlers to be
- * written/read. It is used to pass a vector of references to TableHandler
- * objects that should be serialized/deserialized at the writing/reading of a
- * checkpoint by the solver used, and a vector of references to strings
- * containing the names of the corresponding files.
+ * written/read.
+ *
+ * It is used to pass a vector of references to TableHandler objects that should
+ * be serialized/deserialized at the writing/reading of a checkpoint by the
+ * solver used, and a vector of references to strings containing the names of
+ * the corresponding files.
  */
 struct OutputStructTableHandler
 {

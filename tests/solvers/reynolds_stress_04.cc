@@ -98,8 +98,9 @@ time_factor(const double time)
 }
 
 /**
- * @brief Spatial shape of the analytical velocity and pressure fields. The
- * components differ from each other at every point, so a mix-up of two
+ * @brief Spatial shape of the analytical velocity and pressure fields.
+ *
+ * The components differ from each other at every point, so a mix-up of two
  * components or of two support points changes the averaged quantities.
  *
  * @param[in] p Point at which the shape is evaluated.
@@ -233,9 +234,10 @@ compute_reference_statistics(const Point<dim> &p)
 }
 
 /**
- * @brief Number of Lagrange degrees of freedom of a scalar base element. The
- * bubble functions of FE_Q_Bubbles are numbered after its Lagrange degrees of
- * freedom.
+ * @brief Number of Lagrange degrees of freedom of a scalar base element.
+ *
+ * The bubble functions of FE_Q_Bubbles are numbered after its Lagrange degrees
+ * of freedom.
  *
  * @param[in] base Scalar base element.
  *

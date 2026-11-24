@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief Inserting particles following a log-normal distribution. At the end, the
- * mean and standard deviation of the inserted particles is computed. By
- * increasing the number of inserted particles, those two values should converge
- * to the parameters used as inputs.
+ * @brief Inserting particles following a log-normal distribution.
+ *
+ * At the end, the mean and standard deviation of the inserted particles is
+ * computed. By increasing the number of inserted particles, those two values
+ * should converge to the parameters used as inputs.
  */
 
 // Deal.II includes

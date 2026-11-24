@@ -199,11 +199,12 @@ public:
   modify_solution() override;
 
   /**
-   * @brief Postprocess the auxiliary physics results. Post-processing this case implies
-   * the calculation of all derived quantities using the solution vector of the
-   * physics. It does not concern the output of the solution using the
-   * DataOutObject, which is accomplished through the attach_solution_to_output
-   * function
+   * @brief Postprocess the auxiliary physics results.
+   *
+   * Post-processing this case implies the calculation of all derived quantities
+   * using the solution vector of the physics. It does not concern the output of
+   * the solution using the DataOutObject, which is accomplished through the
+   * attach_solution_to_output function
    */
   void
   postprocess(bool first_iteration) override;
@@ -245,6 +246,7 @@ public:
 
   /**
    * @brief Compute the Kelly error estimator on the phase variable for mesh refinement.
+   *
    * See :
    * https://www.dealii.org/current/doxygen/deal.II/classKellyErrorEstimator.html
    * for more information on the Kelly error estimator.
@@ -305,9 +307,10 @@ public:
   define_non_zero_constraints();
 
   /**
-   * @brief Sets-up the initial conditions associated with the physics. Generally, physics
-   * only support imposing nodal values, but some physics additionally support
-   * the use of L2 projection or steady-state solutions.
+   * @brief Sets-up the initial conditions associated with the physics.
+   *
+   * Generally, physics only support imposing nodal values, but some physics
+   * additionally support the use of L2 projection or steady-state solutions.
    */
   void
   set_initial_conditions() override;
@@ -425,9 +428,11 @@ public:
   }
 
   /**
-   * @brief Return the metric for residual rescaling. By default, should return 1.
-   * If the rescale_residual_by_volume is set to true, the method
-   * returns the square root of the global volume of the triangulation.
+   * @brief Return the metric for residual rescaling.
+   *
+   * By default, should return 1. If the rescale_residual_by_volume is set to
+   * true, the method returns the square root of the global volume of the
+   * triangulation.
    *
    * @return Rescale metric.
    */
@@ -563,8 +568,10 @@ private:
   copy_local_rhs_to_global_rhs(const StabilizedMethodsCopyData &copy_data);
 
   /**
-   * @brief Limit the phase indicators between 0 and 1. This is necessary before interface sharpening.
-   * More information can be found in step_41 of deal.II tutorials:
+   * @brief Limit the phase indicators between 0 and 1.
+   *
+   * This is necessary before interface sharpening. More information can be
+   * found in step_41 of deal.II tutorials:
    * https://www.dealii.org/current/doxygen/deal.II/step_41.html
    */
   void
@@ -592,9 +599,11 @@ private:
     const double      sharpening_threshold);
 
   /**
-   * @brief Solves the assembled system to sharpen the interface. The linear_solver_tolerance
-   * is hardcoded = 1e-15, and an ILU Preconditioner is used. After solving the
-   * system, this function overwrites the solution with the sharpened solution
+   * @brief Solves the assembled system to sharpen the interface.
+   *
+   * The linear_solver_tolerance is hardcoded = 1e-15, and an ILU Preconditioner
+   * is used. After solving the system, this function overwrites the solution
+   * with the sharpened solution
    *
    * @param solution CLS solution (phase indicator)
    */
@@ -614,9 +623,10 @@ private:
   assemble_mass_matrix(TrilinosWrappers::SparseMatrix &mass_matrix);
 
   /**
-   * @brief Carries out interface sharpening. It is called in the modify solution function.
-   * Launches sharpen_interface with the possibility to ensure conservation and
-   * handles output messages.
+   * @brief Carries out interface sharpening.
+   *
+   * It is called in the modify solution function. Launches sharpen_interface
+   * with the possibility to ensure conservation and handles output messages.
    */
   void
   handle_interface_sharpening();
@@ -631,8 +641,9 @@ private:
 
   /**
    * @brief Calculate the mass deviation of the monitored fluid, between the current
-   * iteration and the mass at first iteration (mass_first_iteration). Used to
-   * test multiple sharpening threshold in the binary search algorithm
+   * iteration and the mass at first iteration (mass_first_iteration).
+   *
+   * Used to test multiple sharpening threshold in the binary search algorithm
    * (adaptive sharpening).
    *
    * @param monitored_fluid Fluid indicator (fluid_0 or fluid_1) corresponding to
@@ -737,6 +748,7 @@ private:
 
   /**
    * @brief Helper function to reinit the face velocity with the adequate solution.
+   *
    * This prevents code duplication throughout the CLS class. The function looks
    * at the multiphysics interface to decide if the velocity is a block velocity
    * or a regular velocity. Furthermore, it also checks if a time-averaged

@@ -3,8 +3,10 @@
 
 /**
  * @brief This code tests that the state of the matrix-free unresolved CFD-DEM
- * solver is restored by a restart. It is the matrix-free counterpart of
- * cfd_dem_restart_01 and follows exactly the same stages:
+ * solver is restored by a restart.
+ *
+ * It is the matrix-free counterpart of cfd_dem_restart_01 and follows exactly
+ * the same stages:
  *   1. carries out three time steps,
  *   2. writes a checkpoint,
  *   3. carries out three more time steps in the same solver, which gives the
@@ -122,12 +124,13 @@ public:
 private:
   /**
    * @brief Set up the solver on the triangulation that has already been
-   * created by the caller. This is the sequence of calls that
-   * CFDDEMMatrixFree::solve() carries out between the reading of the mesh and
-   * the setting of the initial condition. Contrary to the matrix-based solver,
-   * the matrix-free solver has no vertex to cell map of its own: the one used
-   * by the quadrature centered method belongs to the projector and is built by
-   * its setup_dofs().
+   * created by the caller.
+   *
+   * This is the sequence of calls that CFDDEMMatrixFree::solve() carries out
+   * between the reading of the mesh and the setting of the initial condition.
+   * Contrary to the matrix-based solver, the matrix-free solver has no vertex
+   * to cell map of its own: the one used by the quadrature centered method
+   * belongs to the projector and is built by its setup_dofs().
    */
   void
   setup();

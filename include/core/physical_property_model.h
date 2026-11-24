@@ -64,11 +64,12 @@ set_field_vector(const field                          &id,
 
 /**
  * @brief Abstract class that defines the interface for a physical property model
- * Physical property model provides an abstract interface to calculate the
- * value of a physical property or a vector of physical property value for
- * given field value. By default, the interface does not require that all (or
- * any) fields be specified. This is why a map is used to pass the dependent
- * variable. To allow for the calculation of the appropriate jacobian matrix
+ *
+ * Physical property model provides an abstract interface to calculate the value
+ * of a physical property or a vector of physical property value for given field
+ * value. By default, the interface does not require that all (or any) fields be
+ * specified. This is why a map is used to pass the dependent variable. To allow
+ * for the calculation of the appropriate jacobian matrix
  * (when that is necessary) the interface also provides a jacobian function,
  * which must provide the derivative with respect to the field specified as an
  * argument.
@@ -77,8 +78,9 @@ class PhysicalPropertyModel
 {
 public:
   /**
-   * @brief Part of a complex physical property returned by a model. A
-   * PhysicalPropertyModel can only return a single double value, so this flag
+   * @brief Part of a complex physical property returned by a model.
+   *
+   * A PhysicalPropertyModel can only return a single double value, so this flag
    * is used to select which part of the complex property is returned.
    */
   enum class ComplexComponent : std::int8_t
@@ -176,6 +178,7 @@ public:
 
   /**
    * @brief numerical_jacobian Calculates the jacobian through a forward finite difference (Euler) approximation.
+   *
    * This approach, although not preferable, is meant as a fall-back when
    * calculating the jacobian manually is too difficult.
    * @param fields_values The values of the various fields
@@ -196,6 +199,7 @@ public:
 
   /**
    * @brief vector_numerical_jacobian Calculates the vector of jacobian through forward finite difference (Euler) approximation.
+   *
    * This approach, although not preferable, is meant as a fall-back when
    * calculating the jacobian manually is too difficult.
    * @param field_vectors

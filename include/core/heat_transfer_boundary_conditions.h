@@ -47,9 +47,10 @@ namespace BoundaryConditions
 
   /**
    * @brief This class manages the boundary conditions for Heat-Transfer solver
+   *
    * It introduces the boundary functions and declares the boundary conditions
-   * coherently.
-   * The members "value", "h" and "Tinf" contain double used for bc calculation:
+   * coherently. The members "value", "h" and "Tinf" contain double used for bc
+   * calculation:
    *
    *  - if bc type is "noflux", no flux is assembled at the boundary
    *

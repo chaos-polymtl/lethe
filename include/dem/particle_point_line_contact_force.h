@@ -70,8 +70,9 @@ public:
 
   /**
    * @brief Calculate the displacements that separate the particles from the
-   * boundary points they overlap. This "contact force" model is used by the
-   * packed insertion method.
+   * boundary points they overlap.
+   *
+   * This "contact force" model is used by the packed insertion method.
    *
    * @param[in] particle_point_pairs_in_contact Required information for
    * calculation of the particle-point contacts.
@@ -90,8 +91,9 @@ public:
 
   /**
    * @brief Calculate the displacements that separate the particles from the
-   * boundary lines they overlap. This "contact force" model is used by the
-   * packed insertion method.
+   * boundary lines they overlap.
+   *
+   * This "contact force" model is used by the packed insertion method.
    *
    * @param[in] particle_line_pairs_in_contact Required information for
    * calculation of the particle-line contacts.
@@ -131,8 +133,9 @@ public:
 private:
   /**
    * @brief Add the displacement that separates a particle from the boundary
-   * point or line it overlaps to the displacement of the particle. The
-   * displacement is along the normal from the closest point of the boundary
+   * point or line it overlaps to the displacement of the particle.
+   *
+   * The displacement is along the normal from the closest point of the boundary
    * to the particle center. As in the particle-wall shift model, its norm is
    * the normal overlap multiplied by the packed particle-wall overlap factor,
    * plus the particle diameter multiplied by the packed clearance ratio.

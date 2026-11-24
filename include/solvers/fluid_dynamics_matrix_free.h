@@ -493,9 +493,10 @@ protected:
   /**
    * @brief Set the time of the forcing function and of the time-dependent
    * boundary conditions to the current time and re-impose the non-zero
-   * constraints. The forcing term is precomputed by the matrix-free operator,
-   * so it is also recomputed here for a time-dependent forcing function to be
-   * accounted for.
+   * constraints.
+   *
+   * The forcing term is precomputed by the matrix-free operator, so it is also
+   * recomputed here for a time-dependent forcing function to be accounted for.
    */
   void
   update_forcing_and_boundary_conditions() override;
@@ -555,8 +556,10 @@ protected:
 
   /**
    * @brief  Provide present and previous flow solutions to the multiphysics
-   * interface. These solutions can be accessed through the multiphysics
-   * interface by the different physics.
+   * interface.
+   *
+   * These solutions can be accessed through the multiphysics interface by the
+   * different physics.
    */
   virtual void
   update_solutions_for_multiphysics() override;
@@ -594,7 +597,9 @@ private:
   /**
    * @brief Assemble a L2 projection matrix for the velocity and the pressure,
    * which can be used to set the initial condition for the Navier-Stokes
-   * problem. Currently not implemented for this solver.
+   * problem.
+   *
+   * Currently not implemented for this solver.
    */
   void
   assemble_L2_projection();
@@ -651,8 +656,10 @@ private:
 
   /**
    * @brief Setup the implicit LU preconditioner and call the solve function of the
-   * linear solver. Attention: an actual matrix needs to be constructed using
-   * the matrix-free operator.
+   * linear solver.
+   *
+   * Attention: an actual matrix needs to be constructed using the matrix-free
+   * operator.
    */
   void
   setup_ILU();

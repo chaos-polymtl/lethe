@@ -40,8 +40,9 @@
 using namespace dealii;
 
 /**
- * @brief A base class used to represent geometrical entities. Its main uses
- * are to return signed distance and its gradient. It inherits
+ * @brief A base class used to represent geometrical entities.
+ *
+ * Its main uses are to return signed distance and its gradient. It inherits
  * AutoDerivativeFunction so that it can evaluate gradients even when they are
  * not implemented analytically.
  *
@@ -54,6 +55,7 @@ class Shape : public AutoDerivativeFunction<dim>
 public:
   /**
    * @brief enum class that associate an integer index tp each type of shape.
+   *
    * The enumerator names are the values of the "type" parameter of the
    * particles.
    */
@@ -98,6 +100,7 @@ public:
   /**
    * @brief Return the evaluation of the signed distance function of this solid
    * at the given point evaluation point
+   *
    * Most level set functions implemented come from Inigo Quilez:
    * iquilezles.org/articles/distfunctions
    *
@@ -772,6 +775,7 @@ public:
 
   /**
    * @brief Check if the bounding box of this shape and another one are overlapping.
+   *
    * This function uses the Separating Axis Theorem (SAT) to perform the
    * bounding box check.
    * @param shape The shape with which the distance is evaluated
@@ -1316,8 +1320,9 @@ public:
 
   /**
    * @brief
-   * This function returns a point in a string of text. This is used in the
-   * cache of the shape.
+   * This function returns a point in a string of text.
+   *
+   * This is used in the cache of the shape.
    *
    * @param evaluation_point is the point that is transformed to its text form.
    */
@@ -1326,6 +1331,7 @@ public:
 
   /**
    * @brief Defines if this shape is part of a composite.
+   *
    * If true, cache management is deactivated and delegated to the upper level
    * shape, to avoid cache duplication.
    * @param is_part_of_a_composite is true if this shape is a constituent of a composite shape
@@ -1712,9 +1718,10 @@ public:
   /**
    * @brief
    * Sets the closest_point parameter to be the point on the surface of the
-   * shape which has the minimal distance from the given point p. Since this
-   * function is at the core of the calculations for superquadrics, it is
-   * redefined here.
+   * shape which has the minimal distance from the given point p.
+   *
+   * Since this function is at the core of the calculations for superquadrics,
+   * it is redefined here.
    *
    * @param p The point at which the evaluation is performed
    * @param closest_point The reference to the closest point. This point will be modified by the function.
@@ -2158,8 +2165,9 @@ private:
 
 /**
  * @brief This class was designed so that specific composite shapes could be
- * defined through the parameter file. Boolean operations such as union,
- * difference, and intersection are allowed.
+ * defined through the parameter file.
+ *
+ * Boolean operations such as union, difference, and intersection are allowed.
  * @tparam dim Dimension of the shape
  */
 template <int dim>
@@ -2307,6 +2315,7 @@ public:
 
   /**
    * @brief Constructs an assembly of shapes into a composite shape from a vector of shapes.
+   *
    * This constructor is mainly used for outputting multiple shapes with a
    * global level set function defined as a union.
    * @param constituents_vector The shapes from which this composite sphere will be composed
@@ -2408,8 +2417,10 @@ public:
                          const bool       mesh_based_precalculations);
 
   /**
-   * @brief Load data from file. To be called at initialization, after repartitioning or when shape has moved.
-   * This function is used only for RBF shapes and its composites at the
+   * @brief Load data from file.
+   *
+   * To be called at initialization, after repartitioning or when shape has
+   * moved. This function is used only for RBF shapes and its composites at the
    * moment.
    */
   void
@@ -2712,9 +2723,10 @@ public:
 
   /**
    * @brief An RBFShape represents a physical object by describing its signed
-   * distance field with a linear combination of radial basis functions. Each
-   * radial basis function has a location and properties that are used in the
-   * sum.
+   * distance field with a linear combination of radial basis functions.
+   *
+   * Each radial basis function has a location and properties that are used in
+   * the sum.
    * @param shape_arguments_str the name of the file used to load the data
    * @param position the location of the RBF shape
    * @param orientation the orientation of the shape with respect to each main
@@ -2725,8 +2737,10 @@ public:
            const Tensor<1, 3> &orientation);
 
   /**
-   * @brief Load RBF data from file. To be called at initialization, after repartitioning or when shape has moved.
-   * This function is used only for RBF shapes and its composites at the
+   * @brief Load RBF data from file.
+   *
+   * To be called at initialization, after repartitioning or when shape has
+   * moved. This function is used only for RBF shapes and its composites at the
    * moment.
    */
   void
@@ -2744,11 +2758,12 @@ public:
 
   /**
    * @brief Return the evaluation of the signed distance function of this solid
-   * at the given point evaluation point. The computation and addition of the
-   * bounding box distance are necessary since the RBF nodes may not cover the
-   * whole simulation domain. In that case, it is assumed that the distance
-   * from the RBF object is approximately the same as the distance from the
-   * corresponding bounding box.
+   * at the given point evaluation point.
+   *
+   * The computation and addition of the bounding box distance are necessary
+   * since the RBF nodes may not cover the whole simulation domain. In that
+   * case, it is assumed that the distance from the RBF object is approximately
+   * the same as the distance from the corresponding bounding box.
    *
    * @param evaluation_point The point at which the function will be evaluated
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
@@ -2923,8 +2938,8 @@ public:
 
   /**
    * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C1 continuity at distance=0, and C0 continuity at
-   * distance=1.
+   *
+   * It preserves C1 continuity at distance=0, and C0 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2935,8 +2950,8 @@ public:
 
   /**
    * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C2 continuity at distance=0, and C0 continuity at
-   * distance=1.
+   *
+   * It preserves C2 continuity at distance=0, and C0 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2947,8 +2962,8 @@ public:
 
   /**
    * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C0 continuity at distance=0, and C1 continuity at
-   * distance=1.
+   *
+   * It preserves C0 continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2960,8 +2975,8 @@ public:
 
   /**
    * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C1 continuity at distance=0, and C1 continuity at
-   * distance=1.
+   *
+   * It preserves C1 continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2974,8 +2989,8 @@ public:
 
   /**
    * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C2 continuity at distance=0, and C1 continuity at
-   * distance=1.
+   *
+   * It preserves C2 continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2988,8 +3003,8 @@ public:
 
   /**
    * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C0 continuity at distance=0, and C2 continuity at
-   * distance=1.
+   *
+   * It preserves C0 continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3003,8 +3018,8 @@ public:
 
   /**
    * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C1 continuity at distance=0, and C2 continuity at
-   * distance=1.
+   *
+   * It preserves C1 continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3018,8 +3033,8 @@ public:
 
   /**
    * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C2 continuity at distance=0, and C2 continuity at
-   * distance=1.
+   *
+   * It preserves C2 continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3101,8 +3116,8 @@ public:
 
   /**
    * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C1 continuity at distance=0, and C0 continuity at
-   * distance=1.
+   *
+   * It preserves C1 continuity at distance=0, and C0 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3113,8 +3128,8 @@ public:
 
   /**
    * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C2 continuity at distance=0, and C0 continuity at
-   * distance=1.
+   *
+   * It preserves C2 continuity at distance=0, and C0 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3125,8 +3140,8 @@ public:
 
   /**
    * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C0 continuity at distance=0, and C1 continuity at
-   * distance=1.
+   *
+   * It preserves C0 continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3137,8 +3152,8 @@ public:
 
   /**
    * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C1 continuity at distance=0, and C1 continuity at
-   * distance=1.
+   *
+   * It preserves C1 continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3149,8 +3164,8 @@ public:
 
   /**
    * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C2 continuity at distance=0, and C1 continuity at
-   * distance=1.
+   *
+   * It preserves C2 continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3162,8 +3177,8 @@ public:
 
   /**
    * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C0 continuity at distance=0, and C2 continuity at
-   * distance=1.
+   *
+   * It preserves C0 continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3174,8 +3189,8 @@ public:
 
   /**
    * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C1 continuity at distance=0, and C2 continuity at
-   * distance=1.
+   *
+   * It preserves C1 continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3189,8 +3204,8 @@ public:
 
   /**
    * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C2 continuity at distance=0, and C2 continuity at
-   * distance=1.
+   *
+   * It preserves C2 continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double

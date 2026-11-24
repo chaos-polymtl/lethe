@@ -206,9 +206,11 @@ public:
   }
 
   /**
-   * @brief Return the metric for residual rescaling. By default, should return 1.
-   * If the rescale_residual_by_volume is set to true, the method
-   * returns the square root of the global volume of the triangulation.
+   * @brief Return the metric for residual rescaling.
+   *
+   * By default, should return 1. If the rescale_residual_by_volume is set to
+   * true, the method returns the square root of the global volume of the
+   * triangulation.
    *
    * @return Rescale metric.
    */

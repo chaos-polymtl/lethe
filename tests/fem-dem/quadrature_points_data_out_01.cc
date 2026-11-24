@@ -3,9 +3,11 @@
 
 /**
  * @brief Tests QuadraturePointsDataOut, which is used to visualize the QCM
- * filters. One point patch is built per quadrature point of every cell,
- * located at the real-space quadrature point and carrying the filter radius,
- * the filter diameter and the global active index of the cell.
+ * filters.
+ *
+ * One point patch is built per quadrature point of every cell, located at the
+ * real-space quadrature point and carrying the filter radius, the filter
+ * diameter and the global active index of the cell.
  *
  * The filter radius returned for each cell depends on the cell index, so that
  * the output also verifies that the radius is evaluated per cell and attached

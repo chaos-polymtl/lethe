@@ -16,17 +16,18 @@
 using namespace dealii;
 /**
  * @brief Class that stores the information required by the assembly procedure
- * for the Cahn-Hilliard equations. Consequently, this class
- * calculates the phase field parameter Phi (values, gradients, laplacians),
- * the chemical potential eta (values, gradients, laplacians) and the shape
- * function (values, gradients, laplacians) at all the Gauss points for all
- * degrees of freedom and stores it into arrays. Additionally, the user can
- * request that this class gathers additional fields for physics which are
- * coupled to the Cahn-Hilliard equations, such as the velocity which is
- * required. This class serves as a separation between the evaluation at the
- * Gauss point of the variables of interest and their use in the assembly, which
- * is carried out by the assembler functions. For more information on this
- * design, the reader can consult deal.II step-9
+ * for the Cahn-Hilliard equations.
+ *
+ * Consequently, this class calculates the phase field parameter Phi (values,
+ * gradients, laplacians), the chemical potential eta (values, gradients,
+ * laplacians) and the shape function (values, gradients, laplacians) at all the
+ * Gauss points for all degrees of freedom and stores it into arrays.
+ * Additionally, the user can request that this class gathers additional fields
+ * for physics which are coupled to the Cahn-Hilliard equations, such as the
+ * velocity which is required. This class serves as a separation between the
+ * evaluation at the Gauss point of the variables of interest and their use in
+ * the assembly, which is carried out by the assembler functions. For more
+ * information on this design, the reader can consult deal.II step-9
  * "https://www.dealii.org/current/doxygen/deal.II/step_9.html". In this latter
  * example, the scratch is a struct instead of a templated class because of the
  * simplicity of step-9.
@@ -42,10 +43,12 @@ class CahnHilliardScratchData : public PhysicsScratchDataBase
 {
 public:
   /**
-   * @brief Constructor. The constructor creates the fe_values that will be used
-   * to fill the member variables of the scratch. It also allocated the
-   * necessary memory for all member variables. However, it does not do any
-   * evaluation, since this needs to be done at the cell level.
+   * @brief Constructor.
+   *
+   * The constructor creates the fe_values that will be used to fill the member
+   * variables of the scratch. It also allocated the necessary memory for all
+   * member variables. However, it does not do any evaluation, since this needs
+   * to be done at the cell level.
    *
    * @param properties_manager The physical properties manager (see physical_properties_manager.h)
    * @param fe_cahn_hilliard The FESystem used to solve the Cahn-Hilliard equations
@@ -62,11 +65,12 @@ public:
                           const Quadrature<dim - 1>       &face_quadrature);
 
   /**
-   * @brief Copy Constructor. Same as the main constructor.
-   * This constructor only uses the other scratch to build the FeValues, it
-   * does not copy the content of the other scratch into itself since, by
-   * definition of the WorkStream mechanism it is assumed that the content of
-   * the scratch will be reset on a cell basis.
+   * @brief Copy Constructor.
+   *
+   * Same as the main constructor. This constructor only uses the other scratch
+   * to build the FeValues, it does not copy the content of the other scratch
+   * into itself since, by definition of the WorkStream mechanism it is assumed
+   * that the content of the scratch will be reset on a cell basis.
    *
    * @param sd
    */
@@ -123,8 +127,9 @@ public:
 
   /**
    * @brief Calculates the physical properties that may be required by the
-   * Cahn-Hilliard problem. Namely the surface tension and the Cahn-Hilliard
-   * mobility.
+   * Cahn-Hilliard problem.
+   *
+   * Namely the surface tension and the Cahn-Hilliard mobility.
    */
   void
   calculate_physical_properties();

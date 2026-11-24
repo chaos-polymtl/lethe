@@ -3,6 +3,7 @@
 
 /**
  * @brief Test if the particle projector gives a valid solution for a constant void fraction.
+ *
  * The constant void fraction is defined by homogenously placing particles in a
  * grid within a cubic triangulation and averaging at a significantly larger
  * volume than the volume of the particles. Right now, the void fraction is not

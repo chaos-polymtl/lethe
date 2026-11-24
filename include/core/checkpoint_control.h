@@ -79,8 +79,10 @@ public:
 
   /**
    * @brief Write the id of the last checkpoint in the file
-   * <prefix>.checkpoint_controller, from which a restart reads. Only rank 0
-   * writes it. It is called once every file of the checkpoint is written.
+   * <prefix>.checkpoint_controller, from which a restart reads.
+   *
+   * Only rank 0 writes it. It is called once every file of the checkpoint is
+   * written.
    *
    * @param[in] prefix Prefix of the checkpoint files, without checkpoint slot.
    * @param[in] mpi_communicator MPI communicator of the simulation.
@@ -100,8 +102,9 @@ public:
 
   /**
    * @brief Return the id of the last checkpoint recorded in the file
-   * <prefix>.checkpoint_controller. Only rank 0 reads the file, and the id is
-   * broadcast to the other ranks.
+   * <prefix>.checkpoint_controller.
+   *
+   * Only rank 0 reads the file, and the id is broadcast to the other ranks.
    *
    * @param[in] prefix Prefix of the checkpoint files, without checkpoint slot.
    * @param[in] file_description Description of the file, and of the parameter

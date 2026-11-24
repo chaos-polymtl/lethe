@@ -27,8 +27,10 @@ using namespace dealii;
 
 /**
  * @brief Class that stores the information required by the assembly procedure
- * for a Navier-Stokes equation. Consequently, this class calculates
- * the velocity (values, gradients, laplacians) and the shape function
+ * for a Navier-Stokes equation.
+ *
+ * Consequently, this class calculates the velocity (values, gradients,
+ * laplacians) and the shape function
  * (values, gradients, laplacians) at all the gauss points for all degrees
  * of freedom and stores it into arrays. Additionally, the use can request
  * that this class gathers additional fields for physics which are coupled
@@ -60,10 +62,12 @@ public:
     typename FEValuesViews::Vector<3>::template solution_curl_type<double>;
 
   /**
-   * @brief Constructor. The constructor creates the fe_values that will be used
-   * to fill the member variables of the scratch. It also allocated the
-   * necessary memory for all member variables. However, it does not do any
-   * evaluation, since this needs to be done at the cell level.
+   * @brief Constructor.
+   *
+   * The constructor creates the fe_values that will be used to fill the member
+   * variables of the scratch. It also allocated the necessary memory for all
+   * member variables. However, it does not do any evaluation, since this needs
+   * to be done at the cell level.
    *
    * @param simulation_control The SimulationControl object that holds
    * information related to the control of the steady-state or transient
@@ -89,11 +93,12 @@ public:
     const Quadrature<dim - 1>                &face_quadrature);
 
   /**
-   * @brief Copy Constructor. Same as the main constructor.
-   * This constructor only uses the other scratch to build the FeValues, it
-   * does not copy the content of the other scratch into itself since, by
-   * definition of the WorkStream mechanism it is assumed that the content of
-   * the scratch will be reset on a cell basis.
+   * @brief Copy Constructor.
+   *
+   * Same as the main constructor. This constructor only uses the other scratch
+   * to build the FeValues, it does not copy the content of the other scratch
+   * into itself since, by definition of the WorkStream mechanism it is assumed
+   * that the content of the scratch will be reset on a cell basis.
    *
    * @param sd The scratch data to be copied
    */
@@ -330,8 +335,10 @@ public:
 
   /**
    * @brief Creates an object of type Quadrature<dim> that contains the
-   * particle reference location. This object can be used to interpolate any
-   * function known at the dofs at the location of the particles.
+   * particle reference location.
+   *
+   * This object can be used to interpolate any function known at the dofs at
+   * the location of the particles.
    *
    * @return Quadrature type object that contains the location of the particles
    * relative to the cell's frame of reference.
@@ -396,11 +403,12 @@ public:
 
   /**
    * @brief Calculates the properties of the fluid at the locations of the particles.
+   *
    * At the moment, only constant properties within the same fluid are
    * supported. When two fluids are present and CLS is used, the properties are
-   * calculated based on the filtered CLS solution interpolated at the
-   * location of the particles. These properties are used in the forces
-   * calculations in the VANS equations.
+   * calculated based on the filtered CLS solution interpolated at the location
+   * of the particles. These properties are used in the forces calculations in
+   * the VANS equations.
    */
 
   void
@@ -408,8 +416,9 @@ public:
 
   /**
    * @brief Calculates the velocity of the fluid relative to that of the particle and
-   * the particle Reynolds number at the location of the particles. These will
-   * be used in forces calculations in the vans equations.
+   * the particle Reynolds number at the location of the particles.
+   *
+   * These will be used in forces calculations in the vans equations.
    *
    * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
    */
@@ -420,6 +429,7 @@ public:
 
   /**
    * @brief Interpolates the filtered CLS solution at the location of the particles.
+   *
    * The latter values are used in calculating the density and viscosity of the
    * fluid at the particles' locations when CLS is used.
    *
@@ -648,9 +658,11 @@ public:
                 const Parameters::Mortar<dim> &mortar_parameters);
 
   /**
-   * @brief Calculates the physical properties. This function calculates the
-   * physical properties that may be required by the fluid dynamics problem.
-   * Namely the kinematic viscosity and, when required, the density.
+   * @brief Calculates the physical properties.
+   *
+   * This function calculates the physical properties that may be required by
+   * the fluid dynamics problem. Namely the kinematic viscosity and, when
+   * required, the density.
    */
   void
   calculate_physical_properties();
@@ -658,6 +670,7 @@ public:
   /**
    * @brief Calculates the particle forces and velocities that were projected on
    * the fluid dofs at the quadrature points of the velocity and pressure FE.
+   *
    * The values are stored in the corresponding variables in scratch data.
    *
    * @param[in] particle_drag_cell Iterator pointing to the current active cell

@@ -203,10 +203,11 @@ apply_heat_transfer_on_local_particles(const double temperature_one,
                                        double &particle_two_heat_transfer_rate);
 
 /**
- * @brief Apply the heat transfer to a local particle. This function is used for
- * local-ghost particle pairs or particle-wall pairs in contact.
- * The heat transfer is only applied to the local particle, thus particle one
- * should be the local particle here.
+ * @brief Apply the heat transfer to a local particle.
+ *
+ * This function is used for local-ghost particle pairs or particle-wall pairs
+ * in contact. The heat transfer is only applied to the local particle, thus
+ * particle one should be the local particle here.
  *
  * @param[in] temperature_one Temperature of particle one.
  * @param[in] temperature_two Temperature of particle two or of wall.
@@ -223,8 +224,9 @@ apply_heat_transfer_on_single_local_particle(
 
 /**
  * @brief Set the time of the temperature functions of the walls of the grid
- * with a temperature boundary condition. It does nothing if no wall has a
- * temperature boundary condition.
+ * with a temperature boundary condition.
+ *
+ * It does nothing if no wall has a temperature boundary condition.
  *
  * @param[in] boundary_conditions DEM boundary conditions, which hold the
  * temperature functions of the walls.

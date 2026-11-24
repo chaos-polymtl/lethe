@@ -13,8 +13,10 @@
 
 /**
  * @brief Finds a vector of pairs (particle_particle_candidates) which shows the
- * candidate particle-particle collision pairs. These collision pairs will be
- * used in the fine search to investigate if they are in contact or not.
+ * candidate particle-particle collision pairs.
+ *
+ * These collision pairs will be used in the fine search to investigate if they
+ * are in contact or not.
  *
  * @param[in] particle_handler The particle handler of particles in the broad
  * search
@@ -48,10 +50,11 @@ find_particle_particle_contact_pairs(
 
 /**
  * @brief Finds a vector of pairs (particle_particle_candidates) which shows the
- * candidate particle-particle collision pairs. These collision pairs will be
- * used in the fine search to investigate if they are in contact or not.
- * This version of the function is used when adaptive sparse contacts is
- * enabled.
+ * candidate particle-particle collision pairs.
+ *
+ * These collision pairs will be used in the fine search to investigate if they
+ * are in contact or not. This version of the function is used when adaptive
+ * sparse contacts is enabled.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
@@ -91,8 +94,10 @@ find_particle_particle_contact_pairs(
 
 /**
  * @brief Finds vectors of pairs (particle_particle_candidates) which contains the
- * candidate particle-particle collision pairs. These collision pairs will be
- * used in the fine search to investigate if they are in contact or not.
+ * candidate particle-particle collision pairs.
+ *
+ * These collision pairs will be used in the fine search to investigate if they
+ * are in contact or not.
  *
  * @param[in] particle_handler The particle handler of particles in the broad
  * search.
@@ -141,10 +146,11 @@ find_particle_particle_periodic_contact_pairs(
 
 /**
  * @brief Finds a vector of pairs (particle_particle_candidates) which contains the
- * candidate particle-particle collision pairs. These collision pairs will be
- * used in the fine search to investigate if they are in contact or not.
- * This version of the function is used when adaptive sparse contacts is
- * enabled.
+ * candidate particle-particle collision pairs.
+ *
+ * These collision pairs will be used in the fine search to investigate if they
+ * are in contact or not. This version of the function is used when adaptive
+ * sparse contacts is enabled.
  *
  * @param[in] particle_handler The particle handler of particles in the broad
  * search.

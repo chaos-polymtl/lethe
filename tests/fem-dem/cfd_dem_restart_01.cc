@@ -3,9 +3,11 @@
 
 /**
  * @brief This code tests that the state of the matrix-based unresolved CFD-DEM
- * solver is restored by a restart. The three families of fields that the
- * checkpoint of this solver carries are monitored: the fluid solution and its
- * BDF history, the void fraction and its BDF history, and the particles.
+ * solver is restored by a restart.
+ *
+ * The three families of fields that the checkpoint of this solver carries are
+ * monitored: the fluid solution and its BDF history, the void fraction and its
+ * BDF history, and the particles.
  *
  * The test:
  *   1. carries out three time steps,
@@ -116,9 +118,10 @@ public:
 private:
   /**
    * @brief Set up the solver on the triangulation that has already been
-   * created by the caller. This is the sequence of calls that
-   * CFDDEMSolver::solve() carries out between the reading of the mesh and the
-   * setting of the initial condition.
+   * created by the caller.
+   *
+   * This is the sequence of calls that CFDDEMSolver::solve() carries out
+   * between the reading of the mesh and the setting of the initial condition.
    */
   void
   setup();

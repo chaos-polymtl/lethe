@@ -8,6 +8,7 @@
 
 /**
  * @brief Insertion of particles using cells cut by a plane.
+ *
  * Particle insertion using cells cut by a plane. Locally owned cells that are
  * cut by the plane are flagged. From those flagged cells, we insert a particle
  * at their centroids if they are individually empty (contain no particle). This

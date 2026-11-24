@@ -4,6 +4,7 @@
 /**
  * @brief This code tests that the parsing of the simulation parameters rejects
  * a pressure scaling factor different from 1 when the density is not constant.
+ *
  * The isothermal compressible assemblers do not apply the pressure scaling
  * factor to the Jacobian, so this combination would produce a wrong Newton
  * correction. A pressure scaling factor with a constant density and a

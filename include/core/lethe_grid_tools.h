@@ -88,9 +88,10 @@ namespace LetheGridTools
 
   /**
    * @brief
-   * Return a vector of cells around a cell. The vector of cells includes all
-   * the cells that share a vertex with the initial cell, including the initial
-   * cell.
+   * Return a vector of cells around a cell.
+   *
+   * The vector of cells includes all the cells that share a vertex with the
+   * initial cell, including the initial cell.
    *
    * @param cell The initial cell. We want to know all the cells that share a vertex with this cell.
    * @param vertices_cell_map see vertices_cell_mapping function description.
@@ -105,8 +106,9 @@ namespace LetheGridTools
 
   /**
    * @brief
-   * Return a vector of cells around a flat cell in spacedim. A flat cell has a
-   * dim of spacedim-1.
+   * Return a vector of cells around a flat cell in spacedim.
+   *
+   * A flat cell has a dim of spacedim-1.
    *
    * @param cell The cell that describes the flat. We want to know all the cells that are cut by the flat.
    *
@@ -124,8 +126,9 @@ namespace LetheGridTools
 
   /**
    * @brief
-   * Return a vector of cells around an edge cell in spacedim. An edge cell as a
-   * dim of 1.
+   * Return a vector of cells around an edge cell in spacedim.
+   *
+   * An edge cell as a dim of 1.
    *
    * @param point_1 The first point that describes the edge
    *
@@ -335,13 +338,14 @@ namespace LetheGridTools
   /**
    * @brief Finds the contact point between a triangle (defined using three
    * vertices) and a particle center, the normal contact vector and the contact
-   * type. The particle center is first compared to the plane formed by the
-   * triangle. If the particle is farther from the plane than the defined
-   * cutoff distance, the function returns right away with a
-   * "pass_distance_check = false". Otherwise, the full contact point
-   * calculation is taken from  Geometric Tools for
-   * Computer Graphics, Eberly 2003 Chapter 10.3.2 - Point to triangle.
-   * The entire reference is available at:
+   * type.
+   *
+   * The particle center is first compared to the plane formed by the triangle.
+   * If the particle is farther from the plane than the defined cutoff distance,
+   * the function returns right away with a "pass_distance_check = false".
+   * Otherwise, the full contact point calculation is taken from  Geometric
+   * Tools for Computer Graphics, Eberly 2003 Chapter 10.3.2 - Point to
+   * triangle. The entire reference is available at:
    * https://www.sciencedirect.com/science/article/pii/B9781558605947500138
    * A full implementation of the  above reference is also available here:
    * https://www.geometrictools.com/Documentation/DistancePoint3Triangle3.pdf
@@ -376,9 +380,11 @@ namespace LetheGridTools
 
   /**
    * @brief Calculates the distance between points and a triangle (defined using
-   * three vertices). The full calculation is taken from  Geometric Tools for
-   * Computer Graphics, Eberly 2003 Chapter 10.3.2 - Point to triangle.
-   * The entire reference is available at:
+   * three vertices).
+   *
+   * The full calculation is taken from  Geometric Tools for Computer Graphics,
+   * Eberly 2003 Chapter 10.3.2 - Point to triangle. The entire reference is
+   * available at:
    * https://www.sciencedirect.com/science/article/pii/B9781558605947500138
    * A full implementation of the  above reference is also available here:
    * https://www.geometrictools.com/Documentation/DistancePoint3Triangle3.pdf
@@ -398,8 +404,9 @@ namespace LetheGridTools
 
 
   /**
-   * @brief Calculates the intersection points between a line and a sphere. The
-   * full calculation is taken from  Geometric Tools for Computer Graphics,
+   * @brief Calculates the intersection points between a line and a sphere.
+   *
+   * The full calculation is taken from  Geometric Tools for Computer Graphics,
    * Eberly 2003 Chapter 11.3.2 - LINEAR COMPONENTS AND A SPHERE. The entire
    * reference is available at:
    * https://www.sciencedirect.com/science/article/pii/B978155860594750014X
@@ -422,9 +429,11 @@ namespace LetheGridTools
 
   /**
    * @brief Calculate the minimum distance between a point and a line (defined using
-   * its orign and direction). The full calculation is taken from
-   * Geometric Tools for Computer Graphics, Eberly 2003 Chapter 10.2 - Point
-   * to linear component. The entire reference is available at:
+   * its orign and direction).
+   *
+   * The full calculation is taken from Geometric Tools for Computer Graphics,
+   * Eberly 2003 Chapter 10.2 - Point to linear component. The entire reference
+   * is available at:
    * https://www.sciencedirect.com/science/article/pii/B9781558605947500138
    * A full implementation of the  above reference is also available here:
    * https://www.geometrictools.com/Documentation/DistancePointLine.pdf
@@ -460,7 +469,9 @@ namespace LetheGridTools
   /**
    * @brief
    * A functor that provides a unique and uniformly distributed hash for a
-   * a cell. Used to store cells in hash sets.
+   * a cell.
+   *
+   * Used to store cells in hash sets.
    */
   template <int dim>
   struct hash_cell
@@ -535,6 +546,7 @@ namespace LetheGridTools
   /**
    * @brief
    * A functor that provides a way to check if two cells are the same cell.
+   *
    * Used to store cells in hash sets.
    */
   template <int dim>
@@ -568,9 +580,10 @@ namespace LetheGridTools
 
 
   /**
-   * @brief Return a vector of cells around a cell. This vector includes
-   * all the cells that share a vertex with the initial cell, including the
-   * initial cell.
+   * @brief Return a vector of cells around a cell.
+   *
+   * This vector includes all the cells that share a vertex with the initial
+   * cell, including the initial cell.
    *
    * @param cell The initial cell. We want to know all the cells that share a
    * vertex with this cell.

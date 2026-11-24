@@ -23,7 +23,11 @@
 using namespace dealii;
 
 /**
- * @brief Data structure to store time-stepping data in the matrix-free operator. This is a very small structure that is used to simplify the operator process instead of relying on function calls to the SimulationControl object. It should not be used outside of the operator.
+ * @brief Data structure to store time-stepping data in the matrix-free operator.
+ *
+ * This is a very small structure that is used to simplify the operator process
+ * instead of relying on function calls to the SimulationControl object. It
+ * should not be used outside of the operator.
  *
  */
 struct TimeSteppingData
@@ -269,18 +273,21 @@ public:
 
   /**
    * @brief Compute a per-cell-batch mask that suppresses contributions from
-   * solid cells (material_id > 0). Each lane of @p solid_cell_mask is set to
-   * 1.0 for fluid cells and 0.0 for solid cells, mirroring the matrix-based
-   * behavior where solid cells are skipped during assembly.
+   * solid cells (material_id > 0).
+   *
+   * Each lane of @p solid_cell_mask is set to 1.0 for fluid cells and 0.0 for
+   * solid cells, mirroring the matrix-based behavior where solid cells are
+   * skipped during assembly.
    */
   void
   compute_solid_cell_mask();
 
   /**
-   * @brief Precompute forcing term at the quadrature points. This is called
-   * when the operator is initialized and must be called again whenever the
-   * time of the forcing function changes, since the forcing function is
-   * otherwise only evaluated at the time at which the operator was
+   * @brief Precompute forcing term at the quadrature points.
+   *
+   * This is called when the operator is initialized and must be called again
+   * whenever the time of the forcing function changes, since the forcing
+   * function is otherwise only evaluated at the time at which the operator was
    * initialized.
    */
   virtual void
@@ -456,8 +463,9 @@ public:
 
   /**
    * @brief Store the values of the vector containing the ALE velocity to use
-   * them in the Jacobian and residual cell integrals. This function is called
-   * when the mortar feature is enabled.
+   * them in the Jacobian and residual cell integrals.
+   *
+   * This function is called when the mortar feature is enabled.
    *
    * @param[in] mapping Describes the transformations from unit to real cell.
    * @param[in] center_of_rotation Center of rotation of the rotor domain.
@@ -491,9 +499,11 @@ public:
 
   /**
    * @brief Mortar coupling manager, operator, and evaluator used in the matrix-free
-   * solver. The matrix-based solver uses the shared pointers created in the NS
-   * base. Because we have a different system_operator here, we need to create
-   * new pointers.
+   * solver.
+   *
+   * The matrix-based solver uses the shared pointers created in the NS base.
+   * Because we have a different system_operator here, we need to create new
+   * pointers.
    */
   std::shared_ptr<MortarManagerBase<dim>>        mortar_manager_mf;
   std::shared_ptr<CouplingOperator<dim, double>> mortar_coupling_operator_mf;
@@ -503,8 +513,9 @@ public:
 protected:
   /**
    * @brief Interface to function that performs a cell integral in a cell batch
-   * without gathering and scattering the values. Should be overriden by derived
-   * classes.
+   * without gathering and scattering the values.
+   *
+   * Should be overriden by derived classes.
    *
    * @param[in] integrator FEEvaluation object that allows to evaluate functions
    * at quadrature points and perform cell integrations.
@@ -582,8 +593,9 @@ protected:
 
   /**
    * @brief Interface to function in charge of computing the residual using a cell
-   * integral in a cell batch with gathering and scattering values. Should be
-   * overriden by derived classes.
+   * integral in a cell batch with gathering and scattering values.
+   *
+   * Should be overriden by derived classes.
    *
    * @param[in] matrix_free Object that contains all data.
    * @param[in,out] dst Global vector where the final result is added.
@@ -665,9 +677,11 @@ protected:
 
   /**
    * @brief Per-cell-batch mask used to suppress contributions from solid
-   * cells (material_id > 0) inside the cell integrals. Each lane is 1.0 for
-   * fluid cells and 0.0 for solid cells. Mirrors the matrix-based behavior
-   * where solid cells are skipped during assembly. Only filled when
+   * cells (material_id > 0) inside the cell integrals.
+   *
+   * Each lane is 1.0 for fluid cells and 0.0 for solid cells. Mirrors the
+   * matrix-based behavior where solid cells are skipped during assembly. Only
+   * filled when
    * @p has_solids is true.
    *
    */
@@ -675,8 +689,10 @@ protected:
 
   /**
    * @brief Flag indicating whether the simulation contains any solid region
-   * (material_id > 0). When false, the solid-cell masking is skipped
-   * entirely so the no-solid case has zero overhead in the inner loop.
+   * (material_id > 0).
+   *
+   * When false, the solid-cell masking is skipped entirely so the no-solid case
+   * has zero overhead in the inner loop.
    *
    */
   bool has_solids = false;
@@ -740,12 +756,13 @@ protected:
   std::shared_ptr<PhysicalPropertiesManager> properties_manager;
 
   /**
-   * @brief  Boundary conditions object to impose the correct boundary conditions. This object
-   * is only used to impose boundary conditions that appear in the weak form as
-   * face terms (Weak Dirichlet boundary conditions and, eventually, outlets).
-   * However, the entire boundary_conditions object is stored instead of trying
-   * to isolate which parameters are used since many of them are used in the
-   * initialization of the boundary conditions.
+   * @brief  Boundary conditions object to impose the correct boundary conditions.
+   *
+   * This object is only used to impose boundary conditions that appear in the
+   * weak form as face terms (Weak Dirichlet boundary conditions and,
+   * eventually, outlets). However, the entire boundary_conditions object is
+   * stored instead of trying to isolate which parameters are used since many of
+   * them are used in the initialization of the boundary conditions.
    *
    */
   BoundaryConditions::FluidDynamicsBoundaryConditions<dim> boundary_conditions;
@@ -927,8 +944,10 @@ protected:
 
   /**
    * @brief Table with correct alignment for vectorization to store the values
-   * of the velocity within the advective term. If ALE is enabled, this term is
-   * given by u - u_ALE. Otherwise, it returns the regular velocity tensor.
+   * of the velocity within the advective term.
+   *
+   * If ALE is enabled, this term is given by u - u_ALE. Otherwise, it returns
+   * the regular velocity tensor.
    *
    */
   Table<2, Tensor<1, dim + 1, VectorizedArray<number>>>

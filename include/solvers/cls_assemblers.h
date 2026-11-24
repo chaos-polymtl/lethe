@@ -104,8 +104,9 @@ public:
 
 /**
  * @brief Class that assembles the transient time arising from BDF time
- * integration for the CLS equation. For example, if a BDF1 scheme is
- * chosen, the following is assembled
+ * integration for the CLS equation.
+ *
+ * For example, if a BDF1 scheme is chosen, the following is assembled
  * \f$\frac{\mathbf{T}^{t+\Delta t}-\mathbf{T}^{t}}{\Delta t}\f$
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -245,9 +246,10 @@ public:
 
 /**
  * @brief Assembles the symmetric interior penalty Galerkin (SIPG) method (or
- * Nitsche's method) for internal faces. This assembler is only required
- * when solving the CLS equation using a discontinuous Galerkin
- * discretization.
+ * Nitsche's method) for internal faces.
+ *
+ * This assembler is only required when solving the CLS equation using a
+ * discontinuous Galerkin discretization.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *

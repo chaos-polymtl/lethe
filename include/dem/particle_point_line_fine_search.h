@@ -10,9 +10,11 @@ using namespace dealii;
 
 /**
  * @brief Iterate over a map of pairs (particle_point_contact_candidates)
- * to see if the particle-point pairs are in contact or not. If they are in
- * contact, the normal overlap, normal vector of contact and contact normal
- * relative velocity are stored in a map which is the output of this function.
+ * to see if the particle-point pairs are in contact or not.
+ *
+ * If they are in contact, the normal overlap, normal vector of contact and
+ * contact normal relative velocity are stored in a map which is the output of
+ * this function.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
@@ -35,9 +37,11 @@ particle_point_fine_search(
 
 /**
  * @brief Iterate over a map of tuples (particle_line_contact_candidates) to
- * see if the particle-line pairs are in contact or not. If they are in
- * contact, the normal overlap, normal vector of contact and contact normal
- * relative velocity are stored in a map which is the output of this function.
+ * see if the particle-line pairs are in contact or not.
+ *
+ * If they are in contact, the normal overlap, normal vector of contact and
+ * contact normal relative velocity are stored in a map which is the output of
+ * this function.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.

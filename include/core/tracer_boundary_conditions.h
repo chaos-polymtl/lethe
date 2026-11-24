@@ -38,6 +38,7 @@ namespace BoundaryConditions
 
   /**
    * @brief This class manages the boundary conditions for Tracer solver
+   *
    * It introduces the boundary functions and declares the boundary conditions
    * coherently.
    */

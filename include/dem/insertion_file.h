@@ -12,6 +12,7 @@ class InsertionFile : public Insertion<dim, PropertiesIndex>
 public:
   /**
    * @brief The InsertionFile class inserts particles using data stored in a file.
+   *
    * This allows the insertion of any number of particles at a well-controlled
    * location with any diameter value, translation, angular velocity and
    * temperature.
@@ -29,6 +30,7 @@ public:
 
   /**
    * @brief The InsertionFile class inserts particles using data stored in a file.
+   *
    * This allows the insertion of any number of particles at a well-controlled
    * location with any diameter value, translation, angular velocity and
    * temperature.
@@ -47,9 +49,10 @@ public:
 
   /**
    * @brief Carries out assigning the properties of inserted particles specifically
-   * for the file insertion method. In this method, the initial translation
-   * and angular velocities, the temperature and the diameter of each particles
-   * is set.
+   * for the file insertion method.
+   *
+   * In this method, the initial translation and angular velocities, the
+   * temperature and the diameter of each particles is set.
    *
    * @param dem_parameters DEM parameters declared in the .prm file
    *

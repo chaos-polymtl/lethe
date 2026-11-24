@@ -81,9 +81,10 @@ public:
 
   /**
    * @brief Return the periodic offset distance for a specific pb0 boundary ID.
+   *
    * All pairs of cells on that pair of periodic boundaries are assumed to have
-   * the same offset. If no periodic offset has been identified for the
-   * boundary id, a zero tensor is inserted as a default value.
+   * the same offset. If no periodic offset has been identified for the boundary
+   * id, a zero tensor is inserted as a default value.
    *
    * @param[in] boundary_id ID of the boundary to query.
    *
@@ -179,28 +180,33 @@ private:
   bool periodic_boundaries_enabled;
 
   /**
-   * @brief Periodic boundary pairs of the simulation. Each entry carries the
-   * neighbor boundary id of the pair and the direction of periodicity, which
-   * is normal to the periodic boundaries. Keys of this map are
-   * the principal periodic boundary ids (periodic id 0).
+   * @brief Periodic boundary pairs of the simulation.
+   *
+   * Each entry carries the neighbor boundary id of the pair and the direction
+   * of periodicity, which is normal to the periodic boundaries. Keys of this
+   * map are the principal periodic boundary ids (periodic id 0).
    */
   Parameters::PeriodicBoundaries periodic_boundaries;
 
   /**
    * @brief Map storing offset distance between periodic boundaries, keyed by
-   * the boundary ID (pb0). It is calculated from the first pair of cells on
-   * periodic boundaries, so all pairs of cells on a given peridodic boundary
-   * are assumed to have the same offset.
+   * the boundary ID (pb0).
+   *
+   * It is calculated from the first pair of cells on periodic boundaries, so
+   * all pairs of cells on a given peridodic boundary are assumed to have the
+   * same offset.
    */
   std::unordered_map<types::boundary_id, Tensor<1, dim>> periodic_offsets;
 
   /**
    * @brief Signed periodic distance associated with each periodic boundary
-   * pairs. The component d of this array returns the distance, in absolute
-   * value, between the two boundaries facing in that d direction (x,y,z). If
-   * the associated d direction is not periodic, the array returns a 0. This
-   * array is used by the particle-particle fine search to find the nearest
-   * periodic image of a particle.
+   * pairs.
+   *
+   * The component d of this array returns the distance, in absolute value,
+   * between the two boundaries facing in that d direction (x,y,z). If the
+   * associated d direction is not periodic, the array returns a 0. This array
+   * is used by the particle-particle fine search to find the nearest periodic
+   * image of a particle.
    */
   std::array<double, dim> periodic_offset_per_direction{};
 };

@@ -10,6 +10,7 @@ using namespace dealii;
 
 /**
  * @brief The PVDHandler class manages the storage of the information required to write pvd file.
+ *
  * It is particularly necessary for simulations which must be restarted from
  * checkpoint since it manages the continuity of the pvd output.
  */

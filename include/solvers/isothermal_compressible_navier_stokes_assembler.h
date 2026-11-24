@@ -57,8 +57,9 @@ public:
 
 /**
  * @brief Class that assembles the transient time arising from BDF time
- * integration for the isothermal compressible Navier Stokes equations. For
- * example, if a BDF1 scheme is chosen, the following is assembled
+ * integration for the isothermal compressible Navier Stokes equations.
+ *
+ * For example, if a BDF1 scheme is chosen, the following is assembled
  * \f$\frac{(\rho \mathbf{u})^{t+\Delta t}-(\rho \mathbf{u})^{t}}{\Delta t} +
  * \frac{(\psi \mathbf{p})^{t+\Delta t}-(\psi \mathbf{p})^{t}}{\Delta t} \f$
  *

@@ -67,8 +67,9 @@ namespace Parameters
 
   /**
    * @brief Class to account for different fluid indicators.
-   * This is used for multiphase simulations in PostProcessing, in
-   * CLS (see parameter_multiphysics.h), and in VelocitySource (phase change
+   *
+   * This is used for multiphase simulations in PostProcessing, in CLS (see
+   * parameter_multiphysics.h), and in VelocitySource (phase change
    * Carman-Kozeny permeability model).
    */
   enum class FluidIndicator : std::uint8_t
@@ -254,10 +255,11 @@ namespace Parameters
 
   /**
    * @brief Phase change model for melting/freezing liquids
-   * The model assumes that the phase change occurs between
-   * a solidus and liquidus temperature. This defines a solidification
-   * interval which is used to smooth the non-linearity of the melting problem
-   * or to fit the real thermodynamics of the melting process.
+   *
+   * The model assumes that the phase change occurs between a solidus and
+   * liquidus temperature. This defines a solidification interval which is used
+   * to smooth the non-linearity of the melting problem or to fit the real
+   * thermodynamics of the melting process.
    *
    */
   struct PhaseChange
@@ -587,6 +589,7 @@ namespace Parameters
 
   /**
    * @brief Material - Class that defines the physical property of a material.
+   *
    * Generally a material will be a fluid, but for conjugated heat transfer,
    * this may also be a solid.
    */
@@ -830,10 +833,11 @@ namespace Parameters
 
   /**
    * @brief PhysicalProperties - Define the possible physical properties.
+   *
    * All continuum equations share the same physical properties object but only
-   * take the subset of properties they require
-   * Defined as a class with public attributes in order to use a non-static
-   * declare_parameters methods (useful for multiple fluid simulations).
+   * take the subset of properties they require Defined as a class with public
+   * attributes in order to use a non-static declare_parameters methods (useful
+   * for multiple fluid simulations).
    */
   class PhysicalProperties
   {
@@ -1036,9 +1040,9 @@ namespace Parameters
 
   /**
    * @brief Timer - Defines the parameters that control the timing of the simulation.
+   *
    * Lethe supports advanced timing features which supports the monitoring of
-   * specific subsections of the software to evaluate the relative
-   * workload.
+   * specific subsections of the software to evaluate the relative workload.
    */
   struct Timer
   {
@@ -1280,10 +1284,11 @@ namespace Parameters
 
   /**
    * @brief Postprocessing - Defines the parameters
-   * for the post-processing. In Lethe, post-processing
-   * implies the calculation of quantities derived from the principal
-   * variables. For example, the integral kinetic energy or the integral
-   * enstrophy.
+   * for the post-processing.
+   *
+   * In Lethe, post-processing implies the calculation of quantities derived
+   * from the principal variables. For example, the integral kinetic energy or
+   * the integral enstrophy.
    *
    * @tparam dim Denotes the number of spatial dimensions.
    */
@@ -1632,8 +1637,9 @@ namespace Parameters
 
   /**
    * @brief FEM - The finite element section
-   * controls the properties of the finite element method. This section
-   * controls the interpolation degree of polynomial integration
+   * controls the properties of the finite element method.
+   *
+   * This section controls the interpolation degree of polynomial integration
    * and the number of quadrature points within the cells.
    */
   struct FEM
@@ -2108,8 +2114,9 @@ namespace Parameters
 
   /**
    * @brief MeshAdaption - Parameters that control dynamic mesh adaptation.
-   * Dynamic mesh adaptation in Lethe is very flexible and can be both local
-   * and global.
+   *
+   * Dynamic mesh adaptation in Lethe is very flexible and can be both local and
+   * global.
    */
   struct MeshAdaptation
   {
@@ -2225,7 +2232,9 @@ namespace Parameters
   /**
    * @brief Testing - Some solvers have a specific testing
    * mode that can be enabled to output more variables to the
-   * terminal. This is enabled using the Testing parameters.
+   * terminal.
+   *
+   * This is enabled using the Testing parameters.
    */
   struct Testing
   {
@@ -2305,10 +2314,10 @@ namespace Parameters
   /**
    * @brief VelocitySource - Adds velocity-dependent
    * source term to the Navier-Stokes equations with
-   * the appropriate jacobian matrix. Currently only
-   * a change to a rotating frame is supported, but additional
-   * terms such as a Darcy force or similar could be easily
-   * added.
+   * the appropriate jacobian matrix.
+   *
+   * Currently only a change to a rotating frame is supported, but additional
+   * terms such as a Darcy force or similar could be easily added.
    */
 
   struct VelocitySource

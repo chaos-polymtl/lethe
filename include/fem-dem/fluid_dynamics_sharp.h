@@ -108,6 +108,7 @@ private:
 
   /**
    * @brief sets up the vector of assembler functions
+   *
    * This function is modified compared to the GLS function to take into account
    * the cells that are cut or inside a particle. Refer to 2 different assembler
    * depending on what type of equations is assembled inside the particles.
@@ -118,6 +119,7 @@ private:
 
   /**
    * @brief Copy local cell information to global matrix
+   *
    * This function is modified compared to the GLS function to take into account
    * the cells that are cut or inside a particle
    */
@@ -128,6 +130,7 @@ private:
 
   /**
    * @brief Copy local cell rhs information to global rhs
+   *
    * This function is modified compared to the GLS function to take into account
    * the cells that are cut or inside a particle
    */
@@ -197,6 +200,7 @@ private:
   /**
    * @brief
    * Map the vertex index to the cell that includes that vertex.
+   *
    * This map is used to find all the cell close to a specific vertex.
    */
   void
@@ -205,6 +209,7 @@ private:
   /**
    * @brief
    * Defines the particle structure and value based on the parameter file.
+   *
    * This structure gives access to the position, velocity, force and other
    * proprieties of each IB particle. All the variables defined for each of the
    * particle are described in the class: IBparticle. see:
@@ -224,9 +229,11 @@ private:
   /**
    * @brief
    * Modify the system matrix to impose IB condition using the sharp_edge
-   * approach. The detail of this approach are presented in : L. Barbeau, S.
-   * Étienne, C. Béguin & B. Blais, «Development of a high-order continuous
-   * Galerkin sharp-interface immersed boundary method and its application to
+   * approach.
+   *
+   * The detail of this approach are presented in : L. Barbeau, S. Étienne, C.
+   * Béguin & B. Blais, «Development of a high-order continuous Galerkin
+   * sharp-interface immersed boundary method and its application to
    * incompressible flow problems,» Computers & Fluids, 2020, in press, ref.
    * CAF-D-20-00773
    */
@@ -251,10 +258,11 @@ private:
 
   /**
    * @brief Apply the prescribed motion of a particle whose dynamics is not
-   * integrated, at the end of the current time step. The motion is given by
-   * the functions of the particle subsection or, if the particles are loaded
-   * from a file, by the constant velocity and angular velocity of the
-   * particle.
+   * integrated, at the end of the current time step.
+   *
+   * The motion is given by the functions of the particle subsection or, if the
+   * particles are loaded from a file, by the constant velocity and angular
+   * velocity of the particle.
    *
    * @param[in,out] particle Particle whose position, orientation, velocity and
    * angular velocity are updated.
@@ -271,6 +279,7 @@ private:
   /**
    * @brief
    * Store the solution of the particles dynamics parameters for integration.
+   *
    * Defines the table to store the history of each of the particles.
    */
   void
@@ -337,13 +346,15 @@ private:
   /**
    * @brief
    * Evaluate the L2 error on the computational domain if an analytical solution
-   * is given. This function is slightly different from its standard GLS
-   * counterpart as the cells that are cut by an immersed boundary should not be
-   * taken into account in the error evaluation. See "computation domain"
-   * definition in: L. Barbeau, S. Étienne, C. Béguin & B. Blais, «Development
-   * of a high-order continuous Galerkin sharp-interface immersed boundary
-   * method and its application to incompressible flow problems,» Computers &
-   * Fluids, 2020, in press, ref. CAF-D-20-0077
+   * is given.
+   *
+   * This function is slightly different from its standard GLS counterpart as
+   * the cells that are cut by an immersed boundary should not be taken into
+   * account in the error evaluation. See "computation domain" definition in: L.
+   * Barbeau, S. Étienne, C. Béguin & B. Blais, «Development of a high-order
+   * continuous Galerkin sharp-interface immersed boundary method and its
+   * application to incompressible flow problems,» Computers & Fluids, 2020, in
+   * press, ref. CAF-D-20-0077
    */
   std::pair<double, double>
   calculate_L2_error_particles();
@@ -369,12 +380,13 @@ private:
   /**
    * @brief
    * Adapt the mesh around each immersed-boundary particle.
+   *
    * The refinement zone is defined by a ring in 2D and a shell in 3D. The
    * outside and inside radius of this ring\shell are defined relative to the
-   * particle radius by the immersed-boundary parameters
-   * "refine mesh inside radius factor" and
-   * "refine mesh outside radius factor". When enabled, distance-based
-   * coarsening is also applied outside the corresponding coarsening threshold.
+   * particle radius by the immersed-boundary parameters "refine mesh inside
+   * radius factor" and "refine mesh outside radius factor". When enabled,
+   * distance-based coarsening is also applied outside the corresponding
+   * coarsening threshold.
    * @param initial_refinement A bool that indicates if this is the initial
    * refinement cycle.
    */
@@ -384,9 +396,11 @@ private:
 
   /**
    * @brief
-   *This function checks if all particles are spheres. If one of them is not,
-   *the code will use the regular generate_cut_cells function. If all particles
-   *are spheres, it uses the optimized_generate_cut_cells.
+   *This function checks if all particles are spheres.
+   *
+   * If one of them is not, the code will use the regular generate_cut_cells
+   * function. If all particles are spheres, it uses the
+   * optimized_generate_cut_cells.
    */
   void
   check_whether_all_particles_are_sphere();
@@ -401,6 +415,7 @@ private:
   /**
    * @brief
    * This function is only applied if all particles are spheres.
+   *
    * It creates two maps (cut_cells_map and cells_inside_map) to access the
    * cells cut by particles and inside the particles, respectively. The map keys
    * are the particle's IDs. The algorithm was optimized to reduce the cost of
@@ -422,8 +437,10 @@ private:
   /**
    * @brief
    * Return a bool to define if a cell is cut by an IB particle and the local
-   * DOFs of the cell for later us. If the cell is cut, the function will return
-   * the id of the particle that cut it, else it returns 0.
+   * DOFs of the cell for later us.
+   *
+   * If the cell is cut, the function will return the id of the particle that
+   * cut it, else it returns 0.
    *
    * @param cell , the cell that we verify whether it is cut or not.
    *
@@ -440,6 +457,7 @@ private:
   /**
    * @brief
    * Return a bool to define if a cell is cut by an IB.
+   *
    * This function is built to handle special cases where the level set is
    * always positive.
    *
@@ -459,8 +477,10 @@ private:
   /**
    * @brief
    * Return a bool to define if a cell is contains inside an IB particle and the
-   * local DOFs of the cell for later us. If the cell is cut, the function will
-   * return the id of the particle, else it returns 0.
+   * local DOFs of the cell for later us.
+   *
+   * If the cell is cut, the function will return the id of the particle, else
+   * it returns 0.
    *
    * @param cell , the cell that we verify whether it is cut or not.
    *
@@ -478,6 +498,7 @@ private:
 
   /**
    * @brief Write a gls_sharp simulation checkpointing to allow for gls_sharp simulation restart
+   *
    * This function stores all the previous' particles states in one file. Each
    * row corresponds to one particle state. The file is structured as follows:
    *
@@ -502,15 +523,18 @@ private:
   write_checkpoint() override;
   /*
    * @brief Read a gls_sharp simulation checkpoint and initiate simulation restart.
+   *
    * See the description of the function write_checkpoint for more details about
-   * the file structure.
-   * */
+   * the file structure. */
   virtual void
   read_checkpoint() override;
 
 
   /*
-   * @brief Read file to load particles. The file must contain the following information for each particle (the header must be defined accordingly):
+   * @brief Read file to load particles.
+   *
+   * The file must contain the following information for each particle (the
+   * header must be defined accordingly):
    * type shape_argument_0 shape_argument_1 shape_argument_2 p_x p_y p_z v_x v_y
    * v_z omega_x omega_y omega_z orientation_x orientation_y orientation_z
    * density inertia pressure_x pressure_y pressure_z youngs_modulus

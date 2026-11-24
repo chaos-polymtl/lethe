@@ -210,10 +210,11 @@ public:
 
 /**
  * @brief Class that assembles the viscous dissipation for the heat transfer
- * solver, for the specific case of CLS simulations. The only difference
- * compared to the regular one is that the viscous dissipation can be applied in
- * one of the fluids rather than both, through the viscous_dissipative_fluid
- * parameter.
+ * solver, for the specific case of CLS simulations.
+ *
+ * The only difference compared to the regular one is that the viscous
+ * dissipation can be applied in one of the fluids rather than both, through the
+ * viscous_dissipative_fluid parameter.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -258,11 +259,12 @@ protected:
 /**
  * @brief Class that assembles the Discontinuity-Capturing Directional
  * Dissipation stabilization term for the heat transfer
- * solver. For more information see Tezduyar, T. E. (2003). Computation of
- * moving boundaries and interfaces and stabilization parameters. International
- * Journal for Numerical Methods in Fluids, 43(5), 555-575. The implementation
- * is based on equations (70) and (79), which are adapted for the heat transfer
  * solver.
+ *
+ * For more information see Tezduyar, T. E. (2003). Computation of moving
+ * boundaries and interfaces and stabilization parameters. International Journal
+ * for Numerical Methods in Fluids, 43(5), 555-575. The implementation is based
+ * on equations (70) and (79), which are adapted for the heat transfer solver.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -301,8 +303,10 @@ public:
 
 /**
  * @brief Class that assembles the laser heating as a volumetric source for
- * the heat transfer solver. Exponentially decaying model is used to simulate
- * the laser heat source: "Liu, S., Zhu, H., Peng, G., Yin, J. and Zeng, X.,
+ * the heat transfer solver.
+ *
+ * Exponentially decaying model is used to simulate the laser heat source: "Liu,
+ * S., Zhu, H., Peng, G., Yin, J. and Zeng, X.,
  * 2018. Microstructure prediction of selective laser melting AlSi10Mg
  * using finite element analysis. Materials & Design, 142, pp.319-328."
  *
@@ -353,8 +357,10 @@ protected:
 
 /**
  * @brief Class that assembles the laser heating as a surface flux for the
- * heat transfer solver when CLS is enabled. The laser heat flux is
- * applied at the CLS interface (where the phase gradient is non-null).
+ * heat transfer solver when CLS is enabled.
+ *
+ * The laser heat flux is applied at the CLS interface (where the phase gradient
+ * is non-null).
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -402,8 +408,10 @@ protected:
 
 /**
  * @brief Class that assembles the laser heating as a uniform surface flux for
- * the heat transfer solver when CLS is enabled. The laser heat flux is
- * applied at the CLS interface (where the phase gradient is non-null).
+ * the heat transfer solver when CLS is enabled.
+ *
+ * The laser heat flux is applied at the CLS interface (where the phase gradient
+ * is non-null).
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -451,11 +459,13 @@ protected:
 
 /**
  * @brief Class that assembles the laser heating as a volumetric source for
- * the heat transfer solver when CLS is enabled. Exponentially decaying model is
- * used to simulate the laser heat source: "Liu, S., Zhu, H., Peng, G.,
- * Yin, J. and Zeng, X., 2018. Microstructure prediction of selective
- * laser melting AlSi10Mg using finite element analysis. Materials &
- * Design, 142, pp.319-328." The laser heat source is only applied in the metal
+ * the heat transfer solver when CLS is enabled.
+ *
+ * Exponentially decaying model is used to simulate the laser heat source: "Liu,
+ * S., Zhu, H., Peng, G., Yin, J. and Zeng, X., 2018. Microstructure prediction
+ * of selective laser melting AlSi10Mg using finite element analysis. Materials
+ * & Design, 142, pp.319-328." The laser heat source is only applied in the
+ * metal
  * (when phase value is non-null) using the phase value alpha as a multiplying
  * factor on the laser heat source.
  *
@@ -506,12 +516,13 @@ protected:
 /**
  * @brief Class that assembles the radiation sink for the heat
  * transfer solver at the free surface (air/metal interface) when CLS and the
- * laser are active. The phase gradient of the CLS solver is used to transform
- * radiative boundary condition at free surface into a volumetric sink at the
- * air/metal interface: "Tao Yu, Jidong Zhao,Semi-coupled resolved CFD–DEM
- * simulation of powder-based selective laser melting for additive
- * manufacturing, Computer Methods in Applied Mechanics and Engineering, Volume
- * 377, 2021, 113707, ISSN 0045-7825,
+ * laser are active.
+ *
+ * The phase gradient of the CLS solver is used to transform radiative boundary
+ * condition at free surface into a volumetric sink at the air/metal interface:
+ * "Tao Yu, Jidong Zhao,Semi-coupled resolved CFD–DEM simulation of powder-based
+ * selective laser melting for additive manufacturing, Computer Methods in
+ * Applied Mechanics and Engineering, Volume 377, 2021, 113707, ISSN 0045-7825,
  * https://doi.org/10.1016/j.cma.2021.113707."
  *
  * @tparam dim An integer that denotes the number of spatial dimensions

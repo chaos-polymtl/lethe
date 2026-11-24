@@ -11,14 +11,15 @@ class InsertionList : public Insertion<dim, PropertiesIndex>
 {
 public:
   /**
-   * @brief Insert particles using a list of specific positions. This allows the
-   * insertion of a low number of particles at a well-controlled location, which
-   * is especially useful from a testing perspective. The code ensures that the
-   * number of positions provided in the x,y (and possibly z) direction is
-   * coherent. If more particles than the number of positions in the list are
-   * requested, the class will continue inserting particles at the insertion
-   * frequency using the list of positions. There is no mechanism in place that
-   * prevents the overlap of these new particles with previous ones.
+   * @brief Insert particles using a list of specific positions.
+   *
+   * This allows the insertion of a low number of particles at a well-controlled
+   * location, which is especially useful from a testing perspective. The code
+   * ensures that the number of positions provided in the x,y (and possibly z)
+   * direction is coherent. If more particles than the number of positions in
+   * the list are requested, the class will continue inserting particles at the
+   * insertion frequency using the list of positions. There is no mechanism in
+   * place that prevents the overlap of these new particles with previous ones.
    *
    * @param size_distribution_object_container Contains all distribution for each
    * particle type
@@ -33,14 +34,15 @@ public:
 
   /**
    * @brief The InsertionList class inserts particles using a list of specific
-   * position. This allows the insertion of any number of particles at a
-   * well-controlled location, which is especially useful from a testing
-   * perspective. The code ensures that the number of positions provided in the
-   * x,y (and possibly z) direction is coherent. If more particles than the
-   * number of positions in the list are requested, the class will continue
-   * inserting particles at the insertion frequency using the list of positions.
-   * There is no mechanism in place that prevents the overlap of these new
-   * particles with previous ones.
+   * position.
+   *
+   * This allows the insertion of any number of particles at a well-controlled
+   * location, which is especially useful from a testing perspective. The code
+   * ensures that the number of positions provided in the x,y (and possibly z)
+   * direction is coherent. If more particles than the number of positions in
+   * the list are requested, the class will continue inserting particles at the
+   * insertion frequency using the list of positions. There is no mechanism in
+   * place that prevents the overlap of these new particles with previous ones.
    *
    * @param particle_handler The particle handler of particles which are being
    * inserted
@@ -57,9 +59,10 @@ public:
 
   /**
    * @brief Carries out assigning the properties of inserted particles
-   * specifically for the list insertion method. In this method, the initial
-   * translation and angular velocities, the temperature and the diameter of
-   * each particle are set.
+   * specifically for the list insertion method.
+   *
+   * In this method, the initial translation and angular velocities, the
+   * temperature and the diameter of each particle are set.
    *
    * @param dem_parameters DEM parameters declared in the .prm file
    * @param inserted_this_step_this_proc Number of particles that are inserted

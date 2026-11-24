@@ -69,10 +69,12 @@ compute_effective_electromagnetic_properties(
 
 /**
  * @brief Check if at least one electromagnetic property of a material depends
- * on a field. If the material is an effective medium, the dependencies are
- * those of the effective medium models of its fluid-dispersed phase
- * interaction. Otherwise, they are those of the electric permittivity, electric
- * conductivity and magnetic permeability models of the material.
+ * on a field.
+ *
+ * If the material is an effective medium, the dependencies are those of the
+ * effective medium models of its fluid-dispersed phase interaction. Otherwise,
+ * they are those of the electric permittivity, electric conductivity and
+ * magnetic permeability models of the material.
  *
  * @param[in] physical_properties_manager The object that manages the
  * physical properties of the problem.
@@ -129,10 +131,11 @@ public:
   static constexpr unsigned int n_electromagnetic_fields = 4;
 
   /**
-   * @brief Constructor. Creates the FEValues and FEFaceValues objects of the
-   * interior trial, skeleton trial and test spaces and allocates the memory of
-   * the scratch. It does not do any evaluation, since this is done at the cell
-   * level.
+   * @brief Constructor.
+   *
+   * Creates the FEValues and FEFaceValues objects of the interior trial,
+   * skeleton trial and test spaces and allocates the memory of the scratch. It
+   * does not do any evaluation, since this is done at the cell level.
    *
    * @param[in] properties_manager Manager of the physical property models.
    *
@@ -161,22 +164,25 @@ public:
     const Mapping<dim>              &mapping);
 
   /**
-   * @brief Copy constructor. Same as the main constructor. It only uses the
-   * other scratch to build the FEValues objects, it does not copy the content
-   * of the other scratch since, by definition of the WorkStream mechanism, the
-   * content of the scratch is reset on a cell basis.
+   * @brief Copy constructor.
+   *
+   * Same as the main constructor. It only uses the other scratch to build the
+   * FEValues objects, it does not copy the content of the other scratch since,
+   * by definition of the WorkStream mechanism, the content of the scratch is
+   * reset on a cell basis.
    *
    * @param[in] sd The scratch data to be copied.
    */
   TimeHarmonicMaxwellScratchData(const TimeHarmonicMaxwellScratchData<dim> &sd);
 
   /**
-   * @brief Allocate the memory of all the members of the scratch. It builds the lists
-   * of the local dof index of each base function for each of the four
-   * fields of the three finite element spaces for the reference cell. It also
-   * builds the lists of the base functions of the test and skeleton trial
-   * spaces whose tangential trace does not vanish on each face of the
-   * reference cell.
+   * @brief Allocate the memory of all the members of the scratch.
+   *
+   * It builds the lists of the local dof index of each base function for each
+   * of the four fields of the three finite element spaces for the reference
+   * cell. It also builds the lists of the base functions of the test and
+   * skeleton trial spaces whose tangential trace does not vanish on each face
+   * of the reference cell.
    */
   void
   allocate() override;
@@ -259,9 +265,10 @@ public:
                        const Mapping<dim>        &mapping);
 
   /**
-   * @brief Reinitialize the content of the scratch for a cell. It evaluates
-   * the shape functions of the test and interior trial spaces at the
-   * quadrature points. The temperature values are set to zero and are only
+   * @brief Reinitialize the content of the scratch for a cell.
+   *
+   * It evaluates the shape functions of the test and interior trial spaces at
+   * the quadrature points. The temperature values are set to zero and are only
    * overwritten by reinit_temperature when the material of the cell depends on
    * the temperature. Likewise, the void fraction values are set to one (pure
    * fluid) and are only overwritten by reinit_void_fraction when the material
@@ -278,13 +285,15 @@ public:
 
   /**
    * @brief Reinitialize the content of the scratch for a face of the current
-   * cell. It evaluates the test functions and the tangential traces of the
-   * skeleton trial space at the face quadrature points. The face temperature
-   * values are set to zero and are only overwritten by reinit_face_temperature
-   * when the material of the cell depends on the temperature. Likewise, the
-   * face void fraction values are set to one (pure fluid) and are only
-   * overwritten by reinit_face_void_fraction when the material of the cell
-   * depends on the void fraction.
+   * cell.
+   *
+   * It evaluates the test functions and the tangential traces of the skeleton
+   * trial space at the face quadrature points. The face temperature values are
+   * set to zero and are only overwritten by reinit_face_temperature when the
+   * material of the cell depends on the temperature. Likewise, the face void
+   * fraction values are set to one (pure fluid) and are only overwritten by
+   * reinit_face_void_fraction when the material of the cell depends on the void
+   * fraction.
    *
    * @param[in] cell_skeleton The current cell, for the skeleton trial space
    * DoFHandler.

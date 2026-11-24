@@ -3,11 +3,13 @@
 
 /**
  * @brief This test checks that a transient simulation ends at the right moment
- * for both end control types. With the iteration end control, the simulation
- * must end after the prescribed number of transient iterations and the end time
- * must have no effect whatsoever, including on the value of the time step. With
- * the time end control, the simulation must end at the end time, which is also
- * the behavior obtained when no end control is specified.
+ * for both end control types.
+ *
+ * With the iteration end control, the simulation must end after the prescribed
+ * number of transient iterations and the end time must have no effect
+ * whatsoever, including on the value of the time step. With the time end
+ * control, the simulation must end at the end time, which is also the behavior
+ * obtained when no end control is specified.
  */
 
 // Lethe

@@ -3,12 +3,14 @@
 
 /**
  * @brief This code tests that the void fraction can be shared through the
- * multiphysics interface when the fluid dynamics formulation is VANS. A void
- * fraction field, its previous time steps, its DoFHandler and its mapping are
- * registered with PhysicsID::void_fraction, then read back only through the
- * getters of the interface and integrated over the unit square/cube. Since
- * the fields are linear, they are represented exactly by FE_Q(1) and their
- * integrals are known analytically. The test also checks that:
+ * multiphysics interface when the fluid dynamics formulation is VANS.
+ *
+ * A void fraction field, its previous time steps, its DoFHandler and its
+ * mapping are registered with PhysicsID::void_fraction, then read back only
+ * through the getters of the interface and integrated over the unit
+ * square/cube. Since the fields are linear, they are represented exactly by
+ * FE_Q(1) and their integrals are known analytically. The test also checks
+ * that:
  * - the interface shares the registered vector instead of copying it, so a
  *   new void fraction computed by the solver is seen by the other physics;
  * - the void fraction is refused by the block getters, since it is only

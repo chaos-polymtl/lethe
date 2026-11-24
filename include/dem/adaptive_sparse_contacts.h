@@ -205,15 +205,16 @@ public:
 
   /**
    * @brief Calculate or update the cell-averaged velocities and accelerations
-   * of the cells. This is used for the advection of particles during
-   * integration and the velocities and accelerations map is fully updated at
-   * least at each CFD time step since the first DEM iteration computes every
-   * contact. This map is also partially updated when cell is mobile in the
-   * Verlet integration (not implemented for other scheme).
-   * Since this step loops over all the particles of mobile cells and new values
-   * of velocities are computed, this helps to have a more accurate value of the
-   * average velocities and accelerations when applied to the particles in
-   * next DEM time steps.
+   * of the cells.
+   *
+   * This is used for the advection of particles during integration and the
+   * velocities and accelerations map is fully updated at least at each CFD time
+   * step since the first DEM iteration computes every contact. This map is also
+   * partially updated when cell is mobile in the Verlet integration (not
+   * implemented for other scheme). Since this step loops over all the particles
+   * of mobile cells and new values of velocities are computed, this helps to
+   * have a more accurate value of the average velocities and accelerations when
+   * applied to the particles in next DEM time steps.
    *
    * @param[in] particle_handler The particle handler that contains all the
    * particles.
@@ -268,8 +269,10 @@ public:
 
   /**
    * @brief Map the periodic nodes pairs of the triangulation using the
-   * constraints. It allows to compare the mobility status of the nodes with the
-   * status of the periodic node.
+   * constraints.
+   *
+   * It allows to compare the mobility status of the nodes with the status of
+   * the periodic node.
    *
    * Note: this might not be the efficient way to pair the periodic nodes.
    *
@@ -443,6 +446,7 @@ private:
 
   /**
    * @brief Vector of mobility status at nodes: [mobility status]
+   *
    * Used to check the value at node to determine the mobility status of the
    * cell, this type of vector is used to allow update values in parallel.
    */

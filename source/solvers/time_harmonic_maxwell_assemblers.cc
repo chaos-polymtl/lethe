@@ -227,7 +227,9 @@ namespace
 {
   /**
    * @brief Add a complex value to a 2x2 block of a local matrix of the real DPG
-   * system. Each shape function is a real base function multiplied by s = 1
+   * system.
+   *
+   * Each shape function is a real base function multiplied by s = 1
    * (real part) or by the imaginary unit (imaginary part). This gives the block
    * [[Re z, -Im z], [Im z, Re z]] for the (real, imaginary) rows of i and the
    * (real, imaginary) columns of j when multiplying shape functions.
@@ -264,8 +266,10 @@ namespace
 
   /**
    * @brief Add a real value to a 2x2 block of a local matrix of the real DPG
-   * system. This is a special case of the add_complex_block function to
-   * avoid the overhead of adding close to zero imaginary parts.
+   * system.
+   *
+   * This is a special case of the add_complex_block function to avoid the
+   * overhead of adding close to zero imaginary parts.
    *
    * @param[in,out] matrix Local matrix.
    *

@@ -28,6 +28,7 @@ namespace Parameters
 {
   /**
    * @brief Different interface reinitialization method types:
+   *
    *  - none
    *  - projection_based_sharpening: projection-based interface sharpening
    *  - pde_based: PDE-based reinitialization
@@ -43,6 +44,7 @@ namespace Parameters
 
   /**
    * @brief Different projection-based interface sharpening types:
+   *
    *  - constant: the sharpening threshold is the same throughout the
    * simulation,
    *  - adaptive: the sharpening threshold is determined by binary search, to
@@ -56,6 +58,7 @@ namespace Parameters
 
   /**
    * @brief Different transformation function types for the signed distance:
+   *
    *  - tanh: hyperbolic tangent
    *  - piecewise_polynomial: 4th degree piecewise polynomial. The latter takes
    *    the following form:
@@ -79,6 +82,7 @@ namespace Parameters
 
   /**
    * @brief Different phase indicator filtering types:
+   *
    * - none: no filter wil be applied on the calculated phase indicator
    * - tanh: the tanh filter function will be applied to the phase indicator,
    * a \f$\beta\f$ parameter influencing the interface definition must be
@@ -111,6 +115,7 @@ namespace Parameters
 
   /**
    * @brief Types of waveguide port modes:
+   *
    * - Transverse Electric (TE): the electric field is transverse to the
    * direction of propagation.
    * - Transverse Magnetic (TM): the magnetic field is transverse to the
@@ -125,7 +130,10 @@ namespace Parameters
   };
 
   /**
-   * @brief Type of electromagnetic scaling to apply to the solution of the time-harmonic Maxwell solver after solving the linear system. This is relevant when the user wants to recover the physical solution in dimensional units from  the dimensionless solution.
+   * @brief Type of electromagnetic scaling to apply to the solution of the time-harmonic Maxwell solver after solving the linear system.
+   *
+   * This is relevant when the user wants to recover the physical solution in
+   * dimensional units from  the dimensionless solution.
    * - none: no scaling will be applied to the solution after solving the linear
    * system, so the solution will be in dimensionless units.
    * - electric_field: the solution will be scaled by the electric scaling
@@ -151,6 +159,7 @@ namespace Parameters
 
   /**
    * @brief Parameters for the time coupling strategy of the time-harmonic Maxwell solver with the other physics solvers.
+   *
    * - none: the time-harmonic Maxwell solver will only be solved at the first
    * iteration of the time integration and will not be solved in the subsequent
    * iterations.
@@ -407,9 +416,10 @@ namespace Parameters
 
   /**
    * @brief Parameters for interface reinitialization methods
-   * used within the CLS solver. It stores the parameters for the three
-   * available methods (projection-, PDE-, and geometric based
-   * reinitialization).
+   * used within the CLS solver.
+   *
+   * It stores the parameters for the three available methods (projection-,
+   * PDE-, and geometric based reinitialization).
    */
   struct CLS_ReinitializationMethod
   {
@@ -455,6 +465,7 @@ namespace Parameters
   /**
    * @brief CLS - Defines the parameters for free surface simulations
    * using the CLS method.
+   *
    * Has to be declared before member creation in Multiphysics structure.
    */
   struct CLS

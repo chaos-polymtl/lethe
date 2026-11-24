@@ -49,8 +49,9 @@ DeclException1(
 
 
 /**
- * @brief Implementation of heat transfer as an auxiliary physics. The heat
- * equation is weakly coupled to the velocity field. Equation solved:
+ * @brief Implementation of heat transfer as an auxiliary physics.
+ *
+ * The heat equation is weakly coupled to the velocity field. Equation solved:
  * \f$ \rho C_p \cdot \left( \frac{dT}{dt} + u \cdot \nabla T \right) =
  * k \cdot \nabla^2 T + \tau : \nabla u \f$
  *
@@ -220,11 +221,12 @@ public:
   percolate_time_vectors() override;
 
   /**
-   * @brief Postprocess the auxiliary physics results. Post-processing this case implies
-   * the calculation of all derived quantities using the solution vector of the
-   * physics. It does not concern the output of the solution using the
-   * DataOutObject, which is accomplished through the attach_solution_to_output
-   * function
+   * @brief Postprocess the auxiliary physics results.
+   *
+   * Post-processing this case implies the calculation of all derived quantities
+   * using the solution vector of the physics. It does not concern the output of
+   * the solution using the DataOutObject, which is accomplished through the
+   * attach_solution_to_output function
    */
   void
   postprocess(bool first_iteration) override;
@@ -265,6 +267,7 @@ public:
 
   /**
    * @brief Compute the Kelly error estimator on the temperature variable for mesh refinement.
+   *
    * See :
    * https://www.dealii.org/current/doxygen/deal.II/classKellyErrorEstimator.html
    * for more information on the Kelly error estimator.
@@ -346,8 +349,10 @@ public:
 
   /**
    * @brief Getter method to access the private attribute dof_handler for the
-   * physic currently solved. NB : dof_handler is now passed to the
-   * multiphysics interface at the end of the setup_dofs method.
+   * physic currently solved.
+   *
+   * NB : dof_handler is now passed to the multiphysics interface at the end of
+   * the setup_dofs method.
    *
    * @return A list of the indices of the degrees of freedom.
    */
@@ -396,9 +401,10 @@ public:
 
   /**
    * @brief Getter method to access the private attribute
-   * present_solution for the physic currently solved. NB : present_solution is
-   * now passed to the multiphysics interface at the end of the setup_dofs
-   * method.
+   * present_solution for the physic currently solved.
+   *
+   * NB : present_solution is now passed to the multiphysics interface at the
+   * end of the setup_dofs method.
    *
    * @return A vector containing all the values of the solution.
    */
@@ -447,9 +453,10 @@ public:
   }
 
   /**
-   * @brief Return the metric for residual rescaling. By default, should return 1.
-   * If the rescale_residual_by_volume is set to true, the method
-   * returns the global volume of the triangulation.
+   * @brief Return the metric for residual rescaling.
+   *
+   * By default, should return 1. If the rescale_residual_by_volume is set to
+   * true, the method returns the global volume of the triangulation.
    *
    * @return Rescale metric.
    */
@@ -596,8 +603,9 @@ private:
 
   /**
    * @brief Compute the algebraic (phase indicator and liquid fraction weighted)
-   * melt volume (3D) or surface (2D) in a domain. The monitored fluid must
-   * be selected with
+   * melt volume (3D) or surface (2D) in a domain.
+   *
+   * The monitored fluid must be selected with
    * Parameters::PostProcessing::monitored_fluid_with_phase_change.
    *
    * @remark For CLS multiphase flow, only one of the fluids can be monitored.
@@ -613,10 +621,11 @@ private:
 
   /**
    * @brief Compute the geometric melt volume (3D) or surface (2D) and the
-   * contour surface area (3D) or length (2D) in a domain. The melt region is
-   * delimited by the Parameters::PostProcessing::melting_temperature
-   * isosurface (3D) or isocurve (2D) within the subdomain occupied by the fluid
-   * selected with
+   * contour surface area (3D) or length (2D) in a domain.
+   *
+   * The melt region is delimited by the
+   * Parameters::PostProcessing::melting_temperature isosurface (3D) or isocurve
+   * (2D) within the subdomain occupied by the fluid selected with
    * Parameters::PostProcessing::monitored_fluid_with_phase_change.
    *
    * @remark For CLS multiphase flow, only one of the fluids can be monitored.
@@ -737,9 +746,10 @@ private:
   std::shared_ptr<parallel::DistributedTriangulationBase<dim>> triangulation;
   /**
    * @brief Responsible for the control of steady-state and transient
-   * simulations. Contains all the information related to time stepping and the
-   * stopping criteria. See simulation_control abstract class for more
-   * information.
+   * simulations.
+   *
+   * Contains all the information related to time stepping and the stopping
+   * criteria. See simulation_control abstract class for more information.
    */
   std::shared_ptr<SimulationControl> simulation_control;
   /**
@@ -756,6 +766,7 @@ private:
   /**
    * @brief Store some convergence data, such as residuals of the cg-method,
    * or some evaluated <i>L<sup>2</sup></i>-errors of discrete solutions.
+   *
    * Evaluate convergence rates or orders.
    */
   ConvergenceTable error_table;
@@ -803,8 +814,9 @@ private:
   GlobalVectorType local_evaluation_point;
   /**
    * @brief The direction \f$ \delta u^n \f$ used to perform the newton iteration
-   * in \f$ u^{n+1} = u^n + \alpha ^n \delta u ^n \f$. Where \f$ \alpha ^n \f$
-   * is the size of the step.
+   * in \f$ u^{n+1} = u^n + \alpha ^n \delta u ^n \f$.
+   *
+   * Where \f$ \alpha ^n \f$ is the size of the step.
    */
   GlobalVectorType newton_update;
   /**
@@ -817,8 +829,10 @@ private:
   GlobalVectorType system_rhs;
   /**
    * @brief Store the nonzero constraints that arise from several sources such
-   * as boundary conditions and hanging nodes in the mesh. See the deal.II
-   * documentation on constraints on degrees of freedom for more information.
+   * as boundary conditions and hanging nodes in the mesh.
+   *
+   * See the deal.II documentation on constraints on degrees of freedom for more
+   * information.
    */
   AffineConstraints<double> nonzero_constraints;
   AffineConstraints<double> zero_constraints;
@@ -882,6 +896,7 @@ private:
 
   /**
    * @brief Contain heat flux information used for post-processing:
+   *
    * - the total fluxes on a boundary: \f$(-k \nabla T + u \rho C_p) \cdot n \f$
    * - the convective heat flux on a boundary: \f$ h(T-T_{inf}) \f$
    * - the total fluxes on the nitsche immersed boundaries (if active)

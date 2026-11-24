@@ -64,9 +64,10 @@ particle_particle_fine_search(
 
 /**
  * @brief Find the translation that brings the nearest periodic image of
- * particle two to particle one. Since periodic directions are axis-aligned
- * and independent, this translation is found directly, one direction at a
- * time.
+ * particle two to particle one.
+ *
+ * Since periodic directions are axis-aligned and independent, this translation
+ * is found directly, one direction at a time.
  *
  * @param particle_one_location Location of particle one.
  * @param particle_two_real_location Real (non-translated) location of

@@ -18,13 +18,14 @@ using namespace dealii;
 
 /**
  * @brief Store the information required by the assembly procedure
- * for a CLS free surface equation. Consequently, this class
- * calculates the phase values (values, gradients, laplacians) and the shape
- * method (values, gradients, laplacians) at all the gauss points for all
- * degrees of freedom and stores it into arrays.
- * This class serves as a separation between the evaluation at the gauss point
- * of the variables of interest and their use in the assembly, which is carried
- * out by the assembler methods.
+ * for a CLS free surface equation.
+ *
+ * Consequently, this class calculates the phase values (values, gradients,
+ * laplacians) and the shape method (values, gradients, laplacians) at all the
+ * gauss points for all degrees of freedom and stores it into arrays. This class
+ * serves as a separation between the evaluation at the gauss point of the
+ * variables of interest and their use in the assembly, which is carried out by
+ * the assembler methods.
  *
  * @tparam dim An integer that denotes the dimension of the space in which
  * the flow is solved
@@ -37,10 +38,12 @@ class CLSScratchData : public PhysicsScratchDataBase
 {
 public:
   /**
-   * @brief Constructor. The constructor creates the fe_values that will be used
-   * to fill the member variables of the scratch. It also allocated the
-   * necessary memory for all member variables. However, it does not do any
-   * evaluation, since this needs to be done at the cell level.
+   * @brief Constructor.
+   *
+   * The constructor creates the fe_values that will be used to fill the member
+   * variables of the scratch. It also allocated the necessary memory for all
+   * member variables. However, it does not do any evaluation, since this needs
+   * to be done at the cell level.
    *
    * @param simulation_control The SimulationControl object that holds
    * information related to the control of the steady-state or transient
@@ -70,11 +73,12 @@ public:
                  const FiniteElement<dim>                 &fe_fd);
 
   /**
-   * @brief Copy Constructor. Same as the main constructor.
-   * This constructor only uses the other scratch to build the FeValues, it
-   * does not copy the content of the other scratch into itself since, by
-   * definition of the WorkStream mechanism it is assumed that the content of
-   * the scratch will be reset on a cell basis.
+   * @brief Copy Constructor.
+   *
+   * Same as the main constructor. This constructor only uses the other scratch
+   * to build the FeValues, it does not copy the content of the other scratch
+   * into itself since, by definition of the WorkStream mechanism it is assumed
+   * that the content of the scratch will be reset on a cell basis.
    *
    * @param sd The scratch data to be copied
    */

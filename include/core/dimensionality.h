@@ -40,10 +40,11 @@ namespace Parameters
 
     /**
      * @brief
-     * Defines all the sub-scales that are relevant to simulations. This is used
-     * to define scaling laws for kinematic viscosity or other quantities which
-     * appear multiple times in the simulation. This prevents the recalculation
-     * of these scales (and thus, human errors).
+     * Defines all the sub-scales that are relevant to simulations.
+     *
+     * This is used to define scaling laws for kinematic viscosity or other
+     * quantities which appear multiple times in the simulation. This prevents
+     * the recalculation of these scales (and thus, human errors).
      */
     void
     define_all_scales();

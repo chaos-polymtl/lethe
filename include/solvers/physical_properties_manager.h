@@ -56,14 +56,15 @@ enum material_interactions_type
 
 /** @brief Class that manages the physical properties
  * model which are required to calculate the various physical properties
- * This centralizes the place where the models are created.
- * The class can be constructed empty and initialized from parameters
- * or it can be constructed directly with a Parameters section.
- * The architecture of the PhysicalPropertiesManager is made to ensure that it
- * can store as many physical properties models as required. It first stores
- * the physical properties of the fluids, which are always assumed to lie in
- * material_id=0, and then stores the physical properties of the solid, which
- * may be in cells for which material_id>0.
+ *
+ * This centralizes the place where the models are created. The class can be
+ * constructed empty and initialized from parameters or it can be constructed
+ * directly with a Parameters section. The architecture of the
+ * PhysicalPropertiesManager is made to ensure that it can store as many
+ * physical properties models as required. It first stores the physical
+ * properties of the fluids, which are always assumed to lie in material_id=0,
+ * and then stores the physical properties of the solid, which may be in cells
+ * for which material_id>0.
  *
  */
 
@@ -579,7 +580,9 @@ private:
   void
   establish_fields_required_by_model(InterfacePropertyModel &model);
 
-  /** @brief Calculates the global id of the physical property. By default. Lethe stores all
+  /** @brief Calculates the global id of the physical property.
+   *
+   * By default. Lethe stores all
    *  the properties of the fluids, then the properties of the solid. Fluids
    * need to have a material id of 0, then solids are consequential.
    *

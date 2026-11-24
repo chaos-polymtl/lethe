@@ -3,6 +3,7 @@
 
 /**
  * @brief Tests the specific_heat_phase_change model.
+ *
  * The phase change model uses a "mushy" zone approach to model the phase change
  * of a material. This is achieved by distributing the latent heat associated
  * with a phase change over the phase change interval (mushy zone). This

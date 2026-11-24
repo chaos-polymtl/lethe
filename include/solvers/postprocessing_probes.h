@@ -119,8 +119,9 @@ public:
 
   /**
    * @brief Clears the content of the set indicating if the current time has
-   * been added to a probe table. This is reset at every postprocessing time
-   * step.
+   * been added to a probe table.
+   *
+   * This is reset at every postprocessing time step.
    */
   inline void
   reset_current_time_set()

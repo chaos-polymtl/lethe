@@ -12,12 +12,12 @@ using namespace dealii;
 
 /**
  * @brief Finds the neighbor list (without repetition) of all the active
- * cells in the triangulation. It gets the vertices of the cells to get lists
- * of the neighbor for each cell. There is some check to prevent repetition
- * of a cell in a list (up to 8 vertices can have the same cell in common in
- * 3D).
- * 2 types of container are used for cell neighbors : local-local cells
- * and local-ghost cells.
+ * cells in the triangulation.
+ *
+ * It gets the vertices of the cells to get lists of the neighbor for each cell.
+ * There is some check to prevent repetition of a cell in a list (up to 8
+ * vertices can have the same cell in common in 3D). 2 types of container are
+ * used for cell neighbors : local-local cells and local-ghost cells.
  *
  * @tparam dim An integer that denotes the dimension of the space in which
  * the problem is solved.
@@ -43,12 +43,13 @@ find_cell_neighbors(
 
 /**
  * @brief Finds the periodic neighbor list (without repetition) of all the
- * active cells in the triangulation. It gets the coinciding vertices of the
- * cells at the periodic boundary 0 to get lists of the periodic neighbor
- * cells on the periodic boundary 1 for each cell. There is some check to
- * prevent repetition of a cell in a list (up to 8 vertices can have the
- * same cell in common in 3D).
- * 3 types of container are used for periodic mapping of cell neighbors :
+ * active cells in the triangulation.
+ *
+ * It gets the coinciding vertices of the cells at the periodic boundary 0 to
+ * get lists of the periodic neighbor cells on the periodic boundary 1 for each
+ * cell. There is some check to prevent repetition of a cell in a list (up to 8
+ * vertices can have the same cell in common in 3D). 3 types of container are
+ * used for periodic mapping of cell neighbors :
  * local-local cells, local-ghost cells and ghost-local cells. The last
  * container is necessary since the mapping are only from periodic boundary 0
  * to periodic boundary 1 and the ghost-local particle pairs need distinction
@@ -83,10 +84,11 @@ find_cell_periodic_neighbors(
 
 /**
  * @brief Finds the full neighbor list (with repetition) of all the active
- * cells in the triangulation. This function is used in particle-floating mesh
- * contacts, as in this situation, we need to define all the particles located
- * in the neighbor cells of the background cell (cut by the floating mesh) as
- * contact candidates
+ * cells in the triangulation.
+ *
+ * This function is used in particle-floating mesh contacts, as in this
+ * situation, we need to define all the particles located in the neighbor cells
+ * of the background cell (cut by the floating mesh) as contact candidates
  *
  * @param triangulation Triangulation to access the information of the cells
  * @param cells_total_neighbor_list An unordered_map (with size of the local
@@ -100,10 +102,11 @@ find_full_cell_neighbors(
     &cells_total_neighbor_list);
 
 /**
- * @brief Generate a periodic neighbor cells list of the cell. With the
- * coinciding_vertex_groups and the vertex_to_coinciding_vertex_group, we can
- * get the coinciding vertices on a periodic boundary and with v_to_c we can
- * get the list of the periodic neighbor cells to the main cell.
+ * @brief Generate a periodic neighbor cells list of the cell.
+ *
+ * With the coinciding_vertex_groups and the vertex_to_coinciding_vertex_group,
+ * we can get the coinciding vertices on a periodic boundary and with v_to_c we
+ * can get the list of the periodic neighbor cells to the main cell.
  *
  * Here is an example to understand how the search works :
  * Cell 8 has vertices 0, 1, 2, 3 on the periodic boundary. First,

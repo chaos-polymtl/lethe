@@ -3,7 +3,9 @@
 
 /**
  * @brief Tests QMOMFieldFunction without a particle size distribution, so
- * that QMOMKit is not required. It checks that:
+ * that QMOMKit is not required.
+ *
+ * It checks that:
  * - the components are the scalars followed by the moments, scalar i being
  *   given by expression i, and the time is passed to the expressions;
  * - value() and vector_value() agree;

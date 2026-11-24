@@ -361,8 +361,9 @@ private:
 
   /**
    * @brief Vector containing cumulative probabilities associated with the
-   * diameter_values vector. The stored values are based on the number-based
-   * CDF.
+   * diameter_values vector.
+   *
+   * The stored values are based on the number-based CDF.
    */
   std::vector<double> number_based_cdf;
 

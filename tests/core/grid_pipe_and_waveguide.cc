@@ -3,6 +3,7 @@
 
 /**
  * @brief Tests the generation of the mesh consisting in a waveguide embedded in a cylinder.
+ *
  * The grid is only implemented in 3D, so only dim = spacedim = 3 is tested. The
  * number of active cells, the number of vertices and the mesh volume are
  * reported.

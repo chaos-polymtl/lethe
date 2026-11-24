@@ -10,6 +10,7 @@ using namespace dealii;
 
 /**
  * @brief Abstract class that defines the interface for a interface property model.
+ *
  * Interface property model provides an abstract interface to calculate the
  * value of an interface property or a vector of interface property value for
  * given field value. By default, the interface does not require that all (or
@@ -93,6 +94,7 @@ public:
 
   /**
    * @brief numerical_jacobian Calculates the jacobian through a forward finite difference (Euler) approximation.
+   *
    * This approach, although not preferable, is meant as a fall-back when
    * calculating the jacobian manually is too difficult.
    * @param fields_values The values of the various fields
@@ -113,6 +115,7 @@ public:
 
   /**
    * @brief vector_numerical_jacobian Calculates the vector of jacobian through forward finite difference (Euler) approximation.
+   *
    * This approach, although not preferable, is meant as a fall-back when
    * calculating the jacobian manually is too difficult.
    * @param field_vectors

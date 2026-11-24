@@ -4,12 +4,13 @@
 /**
  * @brief Test if the particle projector gives a valid solution for a constant
  * and a linear forcing field stored onto the particles.
- * First, the test is run with a constant forcing applied to the particles.
- * The goal of the test is to verify if the forcing is conservative.
- * Afterward, the test is run with a linear force function. The goal of the
- * test is then to ensure that the forcing is conservative, but also that
- * it preserves the function that originally described the forcing (in this
- * case a linear profile).
+ *
+ * First, the test is run with a constant forcing applied to the particles. The
+ * goal of the test is to verify if the forcing is conservative. Afterward, the
+ * test is run with a linear force function. The goal of the test is then to
+ * ensure that the forcing is conservative, but also that it preserves the
+ * function that originally described the forcing (in this case a linear
+ * profile).
  */
 
 // Deal.II includes
