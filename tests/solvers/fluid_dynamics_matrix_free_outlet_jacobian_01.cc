@@ -178,6 +178,10 @@ apply_jacobian(
   AffineConstraints<double> constraints;
   constraints.close();
 
+  Parameters::Stabilization stabilization_parameters;
+  stabilization_parameters.stabilization =
+    Parameters::Stabilization::NavierStokesStabilization::pspg_supg;
+
   NavierStokesStabilizedOperator<dim, double> jacobian;
   jacobian.reinit(
     mapping,
@@ -187,7 +191,7 @@ apply_jacobian(
     std::shared_ptr<Function<dim>>(),
     Parameters::VelocitySource(),
     properties_manager,
-    Parameters::Stabilization::NavierStokesStabilization::pspg_supg,
+    stabilization_parameters,
     numbers::invalid_unsigned_int,
     simulation_control,
     boundary_conditions,
