@@ -376,17 +376,21 @@ private:
     Vector<double> &cell_solid_fraction);
 
   /**
-   * @brief Assign the mobility status to the cell, its nodes, and its periodic
-   * coinciding nodes from the periodic nodes map. If required, this will
-   * prevent overwriting a node status prevailing over the initial one.
-   * For instance, empty status must not be overwritten by mobile status because
-   * all cells with this node will be part of the additional mobile layer and
-   * will wrongly propagate mobility status to the next cells.
+   * @brief Set the mobility status of the cell, if it has none yet, and of its
+   * nodes and their periodic nodes.
+   *
+   * A node takes @p node_status only if it comes later than its current status
+   * in the order inactive < static_active < advected < advected_active <
+   * mobile < empty of mobility_status, and its periodic node takes the
+   * resulting status of the node under the same condition. For instance, an
+   * empty node must not become mobile: the next cells sharing this node would
+   * no longer be detected as next to an empty cell, and the mobile region
+   * would miss a layer.
    *
    * @param[in] cell_id The current cell index.
    * @param[in] dof_indices The vector of the DoF indices of the cell.
-   * @param[in] cell_status The mobility status of cell to assign.
-   * @param[in] node_status The current mobility status of the node.
+   * @param[in] cell_status The mobility status to assign to the cell.
+   * @param[in] node_status The mobility status to assign to the nodes.
    */
   inline void
   assign_mobility_status(
@@ -417,12 +421,15 @@ private:
   }
 
   /**
-   * @brief Assign the mobility status to the cell. No need to update the node
-   * status. Only use for active status assignment since nodes are not evaluated
-   * after this step.
+   * @brief Set the mobility status of the cell, without its nodes, if the cell
+   * has no status yet.
+   *
+   * Used when the nodes are not evaluated afterwards: for the active and
+   * inactive cells, and for all the cells when the mobility statuses are
+   * reset.
    *
    * @param[in] cell_id The current cell index.
-   * @param[in] cell_status The mobility status of cell to assign.
+   * @param[in] cell_status The mobility status to assign to the cell.
    */
   inline void
   assign_mobility_status(unsigned int cell_id, const int cell_status)
