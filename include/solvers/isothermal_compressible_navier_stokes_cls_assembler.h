@@ -15,6 +15,7 @@
 /**
  * @brief Class that assembles the core of the Navier-Stokes equation with
  * free surface using CLS modeling.
+ *
  * According to the following weak form:
  * \f$\nabla \cdot (\rho \mathbf{u}) + \rho \mathbf{u} \cdot \nabla
  * \mathbf{u} - \nabla p - \mu \nabla\cdot (\nabla \mathbf{u} +

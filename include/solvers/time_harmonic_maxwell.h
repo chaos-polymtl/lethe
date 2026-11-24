@@ -147,11 +147,12 @@ public:
   update_boundary_conditions() override;
 
   /**
-   * @brief Postprocess the auxiliary physics results. Post-processing this case implies
-   * the calculation of all derived quantities using the solution vector of the
-   * physics. It does not concern the output of the solution using the
-   * DataOutObject, which is accomplished through the attach_solution_to_output
-   * function
+   * @brief Postprocess the auxiliary physics results.
+   *
+   * Post-processing this case implies the calculation of all derived quantities
+   * using the solution vector of the physics. It does not concern the output of
+   * the solution using the DataOutObject, which is accomplished through the
+   * attach_solution_to_output function
    */
   virtual void
   postprocess(bool first_iteration) override;
@@ -217,6 +218,7 @@ public:
 
   /**
    * @brief Compute the Kelly error estimator on the electromagnetic variable for mesh refinement.
+   *
    * See :
    * https://www.dealii.org/current/doxygen/deal.II/classKellyErrorEstimator.html
    * for more information on the Kelly error estimator.
@@ -249,9 +251,11 @@ public:
   setup_dofs() override;
 
   /**
-   * @brief Sets up the initial conditions associated with the physics. Generally, most physics
-   * only support imposing nodal values, but some physics additionally support
-   * the use of L2 projection or steady-state solutions.
+   * @brief Sets up the initial conditions associated with the physics.
+   *
+   * Generally, most physics only support imposing nodal values, but some
+   * physics additionally support the use of L2 projection or steady-state
+   * solutions.
    */
   virtual void
   set_initial_conditions() override;
@@ -291,11 +295,13 @@ public:
 
   /**
    * @brief Getter method to access the private attribute dof_handler for the
-   * physics currently solved. NB : The dof_handler that is returned by this
-   * function is the one for the interior trial space of the DPG system. It is
-   * where the interior solution lives and therefore is the one we are
-   * interested in. The other two DoFHandlers of the class are used for
-   * computation to obtain the interior of the cell solution.
+   * physics currently solved.
+   *
+   * NB : The dof_handler that is returned by this function is the one for the
+   * interior trial space of the DPG system. It is where the interior solution
+   * lives and therefore is the one we are interested in. The other two
+   * DoFHandlers of the class are used for computation to obtain the interior of
+   * the cell solution.
    */
   virtual const DoFHandler<dim> &
   get_dof_handler() override
@@ -351,10 +357,11 @@ public:
 
   /**
    * @brief Getter method to access the private attribute
-   * present_solution for the currently solved physics. NB : present_solution is
-   * now passed to the multiphysics interface at the end of the setup_dofs
-   * method. In the case of TimeHarmonicMaxwell, it corresponds to the solution
-   * in the interior trial space.
+   * present_solution for the currently solved physics.
+   *
+   * NB : present_solution is now passed to the multiphysics interface at the
+   * end of the setup_dofs method. In the case of TimeHarmonicMaxwell, it
+   * corresponds to the solution in the interior trial space.
    *
    * @return A vector containing all the values of the solution.
    */
@@ -367,7 +374,9 @@ public:
 
   /**
    * @brief Getter method to access the private attribute
-   * present_solution_skeleton for the currently solved physics. NB :
+   * present_solution_skeleton for the currently solved physics.
+   *
+   * NB :
    * present_solution_skeleton is only defined for the currently solved physics
    * and is not passed to the multiphysics interface at the end of the
    * setup_dofs method.
@@ -420,9 +429,10 @@ public:
   }
 
   /**
-   * @brief Return the metric for residual rescaling. By default, should return 1.
-   * If the rescale_residual_by_volume is set to true, the method
-   * returns the global volume of the triangulation.
+   * @brief Return the metric for residual rescaling.
+   *
+   * By default, should return 1. If the rescale_residual_by_volume is set to
+   * true, the method returns the global volume of the triangulation.
    *
    * @return Rescale metric.
    */
@@ -487,8 +497,10 @@ private:
 
   /**
    * @brief Reconstruct the interior solution from the skeleton solution after solving
-   * the linear system on the skeleton only. The local DPG system of each cell
-   * is assembled again to compute the interior solution
+   * the linear system on the skeleton only.
+   *
+   * The local DPG system of each cell is assembled again to compute the
+   * interior solution
    * \f$u_h = M_1^{-1} (G^{-1} B)^\dagger (l - \hat{B}\hat{u}_h)\f$ and the
    * DPG residual
    * \f$\Psi = G^{-1}(l - B u_h - \hat{B}\hat{u}_h)\f$ when the DPG error
@@ -529,9 +541,11 @@ private:
   /**
    * @brief Assemble the local DPG system of a cell using the function
    * `assemble_local_dpg_system` and condense it on the
-   * skeleton unknowns. The condensed matrix is \f$M_3 - M_2^\dagger M_1^{-1}
-   * M_2\f$ and the condensed right-hand side is \f$(M_5 - M_2^\dagger
-   * M_1^{-1} M_4) l\f$. The operators \f$M_2 = B^\dagger G^{-1}\hat{B}\f$ and
+   * skeleton unknowns.
+   *
+   * The condensed matrix is \f$M_3 - M_2^\dagger M_1^{-1} M_2\f$ and the
+   * condensed right-hand side is \f$(M_5 - M_2^\dagger M_1^{-1} M_4) l\f$. The
+   * operators \f$M_2 = B^\dagger G^{-1}\hat{B}\f$ and
    * \f$M_4 l = B^\dagger G^{-1} l\f$ are computed here since only the
    * condensed system needs them.
    *
@@ -558,9 +572,11 @@ private:
   copy_local_matrix_to_global_matrix(const DPGCopyData &copy_data);
 
   /**
-   * @brief WorkStream worker of the interior reconstruction. It assembles the
-   * local DPG system of a cell with `assemble_local_dpg_system()` and uses the
-   * skeleton solution of the cell \f$\hat{u}_h\f$ to compute:
+   * @brief WorkStream worker of the interior reconstruction.
+   *
+   * It assembles the local DPG system of a cell with
+   * `assemble_local_dpg_system()` and uses the skeleton solution of the cell
+   * \f$\hat{u}_h\f$ to compute:
    * - the interior solution of the cell
    *   \f$u_h = M_1^{-1} (G^{-1} B)^\dagger (l - \hat{B}\hat{u}_h)\f$, which is
    *   equal to \f$M_1^{-1} (M_4 l - M_2 \hat{u}_h)\f$ since \f$G\f$ is
@@ -588,15 +604,16 @@ private:
     DPGCopyData                                          &copy_data);
 
   /**
-   * @brief WorkStream copier of the interior reconstruction. It adds the
-   * interior solution of a cell, computed by
+   * @brief WorkStream copier of the interior reconstruction.
+   *
+   * It adds the interior solution of a cell, computed by
    * `reconstruct_local_interior_solution`, in the global vector
    * `locally_owned_solution_interior`. This is done with the dof indices of the
-   * cell stored in the copy data, which is
-   * equivalent to cell->distribute_local_to_global(local_vector,
-   * global_vector), since the copier does not have access to the cell. If the
-   * DPG error estimator is activated, it also stores the error indicator of
-   * the cell in `local_estimated_error_per_cell` and adds its squared norm to
+   * cell stored in the copy data, which is equivalent to
+   * cell->distribute_local_to_global(local_vector, global_vector), since the
+   * copier does not have access to the cell. If the DPG error estimator is
+   * activated, it also stores the error indicator of the cell in
+   * `local_estimated_error_per_cell` and adds its squared norm to
    * `squared_residual_L2_norm`.
    *
    * @param[in] copy_data Copy data containing the interior solution, the
@@ -607,8 +624,10 @@ private:
 
   /**
    * @brief This helper function helps to compute the memory consumption of different
-   * objects on each rank and print it out. It is useful to debug memory issues
-   * and understand the memory distribution across ranks.
+   * objects on each rank and print it out.
+   *
+   * It is useful to debug memory issues and understand the memory distribution
+   * across ranks.
    *
    * @param pcout The output stream to print the memory consumption information.
    * @param str The name of the object for which the memory consumption is being printed. This is used for clarity in the output.

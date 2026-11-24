@@ -3,6 +3,7 @@
 
 /**
  * @brief Three particles are inserted manually in the x direction.
+ *
  * We check if these particles appear correctly to each other as potential
  * neighbors.
  */

@@ -140,6 +140,7 @@ private:
   /**
    * @brief Establish if this is a contact detection iteration using the
    * constant contact detection frequency.
+   *
    * If the iteration number is a multiple of the frequency, this iteration is
    * considered to be a contact detection iteration.
    */
@@ -148,8 +149,10 @@ private:
 
   /**
    * @brief Establish if this is a contact detection iteration using the
-   * maximal displacement of the particles. If this particle displacement
-   * surpasses a threshold, this iteration is a contact detection iteration.
+   * maximal displacement of the particles.
+   *
+   * If this particle displacement surpasses a threshold, this iteration is a
+   * contact detection iteration.
    */
   inline void
   check_contact_search_iteration_dynamic();
@@ -234,10 +237,12 @@ private:
 
   /**
    * @brief Calculate statistics on the particles and report them to the
-   * terminal. This function is notably used to monitor the time min, max and
-   * total performed contact searches, and the instant min, max, avg and total
-   * values of the linear velocity, angular velocity, linear kinetic energy and
-   * angular kinetic.
+   * terminal.
+   *
+   * This function is notably used to monitor the time min, max and total
+   * performed contact searches, and the instant min, max, avg and total values
+   * of the linear velocity, angular velocity, linear kinetic energy and angular
+   * kinetic.
    */
   void
   report_statistics();
@@ -331,6 +336,7 @@ private:
   /**
    * @brief The contact search frequency criterion for the dynamic contact
    * detection method.
+   *
    * The value is the smallest value between those two quantities:
    * - The diameter of the smallest active cell of a triangulation minus the
    *   largest particle radius.

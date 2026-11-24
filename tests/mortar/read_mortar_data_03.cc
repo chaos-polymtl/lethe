@@ -3,8 +3,9 @@
 
 /**
  * @brief This test reads two mesh input parameters and merges
- * them in a unique triangulation. It is similar to the test
- * mortar/read_mortar_data_01, but now for a 3D case.
+ * them in a unique triangulation.
+ *
+ * It is similar to the test mortar/read_mortar_data_01, but now for a 3D case.
  */
 
 #include <deal.II/distributed/tria.h>

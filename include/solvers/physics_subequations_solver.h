@@ -10,8 +10,9 @@
 
 /**
  * @brief Base class to solve subequations solved inside a physics (or auxiliary
- * physics) that are not part of the main equations set. It contains all the
- * common elements of a subequation solver.
+ * physics) that are not part of the main equations set.
+ *
+ * It contains all the common elements of a subequation solver.
  */
 class PhysicsSubequationsSolverBase
 {

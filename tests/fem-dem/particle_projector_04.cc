@@ -3,10 +3,12 @@
 
 /**
  * @brief Test if the particle projector gives a valid solution for a constant void fraction
- * when the QCM Gaussian filter is used. Mirrors particle_projector_01 but with
- * qcm_filter_type = gaussian. The constant void fraction is defined by
- * homogenously placing particles in a grid within a cubic triangulation and
- * averaging at a significantly larger volume than the volume of the particles.
+ * when the QCM Gaussian filter is used.
+ *
+ * Mirrors particle_projector_01 but with qcm_filter_type = gaussian. The
+ * constant void fraction is defined by homogenously placing particles in a grid
+ * within a cubic triangulation and averaging at a significantly larger volume
+ * than the volume of the particles.
  */
 
 // Deal.II includes

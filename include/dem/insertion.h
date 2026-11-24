@@ -33,9 +33,10 @@ class Insertion
 {
 public:
   /**
-   * @brief Carries out the insertion of particles. This is the base class of
-   * volume_insertion, plane_insertion, list_insertion and file_insertion
-   * classes.
+   * @brief Carries out the insertion of particles.
+   *
+   * This is the base class of volume_insertion, plane_insertion, list_insertion
+   * and file_insertion classes.
    *
    * @param size_distribution_object_container Contains all distribution for each
    * particle type
@@ -75,9 +76,10 @@ public:
          const DEMSolverParameters<dim>                  &dem_parameters) = 0;
 
   /**
-   * @brief Serialize the insertion object to an output archive. Is being used
-   * when checkpointing a simulation. This function is overridden by
-   * volume_insertion, plane_insertion, list_insertion and file_insertion
+   * @brief Serialize the insertion object to an output archive.
+   *
+   * Is being used when checkpointing a simulation. This function is overridden
+   * by volume_insertion, plane_insertion, list_insertion and file_insertion
    * classes.
    *
    * @param ar Output archive where the attributes are stored.
@@ -88,8 +90,9 @@ public:
 
 
   /**
-   * @brief Deserialize an input archive to the insertion object. Is being used
-   * when restarting a simulation. This function is overridden by
+   * @brief Deserialize an input archive to the insertion object.
+   *
+   * Is being used when restarting a simulation. This function is overridden by
    * volume_insertion, plane_insertion, list_insertion and from_file_insertion
    * classes.
    *
@@ -140,9 +143,10 @@ protected:
 
   /**
    * @brief Find all cells that are completely and partially inside de the
-   * clearing box. For the cell completely inside the box, all the particles
-   * will be deleted. For those partially inside, fine verification is
-   * required.
+   * clearing box.
+   *
+   * For the cell completely inside the box, all the particles will be deleted.
+   * For those partially inside, fine verification is required.
    *
    * @param triangulation Triangulation to access the cells in which the
    * particles deleted.

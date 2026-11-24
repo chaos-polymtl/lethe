@@ -3,12 +3,13 @@
 
 /**
  * @brief In this test, the heat transfer between particles and the walls of
- * the grid is checked. The DEM boundary conditions are parsed from a parameter
- * string. Particles 0 and 2 are in contact with a wall whose imposed
- * temperature depends on time and space, while particle 1 is in contact with
- * an adiabatic wall. The transfer of heat between the particles and the walls
- * is computed at two time steps, and the heat transfer rates are compared with
- * the expected values.
+ * the grid is checked.
+ *
+ * The DEM boundary conditions are parsed from a parameter string. Particles 0
+ * and 2 are in contact with a wall whose imposed temperature depends on time
+ * and space, while particle 1 is in contact with an adiabatic wall. The
+ * transfer of heat between the particles and the walls is computed at two time
+ * steps, and the heat transfer rates are compared with the expected values.
  *
  * The temperature of the wall differs from the temperature of the particles by
  * -1 K or 1 K for particle 0, and by 1 K or 3 K for particle 2, which touches a

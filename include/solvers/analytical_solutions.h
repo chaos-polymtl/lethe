@@ -87,8 +87,10 @@ namespace AnalyticalSolutions
 
     /**
      * @brief Checks if the calculation of the error using the analytical
-     * solution is enabled. This option is there to prevent unnecessary
-     * calculations when no analytical solutions are required.
+     * solution is enabled.
+     *
+     * This option is there to prevent unnecessary calculations when no
+     * analytical solutions are required.
      */
     bool
     calculate_error()

@@ -140,10 +140,11 @@ public:
   integrate_velocity(double time_step, double initial_time);
 
   /**
-   * @brief Moves the vertices of the solid triangulation. This function
-   * uses an Runge-Kutta 4 explicit time integrator to displace the vertices
-   * of the solid triangulation and stores the displacement in an array
-   * in order to allow correct checkpointing of the triangulation.
+   * @brief Moves the vertices of the solid triangulation.
+   *
+   * This function uses an Runge-Kutta 4 explicit time integrator to displace
+   * the vertices of the solid triangulation and stores the displacement in an
+   * array in order to allow correct checkpointing of the triangulation.
    *               See
    https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods
                for more details
@@ -158,6 +159,7 @@ public:
 
   /**
    * @brief Moves the dofs of the solid_triangulation by using the displacement vector.
+   *
    * This is only use to move the solid triangulation at the correct location
    * when the simulation is restarted.
    */

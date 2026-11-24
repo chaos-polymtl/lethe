@@ -6,8 +6,10 @@
 
 /**
  * @brief Utilities shared by the unit tests of IBParticlesDEM, the DEM used by
- * the sharp immersed boundary solver. They build the spherical particles and
- * the parameters of the DEM without parsing a parameter file.
+ * the sharp immersed boundary solver.
+ *
+ * They build the spherical particles and the parameters of the DEM without
+ * parsing a parameter file.
  */
 
 // Deal.II includes

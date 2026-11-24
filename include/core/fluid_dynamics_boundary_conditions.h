@@ -109,6 +109,7 @@ namespace BoundaryConditions
 
   /**
    * @brief This class manages the boundary conditions forhe fluid dynamics solver
+   *
    * It introduces the boundary functions and declares the boundary conditions
    * coherently.
    */

@@ -243,8 +243,9 @@ protected:
 private:
   /**
    * @brief Assembles an L2_projection matrix for the velocity and the pressure.
-   * This L2 projection matrix can be used to set the initial condition for
-   * the Navier-Stokes problem
+   *
+   * This L2 projection matrix can be used to set the initial condition for the
+   * Navier-Stokes problem
    */
   void
   assemble_L2_projection();

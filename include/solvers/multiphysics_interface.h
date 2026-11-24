@@ -55,6 +55,7 @@ class MultiphysicsInterface
 {
 public:
   /** @brief Construct the Multiphysics interface from the simulation parameters.
+   *
    * Depending on which multiphysics element is enabled, the appropriate
    * auxiliary physics is instantiated. Auxiliary physics that have no
    * volume-averaged (VANS) form yet throw at construction time when
@@ -102,9 +103,11 @@ public:
 
   /**
    * @brief Make a field projected by the particle projector of the VANS
-   * solvers available in the interface. The VANS solvers call it in their
-   * constructor: always for the void fraction, and for the particle
-   * temperature in thermal CFD-DEM simulations (solver type = dem_mp).
+   * solvers available in the interface.
+   *
+   * The VANS solvers call it in their constructor: always for the void
+   * fraction, and for the particle temperature in thermal CFD-DEM simulations
+   * (solver type = dem_mp).
    *
    * @param[in] physics_id The ID of the projected field to enable.
    */
@@ -399,10 +402,11 @@ public:
   }
 
   /**
-   * @brief Postprocess the auxiliary physics results. Post-processing this case implies
-   * the calculation of all derived quantities using the solution vector
-   * of the physics. It does not concern the output of the solution using
-   * the DataOutObject, which is accomplished through the
+   * @brief Postprocess the auxiliary physics results.
+   *
+   * Post-processing this case implies the calculation of all derived quantities
+   * using the solution vector of the physics. It does not concern the output of
+   * the solution using the DataOutObject, which is accomplished through the
    * attach_solution_to_output function
    */
   void
@@ -490,9 +494,10 @@ public:
 
 
   /**
-   * @brief Sets-up the initial conditions associated with the physics. Generally, physics
-   * only support imposing nodal values, but some physics additionally
-   * support the use of L2 projection or steady-state solutions.
+   * @brief Sets-up the initial conditions associated with the physics.
+   *
+   * Generally, physics only support imposing nodal values, but some physics
+   * additionally support the use of L2 projection or steady-state solutions.
    */
   void
   set_initial_conditions()
@@ -656,9 +661,10 @@ public:
   }
 
   /**
-   * @brief Request the solid objects. Used an auxiliary physics
-   * needs to apply a boundary condition on a solid through
-   * Nitsche immersed boundary method.
+   * @brief Request the solid objects.
+   *
+   * Used an auxiliary physics needs to apply a boundary condition on a solid
+   * through Nitsche immersed boundary method.
    *
    * @param[in] number_solids The number of solids declared in the parameter
    * file. The value is used to ensure that at least one solid has been
@@ -788,9 +794,10 @@ public:
 
 
   /**
-   * @brief Sets the shared pointer to the vector of the SolidBase object. This
-   * allows the use of the solid base object in multiple physics at the same
-   * time.
+   * @brief Sets the shared pointer to the vector of the SolidBase object.
+   *
+   * This allows the use of the solid base object in multiple physics at the
+   * same time.
    *
    * @param[in] solids_input Shared pointer to the vector of solidBase object
    */

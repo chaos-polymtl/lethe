@@ -3,6 +3,7 @@
 
 /**
  * @brief Tests the thermal_conductivity_phase_change model.
+ *
  * During a phase change the physical properties (including conductivity) of the
  * material changes. This interval is defined by [T_solidus,T_liquidus]. This
  * test verifies that the thermal conductivity is calculated correctly. For

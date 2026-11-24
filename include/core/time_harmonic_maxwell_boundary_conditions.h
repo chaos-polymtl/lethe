@@ -70,6 +70,7 @@ namespace BoundaryConditions
 
   /**
    * @brief This class manages the boundary conditions for Time Harmonic Maxwell solver.
+   *
    * It introduces the boundary functions and declares the boundary conditions
    * coherently.
    */

@@ -11,9 +11,10 @@
 
 /**
  * @brief Non-linear Newton solver for non-linear systems of equations implemented
- * in the SUNDIALS suite, specifically the KINSOL package. This solver has
- * internal algorithms to determine the time step and decide whether to
- * reassemble the Jacobian matrix or not.
+ * in the SUNDIALS suite, specifically the KINSOL package.
+ *
+ * This solver has internal algorithms to determine the time step and decide
+ * whether to reassemble the Jacobian matrix or not.
  */
 template <typename VectorType>
 class KinsolNewtonNonLinearSolverStrategy

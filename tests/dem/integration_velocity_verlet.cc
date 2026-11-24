@@ -3,12 +3,14 @@
 
 /**
  * @brief This test checks the performance of the velocity verlet integrator
- * class. A single particle is subjected to a constant body force, a constant
- * force and a constant torque, and the complete sequence of the staggered
- * scheme is carried out: an opening half step, a series of regular steps and a
- * closing half step. For a constant acceleration, the scheme is exact, so the
- * position, the velocity and the angular velocity must match the analytical
- * solution to machine precision.
+ * class.
+ *
+ * A single particle is subjected to a constant body force, a constant force and
+ * a constant torque, and the complete sequence of the staggered scheme is
+ * carried out: an opening half step, a series of regular steps and a closing
+ * half step. For a constant acceleration, the scheme is exact, so the position,
+ * the velocity and the angular velocity must match the analytical solution to
+ * machine precision.
  */
 
 // Deal.II includes

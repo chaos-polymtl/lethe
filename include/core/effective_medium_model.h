@@ -37,21 +37,25 @@ enum class EffectiveMediumProperty : std::int8_t
 
 /**
  * @brief Effective medium model for the calculation of a physical property of a mixture
- * of two phases. The mixture and its two phases are defined by a material
- * interaction. The property of each phase is calculated with the physical
- * property models of its material. The mixing is done with complex values to
- * allow for the calculation of complex properties, such as the complex
- * permittivity or permeability. The mixture property depends on the fields on
- * which the models of the phases used by the mixing law depend, and on the
- * fields required by the mixing law itself (e.g., the void fraction).
+ * of two phases.
+ *
+ * The mixture and its two phases are defined by a material interaction. The
+ * property of each phase is calculated with the physical property models of its
+ * material. The mixing is done with complex values to allow for the calculation
+ * of complex properties, such as the complex permittivity or permeability. The
+ * mixture property depends on the fields on which the models of the phases used
+ * by the mixing law depend, and on the fields required by the mixing law itself
+ * (e.g., the void fraction).
  */
 class EffectiveMediumModel : public PhysicalPropertyModel
 {
 public:
   /**
-   * @brief Constructor. Gets the materials of the two phases from the material
-   * interaction, creates the models of their property and sets the fields on
-   * which these models depend.
+   * @brief Constructor.
+   *
+   * Gets the materials of the two phases from the material interaction, creates
+   * the models of their property and sets the fields on which these models
+   * depend.
    *
    * @param[in] physical_properties Physical properties parameters.
    * @param[in] material_interaction_id Index of the material interaction that
@@ -267,8 +271,9 @@ private:
 
 /**
  * @brief Mixture without effective medium model: the mixture property is the
- * property of phase 1. It is used when one of the phases has no impact on the
- * mixture property.
+ * property of phase 1.
+ *
+ * It is used when one of the phases has no impact on the mixture property.
  */
 class NoEffectiveMediumModel final : public EffectiveMediumModel
 {
@@ -314,8 +319,10 @@ public:
 
 /**
  * @brief Two-phase Bruggeman effective medium approximation for spherical
- * inclusions. With the void fraction \f$\epsilon\f$ (volume fraction of phase
- * 1), the mixture property \f$\alpha_\mathrm{eff}\f$ is the root of
+ * inclusions.
+ *
+ * With the void fraction \f$\epsilon\f$ (volume fraction of phase 1), the
+ * mixture property \f$\alpha_\mathrm{eff}\f$ is the root of
  * \f$\epsilon\frac{\alpha_1 - \alpha_\mathrm{eff}}{\alpha_1 +
  * 2\alpha_\mathrm{eff}} + (1-\epsilon)\frac{\alpha_2 -
  * \alpha_\mathrm{eff}}{\alpha_2 + 2\alpha_\mathrm{eff}} = 0\f$, a quadratic

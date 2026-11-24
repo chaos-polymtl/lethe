@@ -114,8 +114,9 @@ public:
 
   /**
    * @brief Determine if the given point is inside the crown for which the limits
-   * are defined by inner and outer radius factors. An effective radius is used
-   * for non spherical shapes.
+   * are defined by inner and outer radius factors.
+   *
+   * An effective radius is used for non spherical shapes.
    *
    *  @param[in] evaluation_point Point at which the evaluation is performed.
    *

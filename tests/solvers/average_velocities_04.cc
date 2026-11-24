@@ -57,10 +57,11 @@
 #include <../tests/tests.h>
 
 /**
- * @brief Analytical solution used to fill the solution vectors. The spatial
- * shape is fixed and is scaled by a time-dependent factor, so that the time
- * average differs from the instantaneous field and the Reynolds stresses do
- * not vanish.
+ * @brief Analytical solution used to fill the solution vectors.
+ *
+ * The spatial shape is fixed and is scaled by a time-dependent factor, so that
+ * the time average differs from the instantaneous field and the Reynolds
+ * stresses do not vanish.
  *
  * The spatial shape is linear so that, together with the degree two finite
  * element used by the test, the averaged fields belong to the finite element
@@ -123,11 +124,12 @@ private:
   set_solution(const double time);
 
   /**
-   * @brief Calculate the continuous L2 norm of a finite element field. Contrary
-   * to the l2_norm() of the underlying vector, this quantity does not depend on
-   * the mesh nor on the parallel partitioning, which makes it comparable before
-   * and after a mesh adaptation and between runs using a different number of
-   * processes.
+   * @brief Calculate the continuous L2 norm of a finite element field.
+   *
+   * Contrary to the l2_norm() of the underlying vector, this quantity does not
+   * depend on the mesh nor on the parallel partitioning, which makes it
+   * comparable before and after a mesh adaptation and between runs using a
+   * different number of processes.
    *
    * @param[in] field Finite element field with up to date ghost values.
    *

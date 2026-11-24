@@ -121,8 +121,9 @@ hyper_cube_with_cylindrical_hole(const double        radius,
 
 /**
  * @brief Create grid with hyper_ball_balanced and hyper_cube_with_cylindrical_hole geometries
- * Only the merged triangulation (and resulting grid) are stored
- * Consider a tolerance of 1e-9 when merging boundary points
+ *
+ * Only the merged triangulation (and resulting grid) are stored Consider a
+ * tolerance of 1e-9 when merging boundary points
  */
 template <int dim>
 void

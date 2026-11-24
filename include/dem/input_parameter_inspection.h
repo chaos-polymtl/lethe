@@ -9,8 +9,10 @@
 
 /**
  * @brief Check input parameters in the parameter handler to be in the
- * correct range. Warnings or error would appear if the parameters are not in
- * their acceptable range.
+ * correct range.
+ *
+ * Warnings or error would appear if the parameters are not in their acceptable
+ * range.
  *
  * @param dem_parameters Input DEM parameters in the parameter handler file
  * @param pcout Printing in parallel

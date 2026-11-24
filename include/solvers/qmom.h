@@ -152,11 +152,12 @@ public:
   percolate_time_vectors() override;
 
   /**
-   * @brief Postprocess the auxiliary physics results. Post-processing this case implies
-   * the calculation of all derived quantities using the solution vector of the
-   * physics. It does not concern the output of the solution using the
-   * DataOutObject, which is accomplished through the attach_solution_to_output
-   * function
+   * @brief Postprocess the auxiliary physics results.
+   *
+   * Post-processing this case implies the calculation of all derived quantities
+   * using the solution vector of the physics. It does not concern the output of
+   * the solution using the DataOutObject, which is accomplished through the
+   * attach_solution_to_output function
    */
   void
   postprocess(bool first_iteration) override;
@@ -238,8 +239,10 @@ public:
 
   /**
    * @brief Update the time of the Dirichlet boundary conditions if they are
-   * time-dependent. The boundary conditions are imposed weakly, through the
-   * upwind fluxes, so there are no constraints to rebuild.
+   * time-dependent.
+   *
+   * The boundary conditions are imposed weakly, through the upwind fluxes, so
+   * there are no constraints to rebuild.
    */
   void
   update_boundary_conditions() override;
@@ -254,8 +257,9 @@ public:
   /**
    * @brief Advance the components over the current time step with Lie
    * splitting:
-   * transport in physical space, then evolution in phase space. This is the
-   * last function called by the linear solver strategy.
+   * transport in physical space, then evolution in phase space.
+   *
+   * This is the last function called by the linear solver strategy.
    */
   void
   solve_linear_system() override;
@@ -332,9 +336,10 @@ public:
   }
 
   /**
-   * @brief Get the constraints. They are empty, since the discontinuous
-   * Galerkin discretization has no hanging-node constraints and imposes the
-   * boundary conditions weakly.
+   * @brief Get the constraints.
+   *
+   * They are empty, since the discontinuous Galerkin discretization has no
+   * hanging-node constraints and imposes the boundary conditions weakly.
    *
    * @return Reference to the constraints.
    */
@@ -438,8 +443,9 @@ private:
 
   /**
    * @brief Evolve the moments in phase space (nucleation, growth and
-   * coalescence) at every locally owned degree of freedom. Not implemented
-   * yet: the moments are constant in phase space.
+   * coalescence) at every locally owned degree of freedom.
+   *
+   * Not implemented yet: the moments are constant in phase space.
    *
    * @param[in] time_step Duration of the phase-space step.
    */

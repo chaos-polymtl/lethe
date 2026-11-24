@@ -39,7 +39,9 @@ public:
 
   /**
    * @brief The hill_geometry function calculates all the domain of the geometry with 6
-   * polynomials depending the x position. (See Hill Geometry Definition file :
+   * polynomials depending the x position.
+   *
+   * (See Hill Geometry Definition file :
    * https://turbmodels.larc.nasa.gov/Other_LES_Data/2dhill_periodic.html)
    * This code has nondimensionalized geometry, but the coefficients provided
    * need a hill height of 28.
@@ -77,8 +79,9 @@ private:
 
 /**
  * @brief The push_forward & the pull_back classes create the vector_value functions
- * gradient function and because it inherits from Function<spacedim>. (formula
- * is currently Euler and can be changed. See AutoDerivativeFunction
+ * gradient function and because it inherits from Function<spacedim>.
+ *
+ * (formula is currently Euler and can be changed. See AutoDerivativeFunction
  * documentation)
  */
 template <int dim, int spacedim>

@@ -104,6 +104,7 @@ point_nd_to_2d(const Point<dim> &point)
 /**
  * @brief Compute the tangential component of a vector on a surface defined by
  * its unit normal vector, which removes the normal component of the vector.
+ *
  * In 3D, it computes:
  * \f[
  * \mathbf{t} = \mathbf{n} \times (\mathbf{v} \times \mathbf{n})

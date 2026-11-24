@@ -14,10 +14,10 @@ using namespace dealii;
 
 /**
  * @brief Class responsible for storing the information calculated using the assembly of regular (meaning
- * non-stabilized) equations. It is also used to
- * initialize, zero (reset) and store the cell_matrix, the cell_rhs and the
- * dof indices associated with the dofs of the cell.
- **/
+ * non-stabilized) equations.
+ *
+ * It is also used to initialize, zero (reset) and store the cell_matrix, the
+ * cell_rhs and the dof indices associated with the dofs of the cell. */
 
 class CopyData
 {
@@ -55,21 +55,24 @@ public:
 
 /**
  * @brief Class responsible for storing the information calculated using the assembly of stabilized
- * scalar equations. Like the CopyData class, this class is used to initialize,
- * zero (reset) and store the cell_matrix and the cell_rhs.
- * Contrary to the regular CopyData class, this class
- * also stores the strong_residual and the strong_jacobian of the equation being
- * assembled. This is useful for equations that implement residual-based
- * stabilization such as SUPG. This class is specialized for single component
- * equations because the strong jacobian is stored using a Vector<double>
- **/
+ * scalar equations.
+ *
+ * Like the CopyData class, this class is used to initialize, zero (reset) and
+ * store the cell_matrix and the cell_rhs. Contrary to the regular CopyData
+ * class, this class also stores the strong_residual and the strong_jacobian of
+ * the equation being assembled. This is useful for equations that implement
+ * residual-based stabilization such as SUPG. This class is specialized for
+ * single component equations because the strong jacobian is stored using a
+ * Vector<double> */
 class StabilizedMethodsCopyData
 {
 public:
   /**
-   * @brief Constructor. Allocates the memory for the cell_matrix, cell_rhs
-   * and dof-indices using the number of dofs and the strong_residual using the
-   * number of quadrature points and, the strong_jacobian using both
+   * @brief Constructor.
+   *
+   * Allocates the memory for the cell_matrix, cell_rhs and dof-indices using
+   * the number of dofs and the strong_residual using the number of quadrature
+   * points and, the strong_jacobian using both
    *
    * @param n_dofs Number of degrees of freedom per cell in the problem
    *
@@ -117,12 +120,12 @@ public:
 
 /**
  * @brief Responsible for storing the information calculated using the discontinuous
- * galerkin (DG) assembly of stabilized scalar equations. Like the
- * StabilizedCopyData class, this class is used to initialize, zero (reset) and
- * store the cell_matrix and the cell_rhs while having support for stabilized
- * terms. However, it also has to support the storage of information at internal
- * faces. This is required for the DG methods.
- **/
+ * galerkin (DG) assembly of stabilized scalar equations.
+ *
+ * Like the StabilizedCopyData class, this class is used to initialize, zero
+ * (reset) and store the cell_matrix and the cell_rhs while having support for
+ * stabilized terms. However, it also has to support the storage of information
+ * at internal faces. This is required for the DG methods. */
 class StabilizedDGMethodsCopyData : public StabilizedMethodsCopyData
 {
 public:
@@ -151,8 +154,9 @@ public:
 
 /**
  * @brief Local contributions of one cell to the transport matrix, shared by
- * all the QMOM components, and to the right-hand side of every component. The
- * contributions of the interior faces to the matrix are stored separately,
+ * all the QMOM components, and to the right-hand side of every component.
+ *
+ * The contributions of the interior faces to the matrix are stored separately,
  * since they couple the degrees of freedom of two cells.
  */
 class QMOMCopyData
@@ -202,14 +206,15 @@ public:
 
 /**
  * @brief Class responsible for storing the information calculated using the assembly of stabilized
- * Tensor<1,dim> equations. Like the CopyData class, this class is used to
- * initialize, zero (reset) and store the cell_matrix and the cell_rhs. Contrary
- * to the regular CopyData class, this class also stores the strong_residual and
- * the strong_jacobian of the equation being assembled. This is useful for
- * equations that implement residual-based stabilization such as SUPG. This
- * class is specialized for Tensor<1,dim> equations because the strong
- * jacobian is stored using a Tensor<1,dim>
- **/
+ * Tensor<1,dim> equations.
+ *
+ * Like the CopyData class, this class is used to initialize, zero (reset) and
+ * store the cell_matrix and the cell_rhs. Contrary to the regular CopyData
+ * class, this class also stores the strong_residual and the strong_jacobian of
+ * the equation being assembled. This is useful for equations that implement
+ * residual-based stabilization such as SUPG. This class is specialized for
+ * Tensor<1,dim> equations because the strong jacobian is stored using a
+ * Tensor<1,dim> */
 
 
 template <int dim>
@@ -217,9 +222,11 @@ class StabilizedMethodsTensorCopyData
 {
 public:
   /**
-   * @brief Constructor. Allocates the memory for the cell_matrix and cell_rhs
-   * using the number of dofs and the strong_residual using the number of
-   * quadrature points and, the strong_jacobian using both
+   * @brief Constructor.
+   *
+   * Allocates the memory for the cell_matrix and cell_rhs using the number of
+   * dofs and the strong_residual using the number of quadrature points and, the
+   * strong_jacobian using both
    *
    * @param n_dofs Number of degrees of freedom per cell in the problem
    *
@@ -269,11 +276,13 @@ public:
 
 /**
  * @brief Class responsible for storing the local system of an ultraweak Discontinuous
- * Petrov-Galerkin (DPG) discretization. The assemblers fill the uncondensed
- * local system: the Gram matrix of the test space \f$G\f$, the matrices of the
- * bilinear form in the cell interior \f$B\f$ and on the skeleton \f$\hat{B}\f$,
- * and the load vector \f$l\f$. The solver then condenses this system on the
- * skeleton unknowns using the operators \f$M_1 = B^\dagger G^{-1} B\f$,
+ * Petrov-Galerkin (DPG) discretization.
+ *
+ * The assemblers fill the uncondensed local system: the Gram matrix of the test
+ * space \f$G\f$, the matrices of the bilinear form in the cell interior \f$B\f$
+ * and on the skeleton \f$\hat{B}\f$, and the load vector \f$l\f$. The solver
+ * then condenses this system on the skeleton unknowns using the operators
+ * \f$M_1 = B^\dagger G^{-1} B\f$,
  * \f$M_2 = B^\dagger G^{-1} \hat{B}\f$, \f$M_3 = \hat{B}^\dagger G^{-1}
  *\hat{B}\f$, and the vectors \f$M_4 l = B^\dagger G^{-1} l\f$ and \f$M_5 l =
  *\hat{B}^\dagger G^{-1} l\f$, and stores either the condensed skeleton system
@@ -283,9 +292,10 @@ class DPGCopyData
 {
 public:
   /**
-   * @brief Constructor. Allocates the memory of all the local matrices and
-   * vectors from the number of degrees of freedom per cell of each finite
-   * element space.
+   * @brief Constructor.
+   *
+   * Allocates the memory of all the local matrices and vectors from the number
+   * of degrees of freedom per cell of each finite element space.
    *
    * @param[in] n_dofs_test Number of degrees of freedom per cell of the test
    * space.
@@ -326,10 +336,11 @@ public:
     , cell_is_local(false){};
 
   /**
-   * @brief Resets the uncondensed local system to zero. The \f$M_1\f$ matrix
-   * is also reset since LAPACKFullMatrix keeps track of its factorization
-   * status and forbids writing into it or factorizing it again once it has
-   * been factorized.
+   * @brief Resets the uncondensed local system to zero.
+   *
+   * The \f$M_1\f$ matrix is also reset since LAPACKFullMatrix keeps track of
+   * its factorization status and forbids writing into it or factorizing it
+   * again once it has been factorized.
    */
   void
   reset()

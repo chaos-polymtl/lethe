@@ -24,11 +24,11 @@ using namespace dealii;
 
 /**
  * @brief Base class for the particle-particle contact force models
- * This class does not implement any of the models but ensures that
- * an interface without template specialization is available. All the
- * actual implementations of the models are carried out in the
- * ParticleParticleContactForce class, which is templated by the contact model
- * type.
+ *
+ * This class does not implement any of the models but ensures that an interface
+ * without template specialization is available. All the actual implementations
+ * of the models are carried out in the ParticleParticleContactForce class,
+ * which is templated by the contact model type.
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the
  * ParticleHandler.
@@ -116,9 +116,11 @@ protected:
 
   /**
    * @brief Map storing offset distance between periodic boundaries, keyed by
-   * the boundary ID (pb0). It is calculated from the first pair of cells on
-   * periodic boundaries, so all pairs of cells on a given peridodic boundary
-   * are assumed to have the same offset.
+   * the boundary ID (pb0).
+   *
+   * It is calculated from the first pair of cells on periodic boundaries, so
+   * all pairs of cells on a given peridodic boundary are assumed to have the
+   * same offset.
    */
   std::unordered_map<types::boundary_id, Tensor<1, dim>> periodic_offsets;
 };
@@ -832,9 +834,11 @@ private:
 
   /**
    * @brief Calculate the particle-particle non-linear contact force and torque
-   * based on the updated values in contact_info. It uses the Hertz-Mindlin
-   * contact model. If gross sliding occurs, the tangential displacement is
-   * recalculated from the limited tangential to the Coulomb's criterion.
+   * based on the updated values in contact_info.
+   *
+   * It uses the Hertz-Mindlin contact model. If gross sliding occurs, the
+   * tangential displacement is recalculated from the limited tangential to the
+   * Coulomb's criterion.
    *
    * @param[in,out] contact_info A container that contains the required
    * information for calculation of the contact force for a particle pair in
@@ -990,9 +994,11 @@ private:
 
   /**
    * @brief Calculate the particle-particle non-linear contact force and torque
-   * based on the updated values in contact_info. It uses the Hertz-Mindlin
-   * contact model. If gross sliding occurs, the tangential displacement and
-   * tangential force are limited to Coulomb's criterion.
+   * based on the updated values in contact_info.
+   *
+   * It uses the Hertz-Mindlin contact model. If gross sliding occurs, the
+   * tangential displacement and tangential force are limited to Coulomb's
+   * criterion.
    *
    * @param[in,out] contact_info A container that contains the required
    * information for calculation of the contact force for a particle pair in
@@ -1131,9 +1137,10 @@ private:
 
   /**
    * @brief Calculate the particle-particle non-linear contact force and torque
-   * based on the updated values in contact_info. It uses the Hertz contact
-   * model, same as the Hertz-Mindlin with limit of the tangential force
-   * without the tangential damping force.
+   * based on the updated values in contact_info.
+   *
+   * It uses the Hertz contact model, same as the Hertz-Mindlin with limit of
+   * the tangential force without the tangential damping force.
    *
    * @param[in,out] contact_info A container that contains the required
    * information for calculation of the contact force for a particle pair in
@@ -1259,8 +1266,9 @@ private:
   }
   /**
    * @brief Calculate the particle-particle contact and cohesive forces and
-   * contact torque based on the updated values in contact_info. It uses the JKR
-   * cohesive force model.
+   * contact torque based on the updated values in contact_info.
+   *
+   * It uses the JKR cohesive force model.
    *
    * @param[in,out] contact_info A container that contains the required
    * information for calculation of the contact force for a particle pair in
@@ -1420,8 +1428,9 @@ private:
   }
   /**
    * @brief Calculate the particle-particle contact and cohesive forces and
-   * contact torque based on the updated values in contact_info. It uses the DMT
-   * cohesive force model.
+   * contact torque based on the updated values in contact_info.
+   *
+   * It uses the DMT cohesive force model.
    *
    * @param[in,out] contact_info A container that contains the required
    * information for calculation of the contact force for a particle pair in
@@ -1524,6 +1533,7 @@ private:
 
   /**
    * @brief Calculate the displacement that separates two overlapping particles.
+   *
    * This "contact force" model is used by the packed insertion method. The
    * displacement is along the contact normal. Its norm is the normal overlap
    * multiplied by the packed particle-particle overlap factor, plus the mean

@@ -136,11 +136,12 @@ public:
 
   /**
    * @brief Initialize all the important vectors for the average velocities and
-   * reynolds stresses calculation. This includes the vector for the
-   * checkpoints. Also gather the degrees of freedom of the locally owned
-   * velocity support points used to calculate the Reynolds stresses. This
-   * must be called after the degrees of freedom of the DoFHandler given to
-   * the constructor have been distributed and renumbered.
+   * reynolds stresses calculation.
+   *
+   * This includes the vector for the checkpoints. Also gather the degrees of
+   * freedom of the locally owned velocity support points used to calculate the
+   * Reynolds stresses. This must be called after the degrees of freedom of the
+   * DoFHandler given to the constructor have been distributed and renumbered.
    *
    * @param[in] locally_owned_dofs The owned dofs.
    *
@@ -218,7 +219,12 @@ public:
   }
 
   /**
-   * @brief Reinitialize the values of sum_velocities_dt_with_ghost_cells vector to 0 and the has_started_averaging flag to false. If the initial time for average velocities parameter is greater than the simulation time, the checkpointed time average velocities are ignored after a restart. This allows users to restart a simulation with a different averaging start time.
+   * @brief Reinitialize the values of sum_velocities_dt_with_ghost_cells vector to 0 and the has_started_averaging flag to false.
+   *
+   * If the initial time for average velocities parameter is greater than the
+   * simulation time, the checkpointed time average velocities are ignored after
+   * a restart. This allows users to restart a simulation with a different
+   * averaging start time.
    */
   void
   zero_average_after_restart();

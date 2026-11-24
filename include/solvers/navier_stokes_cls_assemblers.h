@@ -16,6 +16,7 @@
 /**
  * @brief Assembles the core of the Navier-Stokes equation with
  * free surface using CLS modeling.
+ *
  * According to the following weak form:
  * \f$ \nabla \cdot \mathbf{u} + \rho \mathbf{u} \cdot \nabla
  * \mathbf{u} + \nabla p - \mu \nabla\cdot (\nabla \mathbf{u} +
@@ -64,8 +65,9 @@ public:
 /**
  * @brief Assembles the transient time arising from BDF time
  * integration for the Navier-Stokes equation with
- * free surface using CLS modeling. For example, if a BDF1 scheme is
- * chosen, the following is assembled
+ * free surface using CLS modeling.
+ *
+ * For example, if a BDF1 scheme is chosen, the following is assembled
  * \f$\frac{(\rho \mathbf{u})^{t+\Delta t}-(\rho \mathbf{u})^{t}}{\Delta t} \f$
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -105,13 +107,15 @@ public:
 
 /**
  * @brief Assembles a phase change Darcy forcing term for a CLS two-fluid
- * simulation. The term  \f$-\phi \beta_D  \mathbf{u} \f$ is added to the right
- * hand-side of the Navier-Stokes equations to prohibit the motion of a
- * material. In the phase change model, the value of the \f$ \beta_D \f$
- * coefficient depends on the temperature field and the material (fluid)
- * properties. Generally, this is used to impose the stasis in the solid
- * phase. This generally leads to a better conditioning of the linear
- * system than increasing the viscosity of the solid phase.
+ * simulation.
+ *
+ * The term  \f$-\phi \beta_D  \mathbf{u} \f$ is added to the right hand-side of
+ * the Navier-Stokes equations to prohibit the motion of a material. In the
+ * phase change model, the value of the \f$ \beta_D \f$ coefficient depends on
+ * the temperature field and the material (fluid) properties. Generally, this is
+ * used to impose the stasis in the solid phase. This generally leads to a
+ * better conditioning of the linear system than increasing the viscosity of the
+ * solid phase.
  *
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -290,7 +294,9 @@ private:
   /**
    * @brief Checks which fluid(s) has/have phase change and returns a vector of
    * boolean indicating if each fluid has phase change (@p true) or not
-   * (@p false). The indices of the vector correspond to the fluid ID.
+   * (@p false).
+   *
+   * The indices of the vector correspond to the fluid ID.
    *
    * @param[in] fluid_with_phase_change Indicates which fluid(s) has/have phase
    * change.
@@ -363,9 +369,10 @@ public:
 
   /**
    * @brief assemble_matrix Adds the surface tension force to the strong
-   * residual used by the stabilization terms of the Jacobian. The force does
-   * not depend on the velocity or the pressure, so nothing is added to the
-   * local matrix.
+   * residual used by the stabilization terms of the Jacobian.
+   *
+   * The force does not depend on the velocity or the pressure, so nothing is
+   * added to the local matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -416,9 +423,10 @@ public:
 
   /**
    * @brief assemble_matrix Adds the surface tension and Marangoni forces to the
-   * strong residual used by the stabilization terms of the Jacobian. The forces
-   * do not depend on the velocity or the pressure, so nothing is added to the
-   * local matrix.
+   * strong residual used by the stabilization terms of the Jacobian.
+   *
+   * The forces do not depend on the velocity or the pressure, so nothing is
+   * added to the local matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -470,9 +478,10 @@ public:
 
   /**
    * @brief assemble_matrix Adds the recoil pressure force to the strong
-   * residual used by the stabilization terms of the Jacobian. The force does
-   * not depend on the velocity or the pressure, so nothing is added to the
-   * local matrix.
+   * residual used by the stabilization terms of the Jacobian.
+   *
+   * The force does not depend on the velocity or the pressure, so nothing is
+   * added to the local matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -599,8 +608,9 @@ public:
 
 /**
  * @brief Assembles the thermal buoyancy source term for CLS simulations.
- * This assembler includes density explicitly in the buoyancy term since
- * the CLS momentum equation is written as:
+ *
+ * This assembler includes density explicitly in the buoyancy term since the CLS
+ * momentum equation is written as:
  * \f$ \rho \frac{\partial \mathbf{u}}{\partial t} + \rho \mathbf{u} \cdot
  * \nabla \mathbf{u} = ... \f$
  *
@@ -626,8 +636,10 @@ public:
 
   /**
    * @brief assemble_matrix Adds the buoyancy force to the strong residual used
-   * by the stabilization terms of the Jacobian. The force does not depend on
-   * the velocity or the pressure, so nothing is added to the local matrix.
+   * by the stabilization terms of the Jacobian.
+   *
+   * The force does not depend on the velocity or the pressure, so nothing is
+   * added to the local matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */

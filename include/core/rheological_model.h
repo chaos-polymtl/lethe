@@ -60,9 +60,10 @@ public:
   }
 
   /**
-   * @brief Returns the kinematic viscosity scale. This is used to get the
-   * kinematic viscosity scale in the problem when it's not constant. This is
-   * useful for weak boundary conditions.
+   * @brief Returns the kinematic viscosity scale.
+   *
+   * This is used to get the kinematic viscosity scale in the problem when it's
+   * not constant. This is useful for weak boundary conditions.
    */
   virtual double
   get_kinematic_viscosity_scale() const

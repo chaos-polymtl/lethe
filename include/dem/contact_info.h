@@ -13,9 +13,11 @@ using namespace dealii;
 
 /**
  * @brief Handle the information related to the calculation of the
- * particle-particle contact force. Notably it is responsible for storing
- * information that has to be preserved over multiple iterations of a contact,
- * namely everything related to tangential displacements.
+ * particle-particle contact force.
+ *
+ * Notably it is responsible for storing information that has to be preserved
+ * over multiple iterations of a contact, namely everything related to
+ * tangential displacements.
  *
  * The iterator to "particle one" is not stored here. Since all the contacts of
  * a given particle one share the same iterator, it is stored only once in the
@@ -32,8 +34,10 @@ struct particle_particle_contact_info
 
 /**
  * @brief Derived struct of the base struct particle_particle_contact_info for
- * periodic particle-particle contacts. Adds a translation vector that brings
- * particle_two into contact with particle_one.
+ * periodic particle-particle contacts.
+ *
+ * Adds a translation vector that brings particle_two into contact with
+ * particle_one.
  *
  * periodic_offset is also reused by particle_particle_fine_search as a
  * cache of the nearest periodic image found on a previous call: for a

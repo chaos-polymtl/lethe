@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief Tests the generation of the cube merged mesh. It combines an extruded
- * plate with hole and a cylinder. The grid is only implemented in 3D, so only
- * dim = spacedim = 3 is tested. The number of active cells, the number of
- * vertices and the mesh volume are reported.
+ * @brief Tests the generation of the cube merged mesh.
+ *
+ * It combines an extruded plate with hole and a cylinder. The grid is only
+ * implemented in 3D, so only dim = spacedim = 3 is tested. The number of active
+ * cells, the number of vertices and the mesh volume are reported.
  */
 
 // Deal.II

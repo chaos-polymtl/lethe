@@ -14,9 +14,10 @@ using namespace dealii;
 
 /**
  * @brief Find a map of pairs (pair of particle and the boundary vertex
- * location) which shows the candidate particle-point collision pairs. These
- * collision pairs will be investigated in the fine search to check if they
- * are in contact or not.
+ * location) which shows the candidate particle-point collision pairs.
+ *
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not.
  *
  * @param particle_handler Particle handler of particles located in boundary
  * cells.
@@ -37,9 +38,10 @@ find_particle_point_contact_pairs(
 
 /**
  * @brief Find a map of pairs (pair of particle and the boundary vertex
- * location) which shows the candidate particle-point collision pairs. These
- * collision pairs will be investigated in the fine search to check if they
- * are in contact or not.
+ * location) which shows the candidate particle-point collision pairs.
+ *
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.

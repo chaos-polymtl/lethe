@@ -46,6 +46,7 @@ class AuxiliaryPhysics : public PhysicsSolver<VectorType>
 public:
   /**
    * @brief AuxiliaryPhysics - Base constructor for Auxiliary physics.
+   *
    * This constructor builds an auxiliary physics which solves a non-linear
    * problem. Consequently, the auxiliary physics must assemble its
    * right-hand-side and matrix in the residual form. This means that the
@@ -62,9 +63,10 @@ public:
 
   /**
    * @brief AuxiliaryPhysics - Base constructor for Auxiliary physics.
-   * This constructor builds an auxiliary physics which solves a linear
-   * problem. Consequently, the auxiliary physics must assemble its
-   * right-hand-side and matrix in the form Au=b.
+   *
+   * This constructor builds an auxiliary physics which solves a linear problem.
+   * Consequently, the auxiliary physics must assemble its right-hand-side and
+   * matrix in the form Au=b.
    */
   AuxiliaryPhysics()
     : PhysicsSolver<VectorType>()
@@ -122,11 +124,12 @@ public:
   get_dof_handler() = 0;
 
   /**
-   * @brief Postprocess the auxiliary physics results. Post-processing this case implies
-   * the calculation of all derived quantities using the solution vector of the
-   * physics. It does not concern the output of the solution using the
-   * DataOutObject, which is accomplished through the attach_solution_to_output
-   * function
+   * @brief Postprocess the auxiliary physics results.
+   *
+   * Post-processing this case implies the calculation of all derived quantities
+   * using the solution vector of the physics. It does not concern the output of
+   * the solution using the DataOutObject, which is accomplished through the
+   * attach_solution_to_output function
    */
   virtual void
   postprocess(bool first_iteration) = 0;
@@ -198,9 +201,10 @@ public:
   setup_dofs() = 0;
 
   /**
-   * @brief Sets-up the initial conditions associated with the physics. Generally, physics
-   * only support imposing nodal values, but some physics additionally support
-   * the use of L2 projection or steady-state solutions.
+   * @brief Sets-up the initial conditions associated with the physics.
+   *
+   * Generally, physics only support imposing nodal values, but some physics
+   * additionally support the use of L2 projection or steady-state solutions.
    */
   virtual void
   set_initial_conditions() = 0;

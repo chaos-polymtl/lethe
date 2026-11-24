@@ -273,8 +273,9 @@ public:
 
 /**
  * @brief Class that assembles the transient time arising from BDF time
- * integration for the Navier Stokes equations. For example, if a BDF1 scheme is
- * chosen, the following is assembled
+ * integration for the Navier Stokes equations.
+ *
+ * For example, if a BDF1 scheme is chosen, the following is assembled
  * \f$\frac{\mathbf{u}^{t+\Delta t}-\mathbf{u}^{t}}{\Delta t}\f$
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -315,6 +316,7 @@ public:
 /**
  * @brief Class that assembles the transient term arising from SDIRK time
  * integration for the Navier Stokes equations.
+ *
  * For a given stage \f[ i \f], the following expression is assembled and
  * treated implicitly: \f[ \frac{\mathbf{u}_i^* - \mathbf{u}_n}{h a_{ii}} -
  * \sum_{j=0}^{i-1} \frac{a_{ij}}{a_{ii}} \mathbf{k}_j \f] where:
@@ -618,6 +620,7 @@ public:
 
 /**
  * @brief Class that assembles the special case of partial slip condition using the weak formulation of a Dirichlet boundary condition using the Nitsche method.
+ *
  * According to the following weak form: beta n(nu-nv) +
  * mu/boundary_layer_thickness t(tu-tv)
  *
@@ -710,8 +713,10 @@ public:
 
 /**
  * @brief Class that assembles a thermal buoyancy forcing term using the Boussinesq
- * approximation. For more information, read Chapter 10 of Transport phenomena
- * by Bird et al., or "Boussinesq approximation (buoyancy)" page on Wikipedia.
+ * approximation.
+ *
+ * For more information, read Chapter 10 of Transport phenomena by Bird et al.,
+ * or "Boussinesq approximation (buoyancy)" page on Wikipedia.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -730,8 +735,10 @@ public:
 
   /**
    * @brief assemble_matrix Adds the buoyancy force to the strong residual used
-   * by the stabilization terms of the Jacobian. The force does not depend on
-   * the velocity or the pressure, so nothing is added to the local matrix.
+   * by the stabilization terms of the Jacobian.
+   *
+   * The force does not depend on the velocity or the pressure, so nothing is
+   * added to the local matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */

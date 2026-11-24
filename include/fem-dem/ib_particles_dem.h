@@ -27,9 +27,10 @@ namespace Parameters
 
 /**
  * @brief A solver class for the DEM used in conjunction with IB particles and
- * fluid_dynamics_sharp. This class defines and uses some functions of the
- * DEM class that have been modified and simplified to be compatible with
- * IB_particles.
+ * fluid_dynamics_sharp.
+ *
+ * This class defines and uses some functions of the DEM class that have been
+ * modified and simplified to be compatible with IB_particles.
  *
  * @tparam dim An integer that denotes the dimension of the space in which
  * the flow is solved
@@ -41,10 +42,10 @@ template <int dim>
 class IBParticlesDEM
 {
 public:
-  /** @brief Struct that contains history of the contact between two objects. This is the commonly used
-   * constructor since it houses all the information required to perform the
-   * contact calculation.
-   * */
+  /** @brief Struct that contains history of the contact between two objects.
+   *
+   * This is the commonly used constructor since it houses all the information
+   * required to perform the contact calculation. */
   struct ContactInfo
   {
     Tensor<1, 3> normal_vector;
@@ -194,7 +195,9 @@ public:
 
 
   /**
-   *  @brief Calculates particle-particle lubrication force. The force is based on the formula from
+   *  @brief Calculates particle-particle lubrication force.
+   *
+   * The force is based on the formula from
    *  Microhydrodynamics: Principles and Selected Applications by Kim, Sangtae;
    * Karrila, Seppo J. ISBN 13: 9780750691734
    *

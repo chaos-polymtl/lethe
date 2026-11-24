@@ -3,6 +3,7 @@
 
 /**
  * @brief Tests the thermal_expansion_phase_change model.
+ *
  * During a phase change the physical properties (including thermal expansion
  * coefficient) of the material changes. This interval is defined by
  * [T_solidus,T_liquidus]. This test verifies that the thermal expansion

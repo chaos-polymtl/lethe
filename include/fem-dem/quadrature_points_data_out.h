@@ -19,8 +19,10 @@
 /**
  * @brief Build point patches located at quadrature points for visualization,
  * for example to display the QCM filter spheres centered at each quadrature
- * point. Each quadrature point stores its filter radius, filter diameter and
- * the global active index of the cell it belongs to.
+ * point.
+ *
+ * Each quadrature point stores its filter radius, filter diameter and the
+ * global active index of the cell it belongs to.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  */
@@ -30,8 +32,10 @@ class QuadraturePointsDataOut : public dealii::DataOutInterface<0, dim>
 public:
   /**
    * @brief Build one point patch per quadrature point of every locally owned
-   * cell. Each patch stores the filter radius, the filter diameter and the
-   * global active index of the cell that owns the quadrature point.
+   * cell.
+   *
+   * Each patch stores the filter radius, the filter diameter and the global
+   * active index of the cell that owns the quadrature point.
    *
    * @param[in] dof_handler DoFHandler whose active cells are traversed.
    * @param[in] mapping Mapping used to compute the quadrature point locations.

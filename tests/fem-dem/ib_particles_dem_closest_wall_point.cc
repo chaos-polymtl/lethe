@@ -3,9 +3,10 @@
 
 /**
  * @brief Test the wall representation used by the particle-wall contact of the
- * sharp immersed boundary DEM. The wall of each boundary id is represented by
- * the plane tangent to the boundary at the point of the boundary closest to the
- * particle.
+ * sharp immersed boundary DEM.
+ *
+ * The wall of each boundary id is represented by the plane tangent to the
+ * boundary at the point of the boundary closest to the particle.
  *
  * A sphere at rest overlaps the curved boundary of a ball, which has a single
  * boundary id. The contact force must be along the inward normal of the wall

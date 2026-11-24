@@ -182,9 +182,10 @@ protected:
   output_newton_update_norms() override;
 
   /**
-   * @brief Return the metric for residual rescaling. By default, should return 1.
-   * If the rescale_residual_by_volume is set to true, the method
-   * returns the global volume of the triangulation.
+   * @brief Return the metric for residual rescaling.
+   *
+   * By default, should return 1. If the rescale_residual_by_volume is set to
+   * true, the method returns the global volume of the triangulation.
    *
    * @return Rescale metric.
    */
@@ -299,6 +300,7 @@ protected:
   /**
    * @brief finish_time_step
    * Finishes the time step of the fluid dynamics
+   *
    * Post-processing and time stepping
    */
   virtual void
@@ -487,12 +489,14 @@ protected:
 
   /**
    * @brief Indicate whether the time-averaged velocity object holds vectors that
-   * must be preserved. The averaging is used either when it is explicitly
-   * requested through the post-processing parameters or when the initial
-   * condition is an average velocity profile, which is read back from a
-   * checkpoint. This condition must be identical everywhere the average
-   * velocity vectors are serialized, deserialized or transferred to a new
-   * mesh partition, otherwise the accumulated sums are silently lost.
+   * must be preserved.
+   *
+   * The averaging is used either when it is explicitly requested through the
+   * post-processing parameters or when the initial condition is an average
+   * velocity profile, which is read back from a checkpoint. This condition must
+   * be identical everywhere the average velocity vectors are serialized,
+   * deserialized or transferred to a new mesh partition, otherwise the
+   * accumulated sums are silently lost.
    *
    * @return Whether the average velocity vectors must be preserved.
    */
@@ -583,6 +587,7 @@ protected:
 
   /**
    * @brief Connect weight signals for load balancing of mortar cells.
+   *
    * Cells touching mortar boundaries can be assigned assigned higher weight for
    * better load distribution across processors.
    */
@@ -650,9 +655,10 @@ protected:
 
   /**
    * @brief Checks and identifies if the cell is located in the constraining
-   * domain defined by a plane with its outward-pointing normal vector. The
-   * check is done through a scalar product between a vector formed by a vertex
-   * of the cell to @plane_point and @plane_normal_vector. If one of the
+   * domain defined by a plane with its outward-pointing normal vector.
+   *
+   * The check is done through a scalar product between a vector formed by a
+   * vertex of the cell to @plane_point and @plane_normal_vector. If one of the
    * vertices of the cell results in a negative scalar product result, the cell
    * is excluded from the constrained domain.
    *

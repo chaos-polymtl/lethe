@@ -438,6 +438,7 @@ fill_table_from_file(TableHandler      &table,
 
 /**
  * @brief function that read a file that was build from a dealii table and fill 2 vectors.
+ *
  * The first vector contains all the columns names and the second one contained
  * all the column data.
  *
@@ -508,8 +509,9 @@ announce_string(const ConditionalOStream &pcout,
 
 /**
  * @brief Prints an expression string surrounded from above and bottom with a
- * lines of a specified @p delimiter character (by default, '-'). The length of
- * the banner lines is the length of the string + 1 character.
+ * lines of a specified @p delimiter character (by default, '-').
+ *
+ * The length of the banner lines is the length of the string + 1 character.
  *
  * @param[in] pcout Parallel conditional output stream used to print the
  * information
@@ -590,8 +592,9 @@ deserialize_table(TableHandler      &table,
 }
 
 /**
- * @brief Serializes all the TableHandler objects in table_output_structs. Each
- * table is written in the file
+ * @brief Serializes all the TableHandler objects in table_output_structs.
+ *
+ * Each table is written in the file
  * <table_filename><checkpoint_slot_label>.checkpoint.
  *
  * @param[in] table_output_structs Vector of structures containing references
@@ -619,6 +622,7 @@ serialize_tables_vector(
 
 /**
  * @brief Deserializes all the TableHandler objects in table_output_structs.
+ *
  * Each table is read from the file
  * <table_filename><checkpoint_slot_label>.checkpoint.
  *
@@ -647,6 +651,7 @@ deserialize_tables_vector(
 
 /**
  * @brief Retrieves the value of a specific parameter from an input file.
+ *
  * Returns an empty string if the parameter is not found. This function is
  * adapted from ASPECT and is mainly used to parse the dimension of the problem
  * before creating the full parameter parser.
@@ -660,10 +665,11 @@ get_last_value_of_parameter(const std::string &file_name,
                             const std::string &parameter_name);
 /**
  * @brief Extract the dimension in which to run Lethe from
- * the contents of the parameter file. This is something that
- * we need to do before processing the parameter file since we
- * need to know whether to use the dim=2 or dim=3 instantiation
- * of the main classes.
+ * the contents of the parameter file.
+ *
+ * This is something that we need to do before processing the parameter file
+ * since we need to know whether to use the dim=2 or dim=3 instantiation of the
+ * main classes.
  *
  * @param file_name[in] The file name from which dimension is read
  */
@@ -672,12 +678,13 @@ get_dimension(const std::string &file_name);
 
 /**
  * @brief Extract the maximum value between the number of boundary conditions
- * and the number of manifolds from the file. This value is linked to the
- * "number" string defined in the simulation parameter file.
- * It provides an estimate for the amount of parameters or manifolds and is
- * used to determine the size of the vectors that will store boundary conditions
- * and manifold data. This feature will need to be monitored extensively in the
- * future.
+ * and the number of manifolds from the file.
+ *
+ * This value is linked to the "number" string defined in the simulation
+ * parameter file. It provides an estimate for the amount of parameters or
+ * manifolds and is used to determine the size of the vectors that will store
+ * boundary conditions and manifold data. This feature will need to be monitored
+ * extensively in the future.
  *
  * @param[in] file_name The file name from which the number of boundary
  * conditions is read
@@ -723,8 +730,9 @@ enum_to_string(const EnumType value)
 
 /**
  * @brief Return the enumerator whose identifier is @p name, e.g. to parse the
- * value of a parameter entry into its enum member. This is the inverse of
- * enum_to_string().
+ * value of a parameter entry into its enum member.
+ *
+ * This is the inverse of enum_to_string().
  *
  * This is only valid for parameters whose accepted strings are exactly the
  * enumerator identifiers (e.g. "bdf1" for TimeSteppingMethod::bdf1). The
@@ -766,10 +774,12 @@ string_to_enum(const std::string &name)
 
 /**
  * @brief Deprecated strings of an enum parameter, each paired with the
- * enumerator it stands for. These are the values that were accepted before the
- * parameter strings were made identical to the enumerator identifiers (e.g.
- * "extra verbose" for Verbosity::extra_verbose). They remain accepted, but
- * using one of them raises a deprecation warning.
+ * enumerator it stands for.
+ *
+ * These are the values that were accepted before the parameter strings were
+ * made identical to the enumerator identifiers (e.g. "extra verbose" for
+ * Verbosity::extra_verbose). They remain accepted, but using one of them raises
+ * a deprecation warning.
  *
  * @tparam EnumType Enumeration type.
  */
@@ -778,8 +788,9 @@ using DeprecatedEnumNames = std::vector<std::pair<std::string, EnumType>>;
 
 /**
  * @brief Print a warning stating that a deprecated value was given to a
- * parameter, along with the value which replaces it. The warning is only
- * printed by the first MPI process.
+ * parameter, along with the value which replaces it.
+ *
+ * The warning is only printed by the first MPI process.
  *
  * @param[in] parameter_name Name of the parameter in the parameter file.
  *
@@ -794,9 +805,10 @@ warn_deprecated_parameter_value(const std::string &parameter_name,
 
 /**
  * @brief Return the selection string (e.g. "quiet|verbose|extra_verbose") of
- * an enum parameter, to be given to Patterns::Selection. The choices returned
- * in the selection string are the enumerator identifiers (meaning, the names
- * in the enum converted into strings) followed by the
+ * an enum parameter, to be given to Patterns::Selection.
+ *
+ * The choices returned in the selection string are the enumerator identifiers
+ * (meaning, the names in the enum converted into strings) followed by the
  * deprecated strings which are still accepted.
  *
  * @tparam EnumType Enumeration type.
@@ -870,9 +882,11 @@ enum_to_choices(const std::vector<EnumType> &allowed_values = {})
 }
 
 /**
- * @brief Declare a parameter entry whose value is an enumerator. The default
- * value, the accepted values and the choices listed in the description are all
- * derived from the enumeration, so that they cannot differ from one another.
+ * @brief Declare a parameter entry whose value is an enumerator.
+ *
+ * The default value, the accepted values and the choices listed in the
+ * description are all derived from the enumeration, so that they cannot differ
+ * from one another.
  *
  * The entry is declared with enum_to_string() of @p default_value as default
  * value, a Patterns::Selection built with enum_to_selection() as pattern and
@@ -915,7 +929,9 @@ declare_enum_entry(ParameterHandler                    &prm,
 /**
  * @brief Return the enumerator designated by @p name, which is either the
  * identifier of the enumerator or one of the deprecated strings of the
- * parameter. In the latter case, a deprecation warning is printed.
+ * parameter.
+ *
+ * In the latter case, a deprecation warning is printed.
  *
  * @tparam EnumType Enumeration type.
  *
@@ -1094,8 +1110,9 @@ identify_minimum_cell_size(const Mapping<dim>    &mapping,
 
 /**
  * @brief Calculate the penalty factor for the SIPG method for the case when two
- * cells are of different sizes. A harmonic mean is used to calculate an average
- * cell extent.
+ * cells are of different sizes.
+ *
+ * A harmonic mean is used to calculate an average cell extent.
  *
  * @param[in] fe_degree Finite element degree.
  * @param[in] cell_extent_here Distance of the here cell. The ratio between the
@@ -1204,6 +1221,7 @@ print_parameters_to_output_file(const ConditionalOStream &pcout,
 
 /**
  * @brief Identify escape sequences listed below and apply them to the string.
+ *
  *  - "\n": Newline
  *  - "\t": Horizontal tab
  *  - "\r": Carriage return
@@ -1326,10 +1344,11 @@ create_random_number_container(std::vector<double> &random_container,
 }
 
 /**
- * @brief Return the vector of size N of entry @entry_string. If the entry is
- * specified in the .prm file, then the changed value is returned, otherwise
- * the default value is returned. If the entry is not equivalent to a vector,
- * an error will be thrown.
+ * @brief Return the vector of size N of entry @entry_string.
+ *
+ * If the entry is specified in the .prm file, then the changed value is
+ * returned, otherwise the default value is returned. If the entry is not
+ * equivalent to a vector, an error will be thrown.
  *
  * @tparam T The type of vector (int, unsigned int or double)
  * @param[in] prm A parameter handler which is currently used to parse the

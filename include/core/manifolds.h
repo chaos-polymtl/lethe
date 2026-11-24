@@ -186,8 +186,10 @@ attach_manifolds_to_triangulation(
 
 /**
  * @brief Attaches CAD manifolds using IGES or STEP files to boundaries of the
- * triangulation. This function attaches a CAD manifold to the faces of a
- * triangulation. Note that this only works in 3D.
+ * triangulation.
+ *
+ * This function attaches a CAD manifold to the faces of a triangulation. Note
+ * that this only works in 3D.
  *
  * @param triangulation The triangulation to manifolds are attached
  *

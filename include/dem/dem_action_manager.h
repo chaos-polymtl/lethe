@@ -55,6 +55,7 @@ public:
 
   /**
    * @brief Reset all triggers to false.
+   *
    * TODO: modify the handling of the contact search at counter = 1 because of
    * the resetting of the mobility status.
    */
@@ -384,9 +385,10 @@ public:
   }
 
   /**
-   * @brief Check if the default broad search functions should be used. It
-   * depends if adaptive sparse contacts is enabled, if so, it is a step where
-   * the mobility status are reset.
+   * @brief Check if the default broad search functions should be used.
+   *
+   * It depends if adaptive sparse contacts is enabled, if so, it is a step
+   * where the mobility status are reset.
    */
   inline bool
   use_default_broad_search_functions()

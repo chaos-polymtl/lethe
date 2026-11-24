@@ -65,6 +65,7 @@ public:
 
 /**
  * @brief Generates a simple linear vector field function:
+ *
  * - component 0: \f$ f_x = 1+x+y+z \f$
  * - component 1: \f$ f_y = 2*(1+x+y+z) \f$
  * - component 2: \f$ f_z = 3*(1+x+y+z) \f$

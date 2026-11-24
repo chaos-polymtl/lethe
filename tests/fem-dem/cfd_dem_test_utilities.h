@@ -6,9 +6,11 @@
 
 /**
  * @brief Utilities shared by the unit tests that drive the unresolved CFD-DEM
- * solvers, namely the restart and the load balance tests. These tests impose an
- * analytical state on the solver, drive one of its production transfer paths
- * and compare a signature of the state before and after the transfer.
+ * solvers, namely the restart and the load balance tests.
+ *
+ * These tests impose an analytical state on the solver, drive one of its
+ * production transfer paths and compare a signature of the state before and
+ * after the transfer.
  *
  * The signature is made of continuous L2 norms of the finite element fields and
  * of global checksums of the particle properties. Both are independent of the
@@ -51,9 +53,10 @@
 using namespace dealii;
 
 /**
- * @brief Analytical solution used to fill the fluid solution vectors. The
- * spatial shape is fixed and is scaled by a time-dependent factor, so that the
- * fields of the BDF history all differ from one another and a restart that
+ * @brief Analytical solution used to fill the fluid solution vectors.
+ *
+ * The spatial shape is fixed and is scaled by a time-dependent factor, so that
+ * the fields of the BDF history all differ from one another and a restart that
  * mixes them up is detected.
  *
  * The spatial shape is linear so that, together with the degree two finite
@@ -90,12 +93,14 @@ private:
 
 
 /**
- * @brief Calculate the continuous L2 norm of a finite element field. Contrary
- * to the l2_norm() of the underlying vector, this quantity does not depend on
- * the parallel partitioning, which makes it comparable between runs using a
- * different number of processes and across a repartitioning. Since it is
- * assembled on the locally owned cells, it also reads the ghost values of the
- * field, so a field whose ghost values are stale after a restart is detected.
+ * @brief Calculate the continuous L2 norm of a finite element field.
+ *
+ * Contrary to the l2_norm() of the underlying vector, this quantity does not
+ * depend on the parallel partitioning, which makes it comparable between runs
+ * using a different number of processes and across a repartitioning. Since it
+ * is assembled on the locally owned cells, it also reads the ghost values of
+ * the field, so a field whose ghost values are stale after a restart is
+ * detected.
  *
  * @param[in] mapping Mapping associated with the dof handler of the field.
  * @param[in] dof_handler Dof handler of the field.
@@ -133,8 +138,9 @@ field_l2_norm(const Mapping<dim>    &mapping,
 
 /**
  * @brief Insert a deterministic grid of particles in the particle handler and
- * give each of them a distinct state derived from its global identifier. The
- * particles are generated at the midpoint of the cells of an auxiliary
+ * give each of them a distinct state derived from its global identifier.
+ *
+ * The particles are generated at the midpoint of the cells of an auxiliary
  * triangulation, as in tests/fem-dem/particle_projector_01.cc.
  *
  * @param[in] background_triangulation Triangulation of the simulation.
@@ -225,10 +231,12 @@ insert_test_particles(
 
 /**
  * @brief Advance the position of every particle over one time step using its
- * velocity property. The particles are moved analytically rather than by the
- * DEM force loop so that the state of the simulation only depends on the time
- * step at which it is evaluated, which is what allows a restarted run to be
- * compared to a continuous one.
+ * velocity property.
+ *
+ * The particles are moved analytically rather than by the DEM force loop so
+ * that the state of the simulation only depends on the time step at which it is
+ * evaluated, which is what allows a restarted run to be compared to a
+ * continuous one.
  *
  * The caller is responsible for sorting the particles into their new cells
  * afterwards.
@@ -258,11 +266,12 @@ move_test_particles(Particles::ParticleHandler<dim> &particle_handler,
 
 
 /**
- * @brief Print a signature of the state of the particles. The three checksums
- * are weighted by the identifier of the particle so that a particle that is
- * lost, duplicated or given the properties of another one changes their value.
- * They are summed over all the processes, so they do not depend on the parallel
- * partitioning.
+ * @brief Print a signature of the state of the particles.
+ *
+ * The three checksums are weighted by the identifier of the particle so that a
+ * particle that is lost, duplicated or given the properties of another one
+ * changes their value. They are summed over all the processes, so they do not
+ * depend on the parallel partitioning.
  *
  * @param[in] particle_handler Particle handler of the simulation.
  * @param[in] mpi_communicator MPI communicator of the simulation.

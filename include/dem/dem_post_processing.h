@@ -25,8 +25,9 @@ namespace DEM
   };
 
   /**
-   * @brief Calculate statistics on a DEM ParticleHandler. At the moment, the
-   * following statistics are supported:
+   * @brief Calculate statistics on a DEM ParticleHandler.
+   *
+   * At the moment, the following statistics are supported:
    * - Translational kinetic energy
    * - Rotational (angular) kinetic energy
    * - Translational velocity

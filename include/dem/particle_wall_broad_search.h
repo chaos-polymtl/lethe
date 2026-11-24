@@ -74,9 +74,10 @@ find_particle_wall_contact_pairs(
 
 /**
  * @brief Find a two-layered unordered map of particle iterators which shows the
- * candidate particle-floating wall collision candidates. These collision
- * pairs will be investigated in the fine search to check if they are in
- * contact or not
+ * candidate particle-floating wall collision candidates.
+ *
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not
  *
  * @param boundary_cells_for_floating_walls Boundary cells located adjacent to
  * floating walls
@@ -104,9 +105,10 @@ find_particle_floating_wall_contact_pairs(
 
 /**
  * @brief Find a two-layered unordered map of particle iterators which shows the
- * candidate particle-floating wall collision candidates. These collision
- * pairs will be investigated in the fine search to check if they are in
- * contact or not
+ * candidate particle-floating wall collision candidates.
+ *
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.

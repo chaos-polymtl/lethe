@@ -305,6 +305,7 @@ public:
 
   /**
    * @brief Return the number of stages associated with the time-stepping method.
+   *
    * For SDIRK methods, the number of stages is given by the last digit of the
    * method name. For other methods, the number of stages is 1.
    *
@@ -575,8 +576,10 @@ public:
 
   /**
    * @brief Update initial time step to respect the capillary time-step
-   * constraint. If the initial time step is already below the capillary
-   * time step, then we do not change it.
+   * constraint.
+   *
+   * If the initial time step is already below the capillary time step, then we
+   * do not change it.
    */
   void
   limit_initial_time_step_with_capillary_time_step_constraint()
@@ -724,8 +727,10 @@ public:
 
   /**
    * @brief Restore the current time to \f$t_{n+1}\f$ after all the stages of a
-   * multi-stage method have been solved. This reproduces exactly the value
-   * computed in integrate(), where current_time = previous_time + time_step.
+   * multi-stage method have been solved.
+   *
+   * This reproduces exactly the value computed in integrate(), where
+   * current_time = previous_time + time_step.
    */
   void
   end_stages()

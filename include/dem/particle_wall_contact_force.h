@@ -28,11 +28,11 @@ using namespace dealii;
 
 /**
  * @brief Base class for the particle-wall contact force models
- * This class does not implement any of the models, but ensures that
- * an interface without template specialization is available. All the
- * actual implementation of the models are carried out in the
- * ParticleWallContactForce class which is templated by the contact model
- * type.
+ *
+ * This class does not implement any of the models, but ensures that an
+ * interface without template specialization is available. All the actual
+ * implementation of the models are carried out in the ParticleWallContactForce
+ * class which is templated by the contact model type.
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
  */
@@ -465,8 +465,10 @@ protected:
 
   /**
    * @brief Calculate the minimum overlap at which particle-wall forces are
-   * computed. This function is useful for non-contact cohesive force models
-   * such as the DMT.
+   * computed.
+   *
+   * This function is useful for non-contact cohesive force models such as the
+   * DMT.
    *
    * @return minimum overlap for the force calculation.
    */
@@ -1003,8 +1005,9 @@ private:
 
   /**
    * @brief Calculate the particle-wall cohesive force and
-   * contact torque based on the updated values in contact_info. It uses the DMT
-   * cohesive force model.
+   * contact torque based on the updated values in contact_info.
+   *
+   * It uses the DMT cohesive force model.
    *
    * @param[in,out] contact_info A container that contains the required
    * information for calculation of the contact force for a particle-wall.
@@ -1089,11 +1092,12 @@ private:
 
   /**
    * @brief Calculate the displacement that separates a particle from a wall or
-   * a solid surface it overlaps. This "contact force" model is used by the
-   * packed insertion method. The displacement is along the contact normal. Its
-   * norm is the normal overlap multiplied by the packed particle-wall overlap
-   * factor, plus the particle diameter multiplied by the packed clearance
-   * ratio.
+   * a solid surface it overlaps.
+   *
+   * This "contact force" model is used by the packed insertion method. The
+   * displacement is along the contact normal. Its norm is the normal overlap
+   * multiplied by the packed particle-wall overlap factor, plus the particle
+   * diameter multiplied by the packed clearance ratio.
    *
    * @param[in] normal_overlap Contact normal overlap.
    * @param[in] contact_info A container that contains the required
@@ -1148,8 +1152,9 @@ private:
 
   /**
    * @brief Return the thermal boundary type of a wall of the background
-   * triangulation. The walls without a thermal boundary type are adiabatic by
-   * default.
+   * triangulation.
+   *
+   * The walls without a thermal boundary type are adiabatic by default.
    *
    * @param[in] boundary_id Boundary id of the wall.
    *
@@ -1170,8 +1175,10 @@ private:
 
   /**
    * @brief Return the temperature at a given point of a wall of the background
-   * triangulation. The temperature is evaluated at the time set by the solver
-   * with set_wall_temperature_time (see particle_heat_transfer.h).
+   * triangulation.
+   *
+   * The temperature is evaluated at the time set by the solver with
+   * set_wall_temperature_time (see particle_heat_transfer.h).
    *
    * @param[in] boundary_id Boundary id of the wall, whose temperature is
    * imposed.
@@ -1238,8 +1245,9 @@ private:
 
   /**
    * @brief Contact candidate between a particle and a triangle
-   * from a solid surface. Stores the required information to evaluate the
-   * contact.
+   * from a solid surface.
+   *
+   * Stores the required information to evaluate the contact.
    *
    * @tparam dim Dimensionality of the simulation space.
    *
@@ -1258,10 +1266,11 @@ private:
 
   /**
    * @brief All the particle-triangle contact candidates found for a single
-   * particle against the triangles of one solid object. A particle may lie
-   * close enough to several triangles of the same solid (e.g. near an edge
-   * or vertex shared by adjacent triangles), so more than one candidate can
-   * be stored for the same particle.
+   * particle against the triangles of one solid object.
+   *
+   * A particle may lie close enough to several triangles of the same solid
+   * (e.g. near an edge or vertex shared by adjacent triangles), so more than
+   * one candidate can be stored for the same particle.
    */
   using particle_triangle_contact_description =
     std::vector<particle_triangle_contact_candidate>;
@@ -1276,9 +1285,10 @@ private:
                                  particle_triangle_contact_description>;
 
   /**
-   * @brief Every solid-object is associated with a contact record. This
-   * container is index for each solid object. This container is cleared every
-   * DEM time step rather than reallocated.
+   * @brief Every solid-object is associated with a contact record.
+   *
+   * This container is index for each solid object. This container is cleared
+   * every DEM time step rather than reallocated.
    */
   std::vector<particle_triangle_contact_record> solid_contact_records;
 };

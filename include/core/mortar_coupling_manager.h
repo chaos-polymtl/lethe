@@ -279,10 +279,11 @@ construct_quadrature(const Quadrature<dim>         &quadrature,
 
 /**
  * @brief Compute the stage heights in the direction of the
- * rotation axis at the mortar interface. Stages are defined as planes
- * perpendicular to the rotation axis containing vertices of the same
- * height. There will always be one more stage than the number of
- * cells in the rotation axis direction.
+ * rotation axis at the mortar interface.
+ *
+ * Stages are defined as planes perpendicular to the rotation axis containing
+ * vertices of the same height. There will always be one more stage than the
+ * number of cells in the rotation axis direction.
  * @param[in] triangulation The triangulation object
  * @param[in] mortar_parameters The information about the mortar method
  * control, including the rotor mesh parameters

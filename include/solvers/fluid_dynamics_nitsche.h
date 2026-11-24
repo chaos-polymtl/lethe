@@ -134,8 +134,10 @@ private:
 
   /**
    * @brief Allow the refinement of the mesh according to one of the 2 methods
-   * proposed. Overrides the regular mesh adaptation by ensuring that the
-   * Nitsche solids are prepared for adaptation.
+   * proposed.
+   *
+   * Overrides the regular mesh adaptation by ensuring that the Nitsche solids
+   * are prepared for adaptation.
    */
   virtual void
   refine_mesh() override;

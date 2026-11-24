@@ -27,6 +27,7 @@ using TracerAssemblerBase =
 /**
  * @brief A pure virtual class that serves as an interface for boundary and
  * internal faces that occur when using a discontinuous Galerkin discretization.
+ *
  * The main difference between the TracerFaceAssembler and the TracerAssembler
  * is that the TracerFaceAssembler assembles the matrix and rhs for internal
  * faces and thus requires the StabilizedDGMethodsCopyData class.
@@ -121,8 +122,9 @@ public:
 
 /**
  * @brief Class that assembles the transient time arising from BDF time
- * integration for the Tracer equations. For example, if a BDF1 scheme is
- * chosen, the following is assembled
+ * integration for the Tracer equations.
+ *
+ * For example, if a BDF1 scheme is chosen, the following is assembled
  * \f$\frac{\mathbf{T}^{t+\Delta t}-\mathbf{T}^{t}}{\Delta t}\f$
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -163,9 +165,10 @@ public:
 
 /**
  * @brief Assembles the symmetric interior penalty (SIPG) method (or
- * Nitsche's method) for internal faces. This assembler is only required
- * when solving the Tracer equation using a discontinuous Galerkin
- * discretization.
+ * Nitsche's method) for internal faces.
+ *
+ * This assembler is only required when solving the Tracer equation using a
+ * discontinuous Galerkin discretization.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -205,9 +208,10 @@ public:
 
 /**
  * @brief Assembles Nitsche's method for boundary faces.
+ *
  * This assembler is only required when solving the Tracer equation using a
- * discontinuous Galerkin discretization since the boundary conditions have
- * to be weakly imposed.
+ * discontinuous Galerkin discretization since the boundary conditions have to
+ * be weakly imposed.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *

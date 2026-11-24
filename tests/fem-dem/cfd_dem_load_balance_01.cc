@@ -3,9 +3,11 @@
 
 /**
  * @brief This code tests that the state of the matrix-based unresolved CFD-DEM
- * solver survives a load balance. The same three families of fields as in
- * cfd_dem_restart_01 are monitored: the fluid solution and its BDF history, the
- * void fraction and its BDF history, and the particles.
+ * solver survives a load balance.
+ *
+ * The same three families of fields as in cfd_dem_restart_01 are monitored: the
+ * fluid solution and its BDF history, the void fraction and its BDF history,
+ * and the particles.
  *
  * The test:
  *   1. carries out three time steps,

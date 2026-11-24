@@ -67,8 +67,9 @@ is_robin_boundary_type(
 
 /**
  * @brief Compute the incident electromagnetic fields of a rectangular
- * waveguide port from the input parameters. It is only implemented for 3D
- * problems.
+ * waveguide port from the input parameters.
+ *
+ * It is only implemented for 3D problems.
  *
  * @tparam dim Number of spatial dimensions.
  *
@@ -127,8 +128,10 @@ get_waveguide_port_index(
 /**
  * @brief Compute the excitation and the surface admittance of the Robin
  * boundary condition of a rectangular waveguide port from the input
- * parameters. The excitation used is the normalized one across all the
- * waveguide ports. This function is only implemented for 3D problems.
+ * parameters.
+ *
+ * The excitation used is the normalized one across all the waveguide ports.
+ * This function is only implemented for 3D problems.
  *
  * @tparam dim Number of spatial dimensions.
  *
@@ -212,9 +215,10 @@ compute_robin_boundary_data(
 
 /**
  * @brief Net, incident, outgoing and cross components of the electromagnetic
- * power through a boundary, such that net = incident - outgoing + cross. It
- * holds either the power densities at a point of the boundary (powers per unit
- * area) or the powers integrated over a boundary.
+ * power through a boundary, such that net = incident - outgoing + cross.
+ *
+ * It holds either the power densities at a point of the boundary (powers per
+ * unit area) or the powers integrated over a boundary.
  */
 struct BoundaryPowerType
 {
@@ -317,8 +321,10 @@ public:
 
 /**
  * @brief Class that assembles the skeleton terms of the ultraweak DPG
- * formulation of the time-harmonic Maxwell equations. On every face, it
- * assembles \f$\langle \mathbf{n} \times \hat{\mathbf{E}}, \mathbf{I}
+ * formulation of the time-harmonic Maxwell equations.
+ *
+ * On every face, it assembles \f$\langle \mathbf{n} \times \hat{\mathbf{E}},
+ * \mathbf{I}
  * \rangle\f$ in the matrix \f$\hat{B}\f$ and, except on the faces where a
  * Robin boundary condition is applied, it assembles
  * \f$\langle \mathbf{n} \times \hat{\mathbf{H}}, \mathbf{F} \rangle\f$. On

@@ -180,9 +180,11 @@ class FluidDynamicsVANSMatrixFree : public FluidDynamicsMatrixFree<dim>
 public:
   /**
    * @brief Constructor that sets the finite element degree and system operator
-   * according to simulation parameters. It initializes the CFD-DEM parameters,
-   * the particle mapping, the particle handler, and the void fraction manager.
-   * It also checks whether there are periodic boundaries.
+   * according to simulation parameters.
+   *
+   * It initializes the CFD-DEM parameters, the particle mapping, the particle
+   * handler, and the void fraction manager. It also checks whether there are
+   * periodic boundaries.
    *
    * @param[in] param Relevant parameters for the solver.
    */
@@ -210,9 +212,10 @@ protected:
   setup_dofs() override;
 
   /**
-   * @brief Assembles the RHS of the VANS system of equation. This function
-   * also recalculates the particle-fluid interaction when the drag coupling
-   * is implicit.
+   * @brief Assembles the RHS of the VANS system of equation.
+   *
+   * This function also recalculates the particle-fluid interaction when the
+   * drag coupling is implicit.
    */
   void
   assemble_system_rhs() override;
@@ -246,6 +249,7 @@ protected:
 
   /**
    * @brief Evaluate the time derivative of the void fraction.
+   *
    * This evaluates the time-derivative as a solution vector which can be passed
    * to the matrix-free operator.
    */

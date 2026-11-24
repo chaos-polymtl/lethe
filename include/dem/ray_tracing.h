@@ -179,6 +179,7 @@ private:
 
   /**
    * @brief The timer that keeps track of the time spent in some functions.
+   *
    * Currently, the only function for which timing is monitored is load
    * balancing.
    */

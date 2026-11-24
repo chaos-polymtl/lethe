@@ -91,10 +91,11 @@ constexpr types::boundary_id inlet_boundary_id = 0;
 constexpr double target_average_velocity = 4.;
 
 /**
- * @brief Analytical solution imposed on the fluid. Its spatial shape is fixed
- * and linear and it is scaled by a time-dependent factor, as in
- * average_velocities_05. Its average velocity at the inlet x = 0 of the unit
- * square is twice the scaling factor.
+ * @brief Analytical solution imposed on the fluid.
+ *
+ * Its spatial shape is fixed and linear and it is scaled by a time-dependent
+ * factor, as in average_velocities_05. Its average velocity at the inlet x = 0
+ * of the unit square is twice the scaling factor.
  *
  * @tparam dim Number of spatial dimensions.
  */
@@ -195,9 +196,10 @@ private:
   set_solution(const double time);
 
   /**
-   * @brief Calculate the continuous L2 norm of a finite element field. It
-   * reads the ghost values of the field and does not depend on the mesh nor on
-   * the parallel partitioning.
+   * @brief Calculate the continuous L2 norm of a finite element field.
+   *
+   * It reads the ghost values of the field and does not depend on the mesh nor
+   * on the parallel partitioning.
    *
    * @param[in] field Finite element field of the fluid dynamics.
    *
@@ -216,10 +218,11 @@ private:
   inlet_average_velocity();
 
   /**
-   * @brief Print the signature of the state of the simulation. The ghost
-   * values of the vectors are deliberately not refreshed here: a vector whose
-   * ghost values are left stale by the restart must be detected rather than
-   * repaired.
+   * @brief Print the signature of the state of the simulation.
+   *
+   * The ghost values of the vectors are deliberately not refreshed here: a
+   * vector whose ghost values are left stale by the restart must be detected
+   * rather than repaired.
    *
    * @param[in] label Description of the point of the simulation at which the
    * signature is printed.

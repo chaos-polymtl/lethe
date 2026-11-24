@@ -3,8 +3,10 @@
 
 /**
  * @brief This code tests that the state of the matrix-free unresolved CFD-DEM
- * solver survives a load balance. It is the matrix-free counterpart of
- * cfd_dem_load_balance_01 and follows exactly the same stages:
+ * solver survives a load balance.
+ *
+ * It is the matrix-free counterpart of cfd_dem_load_balance_01 and follows
+ * exactly the same stages:
  *   1. carries out three time steps,
  *   2. repartitions the triangulation with load_balance(),
  *   3. carries out three more time steps.
