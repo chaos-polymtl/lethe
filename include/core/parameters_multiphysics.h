@@ -25,8 +25,9 @@ using namespace dealii;
 namespace Parameters
 {
   /**
-   * @brief Different interface reinitialization method types:
+   * @brief Different interface reinitialization method types.
    *
+   * Those types are:
    *  - none
    *  - projection_based_sharpening: projection-based interface sharpening
    *  - pde_based: PDE-based reinitialization
@@ -41,8 +42,9 @@ namespace Parameters
   };
 
   /**
-   * @brief Different projection-based interface sharpening types:
+   * @brief Different projection-based interface sharpening types.
    *
+   * Those types are:
    *  - constant: the sharpening threshold is the same throughout the
    * simulation,
    *  - adaptive: the sharpening threshold is determined by binary search, to
@@ -55,8 +57,9 @@ namespace Parameters
   };
 
   /**
-   * @brief Different transformation function types for the signed distance:
+   * @brief Different transformation function types for the signed distance.
    *
+   * Those types are:
    *  - tanh: hyperbolic tangent
    *  - piecewise_polynomial: 4th degree piecewise polynomial. The latter takes
    *    the following form:
@@ -79,8 +82,9 @@ namespace Parameters
   };
 
   /**
-   * @brief Different phase indicator filtering types:
+   * @brief Different phase indicator filtering types.
    *
+   * Those types are:
    * - none: no filter wil be applied on the calculated phase indicator
    * - tanh: the tanh filter function will be applied to the phase indicator,
    * a \f$\beta\f$ parameter influencing the interface definition must be
@@ -112,8 +116,9 @@ namespace Parameters
   };
 
   /**
-   * @brief Types of waveguide port modes:
+   * @brief Types of waveguide port modes.
    *
+   * Those modes are:
    * - Transverse Electric (TE): the electric field is transverse to the
    * direction of propagation.
    * - Transverse Magnetic (TM): the magnetic field is transverse to the
@@ -566,8 +571,9 @@ namespace Parameters
 
   /**
    * @brief Operator splitting scheme between the physical-space transport (T)
-   * and the phase-space evolution (P) of the QMOM fields:
+   * and the phase-space evolution (P) of the QMOM fields.
    *
+   * The splitting types are:
    *  - lie: T then P over the whole time step (first order);
    *  - strang: P over half a time step, T, then P over half a time step
    *    (second order).

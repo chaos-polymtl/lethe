@@ -893,7 +893,7 @@ private:
   TableHandler statistics_table;
 
   /**
-   * @brief Contain heat flux information used for post-processing:
+   * @brief Contain heat flux information used for post-processing.
    *
    * - the total fluxes on a boundary: \f$(-k \nabla T + u \rho C_p) \cdot n \f$
    * - the convective heat flux on a boundary: \f$ h(T-T_{inf}) \f$

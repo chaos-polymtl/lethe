@@ -348,8 +348,9 @@ private:
 
 /**
  * @brief Assembles the Surface Tension Force (STF) for the
- * Navier-Stokes equations according to the following equation:
+ * Navier-Stokes equations.
  *
+ * c
  * \f$\mathbf{F_{CSV}}=\sigma k \nabla \phi \frac{2 \rho}{\rho_0 + \rho_1} \f$
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -398,8 +399,9 @@ public:
 
 /**
  * @brief Assembles the Marangoni effect for the
- * Navier-Stokes equations according to the following equation:
+ * Navier-Stokes equations.
  *
+ * The assembly is executed according to this equation:
  * \f$\mathbf{F_{Ma}}= \frac{\partial \sigma}{\partial T} \left[ \nabla T
  * - \frac{\nabla \phi}{| \nabla \phi |} \left( \frac{ \nabla \phi }
  * {| \nabla \phi |} \cdot \nabla T \right) \right] | \nabla \phi |
