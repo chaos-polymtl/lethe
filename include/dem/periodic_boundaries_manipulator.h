@@ -8,14 +8,12 @@
 
 #include <dem/boundary_cells_info_struct.h>
 #include <dem/data_containers.h>
-#include <dem/dem_action_manager.h>
 
 #include <deal.II/distributed/tria.h>
 
 #include <deal.II/particles/particle_handler.h>
 
 #include <array>
-#include <map>
 #include <unordered_map>
 
 using namespace dealii;

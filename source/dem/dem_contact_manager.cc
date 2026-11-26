@@ -4,6 +4,7 @@
 #include <dem/dem_action_manager.h>
 #include <dem/dem_contact_manager.h>
 #include <dem/find_cell_neighbors.h>
+#include <dem/particle_particle_broad_search.h>
 #include <dem/particle_particle_fine_search.h>
 #include <dem/particle_point_line_broad_search.h>
 #include <dem/particle_point_line_fine_search.h>

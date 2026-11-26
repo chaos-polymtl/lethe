@@ -8,7 +8,6 @@
 #include <core/pvd_handler.h>
 
 #include <dem/adaptive_sparse_contacts.h>
-#include <dem/data_containers.h>
 #include <dem/dem_solver_parameters.h>
 
 #include <deal.II/distributed/tria.h>

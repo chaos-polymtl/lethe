@@ -4,7 +4,6 @@
 #ifndef lethe_velocity_verlet_integrator_h
 #define lethe_velocity_verlet_integrator_h
 
-#include <dem/dem_solver_parameters.h>
 #include <dem/integrator.h>
 
 using namespace dealii;

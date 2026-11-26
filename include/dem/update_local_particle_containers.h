@@ -4,7 +4,6 @@
 #ifndef lethe_update_local_particle_containers_h
 #define lethe_update_local_particle_containers_h
 
-#include <dem/contact_info.h>
 #include <dem/contact_type.h>
 #include <dem/data_containers.h>
 

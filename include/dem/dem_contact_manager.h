@@ -8,7 +8,6 @@
 #include <dem/adaptive_sparse_contacts.h>
 #include <dem/data_containers.h>
 #include <dem/find_boundary_cells_information.h>
-#include <dem/particle_particle_broad_search.h>
 #include <dem/particle_wall_broad_search.h>
 
 #include <array>

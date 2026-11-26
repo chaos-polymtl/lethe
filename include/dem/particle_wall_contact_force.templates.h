@@ -20,7 +20,6 @@
 #include <dem/particle_wall_contact_force.h>
 
 #include <algorithm>
-#include <ranges>
 #include <vector>
 
 template <

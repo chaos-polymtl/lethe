@@ -3,6 +3,7 @@
 
 #include <core/tensors_and_points_dimension_manipulation.h>
 
+#include <dem/dem_action_manager.h>
 #include <dem/periodic_boundaries_manipulator.h>
 
 #include <deal.II/base/quadrature_lib.h>
