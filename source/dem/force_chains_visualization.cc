@@ -11,7 +11,6 @@
 
 #include <deal.II/numerics/data_out.h>
 
-#include <cmath>
 #include <fstream>
 
 using namespace DEM;

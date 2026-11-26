@@ -1,8 +1,6 @@
 // SPDX-FileCopyrightText: Copyright (c) 2022-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
-#include <core/tensors_and_points_dimension_manipulation.h>
-
 #include <dem/dem_action_manager.h>
 #include <dem/periodic_boundaries_manipulator.h>
 
@@ -13,7 +11,6 @@
 #include <deal.II/fe/fe_q.h>
 #include <deal.II/fe/fe_values.h>
 
-#include <algorithm>
 #include <array>
 #include <ranges>
 #include <unordered_map>

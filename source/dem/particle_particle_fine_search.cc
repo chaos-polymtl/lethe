@@ -1,11 +1,8 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
-#include <core/dem_properties.h>
-
 #include <dem/contact_info.h>
 #include <dem/contact_type.h>
-#include <dem/dem_contact_manager.h>
 #include <dem/particle_particle_fine_search.h>
 
 #include <deal.II/particles/particle.h>

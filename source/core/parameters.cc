@@ -8,8 +8,6 @@
 
 #include <deal.II/base/exceptions.h>
 
-#include <algorithm>
-
 DeclException2(
   PhaseChangeIntervalError,
   double,

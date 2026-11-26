@@ -3,8 +3,6 @@
 
 #include <core/dem_properties.h>
 
-#include <type_traits>
-
 namespace DEM
 {
   template <int dim, typename PropertiesIndex>

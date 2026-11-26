@@ -7,10 +7,7 @@
 #include <deal.II/grid/tria.h>
 #include <deal.II/grid/tria_description.h>
 
-#include <algorithm>
 #include <cmath>
-#include <fstream>
-#include <iostream>
 #include <numbers>
 
 using namespace dealii;

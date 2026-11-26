@@ -1,8 +1,6 @@
 // SPDX-FileCopyrightText: Copyright (c) 2023-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
-#include <core/utilities.h>
-
 #include <dem/distributions.h>
 
 #include <deal.II/lac/lapack_full_matrix.h>
