@@ -8,7 +8,6 @@
 #include <core/tracer_boundary_conditions.h>
 
 #include <solvers/copy_data.h>
-#include <solvers/multiphysics_interface.h>
 #include <solvers/physics_assemblers.h>
 #include <solvers/tracer_scratch_data.h>
 

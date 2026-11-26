@@ -4,9 +4,11 @@
 #ifndef lethe_cls_scratch_data_h
 #define lethe_cls_scratch_data_h
 
-#include <core/time_integration_utilities.h>
+#include <core/ale.h>
+#include <core/physical_property_model.h>
 
 #include <solvers/multiphysics_interface.h>
+#include <solvers/physical_properties_manager.h>
 #include <solvers/physics_scratch_data.h>
 
 #include <deal.II/fe/fe_interface_values.h>

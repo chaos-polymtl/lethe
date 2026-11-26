@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2025-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
+#include <core/cls_boundary_conditions.h>
 #include <core/solutions_output.h>
 
 #include <solvers/cls_assemblers.h>

@@ -6,13 +6,9 @@
 
 #include "core/parameters_cfd_dem.h"
 #include <core/ale.h>
-#include <core/bdf.h>
-#include <core/dem_properties.h>
-#include <core/lethe_grid_tools.h>
 #include <core/parameters.h>
 #include <core/physical_property_model.h>
 #include <core/sdirk_stage_data.h>
-#include <core/time_integration_utilities.h>
 
 #include <solvers/cahn_hilliard_filter.h>
 #include <solvers/cls_filter.h>

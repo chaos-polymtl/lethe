@@ -1,7 +1,14 @@
 // SPDX-FileCopyrightText: Copyright (c) 2021-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
+#include <core/cls_boundary_conditions.h>
+#include <core/physical_property_model.h>
+#include <core/surface_tension_model.h>
+#include <core/time_integration_utilities.h>
+
 #include <solvers/cls.h>
+#include <solvers/initial_conditions.h>
+#include <solvers/simulation_parameters.h>
 
 #include <deal.II/dofs/dof_renumbering.h>
 

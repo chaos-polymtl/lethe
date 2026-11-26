@@ -6,6 +6,7 @@
 #include <solvers/cls_pde_based_interface_reinitialization.h>
 #include <solvers/cls_phase_gradient_projection.h>
 #include <solvers/cls_subequations_interface.h>
+#include <solvers/simulation_parameters.h>
 
 template <int dim>
 void

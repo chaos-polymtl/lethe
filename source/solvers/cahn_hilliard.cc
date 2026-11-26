@@ -8,6 +8,7 @@
 #include <solvers/cahn_hilliard.h>
 #include <solvers/cahn_hilliard_assemblers.h>
 #include <solvers/cahn_hilliard_scratch_data.h>
+#include <solvers/initial_conditions.h>
 
 #include <deal.II/base/work_stream.h>
 

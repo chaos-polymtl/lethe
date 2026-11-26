@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2023-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
+#include <core/ale.h>
 #include <core/bdf.h>
 #include <core/utilities.h>
 #include <core/vector.h>

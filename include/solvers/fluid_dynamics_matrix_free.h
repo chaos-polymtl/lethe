@@ -4,7 +4,6 @@
 #ifndef lethe_fluid_dynamics_matrix_free_h
 #define lethe_fluid_dynamics_matrix_free_h
 
-#include <core/exceptions.h>
 #include <core/multiphysics.h>
 
 #include <solvers/fluid_dynamics_matrix_free_operators.h>

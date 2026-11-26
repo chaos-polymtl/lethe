@@ -6,7 +6,6 @@
 
 #include <core/output_struct.h>
 #include <core/parameters.h>
-#include <core/physics_solver.h>
 #include <core/simulation_control.h>
 #include <core/vector.h>
 
@@ -40,10 +39,7 @@
 #include <deal.II/numerics/error_estimator.h>
 #include <deal.II/numerics/solution_transfer.h>
 
-#include <algorithm>
-#include <complex>
 #include <memory>
-#include <ranges>
 
 
 /**

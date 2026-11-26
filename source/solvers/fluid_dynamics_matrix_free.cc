@@ -10,6 +10,7 @@
 #include <core/utilities.h>
 
 #include <solvers/fluid_dynamics_matrix_free.h>
+#include <solvers/solid_constraints.h>
 
 #include <deal.II/base/exceptions.h>
 

@@ -4,6 +4,7 @@
 #include <core/grids.h>
 #include <core/solutions_output.h>
 #include <core/sub_simulation_control.h>
+#include <core/time_integration_utilities.h>
 #include <core/utilities.h>
 
 #include <solvers/postprocessing_cfd.h>

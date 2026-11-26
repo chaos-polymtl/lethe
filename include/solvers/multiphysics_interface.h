@@ -23,6 +23,7 @@
 
 #include <solvers/auxiliary_physics.h>
 #include <solvers/postprocessing_probes.h>
+#include <solvers/simulation_parameters.h>
 
 #include <deal.II/base/exceptions.h>
 

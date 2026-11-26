@@ -6,6 +6,7 @@
 #include <core/time_integration_utilities.h>
 #include <core/utilities.h>
 
+#include <solvers/initial_conditions.h>
 #include <solvers/tracer.h>
 #include <solvers/tracer_assemblers.h>
 #include <solvers/tracer_scratch_data.h>

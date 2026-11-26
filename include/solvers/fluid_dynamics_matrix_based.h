@@ -4,7 +4,6 @@
 #ifndef lethe_fluid_dynamics_matrix_based_h
 #define lethe_fluid_dynamics_matrix_based_h
 
-#include <core/exceptions.h>
 #include <core/multiphysics.h>
 #include <core/vector.h>
 

@@ -1,7 +1,11 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
+#include <core/vector.h>
+
 #include <solvers/postprocessing_probes.h>
+
+#include <ranges>
 
 template <int dim>
 PostprocessingProbes<dim>::PostprocessingProbes(

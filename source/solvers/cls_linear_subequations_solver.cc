@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: Copyright (c) 2024-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
+#include <core/cls_boundary_conditions.h>
+
 #include <solvers/cls_linear_subequations_solver.h>
 
 #include <deal.II/dofs/dof_renumbering.h>

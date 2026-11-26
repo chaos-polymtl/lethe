@@ -7,9 +7,6 @@
 #include <core/parameters.h>
 #include <core/simulation_control.h>
 #include <core/utilities.h>
-#include <core/vector.h>
-
-#include <ranges>
 
 template <int dim>
 class PostprocessingProbes
