@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/bdf.h>
-#include <core/simulation_control.h>
-#include <core/utilities.h>
 
 #include <solvers/navier_stokes_cls_assemblers.h>
 #include <solvers/stabilization.h>

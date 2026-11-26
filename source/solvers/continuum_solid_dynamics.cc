@@ -23,7 +23,6 @@
 
 #include <deal.II/numerics/data_component_interpretation.h>
 
-#include <algorithm>
 #include <cmath>
 #include <iomanip>
 #include <string>

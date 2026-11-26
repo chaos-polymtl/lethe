@@ -8,7 +8,6 @@
 #include <core/mortar_coupling_manager.h>
 #include <core/sdirk_stage_data.h>
 #include <core/solutions_output.h>
-#include <core/time_integration_utilities.h>
 #include <core/utilities.h>
 
 #include <solvers/flow_control.h>

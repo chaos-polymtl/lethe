@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/bdf.h>
-#include <core/time_integration_utilities.h>
 
 #include <solvers/cahn_hilliard_assemblers.h>
 #include <solvers/copy_data.h>

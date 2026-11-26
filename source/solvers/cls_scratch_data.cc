@@ -5,7 +5,6 @@
 #include <core/bdf.h>
 #include <core/time_integration_utilities.h>
 #include <core/utilities.h>
-#include <core/vector.h>
 
 #include <solvers/cls_scratch_data.h>
 #include <solvers/physical_properties_manager.h>

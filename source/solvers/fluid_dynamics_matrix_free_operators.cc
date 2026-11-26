@@ -1,7 +1,6 @@
 // SPDX-FileCopyrightText: Copyright (c) 2023-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
-#include <core/bdf.h>
 #include <core/lethe_grid_tools.h>
 #include <core/sdirk_stage_data.h>
 #include <core/time_integration_utilities.h>

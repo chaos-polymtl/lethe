@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/tensors_and_points_dimension_manipulation.h>
-#include <core/vector.h>
 
 #include <solvers/time_harmonic_maxwell.h>
 #include <solvers/time_harmonic_maxwell_scratch_data.h>

@@ -4,7 +4,6 @@
 #include <core/ale.h>
 #include <core/bdf.h>
 #include <core/utilities.h>
-#include <core/vector.h>
 
 #include <solvers/cahn_hilliard_scratch_data.h>
 

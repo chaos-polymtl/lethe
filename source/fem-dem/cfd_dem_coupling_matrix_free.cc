@@ -8,7 +8,6 @@
 #include <core/utilities.h>
 
 #include <solvers/postprocessing_cfd.h>
-#include <solvers/postprocessing_velocities.h>
 
 #include <dem/dem_post_processing.h>
 #include <dem/explicit_euler_integrator.h>
