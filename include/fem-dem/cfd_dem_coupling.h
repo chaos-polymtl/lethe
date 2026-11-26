@@ -4,15 +4,12 @@
 #ifndef lethe_cfd_dem_coupling_h
 #define lethe_cfd_dem_coupling_h
 
-#include <solvers/navier_stokes_scratch_data.h>
-
 #include <dem/adaptive_sparse_contacts.h>
 #include <dem/data_containers.h>
 #include <dem/dem.h>
 #include <dem/dem_action_manager.h>
 #include <dem/dem_contact_manager.h>
 #include <dem/dem_solver_parameters.h>
-#include <dem/lagrangian_post_processing.h>
 #include <dem/periodic_boundaries_manipulator.h>
 #include <fem-dem/cfd_dem_simulation_parameters.h>
 #include <fem-dem/fluid_dynamics_vans.h>

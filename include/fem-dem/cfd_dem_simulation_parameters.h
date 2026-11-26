@@ -4,7 +4,6 @@
 #ifndef lethe_cfd_dem_simulation_parameters_h
 #define lethe_cfd_dem_simulation_parameters_h
 
-#include <core/manifolds.h>
 #include <core/parameters.h>
 #include <core/parameters_cfd_dem.h>
 

@@ -10,8 +10,6 @@
 #include <solvers/navier_stokes_assemblers.h>
 #include <solvers/navier_stokes_scratch_data.h>
 
-#include <fem-dem/cfd_dem_simulation_parameters.h>
-
 #include <deal.II/particles/particle_handler.h>
 
 

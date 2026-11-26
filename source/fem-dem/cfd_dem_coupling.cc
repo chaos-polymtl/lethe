@@ -5,9 +5,12 @@
 #include <core/solutions_output.h>
 #include <core/utilities.h>
 
+#include <solvers/postprocessing_cfd.h>
+
 #include <dem/dem_post_processing.h>
 #include <dem/explicit_euler_integrator.h>
 #include <dem/find_contact_detection_step.h>
+#include <dem/lagrangian_post_processing.h>
 #include <dem/multiphysics_integrator.h>
 #include <dem/particle_handler_conversion.h>
 #include <dem/particle_heat_transfer.h>

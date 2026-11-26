@@ -5,7 +5,6 @@
 #define lethe_gls_sharp_h
 
 #include <core/ib_particle.h>
-#include <core/ib_stencil.h>
 #include <core/shape.h>
 #include <core/vector.h>
 
@@ -13,8 +12,6 @@
 #include <solvers/postprocessors.h>
 
 #include <dem/data_containers.h>
-#include <dem/set_particle_particle_contact_force_model.h>
-#include <dem/visualization.h>
 #include <fem-dem/cfd_dem_simulation_parameters.h>
 #include <fem-dem/ib_particles_dem.h>
 

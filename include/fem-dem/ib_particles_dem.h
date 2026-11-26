@@ -7,7 +7,6 @@
 #include <core/ib_particle.h>
 
 #include <dem/particle_particle_contact_force.h>
-#include <dem/particle_wall_contact_force.h>
 
 #include <deal.II/base/tensor.h>
 
