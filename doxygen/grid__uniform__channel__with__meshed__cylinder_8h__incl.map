@@ -1,11 +1,9 @@
 <map id="/home/runner/work/lethe/lethe/include/core/grid_uniform_channel_with_meshed_cylinder.h" name="/home/runner/work/lethe/lethe/include/core/grid_uniform_channel_with_meshed_cylinder.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="252,5,483,84"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="160,5,391,84"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,140,167,168"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="268,86,135,137,133,132,264,83"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,84,123,135,121,130,204,85"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="190,140,360,168"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="337,83,298,131,295,126,332,86"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="277,83,278,126,273,124,273,87"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="384,132,537,177"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="402,82,435,121,429,119,400,87"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="561,140,635,168"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="451,82,559,134,553,133,450,87"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="343,82,413,124,408,124,342,87"/>
 </map>

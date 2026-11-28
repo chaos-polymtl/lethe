@@ -1,13 +1,11 @@
 <map id="/home/runner/work/lethe/lethe/source/core/grid_fichera_oven.cc" name="/home/runner/work/lethe/lethe/source/core/grid_fichera_oven.cc">
-<area shape="rect" id="Node000001" title=" " alt="" coords="291,5,473,67"/>
-<area shape="rect" id="Node000002" href="$grid__fichera__oven_8h.html" title=" " alt="" coords="185,115,366,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="349,66,304,107,301,103,344,69"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="390,115,590,143"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="419,65,466,105,460,105,417,70"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="197,5,378,67"/>
+<area shape="rect" id="Node000002" href="$grid__fichera__oven_8h.html" title=" " alt="" coords="90,115,271,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="254,66,209,107,206,103,250,69"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="295,115,496,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="324,65,371,105,366,105,323,70"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,191,167,218"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="244,143,135,187,133,182,239,143"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="166,142,116,183,113,179,161,144"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="190,191,360,218"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="277,141,278,176,273,173,273,145"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="385,191,459,218"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="302,141,385,184,380,184,301,146"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="198,141,249,181,244,181,197,146"/>
 </map>

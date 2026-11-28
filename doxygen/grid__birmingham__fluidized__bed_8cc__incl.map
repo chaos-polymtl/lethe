@@ -1,17 +1,13 @@
 <map id="/home/runner/work/lethe/lethe/source/core/grid_birmingham_fluidized_bed.cc" name="/home/runner/work/lethe/lethe/source/core/grid_birmingham_fluidized_bed.cc">
-<area shape="rect" id="Node000001" title=" " alt="" coords="429,5,647,67"/>
-<area shape="rect" id="Node000002" href="$grid__birmingham__fluidized__bed_8h.html" title=" " alt="" coords="249,115,414,160"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="477,67,391,110,389,106,472,69"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="438,124,638,151"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="540,66,540,109,536,106,536,70"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="662,124,832,151"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="602,65,709,117,703,117,602,70"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="274,5,492,67"/>
+<area shape="rect" id="Node000002" href="$grid__birmingham__fluidized__bed_8h.html" title=" " alt="" coords="94,115,259,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="318,69,237,110,234,106,323,66"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="283,124,484,151"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="385,65,386,109,381,106,382,70"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="508,124,678,151"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="448,65,554,116,549,117,447,70"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,216,167,244"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,162,137,213,135,208,271,158"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="158,159,112,207,108,203,153,161"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="191,208,344,252"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="318,159,293,197,289,193,314,161"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="368,216,423,244"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="348,158,380,204,375,202,345,162"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="448,216,522,244"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="369,158,452,208,447,208,367,163"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="199,157,238,197,233,197,197,162"/>
 </map>
