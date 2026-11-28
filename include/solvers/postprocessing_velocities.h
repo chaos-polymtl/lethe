@@ -62,6 +62,12 @@ public:
   AverageVelocities(DoFHandler<dim> &dof_handler);
 
   /**
+   * @brief Destructor. It is virtual since the class can be derived to
+   * average additional fields (e.g. AverageVelocitiesWithVoidFraction).
+   */
+  virtual ~AverageVelocities() = default;
+
+  /**
    * @brief Calculate time-averaged velocities and pressure using vector with no ghost
    * cells.
    *
@@ -75,15 +81,20 @@ public:
    * @param[in] time_step The current time step.
    *
    */
-  void
+  virtual void
   calculate_average_velocities(
     const VectorType                      &local_evaluation_point,
     const Parameters::PostProcessing<dim> &post_processing,
     const double                          &current_time,
     const double                          &time_step);
 
-
-  void
+  /**
+   * @brief Reevaluate the time-averaged fields from the accumulated sums and
+   * the total time over which the averaging has been carried out. This is used
+   * after a restart or a mesh adaptation, when the sums have been restored but
+   * no new contribution has been accumulated.
+   */
+  virtual void
   update_average_velocities();
 
   /**
@@ -149,7 +160,7 @@ public:
    * @param[in] mpi_communicator The communicator information.
    *
    */
-  void
+  virtual void
   initialize_vectors(const DofsType &locally_owned_dofs,
                      const DofsType &locally_relevant_dofs,
                      const MPI_Comm &mpi_communicator);
@@ -157,13 +168,13 @@ public:
   /**
    * @brief Prepare average velocity object for dynamic mesh adaptation.
    */
-  void
+  virtual void
   prepare_for_mesh_adaptation();
 
   /**
    * @brief Reestablish solution vectors after dynamic mesh adaptation.
    */
-  void
+  virtual void
   post_mesh_adaptation();
 
   /**
@@ -173,7 +184,7 @@ public:
    *
    * @return Vector with average values.
    */
-  std::vector<const VectorType *>
+  virtual std::vector<const VectorType *>
   save(const std::string &prefix);
 
   /**
@@ -183,7 +194,7 @@ public:
    *
    * @return Vector with average values.
    */
-  std::vector<VectorType *>
+  virtual std::vector<VectorType *>
   read(const std::string &prefix);
 
 
@@ -204,7 +215,7 @@ public:
    *
    * @param[in] current_time The time at which the simulation is restarted.
    */
-  void
+  virtual void
   sanitize_after_restart(const double current_time)
   {
     sum_velocity_dt               = sum_velocity_dt_with_ghost_cells;
@@ -220,10 +231,14 @@ public:
   /**
    * @brief Reinitialize the values of sum_velocities_dt_with_ghost_cells vector to 0 and the has_started_averaging flag to false. If the initial time for average velocities parameter is greater than the simulation time, the checkpointed time average velocities are ignored after a restart. This allows users to restart a simulation with a different averaging start time.
    */
-  void
+  virtual void
   zero_average_after_restart();
 
-private:
+  // The members are protected so that a derived class that averages additional
+  // fields (e.g. AverageVelocitiesWithVoidFraction) can reuse the support
+  // points and the state of the averaging (time step, averaging time, average
+  // velocities).
+protected:
   /**
    * @brief Global indices of the degrees of freedom located at one velocity
    * support point.

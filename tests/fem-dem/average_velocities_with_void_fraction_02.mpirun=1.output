@@ -1,0 +1,77 @@
+
+DEAL::3D Q1-Q1, void fraction Q1, Cuthill-McKee, global vector
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::3D Q2-Q1, void fraction Q1, Cuthill-McKee, global vector
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::3D Q1-Q1, void fraction Q2, Cuthill-McKee, global vector
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::3D Q2-Q2, void fraction Q1, no renumbering, global vector
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::2D Q2-Q1, void fraction Q1, Cuthill-McKee, global vector
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::3D Q1-Q1, void fraction Q1, Cuthill-McKee, deal.II vector
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::3D Q2-Q2, void fraction Q1, Cuthill-McKee, deal.II vector
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::2D Q1-Q1, void fraction Q2, Cuthill-McKee, deal.II vector
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::

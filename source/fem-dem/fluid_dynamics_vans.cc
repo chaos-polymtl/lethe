@@ -54,6 +54,20 @@ FluidDynamicsVANS<dim, PropertiesIndex>::FluidDynamicsVANS(
     this->multiphysics->enable_projected_particle_fields(
       PhysicsID::particle_temperature);
 
+  // In the VANS solvers, the time averages also include those weighted by the
+  // void fraction, which the base solver does not know. They replace the time
+  // averages of the base solver.
+  if (this->cfd_dem_simulation_parameters.cfd_parameters.post_processing
+        .calculate_average_velocities)
+    {
+      average_velocities_with_void_fraction = std::make_shared<
+        AverageVelocitiesWithVoidFraction<dim, GlobalVectorType, IndexSet>>(
+        *this->dof_handler,
+        *particle_projector.dof_handler,
+        *particle_projector.void_fraction_locally_relevant);
+      this->average_velocities = average_velocities_with_void_fraction;
+    }
+
   unsigned int n_pbc = 0;
   for (auto const &[id, type] :
        cfd_dem_simulation_parameters.cfd_parameters.boundary_conditions.type)
@@ -914,6 +928,10 @@ FluidDynamicsVANS<dim, PropertiesIndex>::gather_output_hook()
     std::vector<std::string>{"void_fraction"},
     std::vector<DataComponentInterpretation::DataComponentInterpretation>{
       DataComponentInterpretation::component_is_scalar});
+
+  if (average_velocities_with_void_fraction)
+    average_velocities_with_void_fraction->add_output_structs(
+      solution_output_structs);
 
   if (this->cfd_dem_simulation_parameters.void_fraction->output_qcm)
     {
