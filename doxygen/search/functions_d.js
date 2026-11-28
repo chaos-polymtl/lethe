@@ -20,7 +20,8 @@ var searchData=
   ['no_5frolling_5ftorque_17',['no_rolling_torque',['../particle__wall__rolling__resistance__torque_8h.html#a8697aa56bb93f52a9d8257092a2aa388',1,'particle_wall_rolling_resistance_torque.h']]],
   ['nonetracerreactionprefactor_18',['NoneTracerReactionPrefactor',['../classNoneTracerReactionPrefactor.html#a392025117e9d98d2b65b9abc909e5b1d',1,'NoneTracerReactionPrefactor']]],
   ['normaldistribution_19',['NormalDistribution',['../classNormalDistribution.html#a0dc4c8db39fe7887570442aad502f685',1,'NormalDistribution']]],
-  ['number_5fof_5finterpolation_5fsupport_5fpoints_20',['number_of_interpolation_support_points',['../classIBStencil.html#aba918887e551ed89a416f28737cc707e',1,'IBStencil']]],
-  ['number_5fof_5fprevious_5fsolutions_21',['number_of_previous_solutions',['../bdf_8h.html#a79e44dc10ababc737a8659c2f5f8c18a',1,'bdf.h']]],
-  ['numerical_5fjacobian_22',['numerical_jacobian',['../classInterfacePropertyModel.html#a1447682647905a04a66677e0692b7a0f',1,'InterfacePropertyModel::numerical_jacobian()'],['../classPhysicalPropertyModel.html#a6be82a7f56166add6af232ac511194d4',1,'PhysicalPropertyModel::numerical_jacobian()']]]
+  ['nucleation_5fis_5fenabled_20',['nucleation_is_enabled',['../classQMOMSourceTerms.html#a296384ef15aa5011d82f1a2452a34221',1,'QMOMSourceTerms']]],
+  ['number_5fof_5finterpolation_5fsupport_5fpoints_21',['number_of_interpolation_support_points',['../classIBStencil.html#aba918887e551ed89a416f28737cc707e',1,'IBStencil']]],
+  ['number_5fof_5fprevious_5fsolutions_22',['number_of_previous_solutions',['../bdf_8h.html#a79e44dc10ababc737a8659c2f5f8c18a',1,'bdf.h']]],
+  ['numerical_5fjacobian_23',['numerical_jacobian',['../classInterfacePropertyModel.html#a1447682647905a04a66677e0692b7a0f',1,'InterfacePropertyModel::numerical_jacobian()'],['../classPhysicalPropertyModel.html#a6be82a7f56166add6af232ac511194d4',1,'PhysicalPropertyModel::numerical_jacobian()']]]
 ];

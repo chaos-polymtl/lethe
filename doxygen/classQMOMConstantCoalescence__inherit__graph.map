@@ -1,0 +1,5 @@
+<map id="QMOMConstantCoalescence" name="QMOMConstantCoalescence">
+<area shape="rect" id="Node000001" title="Constant coalescence kernel: beta = a. Then dM_0/dt = &#45;a M_0^2 / 2." alt="" coords="12,81,218,109"/>
+<area shape="rect" id="Node000002" href="$classQMOMCoalescenceModelBase.html" title="Base class of the coalescence models." alt="" coords="5,5,225,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,47,117,82,113,79,113,51"/>
+</map>

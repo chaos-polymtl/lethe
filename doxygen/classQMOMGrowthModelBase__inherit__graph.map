@@ -1,0 +1,9 @@
+<map id="QMOMGrowthModelBase" name="QMOMGrowthModelBase">
+<area shape="rect" id="Node000001" title="Base class of the growth models." alt="" coords="192,5,376,33"/>
+<area shape="rect" id="Node000002" href="$classQMOMConstantGrowth.html" title="Constant growth: G = a. All the sizes increase by the same amount." alt="" coords="5,81,176,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="238,40,126,83,124,78,233,38"/>
+<area shape="rect" id="Node000003" href="$classQMOMFunctionGrowth.html" title="Growth rate given by an expression of the particle size xi and of the time t." alt="" coords="200,81,368,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="286,47,286,82,282,79,282,51"/>
+<area shape="rect" id="Node000004" href="$classQMOMLinearGrowth.html" title="Linear growth: G = a xi. All the sizes are multiplied by exp(a t)." alt="" coords="392,81,544,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="331,37,438,80,433,81,330,42"/>
+</map>

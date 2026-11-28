@@ -58,29 +58,29 @@
 </a>
 </g>
 </g>
-<!-- Node281 -->
-<g id="Node000281" class="node">
-<title>Node281</title>
-<g id="a_Node000281"><a xlink:href="parameters_8cc.html" target="_top" xlink:title=" ">
+<!-- Node283 -->
+<g id="Node000283" class="node">
+<title>Node283</title>
+<g id="a_Node000283"><a xlink:href="parameters_8cc.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="3741.99,-381.62 3566.24,-381.62 3566.24,-348.12 3741.99,-348.12 3741.99,-381.62"/>
 <text xml:space="preserve" text-anchor="start" x="3574.24" y="-368.12" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="middle" x="3654.11" y="-355.38" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/source/core/parameters.cc</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node281 -->
-<g id="edge89_Node000001_Node000281" class="edge">
-<title>Node1&#45;&gt;Node281</title>
-<g id="a_edge89_Node000001_Node000281"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node283 -->
+<g id="edge89_Node000001_Node000283" class="edge">
+<title>Node1&#45;&gt;Node283</title>
+<g id="a_edge89_Node000001_Node000283"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2368.17,-582.6C2409.24,-559.67 2478.16,-524.34 2542.11,-506.25 2977,-383.23 3106.3,-462.27 3552.11,-388 3562.3,-386.3 3573.01,-384.26 3583.5,-382.12"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2366.65,-579.43 2359.66,-587.4 2370.09,-585.53 2366.65,-579.43"/>
 </a>
 </g>
 </g>
-<!-- Node283 -->
-<g id="Node000283" class="node">
-<title>Node283</title>
-<g id="a_Node000283"><a xlink:href="shape__parsing_8h.html" target="_top" xlink:title=" ">
+<!-- Node285 -->
+<g id="Node000285" class="node">
+<title>Node285</title>
+<g id="a_Node000285"><a xlink:href="shape__parsing_8h.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="2400.24,-552.5 2261.99,-552.5 2261.99,-506.25 2400.24,-506.25 2400.24,-552.5"/>
 <text xml:space="preserve" text-anchor="start" x="2269.99" y="-539" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="start" x="2269.99" y="-526.25" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/include/core/shape</text>
@@ -88,29 +88,29 @@
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node283 -->
-<g id="edge84_Node000001_Node000283" class="edge">
-<title>Node1&#45;&gt;Node283</title>
-<g id="a_edge84_Node000001_Node000283"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node285 -->
+<g id="edge84_Node000001_Node000285" class="edge">
+<title>Node1&#45;&gt;Node285</title>
+<g id="a_edge84_Node000001_Node000285"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2331.11,-576.89C2331.11,-568.96 2331.11,-560.41 2331.11,-552.82"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2327.61,-576.71 2331.11,-586.71 2334.61,-576.71 2327.61,-576.71"/>
 </a>
 </g>
 </g>
-<!-- Node285 -->
-<g id="Node000285" class="node">
-<title>Node285</title>
-<g id="a_Node000285"><a xlink:href="shape_8cc.html" target="_top" xlink:title=" ">
+<!-- Node287 -->
+<g id="Node000287" class="node">
+<title>Node287</title>
+<g id="a_Node000287"><a xlink:href="shape_8cc.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="2699.49,-546.12 2550.74,-546.12 2550.74,-512.62 2699.49,-512.62 2699.49,-546.12"/>
 <text xml:space="preserve" text-anchor="start" x="2558.74" y="-532.62" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="middle" x="2625.11" y="-519.88" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/source/core/shape.cc</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node285 -->
-<g id="edge90_Node000001_Node000285" class="edge">
-<title>Node1&#45;&gt;Node285</title>
-<g id="a_edge90_Node000001_Node000285"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node287 -->
+<g id="edge90_Node000001_Node000287" class="edge">
+<title>Node1&#45;&gt;Node287</title>
+<g id="a_edge90_Node000001_Node000287"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2406.59,-585.29C2445.57,-575.5 2493.89,-563.36 2537.11,-552.5 2544.75,-550.58 2552.76,-548.57 2560.71,-546.57"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2405.91,-581.85 2397.07,-587.68 2407.62,-588.64 2405.91,-581.85"/>
 </a>
@@ -184,10 +184,10 @@
 </a>
 </g>
 </g>
-<!-- Node282 -->
-<g id="Node000282" class="node">
-<title>Node282</title>
-<g id="a_Node000282"><a xlink:href="ib__particle_8cc.html" target="_top" xlink:title=" ">
+<!-- Node284 -->
+<g id="Node000284" class="node">
+<title>Node284</title>
+<g id="a_Node000284"><a xlink:href="ib__particle_8cc.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="2303.11,-470.25 2167.11,-470.25 2167.11,-424 2303.11,-424 2303.11,-470.25"/>
 <text xml:space="preserve" text-anchor="start" x="2175.11" y="-456.75" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="start" x="2175.11" y="-444" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/source/core/ib</text>
@@ -195,10 +195,10 @@
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node282 -->
-<g id="edge83_Node000002_Node000282" class="edge">
-<title>Node2&#45;&gt;Node282</title>
-<g id="a_edge83_Node000002_Node000282"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node284 -->
+<g id="edge83_Node000002_Node000284" class="edge">
+<title>Node2&#45;&gt;Node284</title>
+<g id="a_edge83_Node000002_Node000284"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1272.86,-525.83C1472.27,-519.1 1988.64,-499.34 2158.11,-470.25 2160.99,-469.76 2163.92,-469.19 2166.86,-468.58"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1273,-522.32 1263.12,-526.15 1273.24,-529.32 1273,-522.32"/>
 </a>
@@ -752,10 +752,10 @@
 </a>
 </g>
 </g>
-<!-- Node259 -->
-<g id="Node000259" class="node">
-<title>Node259</title>
-<g id="a_Node000259"><a xlink:href="phase__change_8h.html" target="_top" xlink:title=" ">
+<!-- Node261 -->
+<g id="Node000261" class="node">
+<title>Node261</title>
+<g id="a_Node000261"><a xlink:href="phase__change_8h.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="2322.24,-388 2183.99,-388 2183.99,-341.75 2322.24,-341.75 2322.24,-388"/>
 <text xml:space="preserve" text-anchor="start" x="2191.99" y="-374.5" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="start" x="2191.99" y="-361.75" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/include/core/phase</text>
@@ -763,10 +763,10 @@
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node259 -->
-<g id="edge41_Node000007_Node000259" class="edge">
-<title>Node7&#45;&gt;Node259</title>
-<g id="a_edge41_Node000007_Node000259"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node261 -->
+<g id="edge41_Node000007_Node000261" class="edge">
+<title>Node7&#45;&gt;Node261</title>
+<g id="a_edge41_Node000007_Node000261"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2111.13,-425.53C2138.11,-414.2 2171.63,-400.11 2199.32,-388.48"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2110.02,-422.2 2102.16,-429.3 2112.73,-428.65 2110.02,-422.2"/>
 </a>
@@ -812,10 +812,10 @@
 </a>
 </g>
 </g>
-<!-- Node260 -->
-<g id="Node000260" class="node">
-<title>Node260</title>
-<g id="a_Node000260"><a xlink:href="physics__solver__strategy_8h.html" target="_top" xlink:title=" ">
+<!-- Node262 -->
+<g id="Node000262" class="node">
+<title>Node262</title>
+<g id="a_Node000262"><a xlink:href="physics__solver__strategy_8h.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="3357.99,-388 3212.24,-388 3212.24,-341.75 3357.99,-341.75 3357.99,-388"/>
 <text xml:space="preserve" text-anchor="start" x="3220.24" y="-374.5" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="start" x="3220.24" y="-361.75" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/include/core/physics</text>
@@ -823,19 +823,19 @@
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node260 -->
-<g id="edge45_Node000007_Node000260" class="edge">
-<title>Node7&#45;&gt;Node260</title>
-<g id="a_edge45_Node000007_Node000260"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node262 -->
+<g id="edge45_Node000007_Node000262" class="edge">
+<title>Node7&#45;&gt;Node262</title>
+<g id="a_edge45_Node000007_Node000262"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2135.58,-427.69C2143.15,-426.24 2150.76,-424.96 2158.11,-424 2616.67,-363.79 2740.26,-453.37 3198.11,-388 3202.59,-387.36 3207.16,-386.58 3211.76,-385.71"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2135.13,-424.2 2126.02,-429.62 2136.52,-431.07 2135.13,-424.2"/>
 </a>
 </g>
 </g>
-<!-- Node264 -->
-<g id="Node000264" class="node">
-<title>Node264</title>
-<g id="a_Node000264"><a xlink:href="pvd__handler_8h.html" target="_top" xlink:title=" ">
+<!-- Node266 -->
+<g id="Node000266" class="node">
+<title>Node266</title>
+<g id="a_Node000266"><a xlink:href="pvd__handler_8h.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="2730.11,-299.38 2594.11,-299.38 2594.11,-253.12 2730.11,-253.12 2730.11,-299.38"/>
 <text xml:space="preserve" text-anchor="start" x="2602.11" y="-285.88" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="start" x="2602.11" y="-273.12" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/include/core/pvd</text>
@@ -843,10 +843,10 @@
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node264 -->
-<g id="edge48_Node000007_Node000264" class="edge">
-<title>Node7&#45;&gt;Node264</title>
-<g id="a_edge48_Node000007_Node000264"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node266 -->
+<g id="edge48_Node000007_Node000266" class="edge">
+<title>Node7&#45;&gt;Node266</title>
+<g id="a_edge48_Node000007_Node000266"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2137.53,-427.65C2144.46,-426.28 2151.4,-425.04 2158.11,-424 2257.04,-408.72 2524.21,-444.1 2607.11,-388 2637.34,-367.55 2651.67,-325.42 2657.89,-299.42"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2137.24,-424.14 2128.15,-429.58 2138.65,-430.99 2137.24,-424.14"/>
 </a>
@@ -872,10 +872,10 @@
 </a>
 </g>
 </g>
-<!-- Node268 -->
-<g id="Node000268" class="node">
-<title>Node268</title>
-<g id="a_Node000268"><a xlink:href="sdirk__stage__data_8h.html" target="_top" xlink:title=" ">
+<!-- Node270 -->
+<g id="Node000270" class="node">
+<title>Node270</title>
+<g id="a_Node000270"><a xlink:href="sdirk__stage__data_8h.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="3002.11,-388 2866.11,-388 2866.11,-341.75 3002.11,-341.75 3002.11,-388"/>
 <text xml:space="preserve" text-anchor="start" x="2874.11" y="-374.5" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="start" x="2874.11" y="-361.75" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/include/core/sdirk</text>
@@ -883,19 +883,19 @@
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node268 -->
-<g id="edge51_Node000007_Node000268" class="edge">
-<title>Node7&#45;&gt;Node268</title>
-<g id="a_edge51_Node000007_Node000268"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node270 -->
+<g id="edge51_Node000007_Node000270" class="edge">
+<title>Node7&#45;&gt;Node270</title>
+<g id="a_edge51_Node000007_Node000270"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2136.38,-427.66C2143.69,-426.25 2151.03,-424.99 2158.11,-424 2463.98,-381.15 2547.08,-436.5 2852.11,-388 2856.63,-387.28 2861.25,-386.41 2865.89,-385.44"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2135.92,-424.19 2126.82,-429.61 2137.32,-431.04 2135.92,-424.19"/>
 </a>
 </g>
 </g>
-<!-- Node270 -->
-<g id="Node000270" class="node">
-<title>Node270</title>
-<g id="a_Node000270"><a xlink:href="solid__objects__parameters_8h.html" target="_top" xlink:title="Parameter classes for solid objects used in Nitsche immersed boundary and DEM simulations.">
+<!-- Node272 -->
+<g id="Node000272" class="node">
+<title>Node272</title>
+<g id="a_Node000272"><a xlink:href="solid__objects__parameters_8h.html" target="_top" xlink:title="Parameter classes for solid objects used in Nitsche immersed boundary and DEM simulations.">
 <polygon fill="#fff0f0" stroke="red" points="528.11,-388 392.11,-388 392.11,-341.75 528.11,-341.75 528.11,-388"/>
 <text xml:space="preserve" text-anchor="start" x="400.11" y="-374.5" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="start" x="400.11" y="-361.75" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/include/core/solid</text>
@@ -903,19 +903,19 @@
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node270 -->
-<g id="edge55_Node000007_Node000270" class="edge">
-<title>Node7&#45;&gt;Node270</title>
-<g id="a_edge55_Node000007_Node000270"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node272 -->
+<g id="edge55_Node000007_Node000272" class="edge">
+<title>Node7&#45;&gt;Node272</title>
+<g id="a_edge55_Node000007_Node000272"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1963.13,-445.47C1670.58,-443.05 813.18,-432.25 537.11,-388 534.23,-387.54 531.3,-387 528.35,-386.41"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1963.01,-448.97 1973.04,-445.55 1963.06,-441.97 1963.01,-448.97"/>
 </a>
 </g>
 </g>
-<!-- Node274 -->
-<g id="Node000274" class="node">
-<title>Node274</title>
-<g id="a_Node000274"><a xlink:href="time__integration__utilities_8h.html" target="_top" xlink:title=" ">
+<!-- Node276 -->
+<g id="Node000276" class="node">
+<title>Node276</title>
+<g id="a_Node000276"><a xlink:href="time__integration__utilities_8h.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="3156.11,-388 3020.11,-388 3020.11,-341.75 3156.11,-341.75 3156.11,-388"/>
 <text xml:space="preserve" text-anchor="start" x="3028.11" y="-374.5" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="start" x="3028.11" y="-361.75" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/include/core/time</text>
@@ -923,19 +923,19 @@
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node274 -->
-<g id="edge59_Node000007_Node000274" class="edge">
-<title>Node7&#45;&gt;Node274</title>
-<g id="a_edge59_Node000007_Node000274"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node276 -->
+<g id="edge59_Node000007_Node000276" class="edge">
+<title>Node7&#45;&gt;Node276</title>
+<g id="a_edge59_Node000007_Node000276"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2136.2,-427.63C2143.57,-426.21 2150.96,-424.97 2158.11,-424 2534.14,-373.18 2636.57,-448.82 3011.11,-388 3014,-387.53 3016.92,-386.99 3019.87,-386.39"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2135.66,-424.16 2126.55,-429.58 2137.04,-431.02 2135.66,-424.16"/>
 </a>
 </g>
 </g>
-<!-- Node275 -->
-<g id="Node000275" class="node">
-<title>Node275</title>
-<g id="a_Node000275"><a xlink:href="flow__control_8h.html" target="_top" xlink:title=" ">
+<!-- Node277 -->
+<g id="Node000277" class="node">
+<title>Node277</title>
+<g id="a_Node000277"><a xlink:href="flow__control_8h.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="1512.11,-210.75 1376.11,-210.75 1376.11,-164.5 1512.11,-164.5 1512.11,-210.75"/>
 <text xml:space="preserve" text-anchor="start" x="1384.11" y="-197.25" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="start" x="1384.11" y="-184.5" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/include/solvers</text>
@@ -943,19 +943,19 @@
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node275 -->
-<g id="edge69_Node000007_Node000275" class="edge">
-<title>Node7&#45;&gt;Node275</title>
-<g id="a_edge69_Node000007_Node000275"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node277 -->
+<g id="edge69_Node000007_Node000277" class="edge">
+<title>Node7&#45;&gt;Node277</title>
+<g id="a_edge69_Node000007_Node000277"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1963.09,-445.06C1781.33,-442.07 1409.41,-430.74 1370.11,-388 1322.5,-336.23 1386.73,-251.1 1422.71,-210.93"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1962.95,-448.56 1973,-445.22 1963.06,-441.56 1962.95,-448.56"/>
 </a>
 </g>
 </g>
-<!-- Node277 -->
-<g id="Node000277" class="node">
-<title>Node277</title>
-<g id="a_Node000277"><a xlink:href="postprocessing__scalar_8h.html" target="_top" xlink:title=" ">
+<!-- Node279 -->
+<g id="Node000279" class="node">
+<title>Node279</title>
+<g id="a_Node000279"><a xlink:href="postprocessing__scalar_8h.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="1571.11,-299.38 1435.11,-299.38 1435.11,-253.12 1571.11,-253.12 1571.11,-299.38"/>
 <text xml:space="preserve" text-anchor="start" x="1443.11" y="-285.88" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="start" x="1443.11" y="-273.12" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/include/solvers</text>
@@ -963,19 +963,19 @@
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node277 -->
-<g id="edge74_Node000007_Node000277" class="edge">
-<title>Node7&#45;&gt;Node277</title>
-<g id="a_edge74_Node000007_Node000277"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node279 -->
+<g id="edge74_Node000007_Node000279" class="edge">
+<title>Node7&#45;&gt;Node279</title>
+<g id="a_edge74_Node000007_Node000279"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1963.2,-443.18C1842.66,-438.04 1647.36,-424.25 1585.11,-388 1566.92,-377.4 1534.98,-329.03 1516.8,-299.83"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1962.97,-446.67 1973.11,-443.59 1963.26,-439.68 1962.97,-446.67"/>
 </a>
 </g>
 </g>
-<!-- Node279 -->
-<g id="Node000279" class="node">
-<title>Node279</title>
-<g id="a_Node000279"><a xlink:href="postprocessing__velocities_8h.html" target="_top" xlink:title=" ">
+<!-- Node281 -->
+<g id="Node000281" class="node">
+<title>Node281</title>
+<g id="a_Node000281"><a xlink:href="postprocessing__velocities_8h.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="1722.11,-210.75 1568.11,-210.75 1568.11,-164.5 1722.11,-164.5 1722.11,-210.75"/>
 <text xml:space="preserve" text-anchor="start" x="1576.11" y="-197.25" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="start" x="1576.11" y="-184.5" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/include/solvers</text>
@@ -983,19 +983,19 @@
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node279 -->
-<g id="edge76_Node000007_Node000279" class="edge">
-<title>Node7&#45;&gt;Node279</title>
-<g id="a_edge76_Node000007_Node000279"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node281 -->
+<g id="edge76_Node000007_Node000281" class="edge">
+<title>Node7&#45;&gt;Node281</title>
+<g id="a_edge76_Node000007_Node000281"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1963.24,-439.53C1842.86,-430.49 1652.8,-412.51 1631.11,-388 1587.19,-338.37 1616.6,-251.81 1634.37,-211.06"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1962.93,-443.02 1973.16,-440.27 1963.45,-436.04 1962.93,-443.02"/>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node281 -->
-<g id="edge79_Node000007_Node000281" class="edge">
-<title>Node7&#45;&gt;Node281</title>
-<g id="a_edge79_Node000007_Node000281"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node283 -->
+<g id="edge79_Node000007_Node000283" class="edge">
+<title>Node7&#45;&gt;Node283</title>
+<g id="a_edge79_Node000007_Node000283"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2135.39,-427.65C2143.03,-426.2 2150.7,-424.94 2158.11,-424 2772.95,-346.01 2936.79,-462.02 3552.11,-388 3563.81,-386.59 3576.14,-384.47 3588.03,-382.1"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2134.87,-424.19 2125.75,-429.59 2136.25,-431.05 2134.87,-424.19"/>
 </a>
@@ -1199,118 +1199,118 @@
 </a>
 </g>
 </g>
-<!-- Node259&#45;&gt;Node127 -->
-<g id="edge42_Node000259_Node000127" class="edge">
-<title>Node259&#45;&gt;Node127</title>
-<g id="a_edge42_Node000259_Node000127"><a xlink:title=" ">
+<!-- Node261&#45;&gt;Node127 -->
+<g id="edge42_Node000261_Node000127" class="edge">
+<title>Node261&#45;&gt;Node127</title>
+<g id="a_edge42_Node000261_Node000127"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2209.29,-335.12C2191.71,-323.58 2171.75,-310.48 2155.28,-299.67"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2207.23,-337.95 2217.51,-340.51 2211.07,-332.1 2207.23,-337.95"/>
 </a>
 </g>
 </g>
-<!-- Node259&#45;&gt;Node129 -->
-<g id="edge43_Node000259_Node000129" class="edge">
-<title>Node259&#45;&gt;Node129</title>
-<g id="a_edge43_Node000259_Node000129"><a xlink:title=" ">
+<!-- Node261&#45;&gt;Node129 -->
+<g id="edge43_Node000261_Node000129" class="edge">
+<title>Node261&#45;&gt;Node129</title>
+<g id="a_edge43_Node000261_Node000129"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2265.6,-331.1C2269.58,-320.66 2273.89,-309.34 2277.53,-299.78"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2262.44,-329.56 2262.15,-340.15 2268.98,-332.05 2262.44,-329.56"/>
 </a>
 </g>
 </g>
-<!-- Node260&#45;&gt;Node177 -->
-<g id="edge46_Node000260_Node000177" class="edge">
-<title>Node260&#45;&gt;Node177</title>
-<g id="a_edge46_Node000260_Node000177"><a xlink:title=" ">
+<!-- Node262&#45;&gt;Node177 -->
+<g id="edge46_Node000262_Node000177" class="edge">
+<title>Node262&#45;&gt;Node177</title>
+<g id="a_edge46_Node000262_Node000177"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M3299.1,-331.14C3302.62,-322.88 3306.38,-314.07 3309.82,-306.03"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="3295.94,-329.6 3295.23,-340.18 3302.38,-332.35 3295.94,-329.6"/>
 </a>
 </g>
 </g>
-<!-- Node260&#45;&gt;Node178 -->
-<g id="edge47_Node000260_Node000178" class="edge">
-<title>Node260&#45;&gt;Node178</title>
-<g id="a_edge47_Node000260_Node000178"><a xlink:title=" ">
+<!-- Node262&#45;&gt;Node178 -->
+<g id="edge47_Node000262_Node000178" class="edge">
+<title>Node262&#45;&gt;Node178</title>
+<g id="a_edge47_Node000262_Node000178"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M3254.39,-332.77C3248.14,-324.61 3242.46,-315.38 3239.11,-305.75 3230.5,-280.98 3227,-270.01 3239.11,-246.75 3246.83,-231.93 3260.25,-220.1 3274.07,-211.09"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="3251.56,-334.84 3260.62,-340.33 3256.96,-330.39 3251.56,-334.84"/>
 </a>
 </g>
 </g>
-<!-- Node264&#45;&gt;Node47 -->
-<g id="edge49_Node000264_Node000047" class="edge">
-<title>Node264&#45;&gt;Node47</title>
-<g id="a_edge49_Node000264_Node000047"><a xlink:title=" ">
+<!-- Node266&#45;&gt;Node47 -->
+<g id="edge49_Node000266_Node000047" class="edge">
+<title>Node266&#45;&gt;Node47</title>
+<g id="a_edge49_Node000266_Node000047"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2629.88,-245.33C2599.44,-219.06 2551.25,-182.32 2502.11,-164.5 2398.09,-126.78 2071.69,-112.65 1928.54,-108.17"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2627.39,-247.81 2637.22,-251.78 2632.01,-242.55 2627.39,-247.81"/>
 </a>
 </g>
 </g>
-<!-- Node268&#45;&gt;Node47 -->
-<g id="edge52_Node000268_Node000047" class="edge">
-<title>Node268&#45;&gt;Node47</title>
-<g id="a_edge52_Node000268_Node000047"><a xlink:title=" ">
+<!-- Node270&#45;&gt;Node47 -->
+<g id="edge52_Node000270_Node000047" class="edge">
+<title>Node270&#45;&gt;Node47</title>
+<g id="a_edge52_Node000270_Node000047"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2961.04,-332.15C2979.19,-306.77 2996.43,-271.46 2976.11,-246.75 2909.13,-165.31 2160.68,-121.36 1928.43,-109.62"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2958.25,-330.05 2955.03,-340.14 2963.84,-334.26 2958.25,-330.05"/>
 </a>
 </g>
 </g>
-<!-- Node268&#45;&gt;Node24 -->
-<g id="edge53_Node000268_Node000024" class="edge">
-<title>Node268&#45;&gt;Node24</title>
-<g id="a_edge53_Node000268_Node000024"><a xlink:title=" ">
+<!-- Node270&#45;&gt;Node24 -->
+<g id="edge53_Node000270_Node000024" class="edge">
+<title>Node270&#45;&gt;Node24</title>
+<g id="a_edge53_Node000270_Node000024"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2915.95,-331.76C2909.93,-321.13 2903.38,-309.54 2897.86,-299.78"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2912.78,-333.27 2920.75,-340.25 2918.87,-329.82 2912.78,-333.27"/>
 </a>
 </g>
 </g>
-<!-- Node270&#45;&gt;Node182 -->
-<g id="edge56_Node000270_Node000182" class="edge">
-<title>Node270&#45;&gt;Node182</title>
-<g id="a_edge56_Node000270_Node000182"><a xlink:title=" ">
+<!-- Node272&#45;&gt;Node182 -->
+<g id="edge56_Node000272_Node000182" class="edge">
+<title>Node272&#45;&gt;Node182</title>
+<g id="a_edge56_Node000272_Node000182"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M539.44,-341.11C599.9,-324.12 658.67,-307.95 702.71,-295.89"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="538.67,-337.69 529.99,-343.76 540.57,-344.42 538.67,-337.69"/>
 </a>
 </g>
 </g>
-<!-- Node274&#45;&gt;Node5 -->
-<g id="edge61_Node000274_Node000005" class="edge">
-<title>Node274&#45;&gt;Node5</title>
-<g id="a_edge61_Node000274_Node000005"><a xlink:title=" ">
+<!-- Node276&#45;&gt;Node5 -->
+<g id="edge61_Node000276_Node000005" class="edge">
+<title>Node276&#45;&gt;Node5</title>
+<g id="a_edge61_Node000276_Node000005"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M3068.37,-331.93C3026.18,-263.68 2928.16,-105.1 2891.91,-46.45"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="3065.14,-333.37 3073.37,-340.03 3071.09,-329.69 3065.14,-333.37"/>
 </a>
 </g>
 </g>
-<!-- Node274&#45;&gt;Node24 -->
-<g id="edge60_Node000274_Node000024" class="edge">
-<title>Node274&#45;&gt;Node24</title>
-<g id="a_edge60_Node000274_Node000024"><a xlink:title=" ">
+<!-- Node276&#45;&gt;Node24 -->
+<g id="edge60_Node000276_Node000024" class="edge">
+<title>Node276&#45;&gt;Node24</title>
+<g id="a_edge60_Node000276_Node000024"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M3024.86,-336.88C2996.98,-324.99 2964.58,-311.16 2938.01,-299.82"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="3023.34,-340.04 3033.91,-340.75 3026.09,-333.6 3023.34,-340.04"/>
 </a>
 </g>
 </g>
-<!-- Node275&#45;&gt;Node47 -->
-<g id="edge70_Node000275_Node000047" class="edge">
-<title>Node275&#45;&gt;Node47</title>
-<g id="a_edge70_Node000275_Node000047"><a xlink:title=" ">
+<!-- Node277&#45;&gt;Node47 -->
+<g id="edge70_Node000277_Node000047" class="edge">
+<title>Node277&#45;&gt;Node47</title>
+<g id="a_edge70_Node000277_Node000047"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1523.59,-165.06C1524.43,-164.87 1525.28,-164.69 1526.11,-164.5 1617.34,-144.3 1723.86,-126.8 1791.63,-116.42"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1522.86,-161.64 1513.93,-167.34 1524.46,-168.45 1522.86,-161.64"/>
 </a>
 </g>
 </g>
-<!-- Node277&#45;&gt;Node47 -->
-<g id="edge75_Node000277_Node000047" class="edge">
-<title>Node277&#45;&gt;Node47</title>
-<g id="a_edge75_Node000277_Node000047"><a xlink:title=" ">
+<!-- Node279&#45;&gt;Node47 -->
+<g id="edge75_Node000279_Node000047" class="edge">
+<title>Node279&#45;&gt;Node47</title>
+<g id="a_edge75_Node000279_Node000047"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1511.39,-241.82C1519.39,-216.67 1534.06,-183.41 1559.11,-164.5 1595,-137.4 1714.68,-120.75 1791.89,-112.56"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1508.08,-240.69 1508.6,-251.27 1514.79,-242.67 1508.08,-240.69"/>
 </a>
 </g>
 </g>
-<!-- Node279&#45;&gt;Node47 -->
-<g id="edge77_Node000279_Node000047" class="edge">
-<title>Node279&#45;&gt;Node47</title>
-<g id="a_edge77_Node000279_Node000047"><a xlink:title=" ">
+<!-- Node281&#45;&gt;Node47 -->
+<g id="edge77_Node000281_Node000047" class="edge">
+<title>Node281&#45;&gt;Node47</title>
+<g id="a_edge77_Node000281_Node000047"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1716.14,-160.11C1743.2,-150.01 1773.76,-138.61 1799.73,-128.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1715.14,-156.75 1706.99,-163.53 1717.58,-163.31 1715.14,-156.75"/>
 </a>
@@ -1325,28 +1325,28 @@
 </a>
 </g>
 </g>
-<!-- Node283&#45;&gt;Node281 -->
-<g id="edge86_Node000283_Node000281" class="edge">
-<title>Node283&#45;&gt;Node281</title>
-<g id="a_edge86_Node000283_Node000281"><a xlink:title=" ">
+<!-- Node285&#45;&gt;Node283 -->
+<g id="edge86_Node000285_Node000283" class="edge">
+<title>Node285&#45;&gt;Node283</title>
+<g id="a_edge86_Node000285_Node000283"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2327.26,-494.87C2326.61,-471.31 2330.28,-441.06 2350.11,-424 2400.76,-380.44 3485.8,-396.12 3552.11,-388 3563.71,-386.58 3575.94,-384.47 3587.75,-382.11"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2323.76,-494.84 2327.82,-504.63 2330.74,-494.44 2323.76,-494.84"/>
 </a>
 </g>
 </g>
-<!-- Node283&#45;&gt;Node282 -->
-<g id="edge85_Node000283_Node000282" class="edge">
-<title>Node283&#45;&gt;Node282</title>
-<g id="a_edge85_Node000283_Node000282"><a xlink:title=" ">
+<!-- Node285&#45;&gt;Node284 -->
+<g id="edge85_Node000285_Node000284" class="edge">
+<title>Node285&#45;&gt;Node284</title>
+<g id="a_edge85_Node000285_Node000284"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2295.46,-498.57C2284.35,-489.29 2272.3,-479.21 2261.91,-470.52"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2293.04,-501.11 2302.95,-504.84 2297.53,-495.74 2293.04,-501.11"/>
 </a>
 </g>
 </g>
-<!-- Node284 -->
-<g id="Node000284" class="node">
-<title>Node284</title>
-<g id="a_Node000284"><a xlink:href="shape__parsing_8cc.html" target="_top" xlink:title=" ">
+<!-- Node286 -->
+<g id="Node000286" class="node">
+<title>Node286</title>
+<g id="a_Node000286"><a xlink:href="shape__parsing_8cc.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="2495.11,-470.25 2359.11,-470.25 2359.11,-424 2495.11,-424 2495.11,-470.25"/>
 <text xml:space="preserve" text-anchor="start" x="2367.11" y="-456.75" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="start" x="2367.11" y="-444" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/source/core/shape</text>
@@ -1354,10 +1354,10 @@
 </a>
 </g>
 </g>
-<!-- Node283&#45;&gt;Node284 -->
-<g id="edge87_Node000283_Node000284" class="edge">
-<title>Node283&#45;&gt;Node284</title>
-<g id="a_edge87_Node000283_Node000284"><a xlink:title=" ">
+<!-- Node285&#45;&gt;Node286 -->
+<g id="edge87_Node000285_Node000286" class="edge">
+<title>Node285&#45;&gt;Node286</title>
+<g id="a_edge87_Node000285_Node000286"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2366.76,-498.57C2377.87,-489.29 2389.92,-479.21 2400.32,-470.52"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2364.7,-495.74 2359.27,-504.84 2369.19,-501.11 2364.7,-495.74"/>
 </a>

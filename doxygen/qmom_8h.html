@@ -105,6 +105,7 @@ $(function() {
 <code>#include &lt;<a class="el" href="multiphysics__interface_8h_source.html">solvers/multiphysics_interface.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="qmom__field__function_8h_source.html">solvers/qmom_field_function.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="qmom__scratch__data_8h_source.html">solvers/qmom_scratch_data.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="qmom__source__terms_8h_source.html">solvers/qmom_source_terms.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="simulation__parameters_8h_source.html">solvers/simulation_parameters.h</a>&gt;</code><br />
 <code>#include &lt;deal.II/base/convergence_table.h&gt;</code><br />
 <code>#include &lt;deal.II/base/exceptions.h&gt;</code><br />
@@ -129,7 +130,7 @@ $(function() {
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for qmom.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="qmom_8h__incl.svg" width="4252" height="722"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="qmom_8h__incl.svg" width="4206" height="722"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
@@ -154,7 +155,7 @@ Functions</h2></td></tr>
 <p>The unknowns are user-defined scalars and the moments of the particle size distribution, called the components of the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> physics. All the components are discretized with the same scalar discontinuous Galerkin element, on a single DoFHandler, and each component is stored in its own vector. Since all the components are advected by the same fluid velocity, the matrix of their transport is the same: it is assembled and preconditioned once per time step, then solved with one right-hand side per component.</p>
 <p>Each time step of the fluid dynamics is split (Lie splitting) into:</p><ul>
 <li>the transport of all the components in physical space by the fluid velocity, with their source terms, solved with an upwind discontinuous Galerkin discretization and an implicit BDF time integration (advance_physical_space());</li>
-<li>the evolution of the moments in phase space (nucleation, growth and coalescence), applied independently at every degree of freedom (advance_phase_space()).</li>
+<li>the evolution of the moments in phase space (nucleation, growth and coalescence), applied independently at every degree of freedom (advance_phase_space()), skipped when none of them is enabled.</li>
 </ul>
 <p>The transport is linear in the components, since the fluid velocity is given. The <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> physics is therefore driven by the linear solver strategy: assemble_system_matrix() assembles the transport matrix, setup_preconditioner() builds its preconditioner, assemble_system_rhs() assembles the right-hand side of every component and solve_linear_system() advances the components over the time step. </p>
 

@@ -1,3 +1,9 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structSDIRKTable.html" title="Structure representing a Butcher tableau for a SDIRK method." alt="" coords="5,5,100,33"/>
+<area shape="rect" id="Node000000" href="$classQMOMGrowthModelBase.html" title="Base class of the growth models." alt="" coords="5,57,190,85"/>
+<area shape="rect" id="Node000001" href="$classQMOMConstantGrowth.html" title="Constant growth: G = a. All the sizes increase by the same amount." alt="" coords="238,5,408,33"/>
+<area shape="poly" id="edge270_Node000000_Node000001" title=" " alt="" coords="175,51,262,33,257,35,176,56"/>
+<area shape="rect" id="Node000002" href="$classQMOMFunctionGrowth.html" title="Growth rate given by an expression of the particle size xi and of the time t." alt="" coords="239,57,406,85"/>
+<area shape="poly" id="edge271_Node000000_Node000002" title=" " alt="" coords="205,69,241,71,236,72,206,74"/>
+<area shape="rect" id="Node000003" href="$classQMOMLinearGrowth.html" title="Linear growth: G = a xi. All the sizes are multiplied by exp(a t)." alt="" coords="247,109,399,137"/>
+<area shape="poly" id="edge272_Node000000_Node000003" title=" " alt="" coords="176,86,262,108,257,109,175,92"/>
 </map>

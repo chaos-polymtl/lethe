@@ -162,7 +162,8 @@ var searchData=
   ['friction_5fcoefficient_5fparticle_159',['friction_coefficient_particle',['../structParameters_1_1Lagrangian_1_1LagrangianPhysicalProperties.html#a1664b87f013cddfb7324d62685a2ee68',1,'Parameters::Lagrangian::LagrangianPhysicalProperties']]],
   ['friction_5fcoefficient_5fwall_160',['friction_coefficient_wall',['../structParameters_1_1Lagrangian_1_1LagrangianPhysicalProperties.html#a8e52ef4d0c19d1101e46ce6ab872d74b',1,'Parameters::Lagrangian::LagrangianPhysicalProperties']]],
   ['fu_5fpreconditioner_161',['fu_preconditioner',['../classPreconditionAdapter.html#a709ccf5dce90c9b01b34e8df771a4f06',1,'PreconditionAdapter']]],
-  ['function_5ftype_162',['function_type',['../classCustomDistribution.html#adc814b3174c787ce97b6c7f4e326f744',1,'CustomDistribution']]],
-  ['functions_163',['functions',['../classQMOMFieldFunction.html#a7d011252e6d9d9246d13ce49b5782cb3',1,'QMOMFieldFunction']]],
-  ['fv_164',['fv',['../classCustomDistribution.html#a747ca82fa4c3a2466164f8b06fa94a6e',1,'CustomDistribution']]]
+  ['function_5fexpression_162',['function_expression',['../structParameters_1_1QMOMGrowth.html#ac9f02b245a2c3767340f2536e53aabb9',1,'Parameters::QMOMGrowth::function_expression'],['../structParameters_1_1QMOMNucleation.html#a0d985613916f38bb4fbe5ccd72ad498c',1,'Parameters::QMOMNucleation::function_expression'],['../structParameters_1_1QMOMCoalescence.html#a935b962d69ec97f864dc64adad59993a',1,'Parameters::QMOMCoalescence::function_expression']]],
+  ['function_5ftype_163',['function_type',['../classCustomDistribution.html#adc814b3174c787ce97b6c7f4e326f744',1,'CustomDistribution']]],
+  ['functions_164',['functions',['../classQMOMFieldFunction.html#a7d011252e6d9d9246d13ce49b5782cb3',1,'QMOMFieldFunction']]],
+  ['fv_165',['fv',['../classCustomDistribution.html#a747ca82fa4c3a2466164f8b06fa94a6e',1,'CustomDistribution']]]
 ];

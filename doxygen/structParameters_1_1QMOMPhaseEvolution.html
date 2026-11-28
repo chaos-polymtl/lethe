@@ -109,6 +109,8 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:abdbc02723f5a3fb26ad15b094c19f59b" id="r_abdbc02723f5a3fb26ad15b094c19f59b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abdbc02723f5a3fb26ad15b094c19f59b">enable_adaptive_node_count</a> = false</td></tr>
+<tr class="memitem:ac63ccca7a1fa721d3d1a2e6ff00b95f3" id="r_ac63ccca7a1fa721d3d1a2e6ff00b95f3"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac63ccca7a1fa721d3d1a2e6ff00b95f3">relative_tolerance</a> = 1e-8</td></tr>
+<tr class="memitem:a351f4ea3663c0d9e5d56606cc740e8ce" id="r_a351f4ea3663c0d9e5d56606cc740e8ce"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a351f4ea3663c0d9e5d56606cc740e8ce">absolute_tolerance</a> = 1e-20</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="namespaceParameters.html">Parameters</a> of the phase-space evolution of the <a class="el" href="structParameters_1_1QMOM.html" title="Parameters of the quadrature method of moments (QMOM) physics, declared in the &quot;QMOM&quot; subsection.">QMOM</a> moments, which is delegated to QMOMKit. </p>
@@ -138,9 +140,9 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8cc_source.html#l00823">823</a> of file <a class="el" href="parameters__multiphysics_8cc_source.html">parameters_multiphysics.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8cc_source.html#l00830">830</a> of file <a class="el" href="parameters__multiphysics_8cc_source.html">parameters_multiphysics.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00537">enable_adaptive_node_count</a>.</p>
+<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00551">absolute_tolerance</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00537">enable_adaptive_node_count</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l00543">relative_tolerance</a>.</p>
 
 </div>
 </div>
@@ -167,13 +169,30 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8cc_source.html#l00838">838</a> of file <a class="el" href="parameters__multiphysics_8cc_source.html">parameters_multiphysics.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8cc_source.html#l00861">861</a> of file <a class="el" href="parameters__multiphysics_8cc_source.html">parameters_multiphysics.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00537">enable_adaptive_node_count</a>.</p>
+<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00551">absolute_tolerance</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00537">enable_adaptive_node_count</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l00543">relative_tolerance</a>.</p>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a351f4ea3663c0d9e5d56606cc740e8ce" name="a351f4ea3663c0d9e5d56606cc740e8ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a351f4ea3663c0d9e5d56606cc740e8ce">&#9670;&#160;</a></span>absolute_tolerance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Parameters::QMOMPhaseEvolution::absolute_tolerance = 1e-20</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Absolute tolerance of the adaptive Runge-Kutta integration of the trajectories of the quadrature nodes in phase space, in the unit of their positions. It must be much smaller than these positions, so that the relative tolerance controls the integration. The QMOMKit default (1e-9) is too large when the positions are lengths, such as particle sizes of the order of a nanometre. </p>
+
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00551">551</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+
+</div>
+</div>
 <a id="abdbc02723f5a3fb26ad15b094c19f59b" name="abdbc02723f5a3fb26ad15b094c19f59b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abdbc02723f5a3fb26ad15b094c19f59b">&#9670;&#160;</a></span>enable_adaptive_node_count</h2>
 
@@ -189,6 +208,23 @@ Public Attributes</h2></td></tr>
 <p>Enable the adaptive number of quadrature nodes. </p>
 
 <p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00537">537</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+
+</div>
+</div>
+<a id="ac63ccca7a1fa721d3d1a2e6ff00b95f3" name="ac63ccca7a1fa721d3d1a2e6ff00b95f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac63ccca7a1fa721d3d1a2e6ff00b95f3">&#9670;&#160;</a></span>relative_tolerance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Parameters::QMOMPhaseEvolution::relative_tolerance = 1e-8</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Relative tolerance of the adaptive Runge-Kutta integration of the trajectories of the quadrature nodes in phase space [-], which QMOMKit uses for the growth. It is tighter than the QMOMKit default (1e-6) to reduce the contribution of the growth to the overall error. </p>
+
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00543">543</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>

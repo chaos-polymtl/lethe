@@ -43,11 +43,14 @@ var searchData=
   ['_7ephysicsscratchdatabase_40',['~PhysicsScratchDataBase',['../classPhysicsScratchDataBase.html#a700adea215edf6f2040d59d4d31acc18',1,'PhysicsScratchDataBase']]],
   ['_7ephysicssolver_41',['~PhysicsSolver',['../classPhysicsSolver.html#af58e44ac26b7968b5aa943d30732086b',1,'PhysicsSolver']]],
   ['_7ephysicssolverstrategy_42',['~PhysicsSolverStrategy',['../classPhysicsSolverStrategy.html#ab731df46c6ec093adb7e108691a5d2ac',1,'PhysicsSolverStrategy']]],
-  ['_7esigneddistancetransformationbase_43',['~SignedDistanceTransformationBase',['../classSignedDistanceTransformationBase.html#a343b235c8e77dd88340e2e720ff8110a',1,'SignedDistanceTransformationBase']]],
-  ['_7esimulationcontrol_44',['~SimulationControl',['../classSimulationControl.html#ab7415050464f6a74714767717ae71e66',1,'SimulationControl']]],
-  ['_7etimeharmonicmaxwell_45',['~TimeHarmonicMaxwell',['../classTimeHarmonicMaxwell.html#a9ed03bdc218036601c1eeaca14ede981',1,'TimeHarmonicMaxwell']]],
-  ['_7etracerassemblerdgcore_46',['~TracerAssemblerDGCore',['../classTracerAssemblerDGCore.html#adf32c1ee600bc75fbafe7e026c367ce7',1,'TracerAssemblerDGCore']]],
-  ['_7evisualization_47',['~Visualization',['../classVisualization.html#a0f0ca336cb4fd5e5d77cadb3ff7c9a89',1,'Visualization']]],
-  ['_7evisualization_5fib_48',['~Visualization_IB',['../structFluidDynamicsSharp_1_1Visualization__IB.html#aa476a8539973609314a0ef57a08e614e',1,'FluidDynamicsSharp::Visualization_IB']]],
-  ['_7evoidfractionparameters_49',['~VoidFractionParameters',['../classParameters_1_1VoidFractionParameters.html#a2fdb0abced7054437c26621a11deebe0',1,'Parameters::VoidFractionParameters']]]
+  ['_7eqmomcoalescencemodelbase_43',['~QMOMCoalescenceModelBase',['../classQMOMCoalescenceModelBase.html#aa11bcda5a9abc3279f03900005782067',1,'QMOMCoalescenceModelBase']]],
+  ['_7eqmomgrowthmodelbase_44',['~QMOMGrowthModelBase',['../classQMOMGrowthModelBase.html#afbfdd33063b6098705efcaf5ad648752',1,'QMOMGrowthModelBase']]],
+  ['_7eqmomnucleationmodelbase_45',['~QMOMNucleationModelBase',['../classQMOMNucleationModelBase.html#ad101812d1f8fc32fd0812e5dfd6ed988',1,'QMOMNucleationModelBase']]],
+  ['_7esigneddistancetransformationbase_46',['~SignedDistanceTransformationBase',['../classSignedDistanceTransformationBase.html#a343b235c8e77dd88340e2e720ff8110a',1,'SignedDistanceTransformationBase']]],
+  ['_7esimulationcontrol_47',['~SimulationControl',['../classSimulationControl.html#ab7415050464f6a74714767717ae71e66',1,'SimulationControl']]],
+  ['_7etimeharmonicmaxwell_48',['~TimeHarmonicMaxwell',['../classTimeHarmonicMaxwell.html#a9ed03bdc218036601c1eeaca14ede981',1,'TimeHarmonicMaxwell']]],
+  ['_7etracerassemblerdgcore_49',['~TracerAssemblerDGCore',['../classTracerAssemblerDGCore.html#adf32c1ee600bc75fbafe7e026c367ce7',1,'TracerAssemblerDGCore']]],
+  ['_7evisualization_50',['~Visualization',['../classVisualization.html#a0f0ca336cb4fd5e5d77cadb3ff7c9a89',1,'Visualization']]],
+  ['_7evisualization_5fib_51',['~Visualization_IB',['../structFluidDynamicsSharp_1_1Visualization__IB.html#aa476a8539973609314a0ef57a08e614e',1,'FluidDynamicsSharp::Visualization_IB']]],
+  ['_7evoidfractionparameters_52',['~VoidFractionParameters',['../classParameters_1_1VoidFractionParameters.html#a2fdb0abced7054437c26621a11deebe0',1,'Parameters::VoidFractionParameters']]]
 ];

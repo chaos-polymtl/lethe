@@ -1,0 +1,7 @@
+<map id="QMOMNucleationModelBase" name="QMOMNucleationModelBase">
+<area shape="rect" id="Node000001" title="Base class of the nucleation models." alt="" coords="106,5,314,33"/>
+<area shape="rect" id="Node000002" href="$classQMOMConstantNucleation.html" title="Constant nucleation rate J = a: dM_k/dt = a E[xi^k], with E[xi^k] the moments of the log&#45;normal distr..." alt="" coords="5,81,199,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,41,122,83,120,78,176,43"/>
+<area shape="rect" id="Node000003" href="$classQMOMFunctionNucleation.html" title="Nucleation rate J given by an expression of the time t." alt="" coords="223,81,413,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="243,40,302,81,296,80,241,45"/>
+</map>

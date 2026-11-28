@@ -8,6 +8,8 @@ var searchData=
   ['qmom_5ffield_5ffunction_2eh_5',['qmom_field_function.h',['../qmom__field__function_8h.html',1,'']]],
   ['qmom_5fscratch_5fdata_2ecc_6',['qmom_scratch_data.cc',['../qmom__scratch__data_8cc.html',1,'']]],
   ['qmom_5fscratch_5fdata_2eh_7',['qmom_scratch_data.h',['../qmom__scratch__data_8h.html',1,'']]],
-  ['quadrature_5fpoints_5fdata_5fout_2ecc_8',['quadrature_points_data_out.cc',['../quadrature__points__data__out_8cc.html',1,'']]],
-  ['quadrature_5fpoints_5fdata_5fout_2eh_9',['quadrature_points_data_out.h',['../quadrature__points__data__out_8h.html',1,'']]]
+  ['qmom_5fsource_5fterms_2ecc_8',['qmom_source_terms.cc',['../qmom__source__terms_8cc.html',1,'']]],
+  ['qmom_5fsource_5fterms_2eh_9',['qmom_source_terms.h',['../qmom__source__terms_8h.html',1,'']]],
+  ['quadrature_5fpoints_5fdata_5fout_2ecc_10',['quadrature_points_data_out.cc',['../quadrature__points__data__out_8cc.html',1,'']]],
+  ['quadrature_5fpoints_5fdata_5fout_2eh_11',['quadrature_points_data_out.h',['../quadrature__points__data__out_8h.html',1,'']]]
 ];

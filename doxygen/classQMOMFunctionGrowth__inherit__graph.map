@@ -1,0 +1,5 @@
+<map id="QMOMFunctionGrowth" name="QMOMFunctionGrowth">
+<area shape="rect" id="Node000001" title="Growth rate given by an expression of the particle size xi and of the time t." alt="" coords="14,81,181,109"/>
+<area shape="rect" id="Node000002" href="$classQMOMGrowthModelBase.html" title="Base class of the growth models." alt="" coords="5,5,190,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,47,100,82,95,80,96,51"/>
+</map>

@@ -115,7 +115,7 @@ Include dependency graph for parameters_multiphysics.h:</div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="parameters__multiphysics_8h__dep__incl.svg" width="3623" height="1002"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="parameters__multiphysics_8h__dep__incl.svg" width="3944" height="1002"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="parameters__multiphysics_8h_source.html">Go to the source code of this file.</a></p>
@@ -132,6 +132,9 @@ Classes</h2></td></tr>
 <tr class="memitem:Parameters_3A_3ACLS" id="r_Parameters_3A_3ACLS"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structParameters_1_1CLS.html">Parameters::CLS</a></td></tr>
 <tr class="memitem:Parameters_3A_3ACahnHilliard" id="r_Parameters_3A_3ACahnHilliard"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structParameters_1_1CahnHilliard.html">Parameters::CahnHilliard</a></td></tr>
 <tr class="memitem:Parameters_3A_3AQMOMPhaseEvolution" id="r_Parameters_3A_3AQMOMPhaseEvolution"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structParameters_1_1QMOMPhaseEvolution.html">Parameters::QMOMPhaseEvolution</a></td></tr>
+<tr class="memitem:Parameters_3A_3AQMOMGrowth" id="r_Parameters_3A_3AQMOMGrowth"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structParameters_1_1QMOMGrowth.html">Parameters::QMOMGrowth</a></td></tr>
+<tr class="memitem:Parameters_3A_3AQMOMNucleation" id="r_Parameters_3A_3AQMOMNucleation"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structParameters_1_1QMOMNucleation.html">Parameters::QMOMNucleation</a></td></tr>
+<tr class="memitem:Parameters_3A_3AQMOMCoalescence" id="r_Parameters_3A_3AQMOMCoalescence"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structParameters_1_1QMOMCoalescence.html">Parameters::QMOMCoalescence</a></td></tr>
 <tr class="memitem:Parameters_3A_3AQMOMLipidNanoparticleProduction" id="r_Parameters_3A_3AQMOMLipidNanoparticleProduction"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structParameters_1_1QMOMLipidNanoparticleProduction.html">Parameters::QMOMLipidNanoparticleProduction</a></td></tr>
 <tr class="memitem:Parameters_3A_3AQMOMPhysicalConstants" id="r_Parameters_3A_3AQMOMPhysicalConstants"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structParameters_1_1QMOMPhysicalConstants.html">Parameters::QMOMPhysicalConstants</a></td></tr>
 <tr class="memitem:Parameters_3A_3AQMOMFunctions_3C_20dim_20_3E" id="r_Parameters_3A_3AQMOMFunctions_3C_20dim_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structParameters_1_1QMOMFunctions.html">Parameters::QMOMFunctions&lt; dim &gt;</a></td></tr>
@@ -178,6 +181,16 @@ Enumerations</h2></td></tr>
 , <a class="el" href="namespaceParameters.html#aa00157f43a0189c3afc66a469b3e7aaea6f012ea8d7efd87146dd62db83f2ed99">Parameters::iteration</a>
 , <a class="el" href="namespaceParameters.html#aa00157f43a0189c3afc66a469b3e7aaea07cc694b9b3fc636710fa08b6922c42b">Parameters::time</a>
 , <a class="el" href="namespaceParameters.html#aa00157f43a0189c3afc66a469b3e7aaeaf0598264a691a8f62272aca0e79af374">Parameters::threshold</a>
+ }</td></tr>
+<tr class="memitem:a036cfc93397c499e10ff7ef7b3450c15" id="r_a036cfc93397c499e10ff7ef7b3450c15"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceParameters.html#a036cfc93397c499e10ff7ef7b3450c15">Parameters::QMOMGrowthModel</a> : std::int8_t { <a class="el" href="namespaceParameters.html#a036cfc93397c499e10ff7ef7b3450c15a617ac08757d38a5a7ed91c224f0e90a0">Parameters::constant</a>
+, <a class="el" href="namespaceParameters.html#a036cfc93397c499e10ff7ef7b3450c15a9a932b3cb396238423eb2f33ec17d6aa">Parameters::linear</a>
+, <a class="el" href="namespaceParameters.html#a036cfc93397c499e10ff7ef7b3450c15ac1c425268e68385d1ab5074c17a94f14">Parameters::function</a>
+ }</td></tr>
+<tr class="memitem:a4eeb91f6f1fd12f4c6b2c4259fc40085" id="r_a4eeb91f6f1fd12f4c6b2c4259fc40085"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceParameters.html#a4eeb91f6f1fd12f4c6b2c4259fc40085">Parameters::QMOMNucleationModel</a> : std::int8_t { <a class="el" href="namespaceParameters.html#a4eeb91f6f1fd12f4c6b2c4259fc40085a617ac08757d38a5a7ed91c224f0e90a0">Parameters::constant</a>
+, <a class="el" href="namespaceParameters.html#a4eeb91f6f1fd12f4c6b2c4259fc40085ac1c425268e68385d1ab5074c17a94f14">Parameters::function</a>
+ }</td></tr>
+<tr class="memitem:afdb1b04689ac746aed8ed58f90fa4855" id="r_afdb1b04689ac746aed8ed58f90fa4855"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceParameters.html#afdb1b04689ac746aed8ed58f90fa4855">Parameters::QMOMCoalescenceModel</a> : std::int8_t { <a class="el" href="namespaceParameters.html#afdb1b04689ac746aed8ed58f90fa4855a617ac08757d38a5a7ed91c224f0e90a0">Parameters::constant</a>
+, <a class="el" href="namespaceParameters.html#afdb1b04689ac746aed8ed58f90fa4855ac1c425268e68385d1ab5074c17a94f14">Parameters::function</a>
  }</td></tr>
 <tr class="memitem:aec26a1b6eefc3583c45b415f2fa91e78" id="r_aec26a1b6eefc3583c45b415f2fa91e78"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceParameters.html#aec26a1b6eefc3583c45b415f2fa91e78">Parameters::QMOMSplittingScheme</a> : std::int8_t { <a class="el" href="namespaceParameters.html#aec26a1b6eefc3583c45b415f2fa91e78a2a2f953aacab0ef33e99acab61b51cfe">Parameters::lie</a>
 , <a class="el" href="namespaceParameters.html#aec26a1b6eefc3583c45b415f2fa91e78a09393b89e071daa6711ae0a264f34398">Parameters::strang</a>

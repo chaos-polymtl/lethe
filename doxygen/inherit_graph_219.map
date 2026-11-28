@@ -1,7 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classSignedDistanceTransformationBase.html" title="Abstract class for the transformation of the signed distance to the phase indicator for the CLS solve..." alt="" coords="5,44,258,72"/>
-<area shape="rect" id="Node000001" href="$classSignedDistanceTransformationPiecewisePolynomial.html" title="Transforms the signed distance to the phase indicator with a piecewise polynomial function (degree 4)..." alt="" coords="321,5,541,50"/>
-<area shape="poly" id="edge268_Node000000_Node000001" title=" " alt="" coords="273,41,323,39,317,39,274,46"/>
-<area shape="rect" id="Node000002" href="$classSignedDistanceTransformationTanh.html" title="Transforms the signed distance to the phase indicator with a hyperbolic tangent function." alt="" coords="306,74,556,102"/>
-<area shape="poly" id="edge269_Node000000_Node000002" title=" " alt="" coords="273,70,308,75,302,75,273,75"/>
+<area shape="rect" id="Node000000" href="$classQMOMNucleationModelBase.html" title="Base class of the nucleation models." alt="" coords="5,32,213,60"/>
+<area shape="rect" id="Node000001" href="$classQMOMConstantNucleation.html" title="Constant nucleation rate J = a: dM_k/dt = a E[xi^k], with E[xi^k] the moments of the log&#45;normal distr..." alt="" coords="261,5,454,33"/>
+<area shape="poly" id="edge273_Node000000_Node000001" title=" " alt="" coords="228,30,263,29,258,30,229,36"/>
+<area shape="rect" id="Node000002" href="$classQMOMFunctionNucleation.html" title="Nucleation rate J given by an expression of the time t." alt="" coords="262,57,452,85"/>
+<area shape="poly" id="edge274_Node000000_Node000002" title=" " alt="" coords="228,55,265,61,259,62,228,61"/>
 </map>
