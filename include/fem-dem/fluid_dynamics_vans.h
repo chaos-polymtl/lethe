@@ -10,6 +10,7 @@
 #include <solvers/postprocessing_cfd.h>
 
 #include <dem/dem.h>
+#include <fem-dem/average_velocities_with_void_fraction.h>
 #include <fem-dem/cfd_dem_simulation_parameters.h>
 #include <fem-dem/particle_projector.h>
 #include <fem-dem/vans_assemblers.h>
@@ -309,6 +310,13 @@ protected:
 
   /// Particle projector for calculating void fraction and particle effects
   ParticleProjector<dim, PropertiesIndex> particle_projector;
+
+  /// Time averages weighted by the void fraction. It is also held by
+  /// average_velocities, through which it is updated, checkpointed and
+  /// transferred. Only created if 'calculate average velocities' is enabled.
+  std::shared_ptr<
+    AverageVelocitiesWithVoidFraction<dim, GlobalVectorType, IndexSet>>
+    average_velocities_with_void_fraction;
 
   /// Flag indicating whether the domain has periodic boundary conditions
   bool has_periodic_boundaries;

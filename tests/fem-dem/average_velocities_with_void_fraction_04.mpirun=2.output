@@ -1,0 +1,85 @@
+
+DEAL::3D Q1-Q1, global vector, before the refinement
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::3D Q1-Q1, global vector, after the refinement
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::3D Q1-Q1, global vector, one time step after the refinement
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::2D Q2-Q1, global vector, before the refinement
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::2D Q2-Q1, global vector, after the refinement
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::2D Q2-Q1, global vector, one time step after the refinement
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::3D Q1-Q1, deal.II vector, before the refinement
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::3D Q1-Q1, deal.II vector, after the refinement
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::3D Q1-Q1, deal.II vector, one time step after the refinement
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::

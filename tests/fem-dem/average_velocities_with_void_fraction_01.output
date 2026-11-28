@@ -1,0 +1,30 @@
+
+DEAL::First averaged time step
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::End of the simulation
+DEAL::  <eps u>                         max relative error: 0.00000
+DEAL::  <eps v>                         max relative error: 0.00000
+DEAL::  <eps w>                         max relative error: 0.00000
+DEAL::  <eps>                           max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'v'>                        max relative error: 0.00000
+DEAL::  <eps'w'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
+DEAL::Decomposition
+DEAL::  <eps u> - <eps><u> - <eps'u'>   max relative error: 0.00000
+DEAL::
+DEAL::Void fraction of 1
+DEAL::  <eps u> - <u>                   max relative error: 0.00000
+DEAL::  <eps> - 1                       max relative error: 0.00000
+DEAL::  <eps'u'>                        max relative error: 0.00000
+DEAL::  <eps'eps'>                      max relative error: 0.00000
+DEAL::
