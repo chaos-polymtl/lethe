@@ -215,14 +215,15 @@ public:
   get_void_fraction_velocity_covariances();
 
   /**
-   * @brief Add the time averages weighted by the void fraction to the fields
-   * written in the output files.
+   * @brief Add the time-averaged fields of AverageVelocities and the time
+   * averages weighted by the void fraction to the fields written in the output
+   * files.
    *
    * @param[in,out] output_structs Fields written in the output files.
    */
   void
   add_output_structs(
-    std::vector<OutputStruct<dim, VectorType>> &output_structs);
+    std::vector<OutputStruct<dim, VectorType>> &output_structs) override;
 
 private:
   /**

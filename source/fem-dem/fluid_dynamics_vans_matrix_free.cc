@@ -11,6 +11,7 @@
 #include <core/utilities.h>
 
 #include <dem/particle_handler_conversion.h>
+#include <fem-dem/average_velocities_with_void_fraction.h>
 #include <fem-dem/fluid_dynamics_vans_matrix_free.h>
 #include <fem-dem/fluid_dynamics_vans_matrix_free_operators.h>
 
@@ -608,14 +609,13 @@ FluidDynamicsVANSMatrixFree<dim, PropertiesIndex>::FluidDynamicsVANSMatrixFree(
   if (this->cfd_dem_simulation_parameters.cfd_parameters.post_processing
         .calculate_average_velocities)
     {
-      average_velocities_with_void_fraction =
+      this->average_velocities =
         std::make_shared<AverageVelocitiesWithVoidFraction<
           dim,
           LinearAlgebra::distributed::Vector<double>,
           IndexSet>>(*this->dof_handler,
                      *particle_projector.dof_handler,
                      *particle_projector.void_fraction_locally_relevant);
-      this->average_velocities = average_velocities_with_void_fraction;
     }
 
 
@@ -909,10 +909,6 @@ FluidDynamicsVANSMatrixFree<dim, PropertiesIndex>::gather_output_hook()
     particle_projector.void_fraction_solution,
     name,
     component_interpretation);
-
-  if (average_velocities_with_void_fraction)
-    average_velocities_with_void_fraction->add_output_structs(
-      solution_output_structs);
 
   // Since the information related to the particles are always 3-dimensional
   // (e.g. the velocity of the particles, the drag, etc.) we prevent the output

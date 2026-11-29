@@ -249,6 +249,9 @@ void
 AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
   add_output_structs(std::vector<OutputStruct<dim, VectorType>> &output_structs)
 {
+  AverageVelocities<dim, VectorType, DofsType>::add_output_structs(
+    output_structs);
+
   // The dim first components are vectors and the last one, in the pressure
   // slot, is a scalar.
   std::vector<DataComponentInterpretation::DataComponentInterpretation>

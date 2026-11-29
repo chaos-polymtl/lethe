@@ -8,6 +8,7 @@
 #include <core/utilities.h>
 
 #include <dem/particle_handler_conversion.h>
+#include <fem-dem/average_velocities_with_void_fraction.h>
 #include <fem-dem/fluid_dynamics_vans.h>
 #include <fem-dem/particle_projector.h>
 
@@ -60,12 +61,11 @@ FluidDynamicsVANS<dim, PropertiesIndex>::FluidDynamicsVANS(
   if (this->cfd_dem_simulation_parameters.cfd_parameters.post_processing
         .calculate_average_velocities)
     {
-      average_velocities_with_void_fraction = std::make_shared<
+      this->average_velocities = std::make_shared<
         AverageVelocitiesWithVoidFraction<dim, GlobalVectorType, IndexSet>>(
         *this->dof_handler,
         *particle_projector.dof_handler,
         *particle_projector.void_fraction_locally_relevant);
-      this->average_velocities = average_velocities_with_void_fraction;
     }
 
   unsigned int n_pbc = 0;
@@ -928,10 +928,6 @@ FluidDynamicsVANS<dim, PropertiesIndex>::gather_output_hook()
     std::vector<std::string>{"void_fraction"},
     std::vector<DataComponentInterpretation::DataComponentInterpretation>{
       DataComponentInterpretation::component_is_scalar});
-
-  if (average_velocities_with_void_fraction)
-    average_velocities_with_void_fraction->add_output_structs(
-      solution_output_structs);
 
   if (this->cfd_dem_simulation_parameters.void_fraction->output_qcm)
     {

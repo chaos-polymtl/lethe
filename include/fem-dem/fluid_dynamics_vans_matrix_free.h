@@ -6,7 +6,6 @@
 
 #include <solvers/fluid_dynamics_matrix_free.h>
 
-#include <fem-dem/average_velocities_with_void_fraction.h>
 #include <fem-dem/cfd_dem_simulation_parameters.h>
 #include <fem-dem/particle_projector.h>
 
@@ -265,15 +264,6 @@ protected:
   /// Object that manages the void fraction calculation from functions
   /// or from parameters.
   ParticleProjector<dim, PropertiesIndex> particle_projector;
-
-  /// Time averages weighted by the void fraction. It is also held by
-  /// average_velocities, through which it is updated, checkpointed and
-  /// transferred. Only created if 'calculate average velocities' is enabled.
-  std::shared_ptr<AverageVelocitiesWithVoidFraction<
-    dim,
-    LinearAlgebra::distributed::Vector<double>,
-    IndexSet>>
-    average_velocities_with_void_fraction;
 
   /// Member variables which are used to manage boundary conditions
   bool                                         has_periodic_boundaries;

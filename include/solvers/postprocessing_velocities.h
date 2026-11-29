@@ -4,6 +4,7 @@
 #ifndef lethe_postprocessing_velocities_h
 #define lethe_postprocessing_velocities_h
 
+#include <core/output_struct.h>
 #include <core/parameters.h>
 
 #include <deal.II/base/types.h>
@@ -144,6 +145,17 @@ public:
   {
     return get_rss = reynolds_shear_stresses;
   }
+
+  /**
+   * @brief Add the time-averaged velocities and pressure and the Reynolds
+   * stresses to the fields written in the output files. A derived class that
+   * averages additional fields overrides it to also add them.
+   *
+   * @param[in,out] output_structs Fields written in the output files.
+   */
+  virtual void
+  add_output_structs(
+    std::vector<OutputStruct<dim, VectorType>> &output_structs);
 
   /**
    * @brief Initialize all the important vectors for the average velocities and
