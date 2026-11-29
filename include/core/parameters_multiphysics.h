@@ -756,16 +756,12 @@ namespace Parameters
 
   /**
    * @brief Scalars imposed by the lipid nanoparticle production process.
-   *
-   * They are in the order of the QMOM scalars, and their names are the names
-   * of the scalars, used for the output:
-   *  - ethanol_concentration: ethanol (organic phase) concentration [kg/m^3];
-   *  - free_lipids_concentration: concentration of the lipids that are not in
-   *    the particles [kg/m^3].
    */
   enum class QMOMLipidNanoparticleScalar : std::int8_t
   {
+    /// Ethanol (organic phase) concentration [kg/m^3]
     ethanol_concentration,
+    /// Concentration of the lipids that are not in the particles [kg/m^3]
     free_lipids_concentration
   };
 
@@ -825,7 +821,7 @@ namespace Parameters
     /// Volume shape factor of the particles, pi/6 for spheres [-]
     double shape_factor = std::numbers::pi / 6.;
 
-    /* Lipid */
+    /* Lipid properties */
     /// Molecular volume of the lipid [m^3]
     double lipid_molecular_volume = 6.0173e-28;
     /// Molar mass of the lipid [kg/mol]

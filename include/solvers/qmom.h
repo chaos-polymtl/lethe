@@ -288,9 +288,8 @@ public:
    * The scalars and then the moments are transported in physical space. If
    * nucleation, growth or coalescence is enabled, the moments then evolve in
    * phase space with the scalars at the end of their transport, which ends
-   * with the update of the scalars coupled to the particles (see the
-   * description of the file). This is the last function
-   * called by the linear solver strategy.
+   * with the update of the scalars coupled to the particles. This is the last
+   * function called by the linear solver strategy.
    */
   void
   solve_linear_system() override;
@@ -468,21 +467,13 @@ private:
   setup_amg();
 
   /**
-   * @brief Transport the moments in physical space over the time step (step 2
-   * of the time step, see the description of the file).
-   *
-   * The transport system of every moment is solved, with the matrix and the
-   * right-hand sides assembled by the linear solver strategy.
+   * @brief Transport the moments in physical space over the time step.
    */
   void
   advance_moments_physical_space();
 
   /**
-   * @brief Transport the scalars in physical space over the time step (step 1
-   * of the time step, see the description of the file).
-   *
-   * The transport system of every scalar is solved, with the right-hand sides
-   * assembled by the linear solver strategy. Does nothing without scalars.
+   * @brief Transport the scalars in physical space over the time step.
    *
    * The scalars are only advected for now, so they share the matrix and the
    * preconditioner of the moments. They are separated from the moments so
@@ -498,11 +489,6 @@ private:
   /**
    * @brief Solve the transport system of one component over the time step.
    *
-   * The system is solved with the transport matrix and its preconditioner,
-   * for the correction of the present solution of the component: the
-   * right-hand side is the residual of that solution, and the tolerance is
-   * relative to it.
-   *
    * @param[in] component Component to transport: scalar component if
    * component < n_scalars, moment M_{component - n_scalars} otherwise.
    * @param[in] rescale_metric Metric used to rescale the residual, given by
@@ -515,11 +501,6 @@ private:
   /**
    * @brief Evolve the moments in phase space at every locally owned degree of
    * freedom, with QMOMKit.
-   *
-   * This is step 3 of the time step (see the description of the file).
-   *
-   * It starts from the scalars and the moments at the end of their transport
-   * in physical space.
    *
    * Since the element is nodal and discontinuous, the moments of a degree of
    * freedom are the moments at its support point: they are inverted into a
