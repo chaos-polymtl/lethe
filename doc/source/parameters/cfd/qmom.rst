@@ -90,7 +90,7 @@ The default values of the QMOM parameters are given in the text box below:
       set viscosity mixture = 0.002
       set shape factor      = 0.5235987755982988
 
-      # Lipid
+      # Lipid properties
       set lipid molecular volume = 6.0173e-28
       set lipid molar mass       = 0.38665
       set lipid density          = 1067
@@ -125,7 +125,8 @@ General
   * ``generic``: the scalars and the moments are given by ``number of scalars``, ``scalar names`` and ``number of moments``.
   * ``lipid_nanoparticle_production``: lipid nanoparticle production, whose parameters are given in the ``lipid nanoparticle production`` subsection. The process imposes two scalars, ``ethanol_concentration`` and ``free_lipids_concentration``, and 8 moments (4-node quadrature).
 
-  A process other than ``generic`` ignores ``number of scalars``, ``scalar names`` and ``number of moments``, and stops the simulation with an error if they contradict it.
+  .. note::
+    A process other than ``generic`` ignores ``number of scalars``, ``scalar names`` and ``number of moments``, and stops the simulation with an error if they contradict it.
 
 * ``number of scalars``: number of user-defined scalars transported together with the moments.
 
@@ -197,7 +198,10 @@ Coalescence of the particles in phase space, used if ``enable coalescence`` is `
 Process Parameters
 ^^^^^^^^^^^^^^^^^^
 
-* ``lipid nanoparticle production``: process parameters of the production of lipid nanoparticles (LNP), in SI units. 
+Lipid Nanoparticle Production
+"""""""""""""""""""""""""""""
+
+* ``set process = lipid nanoparticle production`` uses the process parameters of the production of lipid nanoparticles (LNP), in SI units. 
 
   * ``operating temperature``: temperature of the mixture, in :math:`\text{K}`.
   * ``ion concentration mixture``: ion concentration in the mixture, in :math:`\text{mol} \cdot \text{m}^{-3}`.
@@ -207,7 +211,7 @@ Process Parameters
   * ``permittivity aqueous`` and ``permittivity organic``: relative permittivities of the aqueous and organic phases.
   * ``viscosity mixture``: dynamic viscosity of the mixture of the aqueous and organic phases, in Pa s.
   * ``shape factor``: volume shape factor of the particles, which is :math:`\pi/6` for spheres.
-  * ``lipid molecular volume``, ``lipid molar mass`` and ``lipid density``: molecular volume of the lipid, in :math:`\text{m}^{3}`, its molar mass, in :math:`\text{kg} \cdot \text{mol}^{-1}`, and its density in the particles, in :math:`\text{kg} \cdot \text{m}^{-3}`. The default values are those of cholesterol.
+  * ``lipid molecular volume``, ``lipid molar mass`` and ``lipid density``: lipid molecular volume (:math:`\text{m}^{3}`), molar mass (:math:`\text{kg} \cdot \text{mol}^{-1}`) , and density (:math:`\text{kg} \cdot \text{m}^{-3}`). The default values are those of cholesterol.
   * ``nucleation factor``: pre-exponential factor :math:`A` of the nucleation rate, in :math:`\text{m}^{-3} \cdot \text{s}^{-1}`.
   * ``surface tension``: surface tension (interfacial energy) :math:`\gamma` of the particles, in :math:`\text{N} \cdot \text{m}^{-1}`.
   * ``nuclei standard deviation``: standard deviation of the size of the nuclei, in :math:`\text{m}`.

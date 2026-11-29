@@ -31,11 +31,11 @@ The capillary length is :math:`\alpha = 4 \gamma v_m / (k_B T)`, where :math:`\g
 Growth
 ------
 
-The growth includes Ostwald ripening: particles smaller than their equilibrium size dissolve.
+The growth includes Ostwald ripening: particles smaller than their equilibrium size dissolve. The growth rate is driven by the difference between the supersaturation and the equilibrium supersaturation of a particle of size :math:`\xi`, given by the Gibbs-Thomson relation:
 
 .. math::
 
-  G = k_g \xi C_\infty \left(S - e^{\alpha / \xi}\right)
+  G = k_g \xi C_\infty \left(S - S^*\right), \quad S^* = \exp(\alpha / \xi)
 
 where:
 
@@ -44,67 +44,87 @@ where:
 - :math:`\xi` is the particle size;
 - :math:`C_\infty` is the solubility of the lipid in the mixture;
 - :math:`S` is the supersaturation;
+- :math:`S^*` is the equilibrium supersaturation of a particle of size :math:`\xi`: particles grow when :math:`S > S^*` and dissolve when :math:`S < S^*`;
 - :math:`\alpha` is the capillary length.
 
 Nucleation
 ----------
 
-The nucleation only happens in a supersaturated mixture (:math:`S > 1`), at the rate:
+Nucleation only happens in a supersaturated mixture (:math:`S > 1`). The nucleation source term of the moment :math:`M_k` in phase space (see :ref:`qmom-phase-space-evolution`) is the nucleation rate multiplied by the moment of order :math:`k` of a kernel centered on the critical size:
 
 .. math::
 
-  J = A \exp\left(-\frac{16 \pi \gamma^3 v_m^2}{3 (k_B T)^3 (\ln S)^2}\right)
+  S_{\text{nucleation},k} = J \int_0^\infty \xi^k f(\xi) \, \mathrm{d} \xi, \quad J = A \exp\left(-\frac{16 \pi \gamma^3 v_m^2}{3 (k_B T)^3 (\ln S)^2}\right), \quad L_c = \frac{\alpha}{\ln S}
 
 where:
 
-- :math:`J` is the nucleation rate;
+- :math:`S_{\text{nucleation},k}` is the nucleation source term of the moment :math:`M_k` (:math:`\text{m}^{k-3} \cdot \text{s}^{-1}`);
+- :math:`f` is the kernel of the sizes of the nuclei (:math:`\text{m}^{-1}`);
+- :math:`J` is the nucleation rate (:math:`\text{m}^{-3} \cdot \text{s}^{-1}`);
 - :math:`A` is the nucleation factor;
 - :math:`\gamma` is the surface tension;
 - :math:`v_m` is the molecular volume of the lipid;
 - :math:`k_B` is the Boltzmann constant;
 - :math:`T` is the operating temperature;
-- :math:`S` is the supersaturation.
+- :math:`S` is the supersaturation;
+- :math:`L_c` is the critical size;
+- :math:`\alpha` is the capillary length.
 
-The sizes of the nuclei follow a log-normal distribution whose standard deviation is the nuclei standard deviation and whose mean is the critical size:
+The kernel is a log-normal distribution whose mean is the critical size :math:`L_c` and whose standard deviation is the nuclei standard deviation :math:`\sigma_n`:
 
 .. math::
 
-  L_c = \frac{\alpha}{\ln S}
+  f(\xi) = \frac{1}{\xi s \sqrt{2 \pi}} \exp\left(-\frac{(\ln \xi - \mu)^2}{2 s^2}\right), \quad s^2 = \ln\left(1 + \frac{\sigma_n^2}{L_c^2}\right), \quad \mu = \ln L_c - \frac{s^2}{2}
 
-where:
+where :math:`\mu` and :math:`s` are the mean and standard deviation of :math:`\ln \xi`. The nucleation source term of the moment :math:`M_k` is therefore:
 
-- :math:`L_c` is the critical size;
-- :math:`\alpha` is the capillary length;
-- :math:`S` is the supersaturation.
+.. math::
+
+  S_{\text{nucleation},k} = J \exp\left(k \mu + \frac{k^2 s^2}{2}\right)
 
 Coalescence
 -----------
 
-The coalescence kernel is the Brownian kernel times the attachment efficiency of the Fuchs model, limited by the PEG factor :math:`k_{PEG}`:
+Two colliding particles of sizes :math:`\xi_1` and :math:`\xi_2` merge, at the rate given by the coalescence kernel :math:`\beta(\xi_1, \xi_2)`, into a particle of the same volume, of size :math:`\sqrt[3]{\xi_1^3 + \xi_2^3}`. The coalescence source term of the population balance equation is the difference between the birth term :math:`B_c` and the death term :math:`D_c` [#shin2025]_:
 
 .. math::
 
-  \beta = \frac{2 k_B T (\xi_1 + \xi_2)^2}{3 \mu \xi_1 \xi_2} \min\left(\frac{k_{PEG}}{W}, k_{PEG}\right), \quad W = r_s \int_0^\infty \frac{\exp\left(\Phi(a) / (k_B T)\right)}{(a + r_s)^2} \mathrm{d} a
+  B_c(\xi) = \frac{\xi^2}{2} \int_0^\xi \frac{\beta\left(\sqrt[3]{\xi^3 - \lambda^3}, \lambda\right) n\left(\sqrt[3]{\xi^3 - \lambda^3}\right) n(\lambda)}{\left(\xi^3 - \lambda^3\right)^{2/3}} \mathrm{d} \lambda, \quad D_c(\xi) = n(\xi) \int_0^\infty \beta(\xi, \lambda) n(\lambda) \mathrm{d} \lambda
 
 where:
 
-- :math:`\beta` is the coalescence kernel;
-- :math:`\xi_1` and :math:`\xi_2` are the sizes of the two colliding particles;
-- :math:`k_B` is the Boltzmann constant;
-- :math:`T` is the operating temperature;
-- :math:`\mu` is the viscosity of the mixture (:math:`\text{Pa} \cdot \text{s}`);
-- :math:`k_{PEG}` is the PEG factor;
-- :math:`W` is the Fuchs stability ratio, whose inverse is the attachment efficiency;
-- :math:`r_s` is the sum of the radii of the particles;
-- :math:`a` is the distance between the surfaces of the particles;
-- :math:`\Phi` is the interaction potential, the sum of the van der Waals attraction (Hamaker constant) and of the electrostatic repulsion (surface potential) of the particles.
+- :math:`B_c` and :math:`D_c` are the birth and death terms of the coalescence (:math:`\text{m}^{-4} \cdot \text{s}^{-1}`);
+- :math:`n` is the number density function of the particle sizes (:math:`\text{m}^{-4}`);
+- :math:`\beta` is the coalescence kernel (:math:`\text{m}^3 \cdot \text{s}^{-1}`);
+- :math:`\lambda` is the size of one of the colliding particles. In the birth term, :math:`\xi` is the size of the new particle, formed by the colliding particles :math:`\xi_1 = \sqrt[3]{\xi^3 - \lambda^3}` and :math:`\xi_2 = \lambda`, since :math:`\xi_1^3 + \xi_2^3 = \xi^3`. In the death term, the colliding particles are :math:`\xi_1 = \xi` and :math:`\xi_2 = \lambda`.
 
-The Debye length uses the ion concentration of the mixture and the relative permittivity of the local mixture, :math:`\phi_a \varepsilon_a + \phi_o \varepsilon_o`, where :math:`\varepsilon_a` and :math:`\varepsilon_o` are the relative permittivities of the aqueous and organic phases. The integral is computed with the Simpson rule on 400 logarithmic intervals of :math:`a` between :math:`10^{-13}` and :math:`10^{-5}\ \text{m}`.
+The coalescence source term of the moment :math:`M_k` in phase space (see :ref:`qmom-phase-space-evolution`) is the moment of order :math:`k` of this source term. With the quadrature of the degree of freedom, of :math:`N` nodes of weights :math:`w_i` and abscissas :math:`\xi_i`, i.e. :math:`n(\xi) \approx \sum_i w_i \delta(\xi - \xi_i)`, it becomes:
+
+.. math::
+
+  S_{\text{coalescence},k} = \int_0^\infty \xi^k \left(B_c(\xi) - D_c(\xi)\right) \mathrm{d} \xi \approx \frac{1}{2} \sum_{i=1}^{N} \sum_{j=1}^{N} w_i w_j \beta(\xi_i, \xi_j) \left[ \left(\xi_i^3 + \xi_j^3\right)^{k/3} - \xi_i^k - \xi_j^k \right]
+
+The moment :math:`M_3`, proportional to the volume of the particles, is therefore conserved.
+
+The coalescence kernel is the Smoluchowski kernel of the Brownian collisions times an attachment efficiency, the inverse of the Fuchs stability ratio limited by the PEG factor:
+
+.. math::
+
+  \beta(\xi_1, \xi_2) = \frac{2 k_B T (\xi_1 + \xi_2)^2}{3 \mu \xi_1 \xi_2} \min\left(\frac{k_{PEG}}{W}, k_{PEG}\right), \quad W = r_s \int_0^\infty \frac{\exp\left(\Phi(a) / (k_B T)\right)}{(a + r_s)^2} \mathrm{d} a
+
+where:
+
+- :math:`\mu` is the viscosity of the mixture (:math:`\text{Pa} \cdot \text{s}`);
+- :math:`k_{PEG}` is the PEG factor, which accounts for the steric repulsion of the PEG lipids;
+- :math:`W` is the Fuchs stability ratio;
+- :math:`r_s = (\xi_1 + \xi_2) / 2` is the sum of the radii of the particles;
+- :math:`a` is the distance between the surfaces of the particles;
+- :math:`\Phi` is the DLVO interaction potential, the sum of the van der Waals attraction and of the electrostatic repulsion of the particles.
 
 Consumption of the Free Lipids
 ------------------------------
 
-The particles nucleation and growth consume and release free lipids; at the end of the phase-space step, the free lipid concentration of every degree of freedom loses the mass of lipid gained by its particles (end of step 2 of :ref:`qmom-operator-splitting`):
+The nucleation and growth of the particles consume and release free lipids. At the end of the phase-space step, the free lipid concentration of every degree of freedom loses the mass of lipid gained by its particles (end of step 2 of :ref:`qmom-operator-splitting`):
 
 .. math::
 
@@ -118,7 +138,7 @@ where:
 - :math:`M_3` is the third moment of the size distribution at the end of the step;
 - :math:`M_3^0` is the moment :math:`M_3` at the beginning of the phase-space step, i.e. at the end of its transport in physical space.
 
-The lipid mass is therefore conserved. 
+The lipid mass is therefore conserved. The ethanol concentration is not changed by the phase-space step: the particles do not exchange ethanol with the mixture, so it only changes by its transport in physical space (see :ref:`qmom-operator-splitting`).
 
 .. note::
     Since the supersaturation is constant during the phase-space step, a time step that is too large for the kinetics consumes more free lipids than available: the simulation then stops with an error, and the time step must be reduced.

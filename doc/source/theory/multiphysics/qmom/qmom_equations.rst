@@ -67,6 +67,8 @@ Since all the scalars and moments share the same element and the same velocity, 
 
 The equations are linear, so no non-linear solver is used. Since the moments have very different magnitudes, the tolerance of each scalar and moment is a relative residual times its initial residual, computed with the solution at the beginning of the time step as initial guess, but at least a minimum residual. The minimum residual should therefore be much smaller than the initial residual of the smallest moment.
 
+.. _qmom-phase-space-evolution:
+
 Evolution in Phase Space
 ------------------------
 
@@ -76,7 +78,19 @@ The evolution in phase space is done by QMOMKit, independently at every degree o
 
   M_k = \sum_{i=1}^{N} w_i \xi_i^k
 
-Three mechanisms evolve the quadrature.
+Since the transport in physical space is done in its own step (see :ref:`qmom-operator-splitting`), the phase-space step only integrates the source terms of the population balance equation in phase space. For the scalars, these source terms are zero: they keep their values at the end of their transport. For the moments, i.e. the components :math:`\zeta_c = M_k` with :math:`k = c - n_s`, they are the sum of the contributions of the growth, the nucleation and the coalescence:
+
+.. math::
+
+  \frac{\mathrm{d} M_k}{\mathrm{d} t} = k \sum_{i=1}^{N} w_i \xi_i^{k-1} G(\xi_i, t) + S_{\text{nucleation},k} + S_{\text{coalescence},k}
+
+where:
+
+- :math:`G` is the growth rate (see `Growth`_);
+- :math:`S_{\text{nucleation},k}` is the nucleation source term of the moment :math:`M_k` (see `Nucleation`_);
+- :math:`S_{\text{coalescence},k}` is the coalescence source term of the moment :math:`M_k` (see `Coalescence`_).
+
+These phase-space source terms are distinct from the source term :math:`S_c` of the transport in physical space. Each mechanism is described below.
 
 Growth
 ^^^^^^
@@ -95,24 +109,24 @@ The trajectories are integrated with an adaptive Runge-Kutta method. Two particu
 Nucleation
 ^^^^^^^^^^
 
-The nucleation creates particles at the rate :math:`J`, the number of particles created per unit volume and time, whose sizes follow a log-normal distribution of mean :math:`m` and standard deviation :math:`\sigma` [#limpert2001]_ [#marchisio2013]_:
+The nucleation creates particles at the rate :math:`J`, the number of particles created per unit volume and time, whose sizes follow a log-normal distribution of mean :math:`m` and standard deviation :math:`\sigma` [#limpert2001]_ [#marchisio2013]_. Its source term of the moment :math:`M_k` is:
 
 .. math::
 
-  \frac{\mathrm{d} M_k}{\mathrm{d} t} = J \exp\left(k \mu + \frac{k^2 s^2}{2}\right), \quad s^2 = \ln\left(1 + \frac{\sigma^2}{m^2}\right), \quad \mu = \ln(m) - \frac{s^2}{2}
+  S_{\text{nucleation},k} = J \exp\left(k \mu + \frac{k^2 s^2}{2}\right), \quad s^2 = \ln\left(1 + \frac{\sigma^2}{m^2}\right), \quad \mu = \ln(m) - \frac{s^2}{2}
 
 The standard deviation :math:`\sigma` must be strictly positive: nuclei of a single size would have moments that can only be inverted into a single quadrature node.
 
 Coalescence
 ^^^^^^^^^^^
 
-The coalescence merges two particles of sizes :math:`\xi_i` and :math:`\xi_j` at the rate given by the kernel :math:`\beta`, into a particle of the same volume, of size :math:`(\xi_i^3 + \xi_j^3)^{1/3}`. The moment :math:`M_3` is therefore conserved [#marchisio2003]_ [#marchisio2003b]_:
+The coalescence merges two particles of sizes :math:`\xi_i` and :math:`\xi_j` at the rate given by the kernel :math:`\beta`, into a particle of the same volume, of size :math:`(\xi_i^3 + \xi_j^3)^{1/3}`. The moment :math:`M_3` is therefore conserved, and the source term of the moment :math:`M_k` is [#marchisio2003]_ [#marchisio2003b]_:
 
 .. math::
 
-  \frac{\mathrm{d} M_k}{\mathrm{d} t} = \frac{1}{2} \sum_{i=1}^{N} \sum_{j=1}^{N} w_i w_j \beta(\xi_i, \xi_j, t) \left[ \left(\xi_i^3 + \xi_j^3\right)^{k/3} - \xi_i^k - \xi_j^k \right]
+  S_{\text{coalescence},k} = \frac{1}{2} \sum_{i=1}^{N} \sum_{j=1}^{N} w_i w_j \beta(\xi_i, \xi_j, t) \left[ \left(\xi_i^3 + \xi_j^3\right)^{k/3} - \xi_i^k - \xi_j^k \right]
 
-With a constant kernel :math:`\beta = a`, the number density decreases as :math:`\mathrm{d} M_0 / \mathrm{d} t = -a M_0^2 / 2` [#friedlander2000]_.
+With a constant kernel :math:`\beta = a`, the coalescence source term of the number density is :math:`S_{\text{coalescence},0} = -a M_0^2 / 2` [#friedlander2000]_.
 
 Time Integration in Phase Space
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -127,7 +141,6 @@ Realizability
 Degrees of freedom without particles (:math:`M_0` below :math:`10^{-30}`) have no quadrature: only the nucleation changes their moments, with its rate integrated by the midpoint rule.
 
 The moments must nevertheless be realizable, i.e. be the moments of a distribution of positive sizes: the simulation stops with an error at the first time step where they cannot be inverted, for example because of the oscillations of the transport near steep gradients. Optionally, QMOMKit may instead reduce the number of quadrature nodes when the moments are close to the boundary of the realizable set.
-
 
 References
 ----------
