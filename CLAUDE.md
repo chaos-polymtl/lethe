@@ -61,8 +61,11 @@ Parameters are declared in `include/core/parameters*.h` and
 
 ## Build, format and check
 
-**Do not build unless asked** — a full build is long, and the developer
-compiles themselves. Prefer reasoning from the source. When asked:
+Claude may build and run tests to check a change. A full build is long, so
+reuse an existing build directory, build incrementally and only the targets
+needed (`ninja <target>`), and run a targeted `ctest -R <regex>` rather than
+the whole suite. Contributors who prefer to compile themselves can say so in
+their personal `~/.claude/CLAUDE.md`. To configure a new build:
 
 ```bash
 cmake ../ -DCMAKE_BUILD_TYPE=Debug -G Ninja && ninja -j<N>
@@ -77,8 +80,8 @@ versions are rejected): install it once with
 and `pre-commit.sh` does both and bumps copyright years.
 
 Cheap checks that are usually acceptable: `checkdeps`,
-`check_parameter_files_indentation.sh`, and a targeted `ctest -R <regex>` when
-a build already exists. Expensive, only when asked: `run_clang_tidy.sh
+`check_parameter_files_indentation.sh`, and a build plus a targeted
+`ctest -R <regex>`. Expensive, only when asked: `run_clang_tidy.sh
 <src-dir>` from an empty build directory (clang 20), and
 `check_parameter_files_in_examples.sh` (needs an installed `lethe-parameter-check`).
 
@@ -198,10 +201,43 @@ dependency violations. Do not nitpick formatting handled by Lethe's tools.
 
 ## Working conventions
 
-- Don't reformat code by hand or touch regions unrelated to the change.
-- Don't touch build artifacts (`build/`, `CMakeFiles/`, `CMakeCache.txt`, …)
-  or simulation outputs unless explicitly asked.
-- When adding a file, do all of it: source, header, CMakeLists entry, Doxygen,
-  test, docs, release note.
+These bias toward caution over speed; for trivial tasks, use judgment.
+
+**Think before coding.**
+- State your assumptions. If a request has several readings, present them
+  instead of picking one silently; if something is unclear, name what is
+  confusing and ask before implementing.
+- If a simpler approach exists, say so, and push back when warranted.
 - When unsure about the physics or numerics, say so rather than guessing — a
   plausible-looking but wrong discretization is worse than no change.
+
+**Simplicity first.** Write the minimum code that solves the problem.
+- No features, parameters, abstractions or configurability beyond what was
+  asked; no template, base class or helper for a single use.
+- No handling of impossible cases. Lethe's required checks are not optional,
+  though: validating user input, `AssertThrow` on unsupported combinations and
+  a throwing branch for every unhandled `enum` value are part of the minimum.
+- If 200 lines could be 50, rewrite them. If a senior Lethe developer would
+  call it overcomplicated, simplify.
+
+**Surgical changes.** Every changed line should trace to the request.
+- Don't reformat code by hand or "improve" adjacent code, comments or naming;
+  match the surrounding style even if you would write it differently.
+- Don't refactor what isn't broken. Mention unrelated dead code or bugs instead
+  of fixing them (one idea per PR).
+- Remove includes, variables and functions that *your* change made unused;
+  leave pre-existing dead code unless asked.
+- Don't touch build artifacts (`build/`, `CMakeFiles/`, `CMakeCache.txt`, …)
+  or simulation outputs unless explicitly asked.
+- Completeness is not scope creep: when adding a file, do all of it (source,
+  header, CMakeLists entry, Doxygen, test, docs, release note).
+
+**Goal-driven execution.** Turn the task into a verifiable goal first.
+- "Fix the bug" → a test that reproduces it, then the fix that makes it pass;
+  "add validation" → tests for invalid inputs; "refactor" → the same tests
+  pass before and after.
+- For multi-step tasks, state a short plan with a check per step
+  (`1. <step> → verify: <check>`).
+- Verify by building and running the relevant tests (`ninja`, then
+  `ctest -R <regex>`) plus the cheap checks above. If you could not run a
+  check, say so and name the test or command that would prove the change.
