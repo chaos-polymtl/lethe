@@ -70,12 +70,12 @@ test()
   // pairs by solid cell, then by background cell, so that the output does not
   // depend on these versions.
   std::ranges::sort(cell_and_triangle_intersection,
-            [](const auto &pair_a, const auto &pair_b) {
-              return std::make_pair(pair_a.second->active_cell_index(),
-                                    pair_a.first->active_cell_index()) <
-                     std::make_pair(pair_b.second->active_cell_index(),
-                                    pair_b.first->active_cell_index());
-            });
+                    [](const auto &pair_a, const auto &pair_b) {
+                      return std::make_pair(pair_a.second->active_cell_index(),
+                                            pair_a.first->active_cell_index()) <
+                             std::make_pair(pair_b.second->active_cell_index(),
+                                            pair_b.first->active_cell_index());
+                    });
 
   deallog << "Cell pairs (background, solid)" << std::endl;
   for (auto &cell_pair : cell_and_triangle_intersection)
