@@ -8,12 +8,17 @@ modified them, with two examples:
 
   * the bunny drill (examples/dem/3d-bunny-drill): loading, then drilling from
     the checkpoint of the loading, on 16 MPI ranks by default;
-  * the granular dam break (examples/dem/3d-dam-break), on 4 MPI ranks.
+  * the granular dam break with the 20 cm bed
+    (examples/dem/3d-dam-break/granular-dam-break.prm, 60 000 particles), on
+    4 MPI ranks. The 40 cm bed (granular-dam-break-H-40cm.prm, 120 000
+    particles) is not used: it runs too long.
 
 The commits are the master commits of the solid-object pull requests, from the
-commit right before the triangle double contact (#1746) to #2235. The commit
-of #1746 itself is skipped: its particle-triangle contact search contains an
-infinite while loop, fixed by #1855.
+commit right before the triangle double contact (#1746) to #2235. #1746 keeps
+a single contact when a particle touches several triangles of the same solid
+surface at the same time. Its commit is skipped: its particle-triangle contact
+search contains an infinite while loop, fixed by #1855, so the first point
+after the baseline is #1855.
 
 For each commit, the script checks the commit out in its own git worktree
 (your checkout is never touched), builds lethe-particles in Release in a single
@@ -89,9 +94,11 @@ COMMITS = [
     Commit("4bd98fb1a647b82f6ec63b3a78f8dc224e6c6e8a", 1804, "baseline",
            "Linear solver: master right before the triangle double contact "
            "(#1746)"),
-    Commit("3f0d19d4d11f520c6caa154a665cf1c96c72d793", 1855, "while-loop fix",
-           "Fix while loop error on contact detection (first working version "
-           "of the double contact, #1746)"),
+    Commit("3f0d19d4d11f520c6caa154a665cf1c96c72d793", 1855,
+           "double contact",
+           "Fix while loop error on contact detection: first working version "
+           "of the triangle double contact (#1746), which keeps one contact "
+           "when a particle touches two triangles at the same time"),
     Commit("f3632c57b0673dd23497c60e119329a143893b2b", 1865, "solid surface",
            "Dem solid surface"),
     Commit("d3fe303bbefa77121992f8724b6bf18444c0594f", 1928,
@@ -172,8 +179,10 @@ CASES = {
     ),
     "dam-break": Case(
         name="dam-break",
-        title="Granular dam break",
+        title="Granular dam break (20 cm bed, 60 000 particles)",
         example_dir="examples/dem/3d-dam-break",
+        # The 20 cm bed; the 40 cm one (granular-dam-break-H-40cm.prm, twice
+        # the particles) runs too long.
         files=("granular-dam-break.prm", "square.msh"),
         phases=(
             Phase("full", "granular-dam-break.prm", {},
