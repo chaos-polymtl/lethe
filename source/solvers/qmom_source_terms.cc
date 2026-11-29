@@ -346,9 +346,9 @@ QMOMLipidNanoparticleMixture::compute_local_state(
       Parameters::QMOMLipidNanoparticleScalar::free_lipids_concentration)],
     0.);
 
-  return {aqueous_volume_fraction,
-          solubility,
-          free_lipids_concentration / solubility};
+  return {.aqueous_volume_fraction = aqueous_volume_fraction,
+          .solubility              = solubility,
+          .supersaturation         = free_lipids_concentration / solubility};
 }
 
 double
