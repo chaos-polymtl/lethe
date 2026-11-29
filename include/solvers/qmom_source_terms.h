@@ -652,8 +652,6 @@ public:
   /**
    * @brief Compute the growth rate of every node.
    *
-   * Nodes of non-positive size do not grow.
-   *
    * @param[in] time Time, in s (unused).
    * @param[in] local_scalars Ethanol and free lipid concentrations, in kg/m^3.
    * @param[in] abscissas Sizes of the nodes, in m.
@@ -705,7 +703,7 @@ public:
   /**
    * @brief Compute the rate of change of the moments.
    *
-   * The rates are dM_k/dt = J E[xi^k], with E[xi^k] the moments of the
+   * The rates are J E[xi^k], with E[xi^k] the moments of the
    * distribution of the nuclei.
    *
    * @param[in] time Time, in s (unused).
@@ -771,7 +769,7 @@ public:
                           const double aqueous_volume_fraction) const;
 
   /**
-   * @brief Compute the coalescence kernel (see the class description).
+   * @brief Compute the coalescence kernel.
    *
    * @param[in] time Time, in s (unused).
    * @param[in] local_scalars Ethanol and free lipid concentrations, in kg/m^3.
