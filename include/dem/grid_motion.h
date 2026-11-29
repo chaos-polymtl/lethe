@@ -4,7 +4,6 @@
 #ifndef lethe_grid_motion_h
 #define lethe_grid_motion_h
 
-#include <dem/contact_info.h>
 #include <dem/data_containers.h>
 #include <dem/dem_solver_parameters.h>
 

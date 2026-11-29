@@ -26,7 +26,9 @@
 
 // Lethe
 #include <core/dem_properties.h>
+#include <core/parameters_lagrangian.h>
 
+#include <dem/dem_solver_parameters.h>
 #include <dem/velocity_verlet_integrator.h>
 
 // Tests (with common definitions)

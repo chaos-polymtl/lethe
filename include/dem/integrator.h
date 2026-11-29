@@ -5,8 +5,6 @@
 #define lethe_integrator_h
 
 #include <dem/adaptive_sparse_contacts.h>
-#include <dem/data_containers.h>
-#include <dem/dem_solver_parameters.h>
 
 using namespace dealii;
 

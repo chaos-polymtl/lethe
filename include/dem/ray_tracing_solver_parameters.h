@@ -7,7 +7,6 @@
 #include <core/manifolds.h>
 #include <core/parameters.h>
 #include <core/parameters_lagrangian.h>
-#include <core/simulation_control.h>
 
 /**
  * @brief Handles all the parameters declared in the parameter handler file.

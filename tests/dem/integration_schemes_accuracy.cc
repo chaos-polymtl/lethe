@@ -22,6 +22,7 @@
 // Lethe
 #include <core/dem_properties.h>
 
+#include <dem/dem_solver_parameters.h>
 #include <dem/explicit_euler_integrator.h>
 #include <dem/velocity_verlet_integrator.h>
 

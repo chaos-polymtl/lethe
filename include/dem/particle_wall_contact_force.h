@@ -4,20 +4,16 @@
 #ifndef lethe_particle_wall_contact_force_h
 #define lethe_particle_wall_contact_force_h
 
-#include <core/dem_properties.h>
 #include <core/lethe_grid_tools.h>
 #include <core/serial_solid.h>
 
 #include <dem/contact_info.h>
 #include <dem/data_containers.h>
-#include <dem/dem_contact_manager.h>
 #include <dem/dem_solver_parameters.h>
 #include <dem/particle_interaction_outcomes.h>
 #include <dem/particle_wall_rolling_resistance_torque.h>
 
 #include <deal.II/base/function.h>
-
-#include <boost/math/special_functions.hpp>
 
 #include <algorithm>
 #include <map>
