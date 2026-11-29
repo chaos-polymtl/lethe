@@ -184,8 +184,7 @@ AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::read(
     "given by 'subsection restart' - 'set filename'. It is written by the "
     "VANS solvers when 'calculate average velocities' is enabled, so the "
     "simulation must be restarted from a checkpoint written with this "
-    "parameter enabled, by a version of Lethe that includes the time "
-    "averages weighted by the void fraction");
+    "parameter enabled");
 
   std::vector<VectorType *> sum_vectors =
     AverageVelocities<dim, VectorType, DofsType>::read(prefix);
