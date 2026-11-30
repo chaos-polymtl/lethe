@@ -760,11 +760,7 @@ VANSAssemblerCoreModelA<dim>::assemble_rhs(
                   scalar_product(velocity_gradient, grad_phi_u_i) +
                 kinematic_viscosity * velocity_gradient *
                   void_fraction_gradients * phi_u_i) -
-              // Transposed viscous term: ν(∇v,ε∇u^T) + ν(v,∇u^T·∇ε). This
-              // used to be written with (∇·u)(∇·v) and (∇·u)(∇ε·v), which is
-              // only the same thing up to boundary terms. Now everything uses
-              // ∇u^T, which makes Newton converge quadratically instead of
-              // linearly.
+              // Transposed viscous term: ν(∇v,ε∇u^T) + ν(v,∇u^T·∇ε). 
               (void_fraction * kinematic_viscosity *
                  scalar_product(transpose(velocity_gradient), grad_phi_u_i) +
                kinematic_viscosity * transpose(velocity_gradient) *
