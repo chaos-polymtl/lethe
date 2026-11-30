@@ -2281,7 +2281,7 @@ namespace Parameters
 
     /// Wall time between checkpoints in seconds (for wall_time checkpoint
     /// control)
-    double wall_time_frequency = 7200.;
+    unsigned int wall_time_frequency = 7200;
 
     /**
      * @brief Declare the parameters.

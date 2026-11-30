@@ -4165,9 +4165,8 @@ namespace Parameters
                         "checkpoint control");
 
       prm.declare_entry("wall time frequency",
-                        Patterns::Tools::Convert<double>::to_string(
-                          defaults.wall_time_frequency),
-                        Patterns::Double(0.),
+                        std::to_string(defaults.wall_time_frequency),
+                        Patterns::Integer(1),
                         "Wall time between checkpoints in seconds, for the "
                         "wall_time checkpoint control");
     }
@@ -4186,7 +4185,7 @@ namespace Parameters
       checkpoint_control =
         string_to_enum<CheckpointControlType>(prm.get("checkpoint control"));
       time_frequency      = prm.get_double("time frequency");
-      wall_time_frequency = prm.get_double("wall time frequency");
+      wall_time_frequency = prm.get_integer("wall time frequency");
 
       AssertThrow(checkpoint_control != CheckpointControlType::time ||
                     time_frequency > 0.,
@@ -4195,14 +4194,6 @@ namespace Parameters
                              "it is " +
                              std::to_string(time_frequency) +
                              ". Set 'time frequency' in subsection restart."));
-      AssertThrow(checkpoint_control != CheckpointControlType::wall_time ||
-                    wall_time_frequency > 0.,
-                  ExcMessage("The wall time frequency of the checkpoints must "
-                             "be positive with the wall_time checkpoint "
-                             "control, but it is " +
-                             std::to_string(wall_time_frequency) +
-                             ". Set 'wall time frequency' in subsection "
-                             "restart."));
     }
     prm.leave_subsection();
   }

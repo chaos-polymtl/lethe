@@ -28,22 +28,13 @@ CheckpointControl::is_checkpoint_time_step(
                             0);
         break;
       case Parameters::Restart::CheckpointControlType::time:
-        {
-          // A checkpoint is written when the time crosses a multiple of the
-          // time frequency. The tolerance, the same as
-          // SimulationControlTransient::output_time_tolerance, prevents
-          // round-off errors in the time from delaying or skipping a
-          // checkpoint.
-          constexpr double time_tolerance = 1e-6;
-          const double     margin         = time_tolerance * time_frequency;
-          is_checkpoint =
-            is_checkpoint ||
-            std::floor((simulation_control.get_current_time() + margin) /
-                       time_frequency) >
-              std::floor((simulation_control.get_previous_time() + margin) /
-                         time_frequency);
-          break;
-        }
+        // A checkpoint is written when the time crosses a multiple of the
+        // time frequency.
+        is_checkpoint =
+          is_checkpoint ||
+          std::floor(simulation_control.get_current_time() / time_frequency) >
+            std::floor(simulation_control.get_previous_time() / time_frequency);
+        break;
       case Parameters::Restart::CheckpointControlType::wall_time:
         // The wall time differs between ranks, so rank 0 decides, at log
         // iterations only.

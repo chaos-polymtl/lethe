@@ -30,21 +30,29 @@ The default parameters are:
 
 * ``checkpoint``: controls if a checkpoint of the simulation is created. All the files needed to restart the simulation from this checkpoint (such as ``.pvdhandler``, ``.triangulation``) will be written.
 
-* ``checkpoint control``: control for when the checkpoints are written. The available options are:
-	* ``iteration``: a checkpoint is written every ``frequency`` iterations.
-	* ``time``: a checkpoint is written every ``time frequency`` of simulated time.
-	* ``wall_time``: a checkpoint is written every ``wall time frequency`` of elapsed wall time.
+* ``checkpoint control``: control for when the checkpoints are written. Whatever the control, a checkpoint is also written at the last time step. The available options are:
 
-  Whatever the control, a checkpoint is also written at the last time step.
+  .. list-table::
+     :header-rows: 1
+     :widths: 20 80
+
+     * - Option
+       - A checkpoint is written every
+     * - ``iteration``
+       - ``frequency`` iterations
+     * - ``time``
+       - ``time frequency`` of simulated time
+     * - ``wall_time``
+       - ``wall time frequency`` of elapsed wall time in seconds
 
 * ``frequency``: number of iterations before the first checkpoint, and between each subsequent checkpoint, for the ``iteration`` control.
 
 * ``time frequency``: simulated time between checkpoints, for the ``time`` control. A checkpoint is written at the first time step that reaches each multiple of this value. This control cannot be used with a ``steady`` simulation.
 
-* ``wall time frequency``: elapsed wall time (s) between checkpoints, for the ``wall_time`` control. It is counted from the start of the simulation, then from the last checkpoint.
+* ``wall time frequency``: elapsed wall time in seconds between checkpoints, for the ``wall_time`` control. It is counted from the start of the simulation, then from the last checkpoint.
 
 .. note::
-  In DEM simulations, which usually have a large ``log frequency``, the elapsed wall time of the ``wall_time`` control is only checked at log iterations, to avoid a communication between all the processes at every iteration.
+  The ``wall_time`` control checks the elapsed wall time only every ``log frequency`` iterations (see :doc:`simulation_control`), to avoid a communication between processes at every iteration.
 
 .. tip::
   Checkpointing is very intensive from an I/O point of view, consequently it should not be done at every iteration.

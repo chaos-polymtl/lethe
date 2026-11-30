@@ -37,10 +37,17 @@ public:
   {}
 
   /**
-   * @brief Return true if a checkpoint should be made at the current time step:
-   * at the last time step, and according to the checkpoint control at each
-   * checkpointing frequency time step, each time frequency of simulated time,
-   * or at the first log iteration after each wall time frequency.
+   * @brief Return true if a checkpoint should be made at the current time
+   * step, and if so increment the checkpoint id.
+   *
+   * A checkpoint is made at the last time step and, according to the
+   * checkpoint control, every checkpointing frequency time steps, every time
+   * frequency of simulated time, or at the first log iteration after each wall
+   * time frequency.
+   *
+   * With the wall_time control, this function is collective: rank 0 decides
+   * at each log iteration and broadcasts its decision.
+   *
    * @param simulation_control Simulation control of the simulation.
    * @param is_last_time_step Whether the current time step is the last one.
    * @param mpi_communicator MPI communicator of the simulation.
@@ -145,7 +152,7 @@ private:
 
   const Parameters::Restart::CheckpointControlType checkpoint_control;
   const double                                     time_frequency;
-  const double                                     wall_time_frequency;
+  const unsigned int                               wall_time_frequency;
 
   // Wall time since the last checkpoint, for the wall_time checkpoint control
   Timer wall_time_timer;

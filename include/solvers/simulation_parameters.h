@@ -539,7 +539,7 @@ public:
           Parameters::SimulationControl::TimeSteppingMethod::steady,
       ExcMessage(
         "The time checkpoint control (subsection restart) cannot be used "
-        "with a steady simulation, whose time does not advance. Use the "
+        "with a steady simulation, whose time is not a physical time. Use the "
         "iteration or wall_time checkpoint control."));
 
     AssertThrow(
