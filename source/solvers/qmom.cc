@@ -1172,7 +1172,7 @@ QMOM<dim>::solve_component_transport(const unsigned int component,
   const bool verbose =
     linear_solver_parameters.verbosity != Parameters::Verbosity::quiet;
 
-  // Present_solutions are ghosted, hence read-only: the solution is updated
+  // present_solutions are ghosted, hence read-only: the solution is updated
   // in a locally owned copy
   GlobalVectorType locally_owned_present_solution(
     locally_owned_dofs, triangulation->get_mpi_communicator());
@@ -1218,10 +1218,10 @@ QMOM<dim>::solve_component_transport(const unsigned int component,
                  residual,
                  *amg_preconditioner);
   else
-    AssertThrow(
-      false,
-      ExcMessage(
-        "This linear solver does not support this preconditioner. Only <ilu> and <amg> preconditioners are supported."));
+    AssertThrow(false,
+                ExcMessage("This linear solver does not support this "
+                           "preconditioner. Only <ilu> and <amg> "
+                           "preconditioners are supported."));
 
   if (verbose)
     this->pcout << "  -Iterative solver of " << component_names[component]

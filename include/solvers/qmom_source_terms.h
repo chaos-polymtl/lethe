@@ -577,8 +577,7 @@ public:
   compute_equilibrium_supersaturation(const double size) const;
 
   /**
-   * @brief Compute the critical size of the nuclei.
-   * L_c = alpha_cap / ln S
+   * @brief Compute the critical size of the nuclei, L_c = alpha_cap / ln S.
    *
    * @param[in] supersaturation Supersaturation S, greater than 1.
    *
