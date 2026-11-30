@@ -20,9 +20,16 @@
 
 #include <../tests/fem-dem/average_velocities_with_void_fraction_test_utilities.h>
 
-/// Time steps of the simulation, which starts at t = 0.
-const std::vector<double> time_steps =
-  {0.1, 0.05, 0.2, 0.1, 0.15, 0.05, 0.1, 0.25};
+/**
+ * @brief Return the time steps of the simulation, which starts at t = 0.
+ *
+ * @return The time steps, which vary to check the weights of the averages.
+ */
+std::vector<double>
+get_time_steps()
+{
+  return {0.1, 0.05, 0.2, 0.1, 0.15, 0.05, 0.1, 0.25};
+}
 
 /// Time at which the averaging starts.
 constexpr double initial_time_for_average = 0.2;
@@ -44,7 +51,7 @@ check_averages_and_decomposition()
     initial_time_for_average;
   problem.setup_dofs(false);
 
-  const std::vector<TimeSample> samples = make_samples(0., time_steps);
+  const std::vector<TimeSample> samples = make_samples(0., get_time_steps());
   std::vector<TimeSample>       averaged_samples;
   for (const TimeSample &sample : samples)
     {
@@ -105,7 +112,7 @@ check_unit_void_fraction()
     FESystem<3>(FE_Q<3>(1), 3, FE_Q<3>(1), 1), 1, 0, true);
   problem.setup_dofs(false);
 
-  for (const TimeSample &sample : make_samples(0., time_steps))
+  for (const TimeSample &sample : make_samples(0., get_time_steps()))
     {
       problem.velocity_field.set_time(sample.time);
       VectorTools::interpolate(problem.mapping,

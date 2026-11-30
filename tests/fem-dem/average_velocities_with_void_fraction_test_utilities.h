@@ -131,7 +131,7 @@ make_samples(const double start_time, const std::vector<double> &time_steps)
   for (const double time_step : time_steps)
     {
       time += time_step;
-      samples.push_back({time, time_step});
+      samples.push_back({.time = time, .time_step = time_step});
     }
   return samples;
 }
@@ -314,6 +314,15 @@ compute_reference_averages(const Point<dim>              &p,
  */
 struct QuantityError
 {
+  /**
+   * @brief Constructor.
+   *
+   * @param[in] name Name of the averaged quantity, printed with its error.
+   */
+  explicit QuantityError(const std::string &name)
+    : name(name)
+  {}
+
   std::string name;
   double      max_error     = 0.;
   double      max_reference = 0.;
@@ -504,11 +513,11 @@ public:
     std::vector<QuantityError> errors;
     errors.reserve(2 * (dim + 1));
     for (int d = 0; d < dim; ++d)
-      errors.push_back({"<eps " + component_names[d] + ">"});
-    errors.push_back({"<eps>"});
+      errors.emplace_back("<eps " + component_names[d] + ">");
+    errors.emplace_back("<eps>");
     for (int d = 0; d < dim; ++d)
-      errors.push_back({"<eps'" + component_names[d] + "'>"});
-    errors.push_back({"<eps'eps'>"});
+      errors.emplace_back("<eps'" + component_names[d] + "'>");
+    errors.emplace_back("<eps'eps'>");
     const unsigned int covariance_index = dim + 1;
 
     // The degrees of freedom shared by several cells are compared more than
