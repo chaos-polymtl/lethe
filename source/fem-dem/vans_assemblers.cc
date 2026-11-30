@@ -760,7 +760,7 @@ VANSAssemblerCoreModelA<dim>::assemble_rhs(
                   scalar_product(velocity_gradient, grad_phi_u_i) +
                 kinematic_viscosity * velocity_gradient *
                   void_fraction_gradients * phi_u_i) -
-              // Transposed viscous term: ν(∇v,ε∇u^T) + ν(v,∇u^T·∇ε). 
+              // Transposed viscous term: ν(∇v,ε∇u^T) + ν(v,∇u^T·∇ε).
               (void_fraction * kinematic_viscosity *
                  scalar_product(transpose(velocity_gradient), grad_phi_u_i) +
                kinematic_viscosity * transpose(velocity_gradient) *
