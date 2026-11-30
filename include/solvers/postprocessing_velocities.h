@@ -202,20 +202,28 @@ public:
   /**
    * @brief Read checkpoints to continuing averaging after restart.
    *
+   * SolutionTransfer::deserialize() writes into the returned vectors, which
+   * therefore depend on the vector type: a deal.II vector must hold the
+   * locally relevant degrees of freedom as ghost entries, whereas a Trilinos
+   * vector with ghost entries is read-only. The ghosted sums are returned for
+   * deal.II vectors and the locally owned sums for Trilinos vectors, as in
+   * post_mesh_adaptation().
+   *
    * @param[in] prefix Name for checkpoint files.
    *
-   * @return Vector with average values.
+   * @return Vectors of the accumulated sums to deserialize.
    */
   virtual std::vector<VectorType *>
   read(const std::string &prefix);
 
 
   /**
-   * @brief Sanitize the average velocity object after a checkpoint has been read by
-   * resetting all of the locally_owned vectors using the locally_relevant
-   * vectors. This is necessary because only the locally_relevant_vectors are
-   * saved, but the calculation routines expect that the content of the
-   * locally_owned vectors match that of the locally_relevant vectors.
+   * @brief Sanitize the average velocity object after a checkpoint has been
+   * read. The sums are deserialized in the ghosted vectors for deal.II vectors
+   * and in the locally owned vectors for Trilinos vectors (see read()), so
+   * they are copied into the other vectors, since the calculation routines use
+   * the locally owned vectors and the checkpointing and the mesh adaptation
+   * use the ghosted ones.
    *
    * The total time over which the averaging has been carried out is not stored
    * in the checkpoint file, but it is entirely determined by the time at which
@@ -228,17 +236,7 @@ public:
    * @param[in] current_time The time at which the simulation is restarted.
    */
   virtual void
-  sanitize_after_restart(const double current_time)
-  {
-    sum_velocity_dt               = sum_velocity_dt_with_ghost_cells;
-    sum_reynolds_normal_stress_dt = sum_rns_dt_with_ghost_cells;
-    sum_reynolds_shear_stress_dt  = sum_rss_dt_with_ghost_cells;
-
-    total_time_for_average =
-      has_started_averaging ? (current_time - real_initial_time) + dt_0 : 0.0;
-
-    update_average_velocities();
-  }
+  sanitize_after_restart(const double current_time);
 
   /**
    * @brief Reinitialize the values of sum_velocities_dt_with_ghost_cells vector to 0 and the has_started_averaging flag to false. If the initial time for average velocities parameter is greater than the simulation time, the checkpointed time average velocities are ignored after a restart. This allows users to restart a simulation with a different averaging start time.

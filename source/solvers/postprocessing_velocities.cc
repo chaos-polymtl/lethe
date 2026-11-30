@@ -476,10 +476,25 @@ template <int dim, typename VectorType, typename DofsType>
 std::vector<VectorType *>
 AverageVelocities<dim, VectorType, DofsType>::read(const std::string &prefix)
 {
+  // SolutionTransfer::deserialize() writes into these vectors. A Trilinos
+  // vector with ghost entries is read-only, so the sums are read in the locally
+  // owned vectors, whereas a deal.II vector must hold the locally relevant
+  // degrees of freedom as ghost entries. sanitize_after_restart() copies them
+  // into the other vectors.
   std::vector<VectorType *> sum_vectors;
-  sum_vectors.push_back(&sum_velocity_dt_with_ghost_cells);
-  sum_vectors.push_back(&sum_rns_dt_with_ghost_cells);
-  sum_vectors.push_back(&sum_rss_dt_with_ghost_cells);
+  if constexpr (std::is_same_v<VectorType,
+                               LinearAlgebra::distributed::Vector<double>>)
+    {
+      sum_vectors.push_back(&sum_velocity_dt_with_ghost_cells);
+      sum_vectors.push_back(&sum_rns_dt_with_ghost_cells);
+      sum_vectors.push_back(&sum_rss_dt_with_ghost_cells);
+    }
+  else
+    {
+      sum_vectors.push_back(&sum_velocity_dt);
+      sum_vectors.push_back(&sum_reynolds_normal_stress_dt);
+      sum_vectors.push_back(&sum_reynolds_shear_stress_dt);
+    }
 
 
   std::string filename = prefix + ".averagevelocities";
@@ -495,6 +510,33 @@ AverageVelocities<dim, VectorType, DofsType>::read(const std::string &prefix)
   input >> buffer >> real_initial_time;
 
   return sum_vectors;
+}
+
+template <int dim, typename VectorType, typename DofsType>
+void
+AverageVelocities<dim, VectorType, DofsType>::sanitize_after_restart(
+  const double current_time)
+{
+  // read() gives the ghosted sums to the deserialization for deal.II vectors
+  // and the locally owned sums for Trilinos vectors.
+  if constexpr (std::is_same_v<VectorType,
+                               LinearAlgebra::distributed::Vector<double>>)
+    {
+      sum_velocity_dt               = sum_velocity_dt_with_ghost_cells;
+      sum_reynolds_normal_stress_dt = sum_rns_dt_with_ghost_cells;
+      sum_reynolds_shear_stress_dt  = sum_rss_dt_with_ghost_cells;
+    }
+  else
+    {
+      sum_velocity_dt_with_ghost_cells = sum_velocity_dt;
+      sum_rns_dt_with_ghost_cells      = sum_reynolds_normal_stress_dt;
+      sum_rss_dt_with_ghost_cells      = sum_reynolds_shear_stress_dt;
+    }
+
+  total_time_for_average =
+    has_started_averaging ? (current_time - real_initial_time) + dt_0 : 0.0;
+
+  update_average_velocities();
 }
 
 template <int dim, typename VectorType, typename DofsType>

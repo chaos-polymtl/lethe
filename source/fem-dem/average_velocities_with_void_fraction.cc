@@ -189,11 +189,11 @@ AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::read(
   std::vector<VectorType *> sum_vectors =
     AverageVelocities<dim, VectorType, DofsType>::read(prefix);
 
-  sum_vectors.push_back(&average_void_fraction.sum_dt_with_ghost_cells);
+  sum_vectors.push_back(&average_void_fraction.get_sum_for_deserialization());
   sum_vectors.push_back(
-    &average_void_fraction_velocities.sum_dt_with_ghost_cells);
+    &average_void_fraction_velocities.get_sum_for_deserialization());
   sum_vectors.push_back(
-    &void_fraction_velocity_covariances.sum_dt_with_ghost_cells);
+    &void_fraction_velocity_covariances.get_sum_for_deserialization());
 
   return sum_vectors;
 }
@@ -510,11 +510,27 @@ AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
 }
 
 template <int dim, typename VectorType, typename DofsType>
+VectorType &
+AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
+  TimeAveragedField::get_sum_for_deserialization()
+{
+  if constexpr (std::is_same_v<VectorType,
+                               LinearAlgebra::distributed::Vector<double>>)
+    return sum_dt_with_ghost_cells;
+  else
+    return sum_dt;
+}
+
+template <int dim, typename VectorType, typename DofsType>
 void
 AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
   TimeAveragedField::restore_sum_after_restart()
 {
-  sum_dt = sum_dt_with_ghost_cells;
+  if constexpr (std::is_same_v<VectorType,
+                               LinearAlgebra::distributed::Vector<double>>)
+    sum_dt = sum_dt_with_ghost_cells;
+  else
+    sum_dt_with_ghost_cells = sum_dt;
 }
 
 template <int dim, typename VectorType, typename DofsType>

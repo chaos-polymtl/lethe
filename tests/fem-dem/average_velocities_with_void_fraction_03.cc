@@ -22,9 +22,13 @@
  *   5. verifies that read() throws when the checkpoint does not contain the
  *      time averages weighted by the void fraction.
  *
- * Since only the ghosted sums are serialized, a restart that does not restore
- * the locally owned sums from them would accumulate from zero after the
- * restart, which step 3 detects.
+ * For deal.II vectors, the sums are deserialized in the ghosted vectors, so a
+ * restart that does not restore the locally owned sums from them would
+ * accumulate from zero after the restart, which step 3 detects. For Trilinos
+ * vectors, the sums are deserialized in the locally owned vectors, since
+ * SolutionTransfer::deserialize() writes into its target vectors and a
+ * Trilinos vector with ghost entries is read-only: with several processes, a
+ * debug build asserts if a ghosted vector is given to the deserialization.
  */
 
 #include <../tests/fem-dem/average_velocities_with_void_fraction_test_utilities.h>

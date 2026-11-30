@@ -175,8 +175,8 @@ public:
   read(const std::string &prefix) override;
 
   /**
-   * @brief Reset the locally owned sums from the deserialized ghosted sums
-   * and reevaluate all the time-averaged fields. See
+   * @brief Copy the deserialized sums into the other vectors of the sums and
+   * reevaluate all the time-averaged fields. See
    * AverageVelocities::sanitize_after_restart().
    *
    * @param[in] current_time The time at which the simulation is restarted.
@@ -295,8 +295,20 @@ private:
     get_sum_for_checkpoint();
 
     /**
-     * @brief Reset the sum from its ghosted vector, after it has been read from
-     * a checkpoint.
+     * @brief Give the vector into which the sum is read from a checkpoint.
+     * SolutionTransfer::deserialize() writes into it, so it is the ghosted sum
+     * for deal.II vectors and the locally owned sum for Trilinos vectors, a
+     * Trilinos vector with ghost entries being read-only.
+     *
+     * @return The vector into which the sum is deserialized.
+     */
+    VectorType &
+    get_sum_for_deserialization();
+
+    /**
+     * @brief Copy the sum read from a checkpoint by
+     * get_sum_for_deserialization() into the other vector of the sum, so that
+     * the locally owned and ghosted sums match.
      */
     void
     restore_sum_after_restart();
@@ -331,8 +343,8 @@ private:
     VectorType average;
 
     /**
-     * @brief Ghosted sum, written in and read from checkpoints, and output of
-     * the solution transfer for deal.II vectors.
+     * @brief Ghosted sum, written in checkpoints, and output of the solution
+     * transfer for deal.II vectors.
      */
     VectorType sum_dt_with_ghost_cells;
 
