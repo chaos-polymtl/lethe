@@ -1387,7 +1387,7 @@ Parameters::QMOMFunctions<dim>::declare_parameters(ParameterHandler &prm)
   }
   prm.leave_subsection();
 
-  prm.enter_subsection("particle size distribution");
+  prm.enter_subsection("particle distribution");
   {
     declare_enum_entry(prm,
                        "type",
@@ -1418,7 +1418,7 @@ Parameters::QMOMFunctions<dim>::parse_parameters(ParameterHandler &prm)
   }
   prm.leave_subsection();
 
-  prm.enter_subsection("particle size distribution");
+  prm.enter_subsection("particle distribution");
   {
     distribution_type = string_to_enum<QMOMDistributionType>(prm.get("type"));
     const unsigned int n_expressions = count_expressions();

@@ -58,7 +58,7 @@ subsection initial conditions
     set Function expression = 0; 0; 0
   end
   subsection QMOM
-    subsection particle size distribution
+    subsection particle distribution
       set type                = lognormal
       set Function expression = 1e17 * (x < 0.5); log(1e-8) - 0.5 * log(1.09); sqrt(log(1.09))
     end
@@ -103,7 +103,7 @@ subsection analytical solution
     set Function expression = 0; 0; 0
   end
   subsection QMOM
-    subsection particle size distribution
+    subsection particle distribution
       set type                = lognormal
       set Function expression = 1e17 * (x < 0.5) + 1e19 * t; log(1e-8) - 0.5 * log(1.09); sqrt(log(1.09))
     end

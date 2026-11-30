@@ -148,7 +148,7 @@ The boundary conditions of the quadrature method of moments (see :doc:`qmom`) ap
         subsection scalars
           set Function expression = 0
         end
-        subsection particle size distribution
+        subsection particle distribution
           set type                = none
           set Function expression = 0
         end
