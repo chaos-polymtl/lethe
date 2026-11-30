@@ -4,6 +4,8 @@
 #ifndef lethe_particle_particle_contact_force_h
 #define lethe_particle_particle_contact_force_h
 
+#include <deal.II/base/config.h>
+
 #include <core/auxiliary_math_functions.h>
 
 #include <dem/contact_info.h>
@@ -198,11 +200,13 @@ protected:
    * @param[out] normal_unit_vector Normal vector of the contact.
    * @param[in] particle_one_properties Properties of particle one in contact.
    * @param[in] particle_two_properties Properties of particle two in contact.
-   * @param[in] particle_one_location Location of particle one in contact.
-   * @param[in] particle_two_location Location of particle two in contact.
+   * @param[in] contact_vector Vector from the center of particle one to the
+   * center of particle two.
+   * @param[in] distance Distance between the centers of the particles, i.e.,
+   * the norm of @p contact_vector.
    * @param[in] dt DEM time step.
    */
-  inline void
+  DEAL_II_ALWAYS_INLINE inline void
   update_contact_information(
     particle_particle_contact_info<dim> &contact_info,
     Tensor<1, 3>                        &tangential_relative_velocity,
@@ -210,15 +214,12 @@ protected:
     Tensor<1, 3>                        &normal_unit_vector,
     const ArrayView<const double>       &particle_one_properties,
     const ArrayView<const double>       &particle_two_properties,
-    const Point<3>                      &particle_one_location,
-    const Point<3>                      &particle_two_location,
+    const Tensor<1, 3>                  &contact_vector,
+    const double                         distance,
     const double                         dt)
   {
-    // Calculation of the contact vector from particle one to particle two
-    auto contact_vector = particle_two_location - particle_one_location;
-
     // Calculation of the normal unit contact vector
-    normal_unit_vector = contact_vector / contact_vector.norm();
+    normal_unit_vector = contact_vector / distance;
 
     // Defining velocities and angular velocities of particles one and
     // two as vectors
@@ -286,7 +287,7 @@ protected:
    *
    * @return The location of the particle.
    */
-  inline Point<3>
+  DEAL_II_ALWAYS_INLINE inline Point<3>
   get_location(const Particles::ParticleIterator<dim> &particle) &
   {
     if constexpr (dim == 3)
@@ -305,7 +306,7 @@ protected:
    *
    * @return The offset periodic location of the particle.
    */
-  inline Point<3>
+  DEAL_II_ALWAYS_INLINE inline Point<3>
   get_periodic_location(const Particles::ParticleIterator<dim> &particle,
                         const Tensor<1, dim> &periodic_offset) &
   {
@@ -339,7 +340,7 @@ protected:
    * particle two.
    * @param[out] rolling_resistance_torque Contact rolling resistance torque.
    */
-  inline void
+  DEAL_II_ALWAYS_INLINE inline void
   calculate_contact(particle_particle_contact_info<dim> &contact_info,
                     const Tensor<1, 3> &tangential_relative_velocity,
                     const double        normal_relative_velocity_value,
@@ -524,7 +525,7 @@ private:
    * @param[in,out] particle_one_force Force acting on particle one
    * @param[in,out] particle_two_force Force acting on particle two
    */
-  inline void
+  DEAL_II_ALWAYS_INLINE inline void
   apply_force_and_torque_on_local_particles(
     const Tensor<1, 3> &normal_force,
     const Tensor<1, 3> &tangential_force,
@@ -559,7 +560,7 @@ private:
    * @param[in,out] particle_one_torque Torque acting on particle one (local).
    * @param[in,out] particle_one_force Force acting on particle one (local).
    */
-  inline void
+  DEAL_II_ALWAYS_INLINE inline void
   apply_force_and_torque_on_single_local_particle(
     const Tensor<1, 3> &normal_force,
     const Tensor<1, 3> &tangential_force,
@@ -581,7 +582,7 @@ private:
    * @param[in] particle_one_properties Properties of particle one in contact.
    * @param[in] particle_two_properties Properties of particle two in contact.
    */
-  inline std::tuple<double, double>
+  DEAL_II_ALWAYS_INLINE inline std::tuple<double, double>
   find_effective_radius_and_mass(
     const ArrayView<const double> &particle_one_properties,
     const ArrayView<const double> &particle_two_properties)
@@ -619,7 +620,7 @@ private:
    * spring rolling resistance torque applied between particle one and two.
    *
    */
-  inline Tensor<1, 3>
+  DEAL_II_ALWAYS_INLINE inline Tensor<1, 3>
   calculate_rolling_resistance_torque(
     [[maybe_unused]] const double                   effective_radius,
     [[maybe_unused]] const ArrayView<const double> &particle_one_properties,
@@ -699,7 +700,7 @@ private:
    * particle two.
    * @param[out] rolling_resistance_torque Contact rolling resistance torque.
    */
-  inline void
+  DEAL_II_ALWAYS_INLINE inline void
   calculate_linear_contact(
     particle_particle_contact_info<dim> &contact_info,
     const Tensor<1, 3>                  &tangential_relative_velocity,
@@ -786,14 +787,16 @@ private:
 
     double coulomb_threshold = friction_coeff * normal_force_value;
 
+    const double tangential_force_norm = tangential_force.norm();
+
     // Check for gross sliding
-    if (tangential_force.norm() > coulomb_threshold)
+    if (tangential_force_norm > coulomb_threshold)
       {
         // Gross sliding occurs. The tangential displacement is recalculated
         // from the tangential force limited to Coulomb's criterion.
         const Tensor<1, 3> limited_tangential_force =
           coulomb_threshold *
-          (tangential_force / (tangential_force.norm() + DBL_MIN));
+          (tangential_force / (tangential_force_norm + DBL_MIN));
 
         // Calculate the tangential displacement from the limited tangential
         // force minus the spring tangential force divided by the spring
@@ -855,7 +858,7 @@ private:
    * particle two.
    * @param[out] rolling_resistance_torque Contact rolling resistance torque.
    */
-  inline void
+  DEAL_II_ALWAYS_INLINE inline void
   calculate_hertz_mindlin_limit_overlap_contact(
     particle_particle_contact_info<dim> &contact_info,
     const Tensor<1, 3>                  &tangential_relative_velocity,
@@ -944,14 +947,16 @@ private:
 
     double coulomb_threshold = friction_coeff * normal_force_value;
 
+    const double tangential_force_norm = tangential_force.norm();
+
     // Check for gross sliding
-    if (tangential_force.norm() > coulomb_threshold)
+    if (tangential_force_norm > coulomb_threshold)
       {
         // Gross sliding occurs. The tangential displacement is recalculated
         // from the tangential force limited to Coulomb's criterion
         const Tensor<1, 3> limited_tangential_force =
           coulomb_threshold *
-          (tangential_force / (tangential_force.norm() + DBL_MIN));
+          (tangential_force / (tangential_force_norm + DBL_MIN));
 
         // Calculate the tangential displacement from the limited tangential
         // force minus the spring tangential force divided by the spring
@@ -1012,7 +1017,7 @@ private:
    * particle two.
    * @param[out] rolling_resistance_torque Contact rolling resistance torque.
    */
-  inline void
+  DEAL_II_ALWAYS_INLINE inline void
   calculate_hertz_mindlin_limit_force_contact(
     particle_particle_contact_info<dim> &contact_info,
     const Tensor<1, 3>                  &tangential_relative_velocity,
@@ -1098,14 +1103,16 @@ private:
 
     double coulomb_threshold = friction_coeff * normal_force_value;
 
+    const double tangential_force_norm = tangential_force.norm();
+
     // Check for gross sliding
-    if (tangential_force.norm() > coulomb_threshold)
+    if (tangential_force_norm > coulomb_threshold)
       {
         // Gross sliding occurs. The tangential displacement and tangential
         // force are limited to Coulomb's criterion
         tangential_force =
           coulomb_threshold *
-          (tangential_force / (tangential_force.norm() + DBL_MIN));
+          (tangential_force / (tangential_force_norm + DBL_MIN));
       }
 
     // Calculation of torque caused by tangential force (tangential_torque)
@@ -1152,7 +1159,7 @@ private:
    * particle two.
    * @param[out] rolling_resistance_torque Contact rolling resistance torque.
    */
-  inline void
+  DEAL_II_ALWAYS_INLINE inline void
   calculate_hertz_contact(
     particle_particle_contact_info<dim> &contact_info,
     const Tensor<1, 3> & /*tangential_relative_velocity*/,
@@ -1227,14 +1234,16 @@ private:
 
     double coulomb_threshold = friction_coeff * normal_force_value;
 
+    const double tangential_force_norm = tangential_force.norm();
+
     // Check for gross sliding
-    if (tangential_force.norm() > coulomb_threshold)
+    if (tangential_force_norm > coulomb_threshold)
       {
         // Gross sliding occurs. The tangential displacement and tangential
         // force are limited to Coulomb's criterion
         tangential_force =
           coulomb_threshold *
-          (tangential_force / (tangential_force.norm() + DBL_MIN));
+          (tangential_force / (tangential_force_norm + DBL_MIN));
       }
 
     // Calculation of torque caused by tangential force (tangential_torque)
@@ -1280,7 +1289,7 @@ private:
    * particle two.
    * @param[out] rolling_resistance_torque Contact rolling resistance torque.
    */
-  inline void
+  DEAL_II_ALWAYS_INLINE inline void
   calculate_hertz_JKR_contact(
     particle_particle_contact_info<dim> &contact_info,
     const Tensor<1, 3>                  &tangential_relative_velocity,
@@ -1385,13 +1394,15 @@ private:
     const double modified_coulomb_threshold =
       (normal_force_coefficient + two_pull_off_force) * friction_coeff;
 
-    if (tangential_force.norm() > modified_coulomb_threshold)
+    const double tangential_force_norm = tangential_force.norm();
+
+    if (tangential_force_norm > modified_coulomb_threshold)
       {
         // Gross sliding occurs. The tangential displacement and tangential
         // force are limited to Coulomb's criterion
         tangential_force =
           modified_coulomb_threshold *
-          (tangential_force / (tangential_force.norm() + DBL_MIN));
+          (tangential_force / (tangential_force_norm + DBL_MIN));
       }
 
     // Calculation of torque caused by tangential force (tangential_torque)
@@ -1441,7 +1452,7 @@ private:
    * particle two.
    * @param[out] rolling_resistance_torque Contact rolling resistance torque.
    */
-  inline void
+  DEAL_II_ALWAYS_INLINE inline void
   calculate_DMT_contact(particle_particle_contact_info<dim> &contact_info,
                         const Tensor<1, 3> &tangential_relative_velocity,
                         const double        normal_relative_velocity_value,
@@ -1537,7 +1548,7 @@ private:
    * @param[out] normal_displacement Displacement of particle two along the
    * contact normal. Particle one is displaced by its opposite.
    */
-  inline void
+  DEAL_II_ALWAYS_INLINE inline void
   calculate_shift_displacement(
     const Tensor<1, 3>            &normal_unit_vector,
     const double                   normal_overlap,
@@ -1565,7 +1576,7 @@ private:
    * @param[in] j Second particle type index.
    * @return index associated with the combinations of particle types.
    */
-  inline unsigned int
+  DEAL_II_ALWAYS_INLINE inline unsigned int
   vec_particle_type_index(const unsigned int i, const unsigned int j) const
   {
     return i * n_particle_types + j;
@@ -1774,13 +1785,17 @@ private:
    * @param[in] adjacent_particles_list Container of the adjacent particles of a
    * particle.
    * @param[in] dt DEM time step.
+   * @param[in] force_calculation_threshold_distance Minimum overlap at which
+   * the contact force is computed (see
+   * get_force_calculation_threshold_distance()).
    * @param[out] contact_outcome Interaction outcomes.
    */
   template <ContactType contact_type, typename ContactInfoContainer>
   inline void
   execute_contact_calculation(
-    ContactInfoContainer                         &adjacent_particles_list,
-    const double                                  dt,
+    ContactInfoContainer &adjacent_particles_list,
+    const double          dt,
+    const double          force_calculation_threshold_distance,
     ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome)
   {
     // No contact calculation if no adjacent particles
@@ -1838,16 +1853,18 @@ private:
               get_periodic_location(particle_two, contact_info.periodic_offset);
           }
 
+        // Calculation of the contact vector from particle one to particle two
+        // and of the distance between their centers. Both are reused by the
+        // contact calculation.
+        const Tensor<1, 3> contact_vector =
+          particle_two_location - particle_one_location;
+        const double distance = contact_vector.norm();
+
         // Calculation of normal overlap
         double normal_overlap =
           0.5 * (particle_one_properties[PropertiesIndex::dp] +
                  particle_two_properties[PropertiesIndex::dp]) -
-          particle_one_location.distance(particle_two_location);
-
-        // Get the threshold distance for contact force, this is useful for
-        // non-contact cohesive force models such as the DMT.
-        const double force_calculation_threshold_distance =
-          get_force_calculation_threshold_distance();
+          distance;
 
         if (normal_overlap > force_calculation_threshold_distance)
           {
@@ -1872,8 +1889,8 @@ private:
                                                  normal_unit_vector,
                                                  particle_one_properties,
                                                  particle_two_properties,
-                                                 particle_one_location,
-                                                 particle_two_location,
+                                                 contact_vector,
+                                                 distance,
                                                  dt);
 
                 // Calculation of the contact force
@@ -1909,8 +1926,8 @@ private:
                                                  normal_unit_vector,
                                                  particle_two_properties,
                                                  particle_one_properties,
-                                                 particle_two_location,
-                                                 particle_one_location,
+                                                 -contact_vector,
+                                                 distance,
                                                  dt);
 
                 // Calculation of the contact force
