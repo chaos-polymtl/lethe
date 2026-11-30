@@ -29,7 +29,7 @@ If the problem being simulated has a source, it can be added in this section. Th
       subsection scalars
         set Function expression = 0
       end
-      subsection distribution
+      subsection particle size distribution
         set type                = none
         set Function expression = 0
       end

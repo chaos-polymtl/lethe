@@ -56,7 +56,7 @@ subsection initial conditions
     set Function expression = 0; 0; 0
   end
   subsection QMOM
-    subsection distribution
+    subsection particle size distribution
       set type                = lognormal
       set Function expression = 1e18 * (1 + 0.5 * sin(2 * pi * x)); log(1e-7); 0.3
     end
@@ -101,7 +101,7 @@ subsection analytical solution
     set Function expression = 0; 0; 0
   end
   subsection QMOM
-    subsection distribution
+    subsection particle size distribution
       set type                = lognormal
       set Function expression = 1e18 * (1 + 0.5 * sin(2 * pi * x)); log(1e-7) + 2 * t; 0.3
     end

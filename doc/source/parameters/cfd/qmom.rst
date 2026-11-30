@@ -224,7 +224,7 @@ The initial conditions (see :doc:`initial_conditions`), the values of the ``diri
     subsection scalars
       set Function expression = 0
     end
-    subsection distribution
+    subsection particle size distribution
       set type                = none
       set Function expression = 0
     end
@@ -237,7 +237,7 @@ The initial conditions (see :doc:`initial_conditions`), the values of the ``diri
   .. note::
       The function expressions are ignored if ``number of scalars`` is 0.
 
-* ``distribution``: particle size distribution from which the moments are computed.
+* ``particle size distribution``: particle size distribution from which the moments are computed.
 
   * ``type``: family of the particle size distribution. The moments of each family are computed analytically by QMOMKit. The choices are:
 
@@ -262,7 +262,7 @@ For example, with ``set number of scalars = 2``, two scalars and a log-normal di
     subsection scalars
       set Function expression = 1; 0
     end
-    subsection distribution
+    subsection particle size distribution
       set type                = lognormal
       set Function expression = 1e18; log(1e-7); 0.3
     end
