@@ -745,7 +745,9 @@ public:
   /**
    * @brief Constructor.
    *
-   * Builds the logarithmic grid of the distances.
+   * Computes once the distances between the particle surfaces at which the
+   * integral of the stability ratio is evaluated. They are spaced
+   * logarithmically between min_separation and max_separation.
    *
    * @param[in] mixture Properties of the mixture.
    */
