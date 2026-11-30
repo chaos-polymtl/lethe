@@ -39,7 +39,7 @@ Each time step :math:`\Delta t` of the fluid dynamics is split into the transpor
 With the Lie splitting, a time step from :math:`t^n` to :math:`t^{n+1}` starts once the velocity of the fluid at :math:`t^{n+1}` is solved, and is made of the following steps:
 
 #. Transport of the scalars and of the moments in physical space, with their source terms, independently from each other (see `Transport in Physical Space`_).
-#. Evolution in phase space, independently at every degree of freedom (see `Evolution in Phase Space`_):
+#. Evolution in phase space, independently, at every degree of freedom (see `Evolution in Phase Space`_):
 
    * the scalars keep their values at the end of their transport during the whole phase-space step;
    * the moments at the end of their transport are inverted into a quadrature, which is evolved by the nucleation, the growth and the coalescence, whose rates may depend on these scalars, and the moments are rebuilt from it;
