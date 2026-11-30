@@ -1060,7 +1060,7 @@ FluidDynamicsMatrixBased<dim>::assemble_system_rhs()
     }
 
   this->system_rhs.compress(VectorOperation::add);
-  
+
   if (this->simulation_control->is_first_assembly())
     this->simulation_control->provide_residual(this->system_rhs.l2_norm());
 }

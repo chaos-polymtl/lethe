@@ -2271,7 +2271,8 @@ VANSCouplingEvaluationSIPG<dim, Number>::local_integrate(
       u_value_result +=
         sigma * this->kinematic_viscosity * void_fraction_avg * u_value_jump;
       // u_value_result +=
-        // sigma * this->kinematic_viscosity * void_fraction_avg * u_value_jump*0.;
+      // sigma * this->kinematic_viscosity * void_fraction_avg *
+      // u_value_jump*0.;
 
       /* Contribution from pressure gradient term */
       // + (jump(v), avg(δp) n)

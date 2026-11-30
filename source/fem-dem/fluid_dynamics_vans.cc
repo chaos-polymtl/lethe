@@ -103,7 +103,8 @@ FluidDynamicsVANS<dim, PropertiesIndex>::setup_dofs()
 
   FluidDynamicsMatrixBased<dim>::setup_dofs();
 
-  // If mortar is enabled, pass the rotated mapping to the particle projector for void fraction calculation
+  // If mortar is enabled, pass the rotated mapping to the particle projector
+  // for void fraction calculation
   if (this->simulation_parameters.mortar_parameters.enable)
     particle_projector.set_mapping(this->mapping_cache);
 
@@ -754,7 +755,7 @@ FluidDynamicsVANS<dim, PropertiesIndex>::assemble_system_rhs()
     }
 
   TimerOutput::Scope t(this->computing_timer, "Assemble RHS");
-  
+
   this->system_rhs = 0;
   setup_assemblers();
 
@@ -1311,7 +1312,7 @@ FluidDynamicsVANS<dim, PropertiesIndex>::solve()
           Parameters::VANSModel::modelA,
         ExcMessage(
           "To use the mortar method in a VANS simulation, model A needs to be selected."));
-      
+
       // Mortar load balancing
       this->connect_mortar_weight_signals();
 
@@ -1331,15 +1332,15 @@ FluidDynamicsVANS<dim, PropertiesIndex>::solve()
       this->rotate_rotor_mapping(true);
     }
   else
-      read_mesh_and_manifolds(
-        *this->triangulation,
-        this->cfd_dem_simulation_parameters.cfd_parameters.mesh,
-        this->cfd_dem_simulation_parameters.cfd_parameters.manifolds_parameters,
-        this->cfd_dem_simulation_parameters.cfd_parameters.restart_parameters
-            .restart ||
-          this->cfd_dem_simulation_parameters.void_fraction->read_dem,
-        this->cfd_dem_simulation_parameters.cfd_parameters.boundary_conditions
-          .periodic_boundaries);
+    read_mesh_and_manifolds(
+      *this->triangulation,
+      this->cfd_dem_simulation_parameters.cfd_parameters.mesh,
+      this->cfd_dem_simulation_parameters.cfd_parameters.manifolds_parameters,
+      this->cfd_dem_simulation_parameters.cfd_parameters.restart_parameters
+          .restart ||
+        this->cfd_dem_simulation_parameters.void_fraction->read_dem,
+      this->cfd_dem_simulation_parameters.cfd_parameters.boundary_conditions
+        .periodic_boundaries);
 
   if (this->cfd_dem_simulation_parameters.void_fraction->read_dem == true &&
       this->cfd_dem_simulation_parameters.cfd_parameters.restart_parameters
