@@ -463,6 +463,10 @@ public:
   {
     velocity_field.set_time(sample.time);
     void_fraction_field.set_time(sample.time);
+    // The previous call left the deal.II vector ghosted, hence read-only:
+    // compress() in VectorTools::interpolate() would fail on it.
+    if constexpr (is_dealii_vector<VectorType>)
+      solution.zero_out_ghost_values();
     VectorTools::interpolate(mapping, dof_handler, velocity_field, solution);
     if constexpr (is_dealii_vector<VectorType>)
       solution.update_ghost_values();
