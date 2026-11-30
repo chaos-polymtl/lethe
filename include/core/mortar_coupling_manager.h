@@ -8,6 +8,7 @@
 
 #include <core/parameters.h>
 #include <core/utilities.h>
+#include <core/vector.h>
 
 #include <deal.II/base/mpi_noncontiguous_partitioner.h>
 
