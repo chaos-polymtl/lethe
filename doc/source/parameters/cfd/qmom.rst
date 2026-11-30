@@ -126,7 +126,7 @@ General
   * ``lipid_nanoparticle_production``: lipid nanoparticle production, whose parameters are given in the ``lipid nanoparticle production`` subsection. The process imposes two scalars, ``ethanol_concentration`` and ``free_lipids_concentration``, and 8 moments (4-node quadrature).
 
   .. note::
-    A process other than ``generic`` ignores ``number of scalars``, ``scalar names`` and ``number of moments``, and stops the simulation with an error if they contradict it.
+    A process other than ``generic`` automatically sets ``number of scalars``, ``scalar names`` and ``number of moments``; values that contradict it stop the simulation with an error.
 
 * ``number of scalars``: number of user-defined scalars transported together with the moments.
 
