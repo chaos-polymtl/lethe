@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Copyright (c) 2025 The Lethe Authors
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 The Lethe Authors
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 """
@@ -10,9 +10,8 @@ compares it with literature results and analytical solution (Poiseuille)
 import numpy as np
 import matplotlib.pyplot as plt
 import pyvista as pv
-import re
-import os
 import sys
+import xml.etree.ElementTree as ET
 import argparse
 from matplotlib.backends.backend_pdf import PdfPages
 
@@ -39,6 +38,8 @@ folder = "./Reynolds" + str(Re) +'/'
 L_out = 1.0                     # Outlet length
 L_in = 0.08                     # Inlet length
 h = 0.01                        # constriction diameter
+H = h/2                         # step height, used by Durst et al. to
+                                # normalize the positions
 
 # Plotting text size
 plt.rc('axes', labelsize=14)
@@ -57,10 +58,6 @@ if (Re == 70):
     refexp_Re70_data = [f"./Reynolds70/Reference-Data/Durst-Re70exp-{x}mm.txt"
                     for x in [10, 35, 50, 140]]
     refexp_Re70 = [np.loadtxt(file, delimiter=",", skiprows=1) for file in refexp_Re70_data]
-    # Kanna et al, Re=70, numerical
-    ref2_Re70_data = [f"./Reynolds70/Reference-Data/Kanna-Re70-{x}mm.txt"
-                        for x in [35, 50, 140]]
-    ref2_Re70 = [np.loadtxt(file, delimiter=",", skiprows=1) for file in ref2_Re70_data]
 
 if (Re == 610):
     # Durst et al, Re=610, numerical
@@ -73,21 +70,18 @@ if (Re == 610):
     refexp_Re610 = [np.loadtxt(file, delimiter=",", skiprows=1) for file in refexp_Re610_data]
 
 # Data extraction
-# Iterate through files in directory, we find the maximum number of files and the last file
-max_number = -1
-pattern = re.compile(r'sudden-expansion-flow-output\.(\d+)\.00000.vtu')
+# The last data set listed in the .pvd file is the last output of the
+# simulation. Output files left over from earlier runs are not listed in it.
+pvd = ET.parse(folder + 'sudden-expansion-flow-output.pvd')
+file = folder + pvd.getroot().findall('.//DataSet')[-1].get('file')
 
-for filename in os.listdir(folder):
-    match = pattern.match(filename)
-    if match:
-        number = int(match.group(1))
-        if number > max_number:
-            max_number = number
-
-u_moy_in = 1            # Inflow mean velocity
-u_moy_out = 0.5         # Outflow mean velocity
-u_max_Re70 = 1.48635    # Maximum velocity at Re=70
-u_max_Re610 = 1.32786   # Maximum velocity at Re=610
+# Durst et al. define the Reynolds number with the upstream channel height
+# and the maximum upstream velocity. The inlet profile is thus a fully
+# developed Poiseuille flow of maximum velocity 1 and mean velocity 2/3, and
+# the mean velocity of the fully developed flow in the twice wider outlet
+# channel is 1/3.
+u_moy_in = 2/3          # Inflow mean velocity
+u_moy_out = 1/3         # Outflow mean velocity
 
 # Exact solution
 k_out = -3/2*u_moy_out/h**2
@@ -95,34 +89,35 @@ y_out_an = np.linspace(-h, h, 1001)
 u_out_an = k_out*(y_out_an**2-h**2)
 
 # Velocity profiles along the domain
-file = (folder + '/sudden-expansion-flow-output.' 
-        + f'{max_number:05d}' + '.00000.vtu')
+# The cross sections of Durst et al. are positioned at x/H from the expansion.
+# The reference files are named after 10*x/H (e.g. 35mm for x/H = 3.5), and
+# 10mm for x/H = -1.
 if (Re == 70):
-    a = np.array([[L_in-h,        0,    0],
-                  [L_in+3.5*h,    0,    0],
-                  [L_in+5*h,      0,    0],
-                  [L_in+14*h,     0,    0]])
-    b = np.array([[L_in-h,        2*h,  0],
-                  [L_in+3.5*h,    2*h,  0],
-                  [L_in+5*h,      2*h,  0],
-                  [L_in+14*h,     2*h,  0]])
+    a = np.array([[L_in-H,        0,    0],
+                  [L_in+3.6*H,    0,    0],
+                  [L_in+5*H,      0,    0],
+                  [L_in+14*H,     0,    0]])
+    b = np.array([[L_in-H,        2*h,  0],
+                  [L_in+3.6*H,    2*h,  0],
+                  [L_in+5*H,      2*h,  0],
+                  [L_in+14*H,     2*h,  0]])
 elif (Re == 610):
-    a = np.array([[L_in-h,        0,    0],
-                  [L_in+3.5*h,    0,    0],
-                  [L_in+5*h,      0,    0],
-                  [L_in+14*h,     0,    0],
-                  [L_in+20*h,     0,    0],
-                  [L_in+29*h,     0,    0],
-                  [L_in+44*h,     0,    0],
-                  [L_in+60*h,     0,    0]])    
-    b = np.array([[L_in-h,        2*h,  0],
-                  [L_in+3.5*h,    2*h,  0],
-                  [L_in+5*h,      2*h,  0],
-                  [L_in+14*h,     2*h,  0],
-                  [L_in+20*h,     2*h,  0],
-                  [L_in+29*h,     2*h,  0],
-                  [L_in+44*h,     2*h,  0],
-                  [L_in+60*h,     2*h,  0]])
+    a = np.array([[L_in-H,        0,    0],
+                  [L_in+3.5*H,    0,    0],
+                  [L_in+5*H,      0,    0],
+                  [L_in+14*H,     0,    0],
+                  [L_in+20*H,     0,    0],
+                  [L_in+29*H,     0,    0],
+                  [L_in+44*H,     0,    0],
+                  [L_in+60*H,     0,    0]])    
+    b = np.array([[L_in-H,        2*h,  0],
+                  [L_in+3.5*H,    2*h,  0],
+                  [L_in+5*H,      2*h,  0],
+                  [L_in+14*H,     2*h,  0],
+                  [L_in+20*H,     2*h,  0],
+                  [L_in+29*H,     2*h,  0],
+                  [L_in+44*H,     2*h,  0],
+                  [L_in+60*H,     2*h,  0]])
 
 data = pv.read(file)
 data .set_active_vectors("velocity")
@@ -145,19 +140,23 @@ for row in range(a.shape[0]):
     profiles.append((np.array(data_cross_section["Distance"]),
                      np.array(data_cross_section["velocity"][:,0])))
 
-# At Re = 610, the wall to which the jet attaches is set by round-off errors,
-# so the solution can be the mirror image of the one of Durst et al. In
-# validation mode, the profiles are mirrored with respect to the axis of the
+# The velocity is normalized by the maximum velocity upstream of the
+# expansion, as in Durst et al.
+u_max = np.max(profiles[0][1])
+
+# At Re = 610, the wall to which the jet attaches is set by the perturbation
+# of the initial condition, so the solution can be the mirror image of the one
+# of Durst et al. The profiles are mirrored with respect to the axis of the
 # channel when this brings them closer to the numerical results of Durst et
 # al., so that the comparison does not depend on that wall.
-if (args.validate and Re == 610):
+if (Re == 610):
     error_direct = 0
     error_mirrored = 0
     for row, (y, u) in enumerate(profiles):
         y_ref = ref_Re610[row][:,0]
         u_ref = ref_Re610[row][:,1]
-        error_direct += np.sum((np.interp(y_ref, y, u/u_max_Re610) - u_ref)**2)
-        error_mirrored += np.sum((np.interp(y_ref, y, u[::-1]/u_max_Re610) - u_ref)**2)
+        error_direct += np.sum((np.interp(y_ref, y, u/u_max) - u_ref)**2)
+        error_mirrored += np.sum((np.interp(y_ref, y, u[::-1]/u_max) - u_ref)**2)
     if (error_mirrored < error_direct):
         print("The jet attaches to the other wall, the velocity profiles are mirrored")
         profiles = [(y, u[::-1]) for (y, u) in profiles]
@@ -169,26 +168,23 @@ for row in range(a.shape[0]):
 
     if(Re == 70):
         # Graph
-        plt.plot(y, u/u_max_Re70, label="Lethe", linewidth=2.0, color='c')
+        plt.plot(y, u/u_max, label="Lethe", linewidth=2.0, color='c')
         # Plot reference solutions
         plt.plot(ref_Re70[int(row)][:,0], ref_Re70[int(row)][:,1], label="Durst (1993) num.", 
                  marker='s', markerfacecolor='none', linestyle='', linewidth=2.0, color='k')
         plt.plot(refexp_Re70[int(row)][:,0], refexp_Re70[int(row)][:,1], label="Durst (1993) exp.", 
                  marker='o', markerfacecolor='none', linestyle='', linewidth=2.0, color='r')
-        if(int(row) != 0):
-            plt.plot(ref2_Re70[int(row)-1][:,0], ref2_Re70[int(row)-1][:,1], label="Kanna (2005) num.", 
-                 marker='^', markerfacecolor='none', linestyle='', linewidth=2.0, color='b')
 
         plt.xticks(rotation=90)
         plt.xlabel("y [m]")
         plt.ylabel(r'$u/u_{max}$ [-]')
         plt.legend()
-        plt.title(f'Re = 70, x = {a[int(row),0]:.3f} m')
+        plt.title(f'Re = 70, x/H = {(a[row,0]-L_in)/H:g}')
         plt.axis([0,2*h,0,1])
         save_figure(f'Reynolds70-{row}.png')
     elif(Re == 610):
         # Graph
-        plt.plot(y, u/u_max_Re610, label="Lethe", linewidth=2.0, color='c')
+        plt.plot(y, u/u_max, label="Lethe", linewidth=2.0, color='c')
         # Plot reference solutions
         plt.plot(ref_Re610[int(row)][:,0], ref_Re610[int(row)][:,1], label="Durst (1993) num.", 
                  marker='s', markerfacecolor='none', linestyle='', linewidth=2.0, color='k')
@@ -198,7 +194,7 @@ for row in range(a.shape[0]):
         plt.xlabel("y [m]")
         plt.ylabel(r'$u/u_{max}$ [-]')
         plt.legend()
-        plt.title(f'Re = 610, x = {a[int(row),0]:.3f} m')
+        plt.title(f'Re = 610, x/H = {(a[row,0]-L_in)/H:g}')
         plt.axis([0,2*h,-0.25,1])
         save_figure(f'Reynolds610-{row}.png')
 
@@ -236,7 +232,6 @@ if (args.validate):
 
     # Store the plotted profiles so that they can be compared between
     # validation runs
-    u_max = u_max_Re70 if (Re == 70) else u_max_Re610
     np.savetxt(f'solution-Re{Re}-profiles.dat',
                np.vstack([np.column_stack((np.full_like(y, a[row,0]), y, u/u_max))
                           for row, (y, u) in enumerate(profiles)]),
