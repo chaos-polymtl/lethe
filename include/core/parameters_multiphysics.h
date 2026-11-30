@@ -921,8 +921,8 @@ namespace Parameters
 
     /**
      * @brief Declare the "scalars" and "particle distribution"
-     * subsections in the current subsection. 
-     * 
+     * subsections in the current subsection.
+     *
      * All the functions are zero and the distribution type
      * is none by default.
      *
@@ -933,8 +933,8 @@ namespace Parameters
 
     /**
      * @brief Parse the "scalars" and "particle distribution"
-     * subsections of the current subsection. 
-     * 
+     * subsections of the current subsection.
+     *
      * The number of components of each function is the
      * number of expressions separated by semicolons. The number of expressions
      * of the distribution must be one (the number density) plus the number of
