@@ -878,23 +878,25 @@ public:
    * @brief Update the scalars of a degree of freedom with the change of its
    * moments over the phase-space step.
    *
-   * With the lipid nanoparticle production, the mass of lipid gained by the
-   * particles is taken from the free lipids: C -= rho_l k_v (M_3 - M_3^0), with
-   * rho_l the density of the lipid and k_v the volume shape factor. The other
-   * scalars, and all the scalars of the generic process, are unchanged.
+   * Only the processes whose particles exchange mass with the scalars (see
+   * scalars_are_coupled()) change them; the scalars of the other processes,
+   * such as the generic process, are left unchanged. Since the mechanisms use
+   * the scalars at the start of the phase-space step, a large time step can
+   * drive a scalar to a negative value: a negative value within round-off is
+   * set to zero, while a larger one is reported as a failure.
    *
-   * Since the supersaturation is constant over the phase-space step, a large
-   * time step can consume more free lipids than available. A negative
-   * concentration within the round-off of the lipid mass is set to zero,
-   * while a larger one is reported as a failure.
+   * With `set process = lipid nanoparticle production`, the mass of lipid
+   * gained by the particles is taken from the free lipids: C -= rho_l k_v
+   * (M_3 - M_3^0), with rho_l the density of the lipid and k_v the volume
+   * shape factor. The other scalars are unchanged.
    *
    * @param[in] moments_before Moments before the phase-space step.
    * @param[in] moments_after Moments after the phase-space step.
    * @param[in,out] scalars Scalars of the degree of freedom, before the
    * phase-space step on input and after it on output.
    *
-   * @return False if the free lipid concentration became negative beyond
-   * round-off, true otherwise.
+   * @return False if a scalar became negative beyond round-off, true
+   * otherwise.
    */
   bool
   update_local_scalars(const std::vector<double> &moments_before,

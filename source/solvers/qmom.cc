@@ -1113,11 +1113,11 @@ QMOM<dim>::solve_linear_system()
     {
       case Parameters::QMOMSplittingScheme::lie:
         // Transport of the scalars and then of the moments, which are
-        // independent, then phase-space evolution with the scalars at the end
-        // of their transport, which ends with the update of the scalars
-        // coupled to the particles (see qmom.h)
+        // independent
         advance_scalars_physical_space();
         advance_moments_physical_space();
+        // Phase-space evolution which ends with the update of the scalars
+        // coupled to the particles
         if (has_phase_space_mechanism)
           advance_phase_space(simulation_control->get_time_step());
         break;
@@ -1152,8 +1152,8 @@ QMOM<dim>::advance_scalars_physical_space()
 
   TimerOutput::Scope t(computing_timer, "Solve scalars transport");
 
-  // Without diffusion, the scalars are transported by the same operator as
-  // the moments and reuse their matrix and preconditioner. Their source is
+  // Without diffusion (TODO), the scalars are transported by the same operator
+  // as the moments and reuse their matrix and preconditioner. Their source is
   // the source term of the "QMOM" subsection of the source term subsection:
   // the exchange of mass with the particles is applied by the phase-space
   // evolution.
@@ -1174,7 +1174,7 @@ QMOM<dim>::solve_component_transport(const unsigned int component,
   const bool verbose =
     linear_solver_parameters.verbosity != Parameters::Verbosity::quiet;
 
-  // present_solutions are ghosted, hence read-only: the solution is updated
+  // Present_solutions are ghosted, hence read-only: the solution is updated
   // in a locally owned copy
   GlobalVectorType locally_owned_present_solution(
     locally_owned_dofs, triangulation->get_mpi_communicator());
@@ -1183,9 +1183,7 @@ QMOM<dim>::solve_component_transport(const unsigned int component,
   GlobalVectorType completely_distributed_solution(
     locally_owned_dofs, triangulation->get_mpi_communicator());
 
-  // The system is solved for the correction of the present solution: the
-  // right-hand side is the residual of that solution, and the tolerance is
-  // relative to it.
+  // The system is solved for the correction of the present solution
   locally_owned_present_solution = present_solutions[component];
   const double current_residual =
     system_matrix.residual(residual,
@@ -1215,11 +1213,17 @@ QMOM<dim>::solve_component_transport(const unsigned int component,
                  completely_distributed_solution,
                  residual,
                  *ilu_preconditioner);
-  else
+  else if (linear_solver_parameters.preconditioner ==
+           Parameters::LinearSolver::PreconditionerType::amg)
     solver.solve(system_matrix,
                  completely_distributed_solution,
                  residual,
                  *amg_preconditioner);
+  else
+    AssertThrow(
+      false,
+      ExcMessage(
+        "This linear solver does not support this preconditioner. Only <ilu> and <amg> preconditioners are supported."));
 
   if (verbose)
     this->pcout << "  -Iterative solver of " << component_names[component]
@@ -1402,9 +1406,9 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
                 "The QMOM phase-space evolution failed: the degree of freedom "
                 "with the moments " +
                 moments_to_string(local_moments) +
-                " consumed more free lipids than available during the time "
-                "step, since the supersaturation is held constant over the "
-                "phase-space step. Reduce the time step.";
+                " drove a scalar coupled to the particles to a negative "
+                "value, since the mechanisms use the scalars at the start of "
+                "the phase-space step. Reduce the time step.";
               break;
             }
           for (unsigned int i_scalar = 0; i_scalar < n_scalars; ++i_scalar)
