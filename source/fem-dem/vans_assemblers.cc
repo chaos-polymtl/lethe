@@ -560,8 +560,7 @@ VANSAssemblerCoreModelA<dim>::assemble_matrix(
                 {
                   local_matrix_ij +=
                     phi_p_i * ((void_fraction * div_phi_u_j) +
-                               (phi_u_j * void_fraction_gradients) - 
-                               (velocity - advective_velocity) * void_fraction_gradients);
+                               (phi_u_j * void_fraction_gradients));
 
                   // PSPG GLS term
                   local_matrix_ij += tau * (strong_jac * grad_phi_p_i);
@@ -696,12 +695,12 @@ VANSAssemblerCoreModelA<dim>::assemble_rhs(
       // Calculation of the magnitude of the
       // velocity for the stabilization parameter
       if (cfd_dem.implicit_stabilization)
-        u_mag = std::max(velocity.norm(), 1e-12);
+        u_mag = std::max(advective_velocity.norm(), 1e-12);
       else
         {
           if (this->simulation_control->get_current_time() ==
               this->simulation_control->get_time_step())
-            u_mag = std::max(velocity.norm(), 1e-12);
+            u_mag = std::max(advective_velocity.norm(), 1e-12);
           else
             u_mag = std::max(previous_velocity.norm(), 1e-12);
         }
@@ -795,7 +794,7 @@ VANSAssemblerCoreModelA<dim>::assemble_rhs(
           if (SUPG)
             {
               local_rhs_i +=
-                -tau * (strong_residual * (grad_phi_u_i * velocity));
+                -tau * (strong_residual * (grad_phi_u_i * advective_velocity));
             }
 
           // Grad-div stabilization
