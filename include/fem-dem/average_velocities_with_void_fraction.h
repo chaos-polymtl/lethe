@@ -308,7 +308,8 @@ private:
     /**
      * @brief Copy the sum read from a checkpoint by
      * get_sum_for_deserialization() into the other vector of the sum, so that
-     * the locally owned and ghosted sums match.
+     * the locally owned and ghosted sums match, and update the ghost values of
+     * the ghosted sum.
      */
     void
     restore_sum_after_restart();

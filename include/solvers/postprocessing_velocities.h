@@ -223,7 +223,7 @@ public:
    * and in the locally owned vectors for Trilinos vectors (see read()), so
    * they are copied into the other vectors, since the calculation routines use
    * the locally owned vectors and the checkpointing and the mesh adaptation
-   * use the ghosted ones.
+   * use the ghosted ones. The ghost values of the ghosted sums are updated.
    *
    * The total time over which the averaging has been carried out is not stored
    * in the checkpoint file, but it is entirely determined by the time at which

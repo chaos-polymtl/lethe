@@ -518,13 +518,19 @@ AverageVelocities<dim, VectorType, DofsType>::sanitize_after_restart(
   const double current_time)
 {
   // read() gives the ghosted sums to the deserialization for deal.II vectors
-  // and the locally owned sums for Trilinos vectors.
+  // and the locally owned sums for Trilinos vectors. In both cases, the ghosted
+  // sums end with up-to-date ghost values.
   if constexpr (std::is_same_v<VectorType,
                                LinearAlgebra::distributed::Vector<double>>)
     {
       sum_velocity_dt               = sum_velocity_dt_with_ghost_cells;
       sum_reynolds_normal_stress_dt = sum_rns_dt_with_ghost_cells;
       sum_reynolds_shear_stress_dt  = sum_rss_dt_with_ghost_cells;
+
+      // The compress() that ends the deserialization zeroes the ghost values.
+      sum_velocity_dt_with_ghost_cells.update_ghost_values();
+      sum_rns_dt_with_ghost_cells.update_ghost_values();
+      sum_rss_dt_with_ghost_cells.update_ghost_values();
     }
   else
     {

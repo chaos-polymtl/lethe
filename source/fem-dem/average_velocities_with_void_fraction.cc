@@ -528,7 +528,11 @@ AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
 {
   if constexpr (std::is_same_v<VectorType,
                                LinearAlgebra::distributed::Vector<double>>)
-    sum_dt = sum_dt_with_ghost_cells;
+    {
+      sum_dt = sum_dt_with_ghost_cells;
+      // The compress() that ends the deserialization zeroes the ghost values.
+      sum_dt_with_ghost_cells.update_ghost_values();
+    }
   else
     sum_dt_with_ghost_cells = sum_dt;
 }
