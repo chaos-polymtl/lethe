@@ -19,6 +19,7 @@
 #include <boost/range/adaptor/map.hpp>
 
 #include <algorithm>
+#include <cmath>
 #include <unordered_map>
 #include <vector>
 
@@ -787,11 +788,16 @@ private:
 
     double coulomb_threshold = friction_coeff * normal_force_value;
 
-    const double tangential_force_norm = tangential_force.norm();
-
-    // Check for gross sliding
-    if (tangential_force_norm > coulomb_threshold)
+    // Check for gross sliding. The check is done on the squared norm of the
+    // tangential force, so that its norm is only computed when gross sliding
+    // occurs. A negative threshold is always exceeded.
+    const double tangential_force_norm_square = tangential_force.norm_square();
+    if (coulomb_threshold < 0. ||
+        tangential_force_norm_square > coulomb_threshold * coulomb_threshold)
       {
+        const double tangential_force_norm =
+          std::sqrt(tangential_force_norm_square);
+
         // Gross sliding occurs. The tangential displacement is recalculated
         // from the tangential force limited to Coulomb's criterion.
         const Tensor<1, 3> limited_tangential_force =
@@ -813,11 +819,12 @@ private:
       }
 
     // Calculation of caused by tangential force (tangential_torque)
+    const Tensor<1, 3> normal_cross_tangential_force =
+      cross_product_3d(normal_unit_vector, tangential_force);
     particle_one_tangential_torque =
-      cross_product_3d(normal_unit_vector,
-                       tangential_force * diameter_one * 0.5);
+      (0.5 * diameter_one) * normal_cross_tangential_force;
     particle_two_tangential_torque =
-      particle_one_tangential_torque * diameter_two / diameter_one;
+      (0.5 * diameter_two) * normal_cross_tangential_force;
 
     // Rolling resistance torque
     rolling_resistance_torque = calculate_rolling_resistance_torque(
@@ -828,7 +835,7 @@ private:
       rolling_friction_coeff,
       dt,
       normal_spring_constant,
-      normal_force.norm(),
+      std::abs(normal_force_value),
       normal_unit_vector,
       contact_info.rolling_resistance_spring_torque);
   }
@@ -905,7 +912,6 @@ private:
       sqrt(effective_radius * normal_overlap);
     const double model_parameter_sn =
       2.0 * youngs_modulus * radius_times_overlap_sqrt;
-    double model_parameter_st = 8.0 * shear_modulus * radius_times_overlap_sqrt;
 
     // Calculation of normal and tangential spring and dashpot constants
     // using particle properties
@@ -929,7 +935,8 @@ private:
     // damping constant, but the equation is:
     // eta_t = -2 * sqrt(5/6) * beta * sqrt(St * me)
     double tangential_damping_constant =
-      normal_damping_constant * sqrt(model_parameter_st / model_parameter_sn);
+      normal_damping_constant *
+      this->tangential_to_normal_damping_ratio[pair_index];
 
     // Calculation of normal force
     const double normal_force_value =
@@ -947,11 +954,16 @@ private:
 
     double coulomb_threshold = friction_coeff * normal_force_value;
 
-    const double tangential_force_norm = tangential_force.norm();
-
-    // Check for gross sliding
-    if (tangential_force_norm > coulomb_threshold)
+    // Check for gross sliding. The check is done on the squared norm of the
+    // tangential force, so that its norm is only computed when gross sliding
+    // occurs. A negative threshold is always exceeded.
+    const double tangential_force_norm_square = tangential_force.norm_square();
+    if (coulomb_threshold < 0. ||
+        tangential_force_norm_square > coulomb_threshold * coulomb_threshold)
       {
+        const double tangential_force_norm =
+          std::sqrt(tangential_force_norm_square);
+
         // Gross sliding occurs. The tangential displacement is recalculated
         // from the tangential force limited to Coulomb's criterion
         const Tensor<1, 3> limited_tangential_force =
@@ -973,11 +985,12 @@ private:
       }
 
     // Calculation of torque caused by tangential force (tangential_torque)
+    const Tensor<1, 3> normal_cross_tangential_force =
+      cross_product_3d(normal_unit_vector, tangential_force);
     particle_one_tangential_torque =
-      cross_product_3d(normal_unit_vector,
-                       tangential_force * diameter_one * 0.5);
+      (0.5 * diameter_one) * normal_cross_tangential_force;
     particle_two_tangential_torque =
-      particle_one_tangential_torque * diameter_two / diameter_one;
+      (0.5 * diameter_two) * normal_cross_tangential_force;
 
     // Rolling resistance torque
     rolling_resistance_torque = calculate_rolling_resistance_torque(
@@ -988,7 +1001,7 @@ private:
       rolling_viscous_damping_coeff,
       dt,
       normal_spring_constant,
-      normal_force.norm(),
+      std::abs(normal_force_value),
       normal_unit_vector,
       contact_info.rolling_resistance_spring_torque);
   }
@@ -1064,7 +1077,6 @@ private:
       sqrt(effective_radius * normal_overlap);
     const double model_parameter_sn =
       2.0 * youngs_modulus * radius_times_overlap_sqrt;
-    double model_parameter_st = 8.0 * shear_modulus * radius_times_overlap_sqrt;
 
     // Calculate the normal spring constant using the following formula:
     // kn = 4/3 * Ye * sqrt(Re * delta_n)
@@ -1085,7 +1097,8 @@ private:
     // damping constant, but the equation is:
     // eta_t = -2 * sqrt(5/6) * beta * sqrt(St * me)
     double tangential_damping_constant =
-      normal_damping_constant * sqrt(model_parameter_st / model_parameter_sn);
+      normal_damping_constant *
+      this->tangential_to_normal_damping_ratio[pair_index];
 
     // Calculation of normal force using spring and dashpot normal forces
     const double normal_force_value =
@@ -1103,11 +1116,16 @@ private:
 
     double coulomb_threshold = friction_coeff * normal_force_value;
 
-    const double tangential_force_norm = tangential_force.norm();
-
-    // Check for gross sliding
-    if (tangential_force_norm > coulomb_threshold)
+    // Check for gross sliding. The check is done on the squared norm of the
+    // tangential force, so that its norm is only computed when gross sliding
+    // occurs. A negative threshold is always exceeded.
+    const double tangential_force_norm_square = tangential_force.norm_square();
+    if (coulomb_threshold < 0. ||
+        tangential_force_norm_square > coulomb_threshold * coulomb_threshold)
       {
+        const double tangential_force_norm =
+          std::sqrt(tangential_force_norm_square);
+
         // Gross sliding occurs. The tangential displacement and tangential
         // force are limited to Coulomb's criterion
         tangential_force =
@@ -1116,11 +1134,12 @@ private:
       }
 
     // Calculation of torque caused by tangential force (tangential_torque)
+    const Tensor<1, 3> normal_cross_tangential_force =
+      cross_product_3d(normal_unit_vector, tangential_force);
     particle_one_tangential_torque =
-      cross_product_3d(normal_unit_vector,
-                       tangential_force * diameter_one * 0.5);
+      (0.5 * diameter_one) * normal_cross_tangential_force;
     particle_two_tangential_torque =
-      particle_one_tangential_torque * diameter_two / diameter_one;
+      (0.5 * diameter_two) * normal_cross_tangential_force;
 
     // Rolling resistance torque
     rolling_resistance_torque = calculate_rolling_resistance_torque(
@@ -1131,7 +1150,7 @@ private:
       rolling_viscous_damping_coeff,
       dt,
       normal_spring_constant,
-      normal_force.norm(),
+      std::abs(normal_force_value),
       normal_unit_vector,
       contact_info.rolling_resistance_spring_torque);
   }
@@ -1234,11 +1253,16 @@ private:
 
     double coulomb_threshold = friction_coeff * normal_force_value;
 
-    const double tangential_force_norm = tangential_force.norm();
-
-    // Check for gross sliding
-    if (tangential_force_norm > coulomb_threshold)
+    // Check for gross sliding. The check is done on the squared norm of the
+    // tangential force, so that its norm is only computed when gross sliding
+    // occurs. A negative threshold is always exceeded.
+    const double tangential_force_norm_square = tangential_force.norm_square();
+    if (coulomb_threshold < 0. ||
+        tangential_force_norm_square > coulomb_threshold * coulomb_threshold)
       {
+        const double tangential_force_norm =
+          std::sqrt(tangential_force_norm_square);
+
         // Gross sliding occurs. The tangential displacement and tangential
         // force are limited to Coulomb's criterion
         tangential_force =
@@ -1247,11 +1271,12 @@ private:
       }
 
     // Calculation of torque caused by tangential force (tangential_torque)
+    const Tensor<1, 3> normal_cross_tangential_force =
+      cross_product_3d(normal_unit_vector, tangential_force);
     particle_one_tangential_torque =
-      cross_product_3d(normal_unit_vector,
-                       tangential_force * diameter_one * 0.5);
+      (0.5 * diameter_one) * normal_cross_tangential_force;
     particle_two_tangential_torque =
-      particle_one_tangential_torque * diameter_two / diameter_one;
+      (0.5 * diameter_two) * normal_cross_tangential_force;
 
     // Rolling resistance torque
     rolling_resistance_torque = calculate_rolling_resistance_torque(
@@ -1262,7 +1287,7 @@ private:
       rolling_viscous_damping_coeff,
       dt,
       normal_spring_constant,
-      normal_force.norm(),
+      std::abs(normal_force_value),
       normal_unit_vector,
       contact_info.rolling_resistance_spring_torque);
   }
@@ -1337,7 +1362,6 @@ private:
       sqrt(effective_radius * normal_overlap);
     const double model_parameter_sn =
       2.0 * youngs_modulus * radius_times_overlap_sqrt;
-    double model_parameter_st = 8.0 * shear_modulus * radius_times_overlap_sqrt;
 
     // Calculation of the contact path radius using the Ferrari analytical
     // solution.
@@ -1368,7 +1392,8 @@ private:
       8.0 * radius_times_overlap_sqrt * shear_modulus;
     // Calculation of the tangential damping constant
     const double tangential_damping_constant =
-      normal_damping_constant * sqrt(model_parameter_st / model_parameter_sn);
+      normal_damping_constant *
+      this->tangential_to_normal_damping_ratio[pair_index];
 
     // Calculation of the normal force coefficient (F_n_JKR) # Eq 20
     const double normal_force_coefficient =
@@ -1378,9 +1403,10 @@ private:
                 Utilities::fixed_power<3>(a));
 
     // Calculation of the final normal force vector
-    normal_force = (normal_force_coefficient +
-                    normal_damping_constant * normal_relative_velocity_value) *
-                   normal_unit_vector;
+    const double normal_force_value =
+      normal_force_coefficient +
+      normal_damping_constant * normal_relative_velocity_value;
+    normal_force = normal_force_value * normal_unit_vector;
 
     tangential_force =
       tangential_spring_constant * contact_info.tangential_displacement +
@@ -1394,10 +1420,16 @@ private:
     const double modified_coulomb_threshold =
       (normal_force_coefficient + two_pull_off_force) * friction_coeff;
 
-    const double tangential_force_norm = tangential_force.norm();
-
-    if (tangential_force_norm > modified_coulomb_threshold)
+    // Check for gross sliding on the squared norm of the tangential force, as
+    // in the other models.
+    const double tangential_force_norm_square = tangential_force.norm_square();
+    if (modified_coulomb_threshold < 0. ||
+        tangential_force_norm_square >
+          modified_coulomb_threshold * modified_coulomb_threshold)
       {
+        const double tangential_force_norm =
+          std::sqrt(tangential_force_norm_square);
+
         // Gross sliding occurs. The tangential displacement and tangential
         // force are limited to Coulomb's criterion
         tangential_force =
@@ -1406,11 +1438,12 @@ private:
       }
 
     // Calculation of torque caused by tangential force (tangential_torque)
+    const Tensor<1, 3> normal_cross_tangential_force =
+      cross_product_3d(normal_unit_vector, tangential_force);
     particle_one_tangential_torque =
-      cross_product_3d(normal_unit_vector,
-                       tangential_force * diameter_one * 0.5);
+      (0.5 * diameter_one) * normal_cross_tangential_force;
     particle_two_tangential_torque =
-      particle_one_tangential_torque * diameter_two / diameter_one;
+      (0.5 * diameter_two) * normal_cross_tangential_force;
 
     // We need to compute the normal spring constant in case if we use the EPSD
     // rolling resistance model.
@@ -1425,7 +1458,7 @@ private:
       rolling_viscous_damping_coeff,
       dt,
       normal_spring_constant,
-      normal_force.norm(),
+      std::abs(normal_force_value),
       normal_unit_vector,
       contact_info.rolling_resistance_spring_torque);
   }
@@ -1605,6 +1638,8 @@ private:
     effective_coefficient_of_rolling_friction.resize(n_particle_types *
                                                      n_particle_types);
     model_parameter_beta.resize(n_particle_types * n_particle_types);
+    tangential_to_normal_damping_ratio.resize(n_particle_types *
+                                              n_particle_types);
     effective_surface_energy.resize(n_particle_types * n_particle_types);
     effective_hamaker_constant.resize(n_particle_types * n_particle_types);
 
@@ -1693,6 +1728,13 @@ private:
               sqrt(restitution_coefficient_particle_log *
                      restitution_coefficient_particle_log +
                    9.8696);
+
+            // Ratio of the tangential to the normal damping constants of the
+            // Hertz-Mindlin models, sqrt(St / Sn) with St = 8 Ge sqrt(Re dn)
+            // and Sn = 2 Ye sqrt(Re dn). It does not depend on the overlap.
+            this->tangential_to_normal_damping_ratio[k] =
+              sqrt(4. * this->effective_shear_modulus[k] /
+                   this->effective_youngs_modulus[k]);
           }
       }
   }
@@ -1802,16 +1844,6 @@ private:
     if (adjacent_particles_list.second_particles.empty())
       return;
 
-    // Define local variables which will be used within the contact calculation
-    Tensor<1, 3> normal_unit_vector;
-    Tensor<1, 3> normal_force;
-    Tensor<1, 3> tangential_force;
-    Tensor<1, 3> particle_one_tangential_torque;
-    Tensor<1, 3> particle_two_tangential_torque;
-    Tensor<1, 3> rolling_resistance_torque;
-    double       normal_relative_velocity_value;
-    Tensor<1, 3> tangential_relative_velocity;
-
     // Gather information about particle 1 and set it up. The iterator to
     // particle 1 is shared by all its contacts and stored once in the adjacency
     // value.
@@ -1854,20 +1886,41 @@ private:
           }
 
         // Calculation of the contact vector from particle one to particle two
-        // and of the distance between their centers. Both are reused by the
-        // contact calculation.
+        // and of the squared distance between their centers
         const Tensor<1, 3> contact_vector =
           particle_two_location - particle_one_location;
-        const double distance = contact_vector.norm();
-
-        // Calculation of normal overlap
-        double normal_overlap =
+        const double distance_square = contact_vector.norm_square();
+        const double sum_of_radii =
           0.5 * (particle_one_properties[PropertiesIndex::dp] +
-                 particle_two_properties[PropertiesIndex::dp]) -
-          distance;
+                 particle_two_properties[PropertiesIndex::dp]);
 
-        if (normal_overlap > force_calculation_threshold_distance)
+        // The pair is in contact if its normal overlap, the sum of the radii
+        // minus the distance, exceeds the threshold distance. Since this
+        // threshold is not positive, the check is done on the squared
+        // distance, and the distance is only computed for the pairs in
+        // contact.
+        const double maximum_contact_distance =
+          sum_of_radii - force_calculation_threshold_distance;
+
+        if (distance_square <
+            maximum_contact_distance * maximum_contact_distance)
           {
+            // Define local variables which will be used within the contact
+            // calculation
+            Tensor<1, 3> normal_unit_vector;
+            Tensor<1, 3> normal_force;
+            Tensor<1, 3> tangential_force;
+            Tensor<1, 3> particle_one_tangential_torque;
+            Tensor<1, 3> particle_two_tangential_torque;
+            Tensor<1, 3> rolling_resistance_torque;
+            double       normal_relative_velocity_value;
+            Tensor<1, 3> tangential_relative_velocity;
+
+            // Calculation of the distance between the centers of the particles
+            // and of the normal overlap
+            const double distance       = std::sqrt(distance_square);
+            const double normal_overlap = sum_of_radii - distance;
+
             // Update of contact information and calculation of contact force
             // are the same for all local-local and local-ghost contact.
             // However, they are based on particle two for ghost-local periodic
@@ -2009,96 +2062,106 @@ private:
                   particle_two_torque,
                   particle_two_force);
               }
+
+            if constexpr (DEM::has_thermal_properties<PropertiesIndex>)
+              {
+                if (normal_overlap > 0)
+                  {
+                    const unsigned int particle_one_type =
+                      static_cast<unsigned int>(
+                        particle_one_properties[PropertiesIndex::type]);
+                    const unsigned int particle_two_type =
+                      static_cast<unsigned int>(
+                        particle_two_properties[PropertiesIndex::type]);
+                    const unsigned int pair_index =
+                      vec_particle_type_index(particle_one_type,
+                                              particle_two_type);
+                    const double temperature_one =
+                      particle_one_properties[PropertiesIndex::T];
+                    const double temperature_two =
+                      particle_two_properties[PropertiesIndex::T];
+                    types::particle_index particle_two_id =
+                      particle_two->get_local_index();
+                    double &particle_one_heat_transfer_rate =
+                      contact_outcome.heat_transfer_rate[particle_one_id];
+                    double &particle_two_heat_transfer_rate =
+                      contact_outcome.heat_transfer_rate[particle_two_id];
+
+                    double thermal_conductance;
+                    calculate_contact_thermal_conductance<contact_type>(
+                      0.5 * particle_one_properties[PropertiesIndex::dp],
+                      0.5 * particle_two_properties[PropertiesIndex::dp],
+                      this->effective_youngs_modulus[pair_index],
+                      this->effective_real_youngs_modulus[pair_index],
+                      this->equivalent_surface_roughness[pair_index],
+                      this->equivalent_surface_slope[pair_index],
+                      this->effective_microhardness[pair_index],
+                      this->thermal_conductivity_particle[particle_one_type],
+                      this->thermal_conductivity_particle[particle_two_type],
+                      this->thermal_conductivity_gas,
+                      this->gas_parameter_m[pair_index],
+                      normal_overlap,
+                      normal_force.norm(),
+                      thermal_conductance);
+
+                    // Apply the heat transfer to both particles
+                    // of the pair for local-local contacts
+                    if constexpr (contact_type ==
+                                    ContactType::local_particle_particle ||
+                                  contact_type ==
+                                    ContactType::
+                                      local_periodic_particle_particle)
+                      {
+                        apply_heat_transfer_on_local_particles(
+                          temperature_one,
+                          temperature_two,
+                          thermal_conductance,
+                          particle_one_heat_transfer_rate,
+                          particle_two_heat_transfer_rate);
+                      }
+
+                    // Apply the heat transfer only to the local
+                    // particle of the pair for local-ghost contacts
+                    if constexpr (contact_type ==
+                                    ContactType::
+                                      ghost_periodic_particle_particle ||
+                                  contact_type ==
+                                    ContactType::ghost_particle_particle)
+                      {
+                        apply_heat_transfer_on_single_local_particle(
+                          temperature_one,
+                          temperature_two,
+                          thermal_conductance,
+                          particle_one_heat_transfer_rate);
+                      }
+
+                    // Apply the heat transfer only to the local
+                    // particle of the pair for ghost-local contacts
+                    if constexpr (contact_type ==
+                                  ContactType::
+                                    ghost_local_periodic_particle_particle)
+                      {
+                        apply_heat_transfer_on_single_local_particle(
+                          temperature_two,
+                          temperature_one,
+                          thermal_conductance,
+                          particle_two_heat_transfer_rate);
+                      }
+                  }
+              }
           }
         else
           {
             // If the adjacent pair is not in contact anymore, only the
-            // tangential displacement is set to zero
-            contact_info.tangential_displacement.clear();
-            contact_info.rolling_resistance_spring_torque.clear();
-          }
-
-        if constexpr (DEM::has_thermal_properties<PropertiesIndex>)
-          {
-            if (normal_overlap > 0)
+            // tangential displacement and the rolling resistance spring torque
+            // are set to zero. Most of these pairs were not in contact at the
+            // previous time step either, so they are only written if they are
+            // not already zero.
+            if (contact_info.tangential_displacement != Tensor<1, 3>() ||
+                contact_info.rolling_resistance_spring_torque != Tensor<1, 3>())
               {
-                const unsigned int particle_one_type =
-                  static_cast<unsigned int>(
-                    particle_one_properties[PropertiesIndex::type]);
-                const unsigned int particle_two_type =
-                  static_cast<unsigned int>(
-                    particle_two_properties[PropertiesIndex::type]);
-                const unsigned int pair_index =
-                  vec_particle_type_index(particle_one_type, particle_two_type);
-                const double temperature_one =
-                  particle_one_properties[PropertiesIndex::T];
-                const double temperature_two =
-                  particle_two_properties[PropertiesIndex::T];
-                types::particle_index particle_two_id =
-                  particle_two->get_local_index();
-                double &particle_one_heat_transfer_rate =
-                  contact_outcome.heat_transfer_rate[particle_one_id];
-                double &particle_two_heat_transfer_rate =
-                  contact_outcome.heat_transfer_rate[particle_two_id];
-
-                double thermal_conductance;
-                calculate_contact_thermal_conductance<contact_type>(
-                  0.5 * particle_one_properties[PropertiesIndex::dp],
-                  0.5 * particle_two_properties[PropertiesIndex::dp],
-                  this->effective_youngs_modulus[pair_index],
-                  this->effective_real_youngs_modulus[pair_index],
-                  this->equivalent_surface_roughness[pair_index],
-                  this->equivalent_surface_slope[pair_index],
-                  this->effective_microhardness[pair_index],
-                  this->thermal_conductivity_particle[particle_one_type],
-                  this->thermal_conductivity_particle[particle_two_type],
-                  this->thermal_conductivity_gas,
-                  this->gas_parameter_m[pair_index],
-                  normal_overlap,
-                  normal_force.norm(),
-                  thermal_conductance);
-
-                // Apply the heat transfer to both particles
-                // of the pair for local-local contacts
-                if constexpr (contact_type ==
-                                ContactType::local_particle_particle ||
-                              contact_type ==
-                                ContactType::local_periodic_particle_particle)
-                  {
-                    apply_heat_transfer_on_local_particles(
-                      temperature_one,
-                      temperature_two,
-                      thermal_conductance,
-                      particle_one_heat_transfer_rate,
-                      particle_two_heat_transfer_rate);
-                  }
-
-                // Apply the heat transfer only to the local
-                // particle of the pair for local-ghost contacts
-                if constexpr (contact_type ==
-                                ContactType::ghost_periodic_particle_particle ||
-                              contact_type ==
-                                ContactType::ghost_particle_particle)
-                  {
-                    apply_heat_transfer_on_single_local_particle(
-                      temperature_one,
-                      temperature_two,
-                      thermal_conductance,
-                      particle_one_heat_transfer_rate);
-                  }
-
-                // Apply the heat transfer only to the local
-                // particle of the pair for ghost-local contacts
-                if constexpr (contact_type ==
-                              ContactType::
-                                ghost_local_periodic_particle_particle)
-                  {
-                    apply_heat_transfer_on_single_local_particle(
-                      temperature_two,
-                      temperature_one,
-                      thermal_conductance,
-                      particle_two_heat_transfer_rate);
-                  }
+                contact_info.tangential_displacement.clear();
+                contact_info.rolling_resistance_spring_torque.clear();
               }
           }
       }
@@ -2119,6 +2182,7 @@ private:
   std::vector<double> effective_surface_energy;
   std::vector<double> effective_hamaker_constant;
   std::vector<double> model_parameter_beta;
+  std::vector<double> tangential_to_normal_damping_ratio;
   const double        dmt_cut_off_threshold;
   const double        f_coefficient_epsd;
   const double        packed_particle_particle_overlap_factor;
