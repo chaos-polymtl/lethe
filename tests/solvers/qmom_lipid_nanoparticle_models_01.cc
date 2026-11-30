@@ -7,14 +7,11 @@
  * of the free lipids by the particles.
  *
  * The reference values were computed with the 0D implementation of the same
- * models (QMOM_pharma_arena_0D of the DG-QMOM repository of the CHAOS
- * laboratory), with its default parameters: cholesterol, a flow rate ratio of
+ * models (QMOM_pharma_arena_0D of the DG-QMOM code within the CHAOS
+ * repository), with its default parameters: cholesterol, a flow rate ratio of
  * 3 with instantaneous mixing, and a free lipid concentration of 11.73 / 4
  * kg/m^3. The flow rate ratio of 3 corresponds to an ethanol concentration of
- * rho_o / 4. The 0D implementation uses an elementary charge of 1.6021766e-19
- * C, a mole fraction solubility in ethanol of 2.6e-4 + 22 * 1.2e-4 and an ion
- * concentration in the mixture of 25 * 3 / 4 mol/m^3, which are set here as
- * well.
+ * rho_o / 4.
  */
 
 // Lethe
