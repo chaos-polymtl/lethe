@@ -66,7 +66,7 @@ VANSAssemblerCoreModelB<dim>::assemble_matrix(
         scratch_data.velocity_gradients[q];
       const Tensor<1, dim> velocity_laplacian =
         scratch_data.velocity_laplacians[q];
-      
+
 
       const Tensor<1, dim> pressure_gradient =
         scratch_data.pressure_gradients[q];
@@ -571,7 +571,8 @@ VANSAssemblerCoreModelA<dim>::assemble_matrix(
                   // Convection
                   local_matrix_ij +=
                     ((velocity_gradient * phi_u_j * void_fraction * phi_u_i) +
-                     (grad_phi_u_j * void_fraction * advective_velocity * phi_u_i));
+                     (grad_phi_u_j * void_fraction * advective_velocity *
+                      phi_u_i));
 
                   if (component_i == component_j)
                     {
@@ -783,9 +784,10 @@ VANSAssemblerCoreModelA<dim>::assemble_rhs(
 
           if (component_i == dim)
             // Continuity
-            local_rhs_i -= (velocity_divergence * void_fraction +
-                            advective_velocity * void_fraction_gradients - mass_source) *
-                           phi_p_i;
+            local_rhs_i -=
+              (velocity_divergence * void_fraction +
+               advective_velocity * void_fraction_gradients - mass_source) *
+              phi_p_i;
 
           // PSPG GLS term
           local_rhs_i += -tau * (strong_residual * grad_phi_p_i);
