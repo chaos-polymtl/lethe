@@ -1,115 +1,113 @@
 <map id="/home/runner/work/lethe/lethe/include/core/parameters_cfd_dem.h" name="/home/runner/work/lethe/lethe/include/core/parameters_cfd_dem.h">
-<area shape="rect" id="Node000001" title="Parameter structures for CFD&#45;DEM coupled simulations." alt="" coords="1395,5,1615,67"/>
-<area shape="rect" id="Node000002" href="$cfd__dem__simulation__parameters_8h.html" title=" " alt="" coords="934,360,1186,422"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1452,75,1358,146,1252,227,1095,362,1091,357,1249,223,1354,142,1448,78"/>
-<area shape="rect" id="Node000017" href="$particle__projector_8h.html" title=" " alt="" coords="433,486,615,548"/>
-<area shape="poly" id="edge19_Node000001_Node000017" title=" " alt="" coords="1387,73,1252,121,1084,184,904,262,816,306,731,354,681,386,634,422,557,488,554,484,630,418,678,382,728,349,813,301,902,257,1082,179,1251,115,1392,71"/>
-<area shape="rect" id="Node000020" href="$navier__stokes__scratch__data_8h.html" title=" " alt="" coords="1814,115,2031,177"/>
-<area shape="poly" id="edge28_Node000001_Node000020" title=" " alt="" coords="1630,67,1816,116,1811,117,1631,72"/>
-<area shape="rect" id="Node000042" href="$parameters__cfd__dem_8cc.html" title=" " alt="" coords="2056,115,2272,177"/>
-<area shape="poly" id="edge71_Node000001_Node000042" title=" " alt="" coords="1630,49,1826,76,2044,112,2058,117,2053,118,2043,118,1825,81,1631,55"/>
-<area shape="rect" id="Node000003" href="$cfd__dem__coupling_8h.html" title=" " alt="" coords="1201,740,1383,802"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1200,423,1238,446,1269,476,1287,508,1300,543,1308,580,1311,617,1309,686,1301,741,1297,738,1304,685,1306,617,1302,581,1295,545,1283,511,1265,480,1235,450,1200,429"/>
-<area shape="rect" id="Node000005" href="$cfd__dem__coupling__matrix__free_8h.html" title=" " alt="" coords="707,740,946,802"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="916,412,860,426,804,441,759,459,731,480,721,498,718,516,722,534,732,555,746,572,764,579,783,586,801,603,817,637,826,674,831,741,826,738,821,675,812,639,796,606,780,591,762,584,743,576,727,558,717,536,713,516,715,497,727,476,757,454,803,436,859,421,921,410"/>
-<area shape="rect" id="Node000007" href="$fluid__dynamics__sharp_8h.html" title=" " alt="" coords="2084,613,2265,675"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="1201,390,1370,396,1558,410,1648,421,1729,435,1797,453,1847,476,1866,495,1874,515,1881,536,1898,555,1941,578,1980,587,2022,591,2073,602,2098,613,2093,612,2071,607,2021,596,1979,592,1939,583,1894,559,1877,538,1869,517,1861,498,1844,480,1795,458,1728,441,1647,426,1557,415,1370,402,1201,396"/>
-<area shape="rect" id="Node000009" href="$fluid__dynamics__vans_8h.html" title=" " alt="" coords="868,613,1049,675"/>
-<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="1052,434,1036,495,1013,558,981,615,978,611,1008,556,1031,494,1048,438"/>
-<area shape="rect" id="Node000011" href="$fluid__dynamics__vans__matrix__free_8h.html" title=" " alt="" coords="530,613,787,675"/>
-<area shape="poly" id="edge11_Node000002_Node000011" title=" " alt="" coords="917,417,771,450,715,466,686,480,667,510,658,546,655,581,656,614,652,612,650,581,652,545,662,508,682,476,713,461,770,445,922,415"/>
-<area shape="rect" id="Node000013" href="$vans__assemblers_8h.html" title="Assemblers for the Volume&#45;Averaged Navier&#45;Stokes (VANS) equations." alt="" coords="1073,486,1255,548"/>
-<area shape="poly" id="edge14_Node000002_Node000013" title=" " alt="" coords="1096,431,1142,487,1136,486,1094,436"/>
-<area shape="rect" id="Node000016" href="$cfd__dem__simulation__parameters_8cc.html" title=" " alt="" coords="741,486,998,548"/>
-<area shape="poly" id="edge18_Node000002_Node000016" title=" " alt="" coords="1003,429,916,489,914,484,999,432"/>
-<area shape="rect" id="Node000004" href="$cfd__dem__coupling_8cc.html" title=" " alt="" coords="1201,866,1383,928"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1294,815,1294,868,1290,865,1290,819"/>
-<area shape="rect" id="Node000006" href="$cfd__dem__coupling__matrix__free_8cc.html" title=" " alt="" coords="314,858,507,937"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="714,806,509,870,507,864,709,807"/>
-<area shape="rect" id="Node000008" href="$fluid__dynamics__sharp_8cc.html" title=" " alt="" coords="2977,740,3161,802"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="2281,664,2372,681,2705,726,2979,760,2974,760,2705,732,2372,686,2280,670"/>
-<area shape="poly" id="edge9_Node000009_Node000003" title=" " alt="" coords="1053,678,1214,739,1209,739,1053,683"/>
-<area shape="rect" id="Node000010" href="$fluid__dynamics__vans_8cc.html" title=" " alt="" coords="503,740,684,802"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="856,678,697,734,675,742,673,737,695,729,851,680"/>
-<area shape="poly" id="edge12_Node000011_Node000005" title=" " alt="" coords="712,682,789,740,784,739,711,687"/>
-<area shape="rect" id="Node000012" href="$fluid__dynamics__vans__matrix__free_8cc.html" title=" " alt="" coords="268,731,479,810"/>
-<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="573,682,463,733,461,728,578,680"/>
-<area shape="poly" id="edge15_Node000013_Node000009" title=" " alt="" coords="1104,555,1009,615,1007,610,1099,558"/>
-<area shape="rect" id="Node000014" href="$particle__projector_8cc.html" title=" " alt="" coords="325,613,507,675"/>
-<area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="1056,548,1011,559,936,570,873,576,764,579,656,584,593,593,519,607,491,615,489,610,518,602,592,587,655,579,764,573,872,570,936,565,1010,554,1061,546"/>
-<area shape="rect" id="Node000015" href="$vans__assemblers_8cc.html" title=" " alt="" coords="1073,613,1255,675"/>
-<area shape="poly" id="edge17_Node000013_Node000015" title=" " alt="" coords="1166,562,1166,614,1162,611,1162,566"/>
-<area shape="poly" id="edge20_Node000017_Node000009" title=" " alt="" coords="630,546,870,616,865,617,630,552"/>
-<area shape="poly" id="edge26_Node000017_Node000010" title=" " alt="" coords="416,538,389,549,361,564,336,583,315,606,305,626,301,645,304,662,315,682,334,701,352,712,371,718,392,720,437,720,463,722,491,729,517,739,512,740,490,734,462,727,437,725,391,725,370,723,350,717,330,705,311,685,299,664,295,644,300,624,311,603,332,579,358,559,387,545,420,535"/>
-<area shape="poly" id="edge21_Node000017_Node000011" title=" " alt="" coords="568,556,629,613,624,613,567,561"/>
-<area shape="poly" id="edge27_Node000017_Node000014" title=" " alt="" coords="490,558,444,615,440,611,486,562"/>
-<area shape="rect" id="Node000018" href="$fluid__dynamics__vans__matrix__free__operators_8h.html" title=" " alt="" coords="37,605,248,683"/>
-<area shape="poly" id="edge22_Node000017_Node000018" title=" " alt="" coords="417,555,250,611,247,606,421,551"/>
-<area shape="poly" id="edge23_Node000018_Node000006" title=" " alt="" coords="51,696,36,713,22,733,13,754,8,772,11,790,22,808,40,824,68,837,142,859,230,875,316,888,311,889,229,881,141,865,66,842,37,828,18,812,6,791,3,772,8,752,18,730,32,709,53,691"/>
-<area shape="poly" id="edge24_Node000018_Node000012" title=" " alt="" coords="228,688,304,730,299,732,228,694"/>
-<area shape="rect" id="Node000019" href="$fluid__dynamics__vans__matrix__free__operators_8cc.html" title=" " alt="" coords="32,731,243,810"/>
-<area shape="poly" id="edge25_Node000018_Node000019" title=" " alt="" coords="141,697,142,731,136,730,139,702"/>
-<area shape="poly" id="edge29_Node000020_Node000003" title=" " alt="" coords="1796,174,1657,212,1581,235,1508,261,1443,290,1392,322,1357,355,1348,372,1345,390,1345,519,1342,602,1327,684,1307,741,1303,737,1321,683,1337,601,1340,519,1340,389,1343,370,1353,352,1388,317,1441,286,1506,256,1579,230,1655,207,1801,172"/>
-<area shape="poly" id="edge31_Node000020_Node000013" title=" " alt="" coords="1796,151,1671,160,1533,173,1409,195,1361,210,1325,227,1307,244,1287,271,1245,343,1207,422,1178,488,1174,484,1202,420,1240,341,1282,268,1303,241,1322,222,1359,205,1408,190,1532,168,1671,154,1801,150"/>
-<area shape="poly" id="edge30_Node000020_Node000017" title=" " alt="" coords="1796,153,1684,164,1548,178,1403,198,1261,227,1163,255,1090,283,924,354,596,488,594,483,922,349,1088,278,1162,250,1259,222,1402,193,1547,172,1683,158,1801,152"/>
-<area shape="rect" id="Node000021" href="$fluid__dynamics__matrix__based_8h.html" title=" " alt="" coords="1908,478,2089,557"/>
-<area shape="poly" id="edge32_Node000020_Node000021" title=" " alt="" coords="1919,190,1918,242,1919,302,1926,367,1941,429,1952,453,1967,478,1962,476,1948,456,1936,431,1920,368,1913,303,1913,242,1916,194"/>
-<area shape="rect" id="Node000025" href="$isothermal__compressible__navier__stokes__assembler_8h.html" title=" " alt="" coords="1951,351,2155,430"/>
-<area shape="poly" id="edge38_Node000020_Node000025" title=" " alt="" coords="1947,188,2035,352,2030,350,1945,193"/>
-<area shape="rect" id="Node000027" href="$isothermal__compressible__navier__stokes__cls__assembler_8h.html" title=" " alt="" coords="2905,478,3135,557"/>
-<area shape="poly" id="edge41_Node000020_Node000027" title=" " alt="" coords="2046,174,2148,185,2234,189,2382,185,2453,183,2528,187,2612,199,2709,222,2785,243,2844,264,2897,296,2954,350,2976,380,2993,413,3014,479,3010,476,2989,415,2972,383,2950,353,2894,300,2842,269,2783,248,2707,227,2611,204,2527,193,2453,189,2382,190,2234,194,2147,191,2047,179"/>
-<area shape="rect" id="Node000030" href="$navier__stokes__assemblers_8h.html" title=" " alt="" coords="2230,233,2439,295"/>
-<area shape="poly" id="edge46_Node000020_Node000030" title=" " alt="" coords="2044,179,2232,233,2227,233,2044,184"/>
-<area shape="rect" id="Node000036" href="$navier__stokes__cahn__hilliard__assemblers_8h.html" title=" " alt="" coords="2676,351,2881,430"/>
-<area shape="poly" id="edge68_Node000020_Node000036" title=" " alt="" coords="2046,174,2145,181,2262,186,2373,197,2419,207,2453,222,2472,241,2481,262,2488,282,2504,301,2544,324,2579,333,2618,338,2665,349,2678,355,2673,355,2663,354,2617,343,2578,338,2542,329,2501,305,2483,285,2476,264,2468,244,2450,227,2417,212,2372,202,2262,192,2145,187,2047,179"/>
-<area shape="rect" id="Node000038" href="$navier__stokes__cls__assemblers_8h.html" title=" " alt="" coords="3159,486,3393,548"/>
-<area shape="poly" id="edge69_Node000020_Node000038" title=" " alt="" coords="2046,174,2165,186,2266,189,2440,182,2523,179,2611,182,2709,195,2823,222,2890,245,2955,275,3018,310,3076,348,3176,423,3247,487,3242,485,3173,428,3073,353,3015,315,2953,280,2888,250,2822,227,2708,201,2611,188,2523,184,2440,187,2266,195,2165,192,2047,179"/>
-<area shape="rect" id="Node000041" href="$navier__stokes__scratch__data_8cc.html" title=" " alt="" coords="2515,225,2696,303"/>
-<area shape="poly" id="edge70_Node000020_Node000041" title=" " alt="" coords="2046,174,2174,190,2274,194,2373,201,2497,222,2517,229,2512,229,2495,227,2372,206,2274,200,2173,195,2046,180"/>
-<area shape="poly" id="edge33_Node000021_Node000007" title=" " alt="" coords="2066,563,2135,613,2130,612,2065,568"/>
-<area shape="poly" id="edge34_Node000021_Node000009" title=" " alt="" coords="1890,548,1846,559,1727,574,1625,579,1452,576,1368,574,1280,577,1179,587,1062,607,1033,615,1031,610,1061,602,1179,581,1279,572,1368,569,1452,571,1625,574,1726,568,1845,554,1896,547"/>
-<area shape="rect" id="Node000022" href="$fluid__dynamics__nitsche_8h.html" title=" " alt="" coords="1871,613,2060,675"/>
-<area shape="poly" id="edge35_Node000021_Node000022" title=" " alt="" coords="1986,570,1975,615,1971,611,1982,574"/>
-<area shape="rect" id="Node000024" href="$fluid__dynamics__matrix__based_8cc.html" title=" " alt="" coords="2384,605,2565,683"/>
-<area shape="poly" id="edge37_Node000021_Node000024" title=" " alt="" coords="2104,553,2109,554,2253,592,2386,624,2381,624,2252,597,2107,559,2104,558"/>
-<area shape="rect" id="Node000023" href="$fluid__dynamics__nitsche_8cc.html" title=" " alt="" coords="1868,740,2063,802"/>
-<area shape="poly" id="edge36_Node000022_Node000023" title=" " alt="" coords="1967,688,1967,741,1963,738,1963,692"/>
-<area shape="poly" id="edge39_Node000025_Node000024" title=" " alt="" coords="2084,441,2154,555,2193,574,2251,593,2386,626,2381,626,2250,598,2191,579,2150,559,2082,446"/>
-<area shape="rect" id="Node000026" href="$isothermal__compressible__navier__stokes__assembler_8cc.html" title=" " alt="" coords="1380,478,1590,557"/>
-<area shape="poly" id="edge40_Node000025_Node000026" title=" " alt="" coords="1934,430,1932,433,1840,449,1767,456,1695,464,1603,481,1591,484,1590,478,1602,475,1694,458,1767,451,1840,444,1931,427,1939,428"/>
-<area shape="poly" id="edge42_Node000027_Node000008" title=" " alt="" coords="3037,569,3047,604,3068,741,3064,738,3041,605,3034,574"/>
-<area shape="poly" id="edge44_Node000027_Node000024" title=" " alt="" coords="2893,557,2802,575,2732,582,2663,590,2578,607,2566,611,2565,605,2577,602,2662,584,2731,576,2801,570,2888,558"/>
-<area shape="rect" id="Node000028" href="$fluid__dynamics__block_8cc.html" title=" " alt="" coords="2590,613,2773,675"/>
-<area shape="poly" id="edge43_Node000027_Node000028" title=" " alt="" coords="2903,562,2764,615,2763,610,2898,563"/>
-<area shape="rect" id="Node000029" href="$isothermal__compressible__navier__stokes__cls__assembler_8cc.html" title=" " alt="" coords="2797,605,3032,683"/>
-<area shape="poly" id="edge45_Node000027_Node000029" title=" " alt="" coords="2980,568,2949,606,2946,602,2975,570"/>
-<area shape="poly" id="edge47_Node000030_Node000013" title=" " alt="" coords="2213,292,1256,499,1255,494,2217,290"/>
-<area shape="poly" id="edge48_Node000030_Node000025" title=" " alt="" coords="2255,300,2142,353,2140,348,2250,302"/>
-<area shape="poly" id="edge49_Node000030_Node000027" title=" " alt="" coords="2454,291,2503,301,2563,308,2615,309,2706,303,2749,303,2793,309,2841,323,2895,349,2931,376,2961,409,2986,444,3004,479,2999,476,2981,447,2957,412,2927,380,2892,354,2839,328,2792,314,2748,309,2706,309,2615,314,2562,313,2502,306,2454,297"/>
-<area shape="poly" id="edge66_Node000030_Node000028" title=" " alt="" coords="2355,307,2391,378,2409,408,2426,428,2443,440,2460,447,2493,453,2527,457,2545,464,2564,476,2599,507,2628,544,2669,614,2665,612,2624,547,2595,511,2561,480,2543,469,2525,463,2492,458,2459,452,2441,445,2422,432,2405,411,2386,380,2353,311"/>
-<area shape="rect" id="Node000031" href="$navier__stokes__base_8h.html" title=" " alt="" coords="2180,360,2361,422"/>
-<area shape="poly" id="edge50_Node000030_Node000031" title=" " alt="" coords="2314,307,2288,362,2284,358,2310,310"/>
-<area shape="poly" id="edge58_Node000030_Node000036" title=" " alt="" coords="2445,297,2459,301,2562,324,2665,349,2678,355,2673,355,2663,354,2561,330,2458,306,2445,302"/>
-<area shape="poly" id="edge61_Node000030_Node000038" title=" " alt="" coords="2454,292,2503,301,2571,310,2629,314,2729,316,2829,322,2886,332,2953,349,3032,378,3109,414,3233,487,3228,486,3107,418,3030,383,2951,354,2885,337,2828,327,2729,321,2629,319,2571,315,2502,306,2454,297"/>
-<area shape="rect" id="Node000040" href="$navier__stokes__assemblers_8cc.html" title=" " alt="" coords="2436,360,2652,422"/>
-<area shape="poly" id="edge67_Node000030_Node000040" title=" " alt="" coords="2399,300,2496,360,2491,359,2398,306"/>
-<area shape="poly" id="edge53_Node000031_Node000021" title=" " alt="" coords="2194,427,2084,480,2083,475,2189,429"/>
-<area shape="rect" id="Node000032" href="$fluid__dynamics__block_8h.html" title=" " alt="" coords="2369,486,2551,548"/>
-<area shape="poly" id="edge51_Node000031_Node000032" title=" " alt="" coords="2330,428,2417,487,2412,486,2329,433"/>
-<area shape="rect" id="Node000033" href="$fluid__dynamics__matrix__free_8h.html" title=" " alt="" coords="1615,486,1833,548"/>
-<area shape="poly" id="edge54_Node000031_Node000033" title=" " alt="" coords="2182,426,2169,433,2093,450,2033,460,1973,468,1896,481,1834,494,1833,488,1895,475,1972,462,2032,454,2092,445,2167,427,2177,427"/>
-<area shape="rect" id="Node000035" href="$navier__stokes__base_8cc.html" title=" " alt="" coords="2164,486,2345,548"/>
-<area shape="poly" id="edge57_Node000031_Node000035" title=" " alt="" coords="2267,435,2260,488,2256,484,2263,439"/>
-<area shape="poly" id="edge52_Node000032_Node000028" title=" " alt="" coords="2527,553,2630,613,2625,612,2526,559"/>
-<area shape="poly" id="edge55_Node000033_Node000011" title=" " alt="" coords="1619,553,1603,559,1491,577,1395,587,1310,590,1230,590,1066,591,970,596,856,607,788,618,787,613,856,602,969,590,1066,585,1230,585,1310,585,1394,581,1490,572,1602,554,1624,552"/>
-<area shape="rect" id="Node000034" href="$fluid__dynamics__matrix__free_8cc.html" title=" " alt="" coords="1633,605,1815,683"/>
-<area shape="poly" id="edge56_Node000033_Node000034" title=" " alt="" coords="1726,562,1726,606,1722,602,1722,566"/>
-<area shape="poly" id="edge59_Node000036_Node000024" title=" " alt="" coords="2716,439,2666,480,2518,607,2516,602,2662,476,2711,441"/>
-<area shape="rect" id="Node000037" href="$navier__stokes__cahn__hilliard__assemblers_8cc.html" title=" " alt="" coords="2676,478,2881,557"/>
-<area shape="poly" id="edge60_Node000036_Node000037" title=" " alt="" coords="2780,444,2781,479,2777,476,2777,448"/>
-<area shape="poly" id="edge62_Node000038_Node000008" title=" " alt="" coords="3328,556,3347,579,3361,604,3374,645,3372,665,3361,685,3348,697,3330,708,3280,728,3222,744,3162,757,3162,751,3220,739,3279,723,3327,703,3345,693,3357,682,3367,663,3369,646,3356,606,3343,582,3326,561"/>
-<area shape="poly" id="edge64_Node000038_Node000024" title=" " alt="" coords="3169,552,3147,559,3061,573,2987,579,2861,580,2736,583,2663,591,2578,607,2566,610,2565,605,2577,602,2662,586,2736,578,2861,575,2987,573,3060,567,3146,554,3164,553"/>
-<area shape="poly" id="edge63_Node000038_Node000028" title=" " alt="" coords="3168,552,3147,559,3046,576,2966,581,2886,588,2786,607,2758,615,2757,610,2785,602,2885,583,2965,576,3045,570,3146,554,3162,553"/>
-<area shape="rect" id="Node000039" href="$navier__stokes__cls__assemblers_8cc.html" title=" " alt="" coords="3106,613,3347,675"/>
-<area shape="poly" id="edge65_Node000038_Node000039" title=" " alt="" coords="3261,561,3240,615,3237,611,3256,564"/>
+<area shape="rect" id="Node000001" title="Parameter structures for CFD&#45;DEM coupled simulations." alt="" coords="1882,5,2102,67"/>
+<area shape="rect" id="Node000002" href="$cfd__dem__simulation__parameters_8h.html" title=" " alt="" coords="1645,486,1896,548"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1974,80,1787,488,1783,484,1970,83"/>
+<area shape="rect" id="Node000014" href="$particle__projector_8h.html" title=" " alt="" coords="2597,486,2779,548"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="2001,80,2017,129,2029,153,2045,175,2086,212,2147,254,2222,297,2305,340,2475,421,2618,486,2613,486,2473,426,2302,345,2219,301,2144,258,2083,217,2041,178,2025,156,2012,131,1998,84"/>
+<area shape="rect" id="Node000018" href="$navier__stokes__scratch__data_8h.html" title=" " alt="" coords="1362,115,1579,177"/>
+<area shape="poly" id="edge24_Node000001_Node000018" title=" " alt="" coords="1864,64,1581,125,1579,120,1869,62"/>
+<area shape="rect" id="Node000042" href="$parameters__cfd__dem_8cc.html" title=" " alt="" coords="2055,115,2271,177"/>
+<area shape="poly" id="edge69_Node000001_Node000042" title=" " alt="" coords="2053,73,2118,115,2112,114,2052,78"/>
+<area shape="rect" id="Node000003" href="$cfd__dem__coupling_8h.html" title=" " alt="" coords="1733,740,1915,802"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1764,562,1761,621,1763,652,1769,683,1782,712,1800,740,1795,738,1778,714,1764,684,1758,653,1756,621,1760,565"/>
+<area shape="rect" id="Node000005" href="$cfd__dem__coupling__matrix__free_8h.html" title=" " alt="" coords="2037,740,2275,802"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="1771,561,1775,593,1782,625,1794,655,1813,681,1848,703,1904,722,1969,738,2039,753,2034,753,1968,743,1902,727,1846,708,1809,685,1789,658,1776,626,1770,594,1768,566"/>
+<area shape="rect" id="Node000007" href="$fluid__dynamics__sharp_8h.html" title=" " alt="" coords="1020,613,1201,675"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="1646,553,1627,559,1511,575,1419,580,1329,586,1214,607,1186,615,1185,610,1213,602,1328,581,1419,575,1510,570,1626,554,1652,552"/>
+<area shape="rect" id="Node000009" href="$fluid__dynamics__vans_8h.html" title=" " alt="" coords="1823,613,2004,675"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="1818,556,1882,614,1877,612,1816,561"/>
+<area shape="rect" id="Node000011" href="$fluid__dynamics__vans__matrix__free_8h.html" title=" " alt="" coords="2028,613,2284,675"/>
+<area shape="poly" id="edge11_Node000002_Node000011" title=" " alt="" coords="1879,551,2065,613,2060,613,1878,556"/>
+<area shape="rect" id="Node000013" href="$cfd__dem__simulation__parameters_8cc.html" title=" " alt="" coords="1439,613,1697,675"/>
+<area shape="poly" id="edge14_Node000002_Node000013" title=" " alt="" coords="1711,556,1618,615,1616,610,1706,557"/>
+<area shape="rect" id="Node000004" href="$cfd__dem__coupling_8cc.html" title=" " alt="" coords="1733,866,1915,928"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1826,815,1826,868,1822,864,1822,819"/>
+<area shape="rect" id="Node000006" href="$cfd__dem__coupling__matrix__free_8cc.html" title=" " alt="" coords="2438,858,2631,937"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="2263,804,2440,865,2435,864,2262,809"/>
+<area shape="rect" id="Node000008" href="$fluid__dynamics__sharp_8cc.html" title=" " alt="" coords="421,740,606,802"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1022,679,1009,686,902,711,793,733,607,761,606,756,793,727,901,706,1007,681,1017,681"/>
+<area shape="poly" id="edge9_Node000009_Node000003" title=" " alt="" coords="1885,686,1847,742,1844,737,1881,689"/>
+<area shape="rect" id="Node000010" href="$fluid__dynamics__vans_8cc.html" title=" " alt="" coords="2323,740,2504,802"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="2005,677,2017,681,2092,698,2151,706,2211,714,2287,729,2325,741,2319,740,2286,734,2210,719,2151,711,2091,703,2015,686,2005,683"/>
+<area shape="poly" id="edge12_Node000011_Node000005" title=" " alt="" coords="2158,688,2158,741,2154,738,2154,692"/>
+<area shape="rect" id="Node000012" href="$fluid__dynamics__vans__matrix__free_8cc.html" title=" " alt="" coords="2620,731,2831,810"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="2279,676,2297,681,2466,718,2622,750,2616,750,2465,723,2295,686,2278,682"/>
+<area shape="poly" id="edge16_Node000014_Node000009" title=" " alt="" coords="2602,553,2586,559,2500,575,2427,582,2301,583,2175,584,2102,592,2017,607,1988,615,1987,610,2015,602,2101,586,2175,579,2301,578,2427,577,2500,570,2585,554,2597,554"/>
+<area shape="poly" id="edge22_Node000014_Node000010" title=" " alt="" coords="2794,530,2828,541,2861,556,2890,577,2914,603,2926,624,2931,645,2927,665,2914,685,2890,702,2856,714,2814,721,2769,725,2678,729,2608,734,2505,754,2504,748,2608,729,2678,723,2768,720,2814,716,2855,709,2888,697,2910,682,2922,663,2925,645,2921,626,2910,606,2887,581,2858,561,2826,546,2794,535"/>
+<area shape="poly" id="edge17_Node000014_Node000011" title=" " alt="" coords="2600,553,2586,559,2505,577,2442,585,2378,593,2297,607,2263,615,2262,610,2295,602,2377,588,2441,580,2504,572,2585,554,2595,554"/>
+<area shape="rect" id="Node000015" href="$fluid__dynamics__vans__matrix__free__operators_8h.html" title=" " alt="" coords="2974,605,3186,683"/>
+<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="2794,549,2977,609,2971,609,2793,555"/>
+<area shape="rect" id="Node000017" href="$particle__projector_8cc.html" title=" " alt="" coords="2719,613,2900,675"/>
+<area shape="poly" id="edge23_Node000014_Node000017" title=" " alt="" coords="2729,557,2783,614,2778,612,2727,562"/>
+<area shape="poly" id="edge19_Node000015_Node000006" title=" " alt="" coords="3017,692,2913,767,2844,812,2791,834,2736,853,2632,880,2632,875,2735,848,2789,829,2841,808,2910,763,3012,694"/>
+<area shape="poly" id="edge20_Node000015_Node000012" title=" " alt="" coords="2963,687,2832,735,2831,730,2958,688"/>
+<area shape="rect" id="Node000016" href="$fluid__dynamics__vans__matrix__free__operators_8cc.html" title=" " alt="" coords="2974,731,3186,810"/>
+<area shape="poly" id="edge21_Node000015_Node000016" title=" " alt="" coords="3082,697,3082,733,3078,729,3078,701"/>
+<area shape="poly" id="edge25_Node000018_Node000014" title=" " alt="" coords="1594,159,1693,183,1742,200,1789,222,1832,251,1860,280,1886,311,1921,350,1942,374,1957,394,1974,412,2000,428,2053,444,2123,454,2289,461,2457,464,2529,467,2586,475,2617,486,2612,486,2585,481,2528,473,2456,469,2289,466,2122,459,2052,449,1998,432,1970,416,1953,398,1938,377,1917,353,1882,315,1856,283,1828,255,1787,227,1740,205,1691,188,1595,165"/>
+<area shape="rect" id="Node000019" href="$vans__assemblers_8h.html" title="Assemblers for the Volume&#45;Averaged Navier&#45;Stokes (VANS) equations." alt="" coords="2392,486,2573,548"/>
+<area shape="poly" id="edge26_Node000018_Node000019" title=" " alt="" coords="1594,170,1663,192,1728,222,1766,248,1795,275,1837,330,1857,356,1880,382,1910,406,1949,428,2010,451,2064,463,2112,466,2159,465,2258,460,2315,464,2381,475,2410,486,2405,486,2379,481,2314,469,2258,466,2160,470,2112,471,2063,468,2009,456,1947,432,1907,410,1877,386,1853,360,1833,333,1791,279,1763,252,1725,227,1661,197,1594,175"/>
+<area shape="rect" id="Node000021" href="$fluid__dynamics__matrix__based_8h.html" title=" " alt="" coords="899,478,1080,557"/>
+<area shape="poly" id="edge30_Node000018_Node000021" title=" " alt="" coords="1344,163,1224,188,1158,206,1096,227,1028,250,974,270,951,282,929,299,909,322,889,353,880,373,877,390,881,408,889,429,906,454,929,478,923,477,902,458,884,431,875,409,872,390,875,371,884,350,905,319,926,295,948,278,972,265,1026,245,1094,222,1157,200,1222,183,1349,161"/>
+<area shape="rect" id="Node000025" href="$isothermal__compressible__navier__stokes__assembler_8h.html" title=" " alt="" coords="1343,351,1548,430"/>
+<area shape="poly" id="edge36_Node000018_Node000025" title=" " alt="" coords="1468,190,1452,352,1447,350,1464,194"/>
+<area shape="rect" id="Node000027" href="$isothermal__compressible__navier__stokes__cls__assembler_8h.html" title=" " alt="" coords="131,478,360,557"/>
+<area shape="poly" id="edge39_Node000018_Node000027" title=" " alt="" coords="1344,153,1088,170,933,185,773,205,619,231,481,264,421,283,369,304,326,328,293,353,272,381,259,413,251,447,248,478,243,477,246,446,253,412,267,378,289,349,323,323,367,300,420,278,480,259,618,226,772,199,932,180,1088,165,1349,151"/>
+<area shape="rect" id="Node000030" href="$navier__stokes__assemblers_8h.html" title=" " alt="" coords="1107,233,1317,295"/>
+<area shape="poly" id="edge44_Node000018_Node000030" title=" " alt="" coords="1387,185,1281,235,1278,230,1392,182"/>
+<area shape="rect" id="Node000036" href="$navier__stokes__cahn__hilliard__assemblers_8h.html" title=" " alt="" coords="1572,351,1777,430"/>
+<area shape="poly" id="edge66_Node000018_Node000036" title=" " alt="" coords="1478,190,1494,248,1507,276,1523,302,1550,328,1583,351,1577,350,1547,332,1519,305,1502,279,1489,249,1475,195"/>
+<area shape="rect" id="Node000038" href="$navier__stokes__cls__assemblers_8h.html" title=" " alt="" coords="640,486,875,548"/>
+<area shape="poly" id="edge67_Node000018_Node000038" title=" " alt="" coords="1344,153,1229,162,1104,176,993,197,949,211,917,227,885,254,857,286,834,321,813,358,784,430,766,488,762,485,779,428,809,356,829,318,853,282,882,250,915,222,947,206,991,192,1103,171,1229,157,1349,151"/>
+<area shape="rect" id="Node000041" href="$navier__stokes__scratch__data_8cc.html" title=" " alt="" coords="1533,225,1715,303"/>
+<area shape="poly" id="edge68_Node000018_Node000041" title=" " alt="" coords="1523,184,1575,224,1570,224,1522,189"/>
+<area shape="poly" id="edge27_Node000019_Node000009" title=" " alt="" coords="2395,553,2381,559,2279,578,2198,583,2118,589,2017,607,1990,615,1988,610,2015,602,2117,583,2198,578,2278,573,2379,554,2390,554"/>
+<area shape="poly" id="edge28_Node000019_Node000017" title=" " alt="" coords="2576,551,2733,613,2728,612,2576,557"/>
+<area shape="rect" id="Node000020" href="$vans__assemblers_8cc.html" title=" " alt="" coords="2513,613,2695,675"/>
+<area shape="poly" id="edge29_Node000019_Node000020" title=" " alt="" coords="2523,557,2577,614,2572,612,2521,562"/>
+<area shape="poly" id="edge31_Node000021_Node000007" title=" " alt="" coords="1038,565,1084,613,1079,612,1037,571"/>
+<area shape="poly" id="edge32_Node000021_Node000009" title=" " alt="" coords="1095,554,1188,571,1267,581,1402,586,1537,588,1616,592,1708,602,1825,624,1820,624,1708,607,1616,598,1537,593,1402,592,1266,586,1187,577,1095,560"/>
+<area shape="rect" id="Node000022" href="$fluid__dynamics__nitsche_8h.html" title=" " alt="" coords="1225,613,1415,675"/>
+<area shape="poly" id="edge33_Node000021_Node000022" title=" " alt="" coords="1095,556,1242,612,1237,613,1095,561"/>
+<area shape="rect" id="Node000024" href="$fluid__dynamics__matrix__based_8cc.html" title=" " alt="" coords="815,605,996,683"/>
+<area shape="poly" id="edge35_Node000021_Node000024" title=" " alt="" coords="957,568,933,606,930,602,953,571"/>
+<area shape="rect" id="Node000023" href="$fluid__dynamics__nitsche_8cc.html" title=" " alt="" coords="1222,740,1418,802"/>
+<area shape="poly" id="edge34_Node000022_Node000023" title=" " alt="" coords="1322,688,1322,741,1318,738,1318,692"/>
+<area shape="poly" id="edge37_Node000025_Node000024" title=" " alt="" coords="1388,439,1350,480,1336,502,1328,522,1318,541,1299,559,1260,580,1225,592,1191,597,1159,598,1091,596,1053,599,1009,607,997,611,996,605,1007,602,1052,593,1091,590,1159,592,1191,592,1223,587,1258,575,1296,555,1314,538,1323,520,1331,499,1346,476,1383,442"/>
+<area shape="rect" id="Node000026" href="$isothermal__compressible__navier__stokes__assembler_8cc.html" title=" " alt="" coords="1360,478,1571,557"/>
+<area shape="poly" id="edge38_Node000025_Node000026" title=" " alt="" coords="1455,443,1461,479,1457,476,1453,448"/>
+<area shape="poly" id="edge40_Node000027_Node000008" title=" " alt="" coords="114,542,65,567,42,585,24,606,12,626,8,645,12,663,23,682,49,701,88,718,137,732,192,743,312,757,423,766,418,768,311,762,191,748,135,737,86,723,46,706,19,685,7,665,3,645,7,624,19,603,38,581,62,563,117,538"/>
+<area shape="poly" id="edge42_Node000027_Node000024" title=" " alt="" coords="374,545,423,554,530,568,614,574,698,581,803,602,817,608,812,608,802,607,697,587,613,579,529,573,422,559,376,550"/>
+<area shape="rect" id="Node000028" href="$fluid__dynamics__block_8cc.html" title=" " alt="" coords="292,613,476,675"/>
+<area shape="poly" id="edge41_Node000027_Node000028" title=" " alt="" coords="300,564,353,612,348,613,299,570"/>
+<area shape="rect" id="Node000029" href="$isothermal__compressible__navier__stokes__cls__assembler_8cc.html" title=" " alt="" coords="33,605,268,683"/>
+<area shape="poly" id="edge43_Node000027_Node000029" title=" " alt="" coords="205,571,182,606,178,603,208,567"/>
+<area shape="poly" id="edge45_Node000030_Node000019" title=" " alt="" coords="1332,278,1615,317,1733,336,1791,349,1811,369,1820,390,1829,410,1848,428,1895,445,1958,456,2030,461,2109,463,2262,465,2328,468,2381,475,2411,486,2406,486,2379,481,2328,473,2262,470,2109,469,2030,467,1957,461,1894,450,1845,432,1825,413,1815,392,1806,372,1788,354,1732,341,1614,322,1332,283"/>
+<area shape="poly" id="edge46_Node000030_Node000025" title=" " alt="" coords="1282,300,1375,351,1370,351,1282,305"/>
+<area shape="poly" id="edge47_Node000030_Node000027" title=" " alt="" coords="1089,268,912,275,705,289,604,300,513,314,436,332,380,354,344,380,312,412,287,447,267,479,262,476,282,444,308,409,340,376,377,349,435,327,512,309,604,294,705,283,912,270,1094,266"/>
+<area shape="poly" id="edge64_Node000030_Node000028" title=" " alt="" coords="1090,283,917,314,717,357,623,383,538,413,470,445,444,462,425,480,405,511,393,546,387,582,385,614,380,611,382,581,387,545,400,508,421,476,441,458,468,440,536,408,621,378,716,352,916,309,1094,281"/>
+<area shape="rect" id="Node000031" href="$navier__stokes__base_8h.html" title=" " alt="" coords="899,360,1080,422"/>
+<area shape="poly" id="edge48_Node000030_Node000031" title=" " alt="" coords="1147,301,1044,362,1042,357,1143,304"/>
+<area shape="poly" id="edge56_Node000030_Node000036" title=" " alt="" coords="1332,290,1561,349,1574,355,1569,355,1559,354,1332,295"/>
+<area shape="poly" id="edge59_Node000030_Node000038" title=" " alt="" coords="1089,279,1042,291,989,307,937,327,888,354,852,384,820,419,775,488,771,484,816,416,848,380,885,349,934,322,987,301,1040,286,1094,277"/>
+<area shape="rect" id="Node000040" href="$navier__stokes__assemblers_8cc.html" title=" " alt="" coords="1104,360,1320,422"/>
+<area shape="poly" id="edge65_Node000030_Node000040" title=" " alt="" coords="1213,308,1214,361,1210,358,1211,313"/>
+<area shape="poly" id="edge51_Node000031_Node000021" title=" " alt="" coords="991,435,992,479,987,476,988,440"/>
+<area shape="rect" id="Node000032" href="$fluid__dynamics__block_8h.html" title=" " alt="" coords="435,486,616,548"/>
+<area shape="poly" id="edge49_Node000031_Node000032" title=" " alt="" coords="881,415,761,445,629,481,605,488,602,484,627,475,760,439,886,412"/>
+<area shape="rect" id="Node000033" href="$fluid__dynamics__matrix__free_8h.html" title=" " alt="" coords="1920,486,2139,548"/>
+<area shape="poly" id="edge52_Node000031_Node000033" title=" " alt="" coords="1077,424,1093,427,1215,448,1319,457,1412,458,1499,455,1586,451,1680,451,1785,458,1909,475,1945,486,1940,486,1908,481,1785,463,1680,456,1587,456,1499,460,1412,463,1319,462,1214,453,1091,433,1077,429"/>
+<area shape="rect" id="Node000035" href="$navier__stokes__base_8cc.html" title=" " alt="" coords="1104,486,1285,548"/>
+<area shape="poly" id="edge55_Node000031_Node000035" title=" " alt="" coords="1052,427,1148,486,1142,486,1052,432"/>
+<area shape="poly" id="edge50_Node000032_Node000028" title=" " alt="" coords="482,557,420,615,416,611,478,560"/>
+<area shape="poly" id="edge53_Node000033_Node000011" title=" " alt="" coords="2072,557,2128,614,2123,612,2070,562"/>
+<area shape="rect" id="Node000034" href="$fluid__dynamics__matrix__free_8cc.html" title=" " alt="" coords="2308,605,2489,683"/>
+<area shape="poly" id="edge54_Node000033_Node000034" title=" " alt="" coords="2139,551,2297,602,2310,609,2305,608,2295,607,2139,556"/>
+<area shape="poly" id="edge57_Node000036_Node000024" title=" " alt="" coords="1651,442,1613,516,1584,559,1561,571,1533,580,1465,592,1387,598,1302,599,1135,598,1064,600,1009,607,997,610,995,605,1008,602,1064,595,1135,593,1302,594,1386,592,1465,587,1532,575,1559,566,1581,555,1609,513,1647,446"/>
+<area shape="rect" id="Node000037" href="$navier__stokes__cahn__hilliard__assemblers_8cc.html" title=" " alt="" coords="2163,478,2368,557"/>
+<area shape="poly" id="edge58_Node000036_Node000037" title=" " alt="" coords="1792,426,1797,427,1895,444,1974,451,2052,458,2151,475,2165,481,2160,481,2150,481,2051,463,1973,456,1895,450,1796,433,1792,432"/>
+<area shape="poly" id="edge60_Node000038_Node000008" title=" " alt="" coords="637,555,579,581,556,594,541,606,523,638,514,674,511,709,512,741,507,738,506,709,509,673,518,636,537,603,553,589,576,576,641,552"/>
+<area shape="poly" id="edge62_Node000038_Node000024" title=" " alt="" coords="805,556,862,604,857,604,804,561"/>
+<area shape="poly" id="edge61_Node000038_Node000028" title=" " alt="" coords="647,555,496,607,472,615,470,610,494,602,652,552"/>
+<area shape="rect" id="Node000039" href="$navier__stokes__cls__assemblers_8cc.html" title=" " alt="" coords="551,613,791,675"/>
+<area shape="poly" id="edge63_Node000038_Node000039" title=" " alt="" coords="730,560,693,615,690,611,726,563"/>
 </map>

@@ -1,24 +1,19 @@
 <map id="/home/runner/work/lethe/lethe/include/dem/periodic_boundaries_manipulator.h" name="/home/runner/work/lethe/lethe/include/dem/periodic_boundaries_manipulator.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="320,5,518,67"/>
-<area shape="rect" id="Node000002" href="$dem_8h.html" title=" " alt="" coords="260,124,447,168"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="394,78,369,125,364,121,391,82"/>
-<area shape="rect" id="Node000003" href="$cfd__dem__coupling_8h.html" title=" " alt="" coords="5,343,187,404"/>
-<area shape="poly" id="edge10_Node000001_Node000003" title=" " alt="" coords="303,74,251,100,197,133,148,175,127,199,110,226,99,255,94,286,94,343,89,342,89,286,94,254,106,223,123,196,144,171,194,129,249,95,307,71"/>
-<area shape="rect" id="Node000005" href="$cfd__dem__coupling__matrix__free_8h.html" title=" " alt="" coords="577,225,815,286"/>
-<area shape="poly" id="edge11_Node000001_Node000005" title=" " alt="" coords="443,78,480,135,511,175,551,201,596,224,590,224,548,206,508,179,475,138,442,83"/>
-<area shape="rect" id="Node000010" href="$periodic__boundaries__manipulator_8cc.html" title=" " alt="" coords="521,115,724,177"/>
-<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="489,72,568,114,563,115,490,77"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="243,170,194,193,170,208,149,226,129,253,115,284,101,343,96,342,110,282,124,251,145,223,167,204,191,188,247,166"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="437,171,602,223,597,225,437,176"/>
-<area shape="rect" id="Node000007" href="$fluid__dynamics__vans_8h.html" title=" " alt="" coords="159,225,340,286"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="320,182,281,226,277,222,324,178"/>
-<area shape="rect" id="Node000009" href="$dem_8cc.html" title=" " alt="" coords="364,233,553,278"/>
-<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="386,177,440,232,435,233,385,182"/>
-<area shape="rect" id="Node000004" href="$cfd__dem__coupling_8cc.html" title=" " alt="" coords="5,461,187,523"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="98,418,99,461,93,460,94,422"/>
-<area shape="rect" id="Node000006" href="$cfd__dem__coupling__matrix__free_8cc.html" title=" " alt="" coords="599,334,793,413"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="698,300,698,335,694,332,694,304"/>
-<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="196,298,137,344,134,340,199,294"/>
-<area shape="rect" id="Node000008" href="$fluid__dynamics__vans_8cc.html" title=" " alt="" coords="211,343,392,404"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="270,298,290,343,285,342,268,303"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="272,5,470,67"/>
+<area shape="rect" id="Node000002" href="$dem_8h.html" title=" " alt="" coords="212,124,399,168"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="346,78,321,125,316,121,343,82"/>
+<area shape="rect" id="Node000003" href="$cfd__dem__coupling_8h.html" title=" " alt="" coords="5,225,187,286"/>
+<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="267,76,234,95,202,117,175,142,151,171,115,225,110,223,147,168,171,139,198,113,232,90,271,72"/>
+<area shape="rect" id="Node000005" href="$cfd__dem__coupling__matrix__free_8h.html" title=" " alt="" coords="424,225,662,286"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="396,78,428,127,463,175,510,224,505,224,459,178,423,130,395,83"/>
+<area shape="rect" id="Node000008" href="$periodic__boundaries__manipulator_8cc.html" title=" " alt="" coords="473,115,676,177"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="442,72,520,114,515,115,441,77"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="248,178,156,226,153,222,251,174"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="367,172,478,223,473,225,367,178"/>
+<area shape="rect" id="Node000007" href="$dem_8cc.html" title=" " alt="" coords="211,233,400,278"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="307,182,308,234,303,231,304,186"/>
+<area shape="rect" id="Node000004" href="$cfd__dem__coupling_8cc.html" title=" " alt="" coords="5,343,187,404"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="98,300,99,343,93,342,94,304"/>
+<area shape="rect" id="Node000006" href="$cfd__dem__coupling__matrix__free_8cc.html" title=" " alt="" coords="446,334,639,413"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="544,300,545,336,541,332,541,304"/>
 </map>
