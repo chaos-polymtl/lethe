@@ -192,12 +192,11 @@ particle_solid_surface_fine_search(
       if (candidate_background_cells.empty())
         continue;
 
-      // previous_particle_triangle_pairs and particle_triangle_pairs are
-      // std::map keyed by triangle. Looking a triangle up in them is slow, so
-      // it is done once per triangle, here, and not for every particle. The
-      // two pointers below keep the result of these lookups: they point to the
-      // <particle id, particle-wall info> map of the triangle in each
-      // container.
+      // previous_particle_triangle_pairs and particle_triangle_pairs are maps
+      // keyed by triangle. A triangle is looked up in them once, here, and not
+      // for every particle. The two pointers below keep the result of these
+      // lookups: they point to the <particle id, particle-wall info> map of the
+      // triangle in each container.
 
       // Pairs of the triangle found by the previous fine search. It is nullptr
       // if the previous fine search found no pair for this triangle: all its
@@ -232,7 +231,6 @@ particle_solid_surface_fine_search(
                particle != particles_in_cell.end();
                ++particle)
             {
-
               // If current_triangle_pairs is still a nullptr, this means that
               // the map associated with this triangle is not created yet. Thus,
               // we create the map.

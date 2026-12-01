@@ -1,0 +1,25 @@
+
+DEAL::All pairs
+DEAL::Triangles: 8, background cells of the triangles: 315, expected: 315
+DEAL::Each expected background cell stored once for its triangle: yes
+DEAL::One pair per triangle, in the order of the active cell indices: yes
+DEAL::Triangle 0, background cells: 5 6 7 12 13 14 15 20 21 22 23 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
+DEAL::Triangle 1, background cells: 7 12 13 14 15 20 21 22 23 28 29 30 31 33 34 35 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
+DEAL::Triangle 2, background cells: 7 12 13 14 15 21 23 28 29 30 31 33 34 35 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
+DEAL::Triangle 3, background cells: 7 12 13 14 15 21 23 28 29 30 31 33 34 35 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
+DEAL::Triangle 4, background cells: 7 14 15 20 21 22 23 28 29 30 31 33 34 35 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
+DEAL::Triangle 5, background cells: 7 14 15 20 21 22 23 28 29 30 31 33 34 35 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
+DEAL::Triangle 6, background cells: 7 14 15 21 23 28 29 30 31 35 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
+DEAL::Triangle 7, background cells: 14 15 21 23 28 29 30 31 35 39 42 43 46 47 49 51 53 55 56 57 58 59 60 61 62 63
+DEAL::Broad search
+DEAL::Triangles: 8, background cells of the triangles: 105, expected: 105
+DEAL::Each expected background cell stored once for its triangle: yes
+DEAL::One pair per triangle, in the order of the active cell indices: yes
+DEAL::Triangle 0, background cells: 6 12 15 21 30 33 36 39 42 45 48 51 54 57 60 63
+DEAL::Triangle 1, background cells: 12 15 21 30 33 39 42 45 48 51 54 57 60 63
+DEAL::Triangle 2, background cells: 12 15 21 30 33 39 42 45 48 51 54 57 60 63
+DEAL::Triangle 3, background cells: 12 15 21 30 33 39 42 45 48 51 54 57 60 63
+DEAL::Triangle 4, background cells: 15 21 30 33 39 42 45 48 51 54 57 60 63
+DEAL::Triangle 5, background cells: 15 21 30 33 39 42 45 48 51 54 57 60 63
+DEAL::Triangle 6, background cells: 15 21 30 39 42 45 48 51 54 57 60 63
+DEAL::Triangle 7, background cells: 15 21 30 39 42 51 57 60 63
