@@ -384,16 +384,16 @@ T-Junction
   subsection mesh
     set type            = lethe
     set grid type       = t_junction
-    set grid arguments  = d_left : d_right : d_side : L_left : L_right : L_side
+    set grid arguments  = d_left : d_right : d_side : L_left : L_right : L_side : L_mix
   end
 
-This two-dimensional mesh is a T-junction: a main channel along :math:`x`, made of a left and a right branch, and a side branch along :math:`+y`. The left and right branches share the axis :math:`y = 0` and the side branch the axis :math:`x = 0`. The junction, centered at the origin, has the width of the side branch along :math:`x`. It is a trapezoid: its left side has the width of the left branch and its right side the width of the right branch, so the walls slope across the junction when these widths differ. The following ``grid arguments`` must be prescribed, all positive:
+This two-dimensional mesh is a T-junction: a main channel along :math:`x`, made of a left and a right branch, and a side branch along :math:`+y`. The left and right branches share the axis :math:`y = 0` and the side branch the axis :math:`x = 0`. The branches attach perpendicularly to the faces of a rectangular mixing zone, centered at the origin. The following ``grid arguments`` must be prescribed, all positive:
 
 * ``d_left``, ``d_right`` and ``d_side`` are the widths of the left, right and side branches;
-* ``L_left`` and ``L_right`` are the lengths of the left and right branches, measured from the junction;
-* ``L_side`` is the length of the side branch, measured from the wall of the wider main branch.
+* ``L_left``, ``L_right`` and ``L_side`` are the lengths of the left, right and side branches, measured from the mixing zone;
+* ``L_mix`` is the length of the sides of the mixing zone. The mixing zone is enlarged to fit the branches wider than ``L_mix``: its size is :math:`\max(L_{mix}, d_{side})` along :math:`x` and :math:`\max(L_{mix}, d_{left}, d_{right})` along :math:`y`.
 
-The cells are quadrilaterals, about as large as the narrowest branch, for any ratio between the widths.
+The walls meet at right angles. The cells are quadrilaterals, about as large as the narrowest branch. When the left and right branches have different widths, the cells of the mixing zone are deformed to connect them. A branch slightly narrower than the face of the mixing zone it attaches to leaves a short wall, along which the cells are thin.
 
 Boundary IDs are assigned as follows:
 

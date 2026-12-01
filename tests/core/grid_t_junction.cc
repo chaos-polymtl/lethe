@@ -6,21 +6,24 @@
  * arguments, the number of active cells, the area of the mesh and the length
  * of each boundary ID are reported.
  *
- * With equal main branches, "1 : 1 : 1 : 3 : 3 : 2", the area is
- * 1 * (3 + 1 + 3) + 1 * 2 = 9, the openings have the lengths 1, 1 and 1, and
- * the walls 2 * 3 + 2 * 3 + 1 + 2 * 2 = 17.
+ * The arguments are d_left : d_right : d_side : L_left : L_right : L_side :
+ * L_mix.
  *
- * With main branches of different widths, "1 : 2 : 0.5 : 3 : 4 : 2.5", the
- * junction is a trapezoid. The area is 1 * 3 + 2 * 4 + 0.5 * (1 + 2) / 2 +
- * 0.5 * (3.5 - (0.5 + 1) / 2) = 13.125, the openings have the lengths 1, 2
- * and 0.5, and the walls 2 * 3 + 2 * 4 + sqrt(0.5^2 + 0.5^2) + 3 + 2.5 =
- * 20.2071.
+ * With all widths equal to the length of the mixing zone,
+ * "1 : 1 : 1 : 3 : 3 : 2 : 1", the area is 1 * (3 + 1 + 3) + 1 * 2 = 9, the
+ * openings have the lengths 1, 1 and 1, and the walls
+ * 2 * 3 + 2 * 3 + 1 + 2 * 2 = 17.
  *
- * With main branches of close widths, "1 : 1.01 : 1 : 3 : 3 : 2", the mesh
- * has as many cells as with equal widths. The area is 1 * 3 + 1.01 * 3 +
- * 1 * (1 + 1.01) / 2 + 1 * (2.505 - (0.5 + 0.505) / 2) = 9.0375, the openings
- * have the lengths 1, 1.01 and 1, and the walls 2 * 3 + 2 * 3 +
- * sqrt(1 + 0.005^2) + 2.005 + 2 = 17.0050.
+ * With a right branch wider than the mixing zone,
+ * "1 : 2 : 0.5 : 3 : 4 : 2.5 : 1", the mixing zone is enlarged to 1 x 2. The
+ * area is 1 * 3 + 2 * 4 + 1 * 2 + 0.5 * 2.5 = 14.25, the openings have the
+ * lengths 1, 2 and 0.5, and the walls 2 * 3 + (2 - 1) + 2 * 4 + 1 + (1 - 0.5)
+ * + 2 * 2.5 = 21.5.
+ *
+ * With all branches narrower than the mixing zone,
+ * "0.5 : 1 : 1 : 3 : 3 : 2 : 1.5", the area is 0.5 * 3 + 1 * 3 + 1.5 * 1.5 +
+ * 1 * 2 = 8.75, the openings have the lengths 0.5, 1 and 1, and the walls
+ * 2 * 3 + (1.5 - 0.5) + 2 * 3 + (1.5 - 1) + 1.5 + (1.5 - 1) + 2 * 2 = 19.5.
  *
  * A negative width is rejected.
  */
@@ -68,14 +71,13 @@ main()
     {
       initlog();
 
-      // Arguments: d_left : d_right : d_side : L_left : L_right : L_side
-      test("1 : 1 : 1 : 3 : 3 : 2");
-      test("1 : 2 : 0.5 : 3 : 4 : 2.5");
-      test("1 : 1.01 : 1 : 3 : 3 : 2");
+      test("1 : 1 : 1 : 3 : 3 : 2 : 1");
+      test("1 : 2 : 0.5 : 3 : 4 : 2.5 : 1");
+      test("0.5 : 1 : 1 : 3 : 3 : 2 : 1.5");
 
       try
         {
-          test("1 : -1 : 1 : 3 : 3 : 2");
+          test("1 : -1 : 1 : 3 : 3 : 2 : 1");
         }
       catch (const std::exception &)
         {

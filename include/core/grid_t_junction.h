@@ -15,15 +15,12 @@ using namespace dealii;
  * left and a right branch, and a side branch along +y.
  *
  * The left and right branches share the axis y = 0 and the side branch the
- * axis x = 0. The junction, centered at the origin, has the width of the side
- * branch along x. It is a trapezoid: its left side has the width of the left
- * branch and its right side the width of the right branch, so that the walls
- * slope across the junction when these widths differ. The cells are
- * quadrilaterals for any positive widths. The lengths of the left and right
- * branches are measured from the junction, and the length of the side branch
- * from the wall of the wider main branch. The boundary IDs are 0 for the left
- * opening, 1 for the right opening, 2 for the side opening and 3 for the
- * walls.
+ * axis x = 0. They attach perpendicularly to the faces of a rectangular
+ * mixing zone, centered at the origin, of the length of the mixing zone
+ * along each axis, enlarged to fit the branches wider than this length. The
+ * walls meet at right angles. The lengths of the branches are measured from
+ * the mixing zone. The boundary IDs are 0 for the left opening, 1 for the
+ * right opening, 2 for the side opening and 3 for the walls.
  *
  * @tparam dim The dimension of the mesh, must be 2.
  * @tparam spacedim The dimension of the space where the mesh is defined, must
@@ -36,9 +33,10 @@ public:
   /**
    * @brief Constructor of the T-junction grid.
    *
-   * @param[in] grid_arguments A string with 6 positive values separated by
-   * colons, `d_left : d_right : d_side : L_left : L_right : L_side`: the
-   * widths of the left, right and side branches, then their lengths.
+   * @param[in] grid_arguments A string with 7 positive values separated by
+   * colons, `d_left : d_right : d_side : L_left : L_right : L_side : L_mix`:
+   * the widths of the left, right and side branches, their lengths, then the
+   * length of the mixing zone.
    */
   GridTJunction(const std::string &grid_arguments);
 
@@ -57,12 +55,15 @@ private:
   double right_width;
   /// Width of the side branch
   double side_width;
-  /// Length of the left branch, from the junction
+  /// Length of the left branch, from the mixing zone
   double left_length;
-  /// Length of the right branch, from the junction
+  /// Length of the right branch, from the mixing zone
   double right_length;
-  /// Length of the side branch, from the junction
+  /// Length of the side branch, from the mixing zone
   double side_length;
+  /// Length of the sides of the mixing zone, before it is enlarged to fit the
+  /// branches
+  double mixing_zone_length;
 };
 
 #endif

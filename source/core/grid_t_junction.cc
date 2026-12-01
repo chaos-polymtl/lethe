@@ -36,6 +36,32 @@ namespace
   }
 
   /**
+   * @brief Compute the coordinates of the vertices that divide a face of the
+   * mixing zone, centered at the origin, where a branch, also centered,
+   * attaches. The face is divided at the walls of the branch, unless the
+   * branch covers the whole face.
+   *
+   * @param[in] face_length Length of the face.
+   * @param[in] branch_width Width of the branch, at most the length of the
+   * face.
+   * @param[in] tolerance Difference below which two lengths are equal.
+   *
+   * @return Coordinates of the vertices, in increasing order.
+   */
+  std::vector<double>
+  compute_face_partition(const double face_length,
+                         const double branch_width,
+                         const double tolerance)
+  {
+    if (face_length - branch_width > tolerance)
+      return {-0.5 * face_length,
+              -0.5 * branch_width,
+              0.5 * branch_width,
+              0.5 * face_length};
+    return {-0.5 * face_length, 0.5 * face_length};
+  }
+
+  /**
    * @brief Append a structured block of quadrilaterals to the vertices and
    * cells of a mesh. The vertices of the block are the bilinear interpolation
    * of its four corners.
@@ -93,26 +119,26 @@ GridTJunction<dim, spacedim>::GridTJunction(const std::string &grid_arguments)
 
   const std::vector<std::string> arguments =
     Utilities::split_string_list(grid_arguments, ':');
-  AssertThrow(arguments.size() == 6,
-              ExcMessage("The t_junction mesh needs 6 grid arguments, "
+  AssertThrow(arguments.size() == 7,
+              ExcMessage("The t_junction mesh needs 7 grid arguments, "
                          "d_left : d_right : d_side : L_left : L_right : "
-                         "L_side, but " +
+                         "L_side : L_mix, but " +
                          std::to_string(arguments.size()) + " were given."));
 
   const std::vector<double> values = Utilities::string_to_double(arguments);
   for (const double value : values)
     AssertThrow(value > 0.,
-                ExcMessage("The widths and lengths of the branches of the "
-                           "t_junction mesh must be positive, but one of them "
-                           "is " +
+                ExcMessage("The widths and lengths of the t_junction mesh "
+                           "must be positive, but one of them is " +
                            std::to_string(value) + "."));
 
-  left_width   = values[0];
-  right_width  = values[1];
-  side_width   = values[2];
-  left_length  = values[3];
-  right_length = values[4];
-  side_length  = values[5];
+  left_width         = values[0];
+  right_width        = values[1];
+  side_width         = values[2];
+  left_length        = values[3];
+  right_length       = values[4];
+  side_length        = values[5];
+  mixing_zone_length = values[6];
 }
 
 template <>
@@ -123,78 +149,104 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
   // are considered equal
   constexpr double relative_tolerance = 1e-10;
 
-  const double main_width     = std::max(left_width, right_width);
   const double smallest_width = std::min({left_width, right_width, side_width});
   const double tolerance      = relative_tolerance * smallest_width;
 
-  const double x_min = -0.5 * side_width - left_length;
-  const double x_max = 0.5 * side_width + right_length;
-  const double y_max = 0.5 * main_width + side_length;
+  // The mixing zone is enlarged to fit the branches wider than its length
+  const double mixing_zone_width = std::max(mixing_zone_length, side_width);
+  const double mixing_zone_height =
+    std::max({mixing_zone_length, left_width, right_width});
 
-  // The junction is a trapezoid: its left side has the width of the left
-  // branch and its right side the width of the right branch
-  const Point<2> junction_lower_left(-0.5 * side_width, -0.5 * left_width);
-  const Point<2> junction_lower_right(0.5 * side_width, -0.5 * right_width);
-  const Point<2> junction_upper_left(-0.5 * side_width, 0.5 * left_width);
-  const Point<2> junction_upper_right(0.5 * side_width, 0.5 * right_width);
+  const double x_min = -0.5 * mixing_zone_width - left_length;
+  const double x_max = 0.5 * mixing_zone_width + right_length;
+  const double y_max = 0.5 * mixing_zone_height + side_length;
 
-  // The cells are about as large as the narrowest branch. The junction has
-  // the number of cells across the main branches and across the side branch,
-  // so that the blocks share their faces.
-  const unsigned int n_cells_across_main =
-    compute_n_cells(0.5 * (left_width + right_width), smallest_width);
-  const unsigned int n_cells_across_side =
-    compute_n_cells(side_width, smallest_width);
+  // The vertical lines of the mixing zone go through the walls of the side
+  // branch. Its horizontal lines join the walls of the left branch to those
+  // of the right branch, and are sloped if these branches have different
+  // widths. A branch that covers its whole face takes the lines of the other.
+  const std::vector<double> x_lines =
+    compute_face_partition(mixing_zone_width, side_width, tolerance);
+  std::vector<double> left_y_lines =
+    compute_face_partition(mixing_zone_height, left_width, tolerance);
+  std::vector<double> right_y_lines =
+    compute_face_partition(mixing_zone_height, right_width, tolerance);
+  if (left_y_lines.size() < right_y_lines.size())
+    left_y_lines = right_y_lines;
+  else if (right_y_lines.size() < left_y_lines.size())
+    right_y_lines = left_y_lines;
+
+  // The cells are about as large as the narrowest branch
+  std::vector<unsigned int> n_cells_per_column;
+  for (unsigned int i_x = 0; i_x + 1 < x_lines.size(); ++i_x)
+    n_cells_per_column.emplace_back(
+      compute_n_cells(x_lines[i_x + 1] - x_lines[i_x], smallest_width));
+  std::vector<unsigned int> n_cells_per_row;
+  for (unsigned int i_y = 0; i_y + 1 < left_y_lines.size(); ++i_y)
+    n_cells_per_row.emplace_back(
+      compute_n_cells(0.5 * (left_y_lines[i_y + 1] - left_y_lines[i_y] +
+                             right_y_lines[i_y + 1] - right_y_lines[i_y]),
+                      smallest_width));
 
   std::vector<Point<2>>    vertices;
   std::vector<CellData<2>> cells;
-  add_block({{Point<2>(x_min, -0.5 * left_width),
-              junction_lower_left,
-              Point<2>(x_min, 0.5 * left_width),
-              junction_upper_left}},
-            compute_n_cells(left_length, smallest_width),
-            n_cells_across_main,
-            vertices,
-            cells);
-  add_block({{junction_lower_left,
-              junction_lower_right,
-              junction_upper_left,
-              junction_upper_right}},
-            n_cells_across_side,
-            n_cells_across_main,
-            vertices,
-            cells);
-  add_block({{junction_lower_right,
-              Point<2>(x_max, -0.5 * right_width),
-              junction_upper_right,
-              Point<2>(x_max, 0.5 * right_width)}},
-            compute_n_cells(right_length, smallest_width),
-            n_cells_across_main,
-            vertices,
-            cells);
-  // Only the first layer of cells of the side branch connects to the sloped
-  // top of the junction, the other layers are rectangular
-  const unsigned int n_cells_along_side =
-    compute_n_cells(side_length, smallest_width);
-  const double first_layer_top =
-    0.5 * main_width + side_length / n_cells_along_side;
-  add_block({{junction_upper_left,
-              junction_upper_right,
-              Point<2>(-0.5 * side_width, first_layer_top),
-              Point<2>(0.5 * side_width, first_layer_top)}},
-            n_cells_across_side,
-            1,
-            vertices,
-            cells);
-  if (n_cells_along_side > 1)
-    add_block({{Point<2>(-0.5 * side_width, first_layer_top),
-                Point<2>(0.5 * side_width, first_layer_top),
-                Point<2>(-0.5 * side_width, y_max),
-                Point<2>(0.5 * side_width, y_max)}},
-              n_cells_across_side,
-              n_cells_along_side - 1,
-              vertices,
-              cells);
+
+  // Mixing zone
+  const auto compute_mixing_zone_point = [&](const unsigned int i_x,
+                                             const unsigned int i_y) {
+    const double fraction =
+      (x_lines[i_x] - x_lines.front()) / mixing_zone_width;
+    return Point<2>(x_lines[i_x],
+                    (1. - fraction) * left_y_lines[i_y] +
+                      fraction * right_y_lines[i_y]);
+  };
+  for (unsigned int i_x = 0; i_x + 1 < x_lines.size(); ++i_x)
+    for (unsigned int i_y = 0; i_y + 1 < left_y_lines.size(); ++i_y)
+      add_block({{compute_mixing_zone_point(i_x, i_y),
+                  compute_mixing_zone_point(i_x + 1, i_y),
+                  compute_mixing_zone_point(i_x, i_y + 1),
+                  compute_mixing_zone_point(i_x + 1, i_y + 1)}},
+                n_cells_per_column[i_x],
+                n_cells_per_row[i_y],
+                vertices,
+                cells);
+
+  // Left and right branches, on the rows of their openings
+  for (unsigned int i_y = 0; i_y + 1 < left_y_lines.size(); ++i_y)
+    {
+      if (std::abs(left_y_lines[i_y] + left_y_lines[i_y + 1]) <
+          left_width - tolerance)
+        add_block({{Point<2>(x_min, left_y_lines[i_y]),
+                    Point<2>(x_lines.front(), left_y_lines[i_y]),
+                    Point<2>(x_min, left_y_lines[i_y + 1]),
+                    Point<2>(x_lines.front(), left_y_lines[i_y + 1])}},
+                  compute_n_cells(left_length, smallest_width),
+                  n_cells_per_row[i_y],
+                  vertices,
+                  cells);
+      if (std::abs(right_y_lines[i_y] + right_y_lines[i_y + 1]) <
+          right_width - tolerance)
+        add_block({{Point<2>(x_lines.back(), right_y_lines[i_y]),
+                    Point<2>(x_max, right_y_lines[i_y]),
+                    Point<2>(x_lines.back(), right_y_lines[i_y + 1]),
+                    Point<2>(x_max, right_y_lines[i_y + 1])}},
+                  compute_n_cells(right_length, smallest_width),
+                  n_cells_per_row[i_y],
+                  vertices,
+                  cells);
+    }
+
+  // Side branch, on the columns of its opening
+  for (unsigned int i_x = 0; i_x + 1 < x_lines.size(); ++i_x)
+    if (std::abs(x_lines[i_x] + x_lines[i_x + 1]) < side_width - tolerance)
+      add_block({{Point<2>(x_lines[i_x], 0.5 * mixing_zone_height),
+                  Point<2>(x_lines[i_x + 1], 0.5 * mixing_zone_height),
+                  Point<2>(x_lines[i_x], y_max),
+                  Point<2>(x_lines[i_x + 1], y_max)}},
+                n_cells_per_column[i_x],
+                compute_n_cells(side_length, smallest_width),
+                vertices,
+                cells);
 
   // Merge the vertices that the blocks share
   SubCellData               subcell_data;
