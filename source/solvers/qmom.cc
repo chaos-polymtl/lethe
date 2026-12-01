@@ -1398,10 +1398,9 @@ QMOM<dim>::advance_scalars_physical_space()
   TimerOutput::Scope t(computing_timer, "Solve scalars transport");
 
   // Each scalar has its own advection-diffusion matrix and preconditioner.
-  // Their source is
-  // the source term of the "QMOM" subsection of the source term subsection:
-  // the exchange of mass with the particles is applied by the phase-space
-  // evolution.
+  // Their source is the source term of the "QMOM" subsection of the source term
+  // subsection: the exchange of mass with the particles is applied by the
+  // phase-space evolution.
   const double rescale_metric = this->get_residual_rescale_metric();
   for (unsigned int i_scalar = 0; i_scalar < this->n_scalars; ++i_scalar)
     this->solve_component_transport(i_scalar, rescale_metric);
