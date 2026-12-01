@@ -52,6 +52,7 @@
 #include <deal.II/base/exceptions.h>
 #include <deal.II/base/index_set.h>
 #include <deal.II/base/quadrature.h>
+#include <deal.II/base/table_handler.h>
 #include <deal.II/base/timer.h>
 #include <deal.II/base/types.h>
 
@@ -153,11 +154,14 @@ public:
   percolate_time_vectors() override;
 
   /**
-   * @brief Postprocess the auxiliary physics results. Post-processing this case implies
-   * the calculation of all derived quantities using the solution vector of the
-   * physics. It does not concern the output of the solution using the
-   * DataOutObject, which is accomplished through the attach_solution_to_output
-   * function
+   * @brief Calculate the L2 error of every component, if an analytical
+   * solution is given, and the statistics of every component, if enabled.
+   *
+   * The errors and statistics are written to files and, if verbose, printed.
+   * The output of the solution itself is done by gather_output_hook().
+   *
+   * @param[in] first_iteration Whether this is the first call, in which case
+   * the errors are not calculated.
    */
   void
   postprocess(bool first_iteration) override;
@@ -471,6 +475,14 @@ private:
   std::vector<double>
   calculate_L2_errors();
 
+  /**
+   * @brief Calculate the minimum, maximum, average and standard deviation of
+   * every component over the domain, add them to the statistics table and,
+   * if the post-processing is verbose, print them.
+   */
+  void
+  calculate_statistics();
+
   /// Number of user-defined scalars
   const unsigned int n_scalars;
 
@@ -564,6 +576,9 @@ private:
   /// Relative L2 errors of the components with respect to the analytical
   /// solution
   ConvergenceTable error_table;
+
+  /// Minimum, maximum, average and standard deviation of the components
+  TableHandler statistics_table;
 };
 
 #endif

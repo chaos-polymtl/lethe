@@ -2830,6 +2830,18 @@ namespace Parameters
                         Patterns::FileName(),
                         "File name output temperature statistics");
 
+      prm.declare_entry("calculate qmom statistics",
+                        Patterns::Tools::Convert<bool>::to_string(
+                          calculate_qmom_statistics),
+                        Patterns::Bool(),
+                        "Enable calculation of the statistics of the scalars "
+                        "and moments of the QMOM physics.");
+
+      prm.declare_entry("qmom statistics name",
+                        qmom_statistics_name,
+                        Patterns::FileName(),
+                        "File name output QMOM statistics");
+
       declare_enum_entry(prm,
                          "monitored fluid with phase change",
                          monitored_fluid_with_phase_change,
@@ -3039,6 +3051,8 @@ namespace Parameters
       geometric_melt_volume_output_name = prm.get("geometric melt volume name");
       melting_temperature               = prm.get_double("melting temperature");
       temperature_output_name     = prm.get("temperature statistics name");
+      calculate_qmom_statistics   = prm.get_bool("calculate qmom statistics");
+      qmom_statistics_name        = prm.get("qmom statistics name");
       calculate_heat_flux         = prm.get_bool("calculate heat flux");
       heat_flux_output_name       = prm.get("heat flux name");
       calculate_barycenter        = prm.get_bool("calculate barycenter");
