@@ -1786,8 +1786,7 @@ private:
    * particle.
    * @param[in] dt DEM time step.
    * @param[in] force_calculation_threshold_distance Minimum overlap at which
-   * the contact force is computed (see
-   * get_force_calculation_threshold_distance()).
+   * the contact force is computed.
    * @param[out] contact_outcome Interaction outcomes.
    */
   template <ContactType contact_type, typename ContactInfoContainer>
