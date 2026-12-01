@@ -19,8 +19,7 @@
  * the QMOM subsection (zero by default). The diffusion is discretized with the
  * symmetric interior penalty (SIPG) method, and the Dirichlet boundary
  * conditions are imposed weakly by the Nitsche method. Each scalar has its own
- * transport matrix, the advection matrix plus the diffusion matrix scaled by
- * its diffusivity, and its own preconditioner.
+ * transport matrix and its own preconditioner.
  *
  * Each time step of the fluid dynamics, from \f$t^n\f$ to \f$t^{n+1}\f$, is
  * split (Lie splitting) into the following steps, run by solve_linear_system()
