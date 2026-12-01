@@ -179,8 +179,8 @@ particle_solid_surface_fine_search(
   // the pairs that are in contact. They are moved out of
   // particle_triangle_pairs, which is then filled again from the candidates of
   // the broad search. A pair found again gets back its contact information.
-  const auto previous_particle_triangle_pairs =
-    std::move(particle_triangle_pairs);
+  // The previous pairs of a triangle are freed once its new pairs are built.
+  auto previous_particle_triangle_pairs = std::move(particle_triangle_pairs);
 
   particle_triangle_pairs.clear();
 
@@ -272,6 +272,14 @@ particle_solid_surface_fine_search(
                                                 Tensor<1, 3>()});
             }
         }
+
+      // The previous pairs of the triangle are no longer needed. Freeing them
+      // now keeps the previous and the new pairs from both being stored in
+      // full. Assigning an empty map releases the memory; clear() keeps it.
+      if (previous_triangle != previous_particle_triangle_pairs.end())
+        previous_triangle->second =
+          ankerl::unordered_dense::map<types::particle_index,
+                                       particle_wall_contact_info<dim>>();
     }
 }
 
