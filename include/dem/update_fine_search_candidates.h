@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_update_fine_search_candidates_h
@@ -16,9 +16,8 @@
  * it is removed from the output of the broad search, as the contact is already
  * being processed. This process is performed for many types of particle-object
  * pairs : local-local particle-particle pairs, local-ghost particle-particle
- * pairs and particle-wall pairs, particle-floating wall pairs and
- * particle-floating mesh contacts pairs. Note : contact_type is important for
- * local or ghost particle-particle contact only
+ * pairs, particle-wall pairs and particle-floating wall pairs. Note :
+ * contact_type is important for local or ghost particle-particle contact only
  *
  * @tparam pairs_structure Adjacent particle-object pairs container type.
  * @tparam candidates_structure Particle-object contact pairs container type.

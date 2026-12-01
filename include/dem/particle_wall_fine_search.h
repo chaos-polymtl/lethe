@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020, 2022, 2024-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020, 2022, 2024-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_particle_wall_fine_search_h
@@ -6,6 +6,8 @@
 
 #include <dem/data_containers.h>
 #include <dem/dem_solver_parameters.h>
+
+#include <deal.II/particles/particle_handler.h>
 
 /**
  * @brief Iterate over the contact candidates from particle-wall broad search
@@ -54,23 +56,37 @@ particle_floating_wall_fine_search(
     &particle_floating_wall_in_contact);
 
 /**
- * @brief Iterate over the contact candidates from particle-floating mesh broad
- * search (particle_floating_mesh_contact_candidates) to add new contact pairs
- * to the particle_floating_mesh_potentially_in_contact container
+ * @brief Find the particle-triangle pairs of a solid surface and store them in
+ * particle_triangle_pairs.
  *
- * @param particle_floating_mesh_contact_candidates The output of particle-floating mesh
- * broad search which shows contact pair candidates
- * @param particle_floating_mesh_potentially_in_contact A map of maps which stores
- * all the particle-floating mesh pairs which are potentially in contact
+ * The candidates of a triangle are the particles of the background cells
+ * given by the broad search. Every candidate becomes a particle-triangle pair.
+ *
+ * A pair found by the previous fine search of the solid surface keeps its
+ * contact information, which holds the history of the contact (tangential
+ * displacement and rolling resistance spring torque). The pairs that are not
+ * found again are removed.
+ *
+ * @tparam dim An integer that denotes the number of spatial dimensions.
+ *
+ * @param[in] triangle_background_cell_candidates The (triangle, [background
+ * cell]) pairs of the solid surface found by the broad search, one per
+ * triangle. The particles of the background cells of a pair are the
+ * candidates of the triangle of the pair.
+ * @param[in] particle_handler Particle handler that gives the particles located
+ * in each background cell.
+ * @param[in,out] particle_triangle_pairs The particle-triangle pairs of the
+ * solid surface and their contact information. The pairs of the previous fine
+ * search are replaced by the pairs found by this one.
  */
 template <int dim>
 void
-particle_floating_mesh_fine_search(
-  const typename DEM::dem_data_structures<
-    dim>::particle_floating_mesh_candidates
-    &particle_floating_mesh_contact_candidates,
+particle_solid_surface_fine_search(
+  const typename DEM::dem_data_structures<dim>::
+    triangle_background_cell_candidates &triangle_background_cell_candidates,
+  const Particles::ParticleHandler<dim> &particle_handler,
   typename DEM::dem_data_structures<
-    dim>::particle_floating_mesh_potentially_in_contact
-    &particle_floating_mesh_potentially_in_contact);
+    dim>::particle_triangle_cell_from_mesh_potentially_in_contact
+    &particle_triangle_pairs);
 
 #endif

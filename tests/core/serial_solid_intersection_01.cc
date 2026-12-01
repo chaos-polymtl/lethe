@@ -62,8 +62,16 @@ test()
 
   // Calculate the intersections between the background triangulation and the
   // floating solid
-  auto cell_and_triangle_intersection =
+  const auto mapped_triangles =
     solid.map_solid_in_background_triangulation(background_cells_search_tree);
+
+  // Store the intersections as (background cell, solid cell) pairs
+  std::vector<std::pair<typename Triangulation<3>::active_cell_iterator,
+                        typename Triangulation<2, 3>::active_cell_iterator>>
+    cell_and_triangle_intersection;
+  for (const auto &[triangle, background_cells] : mapped_triangles)
+    for (const auto &background_cell : background_cells)
+      cell_and_triangle_intersection.emplace_back(background_cell, triangle);
 
   // The R-tree returns the background cells of a triangle in an order that
   // depends on the versions of Boost and of the standard library. Sort the
