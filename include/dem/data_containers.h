@@ -147,12 +147,15 @@ namespace DEM
       typename Triangulation<dim - 1, dim>::active_cell_iterator,
       std::vector<typename Triangulation<dim>::active_cell_iterator>>>;
 
-    // <cell iterator, <particle id, particle-wall info>>
+    // <triangle cell iterator, <particle id, particle-wall info>>
+    // The triangles are iterated in the order in which they were inserted,
+    // which is the order of the candidates of the broad search.
     using particle_triangle_cell_from_mesh_potentially_in_contact =
-      std::map<typename Triangulation<dim - 1, dim>::active_cell_iterator,
-               ankerl::unordered_dense::map<types::particle_index,
-                                            particle_wall_contact_info<dim>>,
-               cut_cell_comparison<dim>>;
+      ankerl::unordered_dense::map<
+        typename Triangulation<dim - 1, dim>::active_cell_iterator,
+        ankerl::unordered_dense::map<types::particle_index,
+                                     particle_wall_contact_info<dim>>,
+        cut_cell_hash<dim>>;
 
     // [[(triangle cell iterator, [background cell iterator])]], one vector of
     // pairs per solid surface
