@@ -64,13 +64,21 @@ ParticleParticleContactForce<dim,
     const double dt,
     ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome)
 {
+  // The threshold distance for the contact force depends only on the contact
+  // model and the effective properties, so it is computed once for all pairs.
+  const double force_calculation_threshold_distance =
+    get_force_calculation_threshold_distance();
+
   // Calculating the contact forces and heat transfer rates for local-local
   // adjacent particles.
   for (auto &&adjacent_particles_list :
        local_adjacent_particles | boost::adaptors::map_values)
     {
       execute_contact_calculation<ContactType::local_particle_particle>(
-        adjacent_particles_list, dt, contact_outcome);
+        adjacent_particles_list,
+        dt,
+        force_calculation_threshold_distance,
+        contact_outcome);
     }
 
   // Calculating the contact forces and heat transfer rates for local-ghost
@@ -79,7 +87,10 @@ ParticleParticleContactForce<dim,
        ghost_adjacent_particles | boost::adaptors::map_values)
     {
       execute_contact_calculation<ContactType::ghost_particle_particle>(
-        adjacent_particles_list, dt, contact_outcome);
+        adjacent_particles_list,
+        dt,
+        force_calculation_threshold_distance,
+        contact_outcome);
     }
 
   // Calculating the contact forces and heat transfer rates for local-local
@@ -89,7 +100,10 @@ ParticleParticleContactForce<dim,
     {
       execute_contact_calculation<
         ContactType::local_periodic_particle_particle>(
-        periodic_adjacent_particles_list, dt, contact_outcome);
+        periodic_adjacent_particles_list,
+        dt,
+        force_calculation_threshold_distance,
+        contact_outcome);
     }
 
   // Calculating the contact forces and heat transfer rates for local-ghost
@@ -99,7 +113,10 @@ ParticleParticleContactForce<dim,
     {
       execute_contact_calculation<
         ContactType::ghost_periodic_particle_particle>(
-        periodic_adjacent_particles_list, dt, contact_outcome);
+        periodic_adjacent_particles_list,
+        dt,
+        force_calculation_threshold_distance,
+        contact_outcome);
     }
 
   // Calculating the contact forces and heat transfer rates for ghost-local
@@ -109,7 +126,10 @@ ParticleParticleContactForce<dim,
     {
       execute_contact_calculation<
         ContactType::ghost_local_periodic_particle_particle>(
-        periodic_adjacent_particles_list, dt, contact_outcome);
+        periodic_adjacent_particles_list,
+        dt,
+        force_calculation_threshold_distance,
+        contact_outcome);
     }
 }
 
