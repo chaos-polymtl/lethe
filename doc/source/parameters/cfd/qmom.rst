@@ -251,7 +251,7 @@ The initial conditions (see :doc:`initial_conditions`), the values of the ``diri
 
 * ``scalars``: values of the scalars.
 
-  * ``Function expression``: expressions of the scalars, as functions of space and time, separated by semicolons. There must be one expression per scalar, in the same order as the ``scalar names``. The default value, a single expression, is therefore only valid for one scalar.
+  * ``Function expression``: expressions of the scalars, as functions of space and time, separated by semicolons. Give either one expression per scalar, in the same order as the ``scalar names``, or a single expression used for all the scalars. The default value, a single ``0``, therefore sets all the scalars to zero.
 
   .. note::
       The function expressions are ignored if ``number of scalars`` is 0.

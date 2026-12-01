@@ -947,8 +947,9 @@ namespace Parameters
    * They are used for the initial conditions, the Dirichlet boundary
    * conditions, the analytical solution and the source terms.
    *
-   * The scalars are given as a list of expressions, one per scalar, in the
-   * "scalars" subsection. The moments are not given one by one: they are the
+   * The scalars are given as a list of
+   * expressions, one per scalar, or as a single expression used for all the
+   * scalars. The moments are not given one by one: they are the
    * moments of a particle size distribution, defined in the "distribution"
    * subsection by its family and by a list of expressions whose first entry is
    * the number density, in particles per m^3, followed by the parameters of
@@ -956,7 +957,7 @@ namespace Parameters
    *
    * The number of scalars is not known when the parameters are declared. The
    * number of components of the scalars function is therefore the number of
-   * expressions given, and the QMOM physics verifies that it matches the
+   * expressions given, and the QMOM physics verifies that it is 1 or the
    * number of scalars once it is known. The scalars function is ignored if
    * the number of scalars is 0.
    *
@@ -965,7 +966,7 @@ namespace Parameters
   template <int dim>
   struct QMOMFunctions
   {
-    /// Scalars, one component per scalar
+    /// Scalars, one component per scalar or a single one for all of them
     std::shared_ptr<Functions::ParsedFunction<dim>> scalars;
 
     /// Family of the particle size distribution

@@ -20,7 +20,8 @@ DeclException3(QMOMScalarExpressionsCountError,
                << " expressions, but the QMOM physics transports " << arg3
                << " scalars (the \"number of scalars\" of the QMOM subsection)."
                << std::endl
-               << "Give one expression per scalar, separated by semicolons.");
+               << "Give either one expression per scalar, separated by "
+               << "semicolons, or a single expression for all the scalars.");
 
 DeclException1(QMOMNegativeNumberDensityError,
                double,
@@ -46,8 +47,9 @@ QMOMFieldFunction<dim>::QMOMFieldFunction(
   , n_moments(n_moments)
 {
   // A function has at least one component: without scalars, the scalars
-  // function is ignored
-  AssertThrow(n_scalars == 0 || functions.scalars->n_components == n_scalars,
+  // function is ignored. A single expression is used for all the scalars.
+  AssertThrow(n_scalars == 0 || functions.scalars->n_components == n_scalars ||
+                functions.scalars->n_components == 1,
               QMOMScalarExpressionsCountError(description,
                                               functions.scalars->n_components,
                                               n_scalars));
@@ -70,7 +72,7 @@ QMOMFieldFunction<dim>::value(const Point<dim>  &p,
   // Components 0 to n_scalars - 1 are the scalars, and component
   // n_scalars + k is the moment M_k
   if (component < n_scalars)
-    return functions.scalars->value(p, component);
+    return compute_scalar(p, component);
 
   return compute_moments(p)[component - n_scalars];
 }
@@ -83,7 +85,7 @@ QMOMFieldFunction<dim>::vector_value(const Point<dim> &p,
   AssertDimension(values.size(), this->n_components);
 
   for (unsigned int i_scalar = 0; i_scalar < n_scalars; ++i_scalar)
-    values[i_scalar] = functions.scalars->value(p, i_scalar);
+    values[i_scalar] = compute_scalar(p, i_scalar);
 
   const std::vector<double> moments = compute_moments(p);
   for (unsigned int i_moment = 0; i_moment < n_moments; ++i_moment)
@@ -98,7 +100,7 @@ QMOMFieldFunction<dim>::scalar_values(const Point<dim> &p,
   AssertDimension(values.size(), n_scalars);
 
   for (unsigned int i_scalar = 0; i_scalar < n_scalars; ++i_scalar)
-    values[i_scalar] = functions.scalars->value(p, i_scalar);
+    values[i_scalar] = compute_scalar(p, i_scalar);
 }
 
 template <int dim>
@@ -119,6 +121,16 @@ QMOMFieldFunction<dim>::set_time(const double new_time)
 {
   Function<dim>::set_time(new_time);
   functions.set_time(new_time);
+}
+
+template <int dim>
+double
+QMOMFieldFunction<dim>::compute_scalar(const Point<dim>  &p,
+                                       const unsigned int i_scalar) const
+{
+  AssertIndexRange(i_scalar, n_scalars);
+  return functions.scalars->value(
+    p, functions.scalars->n_components == 1 ? 0 : i_scalar);
 }
 
 template <int dim>

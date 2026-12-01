@@ -1424,7 +1424,7 @@ Parameters::QMOMFunctions<dim>::declare_parameters(ParameterHandler &prm)
   prm.enter_subsection("scalars");
   {
     // The number of scalars is not known yet: a single expression is declared
-    // by default, which is valid for a single scalar and ignored without
+    // by default, which is used for all the scalars and ignored without
     // scalars
     Functions::ParsedFunction<dim>::declare_parameters(prm);
   }
