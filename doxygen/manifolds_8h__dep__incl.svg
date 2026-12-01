@@ -239,20 +239,20 @@
 </a>
 </g>
 </g>
-<!-- Node151 -->
-<g id="Node000151" class="node">
-<title>Node151</title>
-<g id="a_Node000151"><a xlink:href="manifolds_8cc.html" target="_top" xlink:title=" ">
+<!-- Node147 -->
+<g id="Node000147" class="node">
+<title>Node147</title>
+<g id="a_Node000147"><a xlink:href="manifolds_8cc.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="3664.12,-571.62 3495.88,-571.62 3495.88,-538.12 3664.12,-538.12 3664.12,-571.62"/>
 <text xml:space="preserve" text-anchor="start" x="3503.88" y="-558.12" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="middle" x="3580" y="-545.38" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/source/core/manifolds.cc</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node151 -->
-<g id="edge105_Node000001_Node000151" class="edge">
-<title>Node1&#45;&gt;Node151</title>
-<g id="a_edge105_Node000001_Node000151"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node147 -->
+<g id="edge105_Node000001_Node000147" class="edge">
+<title>Node1&#45;&gt;Node147</title>
+<g id="a_edge105_Node000001_Node000147"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2457.32,-627.5C2690.53,-621.66 3285.18,-604.55 3482,-578 3492.98,-576.52 3504.54,-574.41 3515.72,-572.08"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2457.24,-624 2447.33,-627.75 2457.41,-631 2457.24,-624"/>
 </a>
@@ -1511,11 +1511,11 @@
 <!-- Node93 -->
 <g id="Node000093" class="node">
 <title>Node93</title>
-<g id="a_Node000093"><a xlink:href="auxiliary__physics_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000093"><a xlink:href="cahn__hilliard_8h.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="3046,-413.5 2910,-413.5 2910,-367.25 3046,-367.25 3046,-413.5"/>
 <text xml:space="preserve" text-anchor="start" x="2918" y="-400" font-family="Helvetica,sans-Serif" font-size="10.00">/home/runner/work/lethe</text>
 <text xml:space="preserve" text-anchor="start" x="2918" y="-387.25" font-family="Helvetica,sans-Serif" font-size="10.00">/lethe/include/solvers</text>
-<text xml:space="preserve" text-anchor="middle" x="2978" y="-374.5" font-family="Helvetica,sans-Serif" font-size="10.00">/auxiliary_physics.h</text>
+<text xml:space="preserve" text-anchor="middle" x="2978" y="-374.5" font-family="Helvetica,sans-Serif" font-size="10.00">/cahn_hilliard.h</text>
 </a>
 </g>
 </g>
