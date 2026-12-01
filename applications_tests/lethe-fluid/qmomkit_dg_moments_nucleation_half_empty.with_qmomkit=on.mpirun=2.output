@@ -3,6 +3,11 @@ Running on 2 MPI rank(s)...
    Number of degrees of freedom: 126
    Volume of triangulation:      5.000000e-02
    Number of QMOM degrees of freedom: 80 (4 components of 20)
+QMOM statistics:
+  moment_0: min = 0.000000e+00, max = 1.000000e+17, average = 5.000000e+16, std-dev = 5.000000e+16
+  moment_1: min = 0.000000e+00, max = 1.000000e+09, average = 5.000000e+08, std-dev = 5.000000e+08
+  moment_2: min = 0.000000e+00, max = 1.090000e+01, average = 5.450000e+00, std-dev = 5.450000e+00
+  moment_3: min = 0.000000e+00, max = 1.295029e-07, average = 6.475145e-08, std-dev = 6.475145e-08
 
 *******************************************************************************
 Transient iteration: 1        Time: 0.005    Time step: 0.005    CFL: 0       
@@ -12,6 +17,11 @@ Relative L2 error moment_0: 0.000000e+00
 Relative L2 error moment_1: 3.778953e-15
 Relative L2 error moment_2: 3.719469e-15
 Relative L2 error moment_3: 3.891570e-15
+QMOM statistics:
+  moment_0: min = 5.000000e+16, max = 1.500000e+17, average = 1.000000e+17, std-dev = 5.000000e+16
+  moment_1: min = 5.000000e+08, max = 1.500000e+09, average = 1.000000e+09, std-dev = 5.000000e+08
+  moment_2: min = 5.450000e+00, max = 1.635000e+01, average = 1.090000e+01, std-dev = 5.450000e+00
+  moment_3: min = 6.475145e-08, max = 1.942543e-07, average = 1.295029e-07, std-dev = 6.475145e-08
 
 *******************************************************************************
 Transient iteration: 2        Time: 0.01     Time step: 0.005    CFL: 0       
@@ -21,6 +31,11 @@ Relative L2 error moment_0: 7.155418e-17
 Relative L2 error moment_1: 2.198111e-15
 Relative L2 error moment_2: 1.982598e-15
 Relative L2 error moment_3: 1.884431e-15
+QMOM statistics:
+  moment_0: min = 1.000000e+17, max = 2.000000e+17, average = 1.500000e+17, std-dev = 5.000000e+16
+  moment_1: min = 1.000000e+09, max = 2.000000e+09, average = 1.500000e+09, std-dev = 5.000000e+08
+  moment_2: min = 1.090000e+01, max = 2.180000e+01, average = 1.635000e+01, std-dev = 5.450000e+00
+  moment_3: min = 1.295029e-07, max = 2.590058e-07, average = 1.942543e-07, std-dev = 6.475145e-08
 
 *******************************************************************************
 Transient iteration: 3        Time: 0.015    Time step: 0.005    CFL: 0       
@@ -30,6 +45,11 @@ Relative L2 error moment_0: 0.000000e+00
 Relative L2 error moment_1: 2.132481e-15
 Relative L2 error moment_2: 1.874034e-15
 Relative L2 error moment_3: 1.952955e-15
+QMOM statistics:
+  moment_0: min = 1.500000e+17, max = 2.500000e+17, average = 2.000000e+17, std-dev = 5.000000e+16
+  moment_1: min = 1.500000e+09, max = 2.500000e+09, average = 2.000000e+09, std-dev = 5.000000e+08
+  moment_2: min = 1.635000e+01, max = 2.725000e+01, average = 2.180000e+01, std-dev = 5.450000e+00
+  moment_3: min = 1.942543e-07, max = 3.237572e-07, average = 2.590058e-07, std-dev = 6.475145e-08
 
 *******************************************************************************
 Transient iteration: 4        Time: 0.02     Time step: 0.005    CFL: 0       
@@ -39,6 +59,11 @@ Relative L2 error moment_0: 1.775041e-16
 Relative L2 error moment_1: 1.879637e-15
 Relative L2 error moment_2: 2.110378e-15
 Relative L2 error moment_3: 2.090589e-15
+QMOM statistics:
+  moment_0: min = 2.000000e+17, max = 3.000000e+17, average = 2.500000e+17, std-dev = 5.000000e+16
+  moment_1: min = 2.000000e+09, max = 3.000000e+09, average = 2.500000e+09, std-dev = 5.000000e+08
+  moment_2: min = 2.180000e+01, max = 3.270000e+01, average = 2.725000e+01, std-dev = 5.450000e+00
+  moment_3: min = 2.590058e-07, max = 3.885087e-07, average = 3.237572e-07, std-dev = 6.475145e-08
 
 *******************************************************************************
 Transient iteration: 5        Time: 0.025    Time step: 0.005    CFL: 0       
@@ -48,6 +73,11 @@ Relative L2 error moment_0: 2.975940e-16
 Relative L2 error moment_1: 1.339555e-15
 Relative L2 error moment_2: 1.494592e-15
 Relative L2 error moment_3: 1.360792e-15
+QMOM statistics:
+  moment_0: min = 2.500000e+17, max = 3.500000e+17, average = 3.000000e+17, std-dev = 5.000000e+16
+  moment_1: min = 2.500000e+09, max = 3.500000e+09, average = 3.000000e+09, std-dev = 5.000000e+08
+  moment_2: min = 2.725000e+01, max = 3.815000e+01, average = 3.270000e+01, std-dev = 5.450000e+00
+  moment_3: min = 3.237572e-07, max = 4.532601e-07, average = 3.885087e-07, std-dev = 6.475145e-08
 
 *******************************************************************************
 Transient iteration: 6        Time: 0.03     Time step: 0.005    CFL: 0       
@@ -57,6 +87,11 @@ Relative L2 error moment_0: 3.620387e-16
 Relative L2 error moment_1: 1.931043e-15
 Relative L2 error moment_2: 1.773289e-15
 Relative L2 error moment_3: 1.828167e-15
+QMOM statistics:
+  moment_0: min = 3.000000e+17, max = 4.000000e+17, average = 3.500000e+17, std-dev = 5.000000e+16
+  moment_1: min = 3.000000e+09, max = 4.000000e+09, average = 3.500000e+09, std-dev = 5.000000e+08
+  moment_2: min = 3.270000e+01, max = 4.360000e+01, average = 3.815000e+01, std-dev = 5.450000e+00
+  moment_3: min = 3.885087e-07, max = 5.180116e-07, average = 4.532601e-07, std-dev = 6.475145e-08
 
 *******************************************************************************
 Transient iteration: 7        Time: 0.035    Time step: 0.005    CFL: 0       
@@ -66,6 +101,11 @@ Relative L2 error moment_0: 6.546026e-16
 Relative L2 error moment_1: 1.988166e-15
 Relative L2 error moment_2: 1.967288e-15
 Relative L2 error moment_3: 1.864372e-15
+QMOM statistics:
+  moment_0: min = 3.500000e+17, max = 4.500000e+17, average = 4.000000e+17, std-dev = 5.000000e+16
+  moment_1: min = 3.500000e+09, max = 4.500000e+09, average = 4.000000e+09, std-dev = 5.000000e+08
+  moment_2: min = 3.815000e+01, max = 4.905000e+01, average = 4.360000e+01, std-dev = 5.450000e+00
+  moment_3: min = 4.532601e-07, max = 5.827630e-07, average = 5.180116e-07, std-dev = 6.475145e-08
 
 *******************************************************************************
 Transient iteration: 8        Time: 0.04     Time step: 0.005    CFL: 0       
@@ -75,6 +115,11 @@ Relative L2 error moment_0: 1.999024e-16
 Relative L2 error moment_1: 2.605367e-15
 Relative L2 error moment_2: 2.595544e-15
 Relative L2 error moment_3: 2.803254e-15
+QMOM statistics:
+  moment_0: min = 4.000000e+17, max = 5.000000e+17, average = 4.500000e+17, std-dev = 5.000000e+16
+  moment_1: min = 4.000000e+09, max = 5.000000e+09, average = 4.500000e+09, std-dev = 5.000000e+08
+  moment_2: min = 4.360000e+01, max = 5.450000e+01, average = 4.905000e+01, std-dev = 5.450000e+00
+  moment_3: min = 5.180116e-07, max = 6.475145e-07, average = 5.827630e-07, std-dev = 6.475145e-08
 
 *******************************************************************************
 Transient iteration: 9        Time: 0.045    Time step: 0.005    CFL: 0       
@@ -84,6 +129,11 @@ Relative L2 error moment_0: 2.013814e-16
 Relative L2 error moment_1: 1.342006e-15
 Relative L2 error moment_2: 1.834628e-15
 Relative L2 error moment_3: 1.286294e-15
+QMOM statistics:
+  moment_0: min = 4.500000e+17, max = 5.500000e+17, average = 5.000000e+17, std-dev = 5.000000e+16
+  moment_1: min = 4.500000e+09, max = 5.500000e+09, average = 5.000000e+09, std-dev = 5.000000e+08
+  moment_2: min = 4.905000e+01, max = 5.995000e+01, average = 5.450000e+01, std-dev = 5.450000e+00
+  moment_3: min = 5.827630e-07, max = 7.122659e-07, average = 6.475145e-07, std-dev = 6.475145e-08
 
 *******************************************************************************
 Transient iteration: 10       Time: 0.05     Time step: 0.005    CFL: 0       
@@ -93,6 +143,11 @@ Relative L2 error moment_0: 1.832315e-16
 Relative L2 error moment_1: 1.957500e-15
 Relative L2 error moment_2: 1.644049e-15
 Relative L2 error moment_3: 1.991683e-15
+QMOM statistics:
+  moment_0: min = 5.000000e+17, max = 6.000000e+17, average = 5.500000e+17, std-dev = 5.000000e+16
+  moment_1: min = 5.000000e+09, max = 6.000000e+09, average = 5.500000e+09, std-dev = 5.000000e+08
+  moment_2: min = 5.450000e+01, max = 6.540000e+01, average = 5.995000e+01, std-dev = 5.450000e+00
+  moment_3: min = 6.475145e-07, max = 7.770174e-07, average = 7.122659e-07, std-dev = 6.475145e-08
  time  error_velocity 
 0.0050   0.000000e+00 
 0.0100   0.000000e+00 
