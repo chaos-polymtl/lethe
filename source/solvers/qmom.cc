@@ -1549,9 +1549,12 @@ QMOM<dim>::calculate_statistics()
   if (is_verbose)
     this->pcout << "QMOM statistics:" << std::endl;
 
+  // Number of significant digits of the statistics file
+  constexpr unsigned int table_precision = 12;
+
   statistics_table.add_value("time", simulation_control->get_current_time());
   statistics_table.set_scientific("time", true);
-  statistics_table.set_precision("time", 12);
+  statistics_table.set_precision("time", table_precision);
 
   for (unsigned int component = 0; component < n_components; ++component)
     {
@@ -1574,7 +1577,7 @@ QMOM<dim>::calculate_statistics()
         {
           statistics_table.add_value(column, value);
           statistics_table.set_scientific(column, true);
-          statistics_table.set_precision(column, 12);
+          statistics_table.set_precision(column, table_precision);
         }
     }
 }
