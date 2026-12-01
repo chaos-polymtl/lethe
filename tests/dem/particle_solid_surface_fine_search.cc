@@ -92,7 +92,7 @@ print_pairs(const typename DEM::dem_data_structures<3>::
   for (const auto &[triangle, triangle_pairs] : pairs)
     for (const auto &[particle_id, contact_info] : triangle_pairs)
       paired_particles.push_back(particle_id);
-  std::sort(paired_particles.begin(), paired_particles.end());
+  std::ranges::sort(paired_particles);
   for (const auto particle_id : paired_particles)
     deallog << "Particle " << particle_id << " ("
             << locations[particle_id].second << ") has a pair" << std::endl;
@@ -134,6 +134,7 @@ test_pairs_and_contact_history()
 
   // Background cell of each particle
   std::vector<typename Triangulation<3>::active_cell_iterator> particle_cells;
+  particle_cells.reserve(particle_locations.size());
   for (const auto &[location, description] : particle_locations)
     particle_cells.push_back(
       GridTools::find_active_cell_around_point(background_triangulation,

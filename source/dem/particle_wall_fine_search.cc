@@ -10,6 +10,7 @@
 
 #include <boost/math/special_functions/sign.hpp>
 
+#include <utility>
 #include <vector>
 
 using namespace dealii;
@@ -180,9 +181,8 @@ particle_solid_surface_fine_search(
   // particle_triangle_pairs, which is then filled again from the candidates of
   // the broad search. A pair found again gets back its contact information.
   // The previous pairs of a triangle are freed once its new pairs are built.
-  auto previous_particle_triangle_pairs = std::move(particle_triangle_pairs);
-
-  particle_triangle_pairs.clear();
+  auto previous_particle_triangle_pairs =
+    std::exchange(particle_triangle_pairs, {});
 
   // Loop on the triangles and their candidate background cells
   for (const auto &[triangle_cell, candidate_background_cells] :
