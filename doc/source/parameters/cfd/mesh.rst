@@ -97,6 +97,9 @@ This subsection provides information of the simulation geometry and its mesh. Th
    * - :ref:`Waveguide in a Cylindrical Cavity <pipe-waveguide>`
      - .. image:: images/mesh_pipe_waveguide.png
           :align: center
+   * - :ref:`T-Junction <t-junction>`
+     - .. image:: images/mesh_t_junction.png
+          :align: center
 
 * The ``initial refinement`` number determines the number of refinements the grid will undergo in the simulation before the simulation is run. This allows one to refine a coarse grid automatically. By default, most deal.II grids will be as coarse as possible and need to be refined. This is a desirable behavior for parallel simulations, since for quad/hex meshes, the coarsest level of the grid is shared amongst all cores. Consequently, using a coarse grid with too many cells will lead to a prohibitive memory consumption.
 
@@ -370,3 +373,31 @@ Material IDs are assigned as follows:
 * ``1``: Air in the waveguide (paving stone)
 
 A ``CylindricalManifold`` is attached to the curved lateral surfaces of the cylinder so that mesh refinement preserves the shape of the fluid channel.
+
+.. _t-junction:
+
+T-Junction
+^^^^^^^^^^
+
+.. code-block:: text
+
+  subsection mesh
+    set type            = lethe
+    set grid type       = t_junction
+    set grid arguments  = d_left : d_right : d_side : L_left : L_right : L_side
+  end
+
+This two-dimensional mesh is a T-junction: a main channel along :math:`x`, made of a left and a right branch, and a side branch along :math:`+y`. The left and right branches share the axis :math:`y = 0` and the side branch the axis :math:`x = 0`. The junction, centered at the origin, has the width of the side branch along :math:`x`. It is a trapezoid: its left side has the width of the left branch and its right side the width of the right branch, so the walls slope across the junction when these widths differ. The following ``grid arguments`` must be prescribed, all positive:
+
+* ``d_left``, ``d_right`` and ``d_side`` are the widths of the left, right and side branches;
+* ``L_left`` and ``L_right`` are the lengths of the left and right branches, measured from the junction;
+* ``L_side`` is the length of the side branch, measured from the wall of the wider main branch.
+
+The cells are quadrilaterals, about as large as the narrowest branch, for any ratio between the widths.
+
+Boundary IDs are assigned as follows:
+
+* ``0``: opening of the left branch
+* ``1``: opening of the right branch
+* ``2``: opening of the side branch
+* ``3``: walls

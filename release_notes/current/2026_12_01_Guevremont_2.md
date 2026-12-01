@@ -1,0 +1,5 @@
+## [Master] - 2026/12/01
+
+### Added
+
+- MAJOR This PR adds the `t_junction` grid type of the `lethe` meshes: a 2D T-junction made of a left, a right and a side branch, each with its own width and length, whose openings and walls have their own boundary IDs. [#PR](https://github.com/chaos-polymtl/lethe/pull/PR)

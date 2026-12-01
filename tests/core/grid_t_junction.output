@@ -1,0 +1,24 @@
+
+DEAL::Grid arguments: "1 : 1 : 1 : 3 : 3 : 2"
+DEAL::Number of active cells: 9
+DEAL::Area: 9.00000
+DEAL::Length of boundary 0: 1.00000
+DEAL::Length of boundary 1: 1.00000
+DEAL::Length of boundary 2: 1.00000
+DEAL::Length of boundary 3: 17.0000
+DEAL::Grid arguments: "1 : 2 : 0.5 : 3 : 4 : 2.5"
+DEAL::Number of active cells: 50
+DEAL::Area: 13.1250
+DEAL::Length of boundary 0: 1.00000
+DEAL::Length of boundary 1: 2.00000
+DEAL::Length of boundary 2: 0.500000
+DEAL::Length of boundary 3: 20.2071
+DEAL::Grid arguments: "1 : 1.01 : 1 : 3 : 3 : 2"
+DEAL::Number of active cells: 9
+DEAL::Area: 9.03750
+DEAL::Length of boundary 0: 1.00000
+DEAL::Length of boundary 1: 1.01000
+DEAL::Length of boundary 2: 1.00000
+DEAL::Length of boundary 3: 17.0050
+DEAL::Grid arguments: "1 : -1 : 1 : 3 : 3 : 2"
+DEAL::Negative width rejected
