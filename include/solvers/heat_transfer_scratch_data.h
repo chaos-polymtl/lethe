@@ -4,11 +4,13 @@
 #ifndef lethe_heat_transfer_scratch_data_h
 #define lethe_heat_transfer_scratch_data_h
 
+#include <core/ale.h>
 #include <core/physical_property_model.h>
 #include <core/vector.h>
 
 #include <solvers/cls_filter.h>
 #include <solvers/multiphysics_interface.h>
+#include <solvers/physical_properties_manager.h>
 #include <solvers/physics_scratch_data.h>
 
 #include <deal.II/base/exceptions.h>

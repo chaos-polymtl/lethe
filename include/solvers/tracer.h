@@ -9,7 +9,9 @@
 #include <core/vector.h>
 
 #include <solvers/auxiliary_physics.h>
+#include <solvers/initial_conditions.h>
 #include <solvers/multiphysics_interface.h>
+#include <solvers/simulation_parameters.h>
 #include <solvers/stabilization.h>
 #include <solvers/tracer_assemblers.h>
 #include <solvers/tracer_scratch_data.h>

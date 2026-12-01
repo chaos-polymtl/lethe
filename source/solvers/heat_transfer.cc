@@ -6,6 +6,7 @@
 #include <core/time_integration_utilities.h>
 
 #include <solvers/heat_transfer.h>
+#include <solvers/initial_conditions.h>
 
 #include <deal.II/base/exceptions.h>
 #include <deal.II/base/work_stream.h>

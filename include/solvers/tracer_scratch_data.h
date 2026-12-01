@@ -5,7 +5,6 @@
 #define lethe_tracer_scratch_data_h
 
 #include <core/ale.h>
-#include <core/lethe_grid_tools.h>
 
 #include <solvers/physical_properties_manager.h>
 #include <solvers/physics_scratch_data.h>

@@ -10,6 +10,7 @@
 #include <core/vector.h>
 
 #include <solvers/fluid_dynamics_matrix_based.h>
+#include <solvers/postprocessors.h>
 
 #include <dem/data_containers.h>
 #include <dem/set_particle_particle_contact_force_model.h>

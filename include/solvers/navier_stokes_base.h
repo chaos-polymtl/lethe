@@ -12,18 +12,13 @@
 #include <core/parameters.h>
 #include <core/physics_solver.h>
 #include <core/pvd_handler.h>
-#include <core/sdirk_stage_data.h>
 #include <core/simulation_control.h>
-#include <core/solutions_output.h>
 
 #include <solvers/flow_control.h>
 #include <solvers/multiphysics_interface.h>
 #include <solvers/navier_stokes_assemblers.h>
-#include <solvers/postprocessing_scalar.h>
 #include <solvers/postprocessing_velocities.h>
-#include <solvers/postprocessors.h>
 #include <solvers/simulation_parameters.h>
-#include <solvers/solid_constraints.h>
 
 // Dealii Includes
 #include <deal.II/base/conditional_ostream.h>

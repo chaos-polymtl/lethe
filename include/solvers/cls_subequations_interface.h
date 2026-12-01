@@ -7,6 +7,7 @@
 #include <solvers/cls_subequations.h>
 #include <solvers/multiphysics_interface.h>
 #include <solvers/physics_subequations_solver.h>
+#include <solvers/simulation_parameters.h>
 
 #include <algorithm>
 #include <utility>

@@ -4,7 +4,6 @@
 #ifndef lethe_cls_h
 #define lethe_cls_h
 
-#include <core/bdf.h>
 #include <core/interface_tools.h>
 #include <core/simulation_control.h>
 #include <core/vector.h>
@@ -17,6 +16,7 @@
 #include <solvers/cls_subequations_interface.h>
 #include <solvers/multiphysics_interface.h>
 #include <solvers/signed_distance_transformation.h>
+#include <solvers/simulation_parameters.h>
 
 #include <deal.II/base/convergence_table.h>
 #include <deal.II/base/table_handler.h>

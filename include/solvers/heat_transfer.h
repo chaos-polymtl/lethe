@@ -6,6 +6,7 @@
 
 #include <core/bdf.h>
 #include <core/simulation_control.h>
+#include <core/thermal_conductivity_model.h>
 #include <core/vector.h>
 
 #include <solvers/auxiliary_physics.h>
@@ -14,6 +15,7 @@
 #include <solvers/multiphysics_interface.h>
 #include <solvers/postprocessing_scalar.h>
 #include <solvers/postprocessors.h>
+#include <solvers/simulation_parameters.h>
 
 #include <deal.II/base/convergence_table.h>
 #include <deal.II/base/quadrature_lib.h>

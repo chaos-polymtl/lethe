@@ -1,12 +1,14 @@
 // SPDX-FileCopyrightText: Copyright (c) 2021-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
+#include <core/ale.h>
 #include <core/bdf.h>
 #include <core/time_integration_utilities.h>
 #include <core/utilities.h>
 #include <core/vector.h>
 
 #include <solvers/cls_scratch_data.h>
+#include <solvers/physical_properties_manager.h>
 
 template <int dim>
 CLSScratchData<dim>::CLSScratchData(

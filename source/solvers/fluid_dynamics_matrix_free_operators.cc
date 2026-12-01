@@ -3,6 +3,7 @@
 
 #include <core/bdf.h>
 #include <core/lethe_grid_tools.h>
+#include <core/sdirk_stage_data.h>
 #include <core/time_integration_utilities.h>
 
 #include <solvers/fluid_dynamics_matrix_free_operators.h>

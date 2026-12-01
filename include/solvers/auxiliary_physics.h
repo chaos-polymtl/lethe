@@ -8,8 +8,6 @@
 #include <core/parameters.h>
 #include <core/physics_solver.h>
 
-#include <solvers/simulation_parameters.h>
-
 #include <deal.II/numerics/data_out.h>
 
 /**

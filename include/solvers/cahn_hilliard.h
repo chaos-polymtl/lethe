@@ -25,6 +25,7 @@
 #include <solvers/cahn_hilliard_filter.h>
 #include <solvers/cahn_hilliard_scratch_data.h>
 #include <solvers/multiphysics_interface.h>
+#include <solvers/simulation_parameters.h>
 
 #include <deal.II/base/convergence_table.h>
 #include <deal.II/base/quadrature_lib.h>

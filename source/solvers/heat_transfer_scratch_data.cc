@@ -1,10 +1,12 @@
 // SPDX-FileCopyrightText: Copyright (c) 2021-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
+#include <core/ale.h>
 #include <core/bdf.h>
 #include <core/utilities.h>
 
 #include <solvers/heat_transfer_scratch_data.h>
+#include <solvers/physical_properties_manager.h>
 
 template <int dim>
 HeatTransferScratchData<dim>::HeatTransferScratchData(

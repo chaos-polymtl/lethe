@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: Copyright (c) 2025-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
+#include <core/time_integration_utilities.h>
+
 #include <fem-dem/fluid_dynamics_vans_matrix_free_operators.h>
 
 template <int dim, typename number>

@@ -5,6 +5,7 @@
 #define lethe_cls_phase_gradient_projection_h
 
 #include <solvers/cls_linear_subequations_solver.h>
+#include <solvers/simulation_parameters.h>
 
 #include <deal.II/fe/fe_simplex_p.h>
 

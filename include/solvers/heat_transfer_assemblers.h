@@ -10,7 +10,6 @@
 
 #include <solvers/copy_data.h>
 #include <solvers/heat_transfer_scratch_data.h>
-#include <solvers/multiphysics_interface.h>
 #include <solvers/physics_assemblers.h>
 
 #include <utility>
