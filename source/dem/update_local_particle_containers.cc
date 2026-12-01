@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <dem/dem_action_manager.h>
@@ -175,27 +175,6 @@ update_contact_container_iterators(
             }
         }
 
-      if constexpr (contact_type == ContactType::particle_floating_mesh)
-        {
-          for (auto adjacent_map_iterator = adjacent_pairs_content->begin();
-               adjacent_map_iterator != adjacent_pairs_content->end();
-               ++adjacent_map_iterator)
-            {
-              // Get the particle in contact with the solid of the floating mesh
-              unsigned int particle_id = adjacent_map_iterator->first;
-
-              // Update the particle of the contact
-              adjacent_map_iterator->second.particle =
-                particle_container.at(particle_id);
-
-              // Note : particle_triangle_cell_from_mesh_potentially_in_contact
-              // is stored as <cell iterator, <particle id, particle-wall info>>
-              // and particle_wall_in_contact as is stored as <particle id,
-              // <face id, particle-wall info>>, which restrains to use the same
-              // iterator loop logic
-            }
-        }
-
       if constexpr (contact_type == ContactType::particle_line ||
                     contact_type == ContactType::particle_point)
         {
@@ -369,29 +348,6 @@ update_contact_container_iterators<
   DEM::dem_data_structures<3>::particle_wall_in_contact,
   ContactType::particle_floating_wall>(
   DEM::dem_data_structures<3>::particle_wall_in_contact &pairs_in_contact,
-  const DEM::dem_data_structures<3>::particle_index_iterator_map
-    &particle_container);
-
-// Particle-floating mesh contact container
-template void
-update_contact_container_iterators<
-  2,
-  DEM::dem_data_structures<
-    2>::particle_triangle_cell_from_mesh_potentially_in_contact,
-  ContactType::particle_floating_mesh>(
-  DEM::dem_data_structures<2>::
-    particle_triangle_cell_from_mesh_potentially_in_contact &pairs_in_contact,
-  const DEM::dem_data_structures<2>::particle_index_iterator_map
-    &particle_container);
-
-template void
-update_contact_container_iterators<
-  3,
-  DEM::dem_data_structures<
-    3>::particle_triangle_cell_from_mesh_potentially_in_contact,
-  ContactType::particle_floating_mesh>(
-  DEM::dem_data_structures<3>::
-    particle_triangle_cell_from_mesh_potentially_in_contact &pairs_in_contact,
   const DEM::dem_data_structures<3>::particle_index_iterator_map
     &particle_container);
 

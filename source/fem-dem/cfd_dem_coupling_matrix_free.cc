@@ -1639,7 +1639,6 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::dem_contact_build()
       contact_manager.execute_particle_wall_broad_search(
         this->particle_handler,
         boundary_cell_object,
-        solid_surfaces_mesh_info,
         dem_parameters.floating_walls,
         this->simulation_control->get_current_time(),
         sparse_contacts_object);

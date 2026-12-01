@@ -50,6 +50,26 @@ DEMContactManager<dim, PropertiesIndex>::execute_cell_neighbors_search(
 
 template <int dim, typename PropertiesIndex>
 void
+DEMContactManager<dim, PropertiesIndex>::
+  update_solid_surfaces_triangle_background_cell_pairs(
+    const typename dem_data_structures<dim>::solid_surfaces_mesh_information
+      &solid_surfaces_mesh_info)
+{
+  // One vector of pairs per solid surface
+  solid_surfaces_triangle_background_cell_pairs.resize(
+    solid_surfaces_mesh_info.size());
+
+  for (unsigned int solid_index = 0;
+       solid_index < solid_surfaces_mesh_info.size();
+       ++solid_index)
+    find_triangle_background_cell_pairs<dim>(
+      solid_surfaces_mesh_info[solid_index],
+      total_neighbor_list,
+      solid_surfaces_triangle_background_cell_pairs[solid_index]);
+}
+
+template <int dim, typename PropertiesIndex>
+void
 DEMContactManager<dim, PropertiesIndex>::update_contacts()
 {
   // Update particle-particle contacts in local_adjacent_particles of fine
@@ -124,24 +144,6 @@ DEMContactManager<dim, PropertiesIndex>::update_contacts()
     typename dem_data_structures<dim>::particle_floating_wall_candidates,
     ContactType::particle_floating_wall>(particle_floating_wall_in_contact,
                                          particle_floating_wall_candidates);
-
-  // Update particle-floating mesh contacts in
-  // particle_floating_mesh_potentially_in_contact of fine search step with
-  // particle_floating_mesh_contact_candidates
-  for (unsigned int solid_counter = 0;
-       solid_counter < particle_floating_mesh_potentially_in_contact.size();
-       ++solid_counter)
-    {
-      update_fine_search_candidates<
-        dim,
-        typename dem_data_structures<
-          dim>::particle_triangle_cell_from_mesh_potentially_in_contact,
-        typename dem_data_structures<
-          dim>::particle_floating_wall_from_mesh_candidates,
-        ContactType::particle_floating_mesh>(
-        particle_floating_mesh_potentially_in_contact[solid_counter],
-        particle_floating_mesh_candidates[solid_counter]);
-    }
 }
 
 template <int dim, typename PropertiesIndex>
@@ -206,21 +208,6 @@ DEMContactManager<dim, PropertiesIndex>::update_local_particles_in_cells(
     typename dem_data_structures<dim>::particle_wall_in_contact,
     ContactType::particle_floating_wall>(particle_floating_wall_in_contact,
                                          particle_container);
-
-  // Update contact containers for particle-floating mesh pairs in contact for
-  // every solid objects of mesh
-  for (unsigned int solid_counter = 0;
-       solid_counter < particle_floating_mesh_potentially_in_contact.size();
-       ++solid_counter)
-    {
-      update_contact_container_iterators<
-        dim,
-        typename dem_data_structures<
-          dim>::particle_triangle_cell_from_mesh_potentially_in_contact,
-        ContactType::particle_floating_mesh>(
-        particle_floating_mesh_potentially_in_contact[solid_counter],
-        particle_container);
-    }
 
   // Update contact containers for particle-line pairs in contact
   update_contact_container_iterators<
@@ -293,10 +280,8 @@ DEMContactManager<dim, PropertiesIndex>::execute_particle_particle_broad_search(
 template <int dim, typename PropertiesIndex>
 void
 DEMContactManager<dim, PropertiesIndex>::execute_particle_wall_broad_search(
-  const Particles::ParticleHandler<dim> &particle_handler,
-  BoundaryCellsInformation<dim>         &boundary_cell_object,
-  const typename dem_data_structures<dim>::solid_surfaces_mesh_information
-                                                     &solid_surfaces_mesh_info,
+  const Particles::ParticleHandler<dim>              &particle_handler,
+  BoundaryCellsInformation<dim>                      &boundary_cell_object,
   const Parameters::Lagrangian::FloatingWalls<dim>   &floating_walls,
   const double                                        simulation_time,
   const AdaptiveSparseContacts<dim, PropertiesIndex> &sparse_contacts_object)
@@ -322,14 +307,13 @@ DEMContactManager<dim, PropertiesIndex>::execute_particle_wall_broad_search(
             particle_floating_wall_candidates);
         }
 
-      // Particle-floating mesh broad search
+      // Particle to solid surfaces broad search
       if (action_manager->check_solid_objects_enabled())
         {
           particle_solid_surfaces_contact_search<dim>(
-            solid_surfaces_mesh_info,
+            solid_surfaces_triangle_background_cell_pairs,
             particle_handler,
-            particle_floating_mesh_candidates,
-            total_neighbor_list);
+            solid_surfaces_triangle_background_cell_candidates);
         }
 
       find_particle_point_contact_pairs<dim>(
@@ -366,14 +350,13 @@ DEMContactManager<dim, PropertiesIndex>::execute_particle_wall_broad_search(
             sparse_contacts_object);
         }
 
-      // Particle-floating mesh broad search
+      // Particle solid surface broad search
       if (action_manager->check_solid_objects_enabled())
         {
           particle_solid_surfaces_contact_search<dim>(
-            solid_surfaces_mesh_info,
+            solid_surfaces_triangle_background_cell_pairs,
             particle_handler,
-            particle_floating_mesh_candidates,
-            total_neighbor_list,
+            solid_surfaces_triangle_background_cell_candidates,
             sparse_contacts_object);
         }
 
@@ -392,6 +375,24 @@ DEMContactManager<dim, PropertiesIndex>::execute_particle_wall_broad_search(
             sparse_contacts_object);
         }
     }
+}
+
+template <int dim, typename PropertiesIndex>
+void
+DEMContactManager<dim, PropertiesIndex>::
+  execute_particle_solid_surface_fine_search(
+    const Particles::ParticleHandler<dim> &particle_handler,
+    const unsigned int                     solid_index)
+{
+  // One container of particle-triangle pairs per solid surface, which the
+  // particle-solid surface force calculation loops over
+  particle_solid_surface_potentially_in_contact.resize(
+    solid_surfaces_triangle_background_cell_candidates.size());
+
+  particle_solid_surface_fine_search<dim>(
+    solid_surfaces_triangle_background_cell_candidates[solid_index],
+    particle_handler,
+    particle_solid_surface_potentially_in_contact[solid_index]);
 }
 
 template <int dim, typename PropertiesIndex>
@@ -470,14 +471,6 @@ DEMContactManager<dim, PropertiesIndex>::execute_particle_wall_fine_search(
         floating_walls,
         simulation_time,
         particle_floating_wall_in_contact);
-    }
-
-  // Particle - floating mesh fine search
-  if (DEMActionManager::get_action_manager()->check_solid_objects_enabled())
-    {
-      particle_floating_mesh_fine_search<dim>(
-        particle_floating_mesh_candidates,
-        particle_floating_mesh_potentially_in_contact);
     }
 
   particle_point_fine_search<dim, PropertiesIndex>(particle_point_candidates,
