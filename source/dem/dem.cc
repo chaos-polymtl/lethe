@@ -718,6 +718,11 @@ DEMSolver<dim, PropertiesIndex>::execute_contact_detection_and_search()
               background_cells_search_tree);
         }
 
+      // Find the (triangle, [background cell]) pairs of each solid surface,
+      // which the broad searches use until the next mapping
+      contact_manager.update_solid_surfaces_triangle_background_cell_pairs(
+        solid_surfaces_mesh_info);
+
       for (unsigned int i_solid = 0; i_solid < solid_volumes.size(); ++i_solid)
         {
           solid_volumes_mesh_info[i_solid] =
@@ -751,7 +756,6 @@ DEMSolver<dim, PropertiesIndex>::execute_contact_detection_and_search()
       contact_manager.execute_particle_wall_broad_search(
         particle_handler,
         boundary_cell_object,
-        solid_surfaces_mesh_info,
         parameters.floating_walls,
         simulation_control->get_current_time(),
         sparse_contacts_object);
@@ -776,6 +780,13 @@ DEMSolver<dim, PropertiesIndex>::execute_contact_detection_and_search()
         parameters.floating_walls,
         simulation_control->get_current_time(),
         neighborhood_threshold_squared);
+
+      // Execute the fine search of the particle-triangle pairs of the solid
+      // surfaces with the new candidates of the broad search
+      for (unsigned int solid_index = 0; solid_index < solid_surfaces.size();
+           ++solid_index)
+        contact_manager.execute_particle_solid_surface_fine_search(
+          particle_handler, solid_index);
 
       // Updating number of contact builds
       contact_build_number++;

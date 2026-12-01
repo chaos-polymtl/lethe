@@ -149,14 +149,15 @@ public:
    * @param[in] background_cells_search_tree R-tree of the locally owned cells
    * of the background triangulation, built on its current state.
    *
-   * @return The (background cell, solid cell) pairs, grouped by solid cell
-   * (triangle) in the order of the active solid cells. The pairs of a solid
-   * cell are in the order in which the R-tree of
-   * @p background_cells_search_tree returns their background cell.
+   * @return One (solid cell, [background cell]) entry for each solid cell
+   * (triangle) mapped to at least one background cell, in the order of the
+   * active solid cells. The background cells of a solid cell are each stored
+   * once, in the order in which the R-tree of @p background_cells_search_tree
+   * returns them.
    */
-  std::vector<
-    std::pair<typename Triangulation<spacedim>::active_cell_iterator,
-              typename Triangulation<dim, spacedim>::active_cell_iterator>>
+  std::vector<std::pair<
+    typename Triangulation<dim, spacedim>::active_cell_iterator,
+    std::vector<typename Triangulation<spacedim>::active_cell_iterator>>>
   map_solid_in_background_triangulation(
     const BackgroundCellsSearchTree<spacedim> &background_cells_search_tree);
 
