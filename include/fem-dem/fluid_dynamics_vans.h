@@ -4,12 +4,8 @@
 #ifndef lethe_fluid_dynamics_vans_h
 #define lethe_fluid_dynamics_vans_h
 
-#include <core/parameters.h>
-
 #include <solvers/fluid_dynamics_matrix_based.h>
-#include <solvers/postprocessing_cfd.h>
 
-#include <dem/dem.h>
 #include <fem-dem/cfd_dem_simulation_parameters.h>
 #include <fem-dem/particle_projector.h>
 #include <fem-dem/vans_assemblers.h>

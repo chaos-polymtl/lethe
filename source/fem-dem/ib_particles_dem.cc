@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2022-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
+#include <core/lethe_grid_tools.h>
 #include <core/parameters_lagrangian.h>
 
 #include <fem-dem/ib_particles_dem.h>

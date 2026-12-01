@@ -11,7 +11,6 @@
 
 #include <solvers/navier_stokes_scratch_data.h>
 #include <solvers/physics_subequations_solver.h>
-#include <solvers/simulation_parameters.h>
 
 #include <deal.II/base/index_set.h>
 #include <deal.II/base/utilities.h>
