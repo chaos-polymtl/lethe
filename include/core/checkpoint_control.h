@@ -51,7 +51,7 @@ public:
    * @param simulation_control Simulation control of the simulation.
    * @param is_last_time_step Whether the current time step is the last one.
    * @param mpi_communicator MPI communicator of the simulation.
-   * 
+   *
    * @return Whether a checkpoint is written at this time step.
    */
   bool
