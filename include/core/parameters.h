@@ -2266,8 +2266,6 @@ namespace Parameters
     std::string  filename   = "restart";
     bool         restart    = false;
     bool         checkpoint = false;
-    unsigned int frequency  = 1;
-
     /// Quantity that sets when the checkpoints are written
     enum class CheckpointControlType : std::uint8_t
     {
@@ -2275,6 +2273,9 @@ namespace Parameters
       time,
       wall_time
     } checkpoint_control = CheckpointControlType::iteration;
+    
+    /// Number of iterations between checkpoints (for iteration checkpoint control)
+    unsigned int frequency  = 1;
 
     /// Simulated time between checkpoints (for time checkpoint control)
     double time_frequency = 1.;
