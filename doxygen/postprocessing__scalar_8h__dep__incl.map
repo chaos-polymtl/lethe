@@ -1,13 +1,11 @@
 <map id="/home/runner/work/lethe/lethe/include/solvers/postprocessing_scalar.h" name="/home/runner/work/lethe/lethe/include/solvers/postprocessing_scalar.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="331,5,512,67"/>
-<area shape="rect" id="Node000002" href="$heat__transfer_8h.html" title=" " alt="" coords="227,115,408,177"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="384,77,348,117,345,112,380,80"/>
-<area shape="rect" id="Node000006" href="$postprocessing__scalar_8cc.html" title=" " alt="" coords="432,115,618,177"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="461,76,499,115,494,114,460,81"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="215,5,396,67"/>
+<area shape="rect" id="Node000002" href="$heat__transfer_8h.html" title=" " alt="" coords="111,115,292,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="268,76,232,116,229,113,264,80"/>
+<area shape="rect" id="Node000005" href="$postprocessing__scalar_8cc.html" title=" " alt="" coords="316,115,502,177"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="345,75,383,115,377,114,344,81"/>
 <area shape="rect" id="Node000003" href="$heat__transfer_8cc.html" title=" " alt="" coords="5,225,187,286"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="244,183,159,227,157,222,239,185"/>
-<area shape="rect" id="Node000004" href="$heat__transfer__assemblers_8cc.html" title=" " alt="" coords="211,225,424,286"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="319,190,320,226,315,223,316,194"/>
-<area shape="rect" id="Node000005" href="$multiphysics__interface_8cc.html" title=" " alt="" coords="447,225,638,286"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="395,181,482,224,477,224,394,186"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="164,186,127,226,124,222,159,189"/>
+<area shape="rect" id="Node000004" href="$multiphysics__interface_8cc.html" title=" " alt="" coords="211,225,402,286"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="242,185,280,224,274,224,240,190"/>
 </map>
