@@ -216,6 +216,7 @@ protected:
   void
   insert_particles();
 
+
   /**
    * @brief Calculate and add fluid-particle interaction forces.
    *
