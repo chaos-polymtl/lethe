@@ -162,16 +162,6 @@ namespace DEM
     using solid_surfaces_triangle_background_cell_candidates =
       std::vector<triangle_background_cell_candidates>;
 
-    // [cell iterator]
-    using solid_surface_triangle_cell_vector =
-      std::vector<typename Triangulation<dim - 1, dim>::active_cell_iterator>;
-
-    // <cell iterator, [cell iterator]>
-    using triangulation_cell_map =
-      std::map<typename Triangulation<dim - 1, dim>::active_cell_iterator,
-               solid_surface_triangle_cell_vector,
-               cut_cell_comparison<dim>>;
-
     // [<cell iterator, <particle id, particle-wall info>>]
     using particle_floating_mesh_potentially_in_contact =
       std::vector<particle_triangle_cell_from_mesh_potentially_in_contact>;
