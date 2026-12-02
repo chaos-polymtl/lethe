@@ -67,7 +67,6 @@ VANSAssemblerCoreModelB<dim>::assemble_matrix(
       const Tensor<1, dim> velocity_laplacian =
         scratch_data.velocity_laplacians[q];
 
-
       const Tensor<1, dim> pressure_gradient =
         scratch_data.pressure_gradients[q];
 
@@ -766,10 +765,8 @@ VANSAssemblerCoreModelA<dim>::assemble_rhs(
                   void_fraction_gradients * phi_u_i) -
               // Transposed viscous term: ν(∇v,ε∇u^T) + ν(v,∇u^T·∇ε). This
               // used to be written with (∇·u)(∇·v) and (∇·u)(∇ε·v), which is
-              // only the same thing up to boundary terms. The Jacobian in
-              // assemble_matrix (and the matrix-free operator) uses the ∇u^T
-              // form, so the two did not match and Newton was converging
-              // linearly instead of quadratically. Now everything uses ∇u^T.
+              // only the same thing up to boundary terms. Now everything uses
+              // ∇u^T and Newton converges quadratically instead of linearly.
               (void_fraction * kinematic_viscosity *
                  scalar_product(transpose(velocity_gradient), grad_phi_u_i) +
                kinematic_viscosity * transpose(velocity_gradient) *

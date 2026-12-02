@@ -217,36 +217,6 @@ protected:
   insert_particles();
 
   /**
-   * @brief Connect the signal for lost particles to the particle handler.
-   *
-   * Connects the signal emitted when particles are lost, which is used to
-   * reinsert particles when crossing the mortar interface.
-   */
-  void
-  connect_lost_particles_signal();
-
-  /**
-   * @brief
-   *
-   *
-   */
-  void
-  track_lost_particles(
-    const typename Particles::ParticleIterator<dim> &particle,
-    const typename parallel::distributed::Triangulation<dim, dim>::
-      active_cell_iterator &cell);
-
-  /**
-   * @brief Check if particles need to be inserted and perform insertion.
-   *
-   * Determines if new particles should be inserted into the simulation
-   * domain based on the insertion parameters and executes particle
-   * insertion using the configured insertion method.
-   */
-  void
-  reinsert_particles_mortar();
-
-  /**
    * @brief Calculate and add fluid-particle interaction forces.
    *
    * Computes the hydrodynamic forces acting on particles due to fluid motion
@@ -478,10 +448,6 @@ protected:
 
   /// Information about boundary cells for contact detection
   BoundaryCellsInformation<dim> boundary_cell_object;
-
-  // Vector to store lost particle data for reinsertion
-  std::vector<typename dem_data_structures<dim>::lost_particle_data>
-    lost_particles_data;
 
   /// Mesh information for solid surfaces in contact with particles
   typename dem_data_structures<dim>::solid_surfaces_mesh_information

@@ -16,7 +16,6 @@
 
 #include <deal.II/matrix_free/fe_point_evaluation.h>
 
-
 using namespace dealii;
 
 /**
