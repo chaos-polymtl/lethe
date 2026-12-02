@@ -7,7 +7,7 @@
  * fraction and Trilinos vectors.
  *
  * The void fraction only depends on time and the velocity is affine in space.
- * The time step varies and the averaging starts after the first time steps.
+ * The time step varies and the averaging starts after a few time steps.
  * The test checks that:
  *   1. the averages match a two-pass reference computed from their
  *      definition, after the first averaged time step, where the covariances

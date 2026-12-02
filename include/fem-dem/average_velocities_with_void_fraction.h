@@ -193,8 +193,8 @@ public:
   zero_average_after_restart() override;
 
   /**
-   * @brief Give the time averages of the void fraction velocities with ghost
-   * values.
+   * @brief Give the time averages of the void fraction times the velocity,
+   * and the time-averaged void fraction, with ghost values.
    *
    * @return Vector with \f$(\langle \varepsilon u \rangle, \langle \varepsilon
    * v \rangle, \langle \varepsilon w \rangle, \langle \varepsilon

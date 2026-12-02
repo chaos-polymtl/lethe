@@ -519,7 +519,7 @@ AverageVelocities<dim, VectorType, DofsType>::sanitize_after_restart(
 {
   // read() gives the ghosted sums to the deserialization for deal.II vectors
   // and the locally owned sums for Trilinos vectors. In both cases, the ghosted
-  // sums end with up-to-date ghost values.
+  // sums end with up-to-date ghost values after this function call.
   if constexpr (std::is_same_v<VectorType,
                                LinearAlgebra::distributed::Vector<double>>)
     {

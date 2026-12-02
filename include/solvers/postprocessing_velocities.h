@@ -204,7 +204,7 @@ public:
    *
    * SolutionTransfer::deserialize() writes into the returned vectors, which
    * therefore depend on the vector type: a deal.II vector must hold the
-   * locally relevant degrees of freedom as ghost entries, whereas a Trilinos
+   * locally relevant degrees of freedom including ghost entries, whereas a Trilinos
    * vector with ghost entries is read-only. The ghosted sums are returned for
    * deal.II vectors and the locally owned sums for Trilinos vectors, as in
    * post_mesh_adaptation().
