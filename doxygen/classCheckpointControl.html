@@ -102,7 +102,7 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a6b78eade0a36101d110e316168456979" id="r_a6b78eade0a36101d110e316168456979"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b78eade0a36101d110e316168456979">CheckpointControl</a> (const <a class="el" href="structParameters_1_1Restart.html">Parameters::Restart</a> &amp;param)</td></tr>
-<tr class="memitem:a18337b4f494869da1ee89a1a39d97b04" id="r_a18337b4f494869da1ee89a1a39d97b04"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18337b4f494869da1ee89a1a39d97b04">is_checkpoint_time_step</a> (const unsigned int time_step_number, const bool is_last_time_step)</td></tr>
+<tr class="memitem:a56d59fe5a9409a8f9965d862701ce7c6" id="r_a56d59fe5a9409a8f9965d862701ce7c6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56d59fe5a9409a8f9965d862701ce7c6">is_checkpoint_time_step</a> (<a class="el" href="classSimulationControl.html">SimulationControl</a> &amp;simulation_control, const bool is_last_time_step, const MPI_Comm &amp;mpi_communicator)</td></tr>
 <tr class="memitem:a7e90981c65604fe9e68bf968cea83d49" id="r_a7e90981c65604fe9e68bf968cea83d49"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e90981c65604fe9e68bf968cea83d49">get_next_checkpoint_id</a> () const</td></tr>
 <tr class="memitem:ad1f255e7c8999c96b8b0b7653f8754dc" id="r_ad1f255e7c8999c96b8b0b7653f8754dc"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1f255e7c8999c96b8b0b7653f8754dc">get_filename</a> () const</td></tr>
 <tr class="memitem:a9445fbfe26030ee038adcfcbe8415ccf" id="r_a9445fbfe26030ee038adcfcbe8415ccf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9445fbfe26030ee038adcfcbe8415ccf">write</a> (const std::string &amp;prefix, const MPI_Comm &amp;mpi_communicator) const</td></tr>
@@ -125,10 +125,14 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a498f5c51ec59f237a88ff62f05ab83d2" id="r_a498f5c51ec59f237a88ff62f05ab83d2"><td class="memItemLeft" align="right" valign="top">const unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a498f5c51ec59f237a88ff62f05ab83d2">checkpointing_frequency</a></td></tr>
 <tr class="memitem:aa7c92ab5298a0ddead0ec82c22cb4ae7" id="r_aa7c92ab5298a0ddead0ec82c22cb4ae7"><td class="memItemLeft" align="right" valign="top">const bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7c92ab5298a0ddead0ec82c22cb4ae7">restart</a></td></tr>
 <tr class="memitem:ad5d252be0881a2aced3ccfc4f9eb3a5f" id="r_ad5d252be0881a2aced3ccfc4f9eb3a5f"><td class="memItemLeft" align="right" valign="top">const std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad5d252be0881a2aced3ccfc4f9eb3a5f">filename</a></td></tr>
+<tr class="memitem:a9015fddd8c948da537b4c64992f482c9" id="r_a9015fddd8c948da537b4c64992f482c9"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structParameters_1_1Restart.html#a9278f6e4ef7d632c1f6c5a61a7e9fc7b">Parameters::Restart::CheckpointControlType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9015fddd8c948da537b4c64992f482c9">checkpoint_control</a></td></tr>
+<tr class="memitem:adb992cd9989d842d946e420653cf7edc" id="r_adb992cd9989d842d946e420653cf7edc"><td class="memItemLeft" align="right" valign="top">const double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb992cd9989d842d946e420653cf7edc">time_frequency</a></td></tr>
+<tr class="memitem:a2a217f1e9541a47bf079de3508a1cdd6" id="r_a2a217f1e9541a47bf079de3508a1cdd6"><td class="memItemLeft" align="right" valign="top">const unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a217f1e9541a47bf079de3508a1cdd6">wall_time_frequency</a></td></tr>
+<tr class="memitem:aa0e8c8c998a839acb5429256b7ff38bd" id="r_aa0e8c8c998a839acb5429256b7ff38bd"><td class="memItemLeft" align="right" valign="top">Timer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0e8c8c998a839acb5429256b7ff38bd">wall_time_timer</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00016">16</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00018">18</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a6b78eade0a36101d110e316168456979" name="a6b78eade0a36101d110e316168456979"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6b78eade0a36101d110e316168456979">&#9670;&#160;</a></span>CheckpointControl()</h2>
@@ -161,9 +165,9 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00026">26</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00028">28</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
 
-<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00141">checkpointing_frequency</a>, <a class="el" href="checkpoint__control_8h_source.html#l00143">filename</a>, <a class="el" href="checkpoint__control_8h_source.html#l00139">max_checkpoint_id</a>, <a class="el" href="checkpoint__control_8h_source.html#l00140">next_checkpoint_id</a>, and <a class="el" href="checkpoint__control_8h_source.html#l00142">restart</a>.</p>
+<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00154">checkpoint_control</a>, <a class="el" href="checkpoint__control_8h_source.html#l00150">checkpointing_frequency</a>, <a class="el" href="checkpoint__control_8h_source.html#l00152">filename</a>, <a class="el" href="checkpoint__control_8h_source.html#l00148">max_checkpoint_id</a>, <a class="el" href="checkpoint__control_8h_source.html#l00149">next_checkpoint_id</a>, <a class="el" href="checkpoint__control_8h_source.html#l00151">restart</a>, <a class="el" href="checkpoint__control_8h_source.html#l00155">time_frequency</a>, and <a class="el" href="checkpoint__control_8h_source.html#l00156">wall_time_frequency</a>.</p>
 
 </div>
 </div>
@@ -199,9 +203,9 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00124">124</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00133">133</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
 
-<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00140">next_checkpoint_id</a>.</p>
+<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00149">next_checkpoint_id</a>.</p>
 
 </div>
 </div>
@@ -230,9 +234,9 @@ Private Attributes</h2></td></tr>
 
 <p>Return the prefix for the restart files. </p>
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00066">66</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00075">75</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
 
-<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00143">filename</a>.</p>
+<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00152">filename</a>.</p>
 
 </div>
 </div>
@@ -261,9 +265,9 @@ Private Attributes</h2></td></tr>
 
 <p>Return the next checkpoint id. </p>
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00057">57</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00066">66</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
 
-<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00140">next_checkpoint_id</a>.</p>
+<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00149">next_checkpoint_id</a>.</p>
 
 </div>
 </div>
@@ -292,51 +296,52 @@ Private Attributes</h2></td></tr>
 
 <p>Calculate the next checkpoint id. </p>
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00134">134</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00143">143</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
 
-<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00139">max_checkpoint_id</a>, and <a class="el" href="checkpoint__control_8h_source.html#l00140">next_checkpoint_id</a>.</p>
+<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00148">max_checkpoint_id</a>, and <a class="el" href="checkpoint__control_8h_source.html#l00149">next_checkpoint_id</a>.</p>
 
 </div>
 </div>
-<a id="a18337b4f494869da1ee89a1a39d97b04" name="a18337b4f494869da1ee89a1a39d97b04"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a18337b4f494869da1ee89a1a39d97b04">&#9670;&#160;</a></span>is_checkpoint_time_step()</h2>
+<a id="a56d59fe5a9409a8f9965d862701ce7c6" name="a56d59fe5a9409a8f9965d862701ce7c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56d59fe5a9409a8f9965d862701ce7c6">&#9670;&#160;</a></span>is_checkpoint_time_step()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool CheckpointControl::is_checkpoint_time_step </td>
           <td>(</td>
-          <td class="paramtype">const unsigned int</td>          <td class="paramname"><span class="paramname"><em>time_step_number</em></span>, </td>
+          <td class="paramtype"><a class="el" href="classSimulationControl.html">SimulationControl</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>simulation_control</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>is_last_time_step</em></span>&#160;)</td>
+          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>is_last_time_step</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const MPI_Comm &amp;</td>          <td class="paramname"><span class="paramname"><em>mpi_communicator</em></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>Return true if a checkpoint should be made at the current time step: at each checkpointing frequency time step and at the last time step. </p>
+<p>Return true if a checkpoint should be made at the current time step, and if so increment the checkpoint id. </p>
+<p>A checkpoint is made at the last time step and, according to the checkpoint control, every checkpointing frequency time steps, every time frequency of simulated time, or at the first log iteration after each wall time frequency.</p>
+<p>With the wall_time control, this function is collective: rank 0 decides at each log iteration and broadcasts its decision.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">time_step_number</td><td>Current time step. </td></tr>
+    <tr><td class="paramname">simulation_control</td><td>Simulation control of the simulation. </td></tr>
     <tr><td class="paramname">is_last_time_step</td><td>Whether the current time step is the last one. </td></tr>
+    <tr><td class="paramname">mpi_communicator</td><td>MPI communicator of the simulation.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section return"><dt>Returns</dt><dd>Whether a checkpoint is written at this time step. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00041">41</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8cc_source.html#l00013">13</a> of file <a class="el" href="checkpoint__control_8cc_source.html">checkpoint_control.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00141">checkpointing_frequency</a>, <a class="el" href="checkpoint__control_8h_source.html#l00134">increment_checkpoint_id()</a>, and <a class="el" href="checkpoint__control_8h_source.html#l00142">restart</a>.</p>
+<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00154">checkpoint_control</a>, <a class="el" href="checkpoint__control_8h_source.html#l00150">checkpointing_frequency</a>, <a class="el" href="simulation__control_8h_source.html#l00693">SimulationControl::get_current_time()</a>, <a class="el" href="simulation__control_8h_source.html#l00638">SimulationControl::get_iteration_number()</a>, <a class="el" href="simulation__control_8h_source.html#l00704">SimulationControl::get_previous_time()</a>, <a class="el" href="checkpoint__control_8h_source.html#l00143">increment_checkpoint_id()</a>, <a class="el" href="simulation__control_8cc_source.html#l00207">SimulationControl::is_verbose_iteration()</a>, <a class="el" href="parameters_8h_source.html#l02272">Parameters::Restart::iteration</a>, <a class="el" href="checkpoint__control_8h_source.html#l00151">restart</a>, <a class="el" href="parameters_8h_source.html#l02273">Parameters::Restart::time</a>, <a class="el" href="checkpoint__control_8h_source.html#l00155">time_frequency</a>, <a class="el" href="parameters_8h_source.html#l02274">Parameters::Restart::wall_time</a>, <a class="el" href="checkpoint__control_8h_source.html#l00156">wall_time_frequency</a>, and <a class="el" href="checkpoint__control_8h_source.html#l00159">wall_time_timer</a>.</p>
 
 </div>
 </div>
@@ -368,9 +373,9 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8cc_source.html#l00026">26</a> of file <a class="el" href="checkpoint__control_8cc_source.html">checkpoint_control.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8cc_source.html#l00074">74</a> of file <a class="el" href="checkpoint__control_8cc_source.html">checkpoint_control.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00140">next_checkpoint_id</a>, and <a class="el" href="checkpoint__control_8cc_source.html#l00037">read_checkpoint_id()</a>.</p>
+<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00149">next_checkpoint_id</a>, and <a class="el" href="checkpoint__control_8cc_source.html#l00085">read_checkpoint_id()</a>.</p>
 
 </div>
 </div>
@@ -417,9 +422,9 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Id of the last checkpoint. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8cc_source.html#l00037">37</a> of file <a class="el" href="checkpoint__control_8cc_source.html">checkpoint_control.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8cc_source.html#l00085">85</a> of file <a class="el" href="checkpoint__control_8cc_source.html">checkpoint_control.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00225">check_file_exists()</a>, and <a class="el" href="checkpoint__control_8h_source.html#l00143">filename</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00225">check_file_exists()</a>, and <a class="el" href="checkpoint__control_8h_source.html#l00152">filename</a>.</p>
 
 </div>
 </div>
@@ -454,9 +459,9 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00114">114</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00123">123</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
 
-<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00140">next_checkpoint_id</a>.</p>
+<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00149">next_checkpoint_id</a>.</p>
 
 </div>
 </div>
@@ -488,13 +493,37 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8cc_source.html#l00012">12</a> of file <a class="el" href="checkpoint__control_8cc_source.html">checkpoint_control.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8cc_source.html#l00060">60</a> of file <a class="el" href="checkpoint__control_8cc_source.html">checkpoint_control.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00114">serialize()</a>.</p>
+<p class="reference">References <a class="el" href="checkpoint__control_8h_source.html#l00123">serialize()</a>.</p>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a9015fddd8c948da537b4c64992f482c9" name="a9015fddd8c948da537b4c64992f482c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9015fddd8c948da537b4c64992f482c9">&#9670;&#160;</a></span>checkpoint_control</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structParameters_1_1Restart.html#a9278f6e4ef7d632c1f6c5a61a7e9fc7b">Parameters::Restart::CheckpointControlType</a> CheckpointControl::checkpoint_control</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00154">154</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+
+</div>
+</div>
 <a id="a498f5c51ec59f237a88ff62f05ab83d2" name="a498f5c51ec59f237a88ff62f05ab83d2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a498f5c51ec59f237a88ff62f05ab83d2">&#9670;&#160;</a></span>checkpointing_frequency</h2>
 
@@ -515,7 +544,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00141">141</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00150">150</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
 
 </div>
 </div>
@@ -539,7 +568,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00143">143</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00152">152</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
 
 </div>
 </div>
@@ -563,7 +592,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00139">139</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00148">148</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
 
 </div>
 </div>
@@ -587,7 +616,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00140">140</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00149">149</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
 
 </div>
 </div>
@@ -611,7 +640,79 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00142">142</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00151">151</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+
+</div>
+</div>
+<a id="adb992cd9989d842d946e420653cf7edc" name="adb992cd9989d842d946e420653cf7edc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb992cd9989d842d946e420653cf7edc">&#9670;&#160;</a></span>time_frequency</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const double CheckpointControl::time_frequency</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00155">155</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a2a217f1e9541a47bf079de3508a1cdd6" name="a2a217f1e9541a47bf079de3508a1cdd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a217f1e9541a47bf079de3508a1cdd6">&#9670;&#160;</a></span>wall_time_frequency</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned int CheckpointControl::wall_time_frequency</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00156">156</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
+
+</div>
+</div>
+<a id="aa0e8c8c998a839acb5429256b7ff38bd" name="aa0e8c8c998a839acb5429256b7ff38bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0e8c8c998a839acb5429256b7ff38bd">&#9670;&#160;</a></span>wall_time_timer</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Timer CheckpointControl::wall_time_timer</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="checkpoint__control_8h_source.html#l00159">159</a> of file <a class="el" href="checkpoint__control_8h_source.html">checkpoint_control.h</a>.</p>
 
 </div>
 </div>

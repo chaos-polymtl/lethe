@@ -92,6 +92,7 @@ $(function() {
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
@@ -102,6 +103,13 @@ $(function() {
 
 <p><code>#include &lt;<a class="el" href="parameters_8h_source.html">parameters.h</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a9278f6e4ef7d632c1f6c5a61a7e9fc7b" id="r_a9278f6e4ef7d632c1f6c5a61a7e9fc7b"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9278f6e4ef7d632c1f6c5a61a7e9fc7b">CheckpointControlType</a> : std::uint8_t { <a class="el" href="#a9278f6e4ef7d632c1f6c5a61a7e9fc7ba6f012ea8d7efd87146dd62db83f2ed99">iteration</a>
+, <a class="el" href="#a9278f6e4ef7d632c1f6c5a61a7e9fc7ba07cc694b9b3fc636710fa08b6922c42b">time</a>
+, <a class="el" href="#a9278f6e4ef7d632c1f6c5a61a7e9fc7ba2ed62ce5a272b5d9e909d0a0b1417019">wall_time</a>
+ }</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a2df5dbbe0b1e86421ac73a4afb5f3bf3" id="r_a2df5dbbe0b1e86421ac73a4afb5f3bf3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2df5dbbe0b1e86421ac73a4afb5f3bf3">parse_parameters</a> (ParameterHandler &amp;prm)</td></tr>
@@ -115,13 +123,48 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a37b14091bf2827a90e3f279f4e191b44" id="r_a37b14091bf2827a90e3f279f4e191b44"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37b14091bf2827a90e3f279f4e191b44">filename</a> = &quot;restart&quot;</td></tr>
 <tr class="memitem:ad71babefa334afc643f3093b7b654149" id="r_ad71babefa334afc643f3093b7b654149"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad71babefa334afc643f3093b7b654149">restart</a> = false</td></tr>
 <tr class="memitem:aa7fb84c1978dc97e0752f2735f1e0297" id="r_aa7fb84c1978dc97e0752f2735f1e0297"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7fb84c1978dc97e0752f2735f1e0297">checkpoint</a> = false</td></tr>
+<tr class="memitem:a44955f95d64e8043373a2fe3d778d85f" id="r_a44955f95d64e8043373a2fe3d778d85f"><td class="memItemLeft" align="right" valign="top">enum <a class="el" href="#a9278f6e4ef7d632c1f6c5a61a7e9fc7b">Parameters::Restart::CheckpointControlType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44955f95d64e8043373a2fe3d778d85f">checkpoint_control</a> = <a class="el" href="#a9278f6e4ef7d632c1f6c5a61a7e9fc7ba6f012ea8d7efd87146dd62db83f2ed99">CheckpointControlType::iteration</a></td></tr>
 <tr class="memitem:a1d5f927419e83fb00ac44c5ae5d146ae" id="r_a1d5f927419e83fb00ac44c5ae5d146ae"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d5f927419e83fb00ac44c5ae5d146ae">frequency</a> = 1</td></tr>
+<tr class="memitem:a4de2960e2ccfc803d8b2ca77d26020e6" id="r_a4de2960e2ccfc803d8b2ca77d26020e6"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4de2960e2ccfc803d8b2ca77d26020e6">time_frequency</a> = 1.</td></tr>
+<tr class="memitem:afb1c039e1eb02f0520be6c109c9dbff9" id="r_afb1c039e1eb02f0520be6c109c9dbff9"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb1c039e1eb02f0520be6c109c9dbff9">wall_time_frequency</a> = 7200</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="structParameters_1_1Restart.html" title="Restart - Controls writing and reading simulation checkpoints.">Restart</a> - Controls writing and reading simulation checkpoints. </p>
 
 <p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l02264">2264</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
+<a id="a9278f6e4ef7d632c1f6c5a61a7e9fc7b" name="a9278f6e4ef7d632c1f6c5a61a7e9fc7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9278f6e4ef7d632c1f6c5a61a7e9fc7b">&#9670;&#160;</a></span>CheckpointControlType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a9278f6e4ef7d632c1f6c5a61a7e9fc7b">Parameters::Restart::CheckpointControlType</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Quantity that sets when the checkpoints are written. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a9278f6e4ef7d632c1f6c5a61a7e9fc7ba6f012ea8d7efd87146dd62db83f2ed99" name="a9278f6e4ef7d632c1f6c5a61a7e9fc7ba6f012ea8d7efd87146dd62db83f2ed99"></a>iteration&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a9278f6e4ef7d632c1f6c5a61a7e9fc7ba07cc694b9b3fc636710fa08b6922c42b" name="a9278f6e4ef7d632c1f6c5a61a7e9fc7ba07cc694b9b3fc636710fa08b6922c42b"></a>time&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a9278f6e4ef7d632c1f6c5a61a7e9fc7ba2ed62ce5a272b5d9e909d0a0b1417019" name="a9278f6e4ef7d632c1f6c5a61a7e9fc7ba2ed62ce5a272b5d9e909d0a0b1417019"></a>wall_time&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l02270">2270</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a776295b1fda544594443631a63cd1dc0" name="a776295b1fda544594443631a63cd1dc0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a776295b1fda544594443631a63cd1dc0">&#9670;&#160;</a></span>declare_parameters()</h2>
 
@@ -155,7 +198,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="parameters_8cc_source.html#l04124">4124</a> of file <a class="el" href="parameters_8cc_source.html">parameters.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l02268">checkpoint</a>, <a class="el" href="parameters_8h_source.html#l02266">filename</a>, <a class="el" href="parameters_8h_source.html#l02269">frequency</a>, and <a class="el" href="parameters_8h_source.html#l02267">restart</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l02268">checkpoint</a>, <a class="el" href="#a44955f95d64e8043373a2fe3d778d85f">checkpoint_control</a>, <a class="el" href="core_2utilities_8h_source.html#l00900">declare_enum_entry()</a>, <a class="el" href="parameters_8h_source.html#l02266">filename</a>, <a class="el" href="parameters_8h_source.html#l02279">frequency</a>, <a class="el" href="parameters_8h_source.html#l02267">restart</a>, <a class="el" href="parameters_8h_source.html#l02282">time_frequency</a>, and <a class="el" href="parameters_8h_source.html#l02286">wall_time_frequency</a>.</p>
 
 </div>
 </div>
@@ -182,9 +225,9 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8cc_source.html#l04155">4155</a> of file <a class="el" href="parameters_8cc_source.html">parameters.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8cc_source.html#l04175">4175</a> of file <a class="el" href="parameters_8cc_source.html">parameters.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l02268">checkpoint</a>, <a class="el" href="parameters_8h_source.html#l02266">filename</a>, <a class="el" href="parameters_8h_source.html#l02269">frequency</a>, and <a class="el" href="parameters_8h_source.html#l02267">restart</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l02268">checkpoint</a>, <a class="el" href="#a44955f95d64e8043373a2fe3d778d85f">checkpoint_control</a>, <a class="el" href="parameters_8h_source.html#l02266">filename</a>, <a class="el" href="parameters_8h_source.html#l02279">frequency</a>, <a class="el" href="parameters_8h_source.html#l02267">restart</a>, <a class="el" href="core_2utilities_8h_source.html#l00746">string_to_enum()</a>, <a class="el" href="parameters_8h_source.html#l02273">time</a>, <a class="el" href="parameters_8h_source.html#l02282">time_frequency</a>, and <a class="el" href="parameters_8h_source.html#l02286">wall_time_frequency</a>.</p>
 
 </div>
 </div>
@@ -202,6 +245,20 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l02268">2268</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+
+</div>
+</div>
+<a id="a44955f95d64e8043373a2fe3d778d85f" name="a44955f95d64e8043373a2fe3d778d85f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44955f95d64e8043373a2fe3d778d85f">&#9670;&#160;</a></span>checkpoint_control</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a9278f6e4ef7d632c1f6c5a61a7e9fc7b">Parameters::Restart::CheckpointControlType</a> Parameters::Restart::checkpoint_control = <a class="el" href="#a9278f6e4ef7d632c1f6c5a61a7e9fc7ba6f012ea8d7efd87146dd62db83f2ed99">CheckpointControlType::iteration</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -232,8 +289,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Number of iterations between checkpoints (for iteration checkpoint control) </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l02269">2269</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l02279">2279</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -250,6 +308,41 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l02267">2267</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+
+</div>
+</div>
+<a id="a4de2960e2ccfc803d8b2ca77d26020e6" name="a4de2960e2ccfc803d8b2ca77d26020e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4de2960e2ccfc803d8b2ca77d26020e6">&#9670;&#160;</a></span>time_frequency</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Parameters::Restart::time_frequency = 1.</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Simulated time between checkpoints (for time checkpoint control). </p>
+
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l02282">2282</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+
+</div>
+</div>
+<a id="afb1c039e1eb02f0520be6c109c9dbff9" name="afb1c039e1eb02f0520be6c109c9dbff9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb1c039e1eb02f0520be6c109c9dbff9">&#9670;&#160;</a></span>wall_time_frequency</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int Parameters::Restart::wall_time_frequency = 7200</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Wall time between checkpoints in seconds (for wall_time checkpoint control) </p>
+
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l02286">2286</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
