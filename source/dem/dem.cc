@@ -6,7 +6,6 @@
 #include <core/manifolds.h>
 #include <core/solutions_output.h>
 
-#include <dem/data_containers.h>
 #include <dem/dem.h>
 #include <dem/dem_post_processing.h>
 #include <dem/explicit_euler_integrator.h>

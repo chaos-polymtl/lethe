@@ -9,8 +9,6 @@
 #include "dem/dem_solver_parameters.h"
 #include "fem-dem/cfd_dem_simulation_parameters.h"
 
-#include <fstream>
-
 int
 main(int argc, char *argv[])
 {

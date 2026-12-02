@@ -8,7 +8,6 @@
 #include <dem/insertion_file.h>
 #include <dem/insertion_list.h>
 #include <dem/ray_tracing.h>
-#include <dem/visualization.h>
 
 #include <deal.II/particles/data_out.h>
 
