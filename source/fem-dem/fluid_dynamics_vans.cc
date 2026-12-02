@@ -98,7 +98,6 @@ FluidDynamicsVANS<dim, PropertiesIndex>::setup_dofs()
                                   PropertiesIndex::n_properties);
       particle_projector.set_mapping(this->mapping_cache);
     }
-  particle_projector.set_mapping(this->mapping_cache);
 
   // Provide the void fraction dof_handler and present solution to the
   // multiphysics interface
