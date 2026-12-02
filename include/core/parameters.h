@@ -2263,10 +2263,27 @@ namespace Parameters
 
   struct Restart
   {
-    std::string  filename   = "restart";
-    bool         restart    = false;
-    bool         checkpoint = false;
-    unsigned int frequency  = 1;
+    std::string filename   = "restart";
+    bool        restart    = false;
+    bool        checkpoint = false;
+    /// Quantity that sets when the checkpoints are written
+    enum class CheckpointControlType : std::uint8_t
+    {
+      iteration,
+      time,
+      wall_time
+    } checkpoint_control = CheckpointControlType::iteration;
+
+    /// Number of iterations between checkpoints (for iteration checkpoint
+    /// control)
+    unsigned int frequency = 1;
+
+    /// Simulated time between checkpoints (for time checkpoint control)
+    double time_frequency = 1.;
+
+    /// Wall time between checkpoints in seconds (for wall_time checkpoint
+    /// control)
+    unsigned int wall_time_frequency = 7200;
 
     /**
      * @brief Declare the parameters.
