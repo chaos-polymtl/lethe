@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/grids.h>
-#include <core/lethe_grid_tools.h>
 #include <core/solutions_output.h>
 #include <core/utilities.h>
 
@@ -145,10 +144,6 @@ CFDDEMSolver<dim, PropertiesIndex>::dem_setup_parameters()
         dem_parameters.boundary_conditions.periodic_boundaries);
     }
 
-  // Check if mortar is enabled
-  if (this->simulation_parameters.mortar_parameters.enable)
-    dem_action_manager->set_mortar_enabled();
-
   insertion_object =
     set_insertion_type<dim, PropertiesIndex>(size_distribution_object_container,
                                              *parallel_triangulation,
@@ -264,7 +259,6 @@ CFDDEMSolver<dim, PropertiesIndex>::initialize_dem_parameters()
     *parallel_triangulation,
     dem_parameters.floating_walls,
     dem_parameters.boundary_conditions.outlet_boundaries,
-    dem_parameters.boundary_conditions.none_boundaries,
     this->cfd_dem_simulation_parameters.cfd_parameters.mesh
       .check_for_diamond_cells,
     this->cfd_dem_simulation_parameters.cfd_parameters.mesh
@@ -798,7 +792,6 @@ CFDDEMSolver<dim, PropertiesIndex>::load_balance()
     *parallel_triangulation,
     dem_parameters.floating_walls,
     dem_parameters.boundary_conditions.outlet_boundaries,
-    dem_parameters.boundary_conditions.none_boundaries,
     this->cfd_dem_simulation_parameters.cfd_parameters.mesh
       .check_for_diamond_cells,
     this->cfd_dem_simulation_parameters.cfd_parameters.mesh
@@ -949,112 +942,6 @@ CFDDEMSolver<dim, PropertiesIndex>::insert_particles()
 
 template <int dim, typename PropertiesIndex>
 void
-CFDDEMSolver<dim, PropertiesIndex>::connect_lost_particles_signal()
-{
-  this->particle_handler.signals.particle_lost.connect(
-    [this](const typename Particles::ParticleIterator<dim> &particle,
-           const typename parallel::distributed::Triangulation<dim, dim>::
-             active_cell_iterator &cell) {
-      this->track_lost_particles(particle, cell);
-    });
-}
-
-template <int dim, typename PropertiesIndex>
-void
-CFDDEMSolver<dim, PropertiesIndex>::track_lost_particles(
-  const typename Particles::ParticleIterator<dim> &particle,
-  const typename parallel::distributed::Triangulation<dim,
-                                                      dim>::active_cell_iterator
-    &cell)
-{
-  typename dem_data_structures<dim>::lost_particle_data lost_particle;
-  lost_particle.id       = particle->get_id();
-  lost_particle.location = particle->get_location();
-  lost_particle.properties.assign(particle->get_properties().begin(),
-                                  particle->get_properties().end());
-  this->lost_particles_data.push_back(lost_particle);
-}
-
-template <int dim, typename PropertiesIndex>
-void
-CFDDEMSolver<dim, PropertiesIndex>::reinsert_particles_mortar()
-{
-  const std::vector<typename dem_data_structures<dim>::lost_particle_data>
-    local_lost_particles = lost_particles_data;
-  lost_particles_data.clear();
-
-  constexpr unsigned int n_particle_record_values =
-    1 + dim + PropertiesIndex::n_properties;
-
-  std::vector<double> local_payload;
-  local_payload.reserve(local_lost_particles.size() * n_particle_record_values);
-  for (const auto &lost_particle : local_lost_particles)
-    {
-      local_payload.push_back(static_cast<double>(lost_particle.id));
-      for (unsigned int d = 0; d < dim; ++d)
-        local_payload.push_back(lost_particle.location[d]);
-
-      AssertDimension(lost_particle.properties.size(),
-                      PropertiesIndex::n_properties);
-      local_payload.insert(local_payload.end(),
-                           lost_particle.properties.begin(),
-                           lost_particle.properties.end());
-    }
-
-  const auto all_payload_per_rank =
-    Utilities::MPI::all_gather(this->mpi_communicator, local_payload);
-
-  for (const auto &rank_payload : all_payload_per_rank)
-    {
-      Assert(rank_payload.size() % n_particle_record_values == 0,
-             ExcMessage("Invalid particle payload received while reinserting "
-                        "particles through a mortar interface."));
-
-      for (unsigned int offset = 0; offset < rank_payload.size();
-           offset += n_particle_record_values)
-        {
-          Point<dim> location;
-          for (unsigned int d = 0; d < dim; ++d)
-            location[d] = rank_payload[offset + 1 + d];
-
-          typename DoFHandler<dim>::active_cell_iterator cell;
-          try
-            {
-              cell = LetheGridTools::find_cell_around_point_with_tree(
-                *this->dof_handler, location);
-            }
-          catch (const std::runtime_error &)
-            {
-              continue;
-            }
-
-          if (cell->is_locally_owned())
-            {
-              const Point<dim> reference_location =
-                this->get_mapping()->transform_real_to_unit_cell(cell,
-                                                                 location);
-
-              std::vector<double> properties(rank_payload.begin() + offset + 1 +
-                                               dim,
-                                             rank_payload.begin() + offset +
-                                               n_particle_record_values);
-
-              this->particle_handler.insert_particle(
-                location,
-                reference_location,
-                static_cast<types::particle_index>(rank_payload[offset]),
-                cell,
-                properties);
-            }
-        }
-    }
-
-  this->particle_handler.sort_particles_into_subdomains_and_cells();
-  this->particle_handler.update_cached_numbers();
-}
-
-template <int dim, typename PropertiesIndex>
-void
 CFDDEMSolver<dim, PropertiesIndex>::add_fluid_particle_interaction_force()
 {
   for (auto particle = this->particle_handler.begin();
@@ -1098,6 +985,33 @@ CFDDEMSolver<dim, PropertiesIndex>::add_fluid_particle_interaction_torque()
         particle_properties[PropertiesIndex::fem_torque_y];
       torque[particle_id][2] +=
         particle_properties[PropertiesIndex::fem_torque_z];
+    }
+}
+
+template <int dim, typename PropertiesIndex>
+void
+CFDDEMSolver<dim, PropertiesIndex>::insert_particles()
+{
+  // If the insertion frequency is set to 0, then no particles are going
+  // to be inserted in the CFD-DEM simulation and the function returns
+  if (dem_parameters.insertion_info.insertion_frequency == 0)
+    return;
+
+  const auto parallel_triangulation =
+    dynamic_cast<parallel::distributed::Triangulation<dim> *>(
+      &*this->triangulation);
+  if ((this->simulation_control->get_iteration_number() %
+       dem_parameters.insertion_info.insertion_frequency) == 1 ||
+      this->simulation_control->get_iteration_number() == 1)
+    {
+      insertion_object->insert(this->particle_handler,
+                               *parallel_triangulation,
+                               dem_parameters);
+
+      dem_action_manager->particle_insertion_step();
+
+      // Sort particles after insertion
+      sort_particles_into_subdomains_and_cells();
     }
 }
 
@@ -1480,11 +1394,6 @@ inline void
 CFDDEMSolver<dim, PropertiesIndex>::sort_particles_into_subdomains_and_cells()
 {
   this->particle_handler.sort_particles_into_subdomains_and_cells();
-
-  // If mortar is enabled, reinsert the particles lost when crossing the mortar
-  // interface
-  if (dem_action_manager->check_mortar_enabled())
-    reinsert_particles_mortar();
 
   // Exchange ghost particles
   this->particle_handler.exchange_ghost_particles(true);
