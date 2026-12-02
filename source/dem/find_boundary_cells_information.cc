@@ -158,7 +158,6 @@ BoundaryCellsInformation<dim>::find_boundary_cells_information(
           const int  face_id = cell->face_iterator_to_index(face);
           const bool is_open = open_boundaries.contains(face->boundary_id());
           const bool is_periodic = cell->has_periodic_neighbor(face_id);
-          const bool is_none = none_boundaries.contains(face->boundary_id());
 
           if (!is_open && !is_periodic)
             {
@@ -557,7 +556,7 @@ BoundaryCellsInformation<dim>::add_cells_with_boundary_lines_to_boundary_cells(
                                     cell_two->face_iterator_to_index(face_two);
 
                                   // Check if faces are on a wall boundary
-                                  // (not outlet, none nor periodic)
+                                  // (not outlet nor periodic)
                                   const bool face_one_is_wall =
                                     (!open_boundaries.contains(
                                        face_one->boundary_id()) &&

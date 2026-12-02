@@ -185,27 +185,6 @@ public:
   }
 
   /**
-   * @brief Flag that the mortar method is used in the simulation.
-   */
-  inline void
-  set_mortar_enabled()
-  {
-    this->mortar_enabled = true;
-  }
-
-  /**
-   * @brief Check if the mortar method is used to perform some actions
-   * that are not handled by triggers of the action manager.
-   *
-   * @return True if the mortar method is used.
-   */
-  inline bool
-  check_mortar_enabled()
-  {
-    return mortar_enabled;
-  }
-
-  /**
    * @brief Set triggers for actions to be performed in the current time step
    * because the simulation starts from restart files (previously called
    * checkpoint step).
@@ -455,7 +434,6 @@ private:
     , solid_objects_enabled(false)
     , sparse_contacts_enabled(false)
     , grid_motion_enabled(false)
-    , mortar_enabled(false)
     , read_checkpoint_trigger(false)
     , load_balance_trigger(false)
     , clear_tangential_displacement_trigger(false)
@@ -491,11 +469,6 @@ private:
    * @brief Flag for motion of grid in the simulation.
    */
   bool grid_motion_enabled;
-
-  /**
-   * @brief Flag for usage of mortar method in the simulation.
-   */
-  bool mortar_enabled;
 
   /**
    * @brief Flag of the trigger for reading the checkpoint.

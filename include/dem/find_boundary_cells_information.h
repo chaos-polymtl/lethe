@@ -59,18 +59,6 @@ public:
     const bool               &expand_particle_wall_contact_search,
     const ConditionalOStream &pcout);
 
-  /**
-   * @brief Build boundary-cell information for fixed and moving meshes without
-   * floating walls.
-   *
-   * @param triangulation Triangulation to access the information of the cells
-   * @param outlet_boundaries A set which contains the outlet boundary IDs
-   * @param none_boundaries A set which contains the boundary IDs ignored by
-   * DEM wall contact handling
-   * @param check_diamond_cells If true, the diamond shaped cells are found and
-   * added to the particle-wall contact search cells
-   * @param pcout Parallel output stream
-   */
   void
   build(const parallel::distributed::Triangulation<dim> &triangulation,
         const std::set<types::boundary_id>              &open_boundaries,
@@ -200,6 +188,7 @@ private:
    * in triangulations with curved boundaries.
    *
    * @param triangulation Triangulation used in the DEM simulation
+   * @param outlet_boundaries A set which contains the outlet boundary IDs
    * @param boundary_cells_information A container that contains the information
    * of all the boundary cells with boundary faces
    * @param open_boundaries A set which contains the open boundary IDs
