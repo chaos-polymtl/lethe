@@ -27,7 +27,6 @@
 
 // Lethe includes
 #include <core/fluid_dynamics_boundary_conditions.h>
-#include <core/parameters.h>
 #include <core/rheological_model.h>
 #include <core/vector.h>
 

@@ -4,8 +4,6 @@
 
 #include <core/dem_properties.h>
 #include <core/grids.h>
-#include <core/lethe_grid_tools.h>
-#include <core/manifolds.h>
 #include <core/parameters.h>
 #include <core/time_integration_utilities.h>
 #include <core/utilities.h>

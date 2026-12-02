@@ -12,10 +12,8 @@
 
 #include <solvers/isothermal_compressible_navier_stokes_cls_assembler.h>
 #include <solvers/navier_stokes_cls_assemblers.h>
-#include <solvers/postprocessing_cfd.h>
 #include <solvers/postprocessors.h>
 
-#include <dem/force_chains_visualization.h>
 #include <dem/set_particle_particle_contact_force_model.h>
 #include <dem/update_local_particle_containers.h>
 #include <dem/visualization.h>

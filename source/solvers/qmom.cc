@@ -9,9 +9,7 @@
 #include <core/utilities.h>
 #include <core/vector.h>
 
-#include <solvers/analytical_solutions.h>
 #include <solvers/copy_data.h>
-#include <solvers/initial_conditions.h>
 #include <solvers/qmom.h>
 #include <solvers/qmom_scratch_data.h>
 

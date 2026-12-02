@@ -1,11 +1,8 @@
 // SPDX-FileCopyrightText: Copyright (c) 2019-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
-#include <core/bdf.h>
 #include <core/grids.h>
-#include <core/manifolds.h>
 #include <core/time_integration_utilities.h>
-#include <core/utilities.h>
 
 #include <solvers/fluid_dynamics_block.h>
 #include <solvers/isothermal_compressible_navier_stokes_cls_assembler.h>
