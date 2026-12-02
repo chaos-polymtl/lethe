@@ -990,8 +990,7 @@ CFDDEMSolver<dim, PropertiesIndex>::reinsert_particles_mortar()
   local_payload.reserve(local_lost_particles.size() * n_particle_record_values);
   for (const auto &lost_particle : local_lost_particles)
     {
-      local_payload.push_back(
-        static_cast<double>(lost_particle.id));
+      local_payload.push_back(static_cast<double>(lost_particle.id));
       for (unsigned int d = 0; d < dim; ++d)
         local_payload.push_back(lost_particle.location[d]);
 
@@ -1011,8 +1010,7 @@ CFDDEMSolver<dim, PropertiesIndex>::reinsert_particles_mortar()
              ExcMessage("Invalid particle payload received while reinserting "
                         "particles through a mortar interface."));
 
-      for (unsigned int offset = 0;
-           offset < rank_payload.size();
+      for (unsigned int offset = 0; offset < rank_payload.size();
            offset += n_particle_record_values)
         {
           Point<dim> location;
@@ -1034,11 +1032,12 @@ CFDDEMSolver<dim, PropertiesIndex>::reinsert_particles_mortar()
             {
               const Point<dim> reference_location =
                 this->get_mapping()->transform_real_to_unit_cell(cell,
-                                                                  location);
+                                                                 location);
 
-              std::vector<double> properties(
-                rank_payload.begin() + offset + 1 + dim,
-                rank_payload.begin() + offset + n_particle_record_values);
+              std::vector<double> properties(rank_payload.begin() + offset + 1 +
+                                               dim,
+                                             rank_payload.begin() + offset +
+                                               n_particle_record_values);
 
               this->particle_handler.insert_particle(
                 location,
@@ -1482,7 +1481,8 @@ CFDDEMSolver<dim, PropertiesIndex>::sort_particles_into_subdomains_and_cells()
 {
   this->particle_handler.sort_particles_into_subdomains_and_cells();
 
-  // If mortar is enabled, reinsert the particles lost when crossing the mortar interface
+  // If mortar is enabled, reinsert the particles lost when crossing the mortar
+  // interface
   if (dem_action_manager->check_mortar_enabled())
     reinsert_particles_mortar();
 

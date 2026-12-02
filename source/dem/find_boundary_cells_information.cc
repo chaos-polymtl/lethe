@@ -44,8 +44,9 @@ BoundaryCellsInformation<dim>::build(
   const double maximal_cell_diameter =
     GridTools::maximal_cell_diameter(triangulation);
 
-  find_boundary_cells_information(
-    triangulation, outlet_boundaries, none_boundaries);
+  find_boundary_cells_information(triangulation,
+                                  outlet_boundaries,
+                                  none_boundaries);
 
   // Finding boundary cells with lines and points
   find_particle_point_and_line_contact_cells(triangulation);
@@ -113,8 +114,9 @@ BoundaryCellsInformation<dim>::build(
   boundary_cells_with_points.clear();
   boundary_cells_for_floating_walls.clear();
 
-  find_boundary_cells_information(
-    triangulation, outlet_boundaries, none_boundaries);
+  find_boundary_cells_information(triangulation,
+                                  outlet_boundaries,
+                                  none_boundaries);
 
   // Finding boundary cells with lines and points
   find_particle_point_and_line_contact_cells(triangulation);
@@ -508,8 +510,9 @@ BoundaryCellsInformation<dim>::add_cells_with_boundary_lines_to_boundary_cells(
   // First we have to store all the global (including local and non-local) cells
   // with boundary faces in a container. Note that the boundary_cells_with_faces
   // container only stores the local boundary cells
-  find_global_boundary_cells_with_faces(
-    triangulation, outlet_boundaries, none_boundaries);
+  find_global_boundary_cells_with_faces(triangulation,
+                                        outlet_boundaries,
+                                        none_boundaries);
 
   if (!local_cells_with_boundary_lines.empty())
     {
