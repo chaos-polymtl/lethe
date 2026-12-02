@@ -188,7 +188,6 @@ private:
    * in triangulations with curved boundaries.
    *
    * @param triangulation Triangulation used in the DEM simulation
-   * @param outlet_boundaries A set which contains the outlet boundary IDs
    * @param boundary_cells_information A container that contains the information
    * of all the boundary cells with boundary faces
    * @param open_boundaries A set which contains the open boundary IDs
