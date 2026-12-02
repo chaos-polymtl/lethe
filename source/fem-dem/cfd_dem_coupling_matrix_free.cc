@@ -252,6 +252,7 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::initialize_dem_parameters()
     *parallel_triangulation,
     dem_parameters.floating_walls,
     dem_parameters.boundary_conditions.outlet_boundaries,
+    dem_parameters.boundary_conditions.none_boundaries,
     this->cfd_dem_simulation_parameters.cfd_parameters.mesh
       .check_for_diamond_cells,
     this->cfd_dem_simulation_parameters.cfd_parameters.mesh
@@ -860,6 +861,7 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::load_balance()
     *parallel_triangulation,
     dem_parameters.floating_walls,
     dem_parameters.boundary_conditions.outlet_boundaries,
+    dem_parameters.boundary_conditions.none_boundaries,
     this->cfd_dem_simulation_parameters.cfd_parameters.mesh
       .check_for_diamond_cells,
     this->cfd_dem_simulation_parameters.cfd_parameters.mesh

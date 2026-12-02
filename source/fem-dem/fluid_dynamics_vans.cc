@@ -103,9 +103,15 @@ FluidDynamicsVANS<dim, PropertiesIndex>::setup_dofs()
 
   FluidDynamicsMatrixBased<dim>::setup_dofs();
 
-  // If mortar is enabled, pass the rotated mapping to the particle projector
+  // If mortar is enabled, pass the rotated mapping to the particle handler and to the particle projector
   // for void fraction calculation
   if (this->simulation_parameters.mortar_parameters.enable)
+    {
+      particle_handler.initialize(*this->triangulation,
+                                  *this->mapping_cache,
+                                  PropertiesIndex::n_properties);
+      particle_projector.set_mapping(this->mapping_cache);
+    }
     particle_projector.set_mapping(this->mapping_cache);
 
   // Provide the void fraction dof_handler and present solution to the
