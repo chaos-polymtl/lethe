@@ -1670,7 +1670,6 @@ CFDDEMSolver<dim, PropertiesIndex>::solve()
 
       // Mortar load balancing
       this->connect_mortar_weight_signals();
-      this->connect_lost_particles_signal();
 
       read_mesh_and_manifolds_for_stator_and_rotor(
         *this->triangulation,
