@@ -13,7 +13,6 @@
 #include <deal.II/grid/grid_tools.h>
 
 // Lethe
-
 #include <dem/find_boundary_cells_information.h>
 
 // Tests

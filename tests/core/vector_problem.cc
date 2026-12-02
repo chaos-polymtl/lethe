@@ -20,7 +20,6 @@
 
 #include <deal.II/numerics/data_out.h>
 
-// Lethe
 
 // Tests
 #include <../tests/tests.h>
