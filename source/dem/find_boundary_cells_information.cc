@@ -27,6 +27,7 @@ BoundaryCellsInformation<dim>::build(
   const parallel::distributed::Triangulation<dim>  &triangulation,
   const Parameters::Lagrangian::FloatingWalls<dim> &floating_wall_properties,
   const std::set<types::boundary_id>               &outlet_boundaries,
+  const std::set<types::boundary_id>               &none_boundaries,
   const bool                                       &check_diamond_cells,
   const bool               &expand_particle_wall_contact_search,
   const ConditionalOStream &pcout)
@@ -43,7 +44,8 @@ BoundaryCellsInformation<dim>::build(
   const double maximal_cell_diameter =
     GridTools::maximal_cell_diameter(triangulation);
 
-  find_boundary_cells_information(triangulation, outlet_boundaries);
+  find_boundary_cells_information(
+    triangulation, outlet_boundaries, none_boundaries);
 
   // Finding boundary cells with lines and points
   find_particle_point_and_line_contact_cells(triangulation);
@@ -56,6 +58,7 @@ BoundaryCellsInformation<dim>::build(
   // Add cells with boundary lines to boundary cells container
   add_cells_with_boundary_lines_to_boundary_cells(triangulation,
                                                   outlet_boundaries,
+                                                  none_boundaries,
                                                   check_diamond_cells,
                                                   pcout);
 
@@ -74,6 +77,7 @@ BoundaryCellsInformation<dim>::build(
       add_boundary_neighbors_of_boundary_cells(
         triangulation,
         outlet_boundaries,
+        none_boundaries,
         boundary_cells_information,
         global_boundary_cells_information);
     }
@@ -96,6 +100,7 @@ void
 BoundaryCellsInformation<dim>::build(
   const parallel::distributed::Triangulation<dim> &triangulation,
   const std::set<types::boundary_id>              &outlet_boundaries,
+  const std::set<types::boundary_id>              &none_boundaries,
   const bool                                      &check_diamond_cells,
   const ConditionalOStream                        &pcout)
 {
@@ -108,7 +113,8 @@ BoundaryCellsInformation<dim>::build(
   boundary_cells_with_points.clear();
   boundary_cells_for_floating_walls.clear();
 
-  find_boundary_cells_information(triangulation, outlet_boundaries);
+  find_boundary_cells_information(
+    triangulation, outlet_boundaries, none_boundaries);
 
   // Finding boundary cells with lines and points
   find_particle_point_and_line_contact_cells(triangulation);
@@ -116,6 +122,7 @@ BoundaryCellsInformation<dim>::build(
   // Add cells with boundary lines to boundary cells container
   add_cells_with_boundary_lines_to_boundary_cells(triangulation,
                                                   outlet_boundaries,
+                                                  none_boundaries,
                                                   check_diamond_cells,
                                                   pcout);
 }
@@ -127,7 +134,8 @@ template <int dim>
 void
 BoundaryCellsInformation<dim>::find_boundary_cells_information(
   const parallel::distributed::Triangulation<dim> &triangulation,
-  const std::set<types::boundary_id>              &outlet_boundaries)
+  const std::set<types::boundary_id>              &outlet_boundaries,
+  const std::set<types::boundary_id>              &none_boundaries)
 {
   // Initializing output_vector and a search_vector (containing boundary_id and
   // cell) to avoid replication of a boundary face. All the found boundary faces
@@ -153,14 +161,16 @@ BoundaryCellsInformation<dim>::find_boundary_cells_information(
       // Iterating over the faces of each cell
       for (const auto &face : cell->face_iterators())
         {
-          // We search to see if the boundary is defined as an outlet, periodic
-          // or not. If it is not defined as one of those, we proceed.
+          // We search to see if the boundary is defined as an outlet,
+          // periodic, none, or not. If it is not defined as one of those, we
+          // proceed.
           const int  face_id = cell->face_iterator_to_index(face);
           const bool is_outlet =
             outlet_boundaries.contains(face->boundary_id());
           const bool is_periodic = cell->has_periodic_neighbor(face_id);
+          const bool is_none = none_boundaries.contains(face->boundary_id());
 
-          if (!is_outlet && !is_periodic)
+          if (!is_outlet && !is_periodic && !is_none)
             {
               // Check if the face is located at boundary
               if (face->at_boundary())
@@ -459,7 +469,8 @@ template <int dim>
 void
 BoundaryCellsInformation<dim>::find_global_boundary_cells_with_faces(
   const parallel::distributed::Triangulation<dim> &triangulation,
-  const std::set<types::boundary_id>              &outlet_boundaries)
+  const std::set<types::boundary_id>              &outlet_boundaries,
+  const std::set<types::boundary_id>              &none_boundaries)
 {
   // Iterating over the active cells in the triangulation
   for (const auto &cell : triangulation.active_cell_iterators())
@@ -467,9 +478,10 @@ BoundaryCellsInformation<dim>::find_global_boundary_cells_with_faces(
       // Iterating over the faces of each cell
       for (const auto &face : cell->face_iterators())
         {
-          // We search to see if the boundary is defined as an outlet or
-          // not. If it is not defined as an outlet we proceed.
-          if (!outlet_boundaries.contains(face->boundary_id()))
+          // We search to see if the boundary is defined as outlet/none or
+          // not. If it is not defined as one of those, we proceed.
+          if (!outlet_boundaries.contains(face->boundary_id()) &&
+              !none_boundaries.contains(face->boundary_id()))
             {
               // Check to see if the face is located at boundary
               if (face->at_boundary())
@@ -486,6 +498,7 @@ void
 BoundaryCellsInformation<dim>::add_cells_with_boundary_lines_to_boundary_cells(
   const parallel::distributed::Triangulation<dim> &triangulation,
   const std::set<types::boundary_id>              &outlet_boundaries,
+  const std::set<types::boundary_id>              &none_boundaries,
   const bool                                      &check_diamond_cells,
   const ConditionalOStream                        &pcout)
 {
@@ -495,7 +508,8 @@ BoundaryCellsInformation<dim>::add_cells_with_boundary_lines_to_boundary_cells(
   // First we have to store all the global (including local and non-local) cells
   // with boundary faces in a container. Note that the boundary_cells_with_faces
   // container only stores the local boundary cells
-  find_global_boundary_cells_with_faces(triangulation, outlet_boundaries);
+  find_global_boundary_cells_with_faces(
+    triangulation, outlet_boundaries, none_boundaries);
 
   if (!local_cells_with_boundary_lines.empty())
     {
@@ -557,14 +571,18 @@ BoundaryCellsInformation<dim>::add_cells_with_boundary_lines_to_boundary_cells(
                                     cell_two->face_iterator_to_index(face_two);
 
                                   // Check if faces are on a wall boundary
-                                  // (not outlet nor periodic)
+                                  // (not outlet, none nor periodic)
                                   const bool face_one_is_wall =
                                     (!outlet_boundaries.contains(
+                                       face_one->boundary_id()) &&
+                                     !none_boundaries.contains(
                                        face_one->boundary_id()) &&
                                      !cell_one->has_periodic_neighbor(
                                        face_id_one));
                                   const bool face_two_is_wall =
                                     (!outlet_boundaries.contains(
+                                       face_two->boundary_id()) &&
+                                     !none_boundaries.contains(
                                        face_two->boundary_id()) &&
                                      !cell_two->has_periodic_neighbor(
                                        face_id_two));
@@ -704,6 +722,7 @@ void
 BoundaryCellsInformation<dim>::add_boundary_neighbors_of_boundary_cells(
   const parallel::distributed::Triangulation<dim> &triangulation,
   const std::set<types::boundary_id>              &outlet_boundaries,
+  const std::set<types::boundary_id>              &none_boundaries,
   std::map<int, boundary_cells_info_struct<dim>>  &boundary_cells_information,
   const std::map<int, boundary_cells_info_struct<dim>>
     &global_boundary_cells_information)
@@ -762,13 +781,15 @@ BoundaryCellsInformation<dim>::add_boundary_neighbors_of_boundary_cells(
                   if (!neighboring_face->at_boundary())
                     continue;
 
-                  // Check if the neighboring face is a wall (not outlet nor
-                  // periodic)
+                  // Check if the neighboring face is a wall (not outlet, none
+                  // nor periodic)
                   const unsigned int face_id =
                     neighboring_cell->face_iterator_to_index(neighboring_face);
 
                   const bool face_is_wall =
                     (!outlet_boundaries.contains(
+                       neighboring_face->boundary_id()) &&
+                     !none_boundaries.contains(
                        neighboring_face->boundary_id()) &&
                      !neighboring_cell->has_periodic_neighbor(face_id));
 
