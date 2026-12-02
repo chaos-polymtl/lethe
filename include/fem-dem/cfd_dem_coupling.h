@@ -205,6 +205,16 @@ protected:
    */
   void
   load_balance();
+  
+  /**
+   * @brief Check if particles need to be inserted and perform insertion.
+   *
+   * Determines if new particles should be inserted into the simulation
+   * domain based on the insertion parameters and executes particle
+   * insertion using the configured insertion method.
+   */
+  void
+  insert_particles();
 
   /**
    * @brief Connect the signal for lost particles to the particle handler.
@@ -234,7 +244,7 @@ protected:
    * insertion using the configured insertion method.
    */
   void
-  insert_particles();
+  reinsert_particles_mortar();
 
   /**
    * @brief Calculate and add fluid-particle interaction forces.

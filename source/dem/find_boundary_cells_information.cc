@@ -158,6 +158,7 @@ BoundaryCellsInformation<dim>::find_boundary_cells_information(
           const int  face_id = cell->face_iterator_to_index(face);
           const bool is_open = open_boundaries.contains(face->boundary_id());
           const bool is_periodic = cell->has_periodic_neighbor(face_id);
+          const bool is_none = none_boundaries.contains(face->boundary_id());
 
           if (!is_open && !is_periodic)
             {
