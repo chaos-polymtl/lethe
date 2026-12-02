@@ -200,7 +200,7 @@ public:
   save(const std::string &prefix);
 
   /**
-   * @brief Read checkpoints to continuing averaging after restart.
+   * @brief Read checkpoints to continue averaging after restart.
    *
    * SolutionTransfer::deserialize() writes into the returned vectors, which
    * therefore depend on the vector type: a deal.II vector must hold the
