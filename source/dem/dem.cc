@@ -483,6 +483,7 @@ DEMSolver<dim, PropertiesIndex>::load_balance()
     triangulation,
     parameters.floating_walls,
     parameters.boundary_conditions.outlet_boundaries,
+    parameters.boundary_conditions.none_boundaries,
     parameters.mesh.check_for_diamond_cells,
     parameters.mesh.expand_particle_wall_contact_search,
     pcout);
@@ -1234,6 +1235,7 @@ DEMSolver<dim, PropertiesIndex>::solve()
     triangulation,
     parameters.floating_walls,
     parameters.boundary_conditions.outlet_boundaries,
+    parameters.boundary_conditions.none_boundaries,
     parameters.mesh.check_for_diamond_cells,
     parameters.mesh.expand_particle_wall_contact_search,
     pcout);

@@ -55,13 +55,27 @@ public:
     const parallel::distributed::Triangulation<dim>  &triangulation,
     const Parameters::Lagrangian::FloatingWalls<dim> &floating_wall_properties,
     const std::set<types::boundary_id>               &outlet_boundaries,
+    const std::set<types::boundary_id>               &none_boundaries,
     const bool                                       &check_diamond_cells,
     const bool               &expand_particle_wall_contact_search,
     const ConditionalOStream &pcout);
 
+  /**
+   * @brief Build boundary-cell information for fixed and moving meshes without
+   * floating walls.
+   *
+   * @param triangulation Triangulation to access the information of the cells
+   * @param outlet_boundaries A set which contains the outlet boundary IDs
+   * @param none_boundaries A set which contains the boundary IDs ignored by
+   * DEM wall contact handling
+   * @param check_diamond_cells If true, the diamond shaped cells are found and
+   * added to the particle-wall contact search cells
+   * @param pcout Parallel output stream
+   */
   void
   build(const parallel::distributed::Triangulation<dim> &triangulation,
         const std::set<types::boundary_id>              &outlet_boundaries,
+        const std::set<types::boundary_id>              &none_boundaries,
         const bool                                      &check_diamond_cells,
         const ConditionalOStream                        &pcout);
 
@@ -111,11 +125,14 @@ private:
    *
    * @param triangulation Triangulation to access the information of the cells
    * @param outlet_boundaries A set which contains the outlet boundary IDs
+   * @param none_boundaries A set which contains the boundary IDs ignored by
+   * DEM wall contact handling
    */
   void
   find_boundary_cells_information(
     const parallel::distributed::Triangulation<dim> &triangulation,
-    const std::set<types::boundary_id>              &outlet_boundaries);
+    const std::set<types::boundary_id>              &outlet_boundaries,
+    const std::set<types::boundary_id>              &none_boundaries);
 
   /**
    * Loops over all the cells to find boundary cells, find the global boundary
@@ -125,11 +142,14 @@ private:
    *
    * @param triangulation Triangulation to access the information of the cells
    * @param outlet_boundaries A set which contains the outlet boundary IDs
+   * @param none_boundaries A set which contains the boundary IDs ignored by
+   * DEM wall contact handling
    */
   void
   find_global_boundary_cells_with_faces(
     const parallel::distributed::Triangulation<dim> &triangulation,
-    const std::set<types::boundary_id>              &outlet_boundaries);
+    const std::set<types::boundary_id>              &outlet_boundaries,
+    const std::set<types::boundary_id>              &none_boundaries);
 
   /**
    * Loops over all the cells to find cells which should be searched for
@@ -153,6 +173,8 @@ private:
    *
    * @param triangulation Triangulation to access the information of the cells
    * @param outlet_boundaries A set which contains the outlet boundary IDs
+   * @param none_boundaries A set which contains the boundary IDs ignored by
+   * DEM wall contact handling
    * @param check_diamond_cells If true, the diamond shaped cells are found and added to the particle-wall contact search cells
    * @param pcout
    */
@@ -160,6 +182,7 @@ private:
   add_cells_with_boundary_lines_to_boundary_cells(
     const parallel::distributed::Triangulation<dim> &triangulation,
     const std::set<types::boundary_id>              &outlet_boundaries,
+    const std::set<types::boundary_id>              &none_boundaries,
     const bool                                      &check_diamond_cells,
     const ConditionalOStream                        &pcout);
 
@@ -191,6 +214,8 @@ private:
    * @param boundary_cells_information A container that contains the information
    * of all the boundary cells with boundary faces
    * @param outlet_boundaries A set which contains the outlet boundary IDs
+   * @param none_boundaries A set which contains the boundary IDs ignored by
+   * DEM wall contact handling
    * @param global_boundary_cells_information A map that contains the geometrical
    * information of all (global) boundary cells
    */
@@ -198,6 +223,7 @@ private:
   add_boundary_neighbors_of_boundary_cells(
     const parallel::distributed::Triangulation<dim> &triangulation,
     const std::set<types::boundary_id>              &outlet_boundaries,
+    const std::set<types::boundary_id>              &none_boundaries,
     std::map<int, boundary_cells_info_struct<dim>>  &boundary_cells_information,
     const std::map<int, boundary_cells_info_struct<dim>>
       &global_boundary_cells_information);
