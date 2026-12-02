@@ -1434,24 +1434,7 @@ struct particle_comparison
   }
 };
 
-/**
- * @brief Operator overloading to enable using triangulation cells as map keys.
- */
 using namespace dealii;
-
-template <int dim>
-struct cut_cell_comparison
-{
-  inline bool
-  operator()(
-    const typename Triangulation<dim - 1, dim>::active_cell_iterator &cell_1,
-    const typename Triangulation<dim - 1, dim>::active_cell_iterator &cell_2)
-    const
-  {
-    return cell_1->global_active_cell_index() <
-           cell_2->global_active_cell_index();
-  }
-};
 
 /**
  * @brief Hash functor to enable using cut-cell (embedded triangulation)
