@@ -318,17 +318,22 @@ The wall to which the jet attaches depends on the initial perturbation, so the p
 
   python3 velocity_profiles.py -Re 610
 
-The profiles at :math:`x/H = 29`, :math:`44` and :math:`60` are:
+The profiles at :math:`x/H = 3.5`, :math:`5`, :math:`14`, :math:`29`, :math:`44` and :math:`60` are:
 
-.. image:: image/Reynolds610-5.png
-    :width: 400
+.. list-table::
 
-.. image:: image/Reynolds610-6.png
-    :width: 400
-
-.. image:: image/Reynolds610-7.png
-    :align: center
-    :width: 400
+    * - .. image:: image/Reynolds610-1.png
+           :width: 300
+      - .. image:: image/Reynolds610-2.png
+           :width: 300
+    * - .. image:: image/Reynolds610-3.png
+           :width: 300
+      - .. image:: image/Reynolds610-5.png
+           :width: 300
+    * - .. image:: image/Reynolds610-6.png
+           :width: 300
+      - .. image:: image/Reynolds610-7.png
+           :width: 300
 
 Lethe agrees well with the numerical results of Durst et al. at all the cross-sections. The largest deviation from the measurements occurs at :math:`x/H = 29`, where Durst et al. also report their largest deviation and question the two-dimensionality of the flow.
 
