@@ -913,33 +913,6 @@ CFDDEMSolver<dim, PropertiesIndex>::load_balance()
 
 template <int dim, typename PropertiesIndex>
 void
-CFDDEMSolver<dim, PropertiesIndex>::insert_particles()
-{
-  // If the insertion frequency is set to 0, then no particles are going
-  // to be inserted in the CFD-DEM simulation and the function returns
-  if (dem_parameters.insertion_info.insertion_frequency == 0)
-    return;
-
-  const auto parallel_triangulation =
-    dynamic_cast<parallel::distributed::Triangulation<dim> *>(
-      &*this->triangulation);
-  if ((this->simulation_control->get_iteration_number() %
-       dem_parameters.insertion_info.insertion_frequency) == 1 ||
-      this->simulation_control->get_iteration_number() == 1)
-    {
-      insertion_object->insert(this->particle_handler,
-                               *parallel_triangulation,
-                               dem_parameters);
-
-      dem_action_manager->particle_insertion_step();
-
-      // Sort particles after insertion
-      sort_particles_into_subdomains_and_cells();
-    }
-}
-
-template <int dim, typename PropertiesIndex>
-void
 CFDDEMSolver<dim, PropertiesIndex>::add_fluid_particle_interaction_force()
 {
   for (auto particle = this->particle_handler.begin();

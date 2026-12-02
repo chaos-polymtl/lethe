@@ -762,15 +762,13 @@ BoundaryCellsInformation<dim>::add_boundary_neighbors_of_boundary_cells(
                   if (!neighboring_face->at_boundary())
                     continue;
 
-                  // Check if the neighboring face is a wall (not outlet, none
-                  // nor periodic)
+                  // Check if the neighboring face is a wall (not outlet nor
+                  // periodic)
                   const unsigned int face_id =
                     neighboring_cell->face_iterator_to_index(neighboring_face);
 
                   const bool face_is_wall =
                     (!outlet_boundaries.contains(
-                       neighboring_face->boundary_id()) &&
-                     !none_boundaries.contains(
                        neighboring_face->boundary_id()) &&
                      !neighboring_cell->has_periodic_neighbor(face_id));
 
