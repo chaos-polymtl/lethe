@@ -205,7 +205,7 @@ protected:
    */
   void
   load_balance();
-  
+
   /**
    * @brief Check if particles need to be inserted and perform insertion.
    *
