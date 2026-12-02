@@ -51,9 +51,9 @@ AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
     const double                          &current_time,
     const double                          &time_step)
 {
-  // Average velocities, pressure and Reynolds stresses. This also updates the
-  // averaging time and the average velocities <u>_n, which include the
-  // current time step.
+  // Average velocities, pressure and Reynolds stresses. After this call, the
+  // averaging time and the average velocities <u>_n include the current
+  // time step.
   AverageVelocities<dim, VectorType, DofsType>::calculate_average_velocities(
     local_evaluation_point, post_processing, current_time, time_step);
 
