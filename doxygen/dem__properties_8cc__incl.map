@@ -1,12 +1,11 @@
 <map id="/home/runner/work/lethe/lethe/source/core/dem_properties.cc" name="/home/runner/work/lethe/lethe/source/core/dem_properties.cc">
-<area shape="rect" id="Node000001" title=" " alt="" coords="82,5,264,67"/>
-<area shape="rect" id="Node000002" href="$dem__properties_8h.html" title="DEM particle property definitions and output name management." alt="" coords="30,115,197,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,65,132,103,128,100,151,69"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="184,191,275,218"/>
-<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="190,65,212,114,227,176,222,175,207,116,188,70"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="42,5,224,67"/>
+<area shape="rect" id="Node000002" href="$dem__properties_8h.html" title="DEM particle property definitions and output name management." alt="" coords="50,115,217,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,65,136,100,131,98,132,70"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,191,64,218"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="102,142,61,182,58,178,97,144"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="135,141,198,181,193,183,133,146"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="87,191,150,218"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="116,141,119,176,114,174,112,145"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="118,143,66,184,62,179,113,144"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="88,191,179,218"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="135,141,136,176,131,174,131,145"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="203,191,266,218"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="152,141,207,181,202,182,150,146"/>
 </map>

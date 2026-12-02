@@ -1,13 +1,11 @@
 <map id="/home/runner/work/lethe/lethe/include/dem/visualization.h" name="/home/runner/work/lethe/lethe/include/dem/visualization.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="534,5,775,50"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="449,5,690,50"/>
 <area shape="rect" id="Node000002" href="$dem_8h.html" title=" " alt="" coords="236,106,423,151"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="567,56,402,108,400,103,571,54"/>
-<area shape="rect" id="Node000008" href="$ray__tracing_8cc.html" title=" " alt="" coords="447,98,628,160"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="620,59,575,100,571,95,616,61"/>
-<area shape="rect" id="Node000009" href="$visualization_8cc.html" title=" " alt="" coords="652,106,895,151"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="692,57,750,106,745,106,691,62"/>
-<area shape="rect" id="Node000010" href="$fluid__dynamics__sharp_8cc.html" title=" " alt="" coords="918,98,1103,160"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="749,52,907,95,921,101,916,101,906,101,748,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="500,58,383,108,381,104,505,55"/>
+<area shape="rect" id="Node000008" href="$visualization_8cc.html" title=" " alt="" coords="448,106,691,151"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="571,63,572,107,567,105,568,68"/>
+<area shape="rect" id="Node000009" href="$fluid__dynamics__sharp_8cc.html" title=" " alt="" coords="714,98,899,160"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="636,54,737,97,731,98,635,59"/>
 <area shape="rect" id="Node000003" href="$cfd__dem__coupling_8h.html" title=" " alt="" coords="5,208,187,269"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="267,160,163,209,160,205,270,156"/>
 <area shape="rect" id="Node000005" href="$cfd__dem__coupling__matrix__free_8h.html" title=" " alt="" coords="210,208,448,269"/>
