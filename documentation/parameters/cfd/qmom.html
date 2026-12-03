@@ -691,7 +691,7 @@ subsection QMOM
   subsection scalars
     set Function expression = 0
   end
-  subsection distribution
+  subsection particle distribution
     set type                = none
     set Function expression = 0
   end
@@ -708,7 +708,7 @@ end
 <p>The function expressions are ignored if <code class="docutils literal notranslate"><span class="pre">number</span> <span class="pre">of</span> <span class="pre">scalars</span></code> is 0.</p>
 </div>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">distribution</span></code>: particle size distribution from which the moments are computed.</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">particle</span> <span class="pre">distribution</span></code>: particle size distribution from which the moments are computed.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">type</span></code>: family of the particle size distribution. The moments of each family are computed analytically by QMOMKit. The choices are:</p>
 <ul>
@@ -732,7 +732,7 @@ end
   subsection scalars
     set Function expression = 1; 0
   end
-  subsection distribution
+  subsection particle distribution
     set type                = lognormal
     set Function expression = 1e18; log(1e-7); 0.3
   end

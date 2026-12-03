@@ -25,7 +25,7 @@ If the problem being simulated has a known analytical solution, or an exact solu
       subsection scalars
         set Function expression = 0
       end
-      subsection distribution
+      subsection particle distribution
         set type                = none
         set Function expression = 0
       end
