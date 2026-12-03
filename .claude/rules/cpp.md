@@ -129,6 +129,23 @@ The warnings build is Debug with `-Wall -Wextra -Wpedantic -pedantic-errors
    */
   ```
 
+- In the Doxygen comments of the headers (`/** ... */` and `///`), write
+  equations and math symbols in LaTeX, which Doxygen renders with MathJax:
+  `\f$ ... \f$` inline and `\f[ ... \f]` for a displayed equation. Keep code
+  names (`n_scalars`, `values[k]`) and units (m^3/s) as plain text, and keep
+  plain text in the `//` comments inside functions, which Doxygen does not
+  render. See `include/solvers/qmom_source_terms.h`.
+
+  ```cpp
+  /**
+   * @brief Moments of the log-normal distribution of the nuclei sizes,
+   * \f[
+   * E[\xi^k] = \exp\left(k \mu + \frac{k^2 s^2}{2}\right),
+   * \f]
+   * with \f$\mu\f$ and \f$s^2\f$ the mean and variance of \f$\ln \xi\f$.
+   */
+  ```
+
 - clang-format regroups and sorts includes (`IncludeBlocks: Regroup`): Lethe
   modules first, then deal.II, Boost, other third-party, and the standard
   library. Add an include anywhere in the block and run
