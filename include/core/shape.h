@@ -2835,8 +2835,11 @@ public:
   initialize_bounding_box();
 
   /**
-   * @brief Returns the value of the basis function for a given distance.
-   * Inspired by Optimad Bitpit. https://github.com/optimad/bitpit
+   * @brief Return the value of the basis function at a given distance.
+   *
+   * This function is inspired by Optimad Bitpit
+   * (https://github.com/optimad/bitpit).
+   *
    * @param basis_function basis function to be used for calculation
    * @param distance distance to the node normalized by the support radius
    */
@@ -2845,8 +2848,11 @@ public:
                           const double           distance) const;
 
   /**
-   * @brief Returns the derivative of the basis function for a given distance.
-   * Inspired by Optimad Bitpit. https://github.com/optimad/bitpit
+   * @brief Return the derivative of the basis function at a given distance.
+   *
+   * This function is inspired by Optimad Bitpit
+   * (https://github.com/optimad/bitpit).
+   *
    * @param basis_function basis function to be used for calculation
    * @param distance distance to the node normalized by the support radius
    */
