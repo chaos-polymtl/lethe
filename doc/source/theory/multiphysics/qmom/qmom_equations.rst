@@ -60,7 +60,7 @@ Each scalar :math:`\psi_i`, :math:`0 \le i < n_s`, is advected and diffused, wit
 
 The diffusivity of each scalar is constant and given by the ``scalar diffusivities`` of the QMOM subsection (see :doc:`../../../parameters/cfd/qmom`). It is zero by default, in which case the scalar is only advected.
 
-Each moment :math:`M_k`, :math:`0 \le k < K`, is only advected, with a source term :math:`S_{M_k}`:
+Each moment :math:`M_k`, :math:`0 \le k < K`, has no physical diffusivity: it is advected, with a source term :math:`S_{M_k}`:
 
 .. math::
 
