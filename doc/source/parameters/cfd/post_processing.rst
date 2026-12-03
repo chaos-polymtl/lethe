@@ -76,6 +76,10 @@ This subsection controls the post-processing other than the forces and torque on
     set calculate tracer flow rate  = false
     set tracer flow rate name       = tracer_flow_rate
 
+    # QMOM postprocessing
+    set calculate qmom statistics = false
+    set qmom statistics name      = qmom_statistics
+
     # Thermal postprocessing
     set postprocessed fluid               = both
     set calculate temperature statistics  = false
@@ -243,6 +247,14 @@ Multiphysics Post-processing
         Do not forget to ``set tracer = true`` in the :doc:`multiphysics` subsection of the ``.prm``.
 
     * ``tracer statistics name``: output filename for tracer statistics calculations.
+
+* ``calculate qmom statistics``: controls if calculation of the statistics of the scalars and moments of the QMOM physics is enabled. Statistics include: minimum, maximum, average and standard-deviation of each scalar and moment. The output table has one column per statistic and per field, named after the field, for example ``moment_0_average``.
+
+    .. warning::
+
+        Do not forget to ``set qmom = true`` in the :doc:`multiphysics` subsection of the ``.prm``.
+
+    * ``qmom statistics name``: output filename for QMOM statistics calculations.
 
 * ``postprocessed fluid``: fluid domain used for thermal postprocesses. Choices are : ``fluid_0``, ``fluid_1``, or ``both`` (default).
     * For monophasic simulations (``set cls = false`` in :doc:`multiphysics`), ``both`` and ``fluid_0`` are equivalent and the temperature statistics are computed over the entire domain.
