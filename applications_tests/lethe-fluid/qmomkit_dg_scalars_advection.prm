@@ -7,10 +7,14 @@
 # Transport of two scalars and of the moments of a log-normal particle size
 # distribution by a uniform velocity. The first scalar and the number density
 # vary along x and are advected without deformation, so that they are a
-# translation of their initial condition. The second scalar is uniform and
-# increases with a uniform source term of 1, so that it is 2 + t everywhere and
-# is integrated exactly. The scalars and the moments are constant in phase
-# space.
+# translation of their initial condition: their error is dominated by the
+# space discretization. The second scalar is uniform and increases with a
+# uniform source term of 3 t^2, so that it is 2 + t^3 everywhere: it has no
+# space error, so its error is the time error of BDF2. The scalars and the
+# moments are constant in phase space.
+# The tests qmomkit_dg_scalars_advection_space_refinement and
+# qmomkit_dg_scalars_advection_time_refinement halve the cell size and the
+# time step of this test.
 
 set dimension = 2
 
@@ -72,7 +76,7 @@ end
 subsection source term
   subsection QMOM
     subsection scalars
-      set Function expression = 0; 1
+      set Function expression = 0; 3 * t * t
     end
   end
 end
@@ -116,7 +120,7 @@ subsection analytical solution
   end
   subsection QMOM
     subsection scalars
-      set Function expression = 1 + 0.5 * sin(2 * pi * (x - t)); 2 + t
+      set Function expression = 1 + 0.5 * sin(2 * pi * (x - t)); 2 + t * t * t
     end
     subsection distribution
       set type                = lognormal
@@ -161,7 +165,7 @@ subsection boundary conditions qmom
     set type = dirichlet
     subsection dirichlet
       subsection scalars
-        set Function expression = 1 + 0.5 * sin(2 * pi * (x - t)); 2 + t
+        set Function expression = 1 + 0.5 * sin(2 * pi * (x - t)); 2 + t * t * t
       end
       subsection distribution
         set type                = lognormal

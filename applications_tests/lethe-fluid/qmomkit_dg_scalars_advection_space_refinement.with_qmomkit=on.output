@@ -1,0 +1,150 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       80
+   Number of degrees of freedom: 369
+   Volume of triangulation:      5.000000e-02
+   Number of QMOM degrees of freedom: 1920 (6 components of 320)
+
+*******************************************************************************
+Transient iteration: 1        Time: 0.002    Time step: 0.002    CFL: 0.177245
+*******************************************************************************
+L2 error velocity: 1.241267e-17
+Relative L2 error advected_scalar: 7.227344e-04
+Relative L2 error source_scalar: 7.985802e-09
+Relative L2 error moment_0: 7.227344e-04
+Relative L2 error moment_1: 7.227344e-04
+Relative L2 error moment_2: 7.227344e-04
+Relative L2 error moment_3: 7.227344e-04
+
+********************************************************************************
+Transient iteration: 2        Time: 0.005    Time step: 0.003    CFL: 0.0708982
+********************************************************************************
+L2 error velocity: 1.241267e-17
+Relative L2 error advected_scalar: 7.715442e-04
+Relative L2 error source_scalar: 2.649862e-08
+Relative L2 error moment_0: 7.715442e-04
+Relative L2 error moment_1: 7.715442e-04
+Relative L2 error moment_2: 7.715442e-04
+Relative L2 error moment_3: 7.715442e-04
+
+*******************************************************************************
+Transient iteration: 3        Time: 0.01     Time step: 0.005    CFL: 0.106347
+*******************************************************************************
+L2 error velocity: 1.241267e-17
+Relative L2 error advected_scalar: 8.221323e-04
+Relative L2 error source_scalar: 9.965684e-08
+Relative L2 error moment_0: 8.221323e-04
+Relative L2 error moment_1: 8.221323e-04
+Relative L2 error moment_2: 8.221323e-04
+Relative L2 error moment_3: 8.221323e-04
+
+*******************************************************************************
+Transient iteration: 4        Time: 0.015    Time step: 0.005    CFL: 0.177245
+*******************************************************************************
+L2 error velocity: 1.241267e-17
+Relative L2 error advected_scalar: 8.399665e-04
+Relative L2 error source_scalar: 2.068539e-07
+Relative L2 error moment_0: 8.399665e-04
+Relative L2 error moment_1: 8.399665e-04
+Relative L2 error moment_2: 8.399665e-04
+Relative L2 error moment_3: 8.399665e-04
+
+*******************************************************************************
+Transient iteration: 5        Time: 0.02     Time step: 0.005    CFL: 0.177245
+*******************************************************************************
+L2 error velocity: 1.241267e-17
+Relative L2 error advected_scalar: 8.431869e-04
+Relative L2 error source_scalar: 3.251444e-07
+Relative L2 error moment_0: 8.431869e-04
+Relative L2 error moment_1: 8.431869e-04
+Relative L2 error moment_2: 8.431869e-04
+Relative L2 error moment_3: 8.431869e-04
+
+*******************************************************************************
+Transient iteration: 6        Time: 0.025    Time step: 0.005    CFL: 0.177245
+*******************************************************************************
+L2 error velocity: 1.241267e-17
+Relative L2 error advected_scalar: 8.425441e-04
+Relative L2 error source_scalar: 4.468746e-07
+Relative L2 error moment_0: 8.425441e-04
+Relative L2 error moment_1: 8.425441e-04
+Relative L2 error moment_2: 8.425441e-04
+Relative L2 error moment_3: 8.425441e-04
+
+*******************************************************************************
+Transient iteration: 7        Time: 0.03     Time step: 0.005    CFL: 0.177245
+*******************************************************************************
+L2 error velocity: 1.241267e-17
+Relative L2 error advected_scalar: 8.417684e-04
+Relative L2 error source_scalar: 5.694823e-07
+Relative L2 error moment_0: 8.417684e-04
+Relative L2 error moment_1: 8.417684e-04
+Relative L2 error moment_2: 8.417684e-04
+Relative L2 error moment_3: 8.417684e-04
+
+*******************************************************************************
+Transient iteration: 8        Time: 0.035    Time step: 0.005    CFL: 0.177245
+*******************************************************************************
+L2 error velocity: 1.241267e-17
+Relative L2 error advected_scalar: 8.415589e-04
+Relative L2 error source_scalar: 6.921040e-07
+Relative L2 error moment_0: 8.415589e-04
+Relative L2 error moment_1: 8.415589e-04
+Relative L2 error moment_2: 8.415589e-04
+Relative L2 error moment_3: 8.415589e-04
+
+*******************************************************************************
+Transient iteration: 9        Time: 0.04     Time step: 0.005    CFL: 0.177245
+*******************************************************************************
+L2 error velocity: 1.241267e-17
+Relative L2 error advected_scalar: 8.417558e-04
+Relative L2 error source_scalar: 8.144469e-07
+Relative L2 error moment_0: 8.417558e-04
+Relative L2 error moment_1: 8.417558e-04
+Relative L2 error moment_2: 8.417558e-04
+Relative L2 error moment_3: 8.417558e-04
+
+*******************************************************************************
+Transient iteration: 10       Time: 0.045    Time step: 0.005    CFL: 0.177245
+*******************************************************************************
+L2 error velocity: 1.241267e-17
+Relative L2 error advected_scalar: 8.421172e-04
+Relative L2 error source_scalar: 9.364113e-07
+Relative L2 error moment_0: 8.421172e-04
+Relative L2 error moment_1: 8.421172e-04
+Relative L2 error moment_2: 8.421172e-04
+Relative L2 error moment_3: 8.421172e-04
+
+*******************************************************************************
+Transient iteration: 11       Time: 0.05     Time step: 0.005    CFL: 0.177245
+*******************************************************************************
+L2 error velocity: 1.241267e-17
+Relative L2 error advected_scalar: 8.424948e-04
+Relative L2 error source_scalar: 1.057962e-06
+Relative L2 error moment_0: 8.424948e-04
+Relative L2 error moment_1: 8.424948e-04
+Relative L2 error moment_2: 8.424948e-04
+Relative L2 error moment_3: 8.424948e-04
+ time  error_velocity 
+0.0020   1.241267e-17 
+0.0050   1.241267e-17 
+0.0100   1.241267e-17 
+0.0150   1.241267e-17 
+0.0200   1.241267e-17 
+0.0250   1.241267e-17 
+0.0300   1.241267e-17 
+0.0350   1.241267e-17 
+0.0400   1.241267e-17 
+0.0450   1.241267e-17 
+0.0500   1.241267e-17 
+ time  relative_error_advected_scalar relative_error_source_scalar relative_error_moment_0 relative_error_moment_1 relative_error_moment_2 relative_error_moment_3 
+0.0020                   7.227344e-04                 7.985802e-09            7.227344e-04            7.227344e-04            7.227344e-04            7.227344e-04 
+0.0050                   7.715442e-04                 2.649862e-08            7.715442e-04            7.715442e-04            7.715442e-04            7.715442e-04 
+0.0100                   8.221323e-04                 9.965684e-08            8.221323e-04            8.221323e-04            8.221323e-04            8.221323e-04 
+0.0150                   8.399665e-04                 2.068539e-07            8.399665e-04            8.399665e-04            8.399665e-04            8.399665e-04 
+0.0200                   8.431869e-04                 3.251444e-07            8.431869e-04            8.431869e-04            8.431869e-04            8.431869e-04 
+0.0250                   8.425441e-04                 4.468746e-07            8.425441e-04            8.425441e-04            8.425441e-04            8.425441e-04 
+0.0300                   8.417684e-04                 5.694823e-07            8.417684e-04            8.417684e-04            8.417684e-04            8.417684e-04 
+0.0350                   8.415589e-04                 6.921040e-07            8.415589e-04            8.415589e-04            8.415589e-04            8.415589e-04 
+0.0400                   8.417558e-04                 8.144469e-07            8.417558e-04            8.417558e-04            8.417558e-04            8.417558e-04 
+0.0450                   8.421172e-04                 9.364113e-07            8.421172e-04            8.421172e-04            8.421172e-04            8.421172e-04 
+0.0500                   8.424948e-04                 1.057962e-06            8.424948e-04            8.424948e-04            8.424948e-04            8.424948e-04 
