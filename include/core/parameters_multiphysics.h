@@ -892,10 +892,10 @@ namespace Parameters
    *
    * The scalars are given as a list of expressions, one per scalar, in the
    * "scalars" subsection. The moments are not given one by one: they are the
-   * moments of a particle size distribution, defined in the "distribution"
-   * subsection by its family and by a list of expressions whose first entry is
-   * the number density, in particles per m^3, followed by the parameters of
-   * the family.
+   * moments of a particle size distribution, defined in the "particle
+   * distribution" subsection by its family and by a list of expressions whose
+   * first entry is the number density, in particles per m^3, followed by the
+   * parameters of the family.
    *
    * The number of scalars is not known when the parameters are declared. The
    * number of components of the scalars function is therefore the number of
@@ -920,8 +920,10 @@ namespace Parameters
     std::shared_ptr<Functions::ParsedFunction<dim>> distribution;
 
     /**
-     * @brief Declare the "scalars" and "distribution" subsections in the
-     * current subsection. All the functions are zero and the distribution type
+     * @brief Declare the "scalars" and "particle distribution"
+     * subsections in the current subsection.
+     *
+     * All the functions are zero and the distribution type
      * is none by default.
      *
      * @param[in,out] prm Parameter handler.
@@ -930,8 +932,10 @@ namespace Parameters
     declare_parameters(ParameterHandler &prm);
 
     /**
-     * @brief Parse the "scalars" and "distribution" subsections of the
-     * current subsection. The number of components of each function is the
+     * @brief Parse the "scalars" and "particle distribution"
+     * subsections of the current subsection.
+     *
+     * The number of components of each function is the
      * number of expressions separated by semicolons. The number of expressions
      * of the distribution must be one (the number density) plus the number of
      * parameters of its family.

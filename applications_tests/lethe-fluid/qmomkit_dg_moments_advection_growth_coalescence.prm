@@ -64,7 +64,7 @@ subsection initial conditions
     set Function expression = 1; 0; 0
   end
   subsection QMOM
-    subsection distribution
+    subsection particle distribution
       set type                = weibull
       set Function expression = 1e18 * (1 + 0.5 * sin(2 * pi * x)); 3; 1e-7
     end
@@ -109,7 +109,7 @@ subsection analytical solution
     set Function expression = 1; 0; 0
   end
   subsection QMOM
-    subsection distribution
+    subsection particle distribution
       set type                = weibull
       set Function expression = 1e18 * (1 + 0.5 * sin(2 * pi * (x - t))) / (1 + 10 * (1 + 0.5 * sin(2 * pi * (x - t))) * t); 3; 1e-7 * exp(2 * t) * (1 + 10 * (1 + 0.5 * sin(2 * pi * (x - t))) * t)^(1/3)
     end
@@ -151,7 +151,7 @@ subsection boundary conditions qmom
     set id   = 0
     set type = dirichlet
     subsection dirichlet
-      subsection distribution
+      subsection particle distribution
         set type                = weibull
         set Function expression = 1e18 * (1 + 0.5 * sin(2 * pi * (x - t))) / (1 + 10 * (1 + 0.5 * sin(2 * pi * (x - t))) * t); 3; 1e-7 * exp(2 * t) * (1 + 10 * (1 + 0.5 * sin(2 * pi * (x - t))) * t)^(1/3)
       end

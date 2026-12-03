@@ -57,7 +57,7 @@ subsection initial conditions
     set Function expression = 0; 0; 0
   end
   subsection QMOM
-    subsection distribution
+    subsection particle distribution
       set type                = weibull
       set Function expression = 1e18; 3; 1e-7
     end
@@ -102,7 +102,7 @@ subsection analytical solution
     set Function expression = 0; 0; 0
   end
   subsection QMOM
-    subsection distribution
+    subsection particle distribution
       set type                = weibull
       set Function expression = 1e18 / (1 + 10 * t); 3; 1e-7 * (1 + 10 * t)^(1/3)
     end

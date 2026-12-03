@@ -45,7 +45,7 @@ parse_functions(const std::string &type, const std::string &expressions)
   prm.leave_subsection();
 
   prm.parse_input_from_string("subsection QMOM\n"
-                              "  subsection distribution\n"
+                              "  subsection particle distribution\n"
                               "    set type                = " +
                               type +
                               "\n"
