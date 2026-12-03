@@ -632,8 +632,8 @@ QMOMSourceTerms::QMOMSourceTerms(const Parameters::QMOM &qmom_parameters)
       std::ranges::fill(growth_rates, 0.);
   };
 
-  // Coalescence: its rate depends on the quadrature of the current stage of
-  // the integration, whose nodes are gathered from the context
+  // Coalescence: its rate depends on the phase-space quadrature of the current
+  // stage of the integration, whose nodes are gathered from the context
   moment_source = [this](const double                      time,
                          const qmomkit::QmomSourceContext &context) {
     std::vector<double> moment_rates(context.size(), 0.);

@@ -10,7 +10,9 @@ Transported Quantities
 The QMOM physics transports:
 
 * :math:`n_s` user-defined scalar fields;
-* :math:`K` moments :math:`M_0, \dots, M_{K-1}` of the particle size distribution. The quadrature has :math:`N = \lceil K/2 \rceil` nodes, since :math:`N` nodes are defined by :math:`K=2N` moments.
+* :math:`K` moments :math:`M_0, \dots, M_{K-1}` of the particle size distribution. The phase-space quadrature has :math:`N = \lceil K/2 \rceil` nodes, since :math:`N` nodes are defined by :math:`K=2N` moments.
+
+The phase-space quadrature represents the phase distribution by :math:`N` nodes. It is different from the quadrature of the cells, used to integrate in physical space.
 
 The moment of order :math:`k` of a particle size distribution is:
 
@@ -42,10 +44,10 @@ With the Lie splitting, a time step from :math:`t^n` to :math:`t^{n+1}` starts o
 #. Evolution in phase space, independently, at every degree of freedom (see `Evolution in Phase Space`_):
 
    * the scalars keep their values at the end of their transport during the whole phase-space step;
-   * the moments at the end of their transport are inverted into a quadrature, which is evolved by the nucleation, the growth and the coalescence, whose rates may depend on these scalars, and the moments are rebuilt from it;
+   * the moments at the end of their transport are inverted into a phase-space quadrature, which is evolved by the nucleation, the growth and the coalescence, whose rates may depend on these scalars, and the moments are rebuilt from it;
    * if the process couples the scalars to the particles, the scalars are then updated with this change of the moments, e.g. the free lipids consumed by the lipid nanoparticles (see :ref:`qmom-lipid-nanoparticle-production`).
 
-The time step ends with the phase-space evolution. The moments of every degree of freedom with particles are therefore rebuilt from a quadrature at the end of every time step, and the scalars include the mass exchanged with the particles during the time step.
+The time step ends with the phase-space evolution. The moments of every degree of freedom with particles are therefore rebuilt from a phase-space quadrature at the end of every time step, and the scalars include the mass exchanged with the particles during the time step.
 
 Transport in Physical Space
 ---------------------------
@@ -72,7 +74,7 @@ The equations are linear, so no non-linear solver is used. Since the moments hav
 Evolution in Phase Space
 ------------------------
 
-The evolution in phase space is done by QMOMKit, independently at every degree of freedom: since the element is nodal and discontinuous, the moments of a degree of freedom are the moments at its support point. They are inverted into a quadrature of :math:`N` nodes, of weights :math:`w_i` and abscissas (sizes) :math:`\xi_i`, with the Wheeler algorithm, the quadrature is evolved over the time step, and the moments are rebuilt from it:
+The evolution in phase space is done by QMOMKit, independently at every degree of freedom: since the element is nodal and discontinuous, the moments of a degree of freedom are the moments at its support point. They are inverted into a phase-space quadrature of :math:`N` nodes, of weights :math:`w_i` and abscissas (sizes) :math:`\xi_i`, with the Wheeler algorithm, the phase-space quadrature is evolved over the time step, and the moments are rebuilt from it:
 
 .. math::
 
@@ -115,7 +117,7 @@ The nucleation creates particles at the rate :math:`J`, the number of particles 
 
   S_{\text{nucleation},k} = J \exp\left(k \mu + \frac{k^2 s^2}{2}\right), \quad s^2 = \ln\left(1 + \frac{\sigma^2}{m^2}\right), \quad \mu = \ln(m) - \frac{s^2}{2}
 
-The standard deviation :math:`\sigma` must be strictly positive: nuclei of a single size would have moments that can only be inverted into a single quadrature node.
+The standard deviation :math:`\sigma` must be strictly positive: nuclei of a single size would have moments that can only be inverted into a single node of the phase-space quadrature.
 
 Coalescence
 ^^^^^^^^^^^
@@ -133,14 +135,14 @@ Time Integration in Phase Space
 
 The changes of the moments due to the nucleation and the coalescence are integrated with a third-order Runge-Kutta method, and combined with the growth within the phase-space step by a Strang splitting, the default of QMOMKit. This inner splitting is distinct from the splitting of the transport and the phase-space evolution. QMOMKit also provides two first-order alternatives (growth then sources, or sources then growth), which are not exposed as parameters.
 
-The rates of the three mechanisms can depend on the scalars of the degree of freedom, which keep their values at the end of their transport during the whole phase-space step (see :ref:`qmom-operator-splitting`): the models of the generic process do not use them, while those of the lipid nanoparticle production process compute the supersaturation of the lipid from them (see :ref:`qmom-lipid-nanoparticle-production`). If the process couples the scalars to the particles, the scalars are only updated at the end of the phase-space step, with the change of the moments. Without any mechanism enabled, the quadrature does not evolve and the moments are unchanged, up to the round-off of the inversion.
+The rates of the three mechanisms can depend on the scalars of the degree of freedom, which keep their values at the end of their transport during the whole phase-space step (see :ref:`qmom-operator-splitting`): the models of the generic process do not use them, while those of the lipid nanoparticle production process compute the supersaturation of the lipid from them (see :ref:`qmom-lipid-nanoparticle-production`). If the process couples the scalars to the particles, the scalars are only updated at the end of the phase-space step, with the change of the moments. Without any mechanism enabled, the phase-space quadrature does not evolve and the moments are unchanged, up to the round-off of the inversion.
 
 Realizability
 ^^^^^^^^^^^^^
 
-Degrees of freedom without particles (:math:`M_0` below :math:`10^{-30}`) have no quadrature: only the nucleation changes their moments, with its rate integrated by the midpoint rule.
+Degrees of freedom without particles (:math:`M_0` below :math:`10^{-30}`) have no phase-space quadrature: only the nucleation changes their moments, with its rate integrated by the midpoint rule.
 
-The moments must nevertheless be realizable, i.e. be the moments of a distribution of positive sizes: the simulation stops with an error at the first time step where they cannot be inverted, for example because of the oscillations of the transport near steep gradients. Optionally, QMOMKit may instead reduce the number of quadrature nodes when the moments are close to the boundary of the realizable set.
+The moments must nevertheless be realizable, i.e. be the moments of a distribution of positive sizes: the simulation stops with an error at the first time step where they cannot be inverted, for example because of the oscillations of the transport near steep gradients. Optionally, QMOMKit may instead reduce the number of nodes of the phase-space quadrature when the moments are close to the boundary of the realizable set.
 
 References
 ----------

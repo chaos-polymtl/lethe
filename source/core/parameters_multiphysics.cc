@@ -56,8 +56,8 @@ DeclException1(
   QMOMOddNumberOfMomentsError,
   unsigned int,
   << "The \"number of moments\" of the QMOM subsection is " << arg1
-  << ", but it must be even: a quadrature of N nodes is built from 2N "
-  << "moments.");
+  << ", but it must be even: a phase-space quadrature of N nodes is built "
+  << "from 2N moments.");
 
 DeclException2(QMOMProcessConflictError,
                std::string,
@@ -832,11 +832,13 @@ Parameters::QMOMPhaseEvolution::declare_parameters(ParameterHandler &prm) const
   const QMOMPhaseEvolution defaults;
   prm.enter_subsection("phase evolution");
   {
-    prm.declare_entry("enable adaptive node count",
-                      Patterns::Tools::Convert<bool>::to_string(
-                        defaults.enable_adaptive_node_count),
-                      Patterns::Bool(),
-                      "Enable adaptive quadrature node count <true|false>");
+    prm.declare_entry(
+      "enable adaptive node count",
+      Patterns::Tools::Convert<bool>::to_string(
+        defaults.enable_adaptive_node_count),
+      Patterns::Bool(),
+      "Enable adaptive node count of the phase-space quadrature "
+      "<true|false>");
 
     prm.declare_entry("relative tolerance",
                       Patterns::Tools::Convert<double>::to_string(
@@ -971,7 +973,8 @@ Parameters::QMOMNucleation::parse_parameters(ParameterHandler &prm)
     nuclei_mean_size          = prm.get_double("nuclei mean size");
     nuclei_standard_deviation = prm.get_double("nuclei standard deviation");
     // A zero standard deviation would create nuclei of a single size, whose
-    // moments can only be inverted into a single quadrature node
+    // moments can only be inverted into a single node of the phase-space
+    // quadrature
     AssertThrow(nuclei_mean_size > 0. && nuclei_standard_deviation > 0.,
                 ExcMessage("The \"nuclei mean size\" (" +
                            Utilities::to_string(nuclei_mean_size) +
@@ -1056,7 +1059,7 @@ Parameters::QMOM::declare_parameters(ParameterHandler &prm) const
                         defaults.number_of_moments),
                       Patterns::Integer(2),
                       "Number of transported moments, which must be even. "
-                      "The quadrature has half as many nodes.");
+                      "The phase-space quadrature has half as many nodes.");
 
     declare_enum_entry(prm,
                        "splitting scheme",
@@ -1116,7 +1119,7 @@ Parameters::QMOM::parse_parameters(ParameterHandler &prm)
           for (const std::string_view name :
                magic_enum::enum_names<QMOMLipidNanoparticleScalar>())
             process_scalar_names.emplace_back(name);
-          process_number_of_moments = 8; // 4-node quadrature
+          process_number_of_moments = 8; // 4-node phase-space quadrature
           break;
       }
     if (process != QMOMProcess::generic)

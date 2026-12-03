@@ -12,10 +12,10 @@
  * vectors and do not depend on QMOMKit. QMOMSourceTerms gathers the models of
  * the three mechanisms and wraps them into the callbacks of QMOMKit.
  *
- * The phase space has a single dimension, the internal coordinate \f$\xi\f$
- * of the particles. A quadrature of the distribution is a set of nodes, each
- * with a weight (number of particles per m^3) and an abscissa (value of
- * \f$\xi\f$). The growth and nucleation models apply to any internal
+ * The phase space has a single dimension, the internal coordinate \f$\xi\f$ of
+ * the particles. The phase-space quadrature of the distribution is a set of
+ * nodes, each with a weight (number of particles per m^3) and an abscissa
+ * (value of \f$\xi\f$). The growth and nucleation models apply to any internal
  * coordinate; the coalescence model, which conserves the volume of the
  * particles, requires \f$\xi\f$ to be the particle size, in m. The units below
  * are given for that case.
@@ -52,8 +52,8 @@ using namespace dealii;
  * @brief Base class of the growth models.
  *
  * The growth rate \f$G\f$ is the velocity of the particle size \f$\xi\f$ in
- * phase space, in m/s: the abscissa of every node of the quadrature moves with
- * \f$d\xi/dt = G\f$, while its weight is unchanged.
+ * phase space, in m/s: the abscissa of every node of the phase-space quadrature
+ * moves with \f$d\xi/dt = G\f$, while its weight is unchanged.
  */
 class QMOMGrowthModelBase
 {
@@ -71,7 +71,8 @@ public:
   model_cast(const Parameters::QMOMGrowth &growth_parameters);
 
   /**
-   * @brief Compute the growth rate of every node of the quadrature.
+   * @brief Compute the growth rate of every node of the phase-space
+   * quadrature.
    *
    * @param[in] time Time, in s.
    * @param[in] local_scalars Values of the scalars at the degree of freedom
@@ -371,9 +372,9 @@ private:
  *
  * Two particles of sizes \f$\xi_1\f$ and \f$\xi_2\f$ merge at the rate given by
  * the kernel \f$\beta(\xi_1, \xi_2)\f$, in m^3/s, into a particle of the same
- * total volume, of size \f$(\xi_1^3 + \xi_2^3)^{1/3}\f$. With a quadrature of
- * weights \f$w_i\f$ and abscissas \f$\xi_i\f$, the rate of change of the
- * moment \f$M_k\f$ is:
+ * total volume, of size \f$(\xi_1^3 + \xi_2^3)^{1/3}\f$. With a phase-space
+ * quadrature of weights \f$w_i\f$ and abscissas \f$\xi_i\f$, the rate of change
+ * of the moment \f$M_k\f$ is:
  * \f[
  * \frac{dM_k}{dt} = \frac{1}{2} \sum_i \sum_j w_i w_j \beta(\xi_i, \xi_j)
  * \left[(\xi_i^3 + \xi_j^3)^{k/3} - \xi_i^k - \xi_j^k\right],
@@ -418,7 +419,7 @@ public:
 
   /**
    * @brief Compute the rate of change of the moments due to the coalescence
-   * of the nodes of a quadrature (see the class description).
+   * of the nodes of a phase-space quadrature (see the class description).
    *
    * The pairs that include a node of non-positive size are skipped, since these
    * nodes hold no particle that can merge.
@@ -956,8 +957,8 @@ public:
    * @brief Compute the rate of change of the moments due to the nucleation
    * alone, which is zero if the nucleation is disabled.
    *
-   * It is used where there are no particles, so that there is no quadrature to
-   * grow or coalesce.
+   * It is used where there are no particles, so that there is no phase-space
+   * quadrature to grow or coalesce.
    *
    * @param[in] time Time, in s.
    * @param[out] moment_rates Rates of change \f$dM_k/dt\f$ of the moments, of
@@ -969,8 +970,8 @@ public:
 
 #ifdef LETHE_WITH_QMOMKIT
   /**
-   * @brief Get the phase-space velocity of the quadrature nodes: the growth
-   * rate, or zero if the growth is disabled.
+   * @brief Get the velocity of the nodes of the phase-space quadrature: the
+   * growth rate, or zero if the growth is disabled.
    *
    * @return Reference to the phase-space velocity.
    */
@@ -1024,8 +1025,9 @@ private:
   /// Values of the scalars at the degree of freedom being evolved
   std::vector<double> local_scalars;
 
-  /// Weights and abscissas of the quadrature nodes, gathered for the
-  /// coalescence. They are members to avoid an allocation at every call.
+  /// Weights and abscissas of the nodes of the phase-space quadrature, gathered
+  /// for the coalescence. They are members to avoid an allocation at every
+  /// call.
   mutable std::vector<double> node_weights;
   mutable std::vector<double> node_abscissas;
 

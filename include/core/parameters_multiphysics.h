@@ -535,7 +535,7 @@ namespace Parameters
    */
   struct QMOMPhaseEvolution
   {
-    /// Enable the adaptive number of quadrature nodes
+    /// Enable the adaptive number of nodes of the phase-space quadrature
     bool enable_adaptive_node_count = false;
 
     /// Relative tolerance of the adaptive Runge-Kutta integration of the
@@ -1030,10 +1030,10 @@ namespace Parameters
     /// Number of transported moments M_0 to M_{number_of_moments - 1}
     unsigned int number_of_moments = 4;
 
-    /// Number of nodes of the quadrature that uses all the transported
-    /// moments. N nodes are defined by 2N moments, so number_of_moments must be
-    /// even. It is computed from number_of_moments when the parameters are
-    /// parsed.
+    /// Number of nodes of the phase-space quadrature that uses all the
+    /// transported moments. N nodes are defined by 2N moments, so
+    /// number_of_moments must be even. It is computed from number_of_moments
+    /// when the parameters are parsed.
     unsigned int number_of_nodes = number_of_moments / 2;
 
     /// Operator splitting scheme between the physical-space transport and

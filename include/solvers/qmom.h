@@ -37,12 +37,12 @@
  *       then updated with the change of the moments (e.g. the free lipids
  *       consumed by the lipid nanoparticles).
  *
- * Steps 1 and 2 are independent: the right-hand sides of all the components
- * are assembled from their values at the beginning of the time step, so their
- * order does not change the solution. Both must precede step 3. The time step
- * ends with the phase-space evolution, so that the moments of every degree of
- * freedom with particles are rebuilt from a quadrature at the end of every
- * time step, and that the scalars include the mass exchanged with the
+ * Steps 1 and 2 are independent: the right-hand sides of all the components are
+ * assembled from their values at the beginning of the time step, so their order
+ * does not change the solution. Both must precede step 3. The time step ends
+ * with the phase-space evolution, so that the moments of every degree of
+ * freedom with particles are rebuilt from a phase-space quadrature at the end
+ * of every time step, and that the scalars include the mass exchanged with the
  * particles.
  *
  * The transport is linear in the components, since the fluid velocity is
@@ -504,22 +504,23 @@ private:
    *
    * Since the element is nodal and discontinuous, the moments of a degree of
    * freedom are the moments at its support point: they are inverted into a
-   * quadrature (Wheeler algorithm), the quadrature is evolved over the time
-   * step by qmomkit::advance_qmom_phase_space(), and the moments are rebuilt
-   * from it. The mechanisms are the callbacks of phase_space_source_terms:
-   * the nodes move with the growth rate, the coalescence changes the moments
-   * through the quadrature and the nucleation adds particles. They receive
-   * the scalars of the degree of freedom, which are constant during the step.
-   * Degrees of freedom without particles (zeroth moment below the cutoff of
-   * QMOMKit) only change by nucleation. If the process couples the scalars
-   * to the particles (QMOMSourceTerms::scalars_are_coupled()), the scalars
-   * are then updated with the change of the moments (e.g. the free lipids
-   * consumed by the lipid nanoparticles). If the moments of any degree of
-   * freedom cannot be inverted or evolved, or if its particles consume more
-   * of a scalar than available, an exception is thrown on every rank. If
-   * the rates of any degree of freedom are computed from clipped values of the
-   * scalars (QMOMSourceTerms::local_scalars_are_clipped()), a single warning
-   * gives the number of these degrees of freedom.
+   * phase-space quadrature (Wheeler algorithm), the phase-space quadrature is
+   * evolved over the time step by qmomkit::advance_qmom_phase_space(), and the
+   * moments are rebuilt from it. The mechanisms are the callbacks of
+   * phase_space_source_terms: the nodes move with the growth rate, the
+   * coalescence changes the moments through the phase-space quadrature and the
+   * nucleation adds particles. They receive the scalars of the degree of
+   * freedom, which are constant during the step. Degrees of freedom without
+   * particles (zeroth moment below the cutoff of QMOMKit) only change by
+   * nucleation. If the process couples the scalars to the particles
+   * (QMOMSourceTerms::scalars_are_coupled()), the scalars are then updated with
+   * the change of the moments (e.g. the free lipids consumed by the lipid
+   * nanoparticles). If the moments of any degree of freedom cannot be inverted
+   * or evolved, or if its particles consume more of a scalar than available, an
+   * exception is thrown on every rank. If the rates of any degree of freedom
+   * are computed from clipped values of the scalars
+   * (QMOMSourceTerms::local_scalars_are_clipped()), a single warning gives the
+   * number of these degrees of freedom.
    *
    * @param[in] time_step Duration of the phase-space step, which ends at the
    * current time of the simulation control.
@@ -572,7 +573,7 @@ private:
   /// Scalar discontinuous element shared by all the components
   std::unique_ptr<FiniteElement<dim>> fe;
 
-  /// Mapping, cell and face quadratures
+  /// Mapping and quadratures of the cells and faces, in physical space
   std::shared_ptr<Mapping<dim>>        mapping;
   std::unique_ptr<Quadrature<dim>>     cell_quadrature;
   std::unique_ptr<Quadrature<dim - 1>> face_quadrature;

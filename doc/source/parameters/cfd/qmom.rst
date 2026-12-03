@@ -123,7 +123,7 @@ General
 * ``process``: process simulated. The choices are:
 
   * ``generic``: the scalars and the moments are given by ``number of scalars``, ``scalar names`` and ``number of moments``.
-  * ``lipid_nanoparticle_production``: lipid nanoparticle production, whose parameters are given in the ``lipid nanoparticle production`` subsection. The process imposes two scalars, ``ethanol_concentration`` and ``free_lipids_concentration``, and 8 moments (4-node quadrature).
+  * ``lipid_nanoparticle_production``: lipid nanoparticle production, whose parameters are given in the ``lipid nanoparticle production`` subsection. The process imposes two scalars, ``ethanol_concentration`` and ``free_lipids_concentration``, and 8 moments (4-node phase-space quadrature).
 
   .. note::
     A process other than ``generic`` automatically sets ``number of scalars``, ``scalar names`` and ``number of moments``; values that contradict it stop the simulation with an error.
@@ -132,7 +132,7 @@ General
 
 * ``scalar names``: comma-separated list of scalars names, used for the output files (e.g. ``set scalar names = ethanol_concentration, free_lipids_concentration``). The names may only contain letters, digits and underscores. The default value is empty, in which case the scalars are named ``scalar_0``, ``scalar_1``, etc.
 
-* ``number of moments``: number :math:`K` of transported moments, which must be even. The quadrature has :math:`N = K/2` nodes. The default value, 4, gives a 2-node quadrature, the smallest one that represents a polydisperse distribution.
+* ``number of moments``: number :math:`K` of transported moments, which must be even. The phase-space quadrature has :math:`N = K/2` nodes. The default value, 4, gives a 2-node phase-space quadrature, the smallest one that represents a polydisperse distribution.
 
 * ``splitting scheme``: splitting of the physical-space transport :math:`T` and of the phase-space evolution :math:`P` over a time step :math:`\Delta t`. The choices are:
 
@@ -149,9 +149,9 @@ Phase-Space Source Terms
 
 * ``phase evolution``: options of the phase-space evolution in QMOMKit.
 
-  * ``enable adaptive node count``: whether QMOMKit may reduce the number of quadrature nodes when the moments are close to the boundary of the realizable set, instead of stopping the simulation with an error.
-  * ``relative tolerance``: relative tolerance of the adaptive Runge-Kutta integration of the growth of the quadrature nodes in phase space.
-  * ``absolute tolerance``: absolute tolerance of this integration, in the unit of the positions of the quadrature nodes. It must be much smaller than these positions, so that the ``relative tolerance`` controls the integration.
+  * ``enable adaptive node count``: whether QMOMKit may reduce the number of nodes of the phase-space quadrature when the moments are close to the boundary of the realizable set, instead of stopping the simulation with an error.
+  * ``relative tolerance``: relative tolerance of the adaptive Runge-Kutta integration of the growth of the nodes of the phase-space quadrature.
+  * ``absolute tolerance``: absolute tolerance of this integration, in the unit of the positions of the nodes of the phase-space quadrature. It must be much smaller than these positions, so that the ``relative tolerance`` controls the integration.
 
 Growth
 """"""
@@ -162,7 +162,7 @@ Growth of the particles in phase space, used if ``enable growth`` is ``true``. T
 
   * ``constant``: :math:`G = a`, with :math:`a` the ``growth coefficient`` in :math:`\text{m} \cdot \text{s}^{-1}`. All the sizes increase by the same amount.
   * ``linear``: :math:`G = a \xi`, with :math:`a` the ``growth coefficient`` in :math:`\text{s}^{-1}`. All the sizes are multiplied by :math:`\exp(a t)`.
-  * ``function``: :math:`G` is the ``Function expression``. This generic model runs slower than the ``constant`` and ``linear`` models, since the expression is evaluated by a parser for every quadrature node, at every stage of the integration and at every degree of freedom: use it only for a growth rate that no other model provides.
+  * ``function``: :math:`G` is the ``Function expression``. This generic model runs slower than the ``constant`` and ``linear`` models, since the expression is evaluated by a parser for every node of the phase-space quadrature, at every stage of the integration and at every degree of freedom: use it only for a growth rate that no other model provides.
 
 * ``growth coefficient``: coefficient :math:`a` of the ``constant`` and ``linear`` models.
 * ``Function expression``: growth rate of the ``function`` model, in :math:`\text{m} \cdot \text{s}^{-1}`, as an expression of the particle size ``xi``, in :math:`\text{m}`, and of the time ``t``, in :math:`\text{s}` (e.g. ``set Function expression = 2 * xi``). The expression cannot depend on the position.
@@ -180,7 +180,7 @@ Nucleation of the particles in phase space, used if ``enable nucleation`` is ``t
 * ``nucleation coefficient``: coefficient :math:`a` of the ``constant`` model.
 * ``Function expression``: nucleation rate of the ``function`` model, in :math:`\text{m}^{-3} \cdot \text{s}^{-1}`, as an expression of the time ``t``, in :math:`\text{s}` (e.g. ``set Function expression = 1e19 * exp(-t)``). The expression cannot depend on the position.
 * ``nuclei mean size``: mean size :math:`m` of the log-normal distribution of the sizes of the nuclei, in :math:`\text{m}`.
-* ``nuclei standard deviation``: standard deviation :math:`\sigma` of this distribution, in :math:`\text{m}`. It must be strictly positive: nuclei of a single size would have moments that can only be inverted into a single quadrature node.
+* ``nuclei standard deviation``: standard deviation :math:`\sigma` of this distribution, in :math:`\text{m}`. It must be strictly positive: nuclei of a single size would have moments that can only be inverted into a single node of the phase-space quadrature.
 
 Coalescence
 """"""""""""
@@ -190,7 +190,7 @@ Coalescence of the particles in phase space, used if ``enable coalescence`` is `
 * ``model``: model of the coalescence kernel. The choices are:
 
   * ``constant``: :math:`\beta = a`, with :math:`a` the ``coalescence coefficient`` in :math:`\text{m}^{3} \cdot \text{s}^{-1}`.
-  * ``function``: :math:`\beta` is the ``Function expression``. This generic model runs slower than the ``constant`` model, since the expression is evaluated by a parser for every pair of quadrature nodes, at every stage of the integration and at every degree of freedom.
+  * ``function``: :math:`\beta` is the ``Function expression``. This generic model runs slower than the ``constant`` model, since the expression is evaluated by a parser for every pair of nodes of the phase-space quadrature, at every stage of the integration and at every degree of freedom.
 
 * ``coalescence coefficient``: coefficient :math:`a` of the ``constant`` model.
 * ``Function expression``: coalescence kernel of the ``function`` model, in :math:`\text{m}^{3} \cdot \text{s}^{-1}`, as an expression of the sizes ``xi_1`` and ``xi_2`` of the two particles, in :math:`\text{m}`, and of the time ``t``, in :math:`\text{s}` (e.g. ``set Function expression = 1e-18 * (xi_1 + xi_2) / 1e-7``). The expression cannot depend on the position.

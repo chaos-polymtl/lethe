@@ -98,7 +98,7 @@ where:
 - :math:`\beta` is the coalescence kernel (:math:`\text{m}^3 \cdot \text{s}^{-1}`);
 - :math:`\lambda` is the size of one of the colliding particles. In the birth term, :math:`\xi` is the size of the new particle, formed by the colliding particles :math:`\xi_1 = \sqrt[3]{\xi^3 - \lambda^3}` and :math:`\xi_2 = \lambda`, since :math:`\xi_1^3 + \xi_2^3 = \xi^3`. In the death term, the colliding particles are :math:`\xi_1 = \xi` and :math:`\xi_2 = \lambda`.
 
-The coalescence source term of the moment :math:`M_k` in phase space (see :ref:`qmom-phase-space-evolution`) is the moment of order :math:`k` of this source term. With the quadrature of the degree of freedom, of :math:`N` nodes of weights :math:`w_i` and abscissas :math:`\xi_i`, i.e. :math:`n(\xi) \approx \sum_i w_i \delta(\xi - \xi_i)`, it becomes:
+The coalescence source term of the moment :math:`M_k` in phase space (see :ref:`qmom-phase-space-evolution`) is the moment of order :math:`k` of this source term. With the phase-space quadrature of the degree of freedom, of :math:`N` nodes of weights :math:`w_i` and abscissas :math:`\xi_i`, i.e. :math:`n(\xi) \approx \sum_i w_i \delta(\xi - \xi_i)`, it becomes:
 
 .. math::
 

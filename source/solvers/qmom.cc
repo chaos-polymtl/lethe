@@ -1259,9 +1259,9 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
     simulation_control->get_current_time() - time_step;
 
   // Callbacks of QMOMKit, built once by the source terms: the growth moves
-  // the quadrature nodes, the coalescence changes the moments through the
-  // quadrature, and the nucleation adds particles. A disabled mechanism
-  // contributes zero.
+  // the nodes of the phase-space quadrature, the coalescence changes the
+  // moments through this quadrature, and the nucleation adds particles. A
+  // disabled mechanism contributes zero.
   const qmomkit::PhaseSpaceVelocity &phase_space_velocity =
     this->phase_space_source_terms->get_phase_space_velocity();
   const qmomkit::QmomMomentSource &moment_source =
@@ -1364,14 +1364,15 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
         }
       else
         {
-          // The moments cannot be inverted into a quadrature
+          // The moments cannot be inverted into a phase-space quadrature
           if (!candidate.ok())
             {
               failure_message =
                 "The QMOM phase-space evolution failed in QMOMKit, which "
                 "cannot invert the moments " +
                 moments_to_string(local_moments) +
-                " of a degree of freedom into a quadrature. If the moments are "
+                " of a degree of freedom into a phase-space quadrature. If the "
+                "moments are "
                 "not realizable, refine the mesh or reduce the time step to "
                 "limit the oscillations of the transport in physical space, or "
                 "set \"enable adaptive node count\" to true in the \"phase "
@@ -1390,7 +1391,7 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
                                               boundary_contribution,
                                               evolution_options);
 
-          // The evolved quadrature cannot be rebuilt into moments
+          // The evolved phase-space quadrature cannot be rebuilt into moments
           if (!result.ok())
             {
               failure_message =
