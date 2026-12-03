@@ -149,7 +149,8 @@ QMOM<dim>::QMOM(
   // 3 extrapolates them, so that the transport repeats part of these changes,
   // even without velocity. The Lie splitting is first-order accurate, so the
   // bdf1 scheme loses no accuracy.
-  AssertThrow(!has_phase_space_mechanism || method == TimeSteppingMethod::bdf1,
+  AssertThrow(!this->has_phase_space_mechanism ||
+                method == TimeSteppingMethod::bdf1,
               ExcMessage("The growth, nucleation and coalescence of the QMOM "
                          "physics only support the bdf1 time-stepping method, "
                          "but \"method\" is " +
@@ -163,15 +164,16 @@ QMOM<dim>::QMOM(
                          "in the QMOM subsection."));
 
   // Growth, nucleation and coalescence of the particles in phase space
-  phase_space_source_terms = std::make_unique<QMOMSourceTerms>(qmom_parameters);
+  this->phase_space_source_terms =
+    std::make_unique<QMOMSourceTerms>(qmom_parameters);
 
   this->pcout << std::setprecision(simulation_control->get_log_precision())
               << std::scientific;
 
   // Names of the components, used for the output and the error table
-  component_names = qmom_parameters.scalar_names;
-  for (unsigned int i_moment = 0; i_moment < n_moments; ++i_moment)
-    component_names.emplace_back("moment_" + std::to_string(i_moment));
+  this->component_names = qmom_parameters.scalar_names;
+  for (unsigned int i_moment = 0; i_moment < this->n_moments; ++i_moment)
+    this->component_names.emplace_back("moment_" + std::to_string(i_moment));
 
   // All the components share the same scalar discontinuous element
   const unsigned int qmom_degree =
@@ -201,33 +203,33 @@ QMOM<dim>::QMOM(
   // verify the number of expressions given for the scalars.
   initial_conditions = std::make_shared<QMOMFieldFunction<dim>>(
     simulation_parameters.initial_condition->qmom,
-    n_scalars,
-    n_moments,
+    this->n_scalars,
+    this->n_moments,
     "initial conditions");
   for (const auto &[boundary_id, functions] :
        simulation_parameters.qmom_boundary_conditions.dirichlet)
     dirichlet_functions[boundary_id] = std::make_shared<QMOMFieldFunction<dim>>(
       functions,
-      n_scalars,
-      n_moments,
+      this->n_scalars,
+      this->n_moments,
       "Dirichlet boundary condition of boundary id " +
         std::to_string(boundary_id));
   source_term = std::make_shared<QMOMFieldFunction<dim>>(
     simulation_parameters.source_term.qmom_source,
-    n_scalars,
-    n_moments,
+    this->n_scalars,
+    this->n_moments,
     "source term");
   analytical_solution = std::make_shared<QMOMFieldFunction<dim>>(
     simulation_parameters.analytical_solution->qmom,
-    n_scalars,
-    n_moments,
+    this->n_scalars,
+    this->n_moments,
     "analytical solution");
 
-  present_solutions.resize(n_components);
-  previous_solutions.assign(n_components,
+  present_solutions.resize(this->n_components);
+  previous_solutions.assign(this->n_components,
                             std::vector<GlobalVectorType>(
                               maximum_number_of_previous_solutions()));
-  system_rhs.resize(n_components);
+  system_rhs.resize(this->n_components);
 
   // Solution transfer, for mesh adaptation and restarts
   solution_transfer =
@@ -239,16 +241,16 @@ std::vector<OutputStruct<dim, GlobalVectorType>>
 QMOM<dim>::gather_output_hook()
 {
   std::vector<OutputStruct<dim, GlobalVectorType>> solution_output_structs;
-  solution_output_structs.reserve(n_components);
+  solution_output_structs.reserve(this->n_components);
 
   // Each component is stored in its own vector, which is output as a scalar
   // named after the component
-  for (unsigned int component = 0; component < n_components; ++component)
+  for (unsigned int component = 0; component < this->n_components; ++component)
     solution_output_structs.emplace_back(
       std::in_place_type<OutputStructSolution<dim, GlobalVectorType>>,
       *dof_handler,
       present_solutions[component],
-      std::vector<std::string>{component_names[component]},
+      std::vector<std::string>{this->component_names[component]},
       std::vector<DataComponentInterpretation::DataComponentInterpretation>{
         DataComponentInterpretation::component_is_scalar});
 
@@ -267,7 +269,7 @@ QMOM<dim>::finish_simulation()
       simulation_parameters.analytical_solution->verbosity ==
         Parameters::Verbosity::verbose)
     {
-      for (const std::string &component_name : component_names)
+      for (const std::string &component_name : this->component_names)
         {
           error_table.set_scientific("relative_error_" + component_name, true);
           error_table.set_precision("relative_error_" + component_name,
@@ -289,7 +291,7 @@ template <int dim>
 void
 QMOM<dim>::percolate_time_vectors()
 {
-  for (unsigned int component = 0; component < n_components; ++component)
+  for (unsigned int component = 0; component < this->n_components; ++component)
     {
       std::vector<GlobalVectorType> &component_previous_solutions =
         previous_solutions[component];
@@ -315,12 +317,14 @@ QMOM<dim>::postprocess(bool first_iteration)
       const std::vector<double> errors = calculate_L2_errors();
 
       error_table.add_value("time", simulation_control->get_current_time());
-      for (unsigned int component = 0; component < n_components; ++component)
+      for (unsigned int component = 0; component < this->n_components;
+           ++component)
         {
-          error_table.add_value("relative_error_" + component_names[component],
+          error_table.add_value("relative_error_" +
+                                  this->component_names[component],
                                 errors[component]);
           error_table.set_scientific("relative_error_" +
-                                       component_names[component],
+                                       this->component_names[component],
                                      true);
         }
 
@@ -337,9 +341,11 @@ QMOM<dim>::postprocess(bool first_iteration)
 
       if (simulation_parameters.analytical_solution->verbosity ==
           Parameters::Verbosity::verbose)
-        for (unsigned int component = 0; component < n_components; ++component)
-          this->pcout << "Relative L2 error " << component_names[component]
-                      << ": " << errors[component] << std::endl;
+        for (unsigned int component = 0; component < this->n_components;
+             ++component)
+          this->pcout << "Relative L2 error "
+                      << this->component_names[component] << ": "
+                      << errors[component] << std::endl;
     }
 }
 
@@ -362,7 +368,7 @@ QMOM<dim>::pre_mesh_adaptation()
   // together: present solution of component 0, previous solutions of
   // component 0, present solution of component 1, etc.
   std::vector<const GlobalVectorType *> sol_set_transfer;
-  for (unsigned int component = 0; component < n_components; ++component)
+  for (unsigned int component = 0; component < this->n_components; ++component)
     {
       sol_set_transfer.emplace_back(&present_solutions[component]);
       for (const GlobalVectorType &previous_solution :
@@ -380,7 +386,7 @@ QMOM<dim>::post_mesh_adaptation()
 
   // Set up the vectors for the transfer, in the order of pre_mesh_adaptation()
   std::vector<GlobalVectorType> distributed_solutions(
-    n_components * (1 + maximum_number_of_previous_solutions()),
+    this->n_components * (1 + maximum_number_of_previous_solutions()),
     GlobalVectorType(locally_owned_dofs, mpi_communicator));
   std::vector<GlobalVectorType *> output_vectors;
   output_vectors.reserve(distributed_solutions.size());
@@ -392,7 +398,7 @@ QMOM<dim>::post_mesh_adaptation()
 
   // Fix on the new mesh
   unsigned int i_vector = 0;
-  for (unsigned int component = 0; component < n_components; ++component)
+  for (unsigned int component = 0; component < this->n_components; ++component)
     {
       present_solutions[component] = distributed_solutions[i_vector++];
       for (GlobalVectorType &previous_solution : previous_solutions[component])
@@ -420,7 +426,7 @@ QMOM<dim>::write_checkpoint(const std::string & /*checkpoint_slot_label*/)
 {
   // Same order as in pre_mesh_adaptation()
   std::vector<const GlobalVectorType *> sol_set_transfer;
-  for (unsigned int component = 0; component < n_components; ++component)
+  for (unsigned int component = 0; component < this->n_components; ++component)
     {
       sol_set_transfer.emplace_back(&present_solutions[component]);
       for (const GlobalVectorType &previous_solution :
@@ -443,7 +449,7 @@ QMOM<dim>::read_checkpoint(const std::string & /*checkpoint_slot_label*/)
   // Set up the vectors for the deserialization, in the order of
   // write_checkpoint()
   std::vector<GlobalVectorType> distributed_solutions(
-    n_components * (1 + maximum_number_of_previous_solutions()),
+    this->n_components * (1 + maximum_number_of_previous_solutions()),
     GlobalVectorType(locally_owned_dofs, mpi_communicator));
   std::vector<GlobalVectorType *> input_vectors;
   input_vectors.reserve(distributed_solutions.size());
@@ -453,7 +459,7 @@ QMOM<dim>::read_checkpoint(const std::string & /*checkpoint_slot_label*/)
   solution_transfer->deserialize(input_vectors);
 
   unsigned int i_vector = 0;
-  for (unsigned int component = 0; component < n_components; ++component)
+  for (unsigned int component = 0; component < this->n_components; ++component)
     {
       present_solutions[component] = distributed_solutions[i_vector++];
       for (GlobalVectorType &previous_solution : previous_solutions[component])
@@ -490,7 +496,7 @@ QMOM<dim>::setup_dofs()
   locally_owned_dofs    = dof_handler->locally_owned_dofs();
   locally_relevant_dofs = DoFTools::extract_locally_relevant_dofs(*dof_handler);
 
-  for (unsigned int component = 0; component < n_components; ++component)
+  for (unsigned int component = 0; component < this->n_components; ++component)
     {
       present_solutions[component].reinit(locally_owned_dofs,
                                           locally_relevant_dofs,
@@ -521,8 +527,9 @@ QMOM<dim>::setup_dofs()
                        mpi_communicator);
 
   this->pcout << "   Number of QMOM degrees of freedom: "
-              << n_components * dof_handler->n_dofs() << " (" << n_components
-              << " components of " << dof_handler->n_dofs() << ")" << std::endl;
+              << this->n_components * dof_handler->n_dofs() << " ("
+              << this->n_components << " components of "
+              << dof_handler->n_dofs() << ")" << std::endl;
 
   // Provide the QMOM dof_handler and mapping to the multiphysics interface.
   // The solution vectors, one per component, are not provided.
@@ -538,7 +545,7 @@ QMOM<dim>::set_initial_conditions()
 
   GlobalVectorType interpolated_solution(locally_owned_dofs,
                                          triangulation->get_mpi_communicator());
-  for (unsigned int component = 0; component < n_components; ++component)
+  for (unsigned int component = 0; component < this->n_components; ++component)
     {
       // Each component is stored in its own vector, with the scalar element:
       // the component of the initial conditions is interpolated as a scalar
@@ -637,8 +644,8 @@ QMOM<dim>::assemble_system_matrix()
                                     *face_quadrature,
                                     *mapping,
                                     dof_handler_fluid.get_fe(),
-                                    n_components);
-  QMOMCopyData         copy_data(fe->n_dofs_per_cell(), n_components);
+                                    this->n_components);
+  QMOMCopyData         copy_data(fe->n_dofs_per_cell(), this->n_components);
 
   const auto cell_worker =
     [&](const typename DoFHandler<dim>::active_cell_iterator &cell,
@@ -882,8 +889,8 @@ QMOM<dim>::assemble_system_rhs()
                                     *face_quadrature,
                                     *mapping,
                                     dof_handler_fluid.get_fe(),
-                                    n_components);
-  QMOMCopyData         copy_data(fe->n_dofs_per_cell(), n_components);
+                                    this->n_components);
+  QMOMCopyData         copy_data(fe->n_dofs_per_cell(), this->n_components);
 
   const auto cell_worker =
     [&](const typename DoFHandler<dim>::active_cell_iterator &cell,
@@ -904,7 +911,7 @@ QMOM<dim>::assemble_system_rhs()
         {
           const double JxW = scratch_data.JxW[q];
 
-          for (unsigned int component = 0; component < n_components;
+          for (unsigned int component = 0; component < this->n_components;
                ++component)
             {
               // Previous solutions of the BDF scheme:
@@ -954,7 +961,7 @@ QMOM<dim>::assemble_system_rhs()
         scratch_data.fe_interface_values.get_fe_face_values(0);
       const QMOMFieldFunction<dim> &dirichlet_function =
         *dirichlet_functions.at(boundary_id);
-      Vector<double> dirichlet_values(n_components);
+      Vector<double> dirichlet_values(this->n_components);
 
       for (unsigned int q = 0; q < scratch_data.n_face_q_points; ++q)
         {
@@ -976,7 +983,7 @@ QMOM<dim>::assemble_system_rhs()
           for (unsigned int i = 0; i < scratch_data.n_dofs; ++i)
             {
               const double phi_i = fe_face.shape_value(i, q);
-              for (unsigned int component = 0; component < n_components;
+              for (unsigned int component = 0; component < this->n_components;
                    ++component)
                 {
                   // Inflow of the Dirichlet values:
@@ -992,7 +999,8 @@ QMOM<dim>::assemble_system_rhs()
     if (!copy_data.cell_is_local)
       return;
 
-    for (unsigned int component = 0; component < n_components; ++component)
+    for (unsigned int component = 0; component < this->n_components;
+         ++component)
       constraints.distribute_local_to_global(copy_data.local_rhs[component],
                                              copy_data.local_dof_indices,
                                              system_rhs[component]);
@@ -1114,12 +1122,12 @@ QMOM<dim>::solve_linear_system()
       case Parameters::QMOMSplittingScheme::lie:
         // Transport of the scalars and then of the moments, which are
         // independent
-        advance_scalars_physical_space();
-        advance_moments_physical_space();
+        this->advance_scalars_physical_space();
+        this->advance_moments_physical_space();
         // Phase-space evolution which ends with the update of the scalars
         // coupled to the particles
-        if (has_phase_space_mechanism)
-          advance_phase_space(simulation_control->get_time_step());
+        if (this->has_phase_space_mechanism)
+          this->advance_phase_space(simulation_control->get_time_step());
         break;
       case Parameters::QMOMSplittingScheme::strang:
         AssertThrow(false,
@@ -1139,15 +1147,15 @@ QMOM<dim>::advance_moments_physical_space()
   const double rescale_metric = this->get_residual_rescale_metric();
 
   // The moments are the components n_scalars to n_components - 1
-  for (unsigned int i_moment = 0; i_moment < n_moments; ++i_moment)
-    solve_component_transport(n_scalars + i_moment, rescale_metric);
+  for (unsigned int i_moment = 0; i_moment < this->n_moments; ++i_moment)
+    this->solve_component_transport(this->n_scalars + i_moment, rescale_metric);
 }
 
 template <int dim>
 void
 QMOM<dim>::advance_scalars_physical_space()
 {
-  if (n_scalars == 0)
+  if (this->n_scalars == 0)
     return;
 
   TimerOutput::Scope t(computing_timer, "Solve scalars transport");
@@ -1158,8 +1166,8 @@ QMOM<dim>::advance_scalars_physical_space()
   // the exchange of mass with the particles is applied by the phase-space
   // evolution.
   const double rescale_metric = this->get_residual_rescale_metric();
-  for (unsigned int i_scalar = 0; i_scalar < n_scalars; ++i_scalar)
-    solve_component_transport(i_scalar, rescale_metric);
+  for (unsigned int i_scalar = 0; i_scalar < this->n_scalars; ++i_scalar)
+    this->solve_component_transport(i_scalar, rescale_metric);
 }
 
 template <int dim>
@@ -1167,7 +1175,7 @@ void
 QMOM<dim>::solve_component_transport(const unsigned int component,
                                      const double       rescale_metric)
 {
-  AssertIndexRange(component, n_components);
+  AssertIndexRange(component, this->n_components);
 
   const Parameters::LinearSolver &linear_solver_parameters =
     simulation_parameters.linear_solver.at(PhysicsID::qmom);
@@ -1195,7 +1203,7 @@ QMOM<dim>::solve_component_transport(const unsigned int component,
              linear_solver_parameters.minimum_residual);
   if (verbose)
     this->pcout << "  -Tolerance of iterative solver of "
-                << component_names[component]
+                << this->component_names[component]
                 << " is : " << linear_solver_tolerance << std::endl;
 
   SolverControl solver_control(linear_solver_parameters.max_iterations,
@@ -1226,7 +1234,7 @@ QMOM<dim>::solve_component_transport(const unsigned int component,
                            "preconditioners are supported."));
 
   if (verbose)
-    this->pcout << "  -Iterative solver of " << component_names[component]
+    this->pcout << "  -Iterative solver of " << this->component_names[component]
                 << " took : " << solver_control.last_step()
                 << " steps to reach a residual norm of "
                 << solver_control.last_value() / rescale_metric << std::endl;
@@ -1256,11 +1264,11 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
   // quadrature, and the nucleation adds particles. A disabled mechanism
   // contributes zero.
   const qmomkit::PhaseSpaceVelocity &phase_space_velocity =
-    phase_space_source_terms->get_phase_space_velocity();
+    this->phase_space_source_terms->get_phase_space_velocity();
   const qmomkit::QmomMomentSource &moment_source =
-    phase_space_source_terms->get_moment_source();
+    this->phase_space_source_terms->get_moment_source();
   const qmomkit::QmomMomentBoundaryContribution &boundary_contribution =
-    phase_space_source_terms->get_boundary_contribution();
+    this->phase_space_source_terms->get_boundary_contribution();
 
   // Node count and inversion options shared by all the degrees of freedom.
   // The moments of the case are not used: each degree of freedom builds its
@@ -1280,7 +1288,7 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
 
   // The moments are read from the ghosted present solutions and written into
   // locally owned (non-ghosted) vectors, which are copied back at the end
-  std::vector<GlobalVectorType> evolved_moments(n_moments);
+  std::vector<GlobalVectorType> evolved_moments(this->n_moments);
   for (GlobalVectorType &evolved_moment : evolved_moments)
     evolved_moment.reinit(locally_owned_dofs,
                           triangulation->get_mpi_communicator());
@@ -1288,9 +1296,9 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
   // The scalars only change if the particles exchange mass with them (e.g.
   // the free lipids consumed by the lipid nanoparticles)
   const bool scalars_are_coupled =
-    phase_space_source_terms->scalars_are_coupled();
+    this->phase_space_source_terms->scalars_are_coupled();
   std::vector<GlobalVectorType> evolved_scalars(
-    scalars_are_coupled ? n_scalars : 0);
+    scalars_are_coupled ? this->n_scalars : 0);
   for (GlobalVectorType &evolved_scalar : evolved_scalars)
     evolved_scalar.reinit(locally_owned_dofs,
                           triangulation->get_mpi_communicator());
@@ -1298,11 +1306,11 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
   // The discontinuous elements are nodal and no degree of freedom is shared
   // between cells, so the moments of each degree of freedom are the moments
   // at its support point and are evolved independently of the others
-  std::vector<double> local_scalars(n_scalars);
-  std::vector<double> local_evolved_scalars(n_scalars);
-  std::vector<double> local_moments(n_moments);
-  std::vector<double> local_evolved_moments(n_moments);
-  std::vector<double> nucleation_moment_rates(n_moments);
+  std::vector<double> local_scalars(this->n_scalars);
+  std::vector<double> local_evolved_scalars(this->n_scalars);
+  std::vector<double> local_moments(this->n_moments);
+  std::vector<double> local_evolved_moments(this->n_moments);
+  std::vector<double> nucleation_moment_rates(this->n_moments);
   // Error message of the failure of this rank, empty if none
   std::string failure_message;
   // Moments of a degree of freedom, printed in the error message
@@ -1320,12 +1328,13 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
       // scalars are not evolved during the phase-space step: they keep their
       // values at the end of the transport in physical space, and are only
       // updated with the change of the moments at the end of the step.
-      for (unsigned int i_scalar = 0; i_scalar < n_scalars; ++i_scalar)
+      for (unsigned int i_scalar = 0; i_scalar < this->n_scalars; ++i_scalar)
         local_scalars[i_scalar] = present_solutions[i_scalar][dof];
-      phase_space_source_terms->set_local_scalars(local_scalars);
+      this->phase_space_source_terms->set_local_scalars(local_scalars);
 
-      for (unsigned int i_moment = 0; i_moment < n_moments; ++i_moment)
-        local_moments[i_moment] = present_solutions[n_scalars + i_moment][dof];
+      for (unsigned int i_moment = 0; i_moment < this->n_moments; ++i_moment)
+        local_moments[i_moment] =
+          present_solutions[this->n_scalars + i_moment][dof];
 
       // The moments are left unchanged unless they are evolved below
       local_evolved_moments = local_moments;
@@ -1338,12 +1347,13 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
       // is integrated with the midpoint rule, exact for the constant model.
       if (candidate.status == qmomkit::StateCandidateStatus::empty)
         {
-          if (phase_space_source_terms->nucleation_is_enabled())
+          if (this->phase_space_source_terms->nucleation_is_enabled())
             {
-              phase_space_source_terms->compute_nucleation_moment_rates(
+              this->phase_space_source_terms->compute_nucleation_moment_rates(
                 phase_space_start_time + 0.5 * time_step,
                 nucleation_moment_rates);
-              for (unsigned int i_moment = 0; i_moment < n_moments; ++i_moment)
+              for (unsigned int i_moment = 0; i_moment < this->n_moments;
+                   ++i_moment)
                 local_evolved_moments[i_moment] +=
                   time_step * nucleation_moment_rates[i_moment];
             }
@@ -1393,13 +1403,13 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
 
       // The vectors are only inserted into: switching to addition is a
       // collective operation
-      for (unsigned int i_moment = 0; i_moment < n_moments; ++i_moment)
+      for (unsigned int i_moment = 0; i_moment < this->n_moments; ++i_moment)
         evolved_moments[i_moment][dof] = local_evolved_moments[i_moment];
 
       if (scalars_are_coupled)
         {
           local_evolved_scalars = local_scalars;
-          if (!phase_space_source_terms->update_local_scalars(
+          if (!this->phase_space_source_terms->update_local_scalars(
                 local_moments, local_evolved_moments, local_evolved_scalars))
             {
               failure_message =
@@ -1411,7 +1421,8 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
                 "the phase-space step. Reduce the time step.";
               break;
             }
-          for (unsigned int i_scalar = 0; i_scalar < n_scalars; ++i_scalar)
+          for (unsigned int i_scalar = 0; i_scalar < this->n_scalars;
+               ++i_scalar)
             evolved_scalars[i_scalar][dof] = local_evolved_scalars[i_scalar];
         }
     }
@@ -1433,10 +1444,10 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
       AssertThrow(false, ExcMessage(*first_failure_message));
     }
 
-  for (unsigned int i_moment = 0; i_moment < n_moments; ++i_moment)
+  for (unsigned int i_moment = 0; i_moment < this->n_moments; ++i_moment)
     {
       evolved_moments[i_moment].compress(VectorOperation::insert);
-      present_solutions[n_scalars + i_moment] = evolved_moments[i_moment];
+      present_solutions[this->n_scalars + i_moment] = evolved_moments[i_moment];
     }
   for (unsigned int i_scalar = 0; i_scalar < evolved_scalars.size(); ++i_scalar)
     {
@@ -1462,11 +1473,11 @@ QMOM<dim>::calculate_L2_errors()
                           update_values | update_quadrature_points |
                             update_JxW_values);
   const unsigned int               n_q_points = cell_quadrature->size();
-  std::vector<std::vector<double>> values(n_components,
+  std::vector<std::vector<double>> values(this->n_components,
                                           std::vector<double>(n_q_points));
-  Vector<double>                   exact_values(n_components);
-  std::vector<double>              squared_errors(n_components, 0.);
-  std::vector<double>              squared_exact_norms(n_components, 0.);
+  Vector<double>                   exact_values(this->n_components);
+  std::vector<double>              squared_errors(this->n_components, 0.);
+  std::vector<double>              squared_exact_norms(this->n_components, 0.);
 
   for (const auto &cell : dof_handler->active_cell_iterators())
     {
@@ -1474,7 +1485,8 @@ QMOM<dim>::calculate_L2_errors()
         continue;
 
       fe_values.reinit(cell);
-      for (unsigned int component = 0; component < n_components; ++component)
+      for (unsigned int component = 0; component < this->n_components;
+           ++component)
         fe_values.get_function_values(present_solutions[component],
                                       values[component]);
 
@@ -1482,7 +1494,7 @@ QMOM<dim>::calculate_L2_errors()
         {
           analytical_solution->vector_value(fe_values.quadrature_point(q),
                                             exact_values);
-          for (unsigned int component = 0; component < n_components;
+          for (unsigned int component = 0; component < this->n_components;
                ++component)
             {
               squared_errors[component] +=
@@ -1496,8 +1508,8 @@ QMOM<dim>::calculate_L2_errors()
         }
     }
 
-  std::vector<double> global_squared_errors(n_components);
-  std::vector<double> global_squared_exact_norms(n_components);
+  std::vector<double> global_squared_errors(this->n_components);
+  std::vector<double> global_squared_exact_norms(this->n_components);
   Utilities::MPI::sum(squared_errors,
                       triangulation->get_mpi_communicator(),
                       global_squared_errors);
@@ -1507,8 +1519,8 @@ QMOM<dim>::calculate_L2_errors()
 
   // The moments differ by orders of magnitude: each error is relative to the
   // norm of its analytical solution, unless that solution vanishes
-  std::vector<double> errors(n_components);
-  for (unsigned int component = 0; component < n_components; ++component)
+  std::vector<double> errors(this->n_components);
+  for (unsigned int component = 0; component < this->n_components; ++component)
     errors[component] = global_squared_exact_norms[component] > 0. ?
                           std::sqrt(global_squared_errors[component] /
                                     global_squared_exact_norms[component]) :
