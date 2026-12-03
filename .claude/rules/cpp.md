@@ -134,7 +134,7 @@ The warnings build is Debug with `-Wall -Wextra -Wpedantic -pedantic-errors
   `\f$ ... \f$` inline and `\f[ ... \f]` for a displayed equation. Keep code
   names (`n_scalars`, `values[k]`) and units (m^3/s) as plain text, and keep
   plain text in the `//` comments inside functions, which Doxygen does not
-  render. See `include/solvers/qmom_source_terms.h`.
+  render.
 
   ```cpp
   /**
