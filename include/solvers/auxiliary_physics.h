@@ -103,8 +103,10 @@ public:
   percolate_time_vectors() = 0;
 
   /**
-   * @brief Carry out modifications on the auxiliary physic solution.
-   * To be defined for some physics only (eg. free surface, see cls.h).
+   * @brief Modify the solution of the auxiliary physics.
+   *
+   * The default implementation does nothing. The physics that need it, such as
+   * the free surface (see cls.h), override this function.
    */
   virtual void
   modify_solution(){};

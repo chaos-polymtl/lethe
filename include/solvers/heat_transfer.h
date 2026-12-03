@@ -313,9 +313,8 @@ public:
   setup_dofs() override;
 
   /**
-   * @brief Set up the initial conditions associated with the physics.
-   * heat_transfer allows a temperature function initial condition over the
-   * the domain.
+   * @brief Set the initial temperature by interpolating the initial condition
+   * function.
    */
   void
   set_initial_conditions() override;

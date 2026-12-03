@@ -137,8 +137,9 @@ public:
   percolate_time_vectors() override;
 
   /**
-   * @brief Carry out modifications on the auxiliary physics solution.
-   * To be defined for some physics only (eg. free surface, see cls.h).
+   * @brief Modify the solution of the time-harmonic Maxwell physics.
+   *
+   * No modification is currently required, so this function does nothing.
    */
   virtual void
   modify_solution() override;
