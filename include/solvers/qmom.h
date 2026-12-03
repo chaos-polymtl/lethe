@@ -17,9 +17,9 @@
  * preconditioned once per time step, then solved with one right-hand side per
  * component.
  *
- * Each time step of the fluid dynamics, from t^n to t^{n+1}, is split (Lie
- * splitting) into the following steps, run by solve_linear_system() once the
- * fluid velocity at t^{n+1} is solved:
+ * Each time step of the fluid dynamics, from \f$t^n\f$ to \f$t^{n+1}\f$, is
+ * split (Lie splitting) into the following steps, run by solve_linear_system()
+ * once the fluid velocity at \f$t^{n+1}\f$ is solved:
  *  1. the transport of the scalars in physical space by the fluid velocity,
  *     with their source terms, solved with an upwind discontinuous Galerkin
  *     discretization and an implicit BDF time integration
@@ -123,7 +123,7 @@ DeclExceptionMsg(
  * coupled to the fluid dynamics solver.
  *
  * Component layout: component i < n_scalars is the scalar i and component
- * n_scalars + k is the moment M_k of the particle size distribution,
+ * n_scalars + k is the moment \f$M_k\f$ of the particle size distribution,
  * k < n_moments. This is the ordering of the components of the
  * QMOMFieldFunction of the initial conditions, boundary conditions, source
  * term and analytical solution.
