@@ -29,8 +29,6 @@ DEAL::  <eps'v'>                        max relative error: 0.00000
 DEAL::  <eps'w'>                        max relative error: 0.00000
 DEAL::  <eps'eps'>                      max relative error: 0.00000
 DEAL::
-DEAL::3D Q1-Q1, global vector, missing checkpoint: exception thrown
-DEAL::
 DEAL::2D Q2-Q2, deal.II vector, after the restart
 DEAL::  <eps u>                         max relative error: 0.00000
 DEAL::  <eps v>                         max relative error: 0.00000
@@ -54,6 +52,4 @@ DEAL::  <eps>                           max relative error: 0.00000
 DEAL::  <eps'u'>                        max relative error: 0.00000
 DEAL::  <eps'v'>                        max relative error: 0.00000
 DEAL::  <eps'eps'>                      max relative error: 0.00000
-DEAL::
-DEAL::2D Q2-Q2, deal.II vector, missing checkpoint: exception thrown
 DEAL::

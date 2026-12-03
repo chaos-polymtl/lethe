@@ -18,9 +18,7 @@
  *      reference of all the time steps;
  *   4. restarts again and resets the averages with
  *      zero_average_after_restart(), so that the averages of the following
- *      time steps only include these time steps;
- *   5. verifies that read() throws when the checkpoint does not contain the
- *      time averages weighted by the void fraction.
+ *      time steps only include these time steps.
  *
  * For deal.II vectors, the sums are deserialized in the ghosted vectors, so a
  * restart that does not restore the locally owned sums from them would
@@ -79,7 +77,7 @@ read_checkpoint(AveragingProblem<dim, VectorType> &problem,
 }
 
 /**
- * @brief Carry out the five steps of the test for one vector type.
+ * @brief Carry out the four steps of the test for one vector type.
  *
  * @param[in] fluid_fe Finite element of the velocity and pressure.
  *
@@ -134,24 +132,6 @@ check(const FiniteElement<dim> &fluid_fe, const std::string &label)
       problem.advance(sample);
     problem.check(samples_after_reset,
                   label + ", two time steps after the reset");
-  }
-
-  // 5. Restart from a checkpoint without the time averages weighted by the void
-  // fraction. Every process throws, since every process checks the file.
-  {
-    AveragingProblem<dim, VectorType> problem(fluid_fe, 1, 0, false);
-    problem.setup_dofs(false);
-    try
-      {
-        problem.averages.read("checkpoint_without_void_fraction_averages");
-        deallog << label << ", missing checkpoint: no exception" << std::endl;
-      }
-    catch (const std::exception &)
-      {
-        deallog << label << ", missing checkpoint: exception thrown"
-                << std::endl;
-      }
-    deallog << std::endl;
   }
 }
 

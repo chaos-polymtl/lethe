@@ -56,10 +56,11 @@
  * \f$k\f$ and \f$T_n\f$ is the total time over which the averaging is carried
  * out. This is exactly the time-weighted covariance of the samples, also with a
  * variable time step, so that \f$\langle \varepsilon u \rangle = \langle
- * \varepsilon \rangle \langle u \rangle + \langle \varepsilon' u' \rangle\f$,
- * and it only multiplies fluctuations, which avoids the cancellation of
- * \f$\langle \varepsilon u \rangle - \langle \varepsilon \rangle \langle u
- * \rangle\f$.
+ * \varepsilon \rangle \langle u \rangle + \langle \varepsilon' u' \rangle\f$.
+ * Since the update only multiplies fluctuations, it also avoids computing the
+ * covariance as \f$\langle \varepsilon u \rangle - \langle \varepsilon \rangle
+ * \langle u \rangle\f$, a difference of two close values which is more
+ * sensitive to floating-point arithmetic.
  *
  * @tparam dim An integer that denotes the dimension of the space in which
  * the flow is solved.
@@ -151,10 +152,8 @@ public:
 
   /**
    * @brief Save checkpoints to continue the averaging after a restart. The
-   * sums of the time averages weighted by the void fraction follow those of
-   * AverageVelocities. A file with the suffix .averagevoidfraction is also
-   * written, so that a restart from a checkpoint written without these
-   * averages fails with a clear message.
+   * sums of the time averages weighted by the void fraction are appended after
+   * those of AverageVelocities.
    *
    * @param[in] prefix Name for checkpointing files.
    *

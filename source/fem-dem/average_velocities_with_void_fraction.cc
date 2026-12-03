@@ -1,8 +1,6 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
-#include <core/utilities.h>
-
 #include <fem-dem/average_velocities_with_void_fraction.h>
 
 #include <deal.II/base/index_set.h>
@@ -18,7 +16,6 @@
 #include <deal.II/numerics/data_component_interpretation.h>
 
 #include <array>
-#include <fstream>
 #include <type_traits>
 #include <variant>
 
@@ -102,6 +99,40 @@ AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
                      const DofsType &locally_relevant_dofs,
                      const MPI_Comm &mpi_communicator)
 {
+  // The average void fraction and the variance of the void fraction are
+  // stored in the pressure slot, at the pressure degrees of freedom that share
+  // their support point with a velocity support point. A pressure support point
+  // without a velocity support point would keep a value of zero, e.g. at the
+  // middle of the edges with Q3-Q2 elements, whose support points are the
+  // Gauss-Lobatto points.
+  const FiniteElement<dim> &fe = this->dof_handler.get_fe();
+  const FiniteElement<dim> &velocity_fe =
+    fe.base_element(fe.component_to_base_index(0).first);
+  const FiniteElement<dim> &pressure_fe =
+    fe.base_element(fe.component_to_base_index(dim).first);
+
+  // Same tolerance as AverageVelocities to identify two unit support points.
+  constexpr double support_point_tolerance = 1e-12;
+  for (const Point<dim> &pressure_point : pressure_fe.get_unit_support_points())
+    {
+      bool is_velocity_support_point = false;
+      for (const Point<dim> &velocity_point :
+           velocity_fe.get_unit_support_points())
+        if (pressure_point.distance(velocity_point) < support_point_tolerance)
+          is_velocity_support_point = true;
+
+      AssertThrow(is_velocity_support_point,
+                  ExcMessage(
+                    "The time averages weighted by the void fraction are not "
+                    "supported with a velocity of degree " +
+                    std::to_string(velocity_fe.degree) +
+                    " and a pressure of degree " +
+                    std::to_string(pressure_fe.degree) +
+                    ", since a pressure support point is not a velocity "
+                    "support point. Use equal-order elements or a pressure of "
+                    "degree 1, or disable 'calculate average velocities'."));
+    }
+
   AverageVelocities<dim, VectorType, DofsType>::initialize_vectors(
     locally_owned_dofs, locally_relevant_dofs, mpi_communicator);
 
@@ -159,17 +190,6 @@ AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::save(
   sum_vectors.push_back(
     &void_fraction_velocity_covariances.get_sum_for_checkpoint());
 
-  // This file only marks that the checkpoint contains the time averages
-  // weighted by the void fraction, which read() verifies.
-  const MPI_Comm mpi_communicator =
-    this->dof_handler.get_triangulation().get_mpi_communicator();
-  if (Utilities::MPI::this_mpi_process(mpi_communicator) == 0)
-    {
-      const std::string filename = prefix + ".averagevoidfraction";
-      std::ofstream     output(filename.c_str());
-      output << "Time averages weighted by the void fraction" << std::endl;
-    }
-
   return sum_vectors;
 }
 
@@ -178,14 +198,6 @@ std::vector<VectorType *>
 AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::read(
   const std::string &prefix)
 {
-  check_file_exists(
-    prefix + ".averagevoidfraction",
-    "checkpoint file of the time averages weighted by the void fraction, "
-    "given by 'subsection restart' - 'set filename'. It is written by the "
-    "VANS solvers when 'calculate average velocities' is enabled, so the "
-    "simulation must be restarted from a checkpoint written with this "
-    "parameter enabled");
-
   std::vector<VectorType *> sum_vectors =
     AverageVelocities<dim, VectorType, DofsType>::read(prefix);
 
