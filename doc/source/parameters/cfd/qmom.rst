@@ -9,7 +9,7 @@ This subsection defines the parameters of the quadrature method of moments (QMOM
 
 The QMOM physics transports ``number of scalars`` user-defined scalar fields and ``number of moments`` :math:`K` moments :math:`M_0, \dots, M_{K-1}` of the particle size distribution, discretized with a discontinuous Galerkin finite element of degree ``qmom degree`` (see :doc:`fem`). 
 
-With the ``lie`` splitting scheme, each time step is split into the transport of the scalars and of the moments in physical space, independently from each other, followed by the evolution of the moments in phase space (growth, nucleation and coalescence) by QMOMKit. During the phase-space evolution, the scalars keep their values at the end of their transport; if the process couples them to the particles, they are then updated with the change of the moments. The order of these steps is detailed in :ref:`qmom-operator-splitting`. The scalars are named after the ``scalar names`` and the moments are named ``moment_0`` to ``moment_<K-1>``.
+With the ``lie`` splitting scheme, each time step is split into the transport of the scalars and of the moments in physical space, independently from each other, followed by the evolution of the moments in phase space (growth, nucleation and coalescence) by QMOMKit. During the phase-space evolution, the scalars keep their values at the end of their transport; if the process couples them to the moments, they are then updated with the change of the moments. The order of these steps is detailed in :ref:`qmom-operator-splitting`. The scalars are named after the ``scalar names`` and the moments are named ``moment_0`` to ``moment_<K-1>``.
 
 .. seealso::
     The governing equations, the discretization and the phase-space models are described in :doc:`../../theory/multiphysics/qmom/qmom_equations`.
@@ -211,7 +211,7 @@ Lipid Nanoparticle Production
   * ``permittivity aqueous`` and ``permittivity organic``: relative permittivities of the aqueous and organic phases.
   * ``viscosity mixture``: dynamic viscosity of the mixture of the aqueous and organic phases, in Pa s.
   * ``shape factor``: volume shape factor of the particles, which is :math:`\pi/6` for spheres.
-  * ``lipid molecular volume``, ``lipid molar mass`` and ``lipid density``: lipid molecular volume (:math:`\text{m}^{3}`), molar mass (:math:`\text{kg} \cdot \text{mol}^{-1}`) , and density (:math:`\text{kg} \cdot \text{m}^{-3}`). The default values are those of cholesterol.
+  * ``lipid molecular volume``, ``lipid molar mass`` and ``lipid density``: lipid molecular volume (:math:`\text{m}^{3}`), molar mass (:math:`\text{kg} \cdot \text{mol}^{-1}`), and density (:math:`\text{kg} \cdot \text{m}^{-3}`). The default values are those of cholesterol.
   * ``nucleation factor``: pre-exponential factor :math:`A` of the nucleation rate, in :math:`\text{m}^{-3} \cdot \text{s}^{-1}`.
   * ``surface tension``: surface tension (interfacial energy) :math:`\gamma` of the particles, in :math:`\text{N} \cdot \text{m}^{-1}`.
   * ``nuclei standard deviation``: standard deviation of the size of the nuclei, in :math:`\text{m}`.
