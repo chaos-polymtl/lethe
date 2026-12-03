@@ -1190,8 +1190,7 @@ QMOM<dim>::assemble_system_rhs()
               const double phi_i = fe_face.shape_value(i, q);
 
               if (is_inflow)
-                for (unsigned int component = 0;
-                     component < this->n_components;
+                for (unsigned int component = 0; component < this->n_components;
                      ++component)
                   {
                     // Inflow of the Dirichlet values:
