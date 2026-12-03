@@ -1455,7 +1455,8 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
     Utilities::MPI::sum(n_clipped_dofs, mpi_communicator);
   if (n_clipped_dofs_total > 0)
     {
-      // Formatted apart, so that the format of pcout is unchanged
+      // Percentage of the DoFs of a scalar field, which every component shares,
+      // formatted apart so that the format of pcout is unchanged
       std::ostringstream clipped_percentage;
       clipped_percentage << std::fixed << std::setprecision(2)
                          << 100. * static_cast<double>(n_clipped_dofs_total) /
@@ -1463,7 +1464,7 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
       this->pcout
         << "Warning: the QMOM scalars of " << n_clipped_dofs_total
         << " degrees of freedom (" << clipped_percentage.str()
-        << "% of QMOM DoF) are outside their physical bounds. The "
+        << "% of the QMOM scalar DoF) are outside their physical bounds. The "
            "rates of the phase-space evolution are computed with "
            "values clipped to these bounds, but the scalars are not "
            "changed. Refine the mesh or reduce the time step to limit "
