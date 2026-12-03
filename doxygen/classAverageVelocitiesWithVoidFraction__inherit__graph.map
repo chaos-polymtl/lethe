@@ -1,0 +1,5 @@
+<map id="AverageVelocitiesWithVoidFraction&lt; dim, VectorType, DofsType &gt;" name="AverageVelocitiesWithVoidFraction&lt; dim, VectorType, DofsType &gt;">
+<area shape="rect" id="Node000001" title="Calculates, on top of the time&#45;averaged fields of AverageVelocities, the time averages weighted by th..." alt="" coords="13,98,210,160"/>
+<area shape="rect" id="Node000002" href="$classAverageVelocities.html" title="Calculates the time&#45;averaged velocities and pressure &#160;&#160;and the independent components of the Reynolds..." alt="" coords="5,5,218,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,63,114,98,109,97,110,68"/>
+</map>

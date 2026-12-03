@@ -7,5 +7,6 @@ var searchData=
   ['auxiliaryphysics_4',['AuxiliaryPhysics',['../classAuxiliaryPhysics.html',1,'']]],
   ['auxiliaryphysics_3c_20dim_2c_20globalvectortype_20_3e_5',['AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;',['../classAuxiliaryPhysics.html',1,'']]],
   ['averagescalar_6',['AverageScalar',['../classAverageScalar.html',1,'']]],
-  ['averagevelocities_7',['AverageVelocities',['../classAverageVelocities.html',1,'']]]
+  ['averagevelocities_7',['AverageVelocities',['../classAverageVelocities.html',1,'']]],
+  ['averagevelocitieswithvoidfraction_8',['AverageVelocitiesWithVoidFraction',['../classAverageVelocitiesWithVoidFraction.html',1,'']]]
 ];

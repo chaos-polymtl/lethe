@@ -624,9 +624,18 @@ end
 </dd>
 </dl>
 </li>
-<li><dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">calculate</span> <span class="pre">average</span> <span class="pre">velocities</span></code>: controls if calculation of time-averaged velocities is enabled.</dt><dd><ul class="simple">
+<li><dl>
+<dt><code class="docutils literal notranslate"><span class="pre">calculate</span> <span class="pre">average</span> <span class="pre">velocities</span></code>: controls if calculation of time-averaged velocities is enabled.</dt><dd><ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">initial</span> <span class="pre">time</span> <span class="pre">for</span> <span class="pre">average</span> <span class="pre">velocity</span></code>: initial time used for the average velocities calculations.</p></li>
+<li><p>In the solvers of the volume-averaged Navier-Stokes equations (<code class="docutils literal notranslate"><span class="pre">lethe-fluid-vans</span></code>, <code class="docutils literal notranslate"><span class="pre">lethe-fluid-vans-matrix-free</span></code>, <code class="docutils literal notranslate"><span class="pre">lethe-fluid-particles</span></code> and <code class="docutils literal notranslate"><span class="pre">lethe-fluid-particles-matrix-free</span></code>), the time averages weighted by the void fraction <span class="math notranslate nohighlight">\(\varepsilon\)</span> are also calculated. On top of the time-averaged velocities, pressure and Reynolds stresses, the following fields are written in the output files:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">average_void_fraction_velocity</span></code>: <span class="math notranslate nohighlight">\(\langle \varepsilon \mathbf{u} \rangle\)</span>, the time average of the product of the void fraction and the velocity;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">average_void_fraction</span></code>: <span class="math notranslate nohighlight">\(\langle \varepsilon \rangle\)</span>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">void_fraction_velocity_covariance</span></code>: <span class="math notranslate nohighlight">\(\langle \varepsilon' \mathbf{u}' \rangle\)</span>, the covariance of the void fraction and of the velocity;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">void_fraction_variance</span></code>: <span class="math notranslate nohighlight">\(\langle \varepsilon' \varepsilon' \rangle\)</span>.</p></li>
+</ul>
+<p>The fluctuations are defined with respect to the time averages, <span class="math notranslate nohighlight">\(\varepsilon' = \varepsilon - \langle \varepsilon \rangle\)</span> and <span class="math notranslate nohighlight">\(\mathbf{u}' = \mathbf{u} - \langle \mathbf{u} \rangle\)</span>, so that <span class="math notranslate nohighlight">\(\langle \varepsilon \mathbf{u} \rangle = \langle \varepsilon \rangle \langle \mathbf{u} \rangle + \langle \varepsilon' \mathbf{u}' \rangle\)</span>. The covariance and the variance are accumulated with the weighted Welford algorithm, which gives the exact time-weighted covariance of the samples, also with an adaptive time step. The void fraction is interpolated at the velocity support points, where all these fields are calculated. <code class="docutils literal notranslate"><span class="pre">average_void_fraction</span></code> and <code class="docutils literal notranslate"><span class="pre">void_fraction_variance</span></code> use the pressure interpolation, so every pressure support point must also be a velocity support point: Q3-Q2 elements, for example, are not supported.</p>
+</li>
 </ul>
 </dd>
 </dl>

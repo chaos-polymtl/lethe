@@ -57,7 +57,7 @@ var searchData=
   ['assemblers_54',['assemblers',['../classCahnHilliard.html#a3f10bd232c9b5997e7fbe4c7c04a2daa',1,'CahnHilliard::assemblers'],['../classConservativeLevelSet.html#a5ed78835dc54f150d94f7f23951e1597',1,'ConservativeLevelSet::assemblers'],['../classHeatTransfer.html#aa3beb012e2186d3f8e35d9ebde0dcf1f',1,'HeatTransfer::assemblers'],['../classNavierStokesBase.html#acc40827c7d61b7a25e4066d31a0a4274',1,'NavierStokesBase::assemblers'],['../classTimeHarmonicMaxwell.html#af12a054ce6c661e3455f2beb77cd554c',1,'TimeHarmonicMaxwell::assemblers'],['../classTracer.html#a810c0db83b2edc9811d463fa2f919cd8',1,'Tracer::assemblers']]],
   ['assemblers_5finside_5fib_55',['assemblers_inside_ib',['../classFluidDynamicsSharp.html#aef21bd5d4911c27668c3ebe91afe5652',1,'FluidDynamicsSharp']]],
   ['assembly_5fmethod_56',['assembly_method',['../classSimulationControl.html#afcef58567807100d062bceb13c9540a5',1,'SimulationControl']]],
-  ['average_57',['average',['../classstatistics.html#a0288afba1bf979183eed4fe63c9d6677',1,'statistics']]],
+  ['average_57',['average',['../classstatistics.html#a0288afba1bf979183eed4fe63c9d6677',1,'statistics::average'],['../structAverageVelocitiesWithVoidFraction_1_1TimeAveragedField.html#a485bd9ce32d4c9c4f75b88c1400cf7b4',1,'AverageVelocitiesWithVoidFraction::TimeAveragedField::average']]],
   ['average_5ffluid_5fparticle_5frelative_5fvelocity_58',['average_fluid_particle_relative_velocity',['../classNavierStokesScratchData.html#a4895405a50ddfcbec1a63454c7d754e6',1,'NavierStokesScratchData']]],
   ['average_5fheat_5fflux_5fpostprocessors_59',['average_heat_flux_postprocessors',['../classHeatTransfer.html#ac1fe326f3494624d2132c24fbd732f44',1,'HeatTransfer']]],
   ['average_5fparticle_5fvelocity_60',['average_particle_velocity',['../classNavierStokesScratchData.html#a3dbda49d1128ac105d4d92b83fa47cc3',1,'NavierStokesScratchData']]],
@@ -70,7 +70,9 @@ var searchData=
   ['average_5fvelocity_5f0_67',['average_velocity_0',['../structParameters_1_1DynamicFlowControl.html#a0d9efb0bb38d618828028669fdef22e8',1,'Parameters::DynamicFlowControl']]],
   ['average_5fvelocity_5ffile_5fname_68',['average_velocity_file_name',['../classParameters_1_1InitialConditions.html#a8153d8e4aede20142fd8dd9d725095e9',1,'Parameters::InitialConditions']]],
   ['average_5fvelocity_5ffolder_69',['average_velocity_folder',['../classParameters_1_1InitialConditions.html#ad7057047793622a590cab56728a37853',1,'Parameters::InitialConditions']]],
-  ['avogadro_5fnumber_70',['avogadro_number',['../structParameters_1_1QMOMPhysicalConstants.html#a35427e1a887f23f3d7adf30c5aeaa79c',1,'Parameters::QMOMPhysicalConstants']]],
-  ['axis_5fmax_71',['axis_max',['../classInsertionPacked.html#a124b6d4adff40b2f68a0efd9347efc9e',1,'InsertionPacked::axis_max'],['../classInsertionVolume.html#a39b820160aa26778e9d21811183c2e3f',1,'InsertionVolume::axis_max']]],
-  ['axis_5fmin_72',['axis_min',['../classInsertionPacked.html#a4f42157eb08361645c241b364b8982c9',1,'InsertionPacked::axis_min'],['../classInsertionVolume.html#a2d65e6fe07aa1d0a560a52aee47a48cd',1,'InsertionVolume::axis_min']]]
+  ['average_5fvoid_5ffraction_70',['average_void_fraction',['../classAverageVelocitiesWithVoidFraction.html#a8f8a3f62acee278dfc36c9a1bd9bf93d',1,'AverageVelocitiesWithVoidFraction']]],
+  ['average_5fvoid_5ffraction_5fvelocities_71',['average_void_fraction_velocities',['../classAverageVelocitiesWithVoidFraction.html#ada5630a8414a89ae9c11db0f18a804e6',1,'AverageVelocitiesWithVoidFraction']]],
+  ['avogadro_5fnumber_72',['avogadro_number',['../structParameters_1_1QMOMPhysicalConstants.html#a35427e1a887f23f3d7adf30c5aeaa79c',1,'Parameters::QMOMPhysicalConstants']]],
+  ['axis_5fmax_73',['axis_max',['../classInsertionPacked.html#a124b6d4adff40b2f68a0efd9347efc9e',1,'InsertionPacked::axis_max'],['../classInsertionVolume.html#a39b820160aa26778e9d21811183c2e3f',1,'InsertionVolume::axis_max']]],
+  ['axis_5fmin_74',['axis_min',['../classInsertionPacked.html#a4f42157eb08361645c241b364b8982c9',1,'InsertionPacked::axis_min'],['../classInsertionVolume.html#a2d65e6fe07aa1d0a560a52aee47a48cd',1,'InsertionVolume::axis_min']]]
 ];

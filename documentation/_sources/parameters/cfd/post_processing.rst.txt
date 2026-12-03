@@ -165,7 +165,14 @@ Fluid Dynamics Post-processing
 
 * ``calculate average velocities``: controls if calculation of time-averaged velocities is enabled.
     * ``initial time for average velocity``: initial time used for the average velocities calculations.
+    * In the solvers of the volume-averaged Navier-Stokes equations (``lethe-fluid-vans``, ``lethe-fluid-vans-matrix-free``, ``lethe-fluid-particles`` and ``lethe-fluid-particles-matrix-free``), the time averages weighted by the void fraction :math:`\varepsilon` are also calculated. On top of the time-averaged velocities, pressure and Reynolds stresses, the following fields are written in the output files:
 
+      * ``average_void_fraction_velocity``: :math:`\langle \varepsilon \mathbf{u} \rangle`, the time average of the product of the void fraction and the velocity;
+      * ``average_void_fraction``: :math:`\langle \varepsilon \rangle`;
+      * ``void_fraction_velocity_covariance``: :math:`\langle \varepsilon' \mathbf{u}' \rangle`, the covariance of the void fraction and of the velocity;
+      * ``void_fraction_variance``: :math:`\langle \varepsilon' \varepsilon' \rangle`.
+
+      The fluctuations are defined with respect to the time averages, :math:`\varepsilon' = \varepsilon - \langle \varepsilon \rangle` and :math:`\mathbf{u}' = \mathbf{u} - \langle \mathbf{u} \rangle`, so that :math:`\langle \varepsilon \mathbf{u} \rangle = \langle \varepsilon \rangle \langle \mathbf{u} \rangle + \langle \varepsilon' \mathbf{u}' \rangle`. The covariance and the variance are accumulated with the weighted Welford algorithm, which gives the exact time-weighted covariance of the samples, also with an adaptive time step. The void fraction is interpolated at the velocity support points, where all these fields are calculated. ``average_void_fraction`` and ``void_fraction_variance`` use the pressure interpolation, so every pressure support point must also be a velocity support point: Q3-Q2 elements, for example, are not supported.
 * ``calculate average temperature and heat flux``: controls if calculation of time-averaged temperature and time-averaged heat flux is enabled.
     * ``initial time for average temperature and heat flux``: initial time used for the average temperature and heat flux calculations.
 
