@@ -3,11 +3,13 @@
 
 /**
  * @brief Verify that the Butcher tableaux of the SDIRK methods satisfy the
- * Runge-Kutta order conditions up to the order of each method and that the
- * stage times c are the row sums of A. The test also reports whether each
+ * Runge-Kutta order conditions.
+ *
+ * The conditions are checked up to the order of each method, as well as that
+ * the stage times c are the row sums of A. The test also reports whether each
  * method is stiffly accurate (b is the last row of A) and the value of its
- * stability function at infinity, R(inf) = 1 - b^T A^{-1} 1, which vanishes
- * for L-stable stiffly accurate methods.
+ * stability function at infinity, R(inf) = 1 - b^T A^{-1} 1, which vanishes for
+ * L-stable stiffly accurate methods.
  */
 
 // Lethe

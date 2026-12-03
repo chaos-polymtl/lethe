@@ -8,8 +8,9 @@
 #include <core/physics_solver.h>
 
 /**
- * @brief The LinearProblemTestClass houses a very simple linear system that is used to test the linear solver strategy.
- * The linear solution is obtained using LAPACK solve direct solver
+ * @brief Very simple linear system used to test the linear solver strategy.
+ *
+ * The linear solution is obtained with the LAPACK direct solver.
  *
  * We use the base deal.II types (Vector<double>) to store the information as
  * there is no need to use the complex Trilinos Vector that support parallelism

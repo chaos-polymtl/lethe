@@ -3,8 +3,9 @@
 
 /**
  * @brief Test the tangential_component function in 2D and 3D, for real and
- * complex vectors, by comparing it with the exact tangential component
- * v - (v.n)n of the vector.
+ * complex vectors.
+ *
+ * It is compared with the exact tangential component v - (v.n)n of the vector.
  */
 
 // Deal.II

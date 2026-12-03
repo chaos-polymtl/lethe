@@ -206,10 +206,11 @@ void inline print_results(
 }
 
 /**
- * @brief Tests the evaluate_values_at_points function in the utilities with a
- * linear (scalar and vector) field within a
- * GridGenerator::subdivided_hyper_cube of dimensions [0,1]x[0,1] in 2D, and
- * [0,1]x[0,1]x[0,1] in 3D.
+ * @brief Tests the evaluate_values_at_points function of the utilities with
+ * linear scalar and vector fields.
+ *
+ * The fields are defined in a GridGenerator::subdivided_hyper_cube of
+ * dimensions [0,1]x[0,1] in 2D, and [0,1]x[0,1]x[0,1] in 3D.
  *
  * @tparam dim Spatial dimension of the problem.
  *

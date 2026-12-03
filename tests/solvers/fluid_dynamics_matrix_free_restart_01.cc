@@ -3,10 +3,12 @@
 
 /**
  * @brief This code tests that the matrix-free fluid dynamics solver restores
- * its solution vectors with up to date ghost values when it restarts, so that
- * the dynamic flow control of the first restarted time step calculates the
- * same beta force as an uninterrupted run. It follows the same stages as
- * cfd_dem_matrix_free_restart_01:
+ * its solution vectors with up to date ghost values when it restarts.
+ *
+ * The dynamic flow control of the first restarted time step must thus calculate
+ * the same beta force as an uninterrupted run.
+ *
+ * It follows the same stages as cfd_dem_matrix_free_restart_01:
  *   1. carries out three time steps,
  *   2. writes a checkpoint,
  *   3. carries out three more time steps in the same solver, which gives the

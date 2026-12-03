@@ -90,8 +90,10 @@ LinearVoidFraction<dim>::value(const Point<dim> &p,
 
 /**
  * @brief Interpolate a function into a ghosted vector, the same way the
- * ParticleProjector fills its void fraction: interpolate into a locally owned
- * vector, then copy it into the ghosted vector and update the ghost values.
+ * ParticleProjector fills its void fraction.
+ *
+ * The function is interpolated into a locally owned vector, which is then
+ * copied into the ghosted vector before its ghost values are updated.
  *
  * @param[in] mapping Mapping used for the interpolation.
  * @param[in] dof_handler DoFHandler of the field.

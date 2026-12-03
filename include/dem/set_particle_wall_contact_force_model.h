@@ -8,9 +8,10 @@
 #include <dem/particle_wall_contact_force.h>
 
 /**
- * @brief Return the particle-wall contact force model based on the
- * spring-dashpot model and the rolling resistance model (and the cohesive
- * force model if applicable).
+ * @brief Return the particle-wall contact force model.
+ *
+ * It is built from the spring-dashpot model, the rolling resistance model and,
+ * if applicable, the cohesive force model.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.

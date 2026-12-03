@@ -136,9 +136,10 @@ public:
     const VectorType                                     &fluid_solution);
 
   /**
-   * @brief Evaluate the shape functions of the two cells that share an
-   * interior face (the "here" and "there" sides), and their jump, at the face
-   * quadrature points.
+   * @brief Evaluate the shape functions of the two cells that share an interior
+   * face, and their jump, at the face quadrature points.
+   *
+   * The two cells are the "here" and "there" sides of the face.
    *
    * @param[in] cell Cell on the "here" side of the face.
    * @param[in] face_no Face number in cell.

@@ -2,11 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief This test checks the capabilities of the SubSimulationControlDEM
- * to correctly calculate the time step and the number of iterations in both
- * the fixed coupling frequency and in the fixed fraction of Rayleigh time step
- * modes. In both cases, the test iterates through all DEM sub iterations and
- * verifies the iteration count and time step value at each step.
+ * @brief This test checks that SubSimulationControlDEM correctly calculates the
+ * time step and the number of iterations.
+ *
+ * Both the fixed coupling frequency and the fixed fraction of Rayleigh time
+ * step modes are tested. In both cases, the test iterates through all DEM sub
+ * iterations and verifies the iteration count and time step value at each step.
  */
 
 

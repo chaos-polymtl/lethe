@@ -123,11 +123,12 @@ public:
 
 
   /**
-   * @brief Sanitize the average scalar object after a checkpoint has been read by
-   * resetting all of the locally_owned vectors using the locally_relevant
-   * vectors. This is necessary because only the locally_relevant_vectors are
-   * saved, but the calculation routines expect that the content of the
-   * locally_owned vectors match that of the locally_relevant vectors.
+   * @brief Sanitize the average scalar object after a checkpoint has been read,
+   * by resetting the locally owned vectors with the locally relevant vectors.
+   *
+   * This is necessary because only the locally relevant vectors are saved, but
+   * the calculation routines expect the content of the locally owned vectors to
+   * match that of the locally relevant vectors.
    */
   void
   sanitize_after_restart()
@@ -199,7 +200,10 @@ private:
   double dt;
 
   /**
-   * @brief First time step is stored in dt_0 and added to total_time_for_average to ensure the first average calculation does not result in a division by zero.
+   * @brief Time step of the first time step.
+   *
+   * It is added to total_time_for_average so that the first average calculation
+   * does not divide by zero.
    *
    */
   double dt_0;

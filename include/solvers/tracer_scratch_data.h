@@ -213,8 +213,10 @@ public:
     const unsigned int                                   &boundary_index,
     const VectorType                                     &current_solution);
 
-  /** @brief Reinitializes the content of the scratch regarding the velocity for internal/boundary faces.
-   *  The velocity is inherently assumed to have been solved using a CG scheme.
+  /** @brief Reinitialize the velocity of the scratch for internal or boundary
+   * faces.
+   *
+   * The velocity is assumed to have been solved with a CG scheme.
    *
    * @param[in] cell The cell over which the assembly is being carried.
    *

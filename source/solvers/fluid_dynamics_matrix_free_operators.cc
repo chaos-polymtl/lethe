@@ -14,9 +14,8 @@
 #include <deal.II/multigrid/mg_tools.h>
 
 /**
- * @brief Creates and fills a table that works as bool dof mask object
- * needed for the sparsity pattern and computation of the system matrix
- * of the coarse level in case FE_Q_iso_Q1 elements are used.
+ * @brief Create the boolean DoF mask of the sparsity pattern and the system
+ * matrix of the coarse level, when FE_Q_iso_Q1 elements are used.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam spacedim Space dimension.

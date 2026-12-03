@@ -19,9 +19,10 @@
 using namespace dealii;
 
 /**
- * @brief Finds all the boundary cells and faces in the triangulation, for each
- * cell the boundary face is specified and the normal vector as well as a point
- * on the boundary face are obtained.
+ * @brief Find all the boundary cells and faces of the triangulation.
+ *
+ * For each boundary cell, the boundary face, its normal vector and a point on
+ * this face are obtained.
  */
 
 template <int dim>
@@ -31,10 +32,11 @@ public:
   BoundaryCellsInformation();
 
   /**
-   * @brief The build function builds all the boundary cell information
-   * structure that finds which cell has a boundary face, boundary line or a
-   * boundary point. Additionally, it identifies which cells are located in the
-   * vicinity (controlled by the max cell diameter) of floating walls.
+   * @brief Build the information about the cells that have a boundary face, a
+   * boundary line or a boundary point.
+   *
+   * Additionally, it identifies which cells are located in the vicinity
+   * (controlled by the max cell diameter) of floating walls.
    *
    * @param triangulation Triangulation to access the information of the cells
    * @param floating_wall_properties Properties of floating walls specified in

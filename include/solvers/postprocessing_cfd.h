@@ -267,10 +267,11 @@ calculate_L2_error(const DoFHandler<dim> &dof_handler,
                    const Mapping<dim>    &mapping);
 
 /**
- * @brief calculate_flow_rate. This function calculates the volumetric flow
- * rate at the selected boundary. It actually calculates the flow rate through
- * the summation of the value at each cell surface with the normal vector,
- * the velocity value and the area.
+ * @brief Calculate the volumetric flow rate through a boundary and the area of
+ * this boundary.
+ *
+ * The flow rate is the sum, over the faces of the boundary, of the velocity
+ * times the normal vector times the area.
  *
  * @param dof_handler. The argument used to get finite elements
  *
@@ -292,8 +293,8 @@ calculate_flow_rate(const DoFHandler<dim>     &dof_handler,
                     const Mapping<dim>        &mapping);
 
 /**
- * @brief calculate_average_velocity. This function calculates average velocity
- * from the volumetric flow rate at the selected boundary.
+ * @brief Calculate the average velocity through a boundary from its volumetric
+ * flow rate.
  *
  * @param dof_handler. The argument used to get finite elements
  *
@@ -315,8 +316,7 @@ calculate_average_velocity(const DoFHandler<dim>     &dof_handler,
                            const Mapping<dim>        &mapping);
 
 /**
- * @brief calculate_average_velocity. This function calculates the average velocity of
- * the domain for the solver GLS VANS.
+ * @brief Calculate the average velocity of the domain for the GLS VANS solver.
  *
  * Ū = ∫ε(v⋅γ)dΩ/∫εdΩ
  * Where Ū is the average velocity, ε is the void fraction, v is the velocity

@@ -17,8 +17,9 @@
 
 
 /**
- * @brief Build point patches located at quadrature points for visualization,
- * for example to display the QCM filter spheres centered at each quadrature
+ * @brief Point patches located at the quadrature points, for visualization.
+ *
+ * For example, they display the QCM filter spheres centered at each quadrature
  * point.
  *
  * Each quadrature point stores its filter radius, filter diameter and the

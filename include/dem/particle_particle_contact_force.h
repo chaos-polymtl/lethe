@@ -76,9 +76,8 @@ public:
     ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome) = 0;
 
   /**
-   * @brief Set the distance between a principal periodic boundary pb0 (with
-   * mesh ID boundary_id) and its associated periodic boundary pb1 in the
-   * periodic_offsets map.
+   * @brief Set the distance between a principal periodic boundary pb0 and its
+   * periodic boundary pb1 in the periodic_offsets map.
    *
    * @param[in] offset Distance between the pair of periodic boundaries.
    * @param[in] boundary_id Mesh ID of the principal periodic boundary of the

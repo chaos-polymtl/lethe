@@ -124,9 +124,8 @@ public:
 
 protected:
   /**
-   * @brief Store relevant values of the vector of the last newton step to use it
-   * in the Jacobian and pre-calculate the stabilization parameters tau and
-   * gamma.
+   * @brief Store the values of the last Newton step used in the Jacobian and
+   * pre-calculate the stabilization parameters tau and gamma.
    *
    * @param[in] newton_step Vector of the last newton step.
    */
@@ -135,9 +134,8 @@ protected:
     const VectorType &newton_step) override;
 
   /**
-   * @brief Perform cell integral on a cell batch without gathering and scattering
-   * the values, and according to the Jacobian of the discretized
-   * steady/transient VANS equations with stabilization.
+   * @brief Perform the cell integral of the Jacobian of the stabilized VANS
+   * equations on a cell batch, without gathering and scattering the values.
    *
    * @param[in] integrator FEEvaluation object that allows to evaluate functions
    * at quadrature points and perform cell integrations.
@@ -146,9 +144,8 @@ protected:
   do_cell_integral_local(FECellIntegrator &integrator) const override;
 
   /**
-   * @brief Perform cell integral on a cell batch with gathering and scattering
-   * the values, and according to the residual of the discretized
-   * steady/transient VANS equations with stabilization.
+   * @brief Perform the cell integral of the residual of the stabilized VANS
+   * equations on a cell batch, with gathering and scattering the values.
    *
    * @param[in] matrix_free Object that contains all data.
    * @param[in,out] dst Global vector where the final result is added.

@@ -175,7 +175,12 @@ public:
 
 protected:
   /**
-   * @brief Models of the property of a phase. The effective property of the phase can be complex and builded from the sum of the real part models plus i times the sum of the imaginary part models (e.g., eps_eff = eps' + i (eps'' + sigma) for the permittivity).
+   * @brief Models of the property of a phase.
+   *
+   * The property can be complex: its real part is the sum of the models of
+   * real_part_terms and its imaginary part is the sum of the models of
+   * imaginary_part_terms (e.g., eps_eff = eps' + i (eps'' + sigma) for the
+   * permittivity).
    */
   struct PhaseModels
   {

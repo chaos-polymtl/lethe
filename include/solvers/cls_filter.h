@@ -43,8 +43,7 @@ public:
 };
 
 /**
- * @brief Default filter applied to phase indicator. The ConservativeLevelSetNoFilter
- * filter does not modify the phase indicator value and returns it as it is.
+ * @brief Default filter of the phase indicator, which returns it unchanged.
  */
 class ConservativeLevelSetNoFilter : public ConservativeLevelSetFilterBase
 {

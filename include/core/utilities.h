@@ -453,7 +453,8 @@ fill_vectors_from_file(std::map<std::string, std::vector<double>> &map,
                        const std::string &delimiter = " ");
 
 /**
- * @brief Function that read a file that was build from a dealii table and create a map with the key being the column name and the variable the vectors of data.
+ * @brief Read a file written from a deal.II table into a map from the column
+ * names to the column data.
  *
  * @param[in,out] map A map used to store the data based on column names.
  * @param[in] file_name Path to the file to read the table from.
@@ -859,11 +860,12 @@ enum_to_selection(const DeprecatedEnumNames<EnumType> &deprecated_names = {},
 }
 
 /**
- * @brief Return the sentence listing the choices of an enum parameter (e.g.
- * "Choices are <quiet|verbose|extra_verbose>."), to be used in the description
- * of the parameter entry. The choices are the enumerator identifiers, in the
- * order of the enumeration. The deprecated strings which are still accepted are
- * deliberately not listed.
+ * @brief Return the sentence listing the choices of an enum parameter, to be
+ * used in the description of the parameter entry.
+ *
+ * For example, "Choices are <quiet|verbose|extra_verbose>.". The choices are
+ * the enumerator identifiers, in the order of the enumeration. The deprecated
+ * strings which are still accepted are deliberately not listed.
  *
  * @tparam EnumType Enumeration type.
  *
@@ -927,15 +929,14 @@ declare_enum_entry(ParameterHandler                    &prm,
 }
 
 /**
- * @brief Return the enumerator designated by @p name, which is either the
- * identifier of the enumerator or one of the deprecated strings of the
- * parameter.
+ * @brief Return the enumerator designated by @p name, which is either its
+ * identifier or one of the deprecated strings of the parameter.
  *
  * In the latter case, a deprecation warning is printed.
  *
  * @tparam EnumType Enumeration type.
  *
- * @param[in] parameter_value Value of the parameter.
+ * @param[in] name Value of the parameter.
  *
  * @param[in] deprecated_names Deprecated strings which remain accepted.
  *
@@ -964,10 +965,10 @@ string_to_enum(const std::string                   &name,
 }
 
 /**
- * @brief Return the tensor corresponding to the @p value_string. If the
- * dimension correspondence of the @p value_string is not equivalent to
- * @p spacedim (either 2 or 3), an exception will be thrown. The delimiter
- * separating the elements of the @p value_string is a comma (",").
+ * @brief Return the tensor given by @p value_string, whose elements are
+ * separated by commas.
+ *
+ * An assertion checks that @p value_string has two or three elements.
  *
  * @remark The function is used to construct Point<spacedim> objects.
  *
@@ -1031,9 +1032,8 @@ compute_cell_diameter(const double cell_measure, const unsigned int fe_degree)
 }
 
 /**
- * @brief Computes the area (2D) or volume (3D) of the cell by integrating 1
- * over the cell, by summing JxW values (quadrature weights) returned by the
- * FEValues object.
+ * @brief Compute the area (2D) or volume (3D) of a cell by summing its JxW
+ * values.
  *
  * @tparam dim Number of spatial dimensions (2D or 3D).
  *
@@ -1453,10 +1453,11 @@ struct cut_cell_comparison
 };
 
 /**
- * @brief Hash functor to enable using cut-cell (embedded triangulation)
- * active cell iterators as keys of an unordered associative container, for
- * example std::unordered_map. Pairs with cut_cell_comparison, which orders
- * the same iterators for ordered associative containers.
+ * @brief Hash functor of the cut-cell (embedded triangulation) active cell
+ * iterators, to use them as keys of an unordered associative container.
+ *
+ * It pairs with cut_cell_comparison, which orders the same iterators for
+ * ordered associative containers.
  */
 template <int dim>
 struct cut_cell_hash

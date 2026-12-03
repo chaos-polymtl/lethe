@@ -25,17 +25,13 @@ using adjacent_pairs_for_contact_t = std::conditional_t<
 
 
 /**
- * @brief Iterates over a vector of maps (pairs_in_contact) to see if the
- * particles which were in contact in the last time step, are still in contact
- * or not. If they are still in contact it will update the collision info,
- * including tangential displacement, based on new properties of the particle
- * pair, if they are not in contact anymore it will delete the pair from the
- * pairs_in_contact and also its information from pairs_in_contact_info.
- * Then it iterates over the contact candidates from broad search to see if
- * they already exist in the pairs_in_contact or not, if they are not in the
- * pairs_in_contact and have an overlap, the pair will be added to the
- * pairs_in_contact and its contact information will be stored in the
- * corresponding element of the pairs_in_contact_info.
+ * @brief Update the adjacent particle pairs with the contact candidates of the
+ * broad search.
+ *
+ * The pairs of adjacent_particles whose distance exceeds the neighborhood
+ * threshold are removed. Then, the candidates of contact_pair_candidates whose
+ * distance is below this threshold are added to adjacent_particles, with their
+ * contact information.
  *
  * @param particle_container A container that is used to obtain iterators to
  * particles using their ids.

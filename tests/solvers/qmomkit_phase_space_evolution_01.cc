@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief Tests the coupling between Lethe and QMOMKit on a complete QMOM
- * case, which goes through the whole QMOMKit pipeline: the quadrature of a
- * distribution is reconstructed from its moments (Wheeler algorithm), evolved
- * in phase space (node advection and moment source, combined by Strang or Lie
- * splitting), and the resulting moments are compared against a closed-form
- * solution.
+ * @brief Tests the coupling between Lethe and QMOMKit on a complete QMOM case.
+ *
+ * The whole QMOMKit pipeline is used: the quadrature of a distribution is
+ * reconstructed from its moments (Wheeler algorithm), evolved in phase space
+ * (node advection and moment source, combined by Strang or Lie splitting), and
+ * the resulting moments are compared against a closed-form solution.
  *
  * The velocity is dxi/dt = xi, so each abscissa grows as xi(0)*exp(t), the
  * weights are left untouched by the advection, and the raw moment of order k
@@ -351,9 +351,10 @@ namespace
   }
 
   /**
-   * @brief Evolves the quadrature with the velocity and the injection source,
-   * and checks that each splitting scheme converges to the exact solution at
-   * its expected order.
+   * @brief Evolves the quadrature with the velocity and the injection source.
+   *
+   * It checks that each splitting scheme converges to the exact solution at its
+   * expected order.
    */
   void
   test_phase_space_source_evolution()
@@ -423,8 +424,9 @@ namespace
 
   /**
    * @brief Grows every node at a constant rate with a source written through
-   * the node visitor of the source context, and checks that the nodes are
-   * translated exactly.
+   * the node visitor of the source context.
+   *
+   * It checks that the nodes are translated exactly.
    */
   void
   test_node_source_translation()

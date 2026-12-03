@@ -45,9 +45,8 @@ public:
 
 
   /**
-   * @brief Evaluates scalar variables (e.g., pressure) at specified points
-   * in the domain using evaluate_values_at_points and fills appropriate probe
-   * tables.
+   * @brief Evaluate a scalar variable (e.g., pressure) at the probe points with
+   * evaluate_values_at_points() and fill the probe tables.
    *
    * @tparam VectorType Type of vector of the solution vector.
    *
@@ -68,9 +67,8 @@ public:
                      std::vector<double>      &evaluated_scalar_values);
 
   /**
-   * @brief Evaluates vector variables (e.g., velocity) at specified points
-   * in the domain using evaluate_values_at_points() and fills appropriate probe
-   * tables.
+   * @brief Evaluate a vector variable (e.g., velocity) at the probe points with
+   * evaluate_values_at_points() and fill the probe tables.
    *
    * @tparam VectorType Type of vector of the solution vector.
    *

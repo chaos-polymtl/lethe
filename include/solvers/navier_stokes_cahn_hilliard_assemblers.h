@@ -64,10 +64,10 @@ public:
 
 
 /**
- * @brief Class that assembles the transient time arising from BDF time
- * integration for the Navier-Stokes equation with
- * free surface using Cahn-Hilliard modeling. For example, if a BDF1 scheme is
- * chosen, the following is assembled
+ * @brief Class that assembles the BDF time derivative of the Navier-Stokes
+ * equations with a Cahn-Hilliard free surface.
+ *
+ * For example, if a BDF1 scheme is chosen, the following is assembled
  * \f$\frac{(\rho \mathbf{u})^{t+\Delta t}-(\rho \mathbf{u})^{t}}{\Delta t} \f$
  *
  * @tparam dim An integer that denotes the number of spatial dimensions

@@ -163,7 +163,7 @@ public:
 
 
   /**
-   * @brief Set the threshold values for the mobile status criteria (granular
+   * @brief Set the thresholds of the mobile status criteria (granular
    * temperature and solid fraction) and the flag for the advection of
    * particles.
    *
@@ -190,13 +190,13 @@ public:
   }
 
   /**
-   * @brief Create or update a set of the active and ghost cells so that
-   * there is no loop over all the cells of the triangulation for the granular
-   * temperature and solid fraction calculation, and during the identification
-   * of the mobility status. This set prevents 4 iteration steps over all the
-   * cells and the verification if the cell is locally owned, ghost or not.
-   * This set is updated at every load balance step since cells are
-   * redistributed among processors.
+   * @brief Create or update the set of the locally owned and ghost cells.
+   *
+   * This set avoids looping over all the cells of the triangulation, and
+   * checking whether each cell is locally owned or ghost, in the 4 loops of the
+   * granular temperature and solid fraction calculation and of the
+   * identification of the mobility status. It is updated at every load balance
+   * step since cells are redistributed among processors.
    *
    * @param[in] background_dh The DoFHandler of the background grid.
    */
@@ -310,10 +310,10 @@ public:
   }
 
   /**
-   * @brief Convert the map of mobility status to a vector of mobility status
-   * because map cannot be used as is in the pvd post-processing or any data
-   * out, it needs to be converted to a vector of mobility status by active cell
-   * index.
+   * @brief Fill a vector of the mobility status of the cells, indexed by active
+   * cell index, from the map of the mobility status.
+   *
+   * A map cannot be used as is in the pvd post-processing or any data out.
    *
    * @param[out] status The initiated vector for the conversion.
    */
@@ -439,6 +439,7 @@ private:
 
   /**
    * @brief Set of locally owned and ghost cells: <local/ghost cells>
+   *
    * Used to loop over only the locally owned and ghost cells without looping
    * over all the cells in the triangulation numerous times.
    */

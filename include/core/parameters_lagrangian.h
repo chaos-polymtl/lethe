@@ -326,9 +326,8 @@ namespace Parameters
       unsigned int particle_type_maximum_number = 5;
 
       /**
-       * @brief initialize_containers - Initialize the containers
-       * used to store the particle size distribution and physical properties
-       * of each particle type.
+       * @brief Initialize the containers of the particle size distribution and
+       * of the physical properties of each particle type.
        *
        * @param[in,out] dist_types Indicates the SizeDistributionType type.
        * @param[in,out] p_average_diameter Average diameter.

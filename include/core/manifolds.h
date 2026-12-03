@@ -15,9 +15,8 @@ using namespace dealii;
 namespace Parameters
 {
   /**
-   * @brief Manifolds - This class manages attaching manifolds to
-   * faces when a manual attachment is required (for example if the mesh
-   * is coming from a GMSH file)
+   * @brief Class that attaches manifolds to faces when a manual attachment is
+   * required, for example if the mesh comes from a GMSH file.
    */
   class Manifolds
   {

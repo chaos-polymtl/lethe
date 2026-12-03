@@ -979,11 +979,11 @@ namespace InterfaceTools
     };
 
     /**
-     * @brief
-     * Compute the analytical jacobian at the point x_n of the distance
-     * minimization problem for the DoF x_I in the reference face space (dim -
-     * 1): J_R = J^T*H*J, where J is the face transformation jacobian, and
-     * H is the Hessian matrix in the real space (H = H(d) + H(||x_I - x_n||)).
+     * @brief Compute the analytical jacobian of the distance minimization
+     * problem at the point x_n, for the DoF x_I in the reference face space.
+     *
+     * It is J_R = J^T*H*J, where J is the face transformation jacobian, and H
+     * is the Hessian matrix in the real space (H = H(d) + H(||x_I - x_n||)).
      *
      * @param[in] transformation_jacobian face transformation jacobian
      *
