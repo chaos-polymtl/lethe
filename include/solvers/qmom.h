@@ -40,10 +40,10 @@
  * Steps 1 and 2 are independent: the right-hand sides of all the components are
  * assembled from their values at the beginning of the time step, so their order
  * does not change the solution. Both must precede step 3. The time step ends
- * with the phase-space evolution, so that the moments of every degree of
- * freedom with particles are rebuilt from a phase-space quadrature at the end
- * of every time step, and that the scalars include the mass exchanged with the
- * particles.
+ * with the phase-space evolution, so that the values of the moments at the
+ * support point of every degree of freedom with particles are rebuilt from a
+ * phase-space quadrature at the end of every time step, and that the scalars
+ * include the mass exchanged with the particles.
  *
  * The transport is linear in the components, since the fluid velocity is
  * given. The QMOM physics is therefore driven by the linear solver strategy:
