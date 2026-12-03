@@ -4,7 +4,7 @@
 Lipid Nanoparticle Production
 =============================
 
-With the lipid nanoparticle production process, the nucleation, growth and coalescence are given by the models of Shin et al. [#shin2025]_, whose parameters are in the ``lipid nanoparticle production`` subsection of :doc:`../../../parameters/cfd/qmom`. The generic ``nucleation``, ``growth`` and ``coalescence`` subsections are ignored, but each mechanism is still enabled by its ``enable`` parameter. The two scalars are the ethanol concentration :math:`c_e` and the free lipid concentration :math:`C`, both in :math:`\text{kg} \cdot \text{m}^{-3}`.
+With the lipid nanoparticle production process, the nucleation, growth and coalescence follows the models of Shin et al. [#shin2025]_, whose parameters are in the ``lipid nanoparticle production`` subsection of :doc:`../../../parameters/cfd/qmom`. The generic ``nucleation``, ``growth`` and ``coalescence`` subsections are ignored, but each mechanism is still enabled by its ``enable`` parameter. The two scalars are the ethanol concentration :math:`c_e` and the free lipid concentration :math:`C`, both in :math:`\text{kg} \cdot \text{m}^{-3}`.
 
 Solubility and Supersaturation
 ------------------------------
