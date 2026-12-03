@@ -573,7 +573,7 @@ private:
   /// Scalar discontinuous element shared by all the components
   std::unique_ptr<FiniteElement<dim>> fe;
 
-  /// Mapping and quadratures of the cells and faces, in physical space
+  /// Mapping, and physical-space quadratures of the cells and faces
   std::shared_ptr<Mapping<dim>>        mapping;
   std::unique_ptr<Quadrature<dim>>     cell_quadrature;
   std::unique_ptr<Quadrature<dim - 1>> face_quadrature;
