@@ -494,10 +494,10 @@ QMOMLipidNanoparticleCoalescence::QMOMLipidNanoparticleCoalescence(
 
   // The end points are set exactly, so that the integral covers the whole
   // interval despite the round-off of the exponential
-  for (unsigned int i = 0; i <= n_intervals; ++i)
-    separations[i] = min_separation * std::exp(i * log_step);
-  separations.front() = min_separation;
-  separations.back()  = max_separation;
+  for (unsigned int i = 0; i <= this->n_intervals; ++i)
+    this->separations[i] = this->min_separation * std::exp(i * this->log_step);
+  this->separations.front() = this->min_separation;
+  this->separations.back()  = this->max_separation;
 }
 
 double
@@ -544,13 +544,13 @@ QMOMLipidNanoparticleCoalescence::compute_stability_ratio(
 
   // Simpson rule on the logarithmic grid
   double integral =
-    integrand(separations.front()) + integrand(separations.back());
-  for (unsigned int i = 1; i < n_intervals; ++i)
-    integral += (i % 2 == 0 ? 2. : 4.) * integrand(separations[i]);
-  integral *= log_step / 3.;
+    integrand(this->separations.front()) + integrand(this->separations.back());
+  for (unsigned int i = 1; i < this->n_intervals; ++i)
+    integral += (i % 2 == 0 ? 2. : 4.) * integrand(this->separations[i]);
+  integral *= this->log_step / 3.;
 
   // Tail beyond max_separation, where the interaction energy vanishes
-  integral += 1. / (max_separation + radius_sum);
+  integral += 1. / (this->max_separation + radius_sum);
 
   return radius_sum * integral;
 }
