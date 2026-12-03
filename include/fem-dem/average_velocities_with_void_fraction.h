@@ -285,19 +285,19 @@ private:
     post_mesh_adaptation();
 
     /**
-     * @brief Copy the sum into its ghosted vector, which is the one written in
-     * checkpoints.
+     * @brief Copy sum_sample_dt into sum_sample_dt_with_ghost_cells, which is
+     * the one written in checkpoints.
      *
-     * @return The ghosted sum.
+     * @return sum_sample_dt_with_ghost_cells.
      */
     const VectorType &
     get_sum_for_checkpoint();
 
     /**
      * @brief Give the vector into which the sum is read from a checkpoint.
-     * SolutionTransfer::deserialize() writes into it, so it is the ghosted sum
-     * for deal.II vectors and the locally owned sum for Trilinos vectors, a
-     * Trilinos vector with ghost entries being read-only.
+     * SolutionTransfer::deserialize() writes into it, so it is
+     * sum_sample_dt_with_ghost_cells for deal.II vectors and sum_sample_dt for
+     * Trilinos vectors, a Trilinos vector with ghost entries being read-only.
      *
      * @return The vector into which the sum is deserialized.
      */
@@ -305,10 +305,9 @@ private:
     get_sum_for_deserialization();
 
     /**
-     * @brief Copy the sum read from a checkpoint by
-     * get_sum_for_deserialization() into the other vector of the sum, so that
-     * the locally owned and ghosted sums match, and update the ghost values of
-     * the ghosted sum.
+     * @brief Copy the vector given by get_sum_for_deserialization() into the
+     * other one, so that sum_sample_dt and sum_sample_dt_with_ghost_cells
+     * match, and update the ghost values of sum_sample_dt_with_ghost_cells.
      */
     void
     restore_sum_after_restart();
@@ -335,7 +334,7 @@ private:
     /**
      * @brief Sum of the samples multiplied by the time step.
      */
-    VectorType sum_dt;
+    VectorType sum_sample_dt;
 
     /**
      * @brief Average of the samples over the averaging time.
@@ -343,15 +342,15 @@ private:
     VectorType average;
 
     /**
-     * @brief Ghosted sum, written in checkpoints, and output of the solution
-     * transfer for deal.II vectors.
+     * @brief Ghosted copy of sum_sample_dt, written in checkpoints, and output
+     * of the solution transfer for deal.II vectors.
      */
-    VectorType sum_dt_with_ghost_cells;
+    VectorType sum_sample_dt_with_ghost_cells;
 
     /**
      * @brief Ghosted vector returned by get_average_with_ghost_values(). As in
-     * AverageVelocities, it also holds a ghosted copy of the sum while the mesh
-     * is adapted, since it is not used for anything else then.
+     * AverageVelocities, it also holds a ghosted copy of sum_sample_dt while
+     * the mesh is adapted, since it is not used for anything else then.
      */
     VectorType ghosted_copy;
 

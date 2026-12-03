@@ -603,9 +603,9 @@ FluidDynamicsVANSMatrixFree<dim, PropertiesIndex>::FluidDynamicsVANSMatrixFree(
     this->multiphysics->enable_projected_particle_fields(
       PhysicsID::particle_temperature);
 
-  // In the VANS solvers, the time averages also include those weighted by the
-  // void fraction, which the base solver does not know. They replace the time
-  // averages of the base solver.
+  // In the VANS solvers, the object that calculates the time averages is
+  // replaced by one that also calculates the time averages weighted by the
+  // void fraction, on top of those of the base solver.
   if (this->cfd_dem_simulation_parameters.cfd_parameters.post_processing
         .calculate_average_velocities)
     {

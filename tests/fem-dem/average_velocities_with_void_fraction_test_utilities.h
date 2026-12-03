@@ -69,11 +69,11 @@ constexpr bool is_dealii_vector =
  *
  * VectorTools::interpolate() adds to every degree of freedom of the locally
  * owned cells, including those owned by other processes, before it calls
- * compress(VectorOperation::add). A Trilinos vector without ghost entries
- * accepts these writes, but a deal.II vector must hold the locally relevant
- * degrees of freedom as ghost entries, as the vectors of the matrix-free
- * solvers do. A Trilinos vector with ghost entries is read-only, so that it
- * is initialized without them.
+ * compress(VectorOperation::add). A Trilinos vector with ghost entries is
+ * read-only, so the Trilinos vector is initialized without them: it buffers
+ * the writes to the degrees of freedom of other processes until compress().
+ * A deal.II vector must instead hold the locally relevant degrees of freedom
+ * as ghost entries, as the vectors of the matrix-free solvers do.
  *
  * @tparam VectorType Type of the vector.
  *

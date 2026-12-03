@@ -451,11 +451,11 @@ AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
                             const MPI_Comm &mpi_communicator)
 {
   sample_dt.reinit(locally_owned_dofs, mpi_communicator);
-  sum_dt.reinit(locally_owned_dofs, mpi_communicator);
+  sum_sample_dt.reinit(locally_owned_dofs, mpi_communicator);
   average.reinit(locally_owned_dofs, mpi_communicator);
-  sum_dt_with_ghost_cells.reinit(locally_owned_dofs,
-                                 locally_relevant_dofs,
-                                 mpi_communicator);
+  sum_sample_dt_with_ghost_cells.reinit(locally_owned_dofs,
+                                        locally_relevant_dofs,
+                                        mpi_communicator);
   ghosted_copy.reinit(locally_owned_dofs,
                       locally_relevant_dofs,
                       mpi_communicator);
@@ -469,7 +469,7 @@ AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
   AssertThrow(total_time_for_average > 0.,
               ExcMessage("The time over which the fields are averaged must "
                          "be positive once the averaging has started."));
-  sum_dt += sample_dt;
+  sum_sample_dt += sample_dt;
   update_average(total_time_for_average);
 }
 
@@ -478,7 +478,7 @@ void
 AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
   TimeAveragedField::update_average(const double total_time_for_average)
 {
-  average.equ(1. / total_time_for_average, sum_dt);
+  average.equ(1. / total_time_for_average, sum_sample_dt);
 }
 
 template <int dim, typename VectorType, typename DofsType>
@@ -486,7 +486,7 @@ void
 AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
   TimeAveragedField::prepare_for_mesh_adaptation()
 {
-  ghosted_copy = sum_dt;
+  ghosted_copy = sum_sample_dt;
   solution_transfer.prepare_for_coarsening_and_refinement(ghosted_copy);
 }
 
@@ -500,15 +500,15 @@ AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
     {
       // When the vectors are deal.II vectors, the solution transfer expects a
       // vector with ghost entries
-      solution_transfer.interpolate(sum_dt_with_ghost_cells);
-      sum_dt = sum_dt_with_ghost_cells;
+      solution_transfer.interpolate(sum_sample_dt_with_ghost_cells);
+      sum_sample_dt = sum_sample_dt_with_ghost_cells;
     }
   else
     {
       // When the vectors are Trilinos vectors, the solution transfer expects a
       // locally owned vector
-      solution_transfer.interpolate(sum_dt);
-      sum_dt_with_ghost_cells = sum_dt;
+      solution_transfer.interpolate(sum_sample_dt);
+      sum_sample_dt_with_ghost_cells = sum_sample_dt;
     }
 }
 
@@ -517,8 +517,8 @@ const VectorType &
 AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
   TimeAveragedField::get_sum_for_checkpoint()
 {
-  sum_dt_with_ghost_cells = sum_dt;
-  return sum_dt_with_ghost_cells;
+  sum_sample_dt_with_ghost_cells = sum_sample_dt;
+  return sum_sample_dt_with_ghost_cells;
 }
 
 template <int dim, typename VectorType, typename DofsType>
@@ -528,9 +528,9 @@ AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
 {
   if constexpr (std::is_same_v<VectorType,
                                LinearAlgebra::distributed::Vector<double>>)
-    return sum_dt_with_ghost_cells;
+    return sum_sample_dt_with_ghost_cells;
   else
-    return sum_dt;
+    return sum_sample_dt;
 }
 
 template <int dim, typename VectorType, typename DofsType>
@@ -541,12 +541,12 @@ AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
   if constexpr (std::is_same_v<VectorType,
                                LinearAlgebra::distributed::Vector<double>>)
     {
-      sum_dt = sum_dt_with_ghost_cells;
+      sum_sample_dt = sum_sample_dt_with_ghost_cells;
       // The compress() that ends the deserialization zeroes the ghost values.
-      sum_dt_with_ghost_cells.update_ghost_values();
+      sum_sample_dt_with_ghost_cells.update_ghost_values();
     }
   else
-    sum_dt_with_ghost_cells = sum_dt;
+    sum_sample_dt_with_ghost_cells = sum_sample_dt;
 }
 
 template <int dim, typename VectorType, typename DofsType>
@@ -554,9 +554,9 @@ void
 AverageVelocitiesWithVoidFraction<dim, VectorType, DofsType>::
   TimeAveragedField::zero()
 {
-  sum_dt                  = 0.;
-  sum_dt_with_ghost_cells = 0.;
-  average                 = 0.;
+  sum_sample_dt                  = 0.;
+  sum_sample_dt_with_ghost_cells = 0.;
+  average                        = 0.;
 }
 
 template <int dim, typename VectorType, typename DofsType>

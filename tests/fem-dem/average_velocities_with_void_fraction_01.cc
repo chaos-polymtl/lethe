@@ -11,7 +11,12 @@
  * The test checks that:
  *   1. the averages match a two-pass reference computed from their
  *      definition, after the first averaged time step, where the covariances
- *      vanish, and at the end of the simulation;
+ *      vanish, and at the end of the simulation:
+ *        <eps>      = sum_k dt_k eps_k / T,
+ *        <eps u>    = sum_k dt_k eps_k u_k / T,
+ *        <eps'u'>   = sum_k dt_k (eps_k - <eps>) (u_k - <u>) / T,
+ *        <eps'eps'> = sum_k dt_k (eps_k - <eps>)^2 / T,
+ *      with T = sum_k dt_k;
  *   2. <eps u> = <eps><u> + <eps'u'> holds, with <u> given by
  *      AverageVelocities;
  *   3. with a void fraction of 1, <eps u> is the average velocity of
