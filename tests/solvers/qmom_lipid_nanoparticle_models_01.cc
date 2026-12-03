@@ -265,7 +265,7 @@ namespace
   test_lipid_consumption()
   {
     const Parameters::QMOM qmom_parameters = get_qmom_parameters();
-    const QMOMSourceTerms  source_terms(qmom_parameters);
+    QMOMSourceTerms        source_terms(qmom_parameters);
     verify(source_terms.scalars_are_coupled(), "the scalars are coupled");
 
     const Parameters::QMOMLipidNanoparticleProduction &parameters =
@@ -283,9 +283,8 @@ namespace
     std::vector<double>       moments_after(n_moments, 0.);
     moments_after[3] = 1e-4;
     std::vector<double> scalars{200., 1.};
-    verify(source_terms.update_local_scalars(moments_before,
-                                             moments_after,
-                                             scalars),
+    source_terms.update_local_scalars(moments_before, moments_after, scalars);
+    verify(!source_terms.local_scalars_are_negative(),
            "consumption of part of the free lipids");
     verify_close(scalars[free_lipids_index],
                  1. - lipid_mass_per_volume_moment * 1e-4,
@@ -296,9 +295,8 @@ namespace
     // concentration, which is set to zero
     moments_after[3] = 1. / lipid_mass_per_volume_moment;
     scalars          = {200., 1.};
-    verify(source_terms.update_local_scalars(moments_before,
-                                             moments_after,
-                                             scalars),
+    source_terms.update_local_scalars(moments_before, moments_after, scalars);
+    verify(!source_terms.local_scalars_are_negative(),
            "consumption of all the free lipids");
     verify(scalars[free_lipids_index] >= 0. &&
              scalars[free_lipids_index] <= 1e-12,
@@ -307,10 +305,16 @@ namespace
     // Consuming twice the free lipids is a failure
     moments_after[3] = 2. / lipid_mass_per_volume_moment;
     scalars          = {200., 1.};
-    verify(!source_terms.update_local_scalars(moments_before,
-                                              moments_after,
-                                              scalars),
+    source_terms.update_local_scalars(moments_before, moments_after, scalars);
+    verify(source_terms.local_scalars_are_negative(),
            "consumption of more free lipids than available");
+
+    // The next update starts from a clean state
+    moments_after[3] = 1e-4;
+    scalars          = {200., 1.};
+    source_terms.update_local_scalars(moments_before, moments_after, scalars);
+    verify(!source_terms.local_scalars_are_negative(),
+           "update after a consumption of more free lipids than available");
 
     // The generic process does not couple the scalars
     const QMOMSourceTerms generic_source_terms{Parameters::QMOM()};

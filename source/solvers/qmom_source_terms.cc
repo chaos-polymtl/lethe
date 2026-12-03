@@ -708,13 +708,14 @@ QMOMSourceTerms::compute_nucleation_moment_rates(
     std::ranges::fill(moment_rates, 0.);
 }
 
-bool
+void
 QMOMSourceTerms::update_local_scalars(const std::vector<double> &moments_before,
                                       const std::vector<double> &moments_after,
-                                      std::vector<double>       &scalars) const
+                                      std::vector<double>       &scalars)
 {
+  has_negative_local_scalars = false;
   if (!lipid_mixture)
-    return true;
+    return;
 
   // Order of the moment proportional to the volume of the particles
   constexpr unsigned int volume_moment_order = 3;
@@ -737,7 +738,7 @@ QMOMSourceTerms::update_local_scalars(const std::vector<double> &moments_before,
     (moments_after[volume_moment_order] - moments_before[volume_moment_order]);
 
   if (free_lipids_concentration >= 0.)
-    return true;
+    return;
 
   // Round-off of the lipid mass, free and in the particles
   constexpr double round_off_relative_tolerance = 1e-12;
@@ -748,9 +749,7 @@ QMOMSourceTerms::update_local_scalars(const std::vector<double> &moments_before,
                std::abs(moments_after[volume_moment_order]));
   if (free_lipids_concentration >=
       -round_off_relative_tolerance * lipid_mass_scale)
-    {
-      free_lipids_concentration = 0.;
-      return true;
-    }
-  return false;
+    free_lipids_concentration = 0.;
+  else
+    has_negative_local_scalars = true;
 }

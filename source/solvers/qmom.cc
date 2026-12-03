@@ -1414,8 +1414,9 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
       if (scalars_are_coupled)
         {
           local_evolved_scalars = local_scalars;
-          if (!this->phase_space_source_terms->update_local_scalars(
-                local_moments, local_evolved_moments, local_evolved_scalars))
+          this->phase_space_source_terms->update_local_scalars(
+            local_moments, local_evolved_moments, local_evolved_scalars);
+          if (this->phase_space_source_terms->local_scalars_are_negative())
             {
               failure_message =
                 "The QMOM phase-space evolution failed: the degree of freedom "

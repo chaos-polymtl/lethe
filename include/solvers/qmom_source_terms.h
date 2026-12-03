@@ -937,7 +937,8 @@ public:
    * such as the generic process, are left unchanged. Since the mechanisms use
    * the scalars at the start of the phase-space step, a large time step can
    * drive a scalar to a negative value: a negative value within round-off is
-   * set to zero, while a larger one is reported as a failure.
+   * set to zero, while a larger one is recorded (see
+   * local_scalars_are_negative()).
    *
    * With `set process = lipid nanoparticle production`, the mass of lipid
    * gained by the particles is taken from the free lipids:
@@ -949,14 +950,24 @@ public:
    * @param[in] moments_after Moments after the phase-space step.
    * @param[in,out] scalars Scalars of the degree of freedom, before the
    * phase-space step on input and after it on output.
-   *
-   * @return False if a scalar became negative beyond round-off, true
-   * otherwise.
    */
-  bool
+  void
   update_local_scalars(const std::vector<double> &moments_before,
                        const std::vector<double> &moments_after,
-                       std::vector<double>       &scalars) const;
+                       std::vector<double>       &scalars);
+
+  /**
+   * @brief Indicate whether the last call of update_local_scalars() drove a
+   * scalar to a negative value beyond round-off, i.e. whether the particles
+   * consumed more of a scalar than available.
+   *
+   * @return True if a scalar became negative beyond round-off.
+   */
+  bool
+  local_scalars_are_negative() const
+  {
+    return has_negative_local_scalars;
+  }
 
   /**
    * @brief Compute the rate of change of the moments due to the nucleation
@@ -1029,6 +1040,10 @@ private:
 
   /// Values of the scalars at the degree of freedom being evolved
   std::vector<double> local_scalars;
+
+  /// Whether the last update_local_scalars() drove a scalar to a negative
+  /// value beyond round-off
+  bool has_negative_local_scalars = false;
 
   /// Weights and abscissas of the nodes of the phase-space quadrature, gathered
   /// for the coalescence. They are members to avoid an allocation at every
