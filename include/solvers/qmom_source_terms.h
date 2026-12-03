@@ -771,10 +771,14 @@ private:
  * where \f$a\f$ is the distance between the surfaces of the particles,
  * \f$r_s\f$ the sum of their radii and \f$\Phi\f$ the sum of the van der
  * Waals attraction and of the electrostatic repulsion. The integral is
- * computed with the Simpson rule on a logarithmic grid of the distances
- * between min_separation and max_separation, plus the analytical tail
- * \f$1 / (a_\text{max} + r_s)\f$, with \f$a_\text{max}\f$ =
- * max_separation, where the interaction vanishes.
+ * computed in \f$u = \ln a\f$ between min_separation and max_separation, with
+ * the composite Simpson 1/3 rule on n_intervals of width \f$h\f$:
+ * \f[
+ * \int g(u) \, du \approx \frac{h}{3} \left(g_0 + 4 g_1 + 2 g_2 + \dots +
+ * 4 g_{n-1} + g_n\right),
+ * \f]
+ * plus the analytical tail \f$1 / (a + r_s)\f$ evaluated at max_separation,
+ * beyond which the interaction vanishes.
  */
 class QMOMLipidNanoparticleCoalescence : public QMOMCoalescenceModelBase
 {
@@ -782,9 +786,10 @@ public:
   /**
    * @brief Constructor.
    *
-   * Computes once the distances between the particle surfaces at which the
-   * integral of the stability ratio is evaluated. They are spaced
-   * logarithmically between min_separation and max_separation.
+   * Computes once the points and weights of the composite Simpson rule of the
+   * stability ratio (see the class description): the distances between the
+   * particle surfaces, spaced logarithmically between min_separation and
+   * max_separation, and the weights in \f$\ln a\f$.
    *
    * @param[in] mixture Properties of the mixture.
    */
@@ -840,12 +845,12 @@ private:
   /// Properties of the mixture
   const QMOMLipidNanoparticleMixture mixture;
 
-  /// Step of the logarithmic grid, ln(max_separation / min_separation) /
-  /// n_intervals
-  const double log_step;
-
-  /// Distances of the n_intervals + 1 points of the logarithmic grid [m]
+  /// Distances between the particle surfaces at the points of the composite
+  /// Simpson rule [m]
   std::vector<double> separations;
+
+  /// Weights of the composite Simpson rule in ln a, one per separation [-]
+  std::vector<double> separation_weights;
 };
 
 /**
