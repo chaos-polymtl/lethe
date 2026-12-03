@@ -668,6 +668,26 @@ QMOMSourceTerms::set_local_scalars(const std::vector<double> &new_local_scalars)
   local_scalars = new_local_scalars;
 }
 
+bool
+QMOMSourceTerms::local_scalars_are_clipped() const
+{
+  // Only the lipid nanoparticle production clips its scalars
+  if (!lipid_mixture)
+    return false;
+
+  // Bounds of the clipping of
+  // QMOMLipidNanoparticleMixture::compute_local_state()
+  const double organic_volume_fraction =
+    local_scalars[Parameters::get_scalar_index(
+      Parameters::QMOMLipidNanoparticleScalar::ethanol_concentration)] /
+    lipid_mixture->parameters.density_organic;
+  const double free_lipids_concentration =
+    local_scalars[Parameters::get_scalar_index(
+      Parameters::QMOMLipidNanoparticleScalar::free_lipids_concentration)];
+  return organic_volume_fraction < 0. || organic_volume_fraction > 1. ||
+         free_lipids_concentration < 0.;
+}
+
 void
 QMOMSourceTerms::compute_nucleation_moment_rates(
   const double         time,

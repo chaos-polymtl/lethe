@@ -320,6 +320,53 @@ namespace
     deallog << "Lipid consumption: passed" << std::endl;
   }
 
+  /**
+   * @brief Test the detection of the local scalars that
+   * QMOMLipidNanoparticleMixture::compute_local_state() clips.
+   */
+  void
+  test_clipping()
+  {
+    const Parameters::QMOM             qmom_parameters = get_qmom_parameters();
+    QMOMSourceTerms                    source_terms(qmom_parameters);
+    const QMOMLipidNanoparticleMixture mixture(
+      qmom_parameters.lipid_nanoparticle_production,
+      qmom_parameters.physical_constants);
+    constexpr unsigned int free_lipids_index = Parameters::get_scalar_index(
+      Parameters::QMOMLipidNanoparticleScalar::free_lipids_concentration);
+    constexpr unsigned int ethanol_index = Parameters::get_scalar_index(
+      Parameters::QMOMLipidNanoparticleScalar::ethanol_concentration);
+
+    std::vector<double> scalars = get_reference_scalars(mixture);
+    source_terms.set_local_scalars(scalars);
+    verify(!source_terms.local_scalars_are_clipped(),
+           "the reference scalars are not clipped");
+
+    scalars[free_lipids_index] = -1e-3;
+    source_terms.set_local_scalars(scalars);
+    verify(source_terms.local_scalars_are_clipped(),
+           "a negative free lipid concentration is clipped");
+
+    scalars                = get_reference_scalars(mixture);
+    scalars[ethanol_index] = 1.01 * mixture.parameters.density_organic;
+    source_terms.set_local_scalars(scalars);
+    verify(source_terms.local_scalars_are_clipped(),
+           "an organic volume fraction above 1 is clipped");
+
+    scalars[ethanol_index] = -1e-3;
+    source_terms.set_local_scalars(scalars);
+    verify(source_terms.local_scalars_are_clipped(),
+           "a negative organic volume fraction is clipped");
+
+    // The generic process never clips its scalars
+    QMOMSourceTerms generic_source_terms{Parameters::QMOM()};
+    generic_source_terms.set_local_scalars({-1.});
+    verify(!generic_source_terms.local_scalars_are_clipped(),
+           "the scalars of the generic process are not clipped");
+
+    deallog << "Clipping: passed" << std::endl;
+  }
+
 } // namespace
 
 int
@@ -333,6 +380,7 @@ main()
       test_nucleation();
       test_coalescence();
       test_lipid_consumption();
+      test_clipping();
     }
   catch (std::exception &exc)
     {

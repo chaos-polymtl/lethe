@@ -516,7 +516,10 @@ private:
    * are then updated with the change of the moments (e.g. the free lipids
    * consumed by the lipid nanoparticles). If the moments of any degree of
    * freedom cannot be inverted or evolved, or if its particles consume more
-   * of a scalar than available, an exception is thrown on every rank.
+   * of a scalar than available, an exception is thrown on every rank. If
+   * the rates of any degree of freedom are computed from clipped values of the
+   * scalars (QMOMSourceTerms::local_scalars_are_clipped()), a single warning
+   * gives the number of these degrees of freedom.
    *
    * @param[in] time_step Duration of the phase-space step, which ends at the
    * current time of the simulation control.

@@ -914,6 +914,15 @@ public:
   }
 
   /**
+   * @brief Indicate whether the mechanisms compute their rates from clipped
+   * values of the local scalars.
+   *
+   * @return True if the current local scalars are clipped.
+   */
+  bool
+  local_scalars_are_clipped() const;
+
+  /**
    * @brief Update the scalars of a degree of freedom with the change of its
    * moments over the phase-space step.
    *

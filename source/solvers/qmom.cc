@@ -56,6 +56,7 @@
 #include <fstream>
 #include <iomanip>
 #include <memory>
+#include <sstream>
 #include <string>
 #include <utility>
 #include <vector>
@@ -1309,6 +1310,9 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
   std::vector<double> local_moments(this->n_moments);
   std::vector<double> local_evolved_moments(this->n_moments);
   std::vector<double> nucleation_moment_rates(this->n_moments);
+  // Number of locally owned degrees of freedom whose rates are computed from
+  // clipped values of the scalars
+  types::global_dof_index n_clipped_dofs = 0;
   // Error message of the failure of this rank, empty if none
   std::string failure_message;
   // Moments of a degree of freedom, printed in the error message
@@ -1329,6 +1333,8 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
       for (unsigned int i_scalar = 0; i_scalar < this->n_scalars; ++i_scalar)
         local_scalars[i_scalar] = present_solutions[i_scalar][dof];
       this->phase_space_source_terms->set_local_scalars(local_scalars);
+      if (this->phase_space_source_terms->local_scalars_are_clipped())
+        ++n_clipped_dofs;
 
       for (unsigned int i_moment = 0; i_moment < this->n_moments; ++i_moment)
         local_moments[i_moment] =
@@ -1440,6 +1446,29 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
                        return !message.empty();
                      });
       AssertThrow(false, ExcMessage(*first_failure_message));
+    }
+
+  // The clipping does not change the scalars, but shows that their transport
+  // overshoots their physical bounds. A single warning is printed per time
+  // step.
+  const types::global_dof_index n_clipped_dofs_total =
+    Utilities::MPI::sum(n_clipped_dofs, mpi_communicator);
+  if (n_clipped_dofs_total > 0)
+    {
+      // Formatted apart, so that the format of pcout is unchanged
+      std::ostringstream clipped_percentage;
+      clipped_percentage << std::fixed << std::setprecision(2)
+                         << 100. * static_cast<double>(n_clipped_dofs_total) /
+                              static_cast<double>(dof_handler->n_dofs());
+      this->pcout
+        << "Warning: the QMOM scalars of " << n_clipped_dofs_total
+        << " degrees of freedom (" << clipped_percentage.str()
+        << "% of QMOM DoF) are outside their physical bounds. The "
+           "rates of the phase-space evolution are computed with "
+           "values clipped to these bounds, but the scalars are not "
+           "changed. Refine the mesh or reduce the time step to limit "
+           "the oscillations of the transport."
+        << std::endl;
     }
 
   for (unsigned int i_moment = 0; i_moment < this->n_moments; ++i_moment)
