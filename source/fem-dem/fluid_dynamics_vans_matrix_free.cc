@@ -9,6 +9,7 @@
 #include <core/utilities.h>
 
 #include <dem/particle_handler_conversion.h>
+#include <fem-dem/average_velocities_with_void_fraction.h>
 #include <fem-dem/fluid_dynamics_vans_matrix_free.h>
 #include <fem-dem/fluid_dynamics_vans_matrix_free_operators.h>
 
@@ -599,6 +600,21 @@ FluidDynamicsVANSMatrixFree<dim, PropertiesIndex>::FluidDynamicsVANSMatrixFree(
   if constexpr (DEM::has_thermal_properties<PropertiesIndex>)
     this->multiphysics->enable_projected_particle_fields(
       PhysicsID::particle_temperature);
+
+  // In the VANS solvers, the object that calculates the time averages is
+  // replaced by one that also calculates the time averages weighted by the
+  // void fraction, on top of those of the base solver.
+  if (this->cfd_dem_simulation_parameters.cfd_parameters.post_processing
+        .calculate_average_velocities)
+    {
+      this->average_velocities =
+        std::make_shared<AverageVelocitiesWithVoidFraction<
+          dim,
+          LinearAlgebra::distributed::Vector<double>,
+          IndexSet>>(*this->dof_handler,
+                     *particle_projector.dof_handler,
+                     *particle_projector.void_fraction_locally_relevant);
+    }
 
 
   unsigned int n_pbc = 0;

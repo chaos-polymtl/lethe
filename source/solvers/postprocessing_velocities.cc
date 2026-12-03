@@ -13,9 +13,13 @@
 
 #include <deal.II/lac/vector_operation.h>
 
+#include <deal.II/numerics/data_component_interpretation.h>
+
 #include <array>
 #include <fstream>
+#include <string>
 #include <type_traits>
+#include <variant>
 #include <vector>
 
 template <int dim, typename VectorType, typename DofsType>
@@ -156,6 +160,75 @@ AverageVelocities<dim, VectorType, DofsType>::calculate_reynolds_stresses(
   // Calculate the reynolds stresses.
   reynolds_normal_stresses.equ(inv_range_time, sum_reynolds_normal_stress_dt);
   reynolds_shear_stresses.equ(inv_range_time, sum_reynolds_shear_stress_dt);
+}
+
+template <int dim, typename VectorType, typename DofsType>
+void
+AverageVelocities<dim, VectorType, DofsType>::add_output_structs(
+  std::vector<OutputStruct<dim, VectorType>> &output_structs)
+{
+  // Add the interpretation of the average solution. The dim first
+  // components are the average velocity vectors and the following one is
+  // the average pressure. (<u>, <v>, <w>, <p>)
+  std::vector<std::string> average_solution_names(dim, "average_velocity");
+  average_solution_names.emplace_back("average_pressure");
+
+  std::vector<DataComponentInterpretation::DataComponentInterpretation>
+    average_data_component_interpretation(
+      dim, DataComponentInterpretation::component_is_part_of_vector);
+  average_data_component_interpretation.emplace_back(
+    DataComponentInterpretation::component_is_scalar);
+  output_structs.emplace_back(
+    std::in_place_type<OutputStructSolution<dim, VectorType>>,
+    dof_handler,
+    *get_average_velocities(),
+    average_solution_names,
+    average_data_component_interpretation);
+
+  // Add the interpretation of the reynolds stresses of solution.
+  // The dim first components are the normal reynolds stress vectors and
+  // the following ones are others resolved reynolds stresses.
+  std::vector<std::string> reynolds_normal_stress_names(
+    dim, "reynolds_normal_stress");
+  reynolds_normal_stress_names.emplace_back("turbulent_kinetic_energy");
+  std::vector<DataComponentInterpretation::DataComponentInterpretation>
+    reynolds_normal_stress_data_component_interpretation(
+      dim, DataComponentInterpretation::component_is_part_of_vector);
+  reynolds_normal_stress_data_component_interpretation.emplace_back(
+    DataComponentInterpretation::component_is_scalar);
+
+  std::vector<std::string> reynolds_shear_stress_names = {
+    "reynolds_shear_stress_uv"};
+  if (dim == 2)
+    {
+      reynolds_shear_stress_names.emplace_back("dummy_rss_2d");
+    }
+  if (dim == 3)
+    {
+      reynolds_shear_stress_names.emplace_back("reynolds_shear_stress_vw");
+      reynolds_shear_stress_names.emplace_back("reynolds_shear_stress_uw");
+    }
+  reynolds_shear_stress_names.emplace_back("dummy_rss");
+
+  std::vector<DataComponentInterpretation::DataComponentInterpretation>
+    reynolds_shear_stress_data_component_interpretation(
+      dim, DataComponentInterpretation::component_is_scalar);
+  reynolds_shear_stress_data_component_interpretation.emplace_back(
+    DataComponentInterpretation::component_is_scalar);
+
+  output_structs.emplace_back(
+    std::in_place_type<OutputStructSolution<dim, VectorType>>,
+    dof_handler,
+    get_reynolds_normal_stresses(),
+    reynolds_normal_stress_names,
+    reynolds_normal_stress_data_component_interpretation);
+
+  output_structs.emplace_back(
+    std::in_place_type<OutputStructSolution<dim, VectorType>>,
+    dof_handler,
+    get_reynolds_shear_stresses(),
+    reynolds_shear_stress_names,
+    reynolds_shear_stress_data_component_interpretation);
 }
 
 
@@ -403,10 +476,25 @@ template <int dim, typename VectorType, typename DofsType>
 std::vector<VectorType *>
 AverageVelocities<dim, VectorType, DofsType>::read(const std::string &prefix)
 {
+  // SolutionTransfer::deserialize() writes into these vectors. A Trilinos
+  // vector with ghost entries is read-only, so the sums are read in the locally
+  // owned vectors, whereas a deal.II vector must hold the locally relevant
+  // degrees of freedom as ghost entries. sanitize_after_restart() copies them
+  // into the other vectors.
   std::vector<VectorType *> sum_vectors;
-  sum_vectors.push_back(&sum_velocity_dt_with_ghost_cells);
-  sum_vectors.push_back(&sum_rns_dt_with_ghost_cells);
-  sum_vectors.push_back(&sum_rss_dt_with_ghost_cells);
+  if constexpr (std::is_same_v<VectorType,
+                               LinearAlgebra::distributed::Vector<double>>)
+    {
+      sum_vectors.push_back(&sum_velocity_dt_with_ghost_cells);
+      sum_vectors.push_back(&sum_rns_dt_with_ghost_cells);
+      sum_vectors.push_back(&sum_rss_dt_with_ghost_cells);
+    }
+  else
+    {
+      sum_vectors.push_back(&sum_velocity_dt);
+      sum_vectors.push_back(&sum_reynolds_normal_stress_dt);
+      sum_vectors.push_back(&sum_reynolds_shear_stress_dt);
+    }
 
 
   std::string filename = prefix + ".averagevelocities";
@@ -422,6 +510,39 @@ AverageVelocities<dim, VectorType, DofsType>::read(const std::string &prefix)
   input >> buffer >> real_initial_time;
 
   return sum_vectors;
+}
+
+template <int dim, typename VectorType, typename DofsType>
+void
+AverageVelocities<dim, VectorType, DofsType>::sanitize_after_restart(
+  const double current_time)
+{
+  // read() gives the ghosted sums to the deserialization for deal.II vectors
+  // and the locally owned sums for Trilinos vectors. In both cases, the ghosted
+  // sums end with up-to-date ghost values after this function call.
+  if constexpr (std::is_same_v<VectorType,
+                               LinearAlgebra::distributed::Vector<double>>)
+    {
+      sum_velocity_dt               = sum_velocity_dt_with_ghost_cells;
+      sum_reynolds_normal_stress_dt = sum_rns_dt_with_ghost_cells;
+      sum_reynolds_shear_stress_dt  = sum_rss_dt_with_ghost_cells;
+
+      // The compress() that ends the deserialization zeroes the ghost values.
+      sum_velocity_dt_with_ghost_cells.update_ghost_values();
+      sum_rns_dt_with_ghost_cells.update_ghost_values();
+      sum_rss_dt_with_ghost_cells.update_ghost_values();
+    }
+  else
+    {
+      sum_velocity_dt_with_ghost_cells = sum_velocity_dt;
+      sum_rns_dt_with_ghost_cells      = sum_reynolds_normal_stress_dt;
+      sum_rss_dt_with_ghost_cells      = sum_reynolds_shear_stress_dt;
+    }
+
+  total_time_for_average =
+    has_started_averaging ? (current_time - real_initial_time) + dt_0 : 0.0;
+
+  update_average_velocities();
 }
 
 template <int dim, typename VectorType, typename DofsType>

@@ -4,6 +4,7 @@
 #ifndef lethe_postprocessing_velocities_h
 #define lethe_postprocessing_velocities_h
 
+#include <core/output_struct.h>
 #include <core/parameters.h>
 
 #include <deal.II/base/types.h>
@@ -62,6 +63,12 @@ public:
   AverageVelocities(DoFHandler<dim> &dof_handler);
 
   /**
+   * @brief Destructor. It is virtual since the class can be derived to
+   * average additional fields (e.g. AverageVelocitiesWithVoidFraction).
+   */
+  virtual ~AverageVelocities() = default;
+
+  /**
    * @brief Calculate time-averaged velocities and pressure using vector with no ghost
    * cells.
    *
@@ -75,15 +82,20 @@ public:
    * @param[in] time_step The current time step.
    *
    */
-  void
+  virtual void
   calculate_average_velocities(
     const VectorType                      &local_evaluation_point,
     const Parameters::PostProcessing<dim> &post_processing,
     const double                          &current_time,
     const double                          &time_step);
 
-
-  void
+  /**
+   * @brief Reevaluate the time-averaged fields from the accumulated sums and
+   * the total time over which the averaging has been carried out. This is used
+   * after a restart or a mesh adaptation, when the sums have been restored but
+   * no new contribution has been accumulated.
+   */
+  virtual void
   update_average_velocities();
 
   /**
@@ -135,6 +147,17 @@ public:
   }
 
   /**
+   * @brief Add the time-averaged velocities and pressure and the Reynolds
+   * stresses to the fields written in the output files. A derived class that
+   * averages additional fields overrides it to also add them.
+   *
+   * @param[in,out] output_structs Fields written in the output files.
+   */
+  virtual void
+  add_output_structs(
+    std::vector<OutputStruct<dim, VectorType>> &output_structs);
+
+  /**
    * @brief Initialize all the important vectors for the average velocities and
    * reynolds stresses calculation. This includes the vector for the
    * checkpoints. Also gather the degrees of freedom of the locally owned
@@ -149,7 +172,7 @@ public:
    * @param[in] mpi_communicator The communicator information.
    *
    */
-  void
+  virtual void
   initialize_vectors(const DofsType &locally_owned_dofs,
                      const DofsType &locally_relevant_dofs,
                      const MPI_Comm &mpi_communicator);
@@ -157,13 +180,13 @@ public:
   /**
    * @brief Prepare average velocity object for dynamic mesh adaptation.
    */
-  void
+  virtual void
   prepare_for_mesh_adaptation();
 
   /**
    * @brief Reestablish solution vectors after dynamic mesh adaptation.
    */
-  void
+  virtual void
   post_mesh_adaptation();
 
   /**
@@ -173,26 +196,34 @@ public:
    *
    * @return Vector with average values.
    */
-  std::vector<const VectorType *>
+  virtual std::vector<const VectorType *>
   save(const std::string &prefix);
 
   /**
-   * @brief Read checkpoints to continuing averaging after restart.
+   * @brief Read checkpoints to continue averaging after restart.
+   *
+   * SolutionTransfer::deserialize() writes into the returned vectors, which
+   * therefore depend on the vector type: a deal.II vector must hold the
+   * locally relevant degrees of freedom including ghost entries, whereas a
+   * Trilinos vector with ghost entries is read-only. The ghosted sums are
+   * returned for deal.II vectors and the locally owned sums for Trilinos
+   * vectors, as in post_mesh_adaptation().
    *
    * @param[in] prefix Name for checkpoint files.
    *
-   * @return Vector with average values.
+   * @return Vectors of the accumulated sums to deserialize.
    */
-  std::vector<VectorType *>
+  virtual std::vector<VectorType *>
   read(const std::string &prefix);
 
 
   /**
-   * @brief Sanitize the average velocity object after a checkpoint has been read by
-   * resetting all of the locally_owned vectors using the locally_relevant
-   * vectors. This is necessary because only the locally_relevant_vectors are
-   * saved, but the calculation routines expect that the content of the
-   * locally_owned vectors match that of the locally_relevant vectors.
+   * @brief Sanitize the average velocity object after a checkpoint has been
+   * read. The sums are deserialized in the ghosted vectors for deal.II vectors
+   * and in the locally owned vectors for Trilinos vectors (see read()), so
+   * they are copied into the other vectors, since the calculation routines use
+   * the locally owned vectors and the checkpointing and the mesh adaptation
+   * use the ghosted ones. The ghost values of the ghosted sums are updated.
    *
    * The total time over which the averaging has been carried out is not stored
    * in the checkpoint file, but it is entirely determined by the time at which
@@ -204,26 +235,20 @@ public:
    *
    * @param[in] current_time The time at which the simulation is restarted.
    */
-  void
-  sanitize_after_restart(const double current_time)
-  {
-    sum_velocity_dt               = sum_velocity_dt_with_ghost_cells;
-    sum_reynolds_normal_stress_dt = sum_rns_dt_with_ghost_cells;
-    sum_reynolds_shear_stress_dt  = sum_rss_dt_with_ghost_cells;
-
-    total_time_for_average =
-      has_started_averaging ? (current_time - real_initial_time) + dt_0 : 0.0;
-
-    update_average_velocities();
-  }
+  virtual void
+  sanitize_after_restart(const double current_time);
 
   /**
    * @brief Reinitialize the values of sum_velocities_dt_with_ghost_cells vector to 0 and the has_started_averaging flag to false. If the initial time for average velocities parameter is greater than the simulation time, the checkpointed time average velocities are ignored after a restart. This allows users to restart a simulation with a different averaging start time.
    */
-  void
+  virtual void
   zero_average_after_restart();
 
-private:
+  // The members are protected so that a derived class that averages additional
+  // fields (e.g. AverageVelocitiesWithVoidFraction) can reuse the support
+  // points and the state of the averaging (time step, averaging time, average
+  // velocities).
+protected:
   /**
    * @brief Global indices of the degrees of freedom located at one velocity
    * support point.

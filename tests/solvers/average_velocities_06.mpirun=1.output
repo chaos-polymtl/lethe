@@ -1,0 +1,21 @@
+
+DEAL::3D Q1-Q1, global vector, after the restart
+DEAL::  average velocities and pressure   max relative difference: 0.00000
+DEAL::  Reynolds normal stresses          max relative difference: 0.00000
+DEAL::  Reynolds shear stresses           max relative difference: 0.00000
+DEAL::
+DEAL::3D Q1-Q1, global vector, two time steps after restart
+DEAL::  average velocities and pressure   max relative difference: 0.00000
+DEAL::  Reynolds normal stresses          max relative difference: 0.00000
+DEAL::  Reynolds shear stresses           max relative difference: 0.00000
+DEAL::
+DEAL::2D Q2-Q2, deal.II vector, after the restart
+DEAL::  average velocities and pressure   max relative difference: 0.00000
+DEAL::  Reynolds normal stresses          max relative difference: 0.00000
+DEAL::  Reynolds shear stresses           max relative difference: 0.00000
+DEAL::
+DEAL::2D Q2-Q2, deal.II vector, two time steps after restart
+DEAL::  average velocities and pressure   max relative difference: 0.00000
+DEAL::  Reynolds normal stresses          max relative difference: 0.00000
+DEAL::  Reynolds shear stresses           max relative difference: 0.00000
+DEAL::
