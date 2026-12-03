@@ -161,7 +161,7 @@ test()
       all_scalars_match &=
         std::abs(scalar_values[i_scalar] - (1. + point[0])) < tolerance &&
         std::abs(function.value(point, i_scalar) - (1. + point[0])) < tolerance;
-    deallog << "One expression for 3 scalars, all equal to it: "
+    deallog << "One expression for 3 scalars, all equal: "
             << (all_scalars_match ? "true" : "false") << std::endl;
   }
 
