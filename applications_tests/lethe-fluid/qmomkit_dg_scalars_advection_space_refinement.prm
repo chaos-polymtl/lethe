@@ -56,7 +56,7 @@ subsection initial conditions
     subsection scalars
       set Function expression = 1 + 0.5 * sin(2 * pi * x); 2
     end
-    subsection distribution
+    subsection particle distribution
       set type                = lognormal
       set Function expression = 1e18 * (1 + 0.5 * sin(2 * pi * x)); log(1e-7); 0.3
     end
@@ -116,7 +116,7 @@ subsection analytical solution
     subsection scalars
       set Function expression = 1 + 0.5 * sin(2 * pi * (x - t)); 2 + t * t * t
     end
-    subsection distribution
+    subsection particle distribution
       set type                = lognormal
       set Function expression = 1e18 * (1 + 0.5 * sin(2 * pi * (x - t))); log(1e-7); 0.3
     end
@@ -161,7 +161,7 @@ subsection boundary conditions qmom
       subsection scalars
         set Function expression = 1 + 0.5 * sin(2 * pi * (x - t)); 2 + t * t * t
       end
-      subsection distribution
+      subsection particle distribution
         set type                = lognormal
         set Function expression = 1e18 * (1 + 0.5 * sin(2 * pi * (x - t))); log(1e-7); 0.3
       end
