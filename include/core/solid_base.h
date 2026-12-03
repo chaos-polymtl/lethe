@@ -57,8 +57,8 @@ public:
   setup_triangulation(const bool restart);
 
   /**
-   * @brief Sets-up particles with particle handler, in the fluid triangulation domain that holds the particles of the solid
-   * according to a specific quadrature
+   * @brief Distribute the DoFs of the displacement and initialize the
+   * displacement vectors to zero.
    */
   void
   setup_displacement();
@@ -70,8 +70,8 @@ public:
   setup_particles_handler();
 
   /**
-   * @brief Sets-up particles with particle handler, in the fluid triangulation domain that holds the particles of the solid
-   * according to a specific quadrature
+   * @brief Create the particles of the solid at the quadrature points of its
+   * cells, in a particle handler of the fluid triangulation.
    */
   void
   setup_particles();
@@ -83,8 +83,8 @@ public:
   load_triangulation(const std::string &filename_tria);
 
   /**
-   * @brief Loads a particle handler in the fluid triangulation domain that holds the particles of the solid
-   * according to a specific quadrature, and sets up dofs
+   * @brief Load the particles of the solid from a checkpoint file, in a
+   * particle handler of the fluid triangulation.
    */
   void
   load_particles(const std::string &filename_part);

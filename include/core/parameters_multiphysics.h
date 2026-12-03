@@ -596,9 +596,10 @@ namespace Parameters
 
   /**
    * @brief Process parameters of the lipid nanoparticle (LNP) production
-   * simulated with the QMOM physics: operating conditions, properties of the
-   * aqueous and organic phases and shape factor of the particles. All of them
-   * are in SI units.
+   * simulated with the QMOM physics, in SI units.
+   *
+   * They are the operating conditions, the properties of the aqueous and
+   * organic phases and the shape factor of the particles.
    */
   struct QMOMLipidNanoparticleProduction
   {

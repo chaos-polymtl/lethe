@@ -69,9 +69,9 @@ public:
 
 protected:
   /**
-   * @brief Skip the inner linear solve when the current Newton evaluation
-   * already produced a freshly assembled RHS whose residual is below the
-   * nonlinear tolerance.
+   * @brief Skip the linear solve if the right-hand side assembled at the
+   * current Newton iteration already has a residual below the nonlinear
+   * tolerance.
    *
    * This shortcut is only valid when the RHS was assembled for the current
    * evaluation point. Otherwise the residual may still correspond to an older

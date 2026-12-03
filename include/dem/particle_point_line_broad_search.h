@@ -67,10 +67,11 @@ find_particle_point_contact_pairs(
   const AdaptiveSparseContacts<dim, PropertiesIndex> &sparse_contacts_object);
 
 /**
- * @brief Find a map of tuples (tuple of particle and the locations of
- * beginning and ending vertices of the boundary lines) which shows the
- * candidate particle-line collision pairs. These collision pairs will be
- * investigated in the fine search to check if they are in contact or not.
+ * @brief Find the candidate particle-line collision pairs, which the fine
+ * search checks for contact.
+ *
+ * Each candidate is a tuple of a particle and the locations of the beginning
+ * and ending vertices of the boundary line.
  *
  * @param particle_handler Particle handler of particles located in boundary
  * cells.
@@ -90,10 +91,11 @@ find_particle_line_contact_pairs(
     &particle_line_contact_candidates);
 
 /**
- * @brief Find a map of tuples (tuple of particle and the locations of
- * beginning and ending vertices of the boundary lines) which shows the
- * candidate particle-line collision pairs. These collision pairs will be
- * investigated in the fine search to check if they are in contact or not.
+ * @brief Find the candidate particle-line collision pairs, which the fine
+ * search checks for contact.
+ *
+ * Each candidate is a tuple of a particle and the locations of the beginning
+ * and ending vertices of the boundary line.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.

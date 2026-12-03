@@ -25,10 +25,11 @@ namespace ShapeGenerator
 
   /**
    * @brief Return the shape type designated by a string, which is either the
-   * name of a Shape<dim>::ShapeType enumerator or one of the deprecated strings
-   * given by deprecated_shape_type_names(). No deprecation warning is printed,
-   * since the string may come from a composite shape file or a particle file
-   * rather than from a parameter.
+   * name of a Shape<dim>::ShapeType enumerator or a deprecated string.
+   *
+   * The deprecated strings are given by deprecated_shape_type_names(). No
+   * deprecation warning is printed, since the string may come from a composite
+   * shape file or a particle file rather than from a parameter.
    *
    * @tparam dim Number of spatial dimensions.
    *

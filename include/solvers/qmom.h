@@ -222,17 +222,20 @@ public:
   gather_tables() override;
 
   /**
-   * @brief Distribute the DoFs, allocate the vectors and the transport
-   * matrix, and register the DoFHandler and the mapping of the QMOM physics
-   * in the multiphysics interface. The solution vectors are not registered.
+   * @brief Distribute the DoFs and allocate the vectors and the transport
+   * matrix.
+   *
+   * It also registers the DoFHandler and the mapping of the QMOM physics in the
+   * multiphysics interface, but not the solution vectors.
    */
   void
   setup_dofs() override;
 
   /**
-   * @brief Interpolate the initial conditions of the "QMOM" subsection of the
-   * "initial conditions" at the support points of the element, component by
-   * component.
+   * @brief Interpolate the initial conditions of the QMOM physics at the
+   * support points of the element, component by component.
+   *
+   * They are given in the "QMOM" subsection of the "initial conditions".
    */
   void
   set_initial_conditions() override;
@@ -370,17 +373,20 @@ public:
 
 private:
   /**
-   * @brief Assemble the transport matrix shared by all the components: BDF
-   * time derivative, upwind discontinuous Galerkin advection and outflow
-   * through the boundaries, with the present velocity of the fluid dynamics.
+   * @brief Assemble the transport matrix shared by all the components.
+   *
+   * It contains the BDF time derivative, the upwind discontinuous Galerkin
+   * advection and the outflow through the boundaries, with the present velocity
+   * of the fluid dynamics.
    */
   void
   assemble_system_matrix() override;
 
   /**
-   * @brief Assemble the right-hand side of every component: previous
-   * solutions of the BDF time derivative, source term and inflow through the
-   * Dirichlet boundaries.
+   * @brief Assemble the right-hand side of every component.
+   *
+   * It contains the previous solutions of the BDF time derivative, the source
+   * term and the inflow through the Dirichlet boundaries.
    */
   void
   assemble_system_rhs() override;
@@ -434,9 +440,10 @@ private:
   setup_amg();
 
   /**
-   * @brief Transport all the components in physical space over the time
-   * step: solve the transport system of every component, with the matrix and
-   * the right-hand sides assembled by the linear solver strategy.
+   * @brief Transport all the components in physical space over the time step.
+   *
+   * The transport system of every component is solved with the matrix and the
+   * right-hand sides assembled by the linear solver strategy.
    */
   void
   advance_physical_space();

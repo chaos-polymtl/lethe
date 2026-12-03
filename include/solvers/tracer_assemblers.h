@@ -41,10 +41,11 @@ using TracerFaceAssemblerBase =
   PhysicsFaceAssemblerBase<TracerScratchData<dim>, StabilizedDGMethodsCopyData>;
 
 /**
- * @brief Class that assembles the core of the Tracer equation.
+ * @brief Class that assembles the core of the Tracer equation, with an SUPG
+ * stabilization.
+ *
  * This class assembles the weak form of:
- * \f$\mathbf{u} \cdot \nabla T - D \nabla^2T = S \f$ with an SUPG
- * stabilization
+ * \f$\mathbf{u} \cdot \nabla T - D \nabla^2T = S \f$
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -82,7 +83,9 @@ public:
 
 
 /**
- * @brief Class that assembles the core (cells) of the Tracer equation for DG elements.
+ * @brief Class that assembles the core (cells) of the Tracer equation for DG
+ * elements.
+ *
  * This class assembles the weak form of:
  * \f$\mathbf{u} \cdot \nabla T - D \nabla^2T =S \f$
  *
@@ -256,12 +259,12 @@ public:
 };
 
 /**
- * @brief Class that assembles the reaction source term of the Tracer equation.
- * It assembles the term:
- * \f$ S = - R \= - k C \f$
- * Where C is the tracer concentration and k is a reaction rate prefactor that
- * changes depending on the underlying model. For power law of base rate
- * $\alpha$ and order $n$, the model is: \f$ S = - R \= - (\alpha C^(n-1)) C \f$
+ * @brief Class that assembles the reaction source term of the Tracer equation,
+ * \f$ S = - R = - k C \f$.
+ *
+ * C is the tracer concentration and k is a reaction rate prefactor that depends
+ * on the underlying model. For a power law of base rate \f$\alpha\f$ and order
+ * \f$n\f$, the model is \f$ S = - R = - (\alpha C^{n-1}) C \f$.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *

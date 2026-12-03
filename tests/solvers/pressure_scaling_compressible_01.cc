@@ -28,9 +28,8 @@
 using namespace dealii;
 
 /**
- * @brief Parse a default set of simulation parameters in which only the
- * density model of the fluid and the pressure scaling factor are changed, and
- * report whether the parameters were accepted or rejected.
+ * @brief Parse default simulation parameters with a given density model and
+ * pressure scaling factor, and report whether they are accepted.
  *
  * @param[in] density_model Name of the density model of fluid 0.
  *

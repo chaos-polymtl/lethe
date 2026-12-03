@@ -2,7 +2,19 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief This test checks whether the is_output_iteration behaves correctly for iteration output control and time output control (in the case of constant time step and adaptive time step). The output is also checked at the initial iteration. For the output time frequency, the test also checks that the initial and last iterations are written, that the output times do not drift when the output time frequency is not a multiple of the time step, that the output time interval is respected, and that repeated calls within the same iteration return the same result. For specific output times, the test also checks that unsorted output times, an output time at the initial time, and several output times within the same time step are handled, and that repeated calls within the same iteration return the same result.
+ * @brief This test checks whether is_output_iteration behaves correctly for the
+ * iteration and time output controls.
+ *
+ * The time output control is tested with a constant and an adaptive time step.
+ * The output is also checked at the initial iteration. For the output time
+ * frequency, the test also checks that the initial and last iterations are
+ * written, that the output times do not drift when the output time frequency is
+ * not a multiple of the time step, that the output time interval is respected,
+ * and that repeated calls within the same iteration return the same result. For
+ * specific output times, the test also checks that unsorted output times, an
+ * output time at the initial time, and several output times within the same
+ * time step are handled, and that repeated calls within the same iteration
+ * return the same result.
  */
 
 // Lethe

@@ -325,9 +325,10 @@ public:
   setup_amg();
 
   /**
-   * @brief Getter methods to get the private attributes for the physic currently solved
+   * @brief Getters of the private attributes of the physics currently solved.
+   *
    * NB : dof_handler and present_solution are passed to the multiphysics
-   * interface at the end of the setup_dofs method
+   * interface at the end of the setup_dofs method.
    */
   GlobalVectorType &
   get_evaluation_point() override
@@ -388,9 +389,8 @@ public:
 
 private:
   /**
-   * @brief Verify consistency of the input parameters for boundary
-   * conditions to ensure that for every boundary condition within the
-   * triangulation, a boundary condition has been specified in the input file.
+   * @brief Verify that a boundary condition is specified in the parameter file
+   * for every boundary of the triangulation.
    */
   void
   verify_consistency_of_boundary_conditions()

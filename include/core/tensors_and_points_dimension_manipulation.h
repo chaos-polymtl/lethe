@@ -147,8 +147,10 @@ tangential_component(const Tensor<1, dim, Number> &tensor,
 }
 
 /**
- * @brief Compute the Hermitian product of two complex vectors, i.e. the dot
- * product of the first vector with the complex conjugate of the second one:
+ * @brief Compute the Hermitian product of two complex vectors.
+ *
+ * It is the dot product of the first vector with the complex conjugate of
+ * the second one:
  * \f[
  * \mathbf{a} \cdot \mathbf{b}^* = \sum_i a_i b_i^*
  * \f]

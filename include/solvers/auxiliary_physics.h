@@ -116,9 +116,10 @@ public:
   update_boundary_conditions(){};
 
   /**
-   * @brief Provide the dof handler associated with an auxiliary physics
-   * TODO : delete as the auxiliary physics are supposed to pass their
-   * dof_handler to the multiphysics_interface directly
+   * @brief Provide the DoF handler of the auxiliary physics.
+   *
+   * TODO: delete, since the auxiliary physics are supposed to pass their
+   * dof_handler to the multiphysics_interface directly.
    */
   virtual const DoFHandler<dim> &
   get_dof_handler() = 0;

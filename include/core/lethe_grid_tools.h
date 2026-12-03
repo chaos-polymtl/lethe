@@ -298,12 +298,14 @@ namespace LetheGridTools
   };
 
   /**
-   * @brief Particle-independent geometric data of a triangle (its first
-   * vertex, edge vectors, unit normal, and the coefficients of its first
-   * fundamental form), precomputed once by prepare_triangle_projection_data
-   * so that repeated find_particle_triangle_projection queries against the
-   * same triangle (e.g. for several nearby particles) do not recompute it.
-   * This data is defined "Geometric Tools for Computer Graphics, Eberly 2003
+   * @brief Particle-independent geometric data of a triangle, precomputed once
+   * by prepare_triangle_projection_data.
+   *
+   * It holds the first vertex, the edge vectors, the unit normal and the
+   * coefficients of the first fundamental form of the triangle, so that
+   * repeated find_particle_triangle_projection queries against the same
+   * triangle (e.g. for several nearby particles) do not recompute them. This
+   * data is defined in "Geometric Tools for Computer Graphics, Eberly 2003
    * Chapter 10.3.2 - Point to triangle."
    *
    * @tparam dim An integer that denotes the number of spatial dimensions.
@@ -336,9 +338,8 @@ namespace LetheGridTools
   prepare_triangle_projection_data(const std::vector<Point<dim>> &triangle);
 
   /**
-   * @brief Finds the contact point between a triangle (defined using three
-   * vertices) and a particle center, the normal contact vector and the contact
-   * type.
+   * @brief Find the projection of a particle center on a triangle, the normal
+   * contact vector and the contact type.
    *
    * The particle center is first compared to the plane formed by the triangle.
    * If the particle is farther from the plane than the defined cutoff distance,

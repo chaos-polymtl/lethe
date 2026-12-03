@@ -32,9 +32,8 @@ class GridMotionBase
 
 public:
   /**
-   * @brief The constructor sets up the grid motion function defined in the parameter
-   * handler, and calculates the rotation angle for rotational and
-   * translational-rotational motions.
+   * @brief Set up the grid motion and calculate its rotation angle for the
+   * rotational and translational-rotational motions.
    *
    * @param grid_motion_parameters DEM parameters defined using the parameter handler
    * @param dem_time_step DEM time step

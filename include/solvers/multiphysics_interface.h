@@ -597,9 +597,10 @@ public:
   }
 
   /**
-   * @brief Request the reference to the present filtered solution of a given
-   * physics (used in CLS or CahnHilliard physics for STF calculation in the
-   * momentum balance)
+   * @brief Request the reference to the present filtered solution of a physics.
+   *
+   * It is used in the CLS or Cahn-Hilliard physics for the surface tension
+   * force calculation in the momentum balance.
    *
    * @param[in] physics_id ID of the physics for which the filtered solution is
    * being requested
@@ -827,9 +828,11 @@ public:
   }
 
   /**
-   * @brief Sets the shared pointer to the filtered solution of the physics in
-   * the multiphysics interface (used in CLS or CahnHilliard physics for STF
-   * calculation in the momentum balance)
+   * @brief Set the shared pointer to the filtered solution of a physics in the
+   * multiphysics interface.
+   *
+   * It is used in the CLS or Cahn-Hilliard physics for the surface tension
+   * force calculation in the momentum balance.
    *
    * @param[in] physics_id ID of the physics for which the filtered solution is
    * being set
@@ -1015,9 +1018,8 @@ public:
   };
 
   /**
-   * @brief Checks validity of the variable and if valid, calls the appropriate
-   * PostprocessingProbes::postprocess_probes() function for the specified
-   * variable.
+   * @brief Check the validity of the variable and, if it is valid, call the
+   * PostprocessingProbes::postprocess_probes() function of this variable.
    *
    * @tparam VectorType Type of vector of the solution vector.
    *
@@ -1191,7 +1193,12 @@ private:
     const SimulationParameters<dim> &nsparam);
 
   /**
-   * @brief Return true if the fields of @p physics_id are registered in the interface: either the physics is active, or it is a field projected under the VANS formulation and enabled with enable_projected_particle_fields().
+   * @brief Return true if the fields of @p physics_id are registered in the
+   * interface.
+   *
+   * The fields are registered if the physics is active, or if it is a field
+   * projected under the VANS formulation and enabled with
+   * enable_projected_particle_fields().
    *
    * @param[in] physics_id The ID of the physics to check.
    * @return true if the fields of @p physics_id are registered in the interface, false otherwise.

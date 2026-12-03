@@ -59,9 +59,10 @@ DeclException1(
   << " is defined in the triangulation, but not as a boundary condition for the fluid dynamics physics. Lethe does not assign a    default boundary condition to boundary ids. Every boundary id defined within the triangulation must have a corresponding boundary condition defined in the input file.");
 
 /**
- * @brief Struct containing fluid id, temperature and phase indicator range
- * information, and flag containers for DOFs used in temperature-dependent
- * stasis constraints.
+ * @brief Temperature-dependent stasis constraint of a fluid.
+ *
+ * It contains the fluid id, the temperature and phase indicator ranges, and the
+ * flag containers of the DOFs of the constraint.
  */
 struct StasisConstraintWithTemperature
 {
@@ -378,7 +379,10 @@ protected:
   postprocessing_torques(const VectorType &evaluation_point);
 
   /**
-   * @brief If set to enable, dynamic_flow_control allows to control the flow by executing space-average velocity and beta coefficient force calculation at each time step.
+   * @brief Control the flow, if the dynamic flow control is enabled.
+   *
+   * The space-averaged velocity and the beta coefficient of the force are
+   * calculated at each time step.
    */
   virtual void
   dynamic_flow_control();
@@ -395,8 +399,11 @@ protected:
     Parameters::SimulationControl::TimeSteppingMethod method);
 
   /**
-   * @brief Calculate \f$ k_i \f$ from \f$ u*_i : k_i = \frac{u*_i - u_n}{time_step*a_ii} - \sum{j=1}^{i-1} a_ij * k_j \f$
-   * Update \f$ \sum_{i=1}^{N_{stages}} b_i * k_i \f$
+   * @brief Calculate the stage derivative \f$ k_i \f$ from the stage solution
+   * \f$ u^*_i \f$ and update \f$ \sum_{i=1}^{N_{stages}} b_i k_i \f$.
+   *
+   * \f$ k_i = \frac{u^*_i - u_n}{\Delta t \, a_{ii}} - \sum_{j=1}^{i-1}
+   * \frac{a_{ij}}{a_{ii}} k_j \f$
    *
    * @param stage An unsigned integer which gives the index of the current stage
    * @param method SDIRK method for now (BDF methods are single stage)
@@ -446,9 +453,8 @@ protected:
   enable_dynamic_zero_constraints_fd();
 
   /**
-   * @brief Allow the initial refinement of all cells of the principal mesh that are partially
-   * contained in one of the cells of the box refinement mesh given in the
-   * parameter.
+   * @brief Refine initially the cells of the mesh that are partially contained
+   * in a cell of the box refinement mesh.
    *
    * @param restart Indicator if the simulation is being restarted or not.
    */
@@ -603,8 +609,9 @@ protected:
 
   /**
    * @brief Set the time of the forcing function and of the time-dependent
-   * boundary conditions to the current time of the simulation control, and
-   * re-impose the non-zero constraints on the present solution.
+   * boundary conditions to the current time of the simulation control.
+   *
+   * The non-zero constraints are then re-imposed on the present solution.
    *
    * This is called at the beginning of every time step and, for multi-stage
    * (SDIRK) methods, at every stage so that the forcing and the boundary
@@ -784,9 +791,8 @@ protected:
   constrain_stasis_with_temperature(const DoFHandler<dim> *dof_handler_ht);
 
   /**
-   * @brief Constrain fluids' subdomains according to the temperature field to
-   * null velocity and pressure fields to model solid subdomains in Volume of
-   * Fluid (CLS) simulations.
+   * @brief Constrain the velocity and pressure to zero where the temperature
+   * indicates a solid, to model solid subdomains in CLS simulations.
    *
    * @param[in] dof_handler_cls DoFHandler of the CLS auxiliary physic.
    *
@@ -823,8 +829,10 @@ protected:
 
   /**
    * @brief Return the label of the checkpoint slot, "_" followed by the
-   * checkpoint id, which is appended to the restart file name in the prefix
-   * and to the name of the table checkpoints.
+   * checkpoint id.
+   *
+   * It is appended to the restart file name in the prefix and to the name of
+   * the table checkpoints.
    */
   std::string
   get_checkpoint_slot_label() const;
@@ -886,9 +894,8 @@ protected:
   // Member variables
 protected:
   /**
-   * @brief Verify consistency of the input parameters for boundary
-   * conditions to ensure that for every boundary condition within the
-   * triangulation, a boundary condition has been specified in the input file.
+   * @brief Verify that a boundary condition is specified in the parameter file
+   * for every boundary of the triangulation.
    */
   void
   verify_consistency_of_boundary_conditions()

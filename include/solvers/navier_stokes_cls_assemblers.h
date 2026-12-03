@@ -225,7 +225,8 @@ public:
   {}
 
   /**
-   * @brief Assembles the matrix of:
+   * @brief Assemble the matrix of the Carman-Kozeny force.
+   *
    * \f[
    * \boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\mu}{A_\mathrm{perm}}
    * \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
@@ -247,7 +248,8 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief Assemble the right-hand side (rhs) of:
+   * @brief Assemble the right-hand side (rhs) of the Carman-Kozeny force.
+   *
    * \f[
    * \boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\mu}{A_\mathrm{perm}}
    * \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
@@ -292,9 +294,8 @@ private:
   }
 
   /**
-   * @brief Checks which fluid(s) has/have phase change and returns a vector of
-   * boolean indicating if each fluid has phase change (@p true) or not
-   * (@p false).
+   * @brief Return a vector of booleans indicating which fluids have a phase
+   * change.
    *
    * The indices of the vector correspond to the fluid ID.
    *

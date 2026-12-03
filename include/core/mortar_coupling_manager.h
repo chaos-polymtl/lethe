@@ -65,11 +65,12 @@ public:
   get_n_total_mortars() const;
 
   /**
-   * @brief Returns the number of mortar cells connecting rotor-stator regular cells at the interface
-   * 1 = rotor-stator meshes are aligned. Only one mortar cell is needed to
-   * connect each rotor-stator regular cell pair
-   * 2 = rotor-stator meshes are not aligned. Two mortar cells are linked to
-   * each rotor or stator regular cell
+   * @brief Return the number of mortar cells linked to each rotor or stator
+   * cell at the interface.
+   *
+   * It is 1 if the rotor and stator meshes are aligned, since only one mortar
+   * cell is needed to connect each pair of rotor and stator cells, and 2
+   * otherwise.
    */
   unsigned int
   get_n_mortars() const;
@@ -318,9 +319,11 @@ class MortarManagerCircle : public MortarManagerBase<dim>
 {
 public:
   /**
-   * @brief Class constructor for circular mortar interface used in
-   * Poisson/Stokes test cases
-   * TODO: Move Poisson/Stokes tests to prototypes and remove this constructor
+   * @brief Constructor for a circular mortar interface, used in the Poisson and
+   * Stokes test cases.
+   *
+   * TODO: Move the Poisson and Stokes tests to prototypes and remove this
+   * constructor.
    *
    * @tparam dim2 Quadrature dimension
    * @param[in] n_subdivisions Number of cells at the interface between inner

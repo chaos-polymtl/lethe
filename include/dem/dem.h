@@ -189,11 +189,13 @@ private:
   update_temperature_walls();
 
   /**
-   * @brief Check if a contact detection is required at the current iteration and,
-   * if it is, map the solid objects in the background triangulation, sort the
-   * particles into subdomains and cells and execute the particle-particle and
-   * particle-wall broad and fine searches. Otherwise, only update the ghost
-   * particles.
+   * @brief Carry out the contact detection and search of the current iteration.
+   *
+   * If a contact search is required, the solid objects are mapped in the
+   * background triangulation if needed, the particles are sorted into
+   * subdomains and cells, and the particle-particle and particle-wall broad and
+   * fine searches are executed. Otherwise, only the ghost particles are
+   * updated.
    */
   void
   execute_contact_detection_and_search();
@@ -207,10 +209,11 @@ private:
 
   /**
    * @brief Carry out the closing half velocity step of a staggered integration
-   * scheme, which synchronizes the velocities of the particles with their
-   * positions at the final time. The contact forces are re-evaluated at the
-   * final position of the particles, hence n + 1 integration operations are
-   * carried out to complete n time steps.
+   * scheme, which synchronizes the velocities with the positions.
+   *
+   * The contact forces are re-evaluated at the final position of the particles,
+   * hence n + 1 integration operations are carried out to complete n time
+   * steps.
    */
   void
   synchronize_velocities();

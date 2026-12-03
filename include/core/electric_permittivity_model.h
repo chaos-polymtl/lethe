@@ -17,8 +17,8 @@ class ElectricPermittivityModel : public PhysicalPropertyModel
 {
 public:
   /**
-   * @brief Instantiates and returns a pointer to a ElectricPermittivityModel object by casting it to
-   * the proper child class for the real part of the permittivity.
+   * @brief Create the model of the real part of the electric permittivity
+   * selected in the material parameters.
    *
    * @param[in] material_properties Parameters for a material
    */
@@ -26,8 +26,8 @@ public:
   model_cast_real(const Parameters::Material &material_properties);
 
   /**
-   * @brief Instantiates and returns a pointer to a ElectricPermittivityModel object by casting it to
-   * the proper child class for the imaginary part of the permittivity.
+   * @brief Create the model of the imaginary part of the electric permittivity
+   * selected in the material parameters.
    *
    * @param[in] material_properties Parameters for a material
    */

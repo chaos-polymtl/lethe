@@ -30,9 +30,11 @@ struct initial_particle_properties
 };
 
 /**
- * @brief Store the output vectors of the time, the force and torque acting on particle 0,
- * the normal overlap, the tangential displacement and the velocities and
- * angular velocities for both particles.
+ * @brief Output vectors of a full contact.
+ *
+ * They store the time, the force and torque acting on particle 0, the normal
+ * overlap, the tangential displacement and the velocities and angular
+ * velocities for both particles.
  */
 struct full_contact_output
 {

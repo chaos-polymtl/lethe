@@ -45,8 +45,7 @@ using TimeHarmonicMaxwellFaceAssemblerBase =
 
 /**
  * @brief Check if a boundary condition type of the time-harmonic Maxwell
- * equations is a Robin boundary condition, which is applied weakly through the
- * assembly.
+ * equations is a Robin boundary condition, applied weakly in the assembly.
  *
  * @param[in] type Boundary condition type.
  *
@@ -105,8 +104,9 @@ compute_waveguide_port_incident_fields(
   const unsigned int                          waveguide_port_index);
 
 /**
- * @brief Get the index of the waveguide port condition applied on a boundary,
- * that is the index of the waveguide inlet whose port boundary id is this
+ * @brief Get the index of the waveguide port condition applied on a boundary.
+ *
+ * It is the index of the waveguide inlet whose port boundary id is this
  * boundary id.
  *
  * @tparam dim Number of spatial dimensions.
@@ -170,9 +170,11 @@ compute_waveguide_port_excitation(
 
 /**
  * @brief Compute the excitation \f$\mathbf{g}\f$ and the surface admittance
- * \f$Y\f$ of the Robin boundary condition \f$\mathbf{n}\times\mathbf{H} + Y
- * \mathbf{E}_T = \mathbf{g}\f$ at a point of a boundary with a Robin boundary
- * condition (silver_muller, impedance_boundary or waveguide_port).
+ * \f$Y\f$ of a Robin boundary condition at a point of the boundary.
+ *
+ * The Robin boundary condition (silver_muller, impedance_boundary or
+ * waveguide_port) is \f$\mathbf{n}\times\mathbf{H} + Y \mathbf{E}_T =
+ * \mathbf{g}\f$.
  *
  * @tparam dim Number of spatial dimensions.
  *
@@ -233,10 +235,12 @@ struct BoundaryPowerType
 };
 
 /**
- * @brief Compute the net, incident, outgoing and cross power densities (powers
- * per unit area of the boundary) at a point of a boundary with a Robin
- * boundary condition
- * \f$\mathbf{n}\times\mathbf{H} + Y\mathbf{E}_T = \mathbf{g}\f$.
+ * @brief Compute the net, incident, outgoing and cross power densities at a
+ * point of a boundary with a Robin boundary condition.
+ *
+ * The power densities are powers per unit area of the boundary, and the Robin
+ * boundary condition is \f$\mathbf{n}\times\mathbf{H} + Y\mathbf{E}_T =
+ * \mathbf{g}\f$.
  *
  * @tparam dim Number of spatial dimensions.
  *
@@ -258,8 +262,10 @@ compute_robin_power_densities(const Tensor<1, dim, std::complex<double>> &E_T,
 
 /**
  * @brief Class that assembles the cell terms of the ultraweak DPG formulation
- * of the time-harmonic Maxwell equations. With the test functions
- * \f$\mathbf{F}\f$ (electric) and \f$\mathbf{I}\f$ (magnetic), it assembles:
+ * of the time-harmonic Maxwell equations.
+ *
+ * With the test functions \f$\mathbf{F}\f$ (electric) and \f$\mathbf{I}\f$
+ * (magnetic), it assembles:
  *
  * - the graph norm of the test space in the Gram matrix \f$G\f$:
  *   \f$(\mathbf{F}, \mathbf{F}) + (\nabla \times \mathbf{F}, \nabla \times
@@ -364,8 +370,10 @@ public:
                   DPGCopyData &copy_data) override;
 
   /**
-   * @brief There is no skeleton term in the load vector, since the boundary
-   * data is imposed through the constraints or by
+   * @brief Assemble nothing, since there is no skeleton term in the load
+   * vector.
+   *
+   * The boundary data is imposed through the constraints or by
    * TimeHarmonicMaxwellAssemblerRobinBC.
    *
    * @param[in] scratch_data (see base class)
@@ -387,17 +395,20 @@ private:
 
 /**
  * @brief Class that assembles the Robin boundary conditions of the
- * time-harmonic Maxwell equations (silver_muller, impedance_boundary and
- * waveguide_port). On these faces, the magnetic trace is expressed from the
- * electric trace with the surface admittance \f$Y\f$ and the excitation
- * \f$\mathbf{g}\f$, which gives the terms
- * \f$-\langle Y \hat{\mathbf{E}}, \mathbf{F} \rangle\f$ in \f$\hat{B}\f$ and
- * \f$-\langle \mathbf{g}, \mathbf{F} \rangle\f$ in \f$l\f$, where only the
- * tangential component of \f$\mathbf{g}\f$ is used since the left-hand side
- * of the Robin boundary condition is tangential. Since the energy
- * norm that is minimized is also modified on these faces, it also assembles
- * the boundary terms of the Gram matrix
- * \f$G\f$:
+ * time-harmonic Maxwell equations.
+ *
+ * These are the silver_muller, impedance_boundary and waveguide_port boundary
+ * conditions.
+ *
+ * On these faces, the magnetic trace is expressed from the electric trace with
+ * the surface admittance \f$Y\f$ and the excitation \f$\mathbf{g}\f$, which
+ * gives the terms \f$-\langle Y \hat{\mathbf{E}}, \mathbf{F} \rangle\f$ in
+ * \f$\hat{B}\f$ and \f$-\langle \mathbf{g}, \mathbf{F} \rangle\f$ in \f$l\f$,
+ * where only the tangential component of \f$\mathbf{g}\f$ is used since the
+ * left-hand side of the Robin boundary condition is tangential.
+ *
+ * Since the energy norm that is minimized is also modified on these faces, it
+ * also assembles the boundary terms of the Gram matrix \f$G\f$:
  * \f[\left(\mathbf{n}\times\mathbf{I}+Y^*\mathbf{n}\times(\mathbf{F}\times\mathbf{n}),
 \mathbf{n}\times\tilde{\mathbf{I}}+Y^*\mathbf{n}\times(\tilde{\mathbf{F}}\times\mathbf{n})\right)_{\Gamma_R},\f]
  * where \f$Y^*\f$ is the complex conjugate of \f$Y\f$ and the inner product

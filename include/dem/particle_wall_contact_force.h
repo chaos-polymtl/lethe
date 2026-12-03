@@ -1276,9 +1276,11 @@ private:
     std::vector<particle_triangle_contact_candidate>;
 
   /**
-   * @brief Contact record for one solid object, mapping the local index of
-   * every particle with at least one contact candidate against this solid's
-   * triangles to its particle_triangle_contact_description.
+   * @brief Contact record of one solid object.
+   *
+   * It maps the local index of every particle with at least one contact
+   * candidate against the triangles of this solid to its
+   * particle_triangle_contact_description.
    */
   using particle_triangle_contact_record =
     ankerl::unordered_dense::map<types::particle_index,

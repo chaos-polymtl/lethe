@@ -341,9 +341,10 @@ public:
   setup_amg();
 
   /**
-   * @brief Getter methods to get the private attributes for the physic currently solved
+   * @brief Getters of the private attributes of the physics currently solved.
+   *
    * NB : dof_handler and present_solution are passed to the multiphysics
-   * interface at the end of the setup_dofs method
+   * interface at the end of the setup_dofs method.
    */
 
   const DoFHandler<dim> &
@@ -448,9 +449,8 @@ public:
 
 private:
   /**
-   * @brief Verify consistency of the input parameters for boundary
-   * conditions to ensure that for every boundary condition within the
-   * triangulation, a boundary condition has been specified in the input file.
+   * @brief Verify that a boundary condition is specified in the parameter file
+   * for every boundary of the triangulation.
    */
   void
   verify_consistency_of_boundary_conditions()
@@ -578,13 +578,15 @@ private:
   update_solution_and_constraints(GlobalVectorType &solution);
 
   /**
-   * @brief Assemble the system for interface sharpening
-   *  * This function assembles the weak form of:
+   * @brief Assemble the system of the interface sharpening.
+   *
+   * This function assembles the weak form of:
    * \f$ \Phi = c ^ {(1 - \alpha)} * (\phi ^ \alpha)\f$  if \f$ 0 <=
    * \phi <= c  \ \f$
    * \f$ \Phi = 1 - (1 - c) ^ {(1 - \alpha)} * (1 - \phi) ^ \alpha \f$ if \f$c <
    * \phi <= 1 \f$
-   * Reference for sharpening method
+   *
+   * Reference for the sharpening method:
    * https://www.sciencedirect.com/science/article/pii/S0045782500002000
    *
    * @param solution CLS solution (phase indicator)
@@ -611,10 +613,10 @@ private:
   solve_interface_sharpening(GlobalVectorType &solution);
 
   /**
-   * @brief Assembles a mass_matrix which is used in update_solution_and_constraints function
-   * to limit the phase indicators of cells in the range of [0,1] before
-   * sharpening the interface. More information can be found in step_41 of
-   * deal.II tutorials:
+   * @brief Assemble the mass matrix used by update_solution_and_constraints to
+   * limit the phase indicators to [0,1] before sharpening the interface.
+   *
+   * More information can be found in step_41 of the deal.II tutorials:
    * https://www.dealii.org/current/doxygen/deal.II/step_41.html
    *
    * @param mass_matrix
@@ -632,9 +634,11 @@ private:
   handle_interface_sharpening();
 
   /**
-   * @brief Find the sharpening threshold to ensure mass conservation of the fluid
-   * monitored, as given in the prm (CLS, subsection monitoring), by binary
-   * search.
+   * @brief Find by binary search the sharpening threshold that conserves the
+   * mass of the monitored fluid.
+   *
+   * The monitored fluid is given in the subsection monitoring of the CLS
+   * parameters.
    */
   double
   find_sharpening_threshold();

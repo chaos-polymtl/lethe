@@ -28,8 +28,8 @@ public:
                    DEMSolverParameters<dim>        &dem_parameters);
 
   /**
-   * @brief Calls all the necessary functions to set parameters, solve the intersection
-   * points between the photons and the particles, and finish the simulation.
+   * @brief Set the parameters, find the intersection points between the photons
+   * and the particles, and finish the simulation.
    */
   void
   solve();

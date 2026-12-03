@@ -17,11 +17,13 @@
 using namespace dealii;
 
 /**
- * @brief Calculate the non-linear particle-point and particle-line contact force
- * using the information obtained from the fine search and physical properties
- * of particles and walls. Since the inputs and the calculation method of
- * particle-point and particle-line contact forces are similar, we only used one
- * function for both tasks.
+ * @brief Calculate the non-linear particle-point and particle-line contact
+ * forces.
+ *
+ * They use the information of the fine search and the physical properties of
+ * the particles and walls. Since the inputs and the calculation method of
+ * particle-point and particle-line contact forces are similar, a single class
+ * handles both.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
@@ -111,9 +113,8 @@ public:
     std::vector<Tensor<1, 3>>                        &displacement);
 
   /**
-   * @brief Return the number of particle-point and particle-line contacts
-   * that occurred in the present pseudo-time step when using the packed
-   * insertion method.
+   * @brief Return the number of particle-point and particle-line contacts of
+   * the present pseudo-time step of the packed insertion method.
    */
   unsigned int
   get_number_of_contacts() const
@@ -157,9 +158,7 @@ private:
     std::vector<Tensor<1, 3>>                        &displacement);
 
   /**
-   * @brief This private function is used to find the projection of point_p on
-   * a line with beginning and ending vertices of point_a and point_b,
-   * respectively
+   * @brief Find the projection of point_p on the line from point_a to point_b.
    * @param point_p A point which is going to be projected on the line
    * @param point_a Beginning point of the line
    * @param point_b Ending point of the line

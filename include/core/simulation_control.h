@@ -711,9 +711,10 @@ public:
 
   /**
    * @brief Move the current time to an intermediate stage of a multi-stage
-   * (SDIRK) method, \f$t_{stage} = t_n + c_i \Delta t\f$, so that
-   * time-dependent functions (forcing, boundary conditions) are evaluated at
-   * the time of the stage being solved. end_stages() must be called once all
+   * (SDIRK) method, \f$t_{stage} = t_n + c_i \Delta t\f$.
+   *
+   * Time-dependent functions (forcing, boundary conditions) are thus evaluated
+   * at the time of the stage being solved. end_stages() must be called once all
    * the stages have been solved.
    *
    * @param[in] c_i Time fraction of the stage within the time step (c

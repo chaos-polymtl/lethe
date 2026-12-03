@@ -10,9 +10,8 @@
 #include <deal.II/base/table_handler.h>
 
 /**
- * @brief write_forces_torques_output_locally
- * Writes the results of force and torque calculations in the terminal at the
- * frequency requested in the prm.
+ * @brief Write the forces and torques on the boundaries in the terminal, at the
+ * frequency requested in the parameters.
  */
 void
 write_forces_torques_output_locally(
@@ -20,9 +19,7 @@ write_forces_torques_output_locally(
   std::map<unsigned int, Tensor<1, 3>> torque_on_walls);
 
 /**
- * @brief write_forces_torques_output_results
- * Writes the results of force and torque calculations in a file, and it depends
- * on the verbosity, in the terminal
+ * @brief Write the forces and torques on the boundaries in a file.
  */
 void
 write_forces_torques_output_results(
