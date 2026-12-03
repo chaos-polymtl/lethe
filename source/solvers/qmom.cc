@@ -937,7 +937,7 @@ QMOM<dim>::assemble_diffusion_matrix()
 
                   // Nitsche method:
                   // - \phi_i (\nabla \phi_j . n) - \phi_j (\nabla \phi_i . n)
-                  // + \beta \phi_i \phi_j
+                  // + penalty_factor * \phi_i \phi_j
                   copy_data.local_matrix(i, j) +=
                     (-phi_i * grad_phi_j_n - phi_j * grad_phi_i_n +
                      penalty_factor * phi_i * phi_j) *
@@ -978,7 +978,7 @@ QMOM<dim>::assemble_diffusion_matrix()
       for (unsigned int q = 0; q < scratch_data.n_face_q_points; ++q)
         {
           const auto &jump_phi = scratch_data.face_jump_phi[q];
-          const auto &average_grad_phi_n =
+          const auto &average_grad_phi_dot_n =
             scratch_data.face_average_grad_phi_dot_n[q];
 
           for (unsigned int i = 0; i < n_interface_dofs; ++i)
@@ -988,10 +988,11 @@ QMOM<dim>::assemble_diffusion_matrix()
                   // Symmetric interior penalty method (Larson and Bengzon,
                   // chap. 14):
                   // - {\nabla \phi_j . n} [\phi_i]
-                  // - {\nabla \phi_i . n} [\phi_j] + \beta [\phi_i] [\phi_j]
+                  // - {\nabla \phi_i . n} [\phi_j]
+                  // + penalty_factor * [\phi_i] [\phi_j]
                   copy_data_face.face_matrix(i, j) +=
-                    (-average_grad_phi_n[j] * jump_phi[i] -
-                     average_grad_phi_n[i] * jump_phi[j] +
+                    (-average_grad_phi_dot_n[j] * jump_phi[i] -
+                     average_grad_phi_dot_n[i] * jump_phi[j] +
                      penalty_factor * jump_phi[i] * jump_phi[j]) *
                     JxW[q];
                 }
@@ -1135,7 +1136,7 @@ QMOM<dim>::assemble_system_rhs()
                   // - \phi_i * sum_{p >= 1} \alpha_p * \zeta_c^{n+1-p}
                   local_rhs(i) -= phi_i * previous_terms * JxW;
 
-                  // Source term: \phi_i * S_c
+                  // Source term: \phi_i * S_{\zeta_c}
                   local_rhs(i) += phi_i * source * JxW;
                 }
             }
@@ -1208,7 +1209,8 @@ QMOM<dim>::assemble_system_rhs()
                    ++i_scalar)
                 {
                   // Nitsche terms of the Dirichlet values of the scalars:
-                  // D_c * (\beta \phi_i - \nabla \phi_i . n) * \zeta_{c,D}
+                  // D_{\psi_c} * (penalty_factor * \phi_i - \nabla \phi_i . n)
+                  // * \zeta_{c,D}
                   copy_data.local_rhs[i_scalar](i) +=
                     scalar_diffusivities[i_scalar] *
                     dirichlet_values[i_scalar] * nitsche_factor;
