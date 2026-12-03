@@ -138,7 +138,9 @@ where:
 - :math:`M_3` is the third moment of the size distribution at the end of the step;
 - :math:`M_3^0` is the moment :math:`M_3` at the beginning of the phase-space step, i.e. at the end of its transport in physical space.
 
-The lipid mass is therefore conserved. The ethanol concentration is not changed by the phase-space step: the particles do not exchange ethanol with the mixture, so it only changes by its transport in physical space (see :ref:`qmom-operator-splitting`).
+This update is applied to the nodal values of the finite element, i.e. at the support point of every degree of freedom, and not at the physical-space quadrature points. :math:`C`, :math:`M_3` and :math:`M_3^0` are the values at each support point, and the degrees of freedom are updated independently of each other.
+
+The ethanol concentration is not changed by the phase-space step: the particles do not exchange ethanol with the mixture, so it only changes by its transport in physical space (see :ref:`qmom-operator-splitting`).
 
 .. note::
     Since the supersaturation is constant during the phase-space step, a time step that is too large for the kinetics consumes more free lipids than available: the simulation then stops with an error, and the time step must be reduced.
