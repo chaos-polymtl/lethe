@@ -22,6 +22,8 @@ where :math:`n` is the number density and :math:`L` the size of the particles. I
 
 All the scalars and moments are discretized with the same scalar discontinuous Galerkin finite element, on a single set of degrees of freedom, and each of them is stored in its own vector.
 
+.. _qmom-operator-splitting:
+
 Operator Splitting
 ------------------
 
@@ -34,25 +36,46 @@ Each time step :math:`\Delta t` of the fluid dynamics is split into the transpor
 
   Only the Lie splitting is currently implemented.
 
+With the Lie splitting, a time step from :math:`t^n` to :math:`t^{n+1}` starts once the velocity of the fluid at :math:`t^{n+1}` is solved, and is made of the following steps:
+
+#. Transport of the scalars and of the moments in physical space, with their source terms, independently from each other (see `Transport in Physical Space`_).
+#. Evolution in phase space, independently, at every degree of freedom (see `Evolution in Phase Space`_):
+
+   * the scalars keep their values at the end of their transport during the whole phase-space step;
+   * the moments at the end of their transport are inverted into a quadrature, which is evolved by the nucleation, the growth and the coalescence, whose rates may depend on these scalars, and the moments are rebuilt from it;
+   * if the process couples the scalars to the particles, the scalars are then updated with this change of the moments, e.g. the free lipids consumed by the lipid nanoparticles (see :ref:`qmom-lipid-nanoparticle-production`).
+
+The time step ends with the phase-space evolution. The moments of every degree of freedom with particles are therefore rebuilt from a quadrature at the end of every time step, and the scalars include the mass exchanged with the particles during the time step.
+
 Transport in Physical Space
 ---------------------------
 
-Every component :math:`\zeta_c`, scalar or moment, is transported by the velocity :math:`\mathbf{u}` of the fluid at the end of the time step, which is solved before the QMOM physics, with a source term :math:`S_c`:
+The scalars and the moments are transported by the velocity :math:`\mathbf{u}` of the fluid at the end of the time step, which is solved before the QMOM physics.
+
+Each scalar :math:`\psi_i`, :math:`0 \le i < n_s`, is advected and diffused, with a diffusivity :math:`D_i` and a source term :math:`S_{\psi_i}`:
 
 .. math::
 
-  \frac{\partial \zeta_c}{\partial t} + \nabla \cdot (\mathbf{u} \zeta_c) = S_c
+  \frac{\partial \psi_i}{\partial t} + \nabla \cdot (\mathbf{u} \psi_i) - \nabla \cdot (D_i \nabla \psi_i) = S_{\psi_i}
 
-The current implementation assumes a purely advective transport: the scalars and moments do not diffuse.
+The diffusivity of each scalar is constant and given by the ``scalar diffusivities`` of the QMOM subsection (see :doc:`../../../parameters/cfd/qmom`). It is zero by default, in which case the scalar is only advected.
 
-The components are ordered as the scalars, followed by the moments: :math:`\zeta_c` is the scalar :math:`c` for :math:`c < n_s`, and the moment :math:`M_{c - n_s}` otherwise.
+Each moment :math:`M_k`, :math:`0 \le k < K`, is only advected, with a source term :math:`S_{M_k}`:
+
+.. math::
+
+  \frac{\partial M_k}{\partial t} + \nabla \cdot (\mathbf{u} M_k) = S_{M_k}
+
+The advection is discretized with an upwind flux on the interior faces. The diffusion of the scalars is discretized with the symmetric interior penalty (SIPG) method on the interior faces, and the Dirichlet values are imposed weakly on the whole Dirichlet boundaries by the Nitsche method, with the same penalty factor. The ``outlet`` and ``noflux`` boundaries have no diffusive flux.
 
 Linear Systems
 ^^^^^^^^^^^^^^
 
-Since all the scalars and moments share the same element and the same velocity, they share the same linear system matrix: it is assembled and preconditioned once per time step, then solved for the right-hand side of every scalar and moment. The linear systems are solved with the GMRES method and an ILU or AMG preconditioner.
+Since all the moments share the same element and the same velocity, they share the same advection matrix: it is assembled and preconditioned once per time step, then solved for the right-hand side of every moment. Each scalar has its own matrix, the advection matrix plus the diffusion matrix scaled by the diffusivity of the scalar, which is also preconditioned once per time step. The diffusion matrix is assembled once per mesh with a unit diffusivity. The linear systems are solved with the GMRES method and an ILU or AMG preconditioner.
 
 The equations are linear, so no non-linear solver is used. Since the moments have very different magnitudes, the tolerance of each scalar and moment is a relative residual times its initial residual, computed with the solution at the beginning of the time step as initial guess, but at least a minimum residual. The minimum residual should therefore be much smaller than the initial residual of the smallest moment.
+
+.. _qmom-phase-space-evolution:
 
 Evolution in Phase Space
 ------------------------
@@ -63,7 +86,19 @@ The evolution in phase space is done by QMOMKit, independently at every degree o
 
   M_k = \sum_{i=1}^{N} w_i \xi_i^k
 
-Three mechanisms evolve the quadrature.
+Since the transport in physical space is done in its own step (see :ref:`qmom-operator-splitting`), the phase-space step only integrates the source terms of the population balance equation in phase space. For the scalars, these source terms are zero: they keep their values at the end of their transport. For the moments, i.e. the components :math:`\zeta_c = M_k` with :math:`k = c - n_s`, they are the sum of the contributions of the growth, the nucleation and the coalescence:
+
+.. math::
+
+  \frac{\mathrm{d} M_k}{\mathrm{d} t} = k \sum_{i=1}^{N} w_i \xi_i^{k-1} G(\xi_i, t) + S_{\text{nucleation},k} + S_{\text{coalescence},k}
+
+where:
+
+- :math:`G` is the growth rate (see `Growth`_);
+- :math:`S_{\text{nucleation},k}` is the nucleation source term of the moment :math:`M_k` (see `Nucleation`_);
+- :math:`S_{\text{coalescence},k}` is the coalescence source term of the moment :math:`M_k` (see `Coalescence`_).
+
+These phase-space source terms are distinct from the source term :math:`S_c` of the transport in physical space. Each mechanism is described below.
 
 Growth
 ^^^^^^
@@ -82,31 +117,31 @@ The trajectories are integrated with an adaptive Runge-Kutta method. Two particu
 Nucleation
 ^^^^^^^^^^
 
-The nucleation creates particles at the rate :math:`J`, the number of particles created per unit volume and time, whose sizes follow a log-normal distribution of mean :math:`m` and standard deviation :math:`\sigma` [#limpert2001]_ [#marchisio2013]_:
+The nucleation creates particles at the rate :math:`J`, the number of particles created per unit volume and time, whose sizes follow a log-normal distribution of mean :math:`m` and standard deviation :math:`\sigma` [#limpert2001]_ [#marchisio2013]_. Its source term of the moment :math:`M_k` is:
 
 .. math::
 
-  \frac{\mathrm{d} M_k}{\mathrm{d} t} = J \exp\left(k \mu + \frac{k^2 s^2}{2}\right), \quad s^2 = \ln\left(1 + \frac{\sigma^2}{m^2}\right), \quad \mu = \ln(m) - \frac{s^2}{2}
+  S_{\text{nucleation},k} = J \exp\left(k \mu + \frac{k^2 s^2}{2}\right), \quad s^2 = \ln\left(1 + \frac{\sigma^2}{m^2}\right), \quad \mu = \ln(m) - \frac{s^2}{2}
 
 The standard deviation :math:`\sigma` must be strictly positive: nuclei of a single size would have moments that can only be inverted into a single quadrature node.
 
 Coalescence
 ^^^^^^^^^^^
 
-The coalescence merges two particles of sizes :math:`\xi_i` and :math:`\xi_j` at the rate given by the kernel :math:`\beta`, into a particle of the same volume, of size :math:`(\xi_i^3 + \xi_j^3)^{1/3}`. The moment :math:`M_3` is therefore conserved [#marchisio2003]_ [#marchisio2003b]_:
+The coalescence merges two particles of sizes :math:`\xi_i` and :math:`\xi_j` at the rate given by the kernel :math:`\beta`, into a particle of the same volume, of size :math:`(\xi_i^3 + \xi_j^3)^{1/3}`. The moment :math:`M_3` is therefore conserved, and the source term of the moment :math:`M_k` is [#marchisio2003]_ [#marchisio2003b]_:
 
 .. math::
 
-  \frac{\mathrm{d} M_k}{\mathrm{d} t} = \frac{1}{2} \sum_{i=1}^{N} \sum_{j=1}^{N} w_i w_j \beta(\xi_i, \xi_j, t) \left[ \left(\xi_i^3 + \xi_j^3\right)^{k/3} - \xi_i^k - \xi_j^k \right]
+  S_{\text{coalescence},k} = \frac{1}{2} \sum_{i=1}^{N} \sum_{j=1}^{N} w_i w_j \beta(\xi_i, \xi_j, t) \left[ \left(\xi_i^3 + \xi_j^3\right)^{k/3} - \xi_i^k - \xi_j^k \right]
 
-With a constant kernel :math:`\beta = a`, the number density decreases as :math:`\mathrm{d} M_0 / \mathrm{d} t = -a M_0^2 / 2` [#friedlander2000]_.
+With a constant kernel :math:`\beta = a`, the coalescence source term of the number density is :math:`S_{\text{coalescence},0} = -a M_0^2 / 2` [#friedlander2000]_.
 
 Time Integration in Phase Space
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The changes of the moments due to the nucleation and the coalescence are integrated with a third-order Runge-Kutta method, and combined with the growth within the phase-space step by a Strang splitting, the default of QMOMKit. This inner splitting is distinct from the splitting of the transport and the phase-space evolution. QMOMKit also provides two first-order alternatives (growth then sources, or sources then growth), which are not exposed as parameters.
 
-The rates of the three mechanisms can depend on the scalars of the degree of freedom, which keep their values at the end of the transport during the phase-space step: none of the current models uses them. Without any mechanism enabled, the quadrature does not evolve and the moments are unchanged, up to the round-off of the inversion.
+The rates of the three mechanisms can depend on the scalars of the degree of freedom, which keep their values at the end of their transport during the whole phase-space step (see :ref:`qmom-operator-splitting`): the models of the generic process do not use them, while those of the lipid nanoparticle production process compute the supersaturation of the lipid from them (see :ref:`qmom-lipid-nanoparticle-production`). If the process couples the scalars to the particles, the scalars are only updated at the end of the phase-space step, with the change of the moments. Without any mechanism enabled, the quadrature does not evolve and the moments are unchanged, up to the round-off of the inversion.
 
 Realizability
 ^^^^^^^^^^^^^

@@ -42,19 +42,21 @@ DeclExceptionMsg(
  * The scalars come first, then the moments:
  *  - components 0 to n_scalars - 1 are the scalars: component c is scalar c;
  *  - components n_scalars to n_scalars + n_moments - 1 are the moments:
- *    component c is the moment M_k, with k = c - n_scalars.
+ *    component c is the moment \f$M_k\f$, with k = c - n_scalars.
  *
  * For example, with 2 scalars and 4 moments, components 0 and 1 are the
- * scalars 0 and 1, and components 2, 3, 4 and 5 are the moments M_0, M_1, M_2
- * and M_3. Without scalars, component c is the moment M_c.
+ * scalars 0 and 1, and components 2, 3, 4 and 5 are the moments \f$M_0\f$,
+ * \f$M_1\f$, \f$M_2\f$ and \f$M_3\f$. Without scalars, component c is the
+ * moment \f$M_c\f$.
  *
- * Scalar c is given by expression c of the scalars function, so the scalar
- * expressions must be given in the same order as the scalar names.
+ * The scalars function has either one expression per scalar, in the same
+ * order as the scalar names, or a single expression used for all the scalars.
  *
  * The moments of the particle size distribution are scaled by
- * the number density: M_k = n E[L^k], where n is the number density in
- * particles per m^3 and L the particle size in m. They are computed
- * analytically by QMOMKit, and are all zero if the distribution type is none.
+ * the number density: \f$M_k = n E[L^k]\f$, where \f$n\f$ is the number
+ * density in particles per m^3 and \f$L\f$ the particle size in m. They are
+ * computed analytically by QMOMKit, and are all zero if the distribution type
+ * is none.
  *
  * @tparam dim Number of spatial dimensions.
  */
@@ -64,8 +66,9 @@ class QMOMFieldFunction : public Function<dim>
 public:
   /**
    * @brief Constructor. Verifies that the scalars function has one component
-   * per scalar, unless there are no scalars, and that QMOMKit is available if
-   * the moments are computed from a particle size distribution.
+   * per scalar or a single component, unless there are no scalars, and that
+   * QMOMKit is available if the moments are computed from a particle size
+   * distribution.
    *
    * @param[in] functions Functions of the scalars and particle size
    * distribution.
@@ -102,7 +105,7 @@ public:
    * @param[in] p Point at which the function is evaluated.
    * @param[out] values Values of all the components at p, of size
    * n_scalars + n_moments: values[i] is scalar i for i < n_scalars and
-   * values[n_scalars + k] is the moment M_k.
+   * values[n_scalars + k] is the moment \f$M_k\f$.
    */
   void
   vector_value(const Point<dim> &p, Vector<double> &values) const override;
@@ -124,7 +127,7 @@ public:
    *
    * @param[in] p Point at which the function is evaluated.
    * @param[out] values Values of the moments at p, of size n_moments:
-   * values[k] is the moment M_k.
+   * values[k] is the moment \f$M_k\f$.
    */
   void
   moment_values(const Point<dim> &p, Vector<double> &values) const;
@@ -138,6 +141,18 @@ public:
   set_time(const double new_time) override;
 
 private:
+  /**
+   * @brief Evaluate one scalar at a point.
+   *
+   * @param[in] p Point at which the scalar is evaluated.
+   * @param[in] i_scalar Index of the scalar, between 0 and n_scalars - 1.
+   *
+   * @return Value of expression i_scalar of the scalars function, or of its
+   * single expression if it has only one.
+   */
+  double
+  compute_scalar(const Point<dim> &p, const unsigned int i_scalar) const;
+
   /**
    * @brief Compute the moments of the particle size distribution at a
    * point.

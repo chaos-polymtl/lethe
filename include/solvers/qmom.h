@@ -4,26 +4,50 @@
 /**
  * @file qmom.h
  * @brief Auxiliary physics for the transport of a particle size distribution
- * with the quadrature method of moments (QMOM), coupled to the QMOMKit
- * library.
+ * with the quadrature method of moments (QMOM).
+ *
+ * The evolution in phase space is computed by the QMOMKit library.
  *
  * The unknowns are user-defined scalars and the moments of the particle
  * size distribution, called the components of the QMOM physics. All the
  * components are discretized with the same scalar discontinuous Galerkin
  * element, on a single DoFHandler, and each component is stored in its own
  * vector. Since all the components are advected by the same fluid velocity,
- * the matrix of their transport is the same: it is assembled and
+ * the matrix of their advection is the same: it is assembled and
  * preconditioned once per time step, then solved with one right-hand side per
- * component.
+ * moment. The scalars are also diffused, with the "scalar diffusivities" of
+ * the QMOM subsection (zero by default). The diffusion is discretized with the
+ * symmetric interior penalty (SIPG) method, and the Dirichlet boundary
+ * conditions are imposed weakly by the Nitsche method. Each scalar has its own
+ * transport matrix and its own preconditioner.
  *
- * Each time step of the fluid dynamics is split (Lie splitting) into:
- *  - the transport of all the components in physical space by the fluid
- *    velocity, with their source terms, solved with an upwind discontinuous
- *    Galerkin discretization and an implicit BDF time integration
- *    (advance_physical_space());
- *  - the evolution of the moments in phase space (nucleation, growth and
- *    coalescence), applied independently at every degree of freedom
- *    (advance_phase_space()), skipped when none of them is enabled.
+ * Each time step of the fluid dynamics, from \f$t^n\f$ to \f$t^{n+1}\f$, is
+ * split (Lie splitting) into the following steps, run by solve_linear_system()
+ * once the fluid velocity at \f$t^{n+1}\f$ is solved:
+ *  1. the transport of the scalars in physical space by the fluid velocity,
+ *     with their source terms, solved with an upwind discontinuous Galerkin
+ *     discretization and an implicit BDF time integration
+ *     (advance_scalars_physical_space());
+ *  2. the transport of the moments in physical space, with the same
+ *     discretization and their source terms (advance_moments_physical_space());
+ *  3. the evolution in phase space, independently at every degree of freedom
+ *     (advance_phase_space()), skipped when nucleation, growth and
+ *     coalescence are all disabled:
+ *     - the scalars keep their values at the end of step 1 during the whole
+ *       phase-space step;
+ *     - the moments at the end of step 2 are evolved by the nucleation, growth
+ *       and coalescence, whose rates may depend on these scalars;
+ *     - if the process couples the scalars to the particles, the scalars are
+ *       then updated with the change of the moments (e.g. the free lipids
+ *       consumed by the lipid nanoparticles).
+ *
+ * Steps 1 and 2 are independent: the right-hand sides of all the components
+ * are assembled from their values at the beginning of the time step, so their
+ * order does not change the solution. Both must precede step 3. The time step
+ * ends with the phase-space evolution, so that the moments of every degree of
+ * freedom with particles are rebuilt from a quadrature at the end of every
+ * time step, and that the scalars include the mass exchanged with the
+ * particles.
  *
  * The transport is linear in the components, since the fluid velocity is
  * given. The QMOM physics is therefore driven by the linear solver strategy:
@@ -42,6 +66,7 @@
 #include <core/vector.h>
 
 #include <solvers/auxiliary_physics.h>
+#include <solvers/copy_data.h>
 #include <solvers/multiphysics_interface.h>
 #include <solvers/qmom_field_function.h>
 #include <solvers/qmom_scratch_data.h>
@@ -103,7 +128,7 @@ DeclExceptionMsg(
  * coupled to the fluid dynamics solver.
  *
  * Component layout: component i < n_scalars is the scalar i and component
- * n_scalars + k is the moment M_k of the particle size distribution,
+ * n_scalars + k is the moment \f$M_k\f$ of the particle size distribution,
  * k < n_moments. This is the ordering of the components of the
  * QMOMFieldFunction of the initial conditions, boundary conditions, source
  * term and analytical solution.
@@ -153,11 +178,15 @@ public:
   percolate_time_vectors() override;
 
   /**
-   * @brief Postprocess the auxiliary physics results. Post-processing this case implies
-   * the calculation of all derived quantities using the solution vector of the
-   * physics. It does not concern the output of the solution using the
-   * DataOutObject, which is accomplished through the attach_solution_to_output
-   * function
+   * @brief Calculate the L2 error of every component, if an analytical
+   * solution is given.
+   *
+   * The errors are written to a file and, if the analytical solution is
+   * verbose, printed. The output of the solution itself is done by
+   * attach_solution_to_output().
+   *
+   * @param[in] first_iteration Whether this is the first call, in which case
+   * the errors are not calculated.
    */
   void
   postprocess(bool first_iteration) override;
@@ -222,42 +251,50 @@ public:
   gather_tables() override;
 
   /**
-   * @brief Distribute the DoFs, allocate the vectors and the transport
-   * matrix, and register the DoFHandler and the mapping of the QMOM physics
-   * in the multiphysics interface. The solution vectors are not registered.
+   * @brief Distribute the DoFs and allocate the vectors and the transport
+   * matrix.
+   *
+   * The DoFHandler and the mapping of the QMOM physics are registered in the
+   * multiphysics interface, but not the solution vectors.
    */
   void
   setup_dofs() override;
 
   /**
-   * @brief Interpolate the initial conditions of the "QMOM" subsection of the
-   * "initial conditions" at the support points of the element, component by
-   * component.
+   * @brief Interpolate the initial conditions of every component.
+   *
+   * They are given in the "QMOM" subsection of the "initial conditions" and
+   * are interpolated at the support points of the element.
    */
   void
   set_initial_conditions() override;
 
   /**
    * @brief Update the time of the Dirichlet boundary conditions if they are
-   * time-dependent. The boundary conditions are imposed weakly, through the
-   * upwind fluxes, so there are no constraints to rebuild.
+   * time-dependent.
+   *
+   * The boundary conditions are imposed weakly, through the upwind fluxes, so
+   * there are no constraints to rebuild.
    */
   void
   update_boundary_conditions() override;
 
   /**
-   * @brief Build the preconditioner (ILU or AMG) of the transport matrix,
-   * shared by all the components.
+   * @brief Build the preconditioner (ILU or AMG) of every transport matrix:
+   * the advection matrix of the moments and the matrix of each scalar.
    */
   void
   setup_preconditioner() override;
 
   /**
-   * @brief Advance the components over the current time step with Lie
-   * splitting:
-   * transport in physical space, then evolution in phase space if growth,
-   * nucleation or coalescence is enabled. This is the last function called by
-   * the linear solver strategy.
+   * @brief Advance the components over the current time step with the Lie
+   * splitting.
+   *
+   * The scalars and then the moments are transported in physical space. If
+   * nucleation, growth or coalescence is enabled, the moments then evolve in
+   * phase space with the scalars at the end of their transport, which ends
+   * with the update of the scalars coupled to the particles. This is the last
+   * function called by the linear solver strategy.
    */
   void
   solve_linear_system() override;
@@ -334,9 +371,10 @@ public:
   }
 
   /**
-   * @brief Get the constraints. They are empty, since the discontinuous
-   * Galerkin discretization has no hanging-node constraints and imposes the
-   * boundary conditions weakly.
+   * @brief Get the constraints, which are empty.
+   *
+   * The discontinuous Galerkin discretization has no hanging-node constraints
+   * and imposes the boundary conditions weakly.
    *
    * @return Reference to the constraints.
    */
@@ -367,17 +405,24 @@ public:
 
 private:
   /**
-   * @brief Assemble the transport matrix shared by all the components: BDF
-   * time derivative, upwind discontinuous Galerkin advection and outflow
-   * through the boundaries, with the present velocity of the fluid dynamics.
+   * @brief Assemble the transport matrices of the components.
+   *
+   * The advection matrix contains the BDF time derivative, the upwind
+   * discontinuous Galerkin advection and the outflow through the boundaries,
+   * with the present velocity of the fluid dynamics. It transports the
+   * moments. The matrix of each scalar is the advection matrix plus the
+   * diffusion matrix scaled by the diffusivity of the scalar. The diffusion
+   * matrix is assembled at the first call after setup_dofs().
    */
   void
   assemble_system_matrix() override;
 
   /**
-   * @brief Assemble the right-hand side of every component: previous
-   * solutions of the BDF time derivative, source term and inflow through the
-   * Dirichlet boundaries.
+   * @brief Assemble the right-hand side of every component.
+   *
+   * It contains the previous solutions of the BDF time derivative, the source
+   * term and the inflow through the Dirichlet boundaries, and, for the
+   * scalars, the Nitsche terms of the Dirichlet boundaries.
    */
   void
   assemble_system_rhs() override;
@@ -412,6 +457,35 @@ private:
     QMOMScratchData<dim>                                 &scratch_data);
 
   /**
+   * @brief Assemble diffusion_matrix, the discontinuous Galerkin diffusion
+   * operator with a unit diffusivity.
+   *
+   * It contains the cell term, the symmetric interior penalty (SIPG) terms of
+   * the interior faces and the Nitsche terms of the Dirichlet boundaries. The
+   * outlet and noflux boundaries have no diffusive flux. It does not depend on
+   * the velocity or on the time step, and is only assembled when the degrees
+   * of freedom change.
+   */
+  void
+  assemble_diffusion_matrix();
+
+  /**
+   * @brief Add the contributions of a cell and of its interior faces to a
+   * global matrix.
+   *
+   * A face between a locally owned and a ghost cell is assembled by the two
+   * processes that own its cells. Each process only adds the rows that it
+   * owns, so that every row receives the flux of each of its faces exactly
+   * once.
+   *
+   * @param[in] copy_data Contributions of the cell and of its interior faces.
+   * @param[in,out] matrix Global matrix to which the contributions are added.
+   */
+  void
+  copy_local_to_global_matrix(const QMOMCopyData             &copy_data,
+                              TrilinosWrappers::SparseMatrix &matrix) const;
+
+  /**
    * @brief Define the (empty) constraints of the discontinuous Galerkin
    * discretization.
    */
@@ -419,28 +493,52 @@ private:
   define_constraints();
 
   /**
-   * @brief Set up the ILU preconditioner stored in ilu_preconditioner.
+   * @brief Set up the ILU preconditioner of every transport matrix, stored in
+   * ilu_preconditioners.
    */
   void
   setup_ilu();
 
   /**
-   * @brief Set up the AMG preconditioner stored in amg_preconditioner.
+   * @brief Set up the AMG preconditioner of every transport matrix, stored in
+   * amg_preconditioners.
    */
   void
   setup_amg();
 
   /**
-   * @brief Transport all the components in physical space over the time
-   * step: solve the transport system of every component, with the matrix and
-   * the right-hand sides assembled by the linear solver strategy.
+   * @brief Transport the moments in physical space over the time step.
    */
   void
-  advance_physical_space();
+  advance_moments_physical_space();
 
   /**
-   * @brief Evolve the moments in phase space (nucleation, growth and
-   * coalescence) at every locally owned degree of freedom, with QMOMKit.
+   * @brief Transport the scalars in physical space over the time step.
+   *
+   * Each scalar is solved with its own advection-diffusion matrix and
+   * preconditioner. Their source in physical space
+   * is the source term of the "QMOM" subsection of the source term subsection:
+   * the exchange of mass with the particles is applied at the end of the
+   * phase-space step (see advance_phase_space()).
+   */
+  void
+  advance_scalars_physical_space();
+
+  /**
+   * @brief Solve the transport system of one component over the time step.
+   *
+   * @param[in] component Component to transport: scalar component if
+   * component < n_scalars, moment M_{component - n_scalars} otherwise.
+   * @param[in] rescale_metric Metric used to rescale the residual, given by
+   * get_residual_rescale_metric().
+   */
+  void
+  solve_component_transport(const unsigned int component,
+                            const double       rescale_metric);
+
+  /**
+   * @brief Evolve the moments in phase space at every locally owned degree of
+   * freedom, with QMOMKit.
    *
    * Since the element is nodal and discontinuous, the moments of a degree of
    * freedom are the moments at its support point: they are inverted into a
@@ -449,10 +547,14 @@ private:
    * from it. The mechanisms are the callbacks of phase_space_source_terms:
    * the nodes move with the growth rate, the coalescence changes the moments
    * through the quadrature and the nucleation adds particles. They receive
-   * the scalars of the degree of freedom. Degrees of freedom without particles
-   * (zeroth moment below the cutoff of QMOMKit) only change by nucleation. If
-   * the moments of any degree of freedom cannot be inverted or evolved, an
-   * exception is thrown on every rank.
+   * the scalars of the degree of freedom, which are constant during the step.
+   * Degrees of freedom without particles (zeroth moment below the cutoff of
+   * QMOMKit) only change by nucleation. If the process couples the scalars
+   * to the particles (QMOMSourceTerms::scalars_are_coupled()), the scalars
+   * are then updated with the change of the moments (e.g. the free lipids
+   * consumed by the lipid nanoparticles). If the moments of any degree of
+   * freedom cannot be inverted or evolved, or if its particles consume more
+   * of a scalar than available, an exception is thrown on every rank.
    *
    * @param[in] time_step Duration of the phase-space step, which ends at the
    * current time of the simulation control.
@@ -537,14 +639,25 @@ private:
   /// Empty constraints of the discontinuous Galerkin discretization
   AffineConstraints<double> constraints;
 
-  /// Transport matrix, shared by all the components
-  TrilinosWrappers::SparseMatrix system_matrix;
+  /// Transport matrices: system_matrices[0] is the advection matrix, shared
+  /// by all the moments, and system_matrices[1 + i_scalar] is the
+  /// advection-diffusion matrix of the scalar i_scalar
+  std::vector<TrilinosWrappers::SparseMatrix> system_matrices;
 
-  /// ILU preconditioner of the transport matrix
-  std::shared_ptr<TrilinosWrappers::PreconditionILU> ilu_preconditioner;
+  /// Diffusion matrix with a unit diffusivity, used to build the matrices of
+  /// the scalars
+  TrilinosWrappers::SparseMatrix diffusion_matrix;
 
-  /// AMG preconditioner of the transport matrix
-  std::shared_ptr<TrilinosWrappers::PreconditionAMG> amg_preconditioner;
+  /// Whether diffusion_matrix is assembled for the present degrees of freedom
+  bool diffusion_matrix_is_assembled = false;
+
+  /// ILU preconditioner of each transport matrix
+  std::vector<std::shared_ptr<TrilinosWrappers::PreconditionILU>>
+    ilu_preconditioners;
+
+  /// AMG preconditioner of each transport matrix
+  std::vector<std::shared_ptr<TrilinosWrappers::PreconditionAMG>>
+    amg_preconditioners;
 
   /// Ghosted present solution of each component:
   /// present_solutions[component]
