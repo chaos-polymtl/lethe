@@ -10,6 +10,8 @@
 #include <deal.II/base/function_parser.h>
 #include <deal.II/base/numbers.h>
 #include <deal.II/base/point.h>
+#include <deal.II/base/quadrature.h>
+#include <deal.II/base/quadrature_lib.h>
 #include <deal.II/base/utilities.h>
 
 #include <magic_enum.hpp>
@@ -486,18 +488,27 @@ QMOMLipidNanoparticleNucleation::compute_moment_rates(
 QMOMLipidNanoparticleCoalescence::QMOMLipidNanoparticleCoalescence(
   const QMOMLipidNanoparticleMixture &mixture)
   : mixture(mixture)
-  , log_step(std::log(max_separation / min_separation) / n_intervals)
-  , separations(n_intervals + 1)
 {
   static_assert(n_intervals % 2 == 0,
                 "The Simpson rule requires an even number of intervals.");
 
-  // The end points are set exactly, so that the integral covers the whole
-  // interval despite the round-off of the exponential
-  for (unsigned int i = 0; i <= this->n_intervals; ++i)
-    this->separations[i] = this->min_separation * std::exp(i * this->log_step);
-  this->separations.front() = this->min_separation;
-  this->separations.back()  = this->max_separation;
+  // Composite Simpson 1/3 rule on [0, 1]: each copy of the Simpson rule spans
+  // two intervals, and the copies share their end points
+  const QIterated<1> simpson_rule(QSimpson<1>(), this->n_intervals / 2);
+
+  // Mapped to u = ln a, between ln(min_separation) and ln(max_separation)
+  const double log_min_separation = std::log(this->min_separation);
+  const double log_length =
+    std::log(this->max_separation / this->min_separation);
+  this->separations.reserve(simpson_rule.size());
+  this->separation_weights.reserve(simpson_rule.size());
+  for (unsigned int q = 0; q < simpson_rule.size(); ++q)
+    {
+      this->separations.emplace_back(
+        std::exp(log_min_separation + log_length * simpson_rule.point(q)[0]));
+      this->separation_weights.emplace_back(log_length *
+                                            simpson_rule.weight(q));
+    }
 }
 
 double
@@ -542,12 +553,10 @@ QMOMLipidNanoparticleCoalescence::compute_stability_ratio(
            separation / Utilities::fixed_power<2>(separation + radius_sum);
   };
 
-  // Simpson rule on the logarithmic grid
-  double integral =
-    integrand(this->separations.front()) + integrand(this->separations.back());
-  for (unsigned int i = 1; i < this->n_intervals; ++i)
-    integral += (i % 2 == 0 ? 2. : 4.) * integrand(this->separations[i]);
-  integral *= this->log_step / 3.;
+  // Composite Simpson 1/3 rule in ln a (see the class description)
+  double integral = 0.;
+  for (unsigned int q = 0; q < this->separations.size(); ++q)
+    integral += this->separation_weights[q] * integrand(this->separations[q]);
 
   // Tail beyond max_separation, where the interaction energy vanishes
   integral += 1. / (this->max_separation + radius_sum);
