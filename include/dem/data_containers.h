@@ -16,6 +16,7 @@
 #include <deal.II/particles/particle_iterator.h>
 
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 #pragma GCC diagnostic push
@@ -139,33 +140,27 @@ namespace DEM
       ankerl::unordered_dense::map<types::particle_index,
                                    periodic_adjacent_particle_pairs_value>;
 
-    // <cell iterator, <particle id, particle iterator>>
-    using particle_floating_wall_from_mesh_candidates =
-      std::map<typename Triangulation<dim - 1, dim>::active_cell_iterator,
-               ankerl::unordered_dense::map<types::particle_index,
-                                            Particles::ParticleIterator<dim>>,
-               cut_cell_comparison<dim>>;
+    // [(triangle cell iterator, [background cell iterator])]
+    // Vector of pairs. Each pair links a triangle to the background cells to
+    // which it is mapped.
+    using triangle_background_cell_candidates = std::vector<std::pair<
+      typename Triangulation<dim - 1, dim>::active_cell_iterator,
+      std::vector<typename Triangulation<dim>::active_cell_iterator>>>;
 
-    // <cell iterator, <particle id, particle-wall info>>
+    // <triangle cell iterator, <particle id, particle-wall info>>
+    // The triangles are iterated in the order in which they were inserted,
+    // which is the order of the candidates of the broad search.
     using particle_triangle_cell_from_mesh_potentially_in_contact =
-      std::map<typename Triangulation<dim - 1, dim>::active_cell_iterator,
-               ankerl::unordered_dense::map<types::particle_index,
-                                            particle_wall_contact_info<dim>>,
-               cut_cell_comparison<dim>>;
+      ankerl::unordered_dense::map<
+        typename Triangulation<dim - 1, dim>::active_cell_iterator,
+        ankerl::unordered_dense::map<types::particle_index,
+                                     particle_wall_contact_info<dim>>,
+        cut_cell_hash<dim>>;
 
-    // [<cell iterator, <particle id, particle iterator>>]
-    using particle_floating_mesh_candidates =
-      std::vector<particle_floating_wall_from_mesh_candidates>;
-
-    // [cell iterator]
-    using triangulation_cell_vector =
-      std::vector<typename Triangulation<dim - 1, dim>::active_cell_iterator>;
-
-    // <cell iterator, [cell iterator]>
-    using triangulation_cell_map =
-      std::map<typename Triangulation<dim - 1, dim>::active_cell_iterator,
-               triangulation_cell_vector,
-               cut_cell_comparison<dim>>;
+    // [[(triangle cell iterator, [background cell iterator])]], one vector of
+    // pairs per solid surface
+    using solid_surfaces_triangle_background_cell_candidates =
+      std::vector<triangle_background_cell_candidates>;
 
     // [<cell iterator, <particle id, particle-wall info>>]
     using particle_floating_mesh_potentially_in_contact =
@@ -180,15 +175,20 @@ namespace DEM
     using cells_neighbor_list = std::vector<
       std::vector<typename Triangulation<dim>::active_cell_iterator>>;
 
-    // [[(background cell iterator, solid surface cell iterator)]]
-    using solid_surfaces_mesh_information = std::vector<std::vector<
-      std::pair<typename Triangulation<dim>::active_cell_iterator,
-                typename Triangulation<dim - 1, dim>::active_cell_iterator>>>;
+    // [[(triangle cell iterator, [background cell iterator])]]
+    // One vector per solid surface, holding the (triangle, [locally owned
+    // background cell]) pairs. A triangle is mapped to a background cell if
+    // the distance between the triangle and the background cell center is
+    // smaller than the background cell diameter.
+    using solid_surfaces_mesh_information =
+      std::vector<triangle_background_cell_candidates>;
 
-    // [[(background cell iterator, solid volume cell iterator)]]
-    using solid_volumes_mesh_info = std::vector<std::vector<
-      std::pair<typename Triangulation<dim>::active_cell_iterator,
-                typename Triangulation<dim, dim>::active_cell_iterator>>>;
+    // [[(solid volume cell iterator, [background cell iterator])]], one vector
+    // per solid volume, with one entry per solid volume cell mapped to a
+    // background cell
+    using solid_volumes_mesh_info = std::vector<std::vector<std::pair<
+      typename Triangulation<dim, dim>::active_cell_iterator,
+      std::vector<typename Triangulation<dim>::active_cell_iterator>>>>;
 
     // <cell id, [cell iterator]>
     using cells_total_neighbor_list = ankerl::unordered_dense::map<

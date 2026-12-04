@@ -1,0 +1,5 @@
+## [Master] - 2026/11/30
+
+### Changed
+
+- MINOR The contact search between the particles and the solid surfaces is faster and uses less memory, and its results are unchanged. Before, each broad search went through every triangle of the solid surfaces, gathered the background cells around it and stored every candidate particle of every triangle, which the fine search then turned into particle-triangle pairs. Now, the background cells around each triangle are found only when the solid surfaces are mapped again onto the background mesh, for example after a solid has moved enough. Each broad search then only keeps, for each triangle, the background cells that hold particles, and the fine search builds the particle-triangle pairs directly from the particles of these cells, keeping the contact history of the pairs it finds again. Since the costly part of the search now runs at each mapping instead of at each contact search, the simulations with solid surfaces spend less time in the contact search, and their peak memory is lower because the candidate particles of each triangle are no longer stored. [#2253](https://github.com/chaos-polymtl/lethe/pull/2253)

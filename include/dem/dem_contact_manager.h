@@ -72,9 +72,37 @@ public:
     cells_ghost_local_periodic_neighbor_list.clear();
     total_neighbor_list.clear();
 
+    // The (triangle, [background cell]) pairs were found with the previous
+    // neighbor lists. They are found again when the solid surfaces are mapped
+    // again.
+    solid_surfaces_triangle_background_cell_pairs.clear();
+
     execute_cell_neighbors_search(triangulation,
                                   periodic_boundaries_cells_information);
   }
+
+  /**
+   * @brief Find the (triangle, [background cell]) pairs of each solid
+   * surface. The particles located in the background cells of a pair are the
+   * contact candidates of the triangle of the pair.
+   *
+   * The background cells of a triangle are the background cells to which the
+   * triangle is mapped and their neighbors (see
+   * find_triangle_background_cell_pairs()). This function is called after each
+   * mapping of the solid surfaces, once the neighbor lists of the background
+   * cells are up to date.
+   *
+   * @param[in] solid_surfaces_mesh_info Vector of vector of pairs. Each outer
+   * vector is related to each solid surface. The inner vectors hold the pairs
+   * of triangle - locally owned background cells that are mapped to each
+   * other. A triangle is mapped to a background cell if the distance between
+   * the triangle and the background cell center is smaller than the
+   * background cell diameter.
+   */
+  void
+  update_solid_surfaces_triangle_background_cell_pairs(
+    const typename dem_data_structures<dim>::solid_surfaces_mesh_information
+      &solid_surfaces_mesh_info);
 
   /**
    * @brief Execute functions to update the contact data containers with the new
@@ -84,8 +112,7 @@ public:
    * pairs to the contact containers when particles are exchanged between
    * processors after the fine search.
    * Contact pairs are local particle-particle, ghost particle-particle,
-   * particle-wall, particle-floating wall contacts and particle-floating mesh
-   * contacts.
+   * particle-wall and particle-floating wall contacts.
    */
   void
   update_contacts();
@@ -142,7 +169,6 @@ public:
    * functions.
    * @param[in] boundary_cell_object Information of the boundary cells and
    * faces.
-   * @param[in] solid_surfaces_mesh_info Mapping of solid surfaces meshes.
    * @param[in] floating_walls Properties of the floating walls.
    * @param[in] simulation_time Current simulation time.
    * @param[in] sparse_particle_contact_object Allow to check the mobility
@@ -150,10 +176,8 @@ public:
    */
   void
   execute_particle_wall_broad_search(
-    const Particles::ParticleHandler<dim> &particle_handler,
-    BoundaryCellsInformation<dim>         &boundary_cell_object,
-    const typename dem_data_structures<dim>::solid_surfaces_mesh_information
-                                                     &solid_surfaces_mesh_info,
+    const Particles::ParticleHandler<dim>            &particle_handler,
+    BoundaryCellsInformation<dim>                    &boundary_cell_object,
     const Parameters::Lagrangian::FloatingWalls<dim> &floating_walls,
     const double                                      simulation_time,
     const AdaptiveSparseContacts<dim, PropertiesIndex>
@@ -187,6 +211,24 @@ public:
     const double                                      neighborhood_threshold);
 
   /**
+   * @brief Execute the fine search of the particle-triangle pairs of a solid
+   * surface.
+   *
+   * Every particle of the background cells given by the last broad search for
+   * each triangle of the solid surface makes a pair with the triangle (see
+   * particle_solid_surface_fine_search()). The pairs found by the previous fine
+   * search are replaced, and a pair found again keeps its contact history.
+   *
+   * @param[in] particle_handler Storage of particles and their accessor
+   * functions.
+   * @param[in] solid_index Index of the solid surface.
+   */
+  void
+  execute_particle_solid_surface_fine_search(
+    const Particles::ParticleHandler<dim> &particle_handler,
+    const unsigned int                     solid_index);
+
+  /**
    * @brief Set the signed periodic offset for every direction.
    *
    * @param[in] offset_per_direction Signed periodic offsets of the domain along
@@ -203,7 +245,7 @@ public:
     dim>::particle_floating_mesh_potentially_in_contact &
   get_particle_floating_mesh_potentially_in_contact()
   {
-    return particle_floating_mesh_potentially_in_contact;
+    return particle_solid_surface_potentially_in_contact;
   }
 
   /**
@@ -338,8 +380,19 @@ private:
     ghost_contact_pair_periodic_candidates;
   typename dem_data_structures<dim>::particle_particle_candidates
     ghost_local_contact_pair_periodic_candidates;
-  typename dem_data_structures<dim>::particle_floating_mesh_candidates
-    particle_floating_mesh_candidates;
+
+  typename dem_data_structures<
+    dim>::solid_surfaces_triangle_background_cell_candidates
+    solid_surfaces_triangle_background_cell_candidates;
+
+  // For each solid surface, its (triangle, [background cell]) pairs, one per
+  // triangle. They are found after each mapping of the solid surfaces. The
+  // broad search keeps the background cells that can hold contact candidates
+  // in solid_surfaces_triangle_background_cell_candidates.
+  typename dem_data_structures<
+    dim>::solid_surfaces_triangle_background_cell_candidates
+    solid_surfaces_triangle_background_cell_pairs;
+
   typename dem_data_structures<dim>::particle_floating_wall_candidates
     particle_floating_wall_candidates;
   typename dem_data_structures<dim>::particle_point_candidates
@@ -353,7 +406,7 @@ private:
   // with a particle
   typename dem_data_structures<
     dim>::particle_floating_mesh_potentially_in_contact
-    particle_floating_mesh_potentially_in_contact;
+    particle_solid_surface_potentially_in_contact;
   typename dem_data_structures<dim>::particle_wall_in_contact
     particle_floating_wall_in_contact;
   typename dem_data_structures<dim>::particle_wall_in_contact
