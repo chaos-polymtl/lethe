@@ -553,7 +553,7 @@ TimeHarmonicMaxwellScratchData<dim>::reinit(
         {
           this->JxW[q] = this->fe_values_trial_interior.JxW(q);
 
-          for (unsigned int d = 0; d < dim; ++d)
+          for (int d = 0; d < dim; ++d)
             {
               this->current_density_values[q][d] = {
                 this->current_density_function_values[q][d],
