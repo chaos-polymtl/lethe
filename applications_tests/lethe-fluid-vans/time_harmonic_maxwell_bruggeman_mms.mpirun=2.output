@@ -1,0 +1,53 @@
+Running on 2 MPI rank(s)...
+   Number of active cells:       8
+   Number of degrees of freedom: 108
+   Volume of triangulation:      1.000000e+00
+  DPG system for Time-Harmonic Maxwell Equations:
+   Number of skeleton degrees of freedom for Time-Harmonic Maxwell: 1200
+   Number of interior degrees of freedom for Time-Harmonic Maxwell: 768
+
+*****************************
+Steady iteration:        1/2
+*****************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 0.000000e+00
+L2 error E real: 2.424599e-01
+L2 error E imag: 1.195751e-01
+L2 error H real: 3.171318e-01
+L2 error H imag: 6.244703e-01
+Global continuity equation error: 0.000000e+00 s^-1
+Max local continuity error: 0.000000e+00 s^-1
+
+*****************************
+Steady iteration:        2/2
+*****************************
+   Number of active cells:       64
+   Number of degrees of freedom: 500
+   Volume of triangulation:      1.000000e+00
+  DPG system for Time-Harmonic Maxwell Equations:
+   Number of skeleton degrees of freedom for Time-Harmonic Maxwell: 7776
+   Number of interior degrees of freedom for Time-Harmonic Maxwell: 6144
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 0.000000e+00
+L2 error E real: 5.918136e-02
+L2 error E imag: 2.895353e-02
+L2 error H real: 8.131368e-02
+L2 error H imag: 1.621929e-01
+Global continuity equation error: 0.000000e+00 s^-1
+Max local continuity error: 0.000000e+00 s^-1
+cells  error_velocity   error_pressure  
+    8 0.000000e+00   - 0.000000e+00   - 
+   64 0.000000e+00 nan 0.000000e+00 nan 
+cells   error_E_real      error_E_imag      error_H_real      error_H_imag    
+    8 2.424599e-01    - 1.195751e-01    - 3.171318e-01    - 6.244703e-01    - 
+   64 5.918136e-02 2.03 2.895353e-02 2.05 8.131368e-02 1.96 1.621929e-01 1.94 
