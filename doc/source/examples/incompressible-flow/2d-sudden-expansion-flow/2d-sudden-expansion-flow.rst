@@ -27,7 +27,7 @@ All files mentioned below are located in the example's folder (``examples/incomp
 Description of the Case
 -----------------------
 
-A two-dimensional flow goes past a symmetric sudden expansion. The flow enters from the left inlet, where :math:`x=0` m, with a fully developed (parabolic) velocity profile of maximum velocity :math:`u_{max} = 1` m/s; the inlet slot height is :math:`h = 0.010` m. At :math:`x = L_{inlet} = 8h`, a sudden expansion with ratio 2 is placed (:math:`d = h/2`). The outlet length is given by :math:`L_{outlet} = 100h`; all dimensions are identified in the figure below.
+A two-dimensional flow goes past a symmetric sudden expansion. The flow enters from the left inlet, where :math:`x=0` m, with a fully developed (parabolic) velocity profile of maximum velocity :math:`u_{\mathrm{max}} = 1` m/s; the inlet slot height is :math:`h = 0.010` m. At :math:`x = L_{\mathrm{inlet}} = 8h`, a sudden expansion with ratio 2 is placed (:math:`d = h/2`). The outlet length is given by :math:`L_{\mathrm{outlet}} = 100h`; all dimensions are identified in the figure below.
 
 .. image:: image/expansion-geometry.svg
 
@@ -36,7 +36,7 @@ Two steady-state cases are presented here, :math:`\textrm{Re} = 70` and :math:`\
 
 .. note::
 
-  As in Durst et al. [#durst1993]_, the positions of the velocity profiles are given as :math:`x/H`, where :math:`x` is measured from the expansion and :math:`H = d = h/2` is the step height.
+  As in Durst et al. (1993) [#durst1993]_, the positions of the velocity profiles are given as :math:`x/H`, where :math:`x` is measured from the expansion and :math:`H = d = h/2` is the step height.
 
 --------------
 Parameter File
@@ -44,8 +44,8 @@ Parameter File
 
 The following subsections detail the simulation parameters for both low- and high-Reynolds number simulations, highlighting the differences and similarities between them.
 
-Simulation Control
-~~~~~~~~~~~~~~~~~~
+Simulation Control and Initial Conditions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 At :math:`\textrm{Re} = 70`, the steady-state solver can be used as follows:
 
@@ -55,7 +55,6 @@ At :math:`\textrm{Re} = 70`, the steady-state solver can be used as follows:
       set method                       = steady
       set number mesh adapt            = 9
       set output name                  = sudden-expansion-flow-output
-      set output frequency             = 1
     end
 
 For :math:`\textrm{Re} = 610`, the flow is also steady, but the symmetric solution is unstable. The steady state is reached with pseudo-time stepping (``steady_bdf``), which follows the evolution of the flow towards the stable asymmetric solution:
@@ -73,7 +72,7 @@ For :math:`\textrm{Re} = 610`, the flow is also steady, but the symmetric soluti
       set stop tolerance                 = 1e-10
     end
 
-The time step starts small, so that the asymmetry can develop, and then increases by 10% at every iteration. The simulation stops when the steady-state residual is lower than ``stop tolerance``. This tolerance must be tight, because the recirculation zones evolve very slowly. The asymmetry is triggered by a small vertical velocity in the expanded section of the channel, set as initial condition:
+The time step starts small, so that the asymmetry can develop, and then increases by 10% at every iteration. The simulation stops when the steady-state residual is lower than the ``stop tolerance``. This tolerance must be strict, because the recirculation zones evolve very slowly. The asymmetry is triggered by a small perturbation of the vertical velocity in the expanded section of the channel (i.e., :math:`x>L_{\mathrm{inlet}}`), set as initial condition:
 
 .. code-block:: text
 
@@ -87,12 +86,12 @@ The time step starts small, so that the asymmetry can develop, and then increase
 Physical Properties
 ~~~~~~~~~~~~~~~~~~~
 
-As in Durst et al. [#durst1993]_, the Reynolds number is based on the maximum inlet velocity:
+As in Durst et al. (1993) [#durst1993]_, the Reynolds number is based on the maximum inlet velocity:
 
 .. math::
-    \mathrm{Re} = \frac{u_{max} h}{\nu}
+    \mathrm{Re} = \frac{u_{\mathrm{max}} h}{\nu}
 
-where :math:`\nu` is the kinematic viscosity. Considering that :math:`u_{max} = 1` m/s, the physical properties are then defined as:
+where :math:`\nu` is the kinematic viscosity. Considering that :math:`u_{\mathrm{max}} = 1` m/s, the kinematic viscosity is :math:`\nu = 1.42857 \times 10^{-4}\ \mathrm{m}^2/\mathrm{s}` for :math:`\textrm{Re} = 70`, and for :math:`\textrm{Re} = 610`, it is :math:`\nu = 1.6393 \times 10^{-5}\ \mathrm{m}^2/\mathrm{s}`. For :math:`\textrm{Re} = 70`, the physical properties are:
 
 .. code-block:: text
 
@@ -102,8 +101,6 @@ where :math:`\nu` is the kinematic viscosity. Considering that :math:`u_{max} = 
             set kinematic viscosity = 1.42857e-4 # Re=u_max*h/nu
         end
     end
-
-The viscosity :math:`\nu = 1.42857 \times 10^{-4}` m :math:`^2`/s corresponds to :math:`\textrm{Re} = 70`. For :math:`\textrm{Re} = 610`, that should be changed to :math:`\nu = 1.6393 \times 10^{-5}` m :math:`^2`/s.
 
 Mesh
 ~~~~
@@ -131,7 +128,7 @@ For :math:`\textrm{Re} = 610`, the mesh is refined once before the simulation st
 Mesh Adaptation
 ~~~~~~~~~~~~~~~
 
-The mesh adaptation algorithm is based on the Kelly error estimator applied on the velocity variable. For :math:`\textrm{Re} = 70` the correspondent code section looks as follows:
+The mesh adaptation algorithm is based on the Kelly error estimator applied on the velocity variable. For :math:`\textrm{Re} = 70` the corresponding parameter section looks as follows:
 
 .. code-block:: text
 
@@ -166,6 +163,8 @@ For :math:`\textrm{Re} = 610`, the mesh is adapted every 50 pseudo-time iteratio
       set max number elements  = 150000
     end
 
+The maximum refinement level is lower than for :math:`\textrm{Re} = 70` because the velocity is interpolated with quadratic elements for :math:`\textrm{Re} = 610` (see below): each cell then resolves the flow as finely as several linear cells would.
+
 FEM
 ~~~
 
@@ -183,7 +182,7 @@ For :math:`\textrm{Re} = 610`, a quadratic interpolation is used for the velocit
 Boundary Conditions
 ~~~~~~~~~~~~~~~~~~~
 
-A parabolic velocity profile of maximum velocity :math:`u_{max} = 1` m/s is prescribed on the inlet (ID 0), which spans :math:`0.005 \leq y \leq 0.015` m, and boundary 1 has a "do-nothing" boundary condition -- identified as ``outlet`` in Lethe. The upper and lower walls (ID 2) have a no-slip Dirichlet boundary condition.
+A parabolic velocity profile of maximum velocity :math:`u_{\mathrm{max}} = 1` m/s is prescribed on the inlet (ID 0), which spans :math:`0.005 \leq y \leq 0.015` m, and the outlet (ID 1) has an ``outlet`` boundary condition. The upper and lower walls (ID 2) have a no-slip Dirichlet boundary condition.
 
 .. code-block:: text
 
@@ -248,7 +247,7 @@ A GMRES iterative solver with AMG preconditioner is used:
       end
     end
 
-The only parameter changed between the low- and high-Reynolds number simulations is the minimum residual, which is changed to ``1e-13`` for :math:`\textrm{Re = 610}`.
+The only parameter changed between the low- and high-Reynolds number simulations is the minimum residual, which is changed to ``1e-13`` for :math:`\textrm{Re} = 610`.
 
 -----------------------
 Running the Simulations
@@ -296,9 +295,9 @@ in which the flag ``-Re`` indicates the Reynolds number. The figures we obtain a
 .. image:: image/Reynolds70-3.png
     :width: 400
 
-The first plot at :math:`x/H = -1` shows the Poiseuille flow before the channel expansion. Lethe agrees well with Durst et al. at :math:`x/H = -1` and :math:`x/H = 14`. At :math:`x/H = 3.6` and :math:`x/H = 5`, the shapes of the profiles agree, but their maximum velocity does not: in Durst et al., it increases from :math:`x/H = 3.6` to :math:`x/H = 5`, whereas it can only decrease downstream of the expansion. Their profiles match the ones of Lethe at :math:`x/H \approx 4.8` and :math:`x/H \approx 4`, respectively, which suggests that the positions of these two profiles are inconsistent in the reference.
+The first plot at :math:`x/H = -1` shows the Poiseuille flow before the channel expansion. Lethe agrees well with Durst et al. at :math:`x/H = -1` and :math:`x/H = 14`. At :math:`x/H = 3.6` and :math:`x/H = 5`, the shapes of the profiles agree, but their maximum velocity does not: in Durst et al. (1993) [#durst1993]_, it increases from :math:`x/H = 3.6` to :math:`x/H = 5`, whereas it can only decrease downstream of the expansion. Their profiles match the ones of Lethe at :math:`x/H \approx 4.8` and :math:`x/H \approx 4`, respectively, which suggests that the positions of these two profiles are inconsistent in the reference, and possibly swapped.
 
-At :math:`x = L_{outlet}` the velocity distribution is compared with analytical data, and a great agreement is found:
+At :math:`x = L_{\mathrm{outlet}}` the velocity distribution is compared with analytical data, and a great agreement is found:
 
 .. image:: image/Reynolds70-poiseuille.png
     :align: center
@@ -307,11 +306,11 @@ At :math:`x = L_{outlet}` the velocity distribution is compared with analytical 
 :math:`\mathrm{Re}=610`
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-At :math:`\textrm{Re} = 610`, the steady-state flow is asymmetric: the jet attaches to one of the walls, and the upper and lower recirculation zones at the beginning of :math:`L_{outlet}` are uneven. A third recirculation zone appears further downstream:
+At :math:`\textrm{Re} = 610`, the steady-state flow is asymmetric: the jet attaches to one of the walls, and the upper and lower recirculation zones at the beginning of the expanded section (:math:`x = L_{\mathrm{inlet}}`) are uneven. A third recirculation zone appears further downstream:
 
 .. image:: image/streamlines-Re610.png
 
-The wall to which the jet attaches depends on the initial perturbation, so the post-processing script mirrors the profiles when this brings them closer to the results of Durst et al. [#durst1993]_. The velocity profiles at different cross-sections can be visualized using the following command:
+The wall to which the jet attaches depends on the initial perturbation, so the post-processing script mirrors the profiles when this brings them closer to the results of Durst et al. (1993) [#durst1993]_. The velocity profiles at different cross-sections can be visualized using the following command:
 
 .. code-block:: text
   :class: copy-button
@@ -335,7 +334,7 @@ The profiles at :math:`x/H = 3.5`, :math:`5`, :math:`14`, :math:`29`, :math:`44`
       - .. image:: image/Reynolds610-7.png
            :width: 300
 
-Lethe agrees well with the numerical results of Durst et al. at all the cross-sections. The largest deviation from the measurements occurs at :math:`x/H = 29`, where Durst et al. also report their largest deviation and question the two-dimensionality of the flow.
+Lethe agrees well with the numerical results of Durst et al. (1993) [#durst1993]_ at all the cross-sections. The largest deviation from the experimental measurements occurs at :math:`x/H = 29`, where Durst et al. (1993) [#durst1993]_ also report their largest deviation and question the two-dimensionality of the flow.
 
 Similarly to the low-Reynolds number case, the outlet velocity profile is compared to the analytical Poiseuille flow solution, and a great agreement is obtained:
 
