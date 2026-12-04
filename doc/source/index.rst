@@ -45,6 +45,7 @@ Contents
 
    installation/installation
    applications
+   compatibility
    structure
    first_simulation
    parameters/parameters

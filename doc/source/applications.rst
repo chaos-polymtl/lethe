@@ -25,7 +25,7 @@ Lethe has several applications that can be used depending on the problem to be s
      - * Single-phase flows
        * Heat transfer
        * Passive tracer
-     - This application solves the Navier-Stokes equations in a monolithic way and using a matrix-free approach. **This is the fastest fluid dynamics solver in Lethe. It should be used for high-order simulations. It does not fully support all multiphysics features**.
+     - This application solves the Navier-Stokes equations in a monolithic way and using a matrix-free approach. **This is the fastest fluid dynamics solver in Lethe. It should be used for high-order simulations. It does not support all multiphysics features: see the** :doc:`compatibility`.
    * - ``lethe-particles``
      - * Granular flows of spherical particles
      - This application uses the Discrete Element Method to simulate spherical particles.
@@ -56,3 +56,4 @@ Lethe has several applications that can be used depending on the problem to be s
      - * Steady-state single-phase flows
      - This application solves the Navier-Stokes equations in a monolithic way using block preconditioner. **This solver is experimental and is only adequate for steady-state simulations**.
 
+The features supported by each fluid dynamics application (auxiliary physics, time integrators, boundary conditions and numerical options) are listed in the :doc:`compatibility`.
