@@ -506,7 +506,8 @@ template <int dim>
 void
 TimeHarmonicMaxwellScratchData<dim>::reinit(
   [[maybe_unused]] const typename DoFHandler<dim>::active_cell_iterator &cell,
-  [[maybe_unused]] const typename DoFHandler<dim>::active_cell_iterator &cell_test,
+  [[maybe_unused]] const typename DoFHandler<dim>::active_cell_iterator
+                                       &cell_test,
   [[maybe_unused]] const Function<dim> &current_density_function,
   [[maybe_unused]] const Function<dim> &magnetic_current_density_function)
 {
