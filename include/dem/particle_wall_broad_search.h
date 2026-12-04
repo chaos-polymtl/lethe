@@ -175,9 +175,8 @@ find_triangle_background_cell_pairs(
  * @brief Find, for each triangle of each solid surface, the background cells
  * whose particles are contact candidates of the triangle.
  *
- * For each triangle, the background cells found by
- * find_triangle_background_cell_pairs() are kept if they hold at least one
- * particle. The fine search then makes a particle-triangle pair with each
+ * For each triangle, the background cells found are kept if they hold at least
+ * one particle. The fine search then makes a particle-triangle pair with each
  * particle of these background cells.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
@@ -208,10 +207,9 @@ particle_solid_surfaces_contact_search(
  * whose particles are contact candidates of the triangle, with adaptive sparse
  * contacts.
  *
- * For each triangle, the background cells found by
- * find_triangle_background_cell_pairs() are kept if they are mobile and hold
- * at least one particle. The fine search then makes a particle-triangle pair
- * with each particle of these background cells.
+ * For each triangle, the background cells found are kept if they are mobile
+ * and hold at least one particle. The fine search then makes a
+ * particle-triangle pair with each particle of these background cells.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.

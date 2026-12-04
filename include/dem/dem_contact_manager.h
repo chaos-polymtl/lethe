@@ -112,9 +112,7 @@ public:
    * pairs to the contact containers when particles are exchanged between
    * processors after the fine search.
    * Contact pairs are local particle-particle, ghost particle-particle,
-   * particle-wall and particle-floating wall contacts. The particle-triangle
-   * pairs of the solid surfaces are updated by
-   * execute_particle_solid_surface_fine_search() instead.
+   * particle-wall and particle-floating wall contacts.
    */
   void
   update_contacts();

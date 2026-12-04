@@ -141,8 +141,8 @@ namespace DEM
                                    periodic_adjacent_particle_pairs_value>;
 
     // [(triangle cell iterator, [background cell iterator])]
-    // One pair per triangle. The particles located in the background cells of
-    // a pair are the contact candidates of the triangle of the pair.
+    // Vector of pairs. Each pair links a triangle to the background cells to
+    // which it is mapped.
     using triangle_background_cell_candidates = std::vector<std::pair<
       typename Triangulation<dim - 1, dim>::active_cell_iterator,
       std::vector<typename Triangulation<dim>::active_cell_iterator>>>;
@@ -175,15 +175,13 @@ namespace DEM
     using cells_neighbor_list = std::vector<
       std::vector<typename Triangulation<dim>::active_cell_iterator>>;
 
-    // [[(triangle, [background cell])]]:
-    // One vector per solid surface.
-    // The inner vectors hold the pairs of triangle - locally owned background
-    // cells that are that are mapped to each other. A triangle is mapped to a
-    // background cell if the minimal distance between the triangle and the
-    // background cell is smaller than the background cell diameter.
-    using solid_surfaces_mesh_information = std::vector<std::vector<std::pair<
-      typename Triangulation<dim - 1, dim>::active_cell_iterator,
-      std::vector<typename Triangulation<dim>::active_cell_iterator>>>>;
+    // [[(triangle cell iterator, [background cell iterator])]]
+    // One vector per solid surface, holding the (triangle, [locally owned
+    // background cell]) pairs. A triangle is mapped to a background cell if
+    // the distance between the triangle and the background cell center is
+    // smaller than the background cell diameter.
+    using solid_surfaces_mesh_information =
+      std::vector<triangle_background_cell_candidates>;
 
     // [[(solid volume cell iterator, [background cell iterator])]], one vector
     // per solid volume, with one entry per solid volume cell mapped to a
