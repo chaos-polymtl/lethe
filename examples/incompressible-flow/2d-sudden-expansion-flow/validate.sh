@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 # This script automates the validation process for the 2D sudden-expansion
-# flow example in Lethe. Both the steady (Re = 70) and the transient
-# (Re = 610) cases are launched.
+# flow example in Lethe. Both the symmetric (Re = 70) and the asymmetric
+# (Re = 610) steady-state cases are launched.
 
 # Load the validation functions
 . ../../../contrib/validation/validation_functions.sh

@@ -11,13 +11,14 @@ set dimension = 2
 #---------------------------------------------------
 
 subsection simulation control
-  set method                         = bdf2
+  set method                         = steady_bdf
   set output name                    = sudden-expansion-flow-output
-  set output frequency               = 15
+  set output frequency               = 50
+  set time step                      = 0.005
   set adapt time step to respect CFL = true
-  set max cfl                        = 5
-  set time step                      = 0.001
-  set time end                       = 15
+  set max cfl                        = 1e5
+  set adaptative time step scaling   = 1.1
+  set stop tolerance                 = 1e-10
 end
 
 #---------------------------------------------------
@@ -27,7 +28,21 @@ end
 subsection physical properties
   set number of fluids = 1
   subsection fluid 0
-    set kinematic viscosity = 1.6393e-5 # Re_h=u*h/nu
+    set kinematic viscosity = 1.6393e-5 # Re=u_max*h/nu
+  end
+end
+
+#---------------------------------------------------
+# Initial condition
+#---------------------------------------------------
+
+# Small upward velocity in the expanded channel that breaks the mirror
+# symmetry, so that the asymmetric solution is reached
+
+subsection initial conditions
+  set type = nodal
+  subsection uvwp
+    set Function expression = 0; if(x>0.08, 0.05*sin(pi*y/0.02), 0); 0
   end
 end
 
@@ -36,8 +51,9 @@ end
 #---------------------------------------------------
 
 subsection mesh
-  set type      = gmsh
-  set file name = ../two-dimensional-jet.msh
+  set type               = gmsh
+  set file name          = ../two-dimensional-jet.msh
+  set initial refinement = 1
 end
 
 #---------------------------------------------------
@@ -45,16 +61,15 @@ end
 #---------------------------------------------------
 
 subsection mesh adaptation
-  set variable                   = velocity
-  set type                       = adaptive
-  set error estimator            = kelly
-  set fraction refinement        = 0.05
-  set fraction coarsening        = 0
-  set frequency                  = 5
-  set min refinement level       = 0
-  set max refinement level       = 2
-  set max number elements        = 250000
-  set mesh refinement controller = true
+  set variable             = velocity
+  set type                 = adaptive
+  set error estimator      = kelly
+  set fraction refinement  = 0.2
+  set fraction coarsening  = 0
+  set frequency            = 50
+  set min refinement level = 0
+  set max refinement level = 3
+  set max number elements  = 150000
 end
 
 #---------------------------------------------------
@@ -63,7 +78,7 @@ end
 
 subsection FEM
   set pressure degree = 1
-  set velocity degree = 1
+  set velocity degree = 2
 end
 
 #---------------------------------------------------
@@ -76,7 +91,7 @@ subsection boundary conditions
     set id   = 0
     set type = function
     subsection u
-      set Function expression = 1
+      set Function expression = 4*(y-0.005)*(0.015-y)/(0.01^2)
     end
     subsection v
       set Function expression = 0
@@ -110,7 +125,7 @@ end
 subsection non-linear solver
   subsection fluid dynamics
     set verbosity = verbose
-    set tolerance = 1e-4
+    set tolerance = 1e-11
   end
 end
 
@@ -125,7 +140,7 @@ subsection linear solver
     set max iters                   = 500
     set max krylov vectors          = 500
     set relative residual           = 1e-3
-    set minimum residual            = 1e-6
+    set minimum residual            = 1e-13
     set preconditioner              = amg
     set amg preconditioner ilu fill = 0
   end

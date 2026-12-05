@@ -14,7 +14,6 @@ subsection simulation control
   set method            = steady
   set number mesh adapt = 9
   set output name       = sudden-expansion-flow-output
-  set output frequency  = 1
 end
 
 #---------------------------------------------------
@@ -24,7 +23,7 @@ end
 subsection physical properties
   set number of fluids = 1
   subsection fluid 0
-    set kinematic viscosity = 1.42857e-4 # Re_h=u*h/nu
+    set kinematic viscosity = 1.42857e-4 # Re=u_max*h/nu
   end
 end
 
@@ -71,7 +70,7 @@ subsection boundary conditions
     set id   = 0
     set type = function
     subsection u
-      set Function expression = 1
+      set Function expression = 4*(y-0.005)*(0.015-y)/(0.01^2)
     end
     subsection v
       set Function expression = 0
