@@ -1657,15 +1657,43 @@ CFDDEMSolver<dim, PropertiesIndex>::solve()
 
   this->computing_timer.enter_subsection("Read mesh, manifolds and particles");
 
-  read_mesh_and_manifolds(
-    *this->triangulation,
-    this->cfd_dem_simulation_parameters.cfd_parameters.mesh,
-    this->cfd_dem_simulation_parameters.cfd_parameters.manifolds_parameters,
-    this->cfd_dem_simulation_parameters.cfd_parameters.restart_parameters
-        .restart ||
-      this->cfd_dem_simulation_parameters.void_fraction->read_dem,
-    this->cfd_dem_simulation_parameters.cfd_parameters.boundary_conditions
-      .periodic_boundaries);
+  if (this->cfd_dem_simulation_parameters.cfd_parameters.mortar_parameters
+        .enable)
+    {
+      AssertThrow(
+        this->cfd_dem_simulation_parameters.cfd_dem.vans_model ==
+          Parameters::VANSModel::modelA,
+        ExcMessage(
+          "To use the mortar method in a VANS simulation, model A needs to be selected."));
+
+      // Mortar load balancing
+      this->connect_mortar_weight_signals();
+
+      read_mesh_and_manifolds_for_stator_and_rotor(
+        *this->triangulation,
+        this->cfd_dem_simulation_parameters.cfd_parameters.mesh,
+        this->cfd_dem_simulation_parameters.cfd_parameters.manifolds_parameters,
+        this->cfd_dem_simulation_parameters.cfd_parameters.restart_parameters
+            .restart ||
+          this->cfd_dem_simulation_parameters.void_fraction->read_dem,
+        this->cfd_dem_simulation_parameters.cfd_parameters.boundary_conditions
+          .periodic_boundaries,
+        this->cfd_dem_simulation_parameters.cfd_parameters.mortar_parameters);
+      // Create and initialize mapping cache
+      this->mapping_cache =
+        std::make_shared<MappingQCache<dim>>(this->velocity_fem_degree);
+      this->rotate_rotor_mapping(true);
+    }
+  else
+    read_mesh_and_manifolds(
+      *this->triangulation,
+      this->cfd_dem_simulation_parameters.cfd_parameters.mesh,
+      this->cfd_dem_simulation_parameters.cfd_parameters.manifolds_parameters,
+      this->cfd_dem_simulation_parameters.cfd_parameters.restart_parameters
+          .restart ||
+        this->cfd_dem_simulation_parameters.void_fraction->read_dem,
+      this->cfd_dem_simulation_parameters.cfd_parameters.boundary_conditions
+        .periodic_boundaries);
 
   dem_setup_parameters();
 
@@ -1745,6 +1773,7 @@ CFDDEMSolver<dim, PropertiesIndex>::solve()
       insert_particles();
 
       this->dynamic_flow_control();
+      this->update_mortar_configuration();
 
       if (!this->simulation_control->is_at_start())
         {

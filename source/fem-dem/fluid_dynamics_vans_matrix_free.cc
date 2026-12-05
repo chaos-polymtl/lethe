@@ -645,8 +645,6 @@ template <int dim, typename PropertiesIndex>
 void
 FluidDynamicsVANSMatrixFree<dim, PropertiesIndex>::setup_dofs()
 {
-  FluidDynamicsMatrixFree<dim>::setup_dofs();
-
   // The LSMG preconditioner requires the auxiliary fields to be available on
   // every triangulation level. We propagate the request to the projector so
   // that distribute_mg_dofs() is called on every auxiliary DoFHandler.
@@ -658,6 +656,8 @@ FluidDynamicsVANSMatrixFree<dim, PropertiesIndex>::setup_dofs()
   particle_projector.setup_dofs();
   particle_projector.setup_constraints(
     this->cfd_dem_simulation_parameters.cfd_parameters.boundary_conditions);
+
+  FluidDynamicsMatrixFree<dim>::setup_dofs();
 
   // Initialize the time derivative of the void fraction.
   this->time_derivative_void_fraction.reinit(

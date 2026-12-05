@@ -97,11 +97,21 @@ template <int dim, typename PropertiesIndex>
 void
 FluidDynamicsVANS<dim, PropertiesIndex>::setup_dofs()
 {
-  FluidDynamicsMatrixBased<dim>::setup_dofs();
-
   particle_projector.setup_dofs();
   particle_projector.setup_constraints(
     this->cfd_dem_simulation_parameters.cfd_parameters.boundary_conditions);
+
+  FluidDynamicsMatrixBased<dim>::setup_dofs();
+
+  // If mortar is enabled, pass the rotated mapping to the particle handler and
+  // to the particle projector for void fraction calculation
+  if (this->simulation_parameters.mortar_parameters.enable)
+    {
+      particle_handler.initialize(*this->triangulation,
+                                  *this->mapping_cache,
+                                  PropertiesIndex::n_properties);
+      particle_projector.set_mapping(this->mapping_cache);
+    }
 
   // Provide the void fraction dof_handler and present solution to the
   // multiphysics interface
@@ -480,7 +490,7 @@ FluidDynamicsVANS<dim, PropertiesIndex>::assemble_system_matrix()
     this->simulation_parameters.physical_properties_manager,
     *this->fe,
     *this->cell_quadrature,
-    *this->mapping,
+    *this->get_mapping(),
     *this->face_quadrature);
 
   if (this->simulation_parameters.multiphysics.CLS)
@@ -490,7 +500,7 @@ FluidDynamicsVANS<dim, PropertiesIndex>::assemble_system_matrix()
       scratch_data.enable_cls(
         dof_handler_cls.get_fe(),
         *this->cell_quadrature,
-        *this->mapping,
+        *this->get_mapping(),
         this->simulation_parameters.multiphysics.cls_parameters.phase_filter);
 
       if (this->simulation_parameters.multiphysics.cls_parameters
@@ -505,21 +515,24 @@ FluidDynamicsVANS<dim, PropertiesIndex>::assemble_system_matrix()
           scratch_data.enable_projected_phase_indicator_gradient(
             projected_phase_indicator_gradient_dof_handler.get_fe(),
             *this->cell_quadrature,
-            *this->mapping);
+            *this->get_mapping());
           scratch_data.enable_curvature(curvature_dof_handler.get_fe(),
                                         *this->cell_quadrature,
-                                        *this->mapping);
+                                        *this->get_mapping());
         }
     }
 
+  if (this->simulation_parameters.mortar_parameters.enable)
+    scratch_data.enable_mortar();
+
   scratch_data.enable_void_fraction(*particle_projector.fe,
                                     *this->cell_quadrature,
-                                    *this->mapping);
+                                    *this->get_mapping());
   if (this->cfd_dem_simulation_parameters.cfd_dem.project_particle_forces)
     {
       scratch_data.enable_particle_field_projection(
         *this->cell_quadrature,
-        *this->mapping,
+        *this->get_mapping(),
         *particle_projector.fluid_drag_on_particles.fe,
         *particle_projector.fluid_force_on_particles_two_way_coupling.fe,
         *particle_projector.particle_velocity.fe,
@@ -538,6 +551,16 @@ FluidDynamicsVANS<dim, PropertiesIndex>::assemble_system_matrix()
     scratch_data,
     StabilizedMethodsTensorCopyData<dim>(this->fe->n_dofs_per_cell(),
                                          this->cell_quadrature->size()));
+
+  // Add mortar entries
+  if (this->simulation_parameters.mortar_parameters.enable)
+    {
+      this->computing_timer.enter_subsection("Assemble matrix (mortar)");
+      this->mortar_coupling_operator->add_system_matrix_entries(
+        this->system_matrix);
+      this->computing_timer.leave_subsection("Assemble matrix (mortar)");
+    }
+
   this->system_matrix.compress(VectorOperation::add);
 }
 
@@ -576,6 +599,10 @@ FluidDynamicsVANS<dim, PropertiesIndex>::assemble_local_system_matrix(
         this->multiphysics->get_filtered_solution(PhysicsID::CLS),
         this->multiphysics->get_previous_solutions(PhysicsID::CLS));
     }
+
+  if (this->simulation_parameters.mortar_parameters.enable)
+    scratch_data.reinit_mortar(cell,
+                               this->simulation_parameters.mortar_parameters);
 
   typename DoFHandler<dim>::active_cell_iterator void_fraction_cell(
     &(*(this->triangulation)),
@@ -697,7 +724,7 @@ FluidDynamicsVANS<dim, PropertiesIndex>::assemble_system_rhs()
     this->simulation_parameters.physical_properties_manager,
     *this->fe,
     *this->cell_quadrature,
-    *this->mapping,
+    *this->get_mapping(),
     *this->face_quadrature);
   this->computing_timer.leave_subsection("Assemble RHS");
 
@@ -705,7 +732,7 @@ FluidDynamicsVANS<dim, PropertiesIndex>::assemble_system_rhs()
     {
       scratch_data.enable_particle_field_projection(
         *this->cell_quadrature,
-        *this->mapping,
+        *this->get_mapping(),
         *particle_projector.fluid_drag_on_particles.fe,
         *particle_projector.fluid_force_on_particles_two_way_coupling.fe,
         *particle_projector.particle_velocity.fe,
@@ -727,14 +754,14 @@ FluidDynamicsVANS<dim, PropertiesIndex>::assemble_system_rhs()
               this->simulation_parameters.physical_properties_manager,
               *this->fe,
               *this->cell_quadrature,
-              *this->mapping,
+              *this->get_mapping(),
               *this->face_quadrature));
         }
     }
 
   TimerOutput::Scope t(this->computing_timer, "Assemble RHS");
-  this->system_rhs = 0;
 
+  this->system_rhs = 0;
   setup_assemblers();
 
   if (this->simulation_parameters.multiphysics.CLS)
@@ -744,15 +771,18 @@ FluidDynamicsVANS<dim, PropertiesIndex>::assemble_system_rhs()
       scratch_data.enable_cls(
         dof_handler_cls.get_fe(),
         *this->cell_quadrature,
-        *this->mapping,
+        *this->get_mapping(),
         this->simulation_parameters.multiphysics.cls_parameters.phase_filter);
     }
   scratch_data.enable_void_fraction(*particle_projector.fe,
                                     *this->cell_quadrature,
-                                    *this->mapping);
+                                    *this->get_mapping());
   scratch_data.enable_particle_fluid_interactions(
     particle_handler.n_global_max_particles_per_cell(),
     this->cfd_dem_simulation_parameters.cfd_dem.interpolated_void_fraction);
+
+  if (this->simulation_parameters.mortar_parameters.enable)
+    scratch_data.enable_mortar();
 
   WorkStream::run(
     this->dof_handler->begin_active(),
@@ -763,6 +793,21 @@ FluidDynamicsVANS<dim, PropertiesIndex>::assemble_system_rhs()
     scratch_data,
     StabilizedMethodsTensorCopyData<dim>(this->fe->n_dofs_per_cell(),
                                          this->cell_quadrature->size()));
+
+  // Add mortar entries
+  if (this->simulation_parameters.mortar_parameters.enable)
+    {
+      this->computing_timer.enter_subsection("Assemble RHS (mortar)");
+      // Change sign of RHS to be compatible with mortar coupling terms
+      this->system_rhs.compress(VectorOperation::add);
+      this->system_rhs *= -1.0;
+      this->mortar_coupling_operator->vmult_add(this->system_rhs,
+                                                this->evaluation_point);
+      // Return RHS to original sign
+      this->system_rhs *= -1.0;
+
+      this->computing_timer.leave_subsection("Assemble RHS (mortar)");
+    }
 
   this->system_rhs.compress(VectorOperation::add);
 
@@ -816,6 +861,10 @@ FluidDynamicsVANS<dim, PropertiesIndex>::assemble_local_system_rhs(
     void_fraction_cell,
     *this->particle_projector.void_fraction_locally_relevant,
     *this->particle_projector.previous_void_fraction);
+
+  if (this->simulation_parameters.mortar_parameters.enable)
+    scratch_data.reinit_mortar(cell,
+                               this->simulation_parameters.mortar_parameters);
 
   scratch_data.calculate_physical_properties();
 
@@ -914,6 +963,20 @@ FluidDynamicsVANS<dim, PropertiesIndex>::copy_local_rhs_to_global_rhs(
   constraints_used.distribute_local_to_global(copy_data.local_rhs,
                                               copy_data.local_dof_indices,
                                               this->system_rhs);
+}
+
+template <int dim, typename PropertiesIndex>
+void
+FluidDynamicsVANS<dim, PropertiesIndex>::create_mortar_coupling_evaluator()
+{
+  this->mortar_coupling_evaluator =
+    std::make_shared<VANSCouplingEvaluationSIPG<dim, double>>(
+      *this->get_mapping(),
+      *this->dof_handler,
+      *this->particle_projector.dof_handler,
+      *this->particle_projector.void_fraction_locally_relevant,
+      this->simulation_parameters.physical_properties_manager
+        .get_kinematic_viscosity_scale());
 }
 
 template <int dim, typename PropertiesIndex>
@@ -1075,7 +1138,7 @@ FluidDynamicsVANS<dim, PropertiesIndex>::monitor_mass_conservation()
 {
   QGauss<dim> quadrature_formula(this->number_quadrature_points);
 
-  FEValues<dim> fe_values(*this->mapping,
+  FEValues<dim> fe_values(*this->get_mapping(),
                           *this->fe,
                           quadrature_formula,
                           update_values | update_quadrature_points |
@@ -1246,15 +1309,43 @@ template <int dim, typename PropertiesIndex>
 void
 FluidDynamicsVANS<dim, PropertiesIndex>::solve()
 {
-  read_mesh_and_manifolds(
-    *this->triangulation,
-    this->cfd_dem_simulation_parameters.cfd_parameters.mesh,
-    this->cfd_dem_simulation_parameters.cfd_parameters.manifolds_parameters,
-    this->cfd_dem_simulation_parameters.cfd_parameters.restart_parameters
-        .restart ||
-      this->cfd_dem_simulation_parameters.void_fraction->read_dem,
-    this->cfd_dem_simulation_parameters.cfd_parameters.boundary_conditions
-      .periodic_boundaries);
+  if (this->cfd_dem_simulation_parameters.cfd_parameters.mortar_parameters
+        .enable)
+    {
+      AssertThrow(
+        this->cfd_dem_simulation_parameters.cfd_dem.vans_model ==
+          Parameters::VANSModel::modelA,
+        ExcMessage(
+          "To use the mortar method in a VANS simulation, model A needs to be selected."));
+
+      // Mortar load balancing
+      this->connect_mortar_weight_signals();
+
+      read_mesh_and_manifolds_for_stator_and_rotor(
+        *this->triangulation,
+        this->cfd_dem_simulation_parameters.cfd_parameters.mesh,
+        this->cfd_dem_simulation_parameters.cfd_parameters.manifolds_parameters,
+        this->cfd_dem_simulation_parameters.cfd_parameters.restart_parameters
+            .restart ||
+          this->cfd_dem_simulation_parameters.void_fraction->read_dem,
+        this->cfd_dem_simulation_parameters.cfd_parameters.boundary_conditions
+          .periodic_boundaries,
+        this->cfd_dem_simulation_parameters.cfd_parameters.mortar_parameters);
+
+      this->mapping_cache =
+        std::make_shared<MappingQCache<dim>>(this->velocity_fem_degree);
+      this->rotate_rotor_mapping(true);
+    }
+  else
+    read_mesh_and_manifolds(
+      *this->triangulation,
+      this->cfd_dem_simulation_parameters.cfd_parameters.mesh,
+      this->cfd_dem_simulation_parameters.cfd_parameters.manifolds_parameters,
+      this->cfd_dem_simulation_parameters.cfd_parameters.restart_parameters
+          .restart ||
+        this->cfd_dem_simulation_parameters.void_fraction->read_dem,
+      this->cfd_dem_simulation_parameters.cfd_parameters.boundary_conditions
+        .periodic_boundaries);
 
   if (this->cfd_dem_simulation_parameters.void_fraction->read_dem == true &&
       this->cfd_dem_simulation_parameters.cfd_parameters.restart_parameters
@@ -1284,21 +1375,22 @@ FluidDynamicsVANS<dim, PropertiesIndex>::solve()
       this->multiphysics->update_boundary_conditions();
 
       this->dynamic_flow_control();
+      this->update_mortar_configuration();
 
       if (this->simulation_control->is_at_start())
         {
           vertices_cell_mapping();
           particle_projector.initialize_void_fraction(
             this->simulation_control->get_current_time());
-          this->iterate();
         }
       else
         {
           NavierStokesBase<dim, GlobalVectorType, IndexSet>::refine_mesh();
           vertices_cell_mapping();
           calculate_void_fraction(this->simulation_control->get_current_time());
-          this->iterate();
         }
+
+      this->iterate();
 
       this->postprocess(false);
       monitor_mass_conservation();
