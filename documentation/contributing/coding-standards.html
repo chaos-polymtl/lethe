@@ -624,6 +624,19 @@
 <li><p>Avoid cycles of <code class="docutils literal notranslate"><span class="pre">std::shared_ptr</span></code> (two objects that own each other): neither of them is ever destroyed.</p></li>
 </ul>
 </section>
+<section id="doxygen-documentation">
+<h2>Doxygen Documentation<a class="headerlink" href="#doxygen-documentation" title="Link to this heading">#</a></h2>
+<p>Write the equations and math symbols of the Doxygen documentation in LaTeX: <code class="docutils literal notranslate"><span class="pre">\f$</span> <span class="pre">...</span> <span class="pre">\f$</span></code> for an inline formula and <code class="docutils literal notranslate"><span class="pre">\f[</span> <span class="pre">...</span> <span class="pre">\f]</span></code> for a displayed equation. Units, such as <code class="docutils literal notranslate"><span class="pre">m^3/s</span></code>, and the comments inside functions stay in plain text.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
+<span class="cm"> * @brief Moments of the log-normal distribution of the nuclei sizes,</span>
+<span class="cm"> * \f[</span>
+<span class="cm"> * E[\xi^k] = \exp\left(k \mu + \frac{k^2 s^2}{2}\right),</span>
+<span class="cm"> * \f]</span>
+<span class="cm"> * with \f$\mu\f$ and \f$s^2\f$ the mean and variance of \f$\ln \xi\f$.</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+</section>
 </section>
 
         </article>
@@ -687,6 +700,7 @@
 <li><a class="reference internal" href="#defensive-programming">Defensive Programming</a></li>
 <li><a class="reference internal" href="#assert-or-assertthrow"><code class="docutils literal notranslate"><span class="pre">Assert</span></code> or <code class="docutils literal notranslate"><span class="pre">AssertThrow</span></code></a></li>
 <li><a class="reference internal" href="#smart-pointers">Smart Pointers</a></li>
+<li><a class="reference internal" href="#doxygen-documentation">Doxygen Documentation</a></li>
 </ul>
 </li>
 </ul>

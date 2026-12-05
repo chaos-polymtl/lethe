@@ -158,3 +158,18 @@ Memory in Lethe is managed with smart pointers, so that every object has a clear
 
 * Only pass a smart pointer to a function that shares the ownership of the object, such as a constructor that stores it. Lethe passes them as ``const std::shared_ptr<T> &``. A function that only uses the object takes it by reference (``const T &``).
 * Avoid cycles of ``std::shared_ptr`` (two objects that own each other): neither of them is ever destroyed.
+
+Doxygen Documentation
+---------------------
+
+Write the equations and math symbols of the Doxygen documentation in LaTeX: ``\f$ ... \f$`` for an inline formula and ``\f[ ... \f]`` for a displayed equation. Units, such as ``m^3/s``, and the comments inside functions stay in plain text.
+
+.. code-block:: cpp
+
+  /**
+   * @brief Moments of the log-normal distribution of the nuclei sizes,
+   * \f[
+   * E[\xi^k] = \exp\left(k \mu + \frac{k^2 s^2}{2}\right),
+   * \f]
+   * with \f$\mu\f$ and \f$s^2\f$ the mean and variance of \f$\ln \xi\f$.
+   */

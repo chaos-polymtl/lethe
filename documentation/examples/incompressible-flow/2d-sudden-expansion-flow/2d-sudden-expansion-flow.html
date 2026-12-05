@@ -466,8 +466,8 @@
 <section id="features">
 <h2>Features<a class="headerlink" href="#features" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Solver: <code class="docutils literal notranslate"><span class="pre">lethe-fluid</span></code> (with Q1-Q1)</p></li>
-<li><p>Steady-state and transient solutions</p></li>
+<li><p>Solver: <code class="docutils literal notranslate"><span class="pre">lethe-fluid</span></code> (with Q1-Q1 and Q2-Q1)</p></li>
+<li><p>Steady-state solutions, including pseudo-time stepping (<code class="docutils literal notranslate"><span class="pre">steady_bdf</span></code>)</p></li>
 <li><p>Comparison with experimental and numerical results</p></li>
 </ul>
 </section>
@@ -476,74 +476,86 @@
 <p>All files mentioned below are located in the example’s folder (<code class="docutils literal notranslate"><span class="pre">examples/incompressible-flow/2d-sudden-expansion-flow</span></code>).</p>
 <ul class="simple">
 <li><p>Geometry file: <code class="docutils literal notranslate"><span class="pre">two-dimensional-jet.geo</span></code></p></li>
-<li><p>Parameter file for steady-state case: <code class="docutils literal notranslate"><span class="pre">Reynolds70-jet.prm</span></code></p></li>
-<li><p>Parameter file for transient case: <code class="docutils literal notranslate"><span class="pre">Reynolds610-jet.prm</span></code></p></li>
+<li><p>Parameter file for the symmetric case: <code class="docutils literal notranslate"><span class="pre">Reynolds70-jet.prm</span></code></p></li>
+<li><p>Parameter file for the asymmetric case: <code class="docutils literal notranslate"><span class="pre">Reynolds610-jet.prm</span></code></p></li>
 <li><p>Postprocessing Python script for computing velocity distribution: <code class="docutils literal notranslate"><span class="pre">velocity_profiles.py</span></code></p></li>
+<li><p>Postprocessing Python script for plotting the streamlines: <code class="docutils literal notranslate"><span class="pre">streamlines.py</span></code></p></li>
 <li><p>Reference data for velocity profile comparison: <code class="docutils literal notranslate"><span class="pre">.txt</span></code> files in <code class="docutils literal notranslate"><span class="pre">Reference-Data</span></code> folders</p></li>
 </ul>
 </section>
 <section id="description-of-the-case">
 <h2>Description of the Case<a class="headerlink" href="#description-of-the-case" title="Link to this heading">#</a></h2>
-<p>A two-dimensional flow goes past a symmetric sudden expansion. The flow enters from the left inlet, where <span class="math notranslate nohighlight">\(x=0\)</span> m, at a velocity <span class="math notranslate nohighlight">\(\mathbf{u} = [1, 0, 0]\)</span> m/s; the inlet slot height is <span class="math notranslate nohighlight">\(h = 0.010\)</span> m. At <span class="math notranslate nohighlight">\(x = L_{inlet} = 8h\)</span> the flow is fully developed, and a sudden expansion with ratio 2 is placed (<span class="math notranslate nohighlight">\(d = h/2\)</span>). The outlet length is given by <span class="math notranslate nohighlight">\(L_{outlet} = 100h\)</span>; all dimensions are identified in the figure below.</p>
-<img alt="../../../_images/expansion-geometry.png" src="../../../_images/expansion-geometry.png" />
-<p>The sudden-expansion flow is a common fluid dynamics problem in which a fluid jet discharge can be either confined by boundaries or not (free jet). Here a symmetric boundary setup is simulated; at low Reynolds number, the steady-state flow remains symmetric. As the Reynolds number increases, however, the flow symmetry is lost and asymmetric recirculation zones appear.
-Both steady-state (<span class="math notranslate nohighlight">\(\textrm{Re} =70\)</span>) and transient (<span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>) cases are presented here, in which we observe the symmetric and asymmetric behaviors, respectively.</p>
+<p>A two-dimensional flow goes past a symmetric sudden expansion. The flow enters from the left inlet, where <span class="math notranslate nohighlight">\(x=0\)</span> m, with a fully developed (parabolic) velocity profile of maximum velocity <span class="math notranslate nohighlight">\(u_{\mathrm{max}} = 1\)</span> m/s; the inlet slot height is <span class="math notranslate nohighlight">\(h = 0.010\)</span> m. At <span class="math notranslate nohighlight">\(x = L_{\mathrm{inlet}} = 8h\)</span>, a sudden expansion with ratio 2 is placed (<span class="math notranslate nohighlight">\(d = h/2\)</span>). The outlet length is given by <span class="math notranslate nohighlight">\(L_{\mathrm{outlet}} = 100h\)</span>; all dimensions are identified in the figure below.</p>
+<img alt="../../../_images/expansion-geometry.svg" src="../../../_images/expansion-geometry.svg" /><p>The sudden-expansion flow is a common fluid dynamics problem in which a fluid jet discharge can be either confined by boundaries or not (free jet). Here a symmetric boundary setup is simulated; at low Reynolds number, the steady-state flow remains symmetric. As the Reynolds number increases, however, the flow symmetry is lost and asymmetric recirculation zones appear.
+Two steady-state cases are presented here, <span class="math notranslate nohighlight">\(\textrm{Re} = 70\)</span> and <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>, in which we observe the symmetric and asymmetric behaviors, respectively.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As in Durst et al. (1993) <a class="footnote-reference brackets" href="#durst1993" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, the positions of the velocity profiles are given as <span class="math notranslate nohighlight">\(x/H\)</span>, where <span class="math notranslate nohighlight">\(x\)</span> is measured from the expansion and <span class="math notranslate nohighlight">\(H = d = h/2\)</span> is the step height.</p>
+</div>
 </section>
 <section id="parameter-file">
 <h2>Parameter File<a class="headerlink" href="#parameter-file" title="Link to this heading">#</a></h2>
 <p>The following subsections detail the simulation parameters for both low- and high-Reynolds number simulations, highlighting the differences and similarities between them.</p>
-<section id="simulation-control">
-<h3>Simulation Control<a class="headerlink" href="#simulation-control" title="Link to this heading">#</a></h3>
+<section id="simulation-control-and-initial-conditions">
+<h3>Simulation Control and Initial Conditions<a class="headerlink" href="#simulation-control-and-initial-conditions" title="Link to this heading">#</a></h3>
 <p>At <span class="math notranslate nohighlight">\(\textrm{Re} = 70\)</span>, the steady-state solver can be used as follows:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>subsection simulation control
   set method                       = steady
   set number mesh adapt            = 9
   set output name                  = sudden-expansion-flow-output
-  set output frequency             = 1
 end
 </pre></div>
 </div>
-<p>For <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>, a transient second-order backward differentiation scheme is used:</p>
+<p>For <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>, the flow is also steady, but the symmetric solution is unstable. The steady state is reached with pseudo-time stepping (<code class="docutils literal notranslate"><span class="pre">steady_bdf</span></code>), which follows the evolution of the flow towards the stable asymmetric solution:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>subsection simulation control
-  set method                         = bdf2
+  set method                         = steady_bdf
   set output name                    = sudden-expansion-flow-output
-  set output frequency               = 15
+  set output frequency               = 50
+  set time step                      = 0.005
   set adapt time step to respect CFL = true
-  set max cfl                        = 5
-  set time step                      = 0.001
-  set time end                       = 15
+  set max cfl                        = 1e5
+  set adaptative time step scaling   = 1.1
+  set stop tolerance                 = 1e-10
 end
 </pre></div>
 </div>
-<p>in which <code class="docutils literal notranslate"><span class="pre">adapt</span> <span class="pre">time</span> <span class="pre">step</span> <span class="pre">to</span> <span class="pre">respect</span> <span class="pre">CFL</span></code>, <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">cfl</span></code>, and <code class="docutils literal notranslate"><span class="pre">time</span> <span class="pre">step</span></code> parameters are defined so that the time step is small enough to capture the flow behaviour without large damping oscillations. The final simulation time is taken as <span class="math notranslate nohighlight">\(t_{end} = 15\)</span> s so that results can be compared to the reference case in <a class="footnote-reference brackets" href="#durst1993" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+<p>The time step starts small, so that the asymmetry can develop, and then increases by 10% at every iteration. The simulation stops when the steady-state residual is lower than the <code class="docutils literal notranslate"><span class="pre">stop</span> <span class="pre">tolerance</span></code>. This tolerance must be strict, because the recirculation zones evolve very slowly. The asymmetry is triggered by a small perturbation of the vertical velocity in the expanded section of the channel (i.e., <span class="math notranslate nohighlight">\(x&gt;L_{\mathrm{inlet}}\)</span>), set as initial condition:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>subsection initial conditions
+  set type = nodal
+  subsection uvwp
+    set Function expression = 0; if(x&gt;0.08, 0.05*sin(pi*y/0.02), 0); 0
+  end
+end
+</pre></div>
+</div>
 </section>
 <section id="physical-properties">
 <h3>Physical Properties<a class="headerlink" href="#physical-properties" title="Link to this heading">#</a></h3>
-<p>The definition of the Reynolds number in this problem is given by</p>
+<p>As in Durst et al. (1993) <a class="footnote-reference brackets" href="#durst1993" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, the Reynolds number is based on the maximum inlet velocity:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
-\[\mathrm{Re} = \frac{u h}{\nu}\]</div>
+\[\mathrm{Re} = \frac{u_{\mathrm{max}} h}{\nu}\]</div>
 </div>
-<p>where <span class="math notranslate nohighlight">\(\nu\)</span> is the kinematic viscosity. Considering that the stream velocity is <span class="math notranslate nohighlight">\(u = 1\)</span> m/s, the physical properties are then defined as:</p>
+<p>where <span class="math notranslate nohighlight">\(\nu\)</span> is the kinematic viscosity. Considering that <span class="math notranslate nohighlight">\(u_{\mathrm{max}} = 1\)</span> m/s, the kinematic viscosity is <span class="math notranslate nohighlight">\(\nu = 1.42857 \times 10^{-4}\ \mathrm{m}^2/\mathrm{s}\)</span> for <span class="math notranslate nohighlight">\(\textrm{Re} = 70\)</span>, and for <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>, it is <span class="math notranslate nohighlight">\(\nu = 1.6393 \times 10^{-5}\ \mathrm{m}^2/\mathrm{s}\)</span>. For <span class="math notranslate nohighlight">\(\textrm{Re} = 70\)</span>, the physical properties are:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>subsection physical properties
     set number of fluids = 1
     subsection fluid 0
-        set kinematic viscosity = 1.42857e-4 # Re_h=u*h/nu
+        set kinematic viscosity = 1.42857e-4 # Re=u_max*h/nu
     end
 end
 </pre></div>
 </div>
-<p>The viscosity <span class="math notranslate nohighlight">\(\nu = 1.42857 \times 10^{-4}\)</span> m <span class="math notranslate nohighlight">\(^2\)</span>/s corresponds to <span class="math notranslate nohighlight">\(\textrm{Re} = 70\)</span>. For <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>, that should be changed to <span class="math notranslate nohighlight">\(\nu = 1.6393 \times 10^{-5}\)</span> m <span class="math notranslate nohighlight">\(^2\)</span>/s.</p>
 </section>
 <section id="mesh">
 <h3>Mesh<a class="headerlink" href="#mesh" title="Link to this heading">#</a></h3>
-<p>The mesh is composed of bilinear quadrilateral elements, and the problem geometry was taken from Durst et. al. (1993) <a class="footnote-reference brackets" href="#durst1993" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. The inlet dimension was chosen to be large enough for the flow to fully develop before the channel expansion.</p>
+<p>The mesh is composed of bilinear quadrilateral elements, and the problem geometry was taken from Durst et. al. (1993) <a class="footnote-reference brackets" href="#durst1993" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. Since a fully developed profile is imposed at the inlet, the inlet channel only needs to be long enough for this profile not to be affected by the expansion.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>subsection mesh
   set type      = gmsh
   set file name = ../two-dimensional-jet.msh
 end
 </pre></div>
 </div>
+<p>For <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>, the mesh is refined once before the simulation starts (<code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">initial</span> <span class="pre">refinement</span> <span class="pre">=</span> <span class="pre">1</span></code>).</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The mesh can be generated from the folder of the example using the following line:</p>
@@ -554,7 +566,7 @@ end
 </section>
 <section id="mesh-adaptation">
 <h3>Mesh Adaptation<a class="headerlink" href="#mesh-adaptation" title="Link to this heading">#</a></h3>
-<p>The mesh adaptation algorithm is based on the Kelly error estimator applied on the velocity variable. For <span class="math notranslate nohighlight">\(\textrm{Re} = 70\)</span> the correspondent code section looks as follows:</p>
+<p>The mesh adaptation algorithm is based on the Kelly error estimator applied on the velocity variable. For <span class="math notranslate nohighlight">\(\textrm{Re} = 70\)</span> the corresponding parameter section looks as follows:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>subsection mesh adaptation
   set variable             = velocity
   set type                 = adaptive
@@ -569,44 +581,43 @@ end
 </div>
 <p>In this case, the algorithm thoroughly discretizes the mesh around the expansion section, where the recirculation zones appear:</p>
 <img alt="../../../_images/mesh-adaptation-Re70.png" src="../../../_images/mesh-adaptation-Re70.png" />
-<p>For <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>, mesh adaptation was limited by the maximum refinement level, the fraction refinement, and the number of cells, so that the mesh discretization did not become too computationally expensive at the final simulation time.</p>
-<p>Also, it is useful not to have a very refined mesh at the beginning of the simulation (when the flow is still being developed at the inlet channel) and rather allow the algorithm to allocate more cells as the flow becomes turbulent at the outlet section.
-The <code class="docutils literal notranslate"><span class="pre">mesh</span> <span class="pre">refinement</span> <span class="pre">controller</span></code> feature aims to maintain the total number of elements constant by changing coarsening and refinement ratios.</p>
+<p>For <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>, the mesh is adapted every 50 pseudo-time iterations, and the number of cells is limited by <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">number</span> <span class="pre">elements</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>subsection mesh adaptation
-  set variable                    = velocity
-  set type                        = adaptive
-  set error estimator             = kelly
-  set fraction refinement         = 0.05
-  set fraction coarsening         = 0
-  set frequency                   = 5
-  set min refinement level        = 0
-  set max refinement level        = 2
-  set max number elements         = 250000
-  set mesh refinement controller  = true
+  set variable             = velocity
+  set type                 = adaptive
+  set error estimator      = kelly
+  set fraction refinement  = 0.2
+  set fraction coarsening  = 0
+  set frequency            = 50
+  set min refinement level = 0
+  set max refinement level = 3
+  set max number elements  = 150000
 end
 </pre></div>
 </div>
+<p>The maximum refinement level is lower than for <span class="math notranslate nohighlight">\(\textrm{Re} = 70\)</span> because the velocity is interpolated with quadratic elements for <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span> (see below): each cell then resolves the flow as finely as several linear cells would.</p>
 </section>
 <section id="fem">
 <h3>FEM<a class="headerlink" href="#fem" title="Link to this heading">#</a></h3>
-<p>A linear interpolation is chosen for the velocity and pressure fields for both <span class="math notranslate nohighlight">\(\textrm{Re}\)</span> values:</p>
+<p>A linear interpolation is chosen for the velocity and pressure fields for <span class="math notranslate nohighlight">\(\textrm{Re} = 70\)</span>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>subsection FEM
   set pressure degree = 1
   set velocity degree = 1
 end
 </pre></div>
 </div>
+<p>For <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>, a quadratic interpolation is used for the velocity (<code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">velocity</span> <span class="pre">degree</span> <span class="pre">=</span> <span class="pre">2</span></code>) to resolve the thin shear layers of the jet.</p>
 </section>
 <section id="boundary-conditions">
 <h3>Boundary Conditions<a class="headerlink" href="#boundary-conditions" title="Link to this heading">#</a></h3>
-<p>The inlet velocity is prescribed on boundary 0 as <span class="math notranslate nohighlight">\(u = [1, 0, 0]\)</span>, and boundary 1 has a “do-nothing” boundary condition – identified as <code class="docutils literal notranslate"><span class="pre">outlet</span></code> in Lethe. The upper and lower walls (ID 2) have a no-slip Dirichlet boundary condition.</p>
+<p>A parabolic velocity profile of maximum velocity <span class="math notranslate nohighlight">\(u_{\mathrm{max}} = 1\)</span> m/s is prescribed on the inlet (ID 0), which spans <span class="math notranslate nohighlight">\(0.005 \leq y \leq 0.015\)</span> m, and the outlet (ID 1) has an <code class="docutils literal notranslate"><span class="pre">outlet</span></code> boundary condition. The upper and lower walls (ID 2) have a no-slip Dirichlet boundary condition.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>subsection boundary conditions
   set number = 3
   subsection bc 0
     set id   = 0
     set type = function
     subsection u
-      set Function expression = 1
+      set Function expression = 4*(y-0.005)*(0.015-y)/(0.01^2)
     end
     subsection v
       set Function expression = 0
@@ -638,7 +649,7 @@ end
 end
 </pre></div>
 </div>
-<p>Whilst the tolerance is kept at <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> for <span class="math notranslate nohighlight">\(\textrm{Re} = 70\)</span>, it is adjusted to <code class="docutils literal notranslate"><span class="pre">1e-4</span></code> for <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>.</p>
+<p>Whilst the tolerance is kept at <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> for <span class="math notranslate nohighlight">\(\textrm{Re} = 70\)</span>, it is decreased to <code class="docutils literal notranslate"><span class="pre">1e-11</span></code> for <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>, below the <code class="docutils literal notranslate"><span class="pre">stop</span> <span class="pre">tolerance</span></code>.</p>
 </section>
 <section id="linear-solver">
 <h3>Linear Solver<a class="headerlink" href="#linear-solver" title="Link to this heading">#</a></h3>
@@ -657,7 +668,7 @@ end
 end
 </pre></div>
 </div>
-<p>The only parameter changed between the low- and high-Reynolds number simulations is the minimum residual, which is changed to <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> for <span class="math notranslate nohighlight">\(\textrm{Re = 610}\)</span>.</p>
+<p>The only parameter changed between the low- and high-Reynolds number simulations is the minimum residual, which is changed to <code class="docutils literal notranslate"><span class="pre">1e-13</span></code> for <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>.</p>
 </section>
 </section>
 <section id="running-the-simulations">
@@ -667,15 +678,15 @@ end
 </pre></div>
 </div>
 <p>where <code class="docutils literal notranslate"><span class="pre">j</span></code> is the number of processes for parallel computation. For the case where <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>, the parameter file should be named <code class="docutils literal notranslate"><span class="pre">Reynolds610-jet.prm</span></code> instead.
-Using 8 cores, the steady-state simulation takes on average 16 seconds, and the transient solution takes approximately 50 minutes.</p>
+Using 16 cores, the <span class="math notranslate nohighlight">\(\textrm{Re} = 70\)</span> simulation takes less than a minute, and the <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span> simulation takes approximately 11 minutes.</p>
 </section>
 <section id="results-and-discussion">
 <h2>Results and Discussion<a class="headerlink" href="#results-and-discussion" title="Link to this heading">#</a></h2>
 <section id="mathrm-re-70">
 <h3><span class="math notranslate nohighlight">\(\mathrm{Re}=70\)</span><a class="headerlink" href="#mathrm-re-70" title="Link to this heading">#</a></h3>
-<p>After successfully running the simulation, the file <code class="docutils literal notranslate"><span class="pre">sudden-expansion-flow-output.pvd</span></code> can be opened with Paraview, and the following results are observed:</p>
+<p>After successfully running the simulation, the file <code class="docutils literal notranslate"><span class="pre">sudden-expansion-flow-output.pvd</span></code> can be opened with Paraview. The velocity magnitude and the streamlines downstream of the expansion can also be plotted with <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">streamlines.py</span> <span class="pre">-Re</span> <span class="pre">70</span></code> (or <code class="docutils literal notranslate"><span class="pre">-Re</span> <span class="pre">610</span></code>):</p>
 <img alt="../../../_images/streamlines-Re70.png" src="../../../_images/streamlines-Re70.png" />
-<p>It is noticeable that two recirculation zones appear right after the channel expansion, and the flow is still symmetric. Using the data presented by Durst et. al. (1993) <a class="footnote-reference brackets" href="#durst1993" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, the velocity profile can be compared with previous numerical and experimental data by running the following Python script:</p>
+<p>It is noticeable that two recirculation zones appear right after the channel expansion, and the flow is still symmetric. Using the data presented by Durst et. al. (1993) <a class="footnote-reference brackets" href="#durst1993" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, the velocity profile can be compared with previous numerical and experimental data by running the following Python script:</p>
 <div class="copy-button highlight-text notranslate"><div class="highlight"><pre><span></span>python3 velocity_profiles.py -Re 70
 </pre></div>
 </div>
@@ -684,25 +695,41 @@ Using 8 cores, the steady-state simulation takes on average 16 seconds, and the 
 <a class="reference internal image-reference" href="../../../_images/Reynolds70-1.png"><img alt="../../../_images/Reynolds70-1.png" src="../../../_images/Reynolds70-1.png" style="width: 400px;" /></a>
 <a class="reference internal image-reference" href="../../../_images/Reynolds70-2.png"><img alt="../../../_images/Reynolds70-2.png" src="../../../_images/Reynolds70-2.png" style="width: 400px;" /></a>
 <a class="reference internal image-reference" href="../../../_images/Reynolds70-3.png"><img alt="../../../_images/Reynolds70-3.png" src="../../../_images/Reynolds70-3.png" style="width: 400px;" /></a>
-<p>The first plot at <span class="math notranslate nohighlight">\(x = 0.070\)</span> m shows the Poiseuille-like flow before the channel expansion. A visible difference in the curves is noticed at <span class="math notranslate nohighlight">\(x = 0.130\)</span> m. Nonetheless, numerical results presented by Kanna et. al. <a class="footnote-reference brackets" href="#kanna2005" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> for this same example coincide with the Lethe curve.</p>
-<p>At <span class="math notranslate nohighlight">\(x = L_{outlet}\)</span> the velocity distribution is compared with analytical data, and a great agreement is found:</p>
+<p>The first plot at <span class="math notranslate nohighlight">\(x/H = -1\)</span> shows the Poiseuille flow before the channel expansion. Lethe agrees well with Durst et al. at <span class="math notranslate nohighlight">\(x/H = -1\)</span> and <span class="math notranslate nohighlight">\(x/H = 14\)</span>. At <span class="math notranslate nohighlight">\(x/H = 3.6\)</span> and <span class="math notranslate nohighlight">\(x/H = 5\)</span>, the shapes of the profiles agree, but their maximum velocity does not: in Durst et al. (1993) <a class="footnote-reference brackets" href="#durst1993" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, it increases from <span class="math notranslate nohighlight">\(x/H = 3.6\)</span> to <span class="math notranslate nohighlight">\(x/H = 5\)</span>, whereas it can only decrease downstream of the expansion. Their profiles match the ones of Lethe at <span class="math notranslate nohighlight">\(x/H \approx 4.8\)</span> and <span class="math notranslate nohighlight">\(x/H \approx 4\)</span>, respectively, which suggests that the positions of these two profiles are inconsistent in the reference, and possibly swapped.</p>
+<p>At <span class="math notranslate nohighlight">\(x = L_{\mathrm{outlet}}\)</span> the velocity distribution is compared with analytical data, and a great agreement is found:</p>
 <a class="reference internal image-reference" href="../../../_images/Reynolds70-poiseuille.png"><img alt="../../../_images/Reynolds70-poiseuille.png" class="align-center" src="../../../_images/Reynolds70-poiseuille.png" style="width: 500px;" /></a>
 </section>
 <section id="mathrm-re-610">
 <h3><span class="math notranslate nohighlight">\(\mathrm{Re}=610\)</span><a class="headerlink" href="#mathrm-re-610" title="Link to this heading">#</a></h3>
-<p>After running the simulation for <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>, an asymmetric flow is observed at the final simulation time, where upper and lower recirculation zones at the beginning of <span class="math notranslate nohighlight">\(L_{outlet}\)</span> are uneven:</p>
+<p>At <span class="math notranslate nohighlight">\(\textrm{Re} = 610\)</span>, the steady-state flow is asymmetric: the jet attaches to one of the walls, and the upper and lower recirculation zones at the beginning of the expanded section (<span class="math notranslate nohighlight">\(x = L_{\mathrm{inlet}}\)</span>) are uneven. A third recirculation zone appears further downstream:</p>
 <img alt="../../../_images/streamlines-Re610.png" src="../../../_images/streamlines-Re610.png" />
-<p>The velocity field variation over time is herein represented:</p>
-<p align="center"><iframe width="560" height="315" src="https://www.youtube.com/embed/wwVpP50ofMw?si=Bew_9zvnK3fZtRs9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>It is noticeable how oscillations happen at higher frequency after <span class="math notranslate nohighlight">\(x \approx 0.25\)</span> m; before that, the asymmetry in the outlet flow only becomes more pronounced after <span class="math notranslate nohighlight">\(t \approx 2.5\)</span> s. In this region, there is little change in the flow pattern after <span class="math notranslate nohighlight">\(t \approx 4\)</span> s.</p>
-<p>The velocity profiles at different cross-sections can be visualized using the following command:</p>
+<p>The wall to which the jet attaches depends on the initial perturbation, so the post-processing script mirrors the profiles when this brings them closer to the results of Durst et al. (1993) <a class="footnote-reference brackets" href="#durst1993" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. The velocity profiles at different cross-sections can be visualized using the following command:</p>
 <div class="copy-button highlight-text notranslate"><div class="highlight"><pre><span></span>python3 velocity_profiles.py -Re 610
 </pre></div>
 </div>
-<p>Comparing the velocity at the final simulation time with the results presented in Durst. et. al. <a class="footnote-reference brackets" href="#durst1993" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> yields some discrepancies for <span class="math notranslate nohighlight">\(x &lt; 0.3\)</span> m; nonetheless, curves have better agreement closer to the outlet:</p>
-<a class="reference internal image-reference" href="../../../_images/Reynolds610-5.png"><img alt="../../../_images/Reynolds610-5.png" src="../../../_images/Reynolds610-5.png" style="width: 400px;" /></a>
-<a class="reference internal image-reference" href="../../../_images/Reynolds610-6.png"><img alt="../../../_images/Reynolds610-6.png" src="../../../_images/Reynolds610-6.png" style="width: 400px;" /></a>
-<a class="reference internal image-reference" href="../../../_images/Reynolds610-7.png"><img alt="../../../_images/Reynolds610-7.png" class="align-center" src="../../../_images/Reynolds610-7.png" style="width: 400px;" /></a>
-<p>The discrepancies could be related to a number of factors, e.g. level of mesh discretization, adaptation algorithm, time step size, and type and parameters for the solver.</p>
+<p>The profiles at <span class="math notranslate nohighlight">\(x/H = 3.5\)</span>, <span class="math notranslate nohighlight">\(5\)</span>, <span class="math notranslate nohighlight">\(14\)</span>, <span class="math notranslate nohighlight">\(29\)</span>, <span class="math notranslate nohighlight">\(44\)</span> and <span class="math notranslate nohighlight">\(60\)</span> are:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><a class="reference internal image-reference" href="../../../_images/Reynolds610-1.png"><img alt="../../../_images/Reynolds610-1.png" src="../../../_images/Reynolds610-1.png" style="width: 300px;" /></a>
+</td>
+<td><a class="reference internal image-reference" href="../../../_images/Reynolds610-2.png"><img alt="../../../_images/Reynolds610-2.png" src="../../../_images/Reynolds610-2.png" style="width: 300px;" /></a>
+</td>
+</tr>
+<tr class="row-even"><td><a class="reference internal image-reference" href="../../../_images/Reynolds610-3.png"><img alt="../../../_images/Reynolds610-3.png" src="../../../_images/Reynolds610-3.png" style="width: 300px;" /></a>
+</td>
+<td><a class="reference internal image-reference" href="../../../_images/Reynolds610-5.png"><img alt="../../../_images/Reynolds610-5.png" src="../../../_images/Reynolds610-5.png" style="width: 300px;" /></a>
+</td>
+</tr>
+<tr class="row-odd"><td><a class="reference internal image-reference" href="../../../_images/Reynolds610-6.png"><img alt="../../../_images/Reynolds610-6.png" src="../../../_images/Reynolds610-6.png" style="width: 300px;" /></a>
+</td>
+<td><a class="reference internal image-reference" href="../../../_images/Reynolds610-7.png"><img alt="../../../_images/Reynolds610-7.png" src="../../../_images/Reynolds610-7.png" style="width: 300px;" /></a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Lethe agrees well with the numerical results of Durst et al. (1993) <a class="footnote-reference brackets" href="#durst1993" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> at all the cross-sections. The largest deviation from the experimental measurements occurs at <span class="math notranslate nohighlight">\(x/H = 29\)</span>, where Durst et al. (1993) <a class="footnote-reference brackets" href="#durst1993" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> also report their largest deviation and question the two-dimensionality of the flow.</p>
 <p>Similarly to the low-Reynolds number case, the outlet velocity profile is compared to the analytical Poiseuille flow solution, and a great agreement is obtained:</p>
 <a class="reference internal image-reference" href="../../../_images/Reynolds610-poiseuille.png"><img alt="../../../_images/Reynolds610-poiseuille.png" class="align-center" src="../../../_images/Reynolds610-poiseuille.png" style="width: 500px;" /></a>
 </section>
@@ -711,7 +738,6 @@ Using 8 cores, the steady-state simulation takes on average 16 seconds, and the 
 <h2>Possibilities for Extension<a class="headerlink" href="#possibilities-for-extension" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Run the simulation with different Reynolds numbers</strong>: the sudden-expansion flow allows symmetric flow only up to a certain value of <span class="math notranslate nohighlight">\(\textrm{Re}\)</span>, after which a bifurcation happens and asymmetric detachment appears. It can be interesting to change <span class="math notranslate nohighlight">\(\textrm{Re}\)</span> values to find the symmetric/asymmetric flow range.</p></li>
-<li><p><strong>Alter mesh and solver parameters for the high Reynolds number case</strong>: as previously mentioned, the turbulent flow patterns might differ, for instance, when using a smaller time step, or a higher number of cells.</p></li>
 <li><p><strong>Simulate a three-dimensional case</strong>: asymmetric effects can be even more pronounced once a three-dimensional flow is simulated and cross-sectional effects are taken into account.</p></li>
 </ul>
 </section>
@@ -720,12 +746,8 @@ Using 8 cores, the steady-state simulation takes on average 16 seconds, and the 
 <aside class="footnote-list brackets">
 <aside class="footnote brackets" id="durst1993" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>,<a role="doc-backlink" href="#id3">3</a>,<a role="doc-backlink" href="#id5">4</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>,<a role="doc-backlink" href="#id3">3</a>,<a role="doc-backlink" href="#id4">4</a>,<a role="doc-backlink" href="#id5">5</a>,<a role="doc-backlink" href="#id6">6</a>,<a role="doc-backlink" href="#id7">7</a>,<a role="doc-backlink" href="#id8">8</a>)</span>
 <p>F. Durst, J. C. F. Pereira, C. Tropea. “The plane symmetric sudden-expansion flow at low Reynolds numbers”, <em>J. Fluid Mech.</em>, vol. 248, pp. 567-581, Mar. 1993, doi: <a class="reference external" href="https://doi.org/10.1017/S0022112093000916">10.1017/S0022112093000916</a>.</p>
-</aside>
-<aside class="footnote brackets" id="kanna2005" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">2</a><span class="fn-bracket">]</span></span>
-<p>P. Kanna, M. K. Das. “Numerical simulation of two-dimensional laminar incompressible offset jet flows”, <em>Int. J. Numer. Meth. Fluids</em>, vol. 49, no. 4, pp. 439-464, Oct. 2005, doi: <a class="reference external" href="https://doi.org/10.1002/fld.1007">10.1002/fld.1007</a>.</p>
 </aside>
 </aside>
 </section>
@@ -791,7 +813,7 @@ Using 8 cores, the steady-state simulation takes on average 16 seconds, and the 
 <li><a class="reference internal" href="#files-used-in-this-example">Files Used in This Example</a></li>
 <li><a class="reference internal" href="#description-of-the-case">Description of the Case</a></li>
 <li><a class="reference internal" href="#parameter-file">Parameter File</a><ul>
-<li><a class="reference internal" href="#simulation-control">Simulation Control</a></li>
+<li><a class="reference internal" href="#simulation-control-and-initial-conditions">Simulation Control and Initial Conditions</a></li>
 <li><a class="reference internal" href="#physical-properties">Physical Properties</a></li>
 <li><a class="reference internal" href="#mesh">Mesh</a></li>
 <li><a class="reference internal" href="#mesh-adaptation">Mesh Adaptation</a></li>
