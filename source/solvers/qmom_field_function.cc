@@ -20,7 +20,8 @@ DeclException3(QMOMScalarExpressionsCountError,
                << " expressions, but the QMOM physics transports " << arg3
                << " scalars (the \"number of scalars\" of the QMOM subsection)."
                << std::endl
-               << "Give one expression per scalar, separated by semicolons.");
+               << "Give either one expression per scalar, separated by "
+               << "semicolons, or a single expression for all the scalars.");
 
 DeclException1(QMOMNegativeNumberDensityError,
                double,
@@ -46,8 +47,9 @@ QMOMFieldFunction<dim>::QMOMFieldFunction(
   , n_moments(n_moments)
 {
   // A function has at least one component: without scalars, the scalars
-  // function is ignored
-  AssertThrow(n_scalars == 0 || functions.scalars->n_components == n_scalars,
+  // function is ignored. A single expression is used for all the scalars.
+  AssertThrow(n_scalars == 0 || functions.scalars->n_components == n_scalars ||
+                functions.scalars->n_components == 1,
               QMOMScalarExpressionsCountError(description,
                                               functions.scalars->n_components,
                                               n_scalars));
@@ -69,10 +71,10 @@ QMOMFieldFunction<dim>::value(const Point<dim>  &p,
 
   // Components 0 to n_scalars - 1 are the scalars, and component
   // n_scalars + k is the moment M_k
-  if (component < n_scalars)
-    return functions.scalars->value(p, component);
+  if (component < this->n_scalars)
+    return compute_scalar(p, component);
 
-  return compute_moments(p)[component - n_scalars];
+  return compute_moments(p)[component - this->n_scalars];
 }
 
 template <int dim>
@@ -82,12 +84,12 @@ QMOMFieldFunction<dim>::vector_value(const Point<dim> &p,
 {
   AssertDimension(values.size(), this->n_components);
 
-  for (unsigned int i_scalar = 0; i_scalar < n_scalars; ++i_scalar)
-    values[i_scalar] = functions.scalars->value(p, i_scalar);
+  for (unsigned int i_scalar = 0; i_scalar < this->n_scalars; ++i_scalar)
+    values[i_scalar] = compute_scalar(p, i_scalar);
 
   const std::vector<double> moments = compute_moments(p);
-  for (unsigned int i_moment = 0; i_moment < n_moments; ++i_moment)
-    values[n_scalars + i_moment] = moments[i_moment];
+  for (unsigned int i_moment = 0; i_moment < this->n_moments; ++i_moment)
+    values[this->n_scalars + i_moment] = moments[i_moment];
 }
 
 template <int dim>
@@ -95,10 +97,10 @@ void
 QMOMFieldFunction<dim>::scalar_values(const Point<dim> &p,
                                       Vector<double>   &values) const
 {
-  AssertDimension(values.size(), n_scalars);
+  AssertDimension(values.size(), this->n_scalars);
 
-  for (unsigned int i_scalar = 0; i_scalar < n_scalars; ++i_scalar)
-    values[i_scalar] = functions.scalars->value(p, i_scalar);
+  for (unsigned int i_scalar = 0; i_scalar < this->n_scalars; ++i_scalar)
+    values[i_scalar] = compute_scalar(p, i_scalar);
 }
 
 template <int dim>
@@ -106,10 +108,10 @@ void
 QMOMFieldFunction<dim>::moment_values(const Point<dim> &p,
                                       Vector<double>   &values) const
 {
-  AssertDimension(values.size(), n_moments);
+  AssertDimension(values.size(), this->n_moments);
 
   const std::vector<double> moments = compute_moments(p);
-  for (unsigned int i_moment = 0; i_moment < n_moments; ++i_moment)
+  for (unsigned int i_moment = 0; i_moment < this->n_moments; ++i_moment)
     values[i_moment] = moments[i_moment];
 }
 
@@ -118,7 +120,17 @@ void
 QMOMFieldFunction<dim>::set_time(const double new_time)
 {
   Function<dim>::set_time(new_time);
-  functions.set_time(new_time);
+  this->functions.set_time(new_time);
+}
+
+template <int dim>
+double
+QMOMFieldFunction<dim>::compute_scalar(const Point<dim>  &p,
+                                       const unsigned int i_scalar) const
+{
+  AssertIndexRange(i_scalar, this->n_scalars);
+  return this->functions.scalars->value(
+    p, this->functions.scalars->n_components == 1 ? 0 : i_scalar);
 }
 
 template <int dim>
@@ -128,14 +140,15 @@ QMOMFieldFunction<dim>::compute_moments(
 {
   using DistributionType = Parameters::QMOMDistributionType;
 
-  std::vector<double> moments(n_moments, 0.);
-  if (functions.distribution_type == DistributionType::none)
+  std::vector<double> moments(this->n_moments, 0.);
+  if (this->functions.distribution_type == DistributionType::none)
     return moments;
 
 #ifdef LETHE_WITH_QMOMKIT
   // Number density followed by the parameters of the distribution
-  Vector<double> distribution_values(functions.distribution->n_components);
-  functions.distribution->vector_value(p, distribution_values);
+  Vector<double> distribution_values(
+    this->functions.distribution->n_components);
+  this->functions.distribution->vector_value(p, distribution_values);
   const double number_density = distribution_values[0];
 
   AssertThrow(number_density >= 0.,
@@ -146,7 +159,7 @@ QMOMFieldFunction<dim>::compute_moments(
     return moments;
 
   qmomkit::DistributionSpecification distribution;
-  switch (functions.distribution_type)
+  switch (this->functions.distribution_type)
     {
       case DistributionType::normal:
         distribution =
@@ -189,10 +202,12 @@ QMOMFieldFunction<dim>::compute_moments(
     }
 
   const qmomkit::RawMomentResult result =
-    qmomkit::compute_raw_moments(distribution, n_moments - 1, number_density);
+    qmomkit::compute_raw_moments(distribution,
+                                 this->n_moments - 1,
+                                 number_density);
   AssertThrow(result.ok(), QMOMKitMomentsError(result.message));
 
-  for (unsigned int i_moment = 0; i_moment < n_moments; ++i_moment)
+  for (unsigned int i_moment = 0; i_moment < this->n_moments; ++i_moment)
     moments[i_moment] = result.moments[i_moment];
 #endif
 

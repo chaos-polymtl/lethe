@@ -9,7 +9,8 @@
  * - value() and vector_value() agree;
  * - scalar_values() and moment_values() agree with vector_value();
  * - without scalars, all the components are moments;
- * - a number of scalar expressions that differs from the number of scalars
+ * - a single scalar expression is used for all the scalars;
+ * - any other number of scalar expressions than the number of scalars
  *   throws.
  */
 
@@ -150,9 +151,20 @@ test()
             << (values.l2_norm() < tolerance ? "true" : "false") << std::endl;
   }
 
-  check_throws("One expression for 3 scalars", [] {
-    const QMOMFieldFunction<2> function(parse_functions("1"), 3, 2, "test");
-  });
+  // A single expression is used for all the scalars
+  {
+    const QMOMFieldFunction<2> function(parse_functions("1 + x"), 3, 2, "test");
+    Vector<double>             scalar_values(3);
+    function.scalar_values(point, scalar_values);
+    bool all_scalars_match = true;
+    for (unsigned int i_scalar = 0; i_scalar < 3; ++i_scalar)
+      all_scalars_match &=
+        std::abs(scalar_values[i_scalar] - (1. + point[0])) < tolerance &&
+        std::abs(function.value(point, i_scalar) - (1. + point[0])) < tolerance;
+    deallog << "One expression for 3 scalars, all equal: "
+            << (all_scalars_match ? "true" : "false") << std::endl;
+  }
+
   check_throws("Two expressions for 3 scalars", [] {
     const QMOMFieldFunction<2> function(parse_functions("1; 2"), 3, 2, "test");
   });

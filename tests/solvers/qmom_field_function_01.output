@@ -8,5 +8,5 @@ DEAL::  moment 2: 0.00000
 DEAL::  vector_value matches value: true
 DEAL::  scalar_values and moment_values match vector_value: true
 DEAL::No scalars, 4 moments: 4 components, all zero: true
-DEAL::One expression for 3 scalars: threw
+DEAL::One expression for 3 scalars, all equal: true
 DEAL::Two expressions for 3 scalars: threw

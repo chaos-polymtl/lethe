@@ -15,6 +15,8 @@
 #include <deal.II/base/parsed_function.h>
 #include <deal.II/base/utilities.h>
 
+#include <magic_enum.hpp>
+
 #include <memory>
 #include <numbers>
 #include <string>
@@ -533,7 +535,7 @@ namespace Parameters
    */
   struct QMOMPhaseEvolution
   {
-    /// Enable the adaptive number of quadrature nodes
+    /// Enable the adaptive number of nodes of the phase-space quadrature
     bool enable_adaptive_node_count = false;
 
     /// Relative tolerance of the adaptive Runge-Kutta integration of the
@@ -729,7 +731,9 @@ namespace Parameters
 
   /**
    * @brief Operator splitting scheme between the physical-space transport (T)
-   * and the phase-space evolution (P) of the QMOM fields:
+   * and the phase-space evolution (P) of the QMOM fields.
+   *
+   * The schemes are:
    *  - lie: T then P over the whole time step (first order);
    *  - strang: P over half a time step, T, then P over half a time step
    *    (second order).
@@ -751,24 +755,43 @@ namespace Parameters
   };
 
   /**
+   * @brief Scalars imposed by the lipid nanoparticle production process.
+   */
+  enum class QMOMLipidNanoparticleScalar : std::int8_t
+  {
+    /// Ethanol (organic phase) concentration [kg/m^3]
+    ethanol_concentration,
+    /// Concentration of the lipids that are not in the particles [kg/m^3]
+    free_lipids_concentration
+  };
+
+  /**
+   * @brief Get the index of a scalar of the lipid nanoparticle production in
+   * the QMOM scalars.
+   *
+   * @param[in] scalar Scalar of the process.
+   *
+   * @return Index of the scalar, which is also its QMOM component.
+   */
+  constexpr unsigned int
+  get_scalar_index(const QMOMLipidNanoparticleScalar scalar)
+  {
+    return static_cast<unsigned int>(magic_enum::enum_integer(scalar));
+  }
+
+  /**
    * @brief Process parameters of the lipid nanoparticle (LNP) production
-   * simulated with the QMOM physics: operating conditions, properties of the
-   * aqueous and organic phases and shape factor of the particles. All of them
-   * are in SI units.
+   * simulated with the QMOM physics.
+   *
+   * All of them are in SI units. The default lipid properties are those of
+   * cholesterol and the default kinetic parameters are those of Shin et al.,
+   * Chem. Eng. J. 523 (2025).
    */
   struct QMOMLipidNanoparticleProduction
   {
     /* Operating conditions */
     /// Operating temperature [K]
     double operating_temperature = 295.;
-    /// Ratio of the aqueous phase flow rate to the organic phase flow rate [-]
-    double flow_rate_ratio = 3.;
-    /// Total flow rate of the aqueous and organic phases [m^3/s]
-    double total_flow_rate = 2e-7;
-    /// Mixing time scale of the aqueous and organic phases [s]
-    double mixing_time_scale = 0.;
-    /// Initial lipid concentration in the organic phase [mol/m^3]
-    double initial_concentration_organic = 1.;
     /// Ion concentration in the mixture [mol/m^3]
     double ion_concentration_mixture = 1.;
 
@@ -798,6 +821,35 @@ namespace Parameters
     /// Volume shape factor of the particles, pi/6 for spheres [-]
     double shape_factor = std::numbers::pi / 6.;
 
+    /* Lipid properties */
+    /// Molecular volume of the lipid [m^3]
+    double lipid_molecular_volume = 6.0173e-28;
+    /// Molar mass of the lipid [kg/mol]
+    double lipid_molar_mass = 0.38665;
+    /// Density of the lipid in the particles [kg/m^3]
+    double lipid_density = 1067.;
+
+    /* Nucleation */
+    /// Pre-exponential factor of the nucleation rate [1/(m^3 s)]
+    double nucleation_factor = 2e22;
+    /// Surface tension (interfacial energy) of the particles [N/m]
+    double surface_tension = 1e-2;
+    /// Standard deviation of the size of the nuclei [m]
+    double nuclei_standard_deviation = 2e-10;
+
+    /* Growth */
+    /// Kinetic coefficient of the growth rate [m^3/(kg s)]
+    double growth_factor = 11.88;
+
+    /* Coalescence */
+    /// Steric hindrance factor of the PEG lipids, the maximum attachment
+    /// efficiency [-]
+    double peg_factor = 6.5e-6;
+    /// Surface potential of the particles [V]
+    double surface_potential = 1e-2;
+    /// Hamaker constant of the particles in the mixture [J]
+    double hamaker_constant = 1.7e-22;
+
     /**
      * @brief Declare the "lipid nanoparticle production" subsection.
      *
@@ -816,9 +868,10 @@ namespace Parameters
   };
 
   /**
-   * @brief Physical constants used by the QMOM physics, in SI units. Their
-   * default values are the exact values of the 2019 redefinition of the SI
-   * base units and the CODATA 2022 value of the vacuum permittivity.
+   * @brief Physical constants used by the QMOM physics, in SI units.
+   *
+   * Their default values are the exact values of the 2019 redefinition of the
+   * SI base units and the CODATA 2022 value of the vacuum permittivity.
    */
   struct QMOMPhysicalConstants
   {
@@ -850,8 +903,10 @@ namespace Parameters
 
   /**
    * @brief Family of the particle size distribution from which the moments of
-   * the QMOM physics are computed. The moments of each family are computed
-   * analytically by QMOMKit:
+   * the QMOM physics are computed.
+   *
+   * The moments of each family are computed analytically by QMOMKit. The
+   * families and their parameters are:
    *  - none: no particles, all the moments are zero;
    *  - normal: mean and standard deviation;
    *  - lognormal: mean and standard deviation of the logarithm of the size;
@@ -887,19 +942,21 @@ namespace Parameters
 
   /**
    * @brief Functions of space and time prescribing the fields of the QMOM
-   * physics. They are used for the initial conditions, the Dirichlet boundary
+   * physics.
+   *
+   * They are used for the initial conditions, the Dirichlet boundary
    * conditions, the analytical solution and the source terms.
    *
-   * The scalars are given as a list of expressions, one per scalar, in the
-   * "scalars" subsection. The moments are not given one by one: they are the
-   * moments of a particle size distribution, defined in the "particle
-   * distribution" subsection by its family and by a list of expressions whose
-   * first entry is the number density, in particles per m^3, followed by the
-   * parameters of the family.
+   * The scalars are given as a list of expressions, one per scalar, or as a
+   * single expression used for all the scalars. The moments are not given one
+   * by one: they are the moments of a particle size distribution, defined in
+   * the "particle distribution" subsection by its family and by a list of
+   * expressions whose first entry is the number density, in particles per
+   * m^3, followed by the parameters of the family.
    *
    * The number of scalars is not known when the parameters are declared. The
    * number of components of the scalars function is therefore the number of
-   * expressions given, and the QMOM physics verifies that it matches the
+   * expressions given, and the QMOM physics verifies that it is 1 or the
    * number of scalars once it is known. The scalars function is ignored if
    * the number of scalars is 0.
    *
@@ -908,7 +965,7 @@ namespace Parameters
   template <int dim>
   struct QMOMFunctions
   {
-    /// Scalars, one component per scalar
+    /// Scalars, one component per scalar or a single one for all of them
     std::shared_ptr<Functions::ParsedFunction<dim>> scalars;
 
     /// Family of the particle size distribution
@@ -920,11 +977,10 @@ namespace Parameters
     std::shared_ptr<Functions::ParsedFunction<dim>> distribution;
 
     /**
-     * @brief Declare the "scalars" and "particle distribution"
-     * subsections in the current subsection.
+     * @brief Declare the "scalars" and "particle distribution" subsections in
+     * the current subsection.
      *
-     * All the functions are zero and the distribution type
-     * is none by default.
+     * All the functions are zero and the distribution type is none by default.
      *
      * @param[in,out] prm Parameter handler.
      */
@@ -932,13 +988,13 @@ namespace Parameters
     declare_parameters(ParameterHandler &prm);
 
     /**
-     * @brief Parse the "scalars" and "particle distribution"
-     * subsections of the current subsection.
+     * @brief Parse the "scalars" and "particle distribution" subsections of
+     * the current subsection.
      *
-     * The number of components of each function is the
-     * number of expressions separated by semicolons. The number of expressions
-     * of the distribution must be one (the number density) plus the number of
-     * parameters of its family.
+     * The number of components of each function is the number of expressions
+     * separated by semicolons. The number of expressions of the distribution
+     * must be one (the number density) plus the number of parameters of its
+     * family.
      *
      * @param[in,out] prm Parameter handler.
      */
@@ -974,10 +1030,10 @@ namespace Parameters
     /// Number of transported moments M_0 to M_{number_of_moments - 1}
     unsigned int number_of_moments = 4;
 
-    /// Number of nodes of the quadrature that uses all the transported
-    /// moments. N nodes are defined by 2N moments, so number_of_moments must be
-    /// even. It is computed from number_of_moments when the parameters are
-    /// parsed.
+    /// Number of nodes of the phase-space quadrature that uses all the
+    /// transported moments. N nodes are defined by 2N moments, so
+    /// number_of_moments must be even. It is computed from number_of_moments
+    /// when the parameters are parsed.
     unsigned int number_of_nodes = number_of_moments / 2;
 
     /// Operator splitting scheme between the physical-space transport and

@@ -9,17 +9,13 @@ This subsection defines the parameters of the quadrature method of moments (QMOM
 
 The QMOM physics transports ``number of scalars`` user-defined scalar fields and ``number of moments`` :math:`K` moments :math:`M_0, \dots, M_{K-1}` of the particle size distribution, discretized with a discontinuous Galerkin finite element of degree ``qmom degree`` (see :doc:`fem`). 
 
-Each time step is split into the transport of the scalars and moments in physical space, followed by their evolution in phase space (growth, nucleation and coalescence) by QMOMKit. The scalars are named after the ``scalar names`` and the moments are named ``moment_0`` to ``moment_<K-1>``.
+With the ``lie`` splitting scheme, each time step is split into the transport of the scalars and of the moments in physical space, independently from each other, followed by the evolution of the moments in phase space (growth, nucleation and coalescence) by QMOMKit. During the phase-space evolution, the scalars keep their values at the end of their transport; if the process couples them to the moments, they are then updated with the change of the moments. The order of these steps is detailed in :ref:`qmom-operator-splitting`. The scalars are named after the ``scalar names`` and the moments are named ``moment_0`` to ``moment_<K-1>``.
 
 .. seealso::
     The governing equations, the discretization and the phase-space models are described in :doc:`../../theory/multiphysics/qmom/qmom_equations`.
 
 .. caution::
     All the parameters of the QMOM physics are in SI units.
-
-.. warning::
-
-  The QMOM physics is under development. Only the transport of the moments in physical space, with their source terms, and their growth, nucleation and coalescence in phase space are implemented. The following features are not available yet and stop the simulation with an error: the scalars (``number of scalars`` must be 0) and the ``strang`` splitting scheme.
 
 Related parameters in other subsections:
 
@@ -75,12 +71,8 @@ The default values of the QMOM parameters are given in the text box below:
 
     subsection lipid nanoparticle production
       # Operating conditions
-      set operating temperature         = 295
-      set flow rate ratio               = 3
-      set total flow rate               = 2e-07
-      set mixing time scale             = 0
-      set initial concentration organic = 1
-      set ion concentration mixture     = 1
+      set operating temperature     = 295
+      set ion concentration mixture = 1
 
       # Aqueous phase
       set density aqueous                  = 997
@@ -97,6 +89,24 @@ The default values of the QMOM parameters are given in the text box below:
       # Mixture and particles
       set viscosity mixture = 0.002
       set shape factor      = 0.5235987755982988
+
+      # Lipid properties
+      set lipid molecular volume = 6.0173e-28
+      set lipid molar mass       = 0.38665
+      set lipid density          = 1067
+
+      # Nucleation
+      set nucleation factor         = 2e+22
+      set surface tension           = 0.01
+      set nuclei standard deviation = 2e-10
+
+      # Growth
+      set growth factor = 11.88
+
+      # Coalescence
+      set peg factor        = 6.5e-06
+      set surface potential = 0.01
+      set hamaker constant  = 1.7e-22
     end
 
     subsection physical constants
@@ -113,23 +123,24 @@ General
 * ``process``: process simulated. The choices are:
 
   * ``generic``: the scalars and the moments are given by ``number of scalars``, ``scalar names`` and ``number of moments``.
-  * ``lipid_nanoparticle_production``: lipid nanoparticle production, whose parameters are given in the ``lipid nanoparticle production`` subsection. The process imposes two scalars, ``ethanol_concentration`` and ``free_lipids_concentration``, and 8 moments (4-node quadrature).
+  * ``lipid_nanoparticle_production``: lipid nanoparticle production, whose parameters are given in the ``lipid nanoparticle production`` subsection. The process imposes two scalars, ``ethanol_concentration`` and ``free_lipids_concentration``, and 8 moments (4-node phase-space quadrature).
 
-  A process other than ``generic`` ignores ``number of scalars``, ``scalar names`` and ``number of moments``, and stops the simulation with an error if they contradict it.
+  .. note::
+    A process other than ``generic`` automatically sets ``number of scalars``, ``scalar names`` and ``number of moments``; values that contradict it stop the simulation with an error.
 
 * ``number of scalars``: number of user-defined scalars transported together with the moments.
 
 * ``scalar names``: comma-separated list of scalars names, used for the output files (e.g. ``set scalar names = ethanol_concentration, free_lipids_concentration``). The names may only contain letters, digits and underscores. The default value is empty, in which case the scalars are named ``scalar_0``, ``scalar_1``, etc.
 
-* ``number of moments``: number :math:`K` of transported moments, which must be even. The quadrature has :math:`N = K/2` nodes. The default value, 4, gives a 2-node quadrature, the smallest one that represents a polydisperse distribution.
+* ``number of moments``: number :math:`K` of transported moments, which must be even. The phase-space quadrature has :math:`N = K/2` nodes. The default value, 4, gives a 2-node phase-space quadrature, the smallest one that represents a polydisperse distribution.
 
 * ``splitting scheme``: splitting of the physical-space transport :math:`T` and of the phase-space evolution :math:`P` over a time step :math:`\Delta t`. The choices are:
 
-  * ``lie``: physical-space transport over :math:`\Delta t`, then phase-space evolution over :math:`\Delta t` (first-order accurate).
+  * ``lie``: physical-space transport of the scalars and of the moments, independently from each other, over :math:`\Delta t`, then phase-space evolution over :math:`\Delta t`, which ends with the update of the scalars coupled to the particles (first-order accurate).
   * ``strang``: phase-space evolution over :math:`\Delta t / 2`, physical-space transport over :math:`\Delta t`, then phase-space evolution over :math:`\Delta t / 2` (second-order accurate).
 
-.. note::
-  See :doc:`../../theory/multiphysics/qmom/qmom_equations` for details on the splitting schemes.
+.. warning::
+  The ``strang`` splitting scheme is not available yet and stops the simulation with an error. See :doc:`../../theory/multiphysics/qmom/qmom_equations` for details on the splitting schemes.
 
 Phase-Space Source Terms
 ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -138,9 +149,9 @@ Phase-Space Source Terms
 
 * ``phase evolution``: options of the phase-space evolution in QMOMKit.
 
-  * ``enable adaptive node count``: whether QMOMKit may reduce the number of quadrature nodes when the moments are close to the boundary of the realizable set, instead of stopping the simulation with an error.
-  * ``relative tolerance``: relative tolerance of the adaptive Runge-Kutta integration of the growth of the quadrature nodes in phase space.
-  * ``absolute tolerance``: absolute tolerance of this integration, in the unit of the positions of the quadrature nodes. It must be much smaller than these positions, so that the ``relative tolerance`` controls the integration.
+  * ``enable adaptive node count``: whether QMOMKit may reduce the number of nodes of the phase-space quadrature when the moments are close to the boundary of the realizable set, instead of stopping the simulation with an error.
+  * ``relative tolerance``: relative tolerance of the adaptive Runge-Kutta integration of the growth of the nodes of the phase-space quadrature.
+  * ``absolute tolerance``: absolute tolerance of this integration, in the unit of the positions of the nodes of the phase-space quadrature. It must be much smaller than these positions, so that the ``relative tolerance`` controls the integration.
 
 Growth
 """"""
@@ -151,7 +162,7 @@ Growth of the particles in phase space, used if ``enable growth`` is ``true``. T
 
   * ``constant``: :math:`G = a`, with :math:`a` the ``growth coefficient`` in :math:`\text{m} \cdot \text{s}^{-1}`. All the sizes increase by the same amount.
   * ``linear``: :math:`G = a \xi`, with :math:`a` the ``growth coefficient`` in :math:`\text{s}^{-1}`. All the sizes are multiplied by :math:`\exp(a t)`.
-  * ``function``: :math:`G` is the ``Function expression``. This generic model runs slower than the ``constant`` and ``linear`` models, since the expression is evaluated by a parser for every quadrature node, at every stage of the integration and at every degree of freedom: use it only for a growth rate that no other model provides.
+  * ``function``: :math:`G` is the ``Function expression``. This generic model runs slower than the ``constant`` and ``linear`` models, since the expression is evaluated by a parser for every node of the phase-space quadrature, at every stage of the integration and at every degree of freedom: use it only for a growth rate that no other model provides.
 
 * ``growth coefficient``: coefficient :math:`a` of the ``constant`` and ``linear`` models.
 * ``Function expression``: growth rate of the ``function`` model, in :math:`\text{m} \cdot \text{s}^{-1}`, as an expression of the particle size ``xi``, in :math:`\text{m}`, and of the time ``t``, in :math:`\text{s}` (e.g. ``set Function expression = 2 * xi``). The expression cannot depend on the position.
@@ -169,7 +180,7 @@ Nucleation of the particles in phase space, used if ``enable nucleation`` is ``t
 * ``nucleation coefficient``: coefficient :math:`a` of the ``constant`` model.
 * ``Function expression``: nucleation rate of the ``function`` model, in :math:`\text{m}^{-3} \cdot \text{s}^{-1}`, as an expression of the time ``t``, in :math:`\text{s}` (e.g. ``set Function expression = 1e19 * exp(-t)``). The expression cannot depend on the position.
 * ``nuclei mean size``: mean size :math:`m` of the log-normal distribution of the sizes of the nuclei, in :math:`\text{m}`.
-* ``nuclei standard deviation``: standard deviation :math:`\sigma` of this distribution, in :math:`\text{m}`. It must be strictly positive: nuclei of a single size would have moments that can only be inverted into a single quadrature node.
+* ``nuclei standard deviation``: standard deviation :math:`\sigma` of this distribution, in :math:`\text{m}`. It must be strictly positive: nuclei of a single size would have moments that can only be inverted into a single node of the phase-space quadrature.
 
 Coalescence
 """"""""""""
@@ -179,7 +190,7 @@ Coalescence of the particles in phase space, used if ``enable coalescence`` is `
 * ``model``: model of the coalescence kernel. The choices are:
 
   * ``constant``: :math:`\beta = a`, with :math:`a` the ``coalescence coefficient`` in :math:`\text{m}^{3} \cdot \text{s}^{-1}`.
-  * ``function``: :math:`\beta` is the ``Function expression``. This generic model runs slower than the ``constant`` model, since the expression is evaluated by a parser for every pair of quadrature nodes, at every stage of the integration and at every degree of freedom.
+  * ``function``: :math:`\beta` is the ``Function expression``. This generic model runs slower than the ``constant`` model, since the expression is evaluated by a parser for every pair of nodes of the phase-space quadrature, at every stage of the integration and at every degree of freedom.
 
 * ``coalescence coefficient``: coefficient :math:`a` of the ``constant`` model.
 * ``Function expression``: coalescence kernel of the ``function`` model, in :math:`\text{m}^{3} \cdot \text{s}^{-1}`, as an expression of the sizes ``xi_1`` and ``xi_2`` of the two particles, in :math:`\text{m}`, and of the time ``t``, in :math:`\text{s}` (e.g. ``set Function expression = 1e-18 * (xi_1 + xi_2) / 1e-7``). The expression cannot depend on the position.
@@ -187,16 +198,12 @@ Coalescence of the particles in phase space, used if ``enable coalescence`` is `
 Process Parameters
 ^^^^^^^^^^^^^^^^^^
 
-* ``lipid nanoparticle production``: process parameters of the production of lipid nanoparticles (LNP), in SI units. 
+Lipid Nanoparticle Production
+"""""""""""""""""""""""""""""
 
-  .. note::
-    The default values correspond to a water/ethanol formulation in a microfluidic mixer at room temperature: a flow rate ratio of 3 and a total flow rate of 12 mL/min.
+* ``set process = lipid nanoparticle production`` uses the process parameters of the production of lipid nanoparticles (LNP), in SI units. 
 
   * ``operating temperature``: temperature of the mixture, in :math:`\text{K}`.
-  * ``flow rate ratio``: ratio of the aqueous phase flow rate to the organic phase flow rate.
-  * ``total flow rate``: total flow rate of the aqueous and organic phases, in :math:`\text{m}^{3} \cdot \text{s}^{-1}`.
-  * ``mixing time scale``: time scale of the mixing of the aqueous and organic phases, in :math:`\text{s}`.
-  * ``initial concentration organic``: lipid concentration in the organic phase before mixing, in :math:`\text{mol} \cdot \text{m}^{-3}`.
   * ``ion concentration mixture``: ion concentration in the mixture, in :math:`\text{mol} \cdot \text{m}^{-3}`.
   * ``density aqueous`` and ``density organic``: densities of the aqueous and organic phases, in :math:`\text{kg} \cdot \text{m}^{-3}`.
   * ``molar mass aqueous`` and ``molar mass organic``: molar masses of the aqueous and organic phases, in :math:`\text{kg} \cdot \text{mol}^{-1}`.
@@ -204,6 +211,16 @@ Process Parameters
   * ``permittivity aqueous`` and ``permittivity organic``: relative permittivities of the aqueous and organic phases.
   * ``viscosity mixture``: dynamic viscosity of the mixture of the aqueous and organic phases, in Pa s.
   * ``shape factor``: volume shape factor of the particles, which is :math:`\pi/6` for spheres.
+  * ``lipid molecular volume``, ``lipid molar mass`` and ``lipid density``: lipid molecular volume (:math:`\text{m}^{3}`), molar mass (:math:`\text{kg} \cdot \text{mol}^{-1}`), and density (:math:`\text{kg} \cdot \text{m}^{-3}`). The default values are those of cholesterol.
+  * ``nucleation factor``: pre-exponential factor :math:`A` of the nucleation rate, in :math:`\text{m}^{-3} \cdot \text{s}^{-1}`.
+  * ``surface tension``: surface tension (interfacial energy) :math:`\gamma` of the particles, in :math:`\text{N} \cdot \text{m}^{-1}`.
+  * ``nuclei standard deviation``: standard deviation of the size of the nuclei, in :math:`\text{m}`.
+  * ``growth factor``: kinetic coefficient :math:`k_g` of the growth rate, in :math:`\text{m}^{3} \cdot \text{kg}^{-1} \cdot \text{s}^{-1}`.
+  * ``peg factor``: steric hindrance factor :math:`k_{PEG}` of the PEG lipids, the maximum attachment efficiency of the coalescence, between 0 and 1.
+  * ``surface potential``: surface potential of the particles, in :math:`\text{V}`.
+  * ``hamaker constant``: Hamaker constant of the particles in the mixture, in :math:`\text{J}`.
+
+  The models that use these parameters are described in :ref:`qmom-lipid-nanoparticle-production`. The composition of the mixture is given by the ethanol concentration. The initial and inlet concentrations of ethanol and free lipids, in :math:`\text{kg} \cdot \text{m}^{-3}`, are given by the ``scalars`` of the initial conditions and of the ``dirichlet`` boundary conditions of the QMOM fields (see :ref:`qmom-functions`).
 
 * ``physical constants``: physical constants, in SI units.
 
@@ -211,6 +228,8 @@ Process Parameters
   * ``avogadro number``: Avogadro number, in 1/mol.
   * ``elementary charge``: elementary charge, in C.
   * ``permittivity vacuum``: vacuum permittivity, in F/m.
+
+.. _qmom-functions:
 
 Functions of the QMOM fields
 ----------------------------
@@ -232,7 +251,7 @@ The initial conditions (see :doc:`initial_conditions`), the values of the ``diri
 
 * ``scalars``: values of the scalars.
 
-  * ``Function expression``: expressions of the scalars, as functions of space and time, separated by semicolons. There must be one expression per scalar, in the same order as the ``scalar names``. The default value, a single expression, is therefore only valid for one scalar.
+  * ``Function expression``: expressions of the scalars, as functions of space and time, separated by semicolons. Give either one expression per scalar, in the same order as the ``scalar names``, or a single expression used for all the scalars. The default value, a single ``0``, therefore sets all the scalars to zero.
 
   .. note::
       The function expressions are ignored if ``number of scalars`` is 0.
