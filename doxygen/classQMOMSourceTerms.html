@@ -104,6 +104,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab62bf973226db07f8cddec9d00a645c2" id="r_ab62bf973226db07f8cddec9d00a645c2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classQMOMSourceTerms.html">QMOMSourceTerms</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab62bf973226db07f8cddec9d00a645c2">operator=</a> (const <a class="el" href="classQMOMSourceTerms.html">QMOMSourceTerms</a> &amp;)=delete</td></tr>
 <tr class="memitem:a296384ef15aa5011d82f1a2452a34221" id="r_a296384ef15aa5011d82f1a2452a34221"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a296384ef15aa5011d82f1a2452a34221">nucleation_is_enabled</a> () const</td></tr>
 <tr class="memitem:abe28255c9bf3f2ecccef4a26526690d0" id="r_abe28255c9bf3f2ecccef4a26526690d0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe28255c9bf3f2ecccef4a26526690d0">set_local_scalars</a> (const std::vector&lt; double &gt; &amp;new_local_scalars)</td></tr>
+<tr class="memitem:ad69072cad13579b274e4590e28405cd1" id="r_ad69072cad13579b274e4590e28405cd1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad69072cad13579b274e4590e28405cd1">scalars_are_coupled</a> () const</td></tr>
+<tr class="memitem:ae258a1cf170901abf6a932f02ed9fdb6" id="r_ae258a1cf170901abf6a932f02ed9fdb6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae258a1cf170901abf6a932f02ed9fdb6">local_scalars_are_clipped</a> () const</td></tr>
+<tr class="memitem:a2d1312ded962d2e32e5fc764abb89cd6" id="r_a2d1312ded962d2e32e5fc764abb89cd6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d1312ded962d2e32e5fc764abb89cd6">update_local_scalars</a> (const std::vector&lt; double &gt; &amp;moments_before, const std::vector&lt; double &gt; &amp;moments_after, std::vector&lt; double &gt; &amp;scalars)</td></tr>
+<tr class="memitem:aa0f7a5984877e9b74856d34725da1e43" id="r_aa0f7a5984877e9b74856d34725da1e43"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0f7a5984877e9b74856d34725da1e43">local_scalars_are_negative</a> () const</td></tr>
 <tr class="memitem:a73408c6e6c3476f0a3746036cfce1693" id="r_a73408c6e6c3476f0a3746036cfce1693"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73408c6e6c3476f0a3746036cfce1693">compute_nucleation_moment_rates</a> (const double time, std::vector&lt; double &gt; &amp;moment_rates) const</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
@@ -111,16 +115,19 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:af06651a47b2b05e7d735b84a4456f426" id="r_af06651a47b2b05e7d735b84a4456f426"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classQMOMGrowthModelBase.html">QMOMGrowthModelBase</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af06651a47b2b05e7d735b84a4456f426">growth_model</a></td></tr>
 <tr class="memitem:a56a2844db912134d1361a12b0c29cdbd" id="r_a56a2844db912134d1361a12b0c29cdbd"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classQMOMNucleationModelBase.html">QMOMNucleationModelBase</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56a2844db912134d1361a12b0c29cdbd">nucleation_model</a></td></tr>
 <tr class="memitem:a6a324392660284fb3c764206eee45000" id="r_a6a324392660284fb3c764206eee45000"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classQMOMCoalescenceModelBase.html">QMOMCoalescenceModelBase</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a324392660284fb3c764206eee45000">coalescence_model</a></td></tr>
+<tr class="memitem:a86456a6b701ef215b7a6d23bef1e92b9" id="r_a86456a6b701ef215b7a6d23bef1e92b9"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classQMOMLipidNanoparticleMixture.html">QMOMLipidNanoparticleMixture</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86456a6b701ef215b7a6d23bef1e92b9">lipid_mixture</a></td></tr>
 <tr class="memitem:a6cfbda858812db91437d251cee90a246" id="r_a6cfbda858812db91437d251cee90a246"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cfbda858812db91437d251cee90a246">local_scalars</a></td></tr>
+<tr class="memitem:a5e222bf1c8923bc89bfb40426bb5980a" id="r_a5e222bf1c8923bc89bfb40426bb5980a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e222bf1c8923bc89bfb40426bb5980a">has_negative_local_scalars</a> = false</td></tr>
 <tr class="memitem:acaab08dbb7a848c345128df911c13e14" id="r_acaab08dbb7a848c345128df911c13e14"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acaab08dbb7a848c345128df911c13e14">node_weights</a></td></tr>
 <tr class="memitem:aa601677f6b5e52abaede81c8088f58fa" id="r_aa601677f6b5e52abaede81c8088f58fa"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa601677f6b5e52abaede81c8088f58fa">node_abscissas</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Phase-space mechanisms of the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> physics. </p>
 <p>They are built from the parameters of the "QMOM" subsection: the models of the enabled mechanisms, wrapped into the callbacks of QMOMKit.</p>
+<p>The models depend on the process. With the generic process, they are given by the "growth", "nucleation" and "coalescence" subsections. With the lipid_nanoparticle_production process, they are the models of the process, whose parameters are in the "lipid nanoparticle production" subsection, and the particles consume the free lipids (see <a class="el" href="#a2d1312ded962d2e32e5fc764abb89cd6" title="Update the scalars of a degree of freedom with the change of its moments over the phase-space step.">update_local_scalars()</a>).</p>
 <p>The callbacks are built once, at construction, and read the local scalars stored in this object: <a class="el" href="#abe28255c9bf3f2ecccef4a26526690d0" title="Set the values of the scalars at the degree of freedom whose moments are evolved next (see the file d...">set_local_scalars()</a> must be called at every degree of freedom, before its moments are evolved. Since the callbacks refer to this object, it can be neither copied nor moved. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00519">519</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00873">873</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a59eb8eb401b3e7cd1589397d478b8833" name="a59eb8eb401b3e7cd1589397d478b8833"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a59eb8eb401b3e7cd1589397d478b8833">&#9670;&#160;</a></span>QMOMSourceTerms() <span class="overload">[1/2]</span></h2>
@@ -153,9 +160,9 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00296">296</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00594">594</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l01004">Parameters::QMOM::coalescence</a>, <a class="el" href="qmom__source__terms_8h_source.html#l00618">coalescence_model</a>, <a class="el" href="qmom__source__terms_8cc_source.html#l00360">compute_nucleation_moment_rates()</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00990">Parameters::QMOM::enable_coalescence</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00992">Parameters::QMOM::enable_growth</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00988">Parameters::QMOM::enable_nucleation</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00996">Parameters::QMOM::growth</a>, <a class="el" href="qmom__source__terms_8h_source.html#l00612">growth_model</a>, <a class="el" href="qmom__source__terms_8h_source.html#l00621">local_scalars</a>, <a class="el" href="qmom__source__terms_8cc_source.html#l00191">QMOMCoalescenceModelBase::model_cast()</a>, <a class="el" href="qmom__source__terms_8cc_source.html#l00031">QMOMGrowthModelBase::model_cast()</a>, <a class="el" href="qmom__source__terms_8cc_source.html#l00104">QMOMNucleationModelBase::model_cast()</a>, <a class="el" href="qmom__source__terms_8h_source.html#l00626">node_abscissas</a>, <a class="el" href="qmom__source__terms_8h_source.html#l00625">node_weights</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01000">Parameters::QMOM::nucleation</a>, and <a class="el" href="qmom__source__terms_8h_source.html#l00615">nucleation_model</a>.</p>
+<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l01060">Parameters::QMOM::coalescence</a>, <a class="el" href="qmom__source__terms_8h_source.html#l01035">coalescence_model</a>, <a class="el" href="qmom__source__terms_8cc_source.html#l00701">compute_nucleation_moment_rates()</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01046">Parameters::QMOM::enable_coalescence</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01048">Parameters::QMOM::enable_growth</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01044">Parameters::QMOM::enable_nucleation</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00753">Parameters::generic</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01052">Parameters::QMOM::growth</a>, <a class="el" href="qmom__source__terms_8h_source.html#l01029">growth_model</a>, <a class="el" href="qmom__source__terms_8h_source.html#l01039">lipid_mixture</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01067">Parameters::QMOM::lipid_nanoparticle_production</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00754">Parameters::lipid_nanoparticle_production</a>, <a class="el" href="qmom__source__terms_8h_source.html#l01042">local_scalars</a>, <a class="el" href="qmom__source__terms_8cc_source.html#l00195">QMOMCoalescenceModelBase::model_cast()</a>, <a class="el" href="qmom__source__terms_8cc_source.html#l00035">QMOMGrowthModelBase::model_cast()</a>, <a class="el" href="qmom__source__terms_8cc_source.html#l00108">QMOMNucleationModelBase::model_cast()</a>, <a class="el" href="qmom__source__terms_8h_source.html#l01052">node_abscissas</a>, <a class="el" href="qmom__source__terms_8h_source.html#l01051">node_weights</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01056">Parameters::QMOM::nucleation</a>, <a class="el" href="qmom__source__terms_8h_source.html#l01032">nucleation_model</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01070">Parameters::QMOM::physical_constants</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l01021">Parameters::QMOM::process</a>.</p>
 
 </div>
 </div>
@@ -182,7 +189,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="qmom__source__terms_8cc_source.html#l00296">QMOMSourceTerms()</a>.</p>
+<p class="reference">References <a class="el" href="qmom__source__terms_8cc_source.html#l00594">QMOMSourceTerms()</a>.</p>
 
 </div>
 </div>
@@ -207,18 +214,74 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Compute the rate of change of the moments due to the nucleation alone, which is zero if the nucleation is disabled. </p>
-<p>It is used where there are no particles, so that there is no quadrature to grow or coalesce.</p>
+<p>It is used where there are no particles, so that there is no phase-space quadrature to grow or coalesce.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">time</td><td>Time, in s. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">moment_rates</td><td>Rates of change dM_k/dt of the moments, of the size of the number of moments. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">moment_rates</td><td>Rates of change \(dM_k/dt\) of the moments, of the size of the number of moments. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00360">360</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00701">701</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00621">local_scalars</a>, and <a class="el" href="qmom__source__terms_8h_source.html#l00615">nucleation_model</a>.</p>
+<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l01042">local_scalars</a>, and <a class="el" href="qmom__source__terms_8h_source.html#l01032">nucleation_model</a>.</p>
+
+</div>
+</div>
+<a id="ae258a1cf170901abf6a932f02ed9fdb6" name="ae258a1cf170901abf6a932f02ed9fdb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae258a1cf170901abf6a932f02ed9fdb6">&#9670;&#160;</a></span>local_scalars_are_clipped()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool QMOMSourceTerms::local_scalars_are_clipped </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Indicate whether the mechanisms compute their rates from clipped values of the local scalars. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if the current local scalars are clipped. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00681">681</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00763">Parameters::ethanol_concentration</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00765">Parameters::free_lipids_concentration</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00777">Parameters::get_scalar_index()</a>, <a class="el" href="qmom__source__terms_8h_source.html#l01039">lipid_mixture</a>, and <a class="el" href="qmom__source__terms_8h_source.html#l01042">local_scalars</a>.</p>
+
+</div>
+</div>
+<a id="aa0f7a5984877e9b74856d34725da1e43" name="aa0f7a5984877e9b74856d34725da1e43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0f7a5984877e9b74856d34725da1e43">&#9670;&#160;</a></span>local_scalars_are_negative()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool QMOMSourceTerms::local_scalars_are_negative </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indicate whether the last call of <a class="el" href="#a2d1312ded962d2e32e5fc764abb89cd6" title="Update the scalars of a degree of freedom with the change of its moments over the phase-space step.">update_local_scalars()</a> drove a scalar to a negative value beyond round-off, i.e. whether the particles consumed more of a scalar than available. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if a scalar became negative beyond round-off. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00967">967</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+
+<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l01046">has_negative_local_scalars</a>.</p>
 
 </div>
 </div>
@@ -248,9 +311,9 @@ Private Attributes</h2></td></tr>
 <p>Indicate whether the nucleation is enabled. </p>
 <dl class="section return"><dt>Returns</dt><dd>True if the nucleation is enabled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00540">540</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00894">894</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00615">nucleation_model</a>.</p>
+<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l01032">nucleation_model</a>.</p>
 
 </div>
 </div>
@@ -277,7 +340,40 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="qmom__source__terms_8cc_source.html#l00296">QMOMSourceTerms()</a>.</p>
+<p class="reference">References <a class="el" href="qmom__source__terms_8cc_source.html#l00594">QMOMSourceTerms()</a>.</p>
+
+</div>
+</div>
+<a id="ad69072cad13579b274e4590e28405cd1" name="ad69072cad13579b274e4590e28405cd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad69072cad13579b274e4590e28405cd1">&#9670;&#160;</a></span>scalars_are_coupled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool QMOMSourceTerms::scalars_are_coupled </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indicate whether the phase-space evolution changes the scalars. </p>
+<p>If it does, <a class="el" href="#a2d1312ded962d2e32e5fc764abb89cd6" title="Update the scalars of a degree of freedom with the change of its moments over the phase-space step.">update_local_scalars()</a> must be called.</p>
+<dl class="section return"><dt>Returns</dt><dd>True if the particles exchange mass with the scalars. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00917">917</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+
+<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l01039">lipid_mixture</a>.</p>
 
 </div>
 </div>
@@ -304,9 +400,51 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00354">354</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00675">675</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00621">local_scalars</a>.</p>
+<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l01042">local_scalars</a>.</p>
+
+</div>
+</div>
+<a id="a2d1312ded962d2e32e5fc764abb89cd6" name="a2d1312ded962d2e32e5fc764abb89cd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d1312ded962d2e32e5fc764abb89cd6">&#9670;&#160;</a></span>update_local_scalars()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void QMOMSourceTerms::update_local_scalars </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>moments_before</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>moments_after</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scalars</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update the scalars of a degree of freedom with the change of its moments over the phase-space step. </p>
+<p>Only the processes whose particles exchange mass with the scalars (see <a class="el" href="#ad69072cad13579b274e4590e28405cd1" title="Indicate whether the phase-space evolution changes the scalars.">scalars_are_coupled()</a>) change them; the scalars of the other processes, such as the generic process, are left unchanged. Since the mechanisms use the scalars at the start of the phase-space step, a large time step can drive a scalar to a negative value: a negative value within round-off is set to zero, while a larger one is recorded (see <a class="el" href="#aa0f7a5984877e9b74856d34725da1e43" title="Indicate whether the last call of update_local_scalars() drove a scalar to a negative value beyond ro...">local_scalars_are_negative()</a>).</p>
+<p>With <span class="tt">set process = lipid nanoparticle production</span>, the mass of lipid gained by the particles is taken from the free lipids: \(C \leftarrow C - \rho_l k_v (M_3 - M_3^0)\), with \(\rho_l\) the density of the lipid and \(k_v\) the volume shape factor. The other scalars are unchanged.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">moments_before</td><td>Moments before the phase-space step. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">moments_after</td><td>Moments after the phase-space step. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">scalars</td><td>Scalars of the degree of freedom, before the phase-space step on input and after it on output. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00712">712</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00765">Parameters::free_lipids_concentration</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00777">Parameters::get_scalar_index()</a>, <a class="el" href="qmom__source__terms_8h_source.html#l01046">has_negative_local_scalars</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00830">Parameters::QMOMLipidNanoparticleProduction::lipid_density</a>, <a class="el" href="qmom__source__terms_8h_source.html#l01039">lipid_mixture</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l00822">Parameters::QMOMLipidNanoparticleProduction::shape_factor</a>.</p>
 
 </div>
 </div>
@@ -333,7 +471,7 @@ Private Attributes</h2></td></tr>
 
 <p>Coalescence model, or nullptr if the coalescence is disabled. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00618">618</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l01035">1035</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 
 </div>
 </div>
@@ -359,7 +497,57 @@ Private Attributes</h2></td></tr>
 
 <p>Growth model, or nullptr if the growth is disabled. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00612">612</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l01029">1029</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+
+</div>
+</div>
+<a id="a5e222bf1c8923bc89bfb40426bb5980a" name="a5e222bf1c8923bc89bfb40426bb5980a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e222bf1c8923bc89bfb40426bb5980a">&#9670;&#160;</a></span>has_negative_local_scalars</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool QMOMSourceTerms::has_negative_local_scalars = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Whether the last <a class="el" href="#a2d1312ded962d2e32e5fc764abb89cd6" title="Update the scalars of a degree of freedom with the change of its moments over the phase-space step.">update_local_scalars()</a> drove a scalar to a negative value beyond round-off </p>
+
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l01046">1046</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+
+</div>
+</div>
+<a id="a86456a6b701ef215b7a6d23bef1e92b9" name="a86456a6b701ef215b7a6d23bef1e92b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86456a6b701ef215b7a6d23bef1e92b9">&#9670;&#160;</a></span>lipid_mixture</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classQMOMLipidNanoparticleMixture.html">QMOMLipidNanoparticleMixture</a>&gt; QMOMSourceTerms::lipid_mixture</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Properties of the mixture of the lipid nanoparticle production, or nullptr for the generic process </p>
+
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l01039">1039</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 
 </div>
 </div>
@@ -385,7 +573,7 @@ Private Attributes</h2></td></tr>
 
 <p>Values of the scalars at the degree of freedom being evolved. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00621">621</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l01042">1042</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 
 </div>
 </div>
@@ -409,7 +597,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00626">626</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l01052">1052</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 
 </div>
 </div>
@@ -432,9 +620,9 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Weights and abscissas of the quadrature nodes, gathered for the coalescence. They are members to avoid an allocation at every call. </p>
+<p>Weights and abscissas of the nodes of the phase-space quadrature, gathered for the coalescence. They are members to avoid an allocation at every call. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00625">625</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l01051">1051</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 
 </div>
 </div>
@@ -460,7 +648,7 @@ Private Attributes</h2></td></tr>
 
 <p>Nucleation model, or nullptr if the nucleation is disabled. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00615">615</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l01032">1032</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 
 </div>
 </div>

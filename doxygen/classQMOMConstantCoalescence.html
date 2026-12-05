@@ -120,9 +120,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:af5bdac7c19b8759fa9235e7fe3dd2a69 inherit pub_static_methods_classQMOMCoalescenceModelBase" id="r_af5bdac7c19b8759fa9235e7fe3dd2a69"><td class="memItemLeft" align="right" valign="top">static std::unique_ptr&lt; <a class="el" href="classQMOMCoalescenceModelBase.html">QMOMCoalescenceModelBase</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classQMOMCoalescenceModelBase.html#af5bdac7c19b8759fa9235e7fe3dd2a69">model_cast</a> (const <a class="el" href="structParameters_1_1QMOMCoalescence.html">Parameters::QMOMCoalescence</a> &amp;coalescence_parameters)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Constant coalescence kernel: beta = a. Then dM_0/dt = -a M_0^2 / 2. </p>
+<div class="textblock"><p>Constant coalescence kernel: \(\beta = a\). Then \(dM_0/dt = -a M_0^2 / 2\). </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00435">435</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00447">447</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="af8bfb1037571a0ac1ff9873a8389ffe0" name="af8bfb1037571a0ac1ff9873a8389ffe0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af8bfb1037571a0ac1ff9873a8389ffe0">&#9670;&#160;</a></span>QMOMConstantCoalescence()</h2>
@@ -150,14 +150,14 @@ Additional Inherited Members</h2></td></tr>
 <p>Constructor. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">coalescence_coefficient</td><td>Kernel a, in m^3/s. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">coalescence_coefficient</td><td>Kernel \(a\), in m^3/s. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00258">258</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00262">262</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00464">coalescence_coefficient</a>.</p>
+<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00476">coalescence_coefficient</a>.</p>
 
 </div>
 </div>
@@ -199,7 +199,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Compute the coalescence kernel: beta = a. </p>
+<p>Compute the coalescence kernel: \(\beta = a\). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">time</td><td>Time, in s (unused). </td></tr>
@@ -209,13 +209,13 @@ Additional Inherited Members</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Kernel a, in m^3/s. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Kernel \(a\), in m^3/s. </dd></dl>
 
 <p>Implements <a class="el" href="classQMOMCoalescenceModelBase.html#a44ea0161e6405c90e77ffde71f75f062">QMOMCoalescenceModelBase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00264">264</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00268">268</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00464">coalescence_coefficient</a>.</p>
+<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00476">coalescence_coefficient</a>.</p>
 
 </div>
 </div>
@@ -240,9 +240,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Kernel a [m^3/s]. </p>
+<p>Kernel \(a\) [m^3/s]. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00464">464</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00476">476</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 
 </div>
 </div>

@@ -120,10 +120,10 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:af5bdac7c19b8759fa9235e7fe3dd2a69 inherit pub_static_methods_classQMOMCoalescenceModelBase" id="r_af5bdac7c19b8759fa9235e7fe3dd2a69"><td class="memItemLeft" align="right" valign="top">static std::unique_ptr&lt; <a class="el" href="classQMOMCoalescenceModelBase.html">QMOMCoalescenceModelBase</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classQMOMCoalescenceModelBase.html#af5bdac7c19b8759fa9235e7fe3dd2a69">model_cast</a> (const <a class="el" href="structParameters_1_1QMOMCoalescence.html">Parameters::QMOMCoalescence</a> &amp;coalescence_parameters)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Coalescence kernel given by an expression of the sizes xi_1 and xi_2 of the two particles and of the time t. </p>
+<div class="textblock"><p>Coalescence kernel given by an expression of the sizes \(\xi_1\) and \(\xi_2\) of the two particles and of the time \(t\). </p>
 <p>The expression is evaluated by a parser for every pair of nodes, which is slower than the constant model. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00474">474</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00486">486</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a8abdb467a990547eec1d1451e423b725" name="a8abdb467a990547eec1d1451e423b725"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8abdb467a990547eec1d1451e423b725">&#9670;&#160;</a></span>QMOMFunctionCoalescence()</h2>
@@ -156,9 +156,9 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00273">273</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00277">277</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00505">coalescence_function</a>.</p>
+<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00517">coalescence_function</a>.</p>
 
 </div>
 </div>
@@ -205,18 +205,18 @@ Additional Inherited Members</h2></td></tr>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">time</td><td>Time, in s. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">local_scalars</td><td>Values of the scalars at the degree of freedom (unused). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">first_size</td><td>Size xi_1 of the first particle, in m. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">second_size</td><td>Size xi_2 of the second particle, in m.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">first_size</td><td>Size \(\xi_1\) of the first particle, in m. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">second_size</td><td>Size \(\xi_2\) of the second particle, in m.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Kernel beta(xi_1, xi_2), in m^3/s. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Kernel \(\beta(\xi_1, \xi_2)\), in m^3/s. </dd></dl>
 
 <p>Implements <a class="el" href="classQMOMCoalescenceModelBase.html#a44ea0161e6405c90e77ffde71f75f062">QMOMCoalescenceModelBase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00286">286</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00290">290</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00505">coalescence_function</a>.</p>
+<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00517">coalescence_function</a>.</p>
 
 </div>
 </div>
@@ -242,7 +242,7 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 <p>Kernel as a function of xi_1 and xi_2 (the "spatial" variables) and t. It is mutable, since its time is set at every evaluation. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00505">505</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00517">517</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 
 </div>
 </div>

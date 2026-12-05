@@ -99,7 +99,7 @@ $(function() {
 <div class="dynheader">
 Inheritance diagram for QMOMGrowthModelBase:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classQMOMGrowthModelBase__inherit__graph.svg" width="550" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classQMOMGrowthModelBase__inherit__graph.svg" width="800" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -113,7 +113,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Base class of the growth models. </p>
-<p>The growth rate G is the velocity of the particle size xi in phase space, in m/s: the abscissa of every node of the quadrature moves with dxi/dt = G, while its weight is unchanged. </p>
+<p>The growth rate \(G\) is the velocity of the particle size \(\xi\) in phase space, in m/s: the abscissa of every node of the phase-space quadrature moves with \(d\xi/dt = G\), while its weight is unchanged. </p>
 
 <p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00058">58</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -180,7 +180,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Compute the growth rate of every node of the quadrature. </p>
+<p>Compute the growth rate of every node of the phase-space quadrature. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">time</td><td>Time, in s. </td></tr>
@@ -191,7 +191,7 @@ Static Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p>Implemented in <a class="el" href="classQMOMConstantGrowth.html#a649f7b181b0238e58b7433163c2bb92e">QMOMConstantGrowth</a>, <a class="el" href="classQMOMFunctionGrowth.html#a7bf0be8169c1d6f7b942ef91a468c5aa">QMOMFunctionGrowth</a>, and <a class="el" href="classQMOMLinearGrowth.html#a1845155b2e8b2c08e9f3c175ea38872c">QMOMLinearGrowth</a>.</p>
+<p>Implemented in <a class="el" href="classQMOMConstantGrowth.html#a649f7b181b0238e58b7433163c2bb92e">QMOMConstantGrowth</a>, <a class="el" href="classQMOMFunctionGrowth.html#a7bf0be8169c1d6f7b942ef91a468c5aa">QMOMFunctionGrowth</a>, <a class="el" href="classQMOMLinearGrowth.html#a1845155b2e8b2c08e9f3c175ea38872c">QMOMLinearGrowth</a>, and <a class="el" href="classQMOMLipidNanoparticleGrowth.html#a39c35cc4d76230bd55f75d32ac0f5cb1">QMOMLipidNanoparticleGrowth</a>.</p>
 
 </div>
 </div>
@@ -227,9 +227,9 @@ Static Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Growth model. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00031">31</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00035">35</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00581">Parameters::constant</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00583">Parameters::function</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00602">Parameters::QMOMGrowth::function_expression</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00598">Parameters::QMOMGrowth::growth_coefficient</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00582">Parameters::linear</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l00595">Parameters::QMOMGrowth::model</a>.</p>
+<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00583">Parameters::constant</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00585">Parameters::function</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00604">Parameters::QMOMGrowth::function_expression</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00600">Parameters::QMOMGrowth::growth_coefficient</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00584">Parameters::linear</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l00597">Parameters::QMOMGrowth::model</a>.</p>
 
 </div>
 </div>

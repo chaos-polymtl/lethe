@@ -109,9 +109,13 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Log-normal distribution of the sizes of the nuclei, given by its mean size and standard deviation. </p>
-<p>Its moments are E[xi^k] = exp(k mu + k^2 s^2 / 2), with s^2 = ln(1 + sigma^2 / m^2) and mu = ln(m) - s^2 / 2, where m is the mean size and sigma the standard deviation. </p>
+<p>Its moments are   </p><p class="formulaDsp">
+\[E[\xi^k] = \exp\left(k \mu + \frac{k^2 s^2}{2}\right),
+\]
+</p>
+<p> with \(s^2 = \ln(1 + \sigma^2 / m^2)\) and \(\mu = \ln m - s^2 / 2\), where \(m\) is the mean size and \(\sigma\) the standard deviation. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00245">245</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00252">252</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aab71b9d6a03c30e2dbfeb927076411a3" name="aab71b9d6a03c30e2dbfeb927076411a3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aab71b9d6a03c30e2dbfeb927076411a3">&#9670;&#160;</a></span>QMOMLogNormalNuclei()</h2>
@@ -135,15 +139,15 @@ Private Attributes</h2></td></tr>
 <p>Constructor. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">mean_size</td><td>Mean size m of the nuclei, in m. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">standard_deviation</td><td>Standard deviation sigma of the size of the nuclei, in m. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mean_size</td><td>Mean size \(m\) of the nuclei, in m. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">standard_deviation</td><td>Standard deviation \(\sigma\) of the size of the nuclei, in m. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00129">129</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00133">133</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00270">log_mean</a>, and <a class="el" href="qmom__source__terms_8h_source.html#l00273">log_variance</a>.</p>
+<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00277">log_mean</a>, and <a class="el" href="qmom__source__terms_8h_source.html#l00280">log_variance</a>.</p>
 
 </div>
 </div>
@@ -167,18 +171,18 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Fill the rates of change of the moments due to a nucleation at the rate J: dM_k/dt = J E[xi^k]. </p>
+<p>Fill the rates of change of the moments due to a nucleation at the rate \(J\): \(dM_k/dt = J E[\xi^k]\). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">nucleation_rate</td><td>Nucleation rate J, in 1/(m^3 s). </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">moment_rates</td><td>Rates of change dM_k/dt of the moments. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nucleation_rate</td><td>Nucleation rate \(J\), in 1/(m^3 s). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">moment_rates</td><td>Rates of change \(dM_k/dt\) of the moments. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00139">139</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00143">143</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00270">log_mean</a>, and <a class="el" href="qmom__source__terms_8h_source.html#l00273">log_variance</a>.</p>
+<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00277">log_mean</a>, and <a class="el" href="qmom__source__terms_8h_source.html#l00280">log_variance</a>.</p>
 
 </div>
 </div>
@@ -203,9 +207,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Mean mu of the logarithm of the size. </p>
+<p>Mean \(\mu\) of the logarithm of the size. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00270">270</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00277">277</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 
 </div>
 </div>
@@ -229,9 +233,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Variance s^2 of the logarithm of the size. </p>
+<p>Variance \(s^2\) of the logarithm of the size. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00273">273</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00280">280</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 
 </div>
 </div>

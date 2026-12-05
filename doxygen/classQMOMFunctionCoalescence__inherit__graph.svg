@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Coalescence kernel given by an expression of the sizes xi_1 and xi_2 of the two particles and of the ...">
+<g id="a_Node000001"><a xlink:title="Coalescence kernel given by an expression of the sizes &#160;and &#160;of the two particles and of the time .">
 <polygon fill="#999999" stroke="#666666" points="158.12,-20.75 6.38,-20.75 6.38,0 158.12,0 158.12,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="82.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">QMOMFunctionCoalescence</text>
 </a>

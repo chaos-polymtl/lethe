@@ -74,6 +74,7 @@ var searchData=
   ['group_5ffiles_71',['group_files',['../structParameters_1_1SimulationControl.html#a6af3fe0ec3086f2404b1ab55f018b9ea',1,'Parameters::SimulationControl::group_files'],['../classSimulationControl.html#a429314ab2484156fb5abbcdb6e5182e4',1,'SimulationControl::group_files']]],
   ['growth_72',['growth',['../structParameters_1_1QMOM.html#a827eb166475b039291de8d6be996ad5f',1,'Parameters::QMOM']]],
   ['growth_5fcoefficient_73',['growth_coefficient',['../structParameters_1_1QMOMGrowth.html#af7f2e72efef66208b76007214c5c5257',1,'Parameters::QMOMGrowth::growth_coefficient'],['../classQMOMConstantGrowth.html#aeb2d4210095d4995edb8aa0e267439f7',1,'QMOMConstantGrowth::growth_coefficient'],['../classQMOMLinearGrowth.html#a027b9bcc3aca7f143945b650ad58a1df',1,'QMOMLinearGrowth::growth_coefficient']]],
-  ['growth_5ffunction_74',['growth_function',['../classQMOMFunctionGrowth.html#aacd4f62672ae848300340d7918f7b967',1,'QMOMFunctionGrowth']]],
-  ['growth_5fmodel_75',['growth_model',['../classQMOMSourceTerms.html#af06651a47b2b05e7d735b84a4456f426',1,'QMOMSourceTerms']]]
+  ['growth_5ffactor_74',['growth_factor',['../structParameters_1_1QMOMLipidNanoparticleProduction.html#a0c4fe802ef85c3bd11d840976be5abc3',1,'Parameters::QMOMLipidNanoparticleProduction']]],
+  ['growth_5ffunction_75',['growth_function',['../classQMOMFunctionGrowth.html#aacd4f62672ae848300340d7918f7b967',1,'QMOMFunctionGrowth']]],
+  ['growth_5fmodel_76',['growth_model',['../classQMOMSourceTerms.html#af06651a47b2b05e7d735b84a4456f426',1,'QMOMSourceTerms']]]
 ];

@@ -1,5 +1,5 @@
 <map id="QMOMFunctionNucleation" name="QMOMFunctionNucleation">
-<area shape="rect" id="Node000001" title="Nucleation rate J given by an expression of the time t." alt="" coords="14,81,204,109"/>
+<area shape="rect" id="Node000001" title="Nucleation rate &#160;given by an expression of the time ." alt="" coords="14,81,204,109"/>
 <area shape="rect" id="Node000002" href="$classQMOMNucleationModelBase.html" title="Base class of the nucleation models." alt="" coords="5,5,213,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,47,111,82,107,79,107,51"/>
 </map>

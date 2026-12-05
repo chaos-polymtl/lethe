@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Constant coalescence kernel: beta = a. Then dM_0/dt = &#45;a M_0^2 / 2.">
+<g id="a_Node000001"><a xlink:title="Constant coalescence kernel: . Then .">
 <polygon fill="#999999" stroke="#666666" points="159.25,-20.75 5.25,-20.75 5.25,0 159.25,0 159.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="82.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">QMOMConstantCoalescence</text>
 </a>

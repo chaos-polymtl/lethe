@@ -1,5 +1,5 @@
 <map id="QMOMConstantGrowth" name="QMOMConstantGrowth">
-<area shape="rect" id="Node000001" title="Constant growth: G = a. All the sizes increase by the same amount." alt="" coords="12,81,183,109"/>
+<area shape="rect" id="Node000001" title="Constant growth: . All the sizes increase by the same amount." alt="" coords="12,81,183,109"/>
 <area shape="rect" id="Node000002" href="$classQMOMGrowthModelBase.html" title="Base class of the growth models." alt="" coords="5,5,190,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,47,100,82,95,80,96,51"/>
 </map>

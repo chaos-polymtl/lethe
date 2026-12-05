@@ -265,6 +265,9 @@ Enumerations</h2></td></tr>
 <tr class="memitem:aa1aad565d06130ff92d60f4b98b9e1f3" id="r_aa1aad565d06130ff92d60f4b98b9e1f3"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1aad565d06130ff92d60f4b98b9e1f3">QMOMProcess</a> : std::int8_t { <a class="el" href="#aa1aad565d06130ff92d60f4b98b9e1f3a3d517f8924ac7fd03699a29d97dc52d9">generic</a>
 , <a class="el" href="#aa1aad565d06130ff92d60f4b98b9e1f3a28d39ac7af5f1c4aa5c13b6466200eba">lipid_nanoparticle_production</a>
  }</td></tr>
+<tr class="memitem:abfd0b55bbb8c2d77dc24b42c08455c0d" id="r_abfd0b55bbb8c2d77dc24b42c08455c0d"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfd0b55bbb8c2d77dc24b42c08455c0d">QMOMLipidNanoparticleScalar</a> : std::int8_t { <a class="el" href="#abfd0b55bbb8c2d77dc24b42c08455c0daa0d6da1c041978c8005fc300bba3d3b0">ethanol_concentration</a>
+, <a class="el" href="#abfd0b55bbb8c2d77dc24b42c08455c0daa63dca16308890f3b8de250c67dc0ee1">free_lipids_concentration</a>
+ }</td></tr>
 <tr class="memitem:ab94fb2081fcd1b3587eb7249d321ef89" id="r_ab94fb2081fcd1b3587eb7249d321ef89"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab94fb2081fcd1b3587eb7249d321ef89">QMOMDistributionType</a> : std::int8_t { <br />
 &#160;&#160;<a class="el" href="#ab94fb2081fcd1b3587eb7249d321ef89a334c4a4c42fdb79d7ebc3e73b517e6f8">none</a>
 , <a class="el" href="#ab94fb2081fcd1b3587eb7249d321ef89afea087517c26fadd409bd4b9dc642555">normal</a>
@@ -301,6 +304,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a5fb7113b91c00be9fa2bae1fd229f8ce" id="r_a5fb7113b91c00be9fa2bae1fd229f8ce"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="#a91f1943180a615249347b911b0ed3919">Verbosity</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5fb7113b91c00be9fa2bae1fd229f8ce">quiet_or_verbose</a> ()</td></tr>
 <tr class="memitem:a6726a46b08f9f7a1b3997ad46ace9792" id="r_a6726a46b08f9f7a1b3997ad46ace9792"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="core_2utilities_8h.html#a531b11144471be78ff65a91c9847127f">DeprecatedEnumNames</a>&lt; <a class="el" href="#af7808f8635a6a7dc05ee8c1487118f2f">FluidIndicator</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6726a46b08f9f7a1b3997ad46ace9792">deprecated_fluid_indicator_names</a> ()</td></tr>
 <tr class="memitem:ac1af034a210d86aca1157e2fd75b9ab5" id="r_ac1af034a210d86aca1157e2fd75b9ab5"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="#af7808f8635a6a7dc05ee8c1487118f2f">FluidIndicator</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1af034a210d86aca1157e2fd75b9ab5">single_fluid_indicators</a> ()</td></tr>
+<tr class="memitem:a4f25678069049bd6d8a320f7d8164938" id="r_a4f25678069049bd6d8a320f7d8164938"><td class="memItemLeft" align="right" valign="top">constexpr unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f25678069049bd6d8a320f7d8164938">get_scalar_index</a> (const <a class="el" href="#abfd0b55bbb8c2d77dc24b42c08455c0d">QMOMLipidNanoparticleScalar</a> scalar)</td></tr>
 <tr class="memitem:a80d4aa2bd6536b0f61cf8e6053928822" id="r_a80d4aa2bd6536b0f61cf8e6053928822"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80d4aa2bd6536b0f61cf8e6053928822">get_number_of_distribution_parameters</a> (const <a class="el" href="#ab94fb2081fcd1b3587eb7249d321ef89">QMOMDistributionType</a> distribution_type)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -471,7 +475,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ae2409eaf7621323659ebf4a3ec3c77d2a62cd275989e78ee56a81f0265a87562e" name="ae2409eaf7621323659ebf4a3ec3c77d2a62cd275989e78ee56a81f0265a87562e"></a>power&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00142">142</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00144">144</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -499,7 +503,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="aea64bd5414c051b692d8df44e5ccd369a3c78b35502b2693fefdfc51cba3a53a5" name="aea64bd5414c051b692d8df44e5ccd369a3c78b35502b2693fefdfc51cba3a53a5"></a>manual&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00092">92</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00094">94</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -531,7 +535,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00101">101</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00103">103</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -566,7 +570,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="af7f1dc7c6e6c0acaebb4395af3c3f07ba5c0dbba3a6ee4ac0eb26cfee75ccb8b4" name="af7f1dc7c6e6c0acaebb4395af3c3f07ba5c0dbba3a6ee4ac0eb26cfee75ccb8b4"></a>tanh&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00085">85</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00087">87</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -701,7 +705,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="afdb1b04689ac746aed8ed58f90fa4855ac1c425268e68385d1ab5074c17a94f14" name="afdb1b04689ac746aed8ed58f90fa4855ac1c425268e68385d1ab5074c17a94f14"></a>function&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00687">687</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00689">689</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -725,8 +729,8 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Family of the particle size distribution from which the moments of the <a class="el" href="structParameters_1_1QMOM.html" title="Parameters of the quadrature method of moments (QMOM) physics, declared in the &quot;QMOM&quot; subsection.">QMOM</a> physics are computed. The moments of each family are computed analytically by QMOMKit: </p>
-<ul>
+<p>Family of the particle size distribution from which the moments of the <a class="el" href="structParameters_1_1QMOM.html" title="Parameters of the quadrature method of moments (QMOM) physics, declared in the &quot;QMOM&quot; subsection.">QMOM</a> physics are computed. </p>
+<p>The moments of each family are computed analytically by QMOMKit. The families and their parameters are:</p><ul>
 <li>none: no particles, all the moments are zero;</li>
 <li>normal: mean and standard deviation;</li>
 <li>lognormal: mean and standard deviation of the logarithm of the size;</li>
@@ -747,7 +751,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ab94fb2081fcd1b3587eb7249d321ef89a60ba97903782b06ec74363098e7697d9" name="ab94fb2081fcd1b3587eb7249d321ef89a60ba97903782b06ec74363098e7697d9"></a>chi_squared&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00864">864</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00919">919</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -783,7 +787,39 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a036cfc93397c499e10ff7ef7b3450c15ac1c425268e68385d1ab5074c17a94f14" name="a036cfc93397c499e10ff7ef7b3450c15ac1c425268e68385d1ab5074c17a94f14"></a>function&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00579">579</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00581">581</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+
+</div>
+</div>
+<a id="abfd0b55bbb8c2d77dc24b42c08455c0d" name="abfd0b55bbb8c2d77dc24b42c08455c0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfd0b55bbb8c2d77dc24b42c08455c0d">&#9670;&#160;</a></span>QMOMLipidNanoparticleScalar</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#abfd0b55bbb8c2d77dc24b42c08455c0d">Parameters::QMOMLipidNanoparticleScalar</a> : std::int8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Scalars imposed by the lipid nanoparticle production process. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="abfd0b55bbb8c2d77dc24b42c08455c0daa0d6da1c041978c8005fc300bba3d3b0" name="abfd0b55bbb8c2d77dc24b42c08455c0daa0d6da1c041978c8005fc300bba3d3b0"></a>ethanol_concentration&#160;</td><td class="fielddoc"><p>Ethanol (organic phase) concentration [kg/m^3]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="abfd0b55bbb8c2d77dc24b42c08455c0daa63dca16308890f3b8de250c67dc0ee1" name="abfd0b55bbb8c2d77dc24b42c08455c0daa63dca16308890f3b8de250c67dc0ee1"></a>free_lipids_concentration&#160;</td><td class="fielddoc"><p>Concentration of the lipids that are not in the particles [kg/m^3]. </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00760">760</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -817,7 +853,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a4eeb91f6f1fd12f4c6b2c4259fc40085ac1c425268e68385d1ab5074c17a94f14" name="a4eeb91f6f1fd12f4c6b2c4259fc40085ac1c425268e68385d1ab5074c17a94f14"></a>function&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00629">629</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00631">631</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -847,7 +883,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="aa1aad565d06130ff92d60f4b98b9e1f3a28d39ac7af5f1c4aa5c13b6466200eba" name="aa1aad565d06130ff92d60f4b98b9e1f3a28d39ac7af5f1c4aa5c13b6466200eba"></a>lipid_nanoparticle_production&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00747">747</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00751">751</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -871,8 +907,8 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Operator splitting scheme between the physical-space transport (T) and the phase-space evolution (P) of the <a class="el" href="structParameters_1_1QMOM.html" title="Parameters of the quadrature method of moments (QMOM) physics, declared in the &quot;QMOM&quot; subsection.">QMOM</a> fields: </p>
-<ul>
+<p>Operator splitting scheme between the physical-space transport (T) and the phase-space evolution (P) of the <a class="el" href="structParameters_1_1QMOM.html" title="Parameters of the quadrature method of moments (QMOM) physics, declared in the &quot;QMOM&quot; subsection.">QMOM</a> fields. </p>
+<p>The schemes are:</p><ul>
 <li>lie: T then P over the whole time step (first order);</li>
 <li>strang: P over half a time step, T, then P over half a time step (second order). </li>
 </ul>
@@ -881,7 +917,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="aec26a1b6eefc3583c45b415f2fa91e78a09393b89e071daa6711ae0a264f34398" name="aec26a1b6eefc3583c45b415f2fa91e78a09393b89e071daa6711ae0a264f34398"></a>strang&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00737">737</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00741">741</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -919,7 +955,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a34edd9cb3faad925234f73958172eb84a338eb4303c1c9e5f2b2eed4bce1fd873" name="a34edd9cb3faad925234f73958172eb84a338eb4303c1c9e5f2b2eed4bce1fd873"></a>piecewise_polynomial&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00072">72</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00074">74</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -957,7 +993,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="aa2e0fb6073129a03752879571fee0f3fa65a383f3960a0cb2b8b0ace54817d575" name="aa2e0fb6073129a03752879571fee0f3fa65a383f3960a0cb2b8b0ace54817d575"></a>geometric&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00034">34</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00036">36</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -991,7 +1027,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a18e7a3c8a6fc1a1320cca7af11b021d1a8cb043b2dace9afc0680e6bae5cd316f" name="a18e7a3c8a6fc1a1320cca7af11b021d1a8cb043b2dace9afc0680e6bae5cd316f"></a>adaptive&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00049">49</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00051">51</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -1062,7 +1098,7 @@ iteration".</li>
 <tr><td class="fieldname"><a id="aa00157f43a0189c3afc66a469b3e7aaeaf0598264a691a8f62272aca0e79af374" name="aa00157f43a0189c3afc66a469b3e7aaeaf0598264a691a8f62272aca0e79af374"></a>threshold&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00166">166</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00168">168</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -1227,7 +1263,7 @@ iteration".</li>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00117">117</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00119">119</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -1304,9 +1340,45 @@ iteration".</li>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Number of parameters of the family. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8cc_source.html#l01356">1356</a> of file <a class="el" href="parameters__multiphysics_8cc_source.html">parameters_multiphysics.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8cc_source.html#l01402">1402</a> of file <a class="el" href="parameters__multiphysics_8cc_source.html">parameters_multiphysics.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00871">beta</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00872">chi</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00873">chi_squared</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00869">gamma</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00868">lognormal</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00866">none</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00867">normal</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l00870">weibull</a>.</p>
+<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00926">beta</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00927">chi</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00928">chi_squared</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00924">gamma</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00923">lognormal</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00921">none</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00922">normal</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l00925">weibull</a>.</p>
+
+</div>
+</div>
+<a id="a4f25678069049bd6d8a320f7d8164938" name="a4f25678069049bd6d8a320f7d8164938"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f25678069049bd6d8a320f7d8164938">&#9670;&#160;</a></span>get_scalar_index()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int Parameters::get_scalar_index </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#abfd0b55bbb8c2d77dc24b42c08455c0d">QMOMLipidNanoparticleScalar</a></td>          <td class="paramname"><span class="paramname"><em>scalar</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the index of a scalar of the lipid nanoparticle production in the <a class="el" href="structParameters_1_1QMOM.html" title="Parameters of the quadrature method of moments (QMOM) physics, declared in the &quot;QMOM&quot; subsection.">QMOM</a> scalars. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">scalar</td><td>Scalar of the process.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Index of the scalar, which is also its <a class="el" href="structParameters_1_1QMOM.html" title="Parameters of the quadrature method of moments (QMOM) physics, declared in the &quot;QMOM&quot; subsection.">QMOM</a> component. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00777">777</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>

@@ -1,0 +1,5 @@
+<map id="QMOMLipidNanoparticleGrowth" name="QMOMLipidNanoparticleGrowth">
+<area shape="rect" id="Node000001" title="Growth of the lipid nanoparticles, with Ostwald ripening." alt="" coords="5,81,232,109"/>
+<area shape="rect" id="Node000002" href="$classQMOMGrowthModelBase.html" title="Base class of the growth models." alt="" coords="26,5,211,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,47,121,82,116,79,117,51"/>
+</map>

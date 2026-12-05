@@ -1,7 +1,9 @@
 <map id="QMOMCoalescenceModelBase" name="QMOMCoalescenceModelBase">
-<area shape="rect" id="Node000001" title="Base class of the coalescence models." alt="" coords="112,5,331,33"/>
-<area shape="rect" id="Node000002" href="$classQMOMConstantCoalescence.html" title="Constant coalescence kernel: beta = a. Then dM_0/dt = &#45;a M_0^2 / 2." alt="" coords="5,81,211,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,41,129,83,127,78,186,42"/>
-<area shape="rect" id="Node000003" href="$classQMOMFunctionCoalescence.html" title="Coalescence kernel given by an expression of the sizes xi_1 and xi_2 of the two particles and of the ..." alt="" coords="235,81,437,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="255,39,318,81,313,80,254,44"/>
+<area shape="rect" id="Node000001" title="Base class of the coalescence models." alt="" coords="226,5,446,33"/>
+<area shape="rect" id="Node000002" href="$classQMOMConstantCoalescence.html" title="Constant coalescence kernel: . Then ." alt="" coords="5,81,211,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="283,39,150,83,148,78,278,37"/>
+<area shape="rect" id="Node000003" href="$classQMOMFunctionCoalescence.html" title="Coalescence kernel given by an expression of the sizes &#160;and &#160;of the two particles and of the time ." alt="" coords="235,81,437,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="338,47,338,82,334,79,334,51"/>
+<area shape="rect" id="Node000004" href="$classQMOMLipidNanoparticleCoalescence.html" title="Coalescence of the lipid nanoparticles." alt="" coords="461,81,723,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="396,35,549,80,544,81,396,40"/>
 </map>

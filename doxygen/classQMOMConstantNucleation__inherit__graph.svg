@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Constant nucleation rate J = a: dM_k/dt = a E[xi^k], with E[xi^k] the moments of the log&#45;normal distr...">
+<g id="a_Node000001"><a xlink:title="Constant nucleation rate : , with &#160;the moments of the log&#45;normal distribution of the nuclei.">
 <polygon fill="#999999" stroke="#666666" points="150.25,-20.75 5.25,-20.75 5.25,0 150.25,0 150.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="77.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">QMOMConstantNucleation</text>
 </a>

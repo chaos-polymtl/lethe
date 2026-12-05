@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Growth rate given by an expression of the particle size xi and of the time t.">
+<g id="a_Node000001"><a xlink:title="Growth rate given by an expression of the particle size &#160;and of the time .">
 <polygon fill="#999999" stroke="#666666" points="131.88,-20.75 6.38,-20.75 6.38,0 131.88,0 131.88,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="69.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">QMOMFunctionGrowth</text>
 </a>

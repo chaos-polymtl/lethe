@@ -99,7 +99,7 @@ $(function() {
 <div class="dynheader">
 Inheritance diagram for QMOMNucleationModelBase:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classQMOMNucleationModelBase__inherit__graph.svg" width="419" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classQMOMNucleationModelBase__inherit__graph.svg" width="692" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -113,9 +113,9 @@ Static Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Base class of the nucleation models. </p>
-<p>The nucleation creates particles at the rate J, in 1/(m^3 s), whose sizes follow a log-normal distribution: the rate of change of the moment M_k is J times the moment k of the distribution of the nuclei. It does not depend on the particles that already exist, so it also creates particles where there are none. </p>
+<p>The nucleation creates particles at the rate \(J\), in 1/(m^3 s), whose sizes follow a log-normal distribution: the rate of change of the moment \(M_k\) is \(J\) times the moment \(k\) of the distribution of the nuclei. It does not depend on the particles that already exist, so it also creates particles where there are none. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00205">205</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00209">209</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad101812d1f8fc32fd0812e5dfd6ed988" name="ad101812d1f8fc32fd0812e5dfd6ed988"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad101812d1f8fc32fd0812e5dfd6ed988">&#9670;&#160;</a></span>~QMOMNucleationModelBase()</h2>
@@ -180,12 +180,12 @@ Static Public Member Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">time</td><td>Time, in s. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">local_scalars</td><td>Values of the scalars at the degree of freedom (see the file description). </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">moment_rates</td><td>Rates of change dM_k/dt of the moments, of the size of the number of moments. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">moment_rates</td><td>Rates of change \(dM_k/dt\) of the moments, of the size of the number of moments. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Implemented in <a class="el" href="classQMOMConstantNucleation.html#a777df15e22732972b711286945d2634d">QMOMConstantNucleation</a>, and <a class="el" href="classQMOMFunctionNucleation.html#aadb6ce38431ecde1e50a565e239305f5">QMOMFunctionNucleation</a>.</p>
+<p>Implemented in <a class="el" href="classQMOMConstantNucleation.html#a777df15e22732972b711286945d2634d">QMOMConstantNucleation</a>, <a class="el" href="classQMOMFunctionNucleation.html#aadb6ce38431ecde1e50a565e239305f5">QMOMFunctionNucleation</a>, and <a class="el" href="classQMOMLipidNanoparticleNucleation.html#affa15b04dc6fd44a06ce2844ab2e12fd">QMOMLipidNanoparticleNucleation</a>.</p>
 
 </div>
 </div>
@@ -221,9 +221,9 @@ Static Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Nucleation model. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00104">104</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00108">108</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00631">Parameters::constant</a>, <a class="el" href="core_2utilities_8h_source.html#l00717">enum_to_string()</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00632">Parameters::function</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00652">Parameters::QMOMNucleation::function_expression</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00645">Parameters::QMOMNucleation::model</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00648">Parameters::QMOMNucleation::nucleation_coefficient</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00656">Parameters::QMOMNucleation::nuclei_mean_size</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l00659">Parameters::QMOMNucleation::nuclei_standard_deviation</a>.</p>
+<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00633">Parameters::constant</a>, <a class="el" href="core_2utilities_8h_source.html#l00717">enum_to_string()</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00634">Parameters::function</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00654">Parameters::QMOMNucleation::function_expression</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00647">Parameters::QMOMNucleation::model</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00650">Parameters::QMOMNucleation::nucleation_coefficient</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00658">Parameters::QMOMNucleation::nuclei_mean_size</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l00661">Parameters::QMOMNucleation::nuclei_standard_deviation</a>.</p>
 
 </div>
 </div>

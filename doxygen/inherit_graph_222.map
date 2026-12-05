@@ -1,3 +1,9 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classRayTracingSolver.html" title="Solver that uses ray tracing to find intersection points between photons and particles." alt="" coords="5,5,194,33"/>
+<area shape="rect" id="Node000000" href="$classQMOMNucleationModelBase.html" title="Base class of the nucleation models." alt="" coords="5,57,213,85"/>
+<area shape="rect" id="Node000001" href="$classQMOMConstantNucleation.html" title="Constant nucleation rate : , with &#160;the moments of the log&#45;normal distribution of the nuclei." alt="" coords="289,5,482,33"/>
+<area shape="poly" id="edge276_Node000000_Node000001" title=" " alt="" coords="201,51,310,33,305,35,202,56"/>
+<area shape="rect" id="Node000002" href="$classQMOMFunctionNucleation.html" title="Nucleation rate &#160;given by an expression of the time ." alt="" coords="290,57,480,85"/>
+<area shape="poly" id="edge277_Node000000_Node000002" title=" " alt="" coords="228,69,292,71,287,72,228,74"/>
+<area shape="rect" id="Node000003" href="$classQMOMLipidNanoparticleNucleation.html" title="Classical nucleation of the lipid nanoparticles." alt="" coords="261,109,510,137"/>
+<area shape="poly" id="edge278_Node000000_Node000003" title=" " alt="" coords="202,86,310,108,305,109,201,91"/>
 </map>

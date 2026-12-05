@@ -103,6 +103,7 @@ $(function() {
 <code>#include &lt;deal.II/base/parameter_handler.h&gt;</code><br />
 <code>#include &lt;deal.II/base/parsed_function.h&gt;</code><br />
 <code>#include &lt;deal.II/base/utilities.h&gt;</code><br />
+<code>#include &lt;magic_enum.hpp&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;numbers&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
@@ -110,7 +111,7 @@ $(function() {
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for parameters_multiphysics.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="parameters__multiphysics_8h__incl.svg" width="4582" height="612"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="parameters__multiphysics_8h__incl.svg" width="3944" height="612"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
@@ -198,6 +199,9 @@ Enumerations</h2></td></tr>
 <tr class="memitem:aa1aad565d06130ff92d60f4b98b9e1f3" id="r_aa1aad565d06130ff92d60f4b98b9e1f3"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceParameters.html#aa1aad565d06130ff92d60f4b98b9e1f3">Parameters::QMOMProcess</a> : std::int8_t { <a class="el" href="namespaceParameters.html#aa1aad565d06130ff92d60f4b98b9e1f3a3d517f8924ac7fd03699a29d97dc52d9">Parameters::generic</a>
 , <a class="el" href="namespaceParameters.html#aa1aad565d06130ff92d60f4b98b9e1f3a28d39ac7af5f1c4aa5c13b6466200eba">Parameters::lipid_nanoparticle_production</a>
  }</td></tr>
+<tr class="memitem:abfd0b55bbb8c2d77dc24b42c08455c0d" id="r_abfd0b55bbb8c2d77dc24b42c08455c0d"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceParameters.html#abfd0b55bbb8c2d77dc24b42c08455c0d">Parameters::QMOMLipidNanoparticleScalar</a> : std::int8_t { <a class="el" href="namespaceParameters.html#abfd0b55bbb8c2d77dc24b42c08455c0daa0d6da1c041978c8005fc300bba3d3b0">Parameters::ethanol_concentration</a>
+, <a class="el" href="namespaceParameters.html#abfd0b55bbb8c2d77dc24b42c08455c0daa63dca16308890f3b8de250c67dc0ee1">Parameters::free_lipids_concentration</a>
+ }</td></tr>
 <tr class="memitem:ab94fb2081fcd1b3587eb7249d321ef89" id="r_ab94fb2081fcd1b3587eb7249d321ef89"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceParameters.html#ab94fb2081fcd1b3587eb7249d321ef89">Parameters::QMOMDistributionType</a> : std::int8_t { <br />
 &#160;&#160;<a class="el" href="namespaceParameters.html#ab94fb2081fcd1b3587eb7249d321ef89a334c4a4c42fdb79d7ebc3e73b517e6f8">Parameters::none</a>
 , <a class="el" href="namespaceParameters.html#ab94fb2081fcd1b3587eb7249d321ef89afea087517c26fadd409bd4b9dc642555">Parameters::normal</a>
@@ -213,6 +217,7 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a4f25678069049bd6d8a320f7d8164938" id="r_a4f25678069049bd6d8a320f7d8164938"><td class="memItemLeft" align="right" valign="top">constexpr unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceParameters.html#a4f25678069049bd6d8a320f7d8164938">Parameters::get_scalar_index</a> (const <a class="el" href="namespaceParameters.html#abfd0b55bbb8c2d77dc24b42c08455c0d">QMOMLipidNanoparticleScalar</a> scalar)</td></tr>
 <tr class="memitem:a80d4aa2bd6536b0f61cf8e6053928822" id="r_a80d4aa2bd6536b0f61cf8e6053928822"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceParameters.html#a80d4aa2bd6536b0f61cf8e6053928822">Parameters::get_number_of_distribution_parameters</a> (const <a class="el" href="namespaceParameters.html#ab94fb2081fcd1b3587eb7249d321ef89">QMOMDistributionType</a> distribution_type)</td></tr>
 </table>
 </div><!-- contents -->

@@ -120,9 +120,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:ae75f760e242a39265abfd96ea35d324f inherit pub_static_methods_classQMOMNucleationModelBase" id="r_ae75f760e242a39265abfd96ea35d324f"><td class="memItemLeft" align="right" valign="top">static std::unique_ptr&lt; <a class="el" href="classQMOMNucleationModelBase.html">QMOMNucleationModelBase</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classQMOMNucleationModelBase.html#ae75f760e242a39265abfd96ea35d324f">model_cast</a> (const <a class="el" href="structParameters_1_1QMOMNucleation.html">Parameters::QMOMNucleation</a> &amp;nucleation_parameters)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Constant nucleation rate J = a: dM_k/dt = a E[xi^k], with E[xi^k] the moments of the log-normal distribution of the nuclei. </p>
+<div class="textblock"><p>Constant nucleation rate \(J = a\): \(dM_k/dt = a E[\xi^k]\), with \(E[\xi^k]\) the moments of the log-normal distribution of the nuclei. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00280">280</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00288">288</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a58a927eeb54a5b206aca05b0d395328f" name="a58a927eeb54a5b206aca05b0d395328f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a58a927eeb54a5b206aca05b0d395328f">&#9670;&#160;</a></span>QMOMConstantNucleation()</h2>
@@ -151,16 +151,16 @@ Additional Inherited Members</h2></td></tr>
 <p>Constructor. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">nucleation_coefficient</td><td>Nucleation rate a, in 1/(m^3 s). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nucleation_coefficient</td><td>Nucleation rate \(a\), in 1/(m^3 s). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nuclei_mean_size</td><td>Mean size of the nuclei, in m. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nuclei_standard_deviation</td><td>Standard deviation of the size of the nuclei, in m. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00148">148</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00152">152</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00310">nucleation_coefficient</a>, and <a class="el" href="qmom__source__terms_8h_source.html#l00313">nuclei</a>.</p>
+<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00319">nucleation_coefficient</a>, and <a class="el" href="qmom__source__terms_8h_source.html#l00322">nuclei</a>.</p>
 
 </div>
 </div>
@@ -197,21 +197,21 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Compute the rate of change of the moments: dM_k/dt = a E[xi^k]. </p>
+<p>Compute the rate of change of the moments: \(dM_k/dt = a E[\xi^k]\). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">time</td><td>Time, in s (unused). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">local_scalars</td><td>Values of the scalars at the degree of freedom (unused). </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">moment_rates</td><td>Rates of change dM_k/dt of the moments. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">moment_rates</td><td>Rates of change \(dM_k/dt\) of the moments. </td></tr>
   </table>
   </dd>
 </dl>
 
 <p>Implements <a class="el" href="classQMOMNucleationModelBase.html#a2458c3b71c02b1c1486de328b1837d72">QMOMNucleationModelBase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00157">157</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8cc_source.html#l00161">161</a> of file <a class="el" href="qmom__source__terms_8cc_source.html">qmom_source_terms.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00310">nucleation_coefficient</a>, and <a class="el" href="qmom__source__terms_8h_source.html#l00313">nuclei</a>.</p>
+<p class="reference">References <a class="el" href="qmom__source__terms_8h_source.html#l00319">nucleation_coefficient</a>, and <a class="el" href="qmom__source__terms_8h_source.html#l00322">nuclei</a>.</p>
 
 </div>
 </div>
@@ -236,9 +236,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Nucleation rate a [1/(m^3 s)]. </p>
+<p>Nucleation rate \(a\) [1/(m^3 s)]. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00310">310</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00319">319</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 
 </div>
 </div>
@@ -264,7 +264,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Size distribution of the nuclei. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00313">313</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__source__terms_8h_source.html#l00322">322</a> of file <a class="el" href="qmom__source__terms_8h_source.html">qmom_source_terms.h</a>.</p>
 
 </div>
 </div>

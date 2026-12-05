@@ -151,12 +151,20 @@ Functions</h2></td></tr>
 <tr class="memitem:a42f74a532de8ed81bee73c8e654d7e6a" id="r_a42f74a532de8ed81bee73c8e654d7e6a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42f74a532de8ed81bee73c8e654d7e6a">DeclExceptionMsg</a> (QMOMSingleVectorFunctionCalled, &quot;The <a class="el" href="classQMOM.html">QMOM</a> physics stores one solution vector per component and is solved &quot; &quot;with the linear solver strategy: this function should not be called.&quot;)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Auxiliary physics for the transport of a particle size distribution with the quadrature method of moments (<a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a>), coupled to the QMOMKit library. </p>
+<div class="textblock"><p>Auxiliary physics for the transport of a particle size distribution with the quadrature method of moments (<a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a>). </p>
+<p>The evolution in phase space is computed by the QMOMKit library.</p>
 <p>The unknowns are user-defined scalars and the moments of the particle size distribution, called the components of the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> physics. All the components are discretized with the same scalar discontinuous Galerkin element, on a single DoFHandler, and each component is stored in its own vector. Since all the components are advected by the same fluid velocity, the matrix of their transport is the same: it is assembled and preconditioned once per time step, then solved with one right-hand side per component.</p>
-<p>Each time step of the fluid dynamics is split (Lie splitting) into:</p><ul>
-<li>the transport of all the components in physical space by the fluid velocity, with their source terms, solved with an upwind discontinuous Galerkin discretization and an implicit BDF time integration (advance_physical_space());</li>
-<li>the evolution of the moments in phase space (nucleation, growth and coalescence), applied independently at every degree of freedom (advance_phase_space()), skipped when none of them is enabled.</li>
+<p>Each time step of the fluid dynamics, from \(t^n\) to \(t^{n+1}\), is split (Lie splitting) into the following steps, run by solve_linear_system() once the fluid velocity at \(t^{n+1}\) is solved:</p><ol type="1">
+<li>the transport of the scalars in physical space by the fluid velocity, with their source terms, solved with an upwind discontinuous Galerkin discretization and an implicit BDF time integration (advance_scalars_physical_space());</li>
+<li>the transport of the moments in physical space, with the same discretization and their source terms (advance_moments_physical_space());</li>
+<li>the evolution in phase space, independently at every degree of freedom (advance_phase_space()), skipped when nucleation, growth and coalescence are all disabled:<ul>
+<li>the scalars keep their values at the end of step 1 during the whole phase-space step;</li>
+<li>the moments at the end of step 2 are evolved by the nucleation, growth and coalescence, whose rates may depend on these scalars;</li>
+<li>if the process couples the scalars to the particles, the scalars are then updated with the change of the moments (e.g. the free lipids consumed by the lipid nanoparticles).</li>
 </ul>
+</li>
+</ol>
+<p>Steps 1 and 2 are independent: the right-hand sides of all the components are assembled from their values at the beginning of the time step, so their order does not change the solution. Both must precede step 3. The time step ends with the phase-space evolution, so that the values of the moments at the support point of every degree of freedom with particles are rebuilt from a phase-space quadrature at the end of every time step, and that the scalars include the mass exchanged with the particles.</p>
 <p>The transport is linear in the components, since the fluid velocity is given. The <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> physics is therefore driven by the linear solver strategy: assemble_system_matrix() assembles the transport matrix, setup_preconditioner() builds its preconditioner, assemble_system_rhs() assembles the right-hand side of every component and solve_linear_system() advances the components over the time step. </p>
 
 <p class="definition">Definition in file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>

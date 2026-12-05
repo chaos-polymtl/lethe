@@ -3,7 +3,7 @@
   <head><meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../../../genindex.html" /><link rel="search" title="Search" href="../../../search.html" /><link rel="next" title="Multiphase" href="../../multiphase/multiphase.html" /><link rel="prev" title="Quadrature Method of Moments" href="qmom.html" />
+<link rel="index" title="Index" href="../../../genindex.html" /><link rel="search" title="Search" href="../../../search.html" /><link rel="next" title="Lipid Nanoparticle Production" href="lnp_production.html" /><link rel="prev" title="Quadrature Method of Moments" href="qmom.html" />
 
     <link rel="shortcut icon" href="../../../_static/lethe_favicon.ico"/><!-- Generated with Sphinx 7.2.6 and Furo 2023.09.10 -->
         <title>QMOM Equations - Lethe documentation</title>
@@ -386,6 +386,7 @@
 </li>
 <li class="toctree-l3 current has-children"><a class="reference internal" href="qmom.html">Quadrature Method of Moments</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><div class="visually-hidden">Toggle navigation of Quadrature Method of Moments</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
 <li class="toctree-l4 current current-page"><a class="current reference internal" href="#">QMOM Equations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lnp_production.html">Lipid Nanoparticle Production</a></li>
 </ul>
 </li>
 </ul>
@@ -468,8 +469,9 @@
 <p>The QMOM physics transports:</p>
 <ul class="simple">
 <li><p><span class="math notranslate nohighlight">\(n_s\)</span> user-defined scalar fields;</p></li>
-<li><p><span class="math notranslate nohighlight">\(K\)</span> moments <span class="math notranslate nohighlight">\(M_0, \dots, M_{K-1}\)</span> of the particle size distribution. The quadrature has <span class="math notranslate nohighlight">\(N = \lceil K/2 \rceil\)</span> nodes, since <span class="math notranslate nohighlight">\(N\)</span> nodes are defined by <span class="math notranslate nohighlight">\(K=2N\)</span> moments.</p></li>
+<li><p><span class="math notranslate nohighlight">\(K\)</span> moments <span class="math notranslate nohighlight">\(M_0, \dots, M_{K-1}\)</span> of the particle size distribution. The phase-space quadrature has <span class="math notranslate nohighlight">\(N = \lceil K/2 \rceil\)</span> nodes, since <span class="math notranslate nohighlight">\(N\)</span> nodes are defined by <span class="math notranslate nohighlight">\(K=2N\)</span> moments.</p></li>
 </ul>
+<p>The phase-space quadrature represents the phase distribution by <span class="math notranslate nohighlight">\(N\)</span> nodes. It is different from the quadrature of the cells, used to integrate in physical space.</p>
 <p>The moment of order <span class="math notranslate nohighlight">\(k\)</span> of a particle size distribution is:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
@@ -479,7 +481,7 @@
 <p>All the scalars and moments are discretized with the same scalar discontinuous Galerkin finite element, on a single set of degrees of freedom, and each of them is stored in its own vector.</p>
 </section>
 <section id="operator-splitting">
-<h2>Operator Splitting<a class="headerlink" href="#operator-splitting" title="Link to this heading">#</a></h2>
+<span id="qmom-operator-splitting"></span><h2>Operator Splitting<a class="headerlink" href="#operator-splitting" title="Link to this heading">#</a></h2>
 <p>Each time step <span class="math notranslate nohighlight">\(\Delta t\)</span> of the fluid dynamics is split into the transport of the scalars and moments in physical space, <span class="math notranslate nohighlight">\(T\)</span>, and their evolution in phase space, <span class="math notranslate nohighlight">\(P\)</span>. Two splitting schemes are defined:</p>
 <ul class="simple">
 <li><p>Lie splitting: <span class="math notranslate nohighlight">\(T(\Delta t)\)</span> followed by <span class="math notranslate nohighlight">\(P(\Delta t)\)</span>. This scheme is first-order accurate in time.</p></li>
@@ -489,6 +491,18 @@
 <p class="admonition-title">Warning</p>
 <p>Only the Lie splitting is currently implemented.</p>
 </div>
+<p>With the Lie splitting, a time step from <span class="math notranslate nohighlight">\(t^n\)</span> to <span class="math notranslate nohighlight">\(t^{n+1}\)</span> starts once the velocity of the fluid at <span class="math notranslate nohighlight">\(t^{n+1}\)</span> is solved, and is made of the following steps:</p>
+<ol class="arabic simple">
+<li><p>Transport of the scalars and of the moments in physical space, with their source terms, independently from each other (see <a class="reference internal" href="#transport-in-physical-space">Transport in Physical Space</a>).</p></li>
+<li><p>Evolution in phase space, independently, at every degree of freedom (see <a class="reference internal" href="#evolution-in-phase-space">Evolution in Phase Space</a>):</p>
+<ul class="simple">
+<li><p>the scalars keep their values at the end of their transport during the whole phase-space step;</p></li>
+<li><p>the moments at the end of their transport are inverted into a phase-space quadrature, which is evolved by the nucleation, the growth and the coalescence, whose rates may depend on these scalars, and the moments are rebuilt from it;</p></li>
+<li><p>if the process couples the scalars to the particles, the scalars are then updated with this change of the moments, e.g. the free lipids consumed by the lipid nanoparticles (see <a class="reference internal" href="lnp_production.html#qmom-lipid-nanoparticle-production"><span class="std std-ref">Lipid Nanoparticle Production</span></a>).</p></li>
+</ul>
+</li>
+</ol>
+<p>The time step ends with the phase-space evolution. The moments of every degree of freedom with particles are therefore rebuilt from a phase-space quadrature at the end of every time step, and the scalars include the mass exchanged with the particles during the time step.</p>
 </section>
 <section id="transport-in-physical-space">
 <h2>Transport in Physical Space<a class="headerlink" href="#transport-in-physical-space" title="Link to this heading">#</a></h2>
@@ -501,18 +515,29 @@
 <p>The components are ordered as the scalars, followed by the moments: <span class="math notranslate nohighlight">\(\zeta_c\)</span> is the scalar <span class="math notranslate nohighlight">\(c\)</span> for <span class="math notranslate nohighlight">\(c &lt; n_s\)</span>, and the moment <span class="math notranslate nohighlight">\(M_{c - n_s}\)</span> otherwise.</p>
 <section id="linear-systems">
 <h3>Linear Systems<a class="headerlink" href="#linear-systems" title="Link to this heading">#</a></h3>
-<p>Since all the scalars and moments share the same element and the same velocity, they share the same linear system matrix: it is assembled and preconditioned once per time step, then solved for the right-hand side of every scalar and moment. The linear systems are solved with the GMRES method and an ILU or AMG preconditioner.</p>
+<p>Since all the scalars and moments share the same element and the same velocity, they share the same linear system matrix: it is assembled and preconditioned once per time step, then solved for the right-hand side of every scalar, and then of every moment. The linear systems are solved with the GMRES method and an ILU or AMG preconditioner.</p>
 <p>The equations are linear, so no non-linear solver is used. Since the moments have very different magnitudes, the tolerance of each scalar and moment is a relative residual times its initial residual, computed with the solution at the beginning of the time step as initial guess, but at least a minimum residual. The minimum residual should therefore be much smaller than the initial residual of the smallest moment.</p>
 </section>
 </section>
 <section id="evolution-in-phase-space">
-<h2>Evolution in Phase Space<a class="headerlink" href="#evolution-in-phase-space" title="Link to this heading">#</a></h2>
-<p>The evolution in phase space is done by QMOMKit, independently at every degree of freedom: since the element is nodal and discontinuous, the moments of a degree of freedom are the moments at its support point. They are inverted into a quadrature of <span class="math notranslate nohighlight">\(N\)</span> nodes, of weights <span class="math notranslate nohighlight">\(w_i\)</span> and abscissas (sizes) <span class="math notranslate nohighlight">\(\xi_i\)</span>, with the Wheeler algorithm, the quadrature is evolved over the time step, and the moments are rebuilt from it:</p>
+<span id="qmom-phase-space-evolution"></span><h2>Evolution in Phase Space<a class="headerlink" href="#evolution-in-phase-space" title="Link to this heading">#</a></h2>
+<p>The evolution in phase space is done by QMOMKit, independently at every degree of freedom: since the element is nodal and discontinuous, the moments of a degree of freedom are the moments at its support point. They are inverted into a phase-space quadrature of <span class="math notranslate nohighlight">\(N\)</span> nodes, of weights <span class="math notranslate nohighlight">\(w_i\)</span> and abscissas (sizes) <span class="math notranslate nohighlight">\(\xi_i\)</span>, with the Wheeler algorithm, the phase-space quadrature is evolved over the time step, and the moments are rebuilt from it:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[M_k = \sum_{i=1}^{N} w_i \xi_i^k\]</div>
 </div>
-<p>Three mechanisms evolve the quadrature.</p>
+<p>Since the transport in physical space is done in its own step (see <a class="reference internal" href="#qmom-operator-splitting"><span class="std std-ref">Operator Splitting</span></a>), the phase-space step only integrates the source terms of the population balance equation in phase space. For the scalars, these source terms are zero: they keep their values at the end of their transport. For the moments, i.e. the components <span class="math notranslate nohighlight">\(\zeta_c = M_k\)</span> with <span class="math notranslate nohighlight">\(k = c - n_s\)</span>, they are the sum of the contributions of the growth, the nucleation and the coalescence:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm{d} M_k}{\mathrm{d} t} = k \sum_{i=1}^{N} w_i \xi_i^{k-1} G(\xi_i, t) + S_{\text{nucleation},k} + S_{\text{coalescence},k}\]</div>
+</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(G\)</span> is the growth rate (see <a class="reference internal" href="#growth">Growth</a>);</p></li>
+<li><p><span class="math notranslate nohighlight">\(S_{\text{nucleation},k}\)</span> is the nucleation source term of the moment <span class="math notranslate nohighlight">\(M_k\)</span> (see <a class="reference internal" href="#nucleation">Nucleation</a>);</p></li>
+<li><p><span class="math notranslate nohighlight">\(S_{\text{coalescence},k}\)</span> is the coalescence source term of the moment <span class="math notranslate nohighlight">\(M_k\)</span> (see <a class="reference internal" href="#coalescence">Coalescence</a>).</p></li>
+</ul>
+<p>These phase-space source terms are distinct from the source term <span class="math notranslate nohighlight">\(S_c\)</span> of the transport in physical space. Each mechanism is described below.</p>
 <section id="growth">
 <h3>Growth<a class="headerlink" href="#growth" title="Link to this heading">#</a></h3>
 <p>The growth moves the abscissas with the growth rate <span class="math notranslate nohighlight">\(G\)</span>, the velocity of the particle size in phase space, while the weights are unchanged:</p>
@@ -528,31 +553,31 @@
 </section>
 <section id="nucleation">
 <h3>Nucleation<a class="headerlink" href="#nucleation" title="Link to this heading">#</a></h3>
-<p>The nucleation creates particles at the rate <span class="math notranslate nohighlight">\(J\)</span>, the number of particles created per unit volume and time, whose sizes follow a log-normal distribution of mean <span class="math notranslate nohighlight">\(m\)</span> and standard deviation <span class="math notranslate nohighlight">\(\sigma\)</span> <a class="footnote-reference brackets" href="#limpert2001" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#marchisio2013" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>:</p>
+<p>The nucleation creates particles at the rate <span class="math notranslate nohighlight">\(J\)</span>, the number of particles created per unit volume and time, whose sizes follow a log-normal distribution of mean <span class="math notranslate nohighlight">\(m\)</span> and standard deviation <span class="math notranslate nohighlight">\(\sigma\)</span> <a class="footnote-reference brackets" href="#limpert2001" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#marchisio2013" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>. Its source term of the moment <span class="math notranslate nohighlight">\(M_k\)</span> is:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
-\[\frac{\mathrm{d} M_k}{\mathrm{d} t} = J \exp\left(k \mu + \frac{k^2 s^2}{2}\right), \quad s^2 = \ln\left(1 + \frac{\sigma^2}{m^2}\right), \quad \mu = \ln(m) - \frac{s^2}{2}\]</div>
+\[S_{\text{nucleation},k} = J \exp\left(k \mu + \frac{k^2 s^2}{2}\right), \quad s^2 = \ln\left(1 + \frac{\sigma^2}{m^2}\right), \quad \mu = \ln(m) - \frac{s^2}{2}\]</div>
 </div>
-<p>The standard deviation <span class="math notranslate nohighlight">\(\sigma\)</span> must be strictly positive: nuclei of a single size would have moments that can only be inverted into a single quadrature node.</p>
+<p>The standard deviation <span class="math notranslate nohighlight">\(\sigma\)</span> must be strictly positive: nuclei of a single size would have moments that can only be inverted into a single node of the phase-space quadrature.</p>
 </section>
 <section id="coalescence">
 <h3>Coalescence<a class="headerlink" href="#coalescence" title="Link to this heading">#</a></h3>
-<p>The coalescence merges two particles of sizes <span class="math notranslate nohighlight">\(\xi_i\)</span> and <span class="math notranslate nohighlight">\(\xi_j\)</span> at the rate given by the kernel <span class="math notranslate nohighlight">\(\beta\)</span>, into a particle of the same volume, of size <span class="math notranslate nohighlight">\((\xi_i^3 + \xi_j^3)^{1/3}\)</span>. The moment <span class="math notranslate nohighlight">\(M_3\)</span> is therefore conserved <a class="footnote-reference brackets" href="#marchisio2003" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#marchisio2003b" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>:</p>
+<p>The coalescence merges two particles of sizes <span class="math notranslate nohighlight">\(\xi_i\)</span> and <span class="math notranslate nohighlight">\(\xi_j\)</span> at the rate given by the kernel <span class="math notranslate nohighlight">\(\beta\)</span>, into a particle of the same volume, of size <span class="math notranslate nohighlight">\((\xi_i^3 + \xi_j^3)^{1/3}\)</span>. The moment <span class="math notranslate nohighlight">\(M_3\)</span> is therefore conserved, and the source term of the moment <span class="math notranslate nohighlight">\(M_k\)</span> is <a class="footnote-reference brackets" href="#marchisio2003" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#marchisio2003b" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
-\[\frac{\mathrm{d} M_k}{\mathrm{d} t} = \frac{1}{2} \sum_{i=1}^{N} \sum_{j=1}^{N} w_i w_j \beta(\xi_i, \xi_j, t) \left[ \left(\xi_i^3 + \xi_j^3\right)^{k/3} - \xi_i^k - \xi_j^k \right]\]</div>
+\[S_{\text{coalescence},k} = \frac{1}{2} \sum_{i=1}^{N} \sum_{j=1}^{N} w_i w_j \beta(\xi_i, \xi_j, t) \left[ \left(\xi_i^3 + \xi_j^3\right)^{k/3} - \xi_i^k - \xi_j^k \right]\]</div>
 </div>
-<p>With a constant kernel <span class="math notranslate nohighlight">\(\beta = a\)</span>, the number density decreases as <span class="math notranslate nohighlight">\(\mathrm{d} M_0 / \mathrm{d} t = -a M_0^2 / 2\)</span> <a class="footnote-reference brackets" href="#friedlander2000" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>.</p>
+<p>With a constant kernel <span class="math notranslate nohighlight">\(\beta = a\)</span>, the coalescence source term of the number density is <span class="math notranslate nohighlight">\(S_{\text{coalescence},0} = -a M_0^2 / 2\)</span> <a class="footnote-reference brackets" href="#friedlander2000" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>.</p>
 </section>
 <section id="time-integration-in-phase-space">
 <h3>Time Integration in Phase Space<a class="headerlink" href="#time-integration-in-phase-space" title="Link to this heading">#</a></h3>
 <p>The changes of the moments due to the nucleation and the coalescence are integrated with a third-order Runge-Kutta method, and combined with the growth within the phase-space step by a Strang splitting, the default of QMOMKit. This inner splitting is distinct from the splitting of the transport and the phase-space evolution. QMOMKit also provides two first-order alternatives (growth then sources, or sources then growth), which are not exposed as parameters.</p>
-<p>The rates of the three mechanisms can depend on the scalars of the degree of freedom, which keep their values at the end of the transport during the phase-space step: none of the current models uses them. Without any mechanism enabled, the quadrature does not evolve and the moments are unchanged, up to the round-off of the inversion.</p>
+<p>The rates of the three mechanisms can depend on the scalars of the degree of freedom, which keep their values at the end of their transport during the whole phase-space step (see <a class="reference internal" href="#qmom-operator-splitting"><span class="std std-ref">Operator Splitting</span></a>): the models of the generic process do not use them, while those of the lipid nanoparticle production process compute the supersaturation of the lipid from them (see <a class="reference internal" href="lnp_production.html#qmom-lipid-nanoparticle-production"><span class="std std-ref">Lipid Nanoparticle Production</span></a>). If the process couples the scalars to the particles, the scalars are only updated at the end of the phase-space step, with the change of the moments. Without any mechanism enabled, the phase-space quadrature does not evolve and the moments are unchanged, up to the round-off of the inversion.</p>
 </section>
 <section id="realizability">
 <h3>Realizability<a class="headerlink" href="#realizability" title="Link to this heading">#</a></h3>
-<p>Degrees of freedom without particles (<span class="math notranslate nohighlight">\(M_0\)</span> below <span class="math notranslate nohighlight">\(10^{-30}\)</span>) have no quadrature: only the nucleation changes their moments, with its rate integrated by the midpoint rule.</p>
-<p>The moments must nevertheless be realizable, i.e. be the moments of a distribution of positive sizes: the simulation stops with an error at the first time step where they cannot be inverted, for example because of the oscillations of the transport near steep gradients. Optionally, QMOMKit may instead reduce the number of quadrature nodes when the moments are close to the boundary of the realizable set.</p>
+<p>Degrees of freedom without particles (<span class="math notranslate nohighlight">\(M_0\)</span> below <span class="math notranslate nohighlight">\(10^{-30}\)</span>) have no phase-space quadrature: only the nucleation changes their moments, with its rate integrated by the midpoint rule.</p>
+<p>The moments must nevertheless be realizable, i.e. be the moments of a distribution of positive sizes: the simulation stops with an error at the first time step where they cannot be inverted, for example because of the oscillations of the transport near steep gradients. Optionally, QMOMKit may instead reduce the number of nodes of the phase-space quadrature when the moments are close to the boundary of the realizable set.</p>
 </section>
 </section>
 <section id="references">
@@ -592,12 +617,12 @@
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../../multiphase/multiphase.html">
+          <a class="next-page" href="lnp_production.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Multiphase</div>
+                <div class="title">Lipid Nanoparticle Production</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
