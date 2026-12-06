@@ -2946,9 +2946,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C1 continuity at distance=0, and C0 continuity at distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C1
+   * continuity at distance=0, and C0 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2958,9 +2957,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C2 continuity at distance=0, and C0 continuity at distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C2
+   * continuity at distance=0, and C0 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2970,9 +2968,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C0 continuity at distance=0, and C1 continuity at distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C0
+   * continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2983,9 +2980,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C1 continuity at distance=0, and C1 continuity at distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C1
+   * continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2997,9 +2993,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C2 continuity at distance=0, and C1 continuity at distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C2
+   * continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3011,9 +3006,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C0 continuity at distance=0, and C2 continuity at distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C0
+   * continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3026,9 +3020,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C1 continuity at distance=0, and C2 continuity at distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C1
+   * continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3041,9 +3034,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C2 continuity at distance=0, and C2 continuity at distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C2
+   * continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3124,9 +3116,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C1 continuity at distance=0, and C0 continuity at distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C1 continuity at distance=0, and C0 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3136,9 +3127,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C2 continuity at distance=0, and C0 continuity at distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C2 continuity at distance=0, and C0 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3148,9 +3138,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C0 continuity at distance=0, and C1 continuity at distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C0 continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3160,9 +3149,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C1 continuity at distance=0, and C1 continuity at distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C1 continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3172,9 +3160,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C2 continuity at distance=0, and C1 continuity at distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C2 continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3185,9 +3172,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C0 continuity at distance=0, and C2 continuity at distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C0 continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3197,9 +3183,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C1 continuity at distance=0, and C2 continuity at distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C1 continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3212,9 +3197,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   *
-   * It preserves C2 continuity at distance=0, and C2 continuity at distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C2 continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
