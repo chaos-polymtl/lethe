@@ -1289,16 +1289,15 @@ public:
   clear_cache();
 
   /**
-   * @brief
+   * @brief Returns the centered and aligned point used on the level set
+   * evaluation.
+   *
    * Most value functions assume that the particle's position is at the origin
-   * and that the shape is aligned with one of the main axes.
-   *
-   * This function returns a point that is rotated and translated, in accordance
-   * with the current shape position and orientation, so that subsequent
-   * calculations for the value function are made more easily; it abstracts a
-   * step that is required in the value function for most shapes.
-   *
-   * Returns the centered and aligned point used on the level set evaluation.
+   * and that the shape is aligned with one of the main axes. This function
+   * returns a point that is rotated and translated, in accordance with the
+   * current shape position and orientation, so that subsequent calculations
+   * for the value function are made more easily; it abstracts a step that is
+   * required in the value function for most shapes.
    *
    * @param evaluation_point The point that will be recentered and realigned
    * @return The aligned and centered point

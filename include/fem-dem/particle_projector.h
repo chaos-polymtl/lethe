@@ -258,15 +258,15 @@ public:
 };
 
 /**
- * @brief Particle information projection.
+ * @brief Particle information projection: this class manages the calculation
+ * of the projection of the particle fields onto a triangulation.
  *
- * This class manages the calculation of the projection of the particle fields
- * onto a triangulation. Its main use is the calculation of the void fraction
- * which is used as an auxiliary field for the solvers that solve the
- * Volume-Averaged Navier-Stokes equations. The present architecture of the
- * class support all of the different void fraction calculation methods within a
- * single class instead of building a class hierarchy. This is because there are
- * only a few void fraction calculation strategies.
+ * Its main use is the calculation of the void fraction which is used as an
+ * auxiliary field for the solvers that solve the Volume-Averaged Navier-Stokes
+ * equations. The present architecture of the class support all of the different
+ * void fraction calculation methods within a single class instead of building a
+ * class hierarchy. This is because there are only a few void fraction
+ * calculation strategies.
  *
  * Using QCM, this class is also capable of projecting arbitrary fields
  * belonging to the particle back onto the mesh by instantiating
