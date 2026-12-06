@@ -70,7 +70,7 @@ public:
   /**
    * @brief Constructor: allocates the memory for the cell_matrix, cell_rhs
    * and dof-indices using the number of dofs and the strong_residual using the
-   * number of quadrature points and, the strong_jacobian using both
+   * number of quadrature points, and the strong_jacobian using both.
    *
    * @param n_dofs Number of degrees of freedom per cell in the problem
    *
@@ -222,7 +222,7 @@ public:
   /**
    * @brief Constructor: allocates the memory for the cell_matrix and cell_rhs
    * using the number of dofs and the strong_residual using the number of
-   * quadrature points and, the strong_jacobian using both
+   * quadrature points, and the strong_jacobian using both.
    *
    * @param n_dofs Number of degrees of freedom per cell in the problem
    *

@@ -668,8 +668,8 @@ public:
   /**
    * @brief Request the solid objects.
    *
-   * Used an auxiliary physics needs to apply a boundary condition on a solid
-   * through Nitsche immersed boundary method.
+   * Used when an auxiliary physics needs to apply a boundary condition on a
+   * solid through Nitsche immersed boundary method.
    *
    * @param[in] number_solids The number of solids declared in the parameter
    * file. The value is used to ensure that at least one solid has been
