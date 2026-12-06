@@ -88,7 +88,7 @@ namespace LetheGridTools
 
   /**
    * @brief
-   * Return a vector of cells around a cell.
+   * Return a vector of DoFHandler cells around a cell.
    *
    * The vector of cells includes all the cells that share a vertex with the
    * initial cell, including the initial cell.
@@ -582,7 +582,7 @@ namespace LetheGridTools
 
 
   /**
-   * @brief Return a vector of cells around a cell.
+   * @brief Return a vector of Triangulation cells around a cell.
    *
    * This vector includes all the cells that share a vertex with the initial
    * cell, including the initial cell.

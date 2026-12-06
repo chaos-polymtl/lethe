@@ -11,12 +11,12 @@
 using namespace dealii;
 
 /**
- * @brief Struct containing information about the solution output.
+ * @brief Struct containing information about the solution output, which uses
+ * Postprocessors.
  *
  * It is used to pass the information required upon calling add_data_vector()
  * for the DataOut instance without losing track of its attributes such as name
- * and data component interpretation. This version of the struct uses
- * Postprocessors.
+ * and data component interpretation.
  */
 template <int dim, typename VectorType>
 struct OutputStructPostprocessor
@@ -43,13 +43,13 @@ struct OutputStructPostprocessor
 };
 
 /**
- * @brief Struct containing information about the solution output.
+ * @brief Struct containing information about the solution output, which uses
+ * the DoF handler, the present solution field, and the data component
+ * interpretation vector.
  *
  * It is used to pass all the information required upon calling
  * add_data_vector() for the DataOut instance without losing track of its
- * attributes such as name and data component interpretation. This version of
- * the struct uses the DoF handler, the present solution field, and the data
- * component interpretation vector.
+ * attributes such as name and data component interpretation.
  */
 template <int dim, typename VectorType>
 struct OutputStructSolution
@@ -82,12 +82,12 @@ struct OutputStructSolution
 };
 
 /**
- * @brief Struct containing information about the solution output.
+ * @brief Struct containing information about the solution output, which uses
+ * a cell-based field parsed as a Vector and the solution name.
  *
  * It is used to pass all the information required upon calling
  * add_data_vector() for the DataOut instance without losing track of its
- * attributes such as name and data component interpretation. This version of
- * the struct uses a cell-based field parsed as a Vector and the solution name.
+ * attributes such as name and data component interpretation.
  */
 struct OutputStructCellVector
 {

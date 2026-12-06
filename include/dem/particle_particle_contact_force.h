@@ -837,11 +837,11 @@ private:
 
   /**
    * @brief Calculate the particle-particle non-linear contact force and torque
-   * based on the updated values in contact_info.
+   * based on the updated values in contact_info, with the Hertz-Mindlin
+   * contact model and a limited tangential overlap.
    *
-   * It uses the Hertz-Mindlin contact model. If gross sliding occurs, the
-   * tangential displacement is recalculated from the limited tangential to the
-   * Coulomb's criterion.
+   * If gross sliding occurs, the tangential displacement is recalculated from
+   * the limited tangential to the Coulomb's criterion.
    *
    * @param[in,out] contact_info A container that contains the required
    * information for calculation of the contact force for a particle pair in
@@ -999,11 +999,11 @@ private:
 
   /**
    * @brief Calculate the particle-particle non-linear contact force and torque
-   * based on the updated values in contact_info.
+   * based on the updated values in contact_info, with the Hertz-Mindlin
+   * contact model and a limited tangential force.
    *
-   * It uses the Hertz-Mindlin contact model. If gross sliding occurs, the
-   * tangential displacement and tangential force are limited to Coulomb's
-   * criterion.
+   * If gross sliding occurs, the tangential displacement and tangential force
+   * are limited to Coulomb's criterion.
    *
    * @param[in,out] contact_info A container that contains the required
    * information for calculation of the contact force for a particle pair in
@@ -1144,10 +1144,10 @@ private:
 
   /**
    * @brief Calculate the particle-particle non-linear contact force and torque
-   * based on the updated values in contact_info.
+   * based on the updated values in contact_info, with the Hertz contact model.
    *
-   * It uses the Hertz contact model, same as the Hertz-Mindlin with limit of
-   * the tangential force without the tangential damping force.
+   * It is the same as the Hertz-Mindlin with limit of the tangential force
+   * without the tangential damping force.
    *
    * @param[in,out] contact_info A container that contains the required
    * information for calculation of the contact force for a particle pair in
@@ -1275,9 +1275,8 @@ private:
   }
   /**
    * @brief Calculate the particle-particle contact and cohesive forces and
-   * contact torque based on the updated values in contact_info.
-   *
-   * It uses the JKR cohesive force model.
+   * contact torque based on the updated values in contact_info, with the JKR
+   * cohesive force model.
    *
    * @param[in,out] contact_info A container that contains the required
    * information for calculation of the contact force for a particle pair in
@@ -1439,9 +1438,8 @@ private:
   }
   /**
    * @brief Calculate the particle-particle contact and cohesive forces and
-   * contact torque based on the updated values in contact_info.
-   *
-   * It uses the DMT cohesive force model.
+   * contact torque based on the updated values in contact_info, with the DMT
+   * cohesive force model.
    *
    * @param[in,out] contact_info A container that contains the required
    * information for calculation of the contact force for a particle pair in

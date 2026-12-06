@@ -43,7 +43,7 @@ class AuxiliaryPhysics : public PhysicsSolver<VectorType>
 {
 public:
   /**
-   * @brief AuxiliaryPhysics - Base constructor for Auxiliary physics.
+   * @brief AuxiliaryPhysics - Base constructor for non-linear Auxiliary physics.
    *
    * This constructor builds an auxiliary physics which solves a non-linear
    * problem. Consequently, the auxiliary physics must assemble its
@@ -60,7 +60,7 @@ public:
   {}
 
   /**
-   * @brief AuxiliaryPhysics - Base constructor for Auxiliary physics.
+   * @brief AuxiliaryPhysics - Base constructor for linear Auxiliary physics.
    *
    * This constructor builds an auxiliary physics which solves a linear problem.
    * Consequently, the auxiliary physics must assemble its right-hand-side and
