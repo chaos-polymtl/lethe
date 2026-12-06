@@ -42,12 +42,12 @@ class TracerScratchData : public PhysicsScratchDataBase
 {
 public:
   /**
-   * @brief Constructor.
+   * @brief Constructor: the constructor creates the fe_values that will be used
+   * to fill the member variables of the scratch.
    *
-   * The constructor creates the fe_values that will be used to fill the member
-   * variables of the scratch. It also allocated the necessary memory for all
-   * member variables. However, it does not do any evalution, since this needs
-   * to be done at the cell level.
+   * It also allocated the necessary memory for all member variables. However,
+   * it does not do any evalution, since this needs to be done at the cell
+   * level.
    *
    * @param fe The FESystem used to solve the Navier-Stokes equations
    *
@@ -70,13 +70,12 @@ public:
                     const bool                       uses_dg);
 
   /**
-   * @brief Copy Constructor.
+   * @brief Copy Constructor: same as the main constructor.
    *
-   * Same as the main constructor.
-   *  This constructor only uses the other scratch to build the FeValues, it
-   * does not copy the content of the other scratch into itself since, by
-   * definition of the WorkStream mechanism it is assumed that the content of
-   * the scratch will be reset on a cell basis.
+   * This constructor only uses the other scratch to build the FeValues, it does
+   * not copy the content of the other scratch into itself since, by definition
+   * of the WorkStream mechanism it is assumed that the content of the scratch
+   * will be reset on a cell basis.
    *
    * @param fe The FESystem used to solve the Navier-Stokes equations
    *

@@ -134,11 +134,11 @@ public:
   static constexpr unsigned int n_electromagnetic_fields = 4;
 
   /**
-   * @brief Constructor.
+   * @brief Constructor: creates the FEValues and FEFaceValues objects of the
+   * interior trial, skeleton trial and test spaces and allocates the memory of
+   * the scratch.
    *
-   * Creates the FEValues and FEFaceValues objects of the interior trial,
-   * skeleton trial and test spaces and allocates the memory of the scratch. It
-   * does not do any evaluation, since this is done at the cell level.
+   * It does not do any evaluation, since this is done at the cell level.
    *
    * @param[in] properties_manager Manager of the physical property models.
    *
@@ -167,12 +167,11 @@ public:
     const Mapping<dim>              &mapping);
 
   /**
-   * @brief Copy constructor.
+   * @brief Copy constructor: same as the main constructor.
    *
-   * Same as the main constructor. It only uses the other scratch to build the
-   * FEValues objects, it does not copy the content of the other scratch since,
-   * by definition of the WorkStream mechanism, the content of the scratch is
-   * reset on a cell basis.
+   * It only uses the other scratch to build the FEValues objects, it does not
+   * copy the content of the other scratch since, by definition of the
+   * WorkStream mechanism, the content of the scratch is reset on a cell basis.
    *
    * @param[in] sd The scratch data to be copied.
    */

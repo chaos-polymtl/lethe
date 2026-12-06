@@ -132,16 +132,16 @@ gaussian_filter_kernel(const double r_particle,
 }
 
 /**
- * @brief ParticleFieldQCM calculator.
+ * @brief ParticleFieldQCM calculator: this class stores the required
+ * information for the calculation of a field or a particle-fluid interaction
+ * onto a mesh.
  *
- * This class stores the required information for the calculation of a field or
- * a particle-fluid interaction onto a mesh. This class does not solve any
- * equation, but compartmentalize the necessary information for the projection
- * of the particle field or interaction onto a mesh. Multiple instances of this
- * function can be called to establish new projections.In the case of a
- * particle-fluid interaction, there is no particle field to project and,
- * consequently, the property_start_index parameter is given an invalid default
- * value (-1).
+ * This class does not solve any equation, but compartmentalize the necessary
+ * information for the projection of the particle field or interaction onto a
+ * mesh. Multiple instances of this function can be called to establish new
+ * projections.In the case of a particle-fluid interaction, there is no particle
+ * field to project and, consequently, the property_start_index parameter is
+ * given an invalid default value (-1).
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam n_components The number of components in the field. This number should be either 1 (a scalar) or dim (a Tensor<1,dim>)

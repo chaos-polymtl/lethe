@@ -68,11 +68,9 @@ class StabilizedMethodsCopyData
 {
 public:
   /**
-   * @brief Constructor.
-   *
-   * Allocates the memory for the cell_matrix, cell_rhs and dof-indices using
-   * the number of dofs and the strong_residual using the number of quadrature
-   * points and, the strong_jacobian using both
+   * @brief Constructor: allocates the memory for the cell_matrix, cell_rhs
+   * and dof-indices using the number of dofs and the strong_residual using the
+   * number of quadrature points and, the strong_jacobian using both
    *
    * @param n_dofs Number of degrees of freedom per cell in the problem
    *
@@ -222,11 +220,9 @@ class StabilizedMethodsTensorCopyData
 {
 public:
   /**
-   * @brief Constructor.
-   *
-   * Allocates the memory for the cell_matrix and cell_rhs using the number of
-   * dofs and the strong_residual using the number of quadrature points and, the
-   * strong_jacobian using both
+   * @brief Constructor: allocates the memory for the cell_matrix and cell_rhs
+   * using the number of dofs and the strong_residual using the number of
+   * quadrature points and, the strong_jacobian using both
    *
    * @param n_dofs Number of degrees of freedom per cell in the problem
    *
@@ -292,10 +288,9 @@ class DPGCopyData
 {
 public:
   /**
-   * @brief Constructor.
-   *
-   * Allocates the memory of all the local matrices and vectors from the number
-   * of degrees of freedom per cell of each finite element space.
+   * @brief Constructor: allocates the memory of all the local matrices and
+   * vectors from the number of degrees of freedom per cell of each finite
+   * element space.
    *
    * @param[in] n_dofs_test Number of degrees of freedom per cell of the test
    * space.

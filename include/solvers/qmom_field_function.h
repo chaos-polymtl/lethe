@@ -65,11 +65,10 @@ class QMOMFieldFunction : public Function<dim>
 {
 public:
   /**
-   * @brief Constructor.
-   *
-   * Verifies that the scalars function has one component per scalar or a
-   * single component, unless there are no scalars, and that QMOMKit is
-   * available if the moments are computed from a particle size distribution.
+   * @brief Constructor: verifies that the scalars function has one component
+   * per scalar or a single component, unless there are no scalars, and that
+   * QMOMKit is available if the moments are computed from a particle size
+   * distribution.
    *
    * @param[in] functions Functions of the scalars and particle size
    * distribution.

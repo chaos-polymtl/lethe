@@ -51,11 +51,9 @@ class EffectiveMediumModel : public PhysicalPropertyModel
 {
 public:
   /**
-   * @brief Constructor.
-   *
-   * Gets the materials of the two phases from the material interaction, creates
-   * the models of their property and sets the fields on which these models
-   * depend.
+   * @brief Constructor: gets the materials of the two phases from the material
+   * interaction, creates the models of their property and sets the fields on
+   * which these models depend.
    *
    * @param[in] physical_properties Physical properties parameters.
    * @param[in] material_interaction_id Index of the material interaction that
