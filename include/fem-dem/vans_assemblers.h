@@ -237,22 +237,25 @@ public:
 /**
  * @brief Assembler for the drag force using the Di Felice model.
  *
- * The drag coefficient is computed as:
+ * The drag coefficient, which includes the void fraction correction, is
+ * computed as:
  * \f[
  * C_d = \left(0.63 + \frac{4.8}{\sqrt{\text{Re}_p}}\right)^2
- *       \varepsilon^{-(3.7 - 0.65
- *       \exp(-(1.5 - \log_{10} \text{Re}_p)^2 / 2))}
+ *       \varepsilon^{2 - \chi}, \quad
+ * \chi = 3.7 - 0.65 \exp\left(-\frac{(1.5 - \log_{10}\text{Re}_p)^2}{2}\right)
  * \f]
  *
- * and the momentum exchange coefficient for each particle is:
+ * and the momentum transfer coefficient of each particle is:
  * \f[
- * \beta = \frac{1}{2} C_d \frac{\pi d_p^2}{4} \|\mathbf{u}_r\|
+ * K = \frac{1}{2} C_d \frac{\pi d_p^2}{4} \|\mathbf{u}_r\|
  * \f]
  *
- * where \f$ \varepsilon \f$ is the cell void fraction, \f$ \text{Re}_p \f$ is
- * the particle Reynolds number, \f$ d_p \f$ is the particle diameter, and
- * \f$ \mathbf{u}_r \f$ is the relative velocity between the fluid and the
- * particle.
+ * The drag force on the particle is \f$ \mathbf{F}_d = \rho_f K \mathbf{u}_r
+ * \f$, where \f$ \varepsilon \f$ is the cell void fraction, \f$ \text{Re}_p =
+ * \varepsilon \|\mathbf{u}_r\| d_p / \nu \f$ is the particle Reynolds number,
+ * \f$ \nu \f$ and \f$ \rho_f \f$ are the kinematic viscosity and the density
+ * of the fluid, \f$ d_p \f$ is the particle diameter, and \f$ \mathbf{u}_r \f$
+ * is the relative velocity between the fluid and the particle.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the
@@ -291,23 +294,26 @@ public:
 /**
  * @brief Assembler for the drag force using the Rong model.
  *
- * The drag coefficient is computed as:
+ * The drag coefficient, which includes the void fraction correction, is
+ * computed as:
  * \f[
  * C_d = \left(0.63 + \frac{4.8}{\sqrt{\text{Re}_p}}\right)^2
- *       \varepsilon^{-(2.65(\varepsilon + 1) -
- *       (5.3 - 3.5\varepsilon)\varepsilon^2
- *       \exp(-(1.5 - \log_{10}\text{Re}_p)^2 / 2))}
+ *       \varepsilon^{2 - \chi}, \quad
+ * \chi = 2.65(\varepsilon + 1) - (5.3 - 3.5\varepsilon)\varepsilon^2
+ *        \exp\left(-\frac{(1.5 - \log_{10}\text{Re}_p)^2}{2}\right)
  * \f]
  *
- * and the momentum exchange coefficient for each particle is:
+ * and the momentum transfer coefficient of each particle is:
  * \f[
- * \beta = \frac{1}{2} C_d \frac{\pi d_p^2}{4} \|\mathbf{u}_r\|
+ * K = \frac{1}{2} C_d \frac{\pi d_p^2}{4} \|\mathbf{u}_r\|
  * \f]
  *
- * where \f$ \varepsilon \f$ is the cell void fraction, \f$ \text{Re}_p \f$ is
- * the particle Reynolds number, \f$ d_p \f$ is the particle diameter, and
- * \f$ \mathbf{u}_r \f$ is the relative velocity between the fluid and the
- * particle.
+ * The drag force on the particle is \f$ \mathbf{F}_d = \rho_f K \mathbf{u}_r
+ * \f$, where \f$ \varepsilon \f$ is the cell void fraction, \f$ \text{Re}_p =
+ * \varepsilon \|\mathbf{u}_r\| d_p / \nu \f$ is the particle Reynolds number,
+ * \f$ \nu \f$ and \f$ \rho_f \f$ are the kinematic viscosity and the density
+ * of the fluid, \f$ d_p \f$ is the particle diameter, and \f$ \mathbf{u}_r \f$
+ * is the relative velocity between the fluid and the particle.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the
@@ -351,14 +357,19 @@ public:
  * C_d = \left(0.63 + \frac{4.8}{\sqrt{\text{Re}_p}}\right)^2
  * \f]
  *
- * and the momentum exchange coefficient for each particle is:
+ * and the momentum transfer coefficient of each particle is:
  * \f[
- * \beta = \frac{1}{2} C_d \frac{\pi d_p^2}{4} \|\mathbf{u}_r\|
+ * K = \frac{1}{2} C_d \frac{\pi d_p^2}{4} \|\mathbf{u}_r\|
  * \f]
  *
- * where \f$ \text{Re}_p \f$ is the particle Reynolds number, \f$ d_p \f$ is
- * the particle diameter, and \f$ \mathbf{u}_r \f$ is the relative velocity
- * between the fluid and the particle.
+ * This model has no void fraction correction: it is valid only for dilute
+ * flows. The drag force on the particle is \f$ \mathbf{F}_d = \rho_f K
+ * \mathbf{u}_r \f$, where \f$ \text{Re}_p = \varepsilon \|\mathbf{u}_r\| d_p /
+ * \nu \f$ is the particle Reynolds number, \f$ \varepsilon \f$ is the cell
+ * void fraction, \f$ \nu \f$ and \f$ \rho_f \f$ are the kinematic viscosity
+ * and the density of the fluid, \f$ d_p \f$ is the particle diameter, and
+ * \f$ \mathbf{u}_r \f$ is the relative velocity between the fluid and the
+ * particle.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the
@@ -397,11 +408,11 @@ public:
 /**
  * @brief Assembler for the drag force using the Koch and Hill drag model.
  *
- * The momentum exchange coefficient is computed as:
+ * The momentum transfer coefficient of each particle is computed as:
  * \f[
- * \beta = \frac{18 \mu \varepsilon^2 (1 - \varepsilon)}{d_p^2}
- *         \left(F_0 + \frac{1}{2} F_3 \varepsilon \text{Re}_p\right)
- *         \frac{V_p}{1 - \varepsilon}
+ * K = \frac{18 \nu \varepsilon^2 (1 - \varepsilon)}{d_p^2}
+ *     \left(F_0 + \frac{1}{2} F_3 \text{Re}_p\right)
+ *     \frac{V_p}{1 - \varepsilon}
  * \f]
  *
  * where \f$ F_0 \f$ and \f$ F_3 \f$ are defined as:
@@ -413,7 +424,7 @@ public:
  *        + 16.14(1-\varepsilon)}
  *       {1 + 0.681(1-\varepsilon)
  *        - 8.48(1-\varepsilon)^2
- *        + 8.14(1-\varepsilon)^3}
+ *        + 8.16(1-\varepsilon)^3}
  * \f]
  *
  * For \f$ (1 - \varepsilon) \geq 0.4 \f$:
@@ -426,9 +437,13 @@ public:
  * F_3 = 0.0673 + 0.212(1-\varepsilon) + \frac{0.0232}{\varepsilon^5}
  * \f]
  *
- * where \f$ \varepsilon \f$ is the cell void fraction, \f$ \mu \f$ is the
- * dynamic viscosity, \f$ d_p \f$ is the particle diameter, \f$ V_p \f$ is the
- * particle volume, and \f$ \text{Re}_p \f$ is the particle Reynolds number.
+ * The drag force on the particle is \f$ \mathbf{F}_d = \rho_f K \mathbf{u}_r
+ * \f$, where \f$ \varepsilon \f$ is the cell void fraction, \f$ \text{Re}_p =
+ * \varepsilon \|\mathbf{u}_r\| d_p / \nu \f$ is the particle Reynolds number,
+ * \f$ \nu \f$ and \f$ \rho_f \f$ are the kinematic viscosity and the density
+ * of the fluid, \f$ d_p \f$ is the particle diameter, \f$ V_p \f$ is the
+ * particle volume, and \f$ \mathbf{u}_r \f$ is the relative velocity between
+ * the fluid and the particle.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the
@@ -479,13 +494,19 @@ public:
  *           \text{Re}_p^{-0.5(1 + 4(1-\varepsilon))}}
  * \f]
  *
- * The drag coefficient is then:
+ * It is the drag force normalized by the Stokes drag at the superficial slip
+ * velocity \f$ \varepsilon \mathbf{u}_r \f$, so that the momentum transfer
+ * coefficient of each particle is:
  * \f[
- * C_d = \frac{24\,F_{\text{norm}}}{\text{Re}_p}
+ * K = 3 \pi \nu d_p \varepsilon F_{\text{norm}}
  * \f]
  *
- * where \f$ \varepsilon \f$ is the cell void fraction and \f$ \text{Re}_p \f$
- * is the particle Reynolds number.
+ * The drag force on the particle is \f$ \mathbf{F}_d = \rho_f K \mathbf{u}_r
+ * \f$, where \f$ \varepsilon \f$ is the cell void fraction, \f$ \text{Re}_p =
+ * \varepsilon \|\mathbf{u}_r\| d_p / \nu \f$ is the particle Reynolds number,
+ * \f$ \nu \f$ and \f$ \rho_f \f$ are the kinematic viscosity and the density
+ * of the fluid, \f$ d_p \f$ is the particle diameter, and \f$ \mathbf{u}_r \f$
+ * is the relative velocity between the fluid and the particle.
  *
  * Reference: Beetstra, R., Martin Anton van der Hoef, and J. A. M. Kuipers.
  * "Drag force of intermediate Reynolds number flow past mono‐and bidisperse
@@ -528,25 +549,37 @@ public:
 /**
  * @brief Assembler for the drag force using the Gidaspow model.
  *
- * The momentum transfer coefficient is calculated following Marchelli et al.
- * (2020). For \f$ \varepsilon > 0.8 \f$:
+ * The drag force on a particle is \f$ \mathbf{F}_d = \beta V_p \mathbf{u}_r /
+ * (1 - \varepsilon) \f$, with the interphase momentum exchange coefficient
+ * \f$ \beta \f$ of Gidaspow (1994): Wen and Yu for \f$ \varepsilon > 0.8 \f$
+ * and Ergun for \f$ \varepsilon \leq 0.8 \f$. This is the drag force alone
+ * (Model A form): the pressure gradient force is applied separately. The
+ * momentum transfer coefficient of each particle is then, for
+ * \f$ \varepsilon > 0.8 \f$:
  * \f[
- * \beta = 18 \varepsilon^{-3.65}
- *         \left(1 + 0.15\,\text{Re}_p^{0.687}\right)
- *         \frac{m_p \mu}{d_p^2 \rho_p}
+ * K = 18 \varepsilon^{-2.65}
+ *     \left(1 + 0.15\,\text{Re}_p^{0.687}\right)
+ *     \frac{V_p \nu}{d_p^2}
  * \f]
  *
- * For \f$ \varepsilon \leq 0.8 \f$ (assuming spherical particles):
+ * and, for \f$ \varepsilon \leq 0.8 \f$ (assuming spherical particles):
  * \f[
- * \beta = \left(\frac{150(1-\varepsilon)}{\varepsilon^2}
- *         + \frac{1.75\,\text{Re}_p}{\varepsilon^2}\right)
- *         \frac{m_p \mu}{d_p^2 \rho_p}
+ * K = \frac{150(1-\varepsilon) + 1.75\,\text{Re}_p}{\varepsilon}
+ *     \frac{V_p \nu}{d_p^2}
  * \f]
  *
- * where \f$ \varepsilon \f$ is the cell void fraction, \f$ \text{Re}_p \f$ is
- * the particle Reynolds number, \f$ m_p \f$ is the particle mass, \f$ \mu \f$
- * is the dynamic viscosity, \f$ d_p \f$ is the particle diameter, and
- * \f$ \rho_p \f$ is the particle density.
+ * Dividing these coefficients by \f$ \varepsilon \f$ (\f$
+ * \varepsilon^{-3.65} \f$ and \f$ 1/\varepsilon^2 \f$) gives the total fluid
+ * force on the particle (drag and pressure gradient force), which would count
+ * the pressure gradient force twice.
+ *
+ * The drag force on the particle is \f$ \mathbf{F}_d = \rho_f K \mathbf{u}_r
+ * \f$, where \f$ \varepsilon \f$ is the cell void fraction, \f$ \text{Re}_p =
+ * \varepsilon \|\mathbf{u}_r\| d_p / \nu \f$ is the particle Reynolds number,
+ * \f$ \nu \f$ and \f$ \rho_f \f$ are the kinematic viscosity and the density
+ * of the fluid, \f$ d_p \f$ is the particle diameter, \f$ V_p \f$ is the
+ * particle volume, and \f$ \mathbf{u}_r \f$ is the relative velocity between
+ * the fluid and the particle.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the
