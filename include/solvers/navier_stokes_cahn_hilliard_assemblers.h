@@ -15,12 +15,13 @@
 
 /**
  * @brief Class that assembles the core of the Navier-Stokes equation with
- * free surface using Cahn-Hilliard modeling.
+ * free surface using Cahn-Hilliard modeling and an SUPG and PSPG
+ * stabilization.
  *
- * According to the following weak form:
+ * It assembles the following weak form:
  * \f$ \nabla \cdot \mathbf{u} + \rho \mathbf{u} \cdot \nabla
  * \mathbf{u} + \nabla p - \mu \nabla\cdot (\nabla \mathbf{u} +
- * (\nabla \mathbf{u})^T)=0 \f$ with an SUPG and PSPG stabilization
+ * (\nabla \mathbf{u})^T)=0 \f$.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *

@@ -15,12 +15,12 @@
 
 /**
  * @brief Class that assembles the core of the Navier-Stokes equation with
- * free surface using CLS modeling.
+ * free surface using CLS modeling and a full GLS stabilization.
  *
- * According to the following weak form:
+ * It assembles the following weak form:
  * \f$\nabla \cdot (\rho \mathbf{u}) + \rho \mathbf{u} \cdot \nabla
  * \mathbf{u} - \nabla p - \mu \nabla\cdot (\nabla \mathbf{u} +
- * (\nabla \mathbf{u})^T) = 0 \f$ with a full GLS stabilization
+ * (\nabla \mathbf{u})^T) = 0 \f$.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *

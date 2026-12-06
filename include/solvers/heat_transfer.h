@@ -815,9 +815,8 @@ private:
   GlobalVectorType local_evaluation_point;
   /**
    * @brief The direction \f$ \delta u^n \f$ used to perform the newton iteration
-   * in \f$ u^{n+1} = u^n + \alpha ^n \delta u ^n \f$.
-   *
-   * Where \f$ \alpha ^n \f$ is the size of the step.
+   * in \f$ u^{n+1} = u^n + \alpha ^n \delta u ^n \f$, where \f$ \alpha ^n \f$
+   * is the size of the step.
    */
   GlobalVectorType newton_update;
   /**

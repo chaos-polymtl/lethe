@@ -52,9 +52,8 @@ using CLSSubequationAssemblerBase =
   PhysicsAssemblerBase<ScratchDataType, StabilizedMethodsCopyData>;
 
 /**
- * @brief Class that assembles the core of the CLS solver.
- *
- * According to the following weak form:
+ * @brief Class that assembles the core of the CLS solver
+ * according to the following weak form:
  * \f$\mathbf{u} \cdot T \cdot \nabla T =0 \f$ with an SUPG
  * stabilization
  *

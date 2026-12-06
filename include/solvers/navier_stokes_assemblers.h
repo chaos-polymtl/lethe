@@ -45,9 +45,8 @@ using NavierStokesAssemblerBase =
 
 
 /**
- * @brief Class that assembles the core of the Navier-Stokes equation.
- *
- * According to the following weak form:
+ * @brief Class that assembles the core of the Navier-Stokes equation
+ * according to the following weak form:
  * \f$\mathbf{u} \cdot \nabla \mathbf{u} - \nabla p - \nu \nabla^2 \mathbf{u}
  * =0 \f$ with an SUPG and PSPG stabilization
  *
@@ -87,12 +86,12 @@ public:
 
 
 /**
- * @brief Class that assembles the core of the Navier-Stokes equation.
+ * @brief Class that assembles the core of the Navier-Stokes equation with a
+ * full GLS stabilization including the laplacian of the test function.
  *
- * According to the following weak form:
+ * It assembles the following weak form:
  * \f$\mathbf{u} \cdot \nabla \mathbf{u} - \nabla p - \nu \nabla^2 \mathbf{u}
- * =0 \f$ with a full GLS stabilization including the laplacian of the test
- * function.
+ * =0 \f$.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -368,9 +367,8 @@ public:
 
 
 /**
- * @brief Class that assembles the core of the Navier-Stokes equation.
- *
- * According to the following weak form:
+ * @brief Class that assembles the core of the Navier-Stokes equation
+ * according to the following weak form:
  * \f$\mathbf{u} \cdot \nabla \mathbf{u} - \nabla p - \nu \nabla^2 \mathbf{u}
  * =0 \f$ with a grad-div stabilization
  *
@@ -448,9 +446,8 @@ public:
 
 
 /**
- * @brief Class that assembles a Poisson problem for all velocity components and pressure variables.
- *
- * According to the following weak form: d^2 U/dx^2=0 and  d^2 P/dx^2=0
+ * @brief Class that assembles a Poisson problem for all velocity components and pressure variables
+ * according to the following weak form: d^2 U/dx^2=0 and  d^2 P/dx^2=0
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -532,9 +529,8 @@ public:
 };
 
 /**
- * @brief Class that assembles a Neumann traction boundary condition.
- *
- * According to the following weak form: \f$(p-\mu\nabla \mathbf{u})\cdot
+ * @brief Class that assembles a Neumann traction boundary condition
+ * according to the following weak form: \f$(p-\mu\nabla \mathbf{u})\cdot
  * \mathbf{n}\f$ at the boundary.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
@@ -582,9 +578,8 @@ public:
 
 
 /**
- * @brief Class that assembles the weak formulation of a Dirichlet boundary condition using the Nitsche method.
- *
- * According to the following weak form: (u_ib-u)-(u,grad v)
+ * @brief Class that assembles the weak formulation of a Dirichlet boundary condition using the Nitsche method
+ * according to the following weak form: (u_ib-u)-(u,grad v)
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  * @param boundary_condition The boundary condition objects us to store the function.
@@ -627,9 +622,8 @@ public:
 
 
 /**
- * @brief Class that assembles the special case of partial slip condition using the weak formulation of a Dirichlet boundary condition using the Nitsche method.
- *
- * According to the following weak form: beta n(nu-nv) +
+ * @brief Class that assembles the special case of partial slip condition using the weak formulation of a Dirichlet boundary condition using the Nitsche method
+ * according to the following weak form: beta n(nu-nv) +
  * mu/boundary_layer_thickness t(tu-tv)
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
