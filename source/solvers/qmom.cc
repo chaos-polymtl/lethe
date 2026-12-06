@@ -928,18 +928,19 @@ QMOM<dim>::assemble_diffusion_matrix()
 
           for (unsigned int i = 0; i < scratch_data.n_dofs; ++i)
             {
-              const double phi_i        = fe_face.shape_value(i, q);
-              const double grad_phi_i_n = fe_face.shape_grad(i, q) * normal;
+              const double phi_i            = fe_face.shape_value(i, q);
+              const double grad_phi_i_dot_n = fe_face.shape_grad(i, q) * normal;
               for (unsigned int j = 0; j < scratch_data.n_dofs; ++j)
                 {
-                  const double phi_j        = fe_face.shape_value(j, q);
-                  const double grad_phi_j_n = fe_face.shape_grad(j, q) * normal;
+                  const double phi_j = fe_face.shape_value(j, q);
+                  const double grad_phi_j_dot_n =
+                    fe_face.shape_grad(j, q) * normal;
 
                   // Nitsche method:
                   // - \phi_i (\nabla \phi_j . n) - \phi_j (\nabla \phi_i . n)
                   // + penalty_factor * \phi_i \phi_j
                   copy_data.local_matrix(i, j) +=
-                    (-phi_i * grad_phi_j_n - phi_j * grad_phi_i_n +
+                    (-phi_i * grad_phi_j_dot_n - phi_j * grad_phi_i_dot_n +
                      penalty_factor * phi_i * phi_j) *
                     JxW;
                 }
@@ -1283,7 +1284,7 @@ QMOM<dim>::setup_ilu()
   for (unsigned int i_matrix = 0; i_matrix < system_matrices.size(); ++i_matrix)
     {
       ilu_preconditioners[i_matrix] =
-        std::make_shared<TrilinosWrappers::PreconditionILU>();
+        std::make_unique<TrilinosWrappers::PreconditionILU>();
       ilu_preconditioners[i_matrix]->initialize(system_matrices[i_matrix],
                                                 preconditioner_options);
     }
@@ -1344,7 +1345,7 @@ QMOM<dim>::setup_amg()
   for (unsigned int i_matrix = 0; i_matrix < system_matrices.size(); ++i_matrix)
     {
       amg_preconditioners[i_matrix] =
-        std::make_shared<TrilinosWrappers::PreconditionAMG>();
+        std::make_unique<TrilinosWrappers::PreconditionAMG>();
       amg_preconditioners[i_matrix]->initialize(system_matrices[i_matrix],
                                                 parameter_ml);
     }
