@@ -12,14 +12,12 @@
 
 
 /**
- * @brief Class that assembles the core of the isothermal compressible
- * Navier-Stokes equations, with a full GLS stabilization.
+ * @brief Class that assembles the core of the isothermal compressible Navier-Stokes equations.
  *
- * The weak form is:
+ *  According to the following weak form:
  * \f$\nabla \cdot (\rho \mathbf{u}) + \rho \mathbf{u} \cdot \nabla \mathbf{u} -
- * \nabla p - \mu \nabla^2 \mathbf{u} = 0\f$
- *
- * The stabilization includes the laplacian of the test function.
+ * \nabla p - \mu \nabla^2 \mathbf{u} = 0\f$ with a full GLS stabilization
+ * including the laplacian of the test function.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *

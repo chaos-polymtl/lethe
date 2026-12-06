@@ -111,10 +111,11 @@ public:
   gather_output_hook() override;
 
   /**
-   * @brief Calculate the L2 error of the solution.
+   * @brief Calculates the L2 error of the solution.
    *
-   * It returns the L2 errors of the real and imaginary parts of the electric
-   * and magnetic fields, in the order [E_real, E_imag, H_real, H_imag].
+   * It returns a vector of doubles containing the L2 errors of the real and
+   * imaginary parts of the electric and magnetic fields in the order [E_real,
+   * E_imag, H_real, H_imag].
    */
   std::vector<double>
   calculate_L2_error();
@@ -133,9 +134,9 @@ public:
   percolate_time_vectors() override;
 
   /**
-   * @brief Modify the solution of the time-harmonic Maxwell physics.
+   * @brief Carry out modifications on the auxiliary physics solution.
    *
-   * No modification is currently required, so this function does nothing.
+   * To be defined for some physics only (eg. free surface, see cls.h).
    */
   virtual void
   modify_solution() override;
@@ -267,11 +268,11 @@ public:
   setup_preconditioner() override;
 
   /**
-   * @brief Define the constraints of the TimeHarmonicMaxwell solver.
+   * @brief Define the constraints for the TimeHarmonicMaxwell solver.
    *
-   * This is equivalent to the define_non_zero_constraints method of the other
-   * physics solvers, but here there is no need to separate the zero and
-   * non-zero constraints.
+   * This is equivalent to the define_non_zero_constraints method in other
+   * physics solvers, but here there is no need to separate zero and non-zero
+   * constraints.
    */
   void
   define_constraints();
@@ -464,8 +465,9 @@ public:
 
 private:
   /**
-   * @brief Verify that a boundary condition is specified in the parameter file
-   * for every boundary of the triangulation.
+   * @brief Verify consistency of the input parameters for boundary
+   * conditions to ensure that for every boundary id within the
+   * triangulation, a boundary condition has been specified in the input file.
    */
   void
   verify_consistency_of_boundary_conditions()
@@ -521,11 +523,10 @@ private:
 
   /**
    * @brief Assemble the uncondensed local DPG system (\f$G\f$, \f$B\f$,
-   * \f$\hat{B}\f$ and \f$l\f$) of a cell with the cell and face assemblers.
-   *
-   * It also computes the condensation operators that are common to the assembly
-   * and to the interior reconstruction: the Cholesky factorizations of the Gram
-   * matrix \f$G\f$ and of \f$M_1 = B^\dagger G^{-1}B\f$, and the matrix
+   * \f$\hat{B}\f$ and \f$l\f$) of a cell with the cell and face assemblers,
+   * and compute the condensation operators that are common to the assembly
+   * and to the interior reconstruction: the Cholesky factorizations of the
+   * Gram matrix \f$G\f$ and of \f$M_1 = B^\dagger G^{-1}B\f$, and the matrix
    * \f$G^{-1}B\f$.
    *
    * @param[in] cell The cell of the interior trial space DoFHandler.
@@ -660,20 +661,16 @@ private:
     const TrilinosWrappers::SparsityPattern &sparsity_pattern);
 
   /**
-   * @brief Compute the electromagnetic scaling factor that non-dimensionalizes
-   * the time-harmonic Maxwell system.
+   * @brief Compute the electromagnetic scaling factor used to non-dimensionalize the time-harmonic Maxwell system from the type of scaling required from the user.
    *
-   * This factor is based on the electric field, which is obtained:
-   * - directly from the parameters
-   *   (ElectromagneticScalingType::electric_field);
-   * - by converting the magnetic field of the parameters
-   *   (ElectromagneticScalingType::magnetic_field);
-   * - or as the maximum electric field intensity over all the inlets,
-   *   calculated from the input power of each inlet
-   *   (ElectromagneticScalingType::power).
-   *
-   * The scaling factor is stored in the class attribute
-   * electromagnetic_scaling.
+   * This is factor will be based on the electric field and obtained :
+   * - directly from parameters (if ElectromagneticScalingType::electric_field);
+   * - by converting the magnetic field also obtained from parameters (if
+   * ElectromagneticScalingType::magnetic_field);
+   * - or by taking the maximum of all the electric field intensity across all
+   * inlets in the problem, calculated from each inlet's input power (if
+   * ElectromagneticScalingType::power). The scaling factor will be stored in
+   * the class attribute electromagnetic_scaling.
    *
    * @param[in] physical_properties_manager The object that manages the physical
    * properties of the problem and provides them at any given position of the
@@ -684,12 +681,10 @@ private:
     const PhysicalPropertiesManager &physical_properties_manager);
 
   /**
-   * @brief Scale the solution components by the electromagnetic scaling factor,
-   * to recover the physical values of the solution.
+   * @brief Scale the solution components by the electromagnetic scaling factor to recover the physical values of the solution after solving the non-dimensionalized system.
    *
-   * This function is called at the end of the solve_linear_system method, after
-   * the interior solution is reconstructed from the skeleton solution.
-   *
+   * This function is called at the end of the solve_linear_system method after
+   * reconstructing the interior solution from the skeleton solution.
    * @param[in] dof_handler The degree of freedom handler for the mesh
    * associated with the solution.
    * @param[in,out] solution The solution vector to be scaled.
@@ -699,11 +694,9 @@ private:
                             GlobalVectorType      &solution);
 
   /**
-   * @brief Compute the electromagnetic powers.
-   *
-   * They are the net power through each boundary, the incident, outgoing and
-   * cross powers on the Robin boundaries, and the power absorbed in each
-   * material.
+   * @brief Compute the electromagnetic powers (net power through each
+   * boundary, incident, outgoing and cross powers on the Robin boundaries, and
+   * power absorbed in each material).
    */
   void
   compute_power_balance();

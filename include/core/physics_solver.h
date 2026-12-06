@@ -39,10 +39,10 @@ public:
 
 
   /**
-   * @brief Constructor for a linear physics.
+   * @brief Constructor for the linear physics.
    *
-   * Since the physics is linear, a LinearSolverStrategy is created as its
-   * PhysicsSolverStrategy.
+   * Since the Physics is linear, a LinearSolutionStrategy is automatically
+   * generated as a PhysicsSolverStrategy.
    *
    */
   PhysicsSolver();

@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief Tests Parameters::get_size_of_subsections.
- *
- * This function pre-parses the size of the variable size subsections of a
- * parameter file before they are declared.
+ * @brief Tests Parameters::get_size_of_subsections, which pre-parses the size
+ * of the variable size subsections of a parameter file before they are
+ * declared.
  *
  * The size is the largest value given to a "number" entry anywhere in the
  * file, no matter the subsection it belongs to. Solvers for which a "boundary

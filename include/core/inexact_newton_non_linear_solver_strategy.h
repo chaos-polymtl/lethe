@@ -9,8 +9,9 @@
 #include <iomanip>
 
 /**
- * @brief Inexact Newton solver with \f$\alpha\f$ relaxation, which ensures that
- * the residual decreases monotonically.
+ * @brief Non-linear solver for non-linear systems of equations which uses an inexact
+ * Newton method with \f$\alpha\f$ relaxation to ensure that the residual is
+ * monotonically decreasing.
  *
  * It allows to reuse the matrix and avoid its reassembly for every Newton step.
  *

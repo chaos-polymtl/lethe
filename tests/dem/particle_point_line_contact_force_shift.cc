@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief In this test, the shift particle-point and particle-line contact model
- * used by the packed insertion method is checked in a hyper-L domain.
+ * @brief In this test, the shift particle-point and particle-line contact
+ * model used by the packed insertion method is checked in a hyper-L domain,
+ * which has a reentrant vertex at the origin and a reentrant line along the z
+ * axis.
  *
- * This domain has a reentrant vertex at the origin and a reentrant line along
- * the z axis. Particle 0 overlaps the vertex and particle 1 overlaps the line.
- * The contact evaluation must not move the particles, and a single displacement
- * must separate the particles from the boundary.
+ * Particle 0 overlaps the vertex and particle 1 overlaps the line. The contact
+ * evaluation must not move the particles, and a single displacement must
+ * separate the particles from the boundary.
  */
 
 // Deal.II

@@ -14,8 +14,8 @@
 
 using namespace dealii;
 
-/** @brief Convert a particle handler with a set of input properties into a
- * particle handler with a set of output properties.
+/** @brief Converts an input particle handler with a given set of input properties
+ * into an output particle handler with a different set of output properties.
  *
  * This is used, notably, to convert DEM simulation particle_handlers into
  * CFD-DEM particle_handlers.

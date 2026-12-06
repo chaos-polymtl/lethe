@@ -2,11 +2,10 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief Tests the checkpoint slots of CheckpointControl.
- *
- * A checkpoint is written every checkpointing frequency time steps and at the
- * last time step, alternating between the slots 1 and 0. The slot of the first
- * checkpoint after a restart is also tested.
+ * @brief Tests the checkpoint slots of CheckpointControl: a checkpoint every
+ * checkpointing frequency time steps and at the last time step, alternating
+ * between the slots 1 and 0, and the slot of the first checkpoint after a
+ * restart.
  */
 
 // Lethe

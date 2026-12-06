@@ -185,8 +185,9 @@ public:
   }
 
   /**
-   * @brief Set the triggers of the actions required when the simulation
-   * restarts from checkpoint files.
+   * @brief Set triggers for actions to be performed in the current time step
+   * because the simulation starts from restart files (previously called
+   * checkpoint step).
    *
    * It triggers the reading of checkpoints, the contact search,
    * clearing the contact structures, the solid object mapping and the rebuild

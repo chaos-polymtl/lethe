@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2019-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2019-2021, 2023-2024 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_bdf_h
@@ -41,8 +41,9 @@ calculate_bdf_coefficients(
 
 
 /**
- * @brief Compute recursively the \f$j^{th}\f$ order divided differences
- * \f$\delta^j\f$ used to calculate the BDF coefficients.
+ * @brief Recursive function for calculating the \f$j^{th}\f$ order divided
+ * differences (\f$\delta^j\f$) that is used for calculating backward
+ * differentiation formula (BDF) coefficients.
  *
  * The algorithm is taken from: Hay, Alexander, et al. "hp-Adaptive time
  * integration based on the BDF for viscous flows." Journal of Computational

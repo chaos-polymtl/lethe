@@ -42,8 +42,9 @@ namespace BoundaryConditions
       {"waveguide port", TimeHarmonicMaxwellBoundaryType::waveguide_port}};
 
   /**
-   * @brief Functions of the imposed electric and magnetic field boundary
-   * conditions of the time-harmonic Maxwell equations.
+   * @brief This class manages the functions associated with both imposed electric
+   * and magnetic fields boundary conditions of the Time Harmonic Maxwell
+   * equations
    */
   template <int dim>
   class TimeHarmonicMaxwellBoundaryFunctions
@@ -159,8 +160,8 @@ namespace BoundaryConditions
 
 
 /**
- * @brief Boundary condition of the time-harmonic Maxwell equations, in which
- * the electric field components are given by individual functions.
+ * @brief This class implements a boundary condition type for the Time Harmonic Maxwell equation
+ * where the electric field components are defined using individual functions
  */
 template <int dim>
 class TimeHarmonicMaxwellElectricFieldDefined : public Function<dim>
@@ -213,8 +214,8 @@ public:
 };
 
 /**
- * @brief Boundary condition of the time-harmonic Maxwell equations, in which
- * the magnetic field components are given by individual functions.
+ * @brief This class implements a boundary condition type for the Time Harmonic Maxwell equation
+ * where the magnetic field components are defined using individual functions
  */
 template <int dim>
 class TimeHarmonicMaxwellMagneticFieldDefined : public Function<dim>

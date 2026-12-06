@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020, 2022, 2024-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020, 2022, 2024-2025 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_particle_wall_fine_search_h
@@ -8,8 +8,9 @@
 #include <dem/dem_solver_parameters.h>
 
 /**
- * @brief Add the contact pairs found among the particle-wall broad search
- * candidates to particle_wall_pairs_in_contact.
+ * @brief Iterate over the contact candidates from particle-wall broad search
+ * (particle_wall_contact_pair_candidates) to add new contact pairs to the
+ * particle_wall_pairs_in_contact container
  *
  * @param particle_wall_contact_pair_candidates The output of particle-wall broad search
  * which shows contact pair candidates
@@ -27,8 +28,9 @@ particle_wall_fine_search(
     &particle_wall_pairs_in_contact);
 
 /**
- * @brief Add the contact pairs found among the particle-floating wall broad
- * search candidates to particle_floating_wall_in_contact.
+ * @brief Iterate over the contact candidates from particle-floating wall broad
+ * search (particle_floating_wall_candidates) to add new contact pairs to the
+ * particle_floating_wall_pairs_in_contact container
  *
  * @param particle_floating_wall_contact_candidates The output of particle-floating wall
  * broad search which shows contact pair candidates
@@ -52,8 +54,9 @@ particle_floating_wall_fine_search(
     &particle_floating_wall_in_contact);
 
 /**
- * @brief Add the contact pairs found among the particle-floating mesh broad
- * search candidates to particle_floating_mesh_potentially_in_contact.
+ * @brief Iterate over the contact candidates from particle-floating mesh broad
+ * search (particle_floating_mesh_contact_candidates) to add new contact pairs
+ * to the particle_floating_mesh_potentially_in_contact container
  *
  * @param particle_floating_mesh_contact_candidates The output of particle-floating mesh
  * broad search which shows contact pair candidates

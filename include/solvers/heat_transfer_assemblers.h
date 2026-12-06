@@ -515,14 +515,16 @@ protected:
 
 
 /**
- * @brief Class that assembles the radiation sink at the free surface (air/metal
- * interface) when CLS and the laser are active.
+ * @brief Class that assembles the radiation sink for the heat
+ * transfer solver at the free surface (air/metal interface) when CLS and the
+ * laser are active.
  *
- * The phase gradient of the CLS solver is used to transform radiative boundary
- * condition at free surface into a volumetric sink at the air/metal interface:
- * "Tao Yu, Jidong Zhao,Semi-coupled resolved CFD–DEM simulation of powder-based
- * selective laser melting for additive manufacturing, Computer Methods in
- * Applied Mechanics and Engineering, Volume 377, 2021, 113707, ISSN 0045-7825,
+ * The phase gradient of the CLS solver is used to transform
+ * radiative boundary condition at free surface into a volumetric sink at the
+ * air/metal interface: "Tao Yu, Jidong Zhao,Semi-coupled resolved CFD–DEM
+ * simulation of powder-based selective laser melting for additive
+ * manufacturing, Computer Methods in Applied Mechanics and Engineering, Volume
+ * 377, 2021, 113707, ISSN 0045-7825,
  * https://doi.org/10.1016/j.cma.2021.113707."
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -622,13 +624,11 @@ private:
 
 
 /**
- * @brief Class that assembles the time-averaged electromagnetic heating for the
- * heat transfer solver, when the time-harmonic Maxwell solver is enabled.
+ * @brief Class that assembles the time average electromagnetic heating for the heat transfer solver when the time-harmonic Maxwell solver is enabled.
  *
- * The heating is applied as a volumetric source term in the heat equation:
- * \f$ Q = 1/2(\sigma |E|^2 + \omega \varepsilon_0 \varepsilon_i |E|^2 + \omega
- * \mu_0 \mu_i |H|^2 ) \f$
- *
+ * The electromagnetic heating is applied as a volumetric source term in the
+ * heat equation, and is calculated as \f$ Q = 1/2(\sigma |E|^2 + \omega
+ * \varepsilon_0 \varepsilon_i |E|^2 + \omega \mu_0 \mu_i |H|^2 ) \f$
  * @tparam dim An integer that denotes the number of spatial dimensions.
  *
  * @param simulation_control Shared pointer of the SimulationControl object

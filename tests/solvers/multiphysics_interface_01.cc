@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief This code tests which physics the multiphysics interface reports as
- * active, when different physics are enabled or disabled.
+ * @brief This code tests the multiphysics interface behavior when different physics are enabled or disabled in the simulation parameters.
  *
- * The active physics reported by the interface must match the configuration of
- * the simulation parameters.
+ * It checks that the active physics reported by the interface matches the
+ * expected active physics based on the configuration of the simulation
+ * parameters.
  */
 
 // Deal.II includes

@@ -70,8 +70,9 @@ enum class FluidDynamicsFormulation
 };
 
 /**
- * @brief Solution fields of the physics, used as indicators for several
- * purposes (e.g. adaptive mesh refinement, solid domain constraints).
+ * @brief Solution fields of the different physics that are used as an indicator
+ * for multiple purposes (e.g. adaptive mesh refinement, solid domain
+ * constraints).
  */
 enum class Variable : unsigned int
 { /// Velocity vector field from fluid dynamics

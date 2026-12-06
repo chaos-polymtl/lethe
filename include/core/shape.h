@@ -112,8 +112,9 @@ public:
         const unsigned int component = 0) const override = 0;
 
   /**
-   * @brief Return the signed distance of the shape at the evaluation point,
-   * with a guess of the cell containing this point.
+   * @brief Return the evaluation of the signed distance function of this solid
+   * at the given point evaluation point with a guess for the cell containing
+   * the evaluation point
    * @param evaluation_point The point at which the function will be evaluated
    * @param cell The cell that is likely to contain the evaluation point
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
@@ -1288,11 +1289,16 @@ public:
   clear_cache();
 
   /**
-   * @brief Return the evaluation point in the frame of the shape, which is
-   * centered at the origin and aligned with the main axes.
+   * @brief
+   * Most value functions assume that the particle's position is at the origin
+   * and that the shape is aligned with one of the main axes.
    *
-   * Most value functions assume this frame, so this function abstracts a step
-   * that is required in the value function for most shapes.
+   * This function returns a point that is rotated and translated, in accordance
+   * with the current shape position and orientation, so that subsequent
+   * calculations for the value function are made more easily; it abstracts a
+   * step that is required in the value function for most shapes.
+   *
+   * Returns the centered and aligned point used on the level set evaluation.
    *
    * @param evaluation_point The point that will be recentered and realigned
    * @return The aligned and centered point
@@ -1623,11 +1629,11 @@ private:
 
 
 /**
- * @brief Superquadric shape.
+ * @brief This class defines superquadric shapes.
  *
- * Its surface is \f$\left|\frac{x}{a}\right|^r + \left|\frac{y}{b}\right|^s +
- * \left|\frac{z}{c}\right|^t - 1 = 0\f$, and its signed distance is the
- * distance to the closest point of this surface.
+ * Their signed distance function is: \f$\left|\frac{x}{a}\right|^r +
+ * \left|\frac{y}{b}\right|^s +
+ * \left|\frac{z}{c}\right|^t - 1 = 0\f$
  * @tparam dim Dimension of the shape
  */
 template <int dim>
@@ -1672,8 +1678,9 @@ public:
         const unsigned int component = 0) const override;
 
   /**
-   * @brief Return the signed distance of the shape at the evaluation point,
-   * with a guess of the cell containing this point.
+   * @brief Return the evaluation of the signed distance function of this solid
+   * at the given point evaluation point with a guess for the cell containing
+   * the evaluation point
    * @param evaluation_point The point at which the function will be evaluated
    * @param cell The cell that is likely to contain the evaluation point
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
@@ -2362,8 +2369,9 @@ public:
         const unsigned int component = 0) const override;
 
   /**
-   * @brief Return the signed distance of the shape at the evaluation point,
-   * with a guess of the cell containing this point.
+   * @brief Return the evaluation of the signed distance function of this solid
+   * at the given point evaluation point with a guess for the cell containing
+   * the evaluation point
    * @param evaluation_point The point at which the function will be evaluated
    * @param cell The cell that is likely to contain the evaluation point
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
@@ -2422,10 +2430,9 @@ public:
   load_data_from_file();
 
   /**
-   * @brief Remove the data that only affects artificial cells (neither locally
-   * owned nor ghost).
+   * @brief Remove data that affects only artificial cells (not locally owned and not ghost).
    *
-   * This data would never be accessed by the local process.
+   * The data is removed if it would never be accessed by the local process.
    * @param updated_dof_handler the reference to the new dof_handler
    * @param mesh_based_precalculations mesh-based precalculations that can lead to slight shape misrepresentation (if RBF typed)
    */
@@ -2683,12 +2690,13 @@ private:
 
 /**
  * @tparam dim Dimension of the shape
- * @brief Shape whose signed distance function is a linear combination of radial
- * basis functions (RBF).
+ * @brief RBF Shapes express the signed distance function as a linear
+ * combination of Radial Basis Functions (RBF), which have a defined support
+ * radius and basis function.
  *
- * Each RBF has a support radius and a basis function, and the object is
- * composed of a collection of nodes and weights. Outside of the domain covered
- * by the nodes, the distance to a bounding box is used instead.
+ * A collection of nodes and weights compose the object. Outside of the domain
+ * covered by the nodes, the distance is computed by using the distance to a
+ * bounding box instead.
  */
 template <int dim>
 class RBFShape : public Shape<dim>
@@ -2745,10 +2753,9 @@ public:
   load_data_from_file();
 
   /**
-   * @brief Remove the data that only affects artificial cells (neither locally
-   * owned nor ghost).
+   * @brief Remove data that affects only artificial cells (not locally owned and not ghost).
    *
-   * This data would never be accessed by the local process.
+   * The data is removed if it would never be accessed by the local process.
    * @param dof_handler the reference to the new dof_handler
    * @param mesh_based_precalculations mesh-based precalculations that can lead to slight shape misrepresentation (if RBF typed)
    */
@@ -2773,8 +2780,9 @@ public:
         const unsigned int component = 0) const override;
 
   /**
-   * @brief Return the signed distance of the shape at the evaluation point,
-   * with a guess of the cell containing this point.
+   * @brief Return the evaluation of the signed distance function of this solid
+   * at the given point evaluation point with a guess for the cell containing
+   * the evaluation point
    * @param evaluation_point The point at which the function will be evaluated
    * @param cell The cell that is likely to contain the evaluation point
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
@@ -2835,11 +2843,9 @@ public:
   initialize_bounding_box();
 
   /**
-   * @brief Return the value of the basis function at a given distance.
+   * @brief Returns the value of the basis function for a given distance.
    *
-   * This function is inspired by Optimad Bitpit
-   * (https://github.com/optimad/bitpit).
-   *
+   * Inspired by Optimad Bitpit. https://github.com/optimad/bitpit
    * @param basis_function basis function to be used for calculation
    * @param distance distance to the node normalized by the support radius
    */
@@ -2848,11 +2854,9 @@ public:
                           const double           distance) const;
 
   /**
-   * @brief Return the derivative of the basis function at a given distance.
+   * @brief Returns the derivative of the basis function for a given distance.
    *
-   * This function is inspired by Optimad Bitpit
-   * (https://github.com/optimad/bitpit).
-   *
+   * Inspired by Optimad Bitpit. https://github.com/optimad/bitpit
    * @param basis_function basis function to be used for calculation
    * @param distance distance to the node normalized by the support radius
    */

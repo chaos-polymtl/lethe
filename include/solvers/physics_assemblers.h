@@ -54,8 +54,7 @@ public:
 
 
 /**
- * @brief Base class for the assemblers of physics and subequations that require
- * a face assembly.
+ * @brief Base class for assembler objects of physics and subequations that require a face assembly.
  *
  * This type of assembler is generally used for DG equations.
  *

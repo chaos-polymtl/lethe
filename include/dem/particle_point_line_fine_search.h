@@ -63,7 +63,9 @@ particle_line_fine_search(
     &particle_line_pairs_in_contact);
 
 /**
- * @brief Find the projection of point_p on the line from point_a to point_b.
+ * @brief This private function is used to find the projection of point_p on
+ * a line with beginning and ending vertices of point_a and point_b,
+ * respectively
  *
  * @param point_p A point which is going to be projected on the line
  * @param point_a Beginning point of the line

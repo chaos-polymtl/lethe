@@ -52,8 +52,11 @@ using CLSSubequationAssemblerBase =
   PhysicsAssemblerBase<ScratchDataType, StabilizedMethodsCopyData>;
 
 /**
- * @brief Class that assembles the core of the CLS equation, \f$\mathbf{u} \cdot
- * \nabla \phi = 0 \f$, with an SUPG stabilization.
+ * @brief Class that assembles the core of the CLS solver.
+ *
+ * According to the following weak form:
+ * \f$\mathbf{u} \cdot T \cdot \nabla T =0 \f$ with an SUPG
+ * stabilization
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -207,8 +210,10 @@ public:
 
 
 /**
- * @brief Class that assembles the core (cells) of the CLS equation,
- * \f$\mathbf{u} \cdot \nabla \phi = 0 \f$, for DG elements.
+ * @brief Class that assembles the core (cells) of the CLS equation for DG elements.
+ *
+ * This class assembles the weak form of:
+ * \f$\mathbf{u} \cdot \nabla \phi = 0 \f$
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *

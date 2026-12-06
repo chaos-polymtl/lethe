@@ -45,12 +45,11 @@ using NavierStokesAssemblerBase =
 
 
 /**
- * @brief Class that assembles the core of the Navier-Stokes equations, with an
- * SUPG and PSPG stabilization.
+ * @brief Class that assembles the core of the Navier-Stokes equation.
  *
- * The weak form is:
+ * According to the following weak form:
  * \f$\mathbf{u} \cdot \nabla \mathbf{u} - \nabla p - \nu \nabla^2 \mathbf{u}
- * =0 \f$
+ * =0 \f$ with an SUPG and PSPG stabilization
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -88,14 +87,12 @@ public:
 
 
 /**
- * @brief Class that assembles the core of the Navier-Stokes equations, with a
- * full GLS stabilization.
+ * @brief Class that assembles the core of the Navier-Stokes equation.
  *
- * The weak form is:
+ * According to the following weak form:
  * \f$\mathbf{u} \cdot \nabla \mathbf{u} - \nabla p - \nu \nabla^2 \mathbf{u}
- * =0 \f$
- *
- * The stabilization includes the laplacian of the test function.
+ * =0 \f$ with a full GLS stabilization including the laplacian of the test
+ * function.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -133,16 +130,16 @@ public:
 
 
 /**
- * @brief Class that assembles the Coriolis and centrifugal forces of a
- * simulation in a rotating frame of reference.
- *
- * The forces are:
+ * @brief Class that assembles the coriolis and the centrifugal
+ * if a simulation is carried out in a rotating frame of reference
+ * according to the following term:
  * \f$2\mathbf{\omega} \times \mathbf{u} + \mathbf{\omega}\times
- * (\mathbf{\omega} \times \mathbf{r})\f$
- * where \f$\mathbf{\omega}\f$ is the rotation vector of the frame of reference
- * and \f$\mathbf{r}\f$ is the position vector (e.g. a vector between a point on
- * the rotation axis and the gauss point). By default, it is assumed that the
- * rotation vector passes through the point (0,0) in 2D or (0,0,0) in 3D.
+ * (\mathbf{\omega} \times \mathbf{r})\f$ Where $\mathbf{\omega}$ is the
+ * rotation vector of the frame of reference and $\mathbf{r}$ is the position
+ * vector (e.g. a vector between a point on the rotation axis and the gauss
+ * point) By default, it is assumed that the rotation vector passes through the
+ * point (0,0) in 2D or (0,0,0) in 3D
+ *
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -371,12 +368,11 @@ public:
 
 
 /**
- * @brief Class that assembles the core of the Navier-Stokes equations, with a
- * grad-div stabilization.
+ * @brief Class that assembles the core of the Navier-Stokes equation.
  *
- * The weak form is:
+ * According to the following weak form:
  * \f$\mathbf{u} \cdot \nabla \mathbf{u} - \nabla p - \nu \nabla^2 \mathbf{u}
- * =0 \f$
+ * =0 \f$ with a grad-div stabilization
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -452,10 +448,9 @@ public:
 
 
 /**
- * @brief Class that assembles a Poisson problem for all the velocity components
- * and the pressure.
+ * @brief Class that assembles a Poisson problem for all velocity components and pressure variables.
  *
- * The weak form is d^2 U/dx^2=0 and d^2 P/dx^2=0.
+ * According to the following weak form: d^2 U/dx^2=0 and  d^2 P/dx^2=0
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -537,8 +532,10 @@ public:
 };
 
 /**
- * @brief Class that assembles a Neumann traction boundary condition,
- * \f$(p-\mu\nabla \mathbf{u})\cdot \mathbf{n}\f$ at the boundary.
+ * @brief Class that assembles a Neumann traction boundary condition.
+ *
+ * According to the following weak form: \f$(p-\mu\nabla \mathbf{u})\cdot
+ * \mathbf{n}\f$ at the boundary.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @param neumann_traction_boundary_condition The boundary condition objects use to store the function.
@@ -585,10 +582,9 @@ public:
 
 
 /**
- * @brief Class that assembles the weak formulation of a Dirichlet boundary
- * condition with the Nitsche method.
+ * @brief Class that assembles the weak formulation of a Dirichlet boundary condition using the Nitsche method.
  *
- * The weak form is (u_ib-u)-(u,grad v).
+ * According to the following weak form: (u_ib-u)-(u,grad v)
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  * @param boundary_condition The boundary condition objects us to store the function.
@@ -631,8 +627,7 @@ public:
 
 
 /**
- * @brief Class that assembles the weak formulation of a partial slip boundary
- * condition with the Nitsche method.
+ * @brief Class that assembles the special case of partial slip condition using the weak formulation of a Dirichlet boundary condition using the Nitsche method.
  *
  * According to the following weak form: beta n(nu-nv) +
  * mu/boundary_layer_thickness t(tu-tv)
@@ -679,11 +674,9 @@ public:
 
 
 /**
- * @brief Class that assembles the weak formulation of an outlet boundary
- * condition.
- *
- * It follows the equation: (nu grad(u) * grad(v) + pI - (beta * u)_ * n. See
- * the paper by Arndt, Braack and Lube
+ * @brief Class that assembles the weak formulation of an outlet boundary condition
+ * according to the following equation: (nu grad(u) * grad(v) + pI - (beta *
+ * u)_ * n. See the paper by Arndt, Braack and Lube
  * https://www.mathsim.eu/~darndt/files/ENUMATH_2015.pdf
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -778,15 +771,15 @@ private:
 
 
 /**
- * @brief Class that assembles a phase change Darcy forcing term, which
- * prohibits the motion of a material.
+ * @brief Class that assembles a phase change Darcy forcing term.
  *
  * This term adds \f$-\beta_D  \mathbf{u} \f$ to the right hand-side of the
- * Navier-Stokes equations. In the phase change model, the value of the \f$
- * \beta_D \f$ coefficient depends on the temperature field. Generally, this is
- * used to prohibit fluid motion in the solid phase within phase change problem.
- * This generally leads to a better conditioning of the linear system than
- * increasing the viscosity of the solid phase.
+ * Navier-Stokes equations to prohibit the motion of a material. In the phase
+ * change model, the value of the \f$ \beta_D \f$ coefficient depends on the
+ * temperature field. Generally, this is used to prohibit fluid motion in the
+ * solid phase within phase change problem. This generally leads to a better
+ * conditioning of the linear system than increasing the viscosity of the solid
+ * phase.
  *
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -875,8 +868,7 @@ public:
   {}
 
   /**
-   * @brief Assemble the matrix of the Carman-Kozeny force.
-   *
+   * @brief Assembles the matrix of:
    * \f[
    * \boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\nu}{A_\mathrm{perm}}
    * \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
@@ -899,8 +891,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief Assemble the right-hand side (rhs) of the Carman-Kozeny force.
-   *
+   * @brief Assemble the right-hand side (rhs) of:
    * \f[
    * \boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\nu}{A_\mathrm{perm}}
    * \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +

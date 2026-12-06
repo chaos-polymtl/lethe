@@ -583,13 +583,12 @@ Return a bool that describes  if a cell contains a specific point
   }
 
   /**
-   * @brief Allow skipping the inner fluid linear solve when the assembled fluid
-   * residual is already below the nonlinear tolerance.
-   *
-   * Sharp may keep the outer nonlinear iteration active because of the
+   * @brief Sharp may keep the outer nonlinear iteration active because of the
    * particle-coupling residual even when the assembled fluid residual is
-   * already below tolerance. In that situation, the inner fluid linear solve is
-   * unnecessary and may be skipped while the outer coupled iteration continues.
+   * already below tolerance.
+   *
+   * In that situation, the inner fluid linear solve is unnecessary and may be
+   * skipped while the outer coupled iteration continues.
    *
    * @return `true` because Sharp allows skipping the inner fluid linear solve
    * once the assembled fluid residual is already below the nonlinear
@@ -609,7 +608,7 @@ Return a bool that describes  if a cell contains a specific point
   update_precalculations_for_ib();
 
   /**
-   * @brief Generates the visualization of the IB particles.
+   * @brief Defines a struct with methods that allow the generation of a visualisation of the IB_particles.
    *
    * This is equivalent to the corresponding class in the DEM solver.
    */

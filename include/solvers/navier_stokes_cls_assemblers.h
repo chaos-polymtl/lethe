@@ -225,8 +225,7 @@ public:
   {}
 
   /**
-   * @brief Assemble the matrix of the Carman-Kozeny force.
-   *
+   * @brief Assembles the matrix of:
    * \f[
    * \boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\mu}{A_\mathrm{perm}}
    * \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
@@ -248,8 +247,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief Assemble the right-hand side (rhs) of the Carman-Kozeny force.
-   *
+   * @brief Assemble the right-hand side (rhs) of:
    * \f[
    * \boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\mu}{A_\mathrm{perm}}
    * \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
@@ -294,8 +292,9 @@ private:
   }
 
   /**
-   * @brief Return a vector of booleans indicating which fluids have a phase
-   * change.
+   * @brief Checks which fluid(s) has/have phase change and returns a vector of
+   * boolean indicating if each fluid has phase change (@p true) or not
+   * (@p false).
    *
    * The indices of the vector correspond to the fluid ID.
    *
@@ -349,9 +348,8 @@ private:
 
 /**
  * @brief Assembles the Surface Tension Force (STF) for the
- * Navier-Stokes equations.
+ * Navier-Stokes equations according to the following equation:
  *
- * c
  * \f$\mathbf{F_{CSV}}=\sigma k \nabla \phi \frac{2 \rho}{\rho_0 + \rho_1} \f$
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -400,9 +398,8 @@ public:
 
 /**
  * @brief Assembles the Marangoni effect for the
- * Navier-Stokes equations.
+ * Navier-Stokes equations according to the following equation:
  *
- * The assembly is executed according to this equation:
  * \f$\mathbf{F_{Ma}}= \frac{\partial \sigma}{\partial T} \left[ \nabla T
  * - \frac{\nabla \phi}{| \nabla \phi |} \left( \frac{ \nabla \phi }
  * {| \nabla \phi |} \cdot \nabla T \right) \right] | \nabla \phi |

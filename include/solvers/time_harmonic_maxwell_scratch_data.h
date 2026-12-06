@@ -94,7 +94,8 @@ electromagnetic_properties_depend_on(
 
 /**
  * @brief Class that stores the information required by the assembly of the
- * ultraweak DPG formulation of the time-harmonic Maxwell equations.
+ * Discontinuous Petrov-Galerkin (DPG) ultraweak formulation of the
+ * time-harmonic Maxwell equations.
  *
  * For each cell, it evaluates the base functions of the test space
  * (\f$\mathbf{F}\f$ and \f$\mathbf{I}\f$) with their curls, the base functions
@@ -117,8 +118,9 @@ class TimeHarmonicMaxwellScratchData : public PhysicsScratchDataBase
 {
 public:
   /**
-   * @brief Fields of the finite element systems, in the order in which they
-   * appear in the systems: [E_real, E_imag, H_real, H_imag].
+   * @brief Fields of the finite element systems, numbered in the order in which
+   * they appear in the systems following the convention: [E_real, E_imag,
+   * H_real, H_imag].
    */
   enum ElectromagneticFieldComponents : unsigned int
   {
@@ -189,8 +191,9 @@ public:
   allocate() override;
 
   /**
-   * @brief Build the local dof index of each base function of each field
-   * [E_real, E_imag, H_real, H_imag] of a finite element space.
+   * @brief Build the local dof index list of each base function for each field of
+   * a finite element space of the time-harmonic Maxwell equations [E_real,
+   * E_imag, H_real, H_imag].
    *
    * @param[in] fe Finite element system of the [E_real, E_imag, H_real,
    * H_imag] fields (interior trial, skeleton trial or test space).
@@ -206,12 +209,12 @@ public:
 
   /**
    * @brief Identify, for each face of the reference cell, the base functions of
-   * a finite element space whose tangential trace does not vanish on the face.
+   * a finite element space whose tangential trace does not vanish on the face
+   * (the relevant ones for the face integrals, this would not be needed if the
+   * FE_FaceNedelec existed).
    *
-   * They are the relevant ones for the face integrals (this would not be needed
-   * if the FE_FaceNedelec existed). For Nedelec elements, these are the base
-   * functions whose degrees of freedom are located on the edges or the interior
-   * of the face.
+   * For Nedelec elements, these are the base functions whose degrees of freedom
+   * are located on the edges or the interior of the face.
    *
    * @param[in] fe Finite element system of the [E_real, E_imag, H_real,
    * H_imag] fields.

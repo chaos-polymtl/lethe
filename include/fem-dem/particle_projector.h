@@ -445,10 +445,9 @@ public:
   calculate_void_fraction(const double time);
 
   /**
-   * @brief Project the particle temperature onto the fluid mesh with the QCM
-   * and copy it into particle_temperature_locally_relevant.
-   *
-   * This vector is provided to the multiphysics interface.
+   * @brief Project the particle temperature onto the fluid mesh with the QCM,
+   * then copy it into particle_temperature_locally_relevant, the vector
+   * provided to the multiphysics interface.
    */
   void
   calculate_particle_temperature_projection();
@@ -807,12 +806,13 @@ private:
   solve_linear_system_and_update_solution() override;
 
   /**
-   * @brief Return the periodic offset distance vector of the domain, based on
-   * one of the periodic boundaries.
+   * @brief Calculate and return the periodic offset distance vector of the domain which is needed
+   * for the periodic boundary conditions using the QCM or SPM for void fraction
+   * with the GLS VANS/CFD-DEM solver.
    *
-   * It is needed for the periodic boundary conditions of the QCM or SPM void
-   * fraction with the GLS VANS/CFD-DEM solver. This periodic boundary is the
-   * reference for all the particle locations shifted by this offset vector.
+   * The distance is based on one of the periodic boundaries. This periodic
+   * boundary is then used as the reference for all particle locations shifted
+   * by this offset vector.
    *
    * @param[in] boundary_id The ID of one of the periodic boundaries
    *

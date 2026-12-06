@@ -63,10 +63,9 @@ transformed_unit_square_mesh_parameters(const bool simplex)
 }
 
 /**
- * @brief Snap to zero the coordinates which are zero up to round-off.
- *
- * The output thus does not depend on the floating point representation of the
- * sine and the cosine of the rotation angle.
+ * @brief Snap to zero the coordinates which are zero up to round-off, so that
+ * the output does not depend on the floating point representation of the sine
+ * and the cosine of the rotation angle.
  */
 double
 clean(const double coordinate)

@@ -328,11 +328,9 @@ private:
   solve_linear_system() override;
 
   /**
-   * @brief Indicate if the PDE-based reinitialization should continue, i.e. if
-   * none of its two stop criteria is met.
-   *
-   * The stop criteria are the steady-state criterion and the maximum number of
-   * reinitialization steps.
+   * @brief Indicate if the PDE-based reinitialization should continue by
+   * checking if at least one of the two stop criteria (steady-state criterion
+   * or maximum number of reinitialization steps) is met.
    *
    * @param[in] step_number PDE-based interface reinitialization step number.
    *

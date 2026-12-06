@@ -123,8 +123,9 @@ public:
          Function<dim>                       *source_function);
 
   /**
-   * @brief Reinitialize the velocity and pressure values of the cell with the
-   * solution of the fluid dynamics, taking the ALE velocity into account.
+   * @brief Reinitialize cell's velocity and pressure values with values
+   * calculated in the Fluid Dynamics (FD) physic while also taking into account
+   * ALE for the velocity.
    *
    * @tparam VectorType Type of vector used for storing fluid dynamics
    * solutions.
@@ -220,10 +221,9 @@ public:
              const VectorType &current_filtered_solution);
 
   /**
-   * @brief Enable the collection of the time-harmonic Maxwell data by the
-   * scratch.
-   *
-   * This overload is used in the copy constructor of HeatTransferScratchData.
+   * @brief enable_time_harmonic_maxwell Enables the collection of the
+   * time-harmonic Maxwell data by the scratch - function overload used in the
+   * copy constructor of HeatTransferScratchData
    *
    * @param fe FiniteElement associated with the time-harmonic Maxwell problem.
    *

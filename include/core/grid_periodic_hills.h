@@ -15,8 +15,8 @@
 using namespace dealii;
 
 /**
- * @brief Class that creates the periodic hills geometry by transforming a
- * hyper_rectangle with the hill_geometry function.
+ * @brief Class that creates a hyper_rectangle and transforms it to obtain the hill geometry with
+ * the hill_geometry function.
  *
  * It also attaches a manifold to the geometry.
  */
@@ -59,11 +59,11 @@ public:
                                        double                 alpha);
 
   /**
-   * @brief Generate a hyper_rectangle of the size of the domain and transform
-   * it to the hill geometry.
+   * @brief make_grid. The make_grid function generates a hyper rectangle of the size of the domain
+   * and then transforms it to the hill geometry.
    *
-   * It also attaches to all the cells a FunctionManifold built from
-   * PeriodicHillsPushForward and PeriodicHillsPullBack.
+   * It also constructs the geometry manifold with FunctionManifold and finally
+   * sets the manifold.
    *
    * @param triangulation. The triangulation object on which the grid is generated
    */
@@ -80,11 +80,11 @@ private:
 };
 
 /**
- * @brief Push-forward function of the periodic hills manifold, which maps a
- * point of the hyper_rectangle to the hill geometry.
+ * @brief The push_forward & the pull_back classes create the vector_value functions
+ * gradient function and because it inherits from Function<spacedim>.
  *
- * Its gradient is computed by AutoDerivativeFunction (the formula is currently
- * Euler and can be changed, see the AutoDerivativeFunction documentation).
+ * (formula is currently Euler and can be changed. See AutoDerivativeFunction
+ * documentation)
  */
 template <int dim, int spacedim>
 class PeriodicHillsPushForward : public AutoDerivativeFunction<spacedim>
@@ -96,8 +96,11 @@ public:
     , alpha(alpha)
   {}
   /**
-   * @brief Map a point of the hyper_rectangle to the corresponding point of the
-   * hill geometry with the hill_geometry function.
+   * @brief vector_value. This function is used to construct the geometry manifold.
+   *
+   * It changes the original point (op) of the transformed hyper_rectangle with
+   * hill_geometry to a new point (np) of the hill grid with per_hills_grid
+   * function.
    *
    * @param p. A point in space
    *
@@ -107,10 +110,9 @@ public:
   vector_value(const Point<spacedim> &p, Vector<double> &values) const override;
 
   /**
-   * @brief Return one component of the point of the hill geometry corresponding
-   * to a point of the hyper_rectangle.
+   * @brief value. The value function does the same thing than vector_value for one component.
    *
-   * This implementation is needed to use the gradient function inherited from
+   * This implementation is needed to use the gradient function inherited by
    * AutoDerivativeFunction.
    *
    * @param op. An original point in space
@@ -137,12 +139,14 @@ public:
   {}
 
   /**
-   * \brief Map a point of the hill geometry back to the corresponding point of
-   * the hyper_rectangle.
+   * \brief vector_value. This vector_value function is used to construct the
+   * geometry manifold.
    *
-   * This inverse of the hill_geometry transformation is mandatory to use
-   * FunctionManifold. First, it finds the minimum value of y at the x position
-   * of the point.
+   * It changes the new point (np) of the hill grid to the original point (op)
+   * of the transformed hyper_rectangle grid. This function is mandatory to use
+   * FunctionManifold. First, it finds the minimum value of y depending the x
+   * position and then calculates the op with the inverse of the transformation
+   * done by hill_geometry function.
    *
    * \param np. A point in space.
    *
@@ -153,10 +157,9 @@ public:
                Vector<double>        &values) const override;
 
   /**
-   * @brief Return one component of the point of the hyper_rectangle
-   * corresponding to a point of the hill geometry.
+   * @brief value. The value function does the same thing than vector_value for one component.
    *
-   * This implementation is needed to use the gradient function inherited from
+   * This implementation is needed to use the gradient function inherited by
    * AutoDerivativeFunction.
    *
    * @param p. An original point in space

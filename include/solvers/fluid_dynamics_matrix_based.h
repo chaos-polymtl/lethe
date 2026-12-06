@@ -75,11 +75,9 @@ protected:
     Parameters::SimulationControl::TimeSteppingMethod method) override;
 
   /**
-   * @brief Calculate the stage derivative \f$ k_i \f$ from the stage solution
-   * \f$ u^*_i \f$ and update \f$ \sum_{i=1}^{N_{stages}} b_i k_i \f$.
+   * @brief Calculate \f$ k_i \f$ from \f$ u*_i : k_i = \frac{u*_i - u_n}{time_step*a_ii} - \sum{j=1}^{i-1} a_ij * k_j \f$.
    *
-   * \f$ k_i = \frac{u^*_i - u_n}{\Delta t \, a_{ii}} - \sum_{j=1}^{i-1}
-   * \frac{a_{ij}}{a_{ii}} k_j \f$
+   * Update \f$ \sum_{i=1}^{N_{stages}} b_i * k_i \f$
    *
    * @param stage An unsigned integer which gives the index of the current stage
    * @param method SDIRK methods for now (BDF methods are single stage)
@@ -254,11 +252,9 @@ private:
 
 
   /**
-   * @brief Solve the L2 projection linear system of the initial condition with
-   * the GMRES solver.
+   * @brief Solver for the L2 Projection linear system at the initial time step to apply this initial condition.
    *
-   * It is preconditioned with ILU(n) or AMG, as set in the linear solver
-   * parameters.
+   * It always uses the GMRES solver with ILU(N) by default.
    *
    * @param[in] absolute_residual Absolute residual for the solver stopping
    * criterion.

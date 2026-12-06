@@ -201,13 +201,14 @@ find_particle_particle_periodic_contact_pairs(
   const AdaptiveSparseContacts<dim, PropertiesIndex> &sparse_contacts_object);
 
 /**
- * @brief Store the candidate collision pairs of the main particle with the
- * particles of particles_to_evaluate, starting at particle_begin.
+ * @brief Stores the candidate particle-particle collision pairs with a given
+ * particle iterator.
  *
- * particle_begin is useful to skip the first particle of the main cell
- * (particle_begin is then the iterator after particles_to_evaluate.begin()).
- * When particle_begin is particles_to_evaluate.begin(), all the particles are
- * stored in contact_pair_candidates.
+ * particle_begin iterator is useful to skip storage of the first particle in
+ * main cell (particle_begin will be the iterator after the
+ * particles_to_evaluate.begin() in that case). When particle_begin is
+ * particles_to_evaluate.begin(), it stores all the particle id in
+ * contact_pair_candidates.
  *
  * @param main_particle_id The id of the main particle to store the candidate.
  * @param particle_begin The particle iterator to start storing particle ids.

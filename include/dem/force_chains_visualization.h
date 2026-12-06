@@ -91,12 +91,13 @@ public:
 };
 
 /**
- * @brief Class that calculates the particle-particle contact forces and writes
- * the force chains in vtu, pvtu and pvd files.
+ * @brief Class that carries out the calculation of
+ * particle-particle contact force and the visualization of force chains
+ * by writing vtu files, pvtu files and a pvd file.
  *
  * Instead of using an inheritance hierarchy to distinguish between the contact
- * models, the class is templated with the type of force model and rolling
- * friction model. Consequently, the code for each combination of models is
+ * model, the class is templated with the type of force model and rolling
+ * friction model. Consequently, the code for each combination of force model is
  * generated at compile time.
  *
  * @tparam dim The dimension of the problem

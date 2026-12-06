@@ -12,8 +12,8 @@
 using namespace dealii;
 
 /**
- * @brief Abstract class that calculates the evaporation mass, heat and momentum
- * fluxes.
+ * @brief EvaporationModel. Abstract class that allows to calculate the
+ * evaporation mass, heat and momentum fluxes.
  *
  * This model computes all the terms required for the assembly of the governing
  * equations, i.e., Navier-Stokes momentum and energy, when evaporation is
@@ -195,7 +195,9 @@ protected:
 };
 
 /**
- * @brief Evaporation model with a constant mass flux.
+ * @brief EvaporationModelConstant. Class that allows to calculate the
+ * evaporation mass, heat, and momentum fluxes when a constant mass flux is
+ * considered.
  *
  * @param p_evaporation Evaporation model parameters.
  */
@@ -381,7 +383,9 @@ private:
 };
 
 /**
- * @brief Evaporation model with a temperature-dependent mass flux.
+ * @brief EvaporationModelTemperature. Class that allows to calculate the
+ * evaporation mass, heat, and momentum fluxes  when a temperature-dependent
+ * mass flux is considered.
  *
  * @param p_evaporation Evaporation model parameters.
  */

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2025-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2025 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 
@@ -29,11 +29,9 @@ struct initial_particle_properties
 };
 
 /**
- * @brief Output vectors of a full contact.
- *
- * They store the time, the force and torque acting on particle 0, the normal
- * overlap, the tangential displacement and the velocities and angular
- * velocities for both particles.
+ * @brief Store the output vectors of the time, the force and torque acting on particle 0,
+ * the normal overlap, the tangential displacement and the velocities and
+ * angular velocities for both particles.
  */
 struct full_contact_output
 {

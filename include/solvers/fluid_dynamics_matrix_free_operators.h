@@ -223,11 +223,11 @@ public:
     const bool &enable_mortar);
 
   /**
-   * @brief Initialize the matrix-free object and the member variables of the
-   * operator, such as the parameters and the element size.
+   * @brief Initialize the main matrix free object that contains all data and is
+   * needed to perform loops over cells, and initialize relevant member
+   * variables such as parameters and element size.
    *
-   * It also calculates the edge constraints if the local smoothing multigrid is
-   * used.
+   * Calculate edge constraints in case the local smoothing multigrid is used.
    *
    * @param[in] mapping Describes the transformations from unit to real cell.
    * @param[in] dof_handler Describes the layout of DoFs and the type of FE.
@@ -350,8 +350,9 @@ public:
   get_vector_partitioner() const;
 
   /**
-   * @brief Evaluate dst = A*src by looping over all the cells with the
-   * MatrixFree object and evaluating the cell integrals.
+   * @brief Perform an operator evaluation dst = A*src by looping with the help of the
+   * MatrixFree object over all cells and evaluating the effect of cell
+   * integrals.
    *
    * @param[in,out] dst Destination vector holding the result.
    * @param[in] src Input source vector.
@@ -432,13 +433,11 @@ public:
   compute_inverse_diagonal(VectorType &diagonal) const;
 
   /**
-   * @brief Store the values of the prescribed Neumann traction for the residual
-   * and Jacobian assembly of the matrix-free operator.
-   *
-   * The traction enters the weak form as
+   * @brief Store the values of the prescribed Neumann traction boundary condition to use it
    * \f$
    * (\boldsymbol{\sigma} \cdot \mathbf{n},\, \mathbf{v}) =
-   * (\mathrm{traction\_fn},\, \mathbf{v})\f$.
+   * (\mathrm{traction\_fn},\, \mathbf{v})\f$
+   * in the residual assembly and Jacobian assembly of the matrix-free operator.
    */
   void
   evaluate_prescribed_neumann_traction();
@@ -526,8 +525,9 @@ protected:
   do_cell_integral_local(FECellIntegrator &integrator) const = 0;
 
   /**
-   * @brief Perform the cell integrals of the cell batches of a range, with
-   * access to the global vectors, i.e., gathering and scattering values.
+   * @brief Loop over all cell batches within certain range and perform a cell
+   * integral with access to global vectors, i.e., gathering and scattering
+   * values.
    *
    * @param[in] matrix_free Object that contains all data.
    * @param[in,out] dst Global vector where the final result is added.
@@ -554,12 +554,12 @@ protected:
   do_boundary_face_integral_local(FEFaceIntegrator &integrator) const;
 
   /**
-   * @brief Perform the face integrals of the boundary face batches of a range,
-   * with access to the global vectors.
+   * @brief Loop over all boundary face batches within certain range and perform a face
+   * integral with access to global vectors, i.e., gathering and scattering
+   * values.
    *
-   * This is used to weakly impose the boundary conditions that require face
-   * terms, such as the weak Dirichlet, outlet or Neumann traction boundary
-   * conditions.
+   * This is used to weakly impose Dirichlet boundary conditions or outlet
+   * boundary conditions.
    *
    * @tparam assemble_residual Flag to assemble the residual or the Jacobian.
    *
@@ -577,8 +577,9 @@ protected:
     const std::pair<unsigned int, unsigned int> &range) const;
 
   /**
-   * @brief Perform the face integrals of the internal face batches of a range,
-   * with access to the global vectors.
+   * @brief Loop over all internal face batches within certain range and perform a face
+   * integral with access to global vectors, i.e., gathering and scattering
+   * values.
    *
    * This is only required for compilation and not needed for our CG
    * implementation.
@@ -1045,8 +1046,9 @@ public:
 
 protected:
   /**
-   * @brief Integrate the Jacobian of the stabilized Navier-Stokes equations on
-   * a cell batch, without gathering and scattering the values.
+   * @brief Perform cell integral on a cell batch without gathering and scattering
+   * the values, and according to the Jacobian of the discretized
+   * steady/transient Navier-Stokes equations with stabilization.
    *
    * @param[in] integrator FEEvaluation object that allows to evaluate functions
    * at quadrature points and perform cell integrations.
@@ -1055,8 +1057,9 @@ protected:
   do_cell_integral_local(FECellIntegrator &integrator) const override;
 
   /**
-   * @brief Integrate the residual of the stabilized Navier-Stokes equations on
-   * a cell batch, with gathering and scattering the values.
+   * @brief Perform cell integral on a cell batch with gathering and scattering
+   * the values, and according to the residual of the discretized
+   * steady/transient Navier-Stokes equations with stabilization.
    *
    * @param[in] matrix_free Object that contains all data.
    * @param[in,out] dst Global vector where the final result is added.
@@ -1090,8 +1093,9 @@ public:
 
 protected:
   /**
-   * @brief Integrate the Jacobian of the stabilized Navier-Stokes equations on
-   * a cell batch, without gathering and scattering the values.
+   * @brief Perform cell integral on a cell batch without gathering and scattering
+   * the values, and according to the Jacobian of the discretized
+   * steady/transient Navier-Stokes equations with stabilization.
    *
    * @param[in] integrator FEEvaluation object that allows to evaluate functions
    * at quadrature points and perform cell integrations.
@@ -1100,8 +1104,9 @@ protected:
   do_cell_integral_local(FECellIntegrator &integrator) const override;
 
   /**
-   * @brief Integrate the residual of the stabilized Navier-Stokes equations on
-   * a cell batch, with gathering and scattering the values.
+   * @brief Perform cell integral on a cell batch with gathering and scattering
+   * the values, and according to the residual of the discretized
+   * steady/transient Navier-Stokes equations with stabilization.
    *
    * @param[in] matrix_free Object that contains all data.
    * @param[in,out] dst Global vector where the final result is added.

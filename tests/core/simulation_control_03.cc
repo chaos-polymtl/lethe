@@ -2,10 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief This test checks whether is_output_iteration behaves correctly for the
- * iteration and time output controls.
+ * @brief This test checks whether the is_output_iteration behaves correctly for iteration output control and time output control (in the case of constant time step and adaptive time step).
  *
- * The time output control is tested with a constant and an adaptive time step.
  * The output is also checked at the initial iteration. For the output time
  * frequency, the test also checks that the initial and last iterations are
  * written, that the output times do not drift when the output time frequency is

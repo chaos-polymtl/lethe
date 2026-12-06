@@ -4,10 +4,8 @@
 /**
  * @file qmom_field_function.h
  * @brief Vector-valued function of the fields of the quadrature method of
- * moments (QMOM) physics.
- *
- * Its components are the scalars, followed by the moments of a particle size
- * distribution computed with the QMOMKit library.
+ * moments (QMOM) physics: the scalars and the moments of a particle size
+ * distribution, computed with the QMOMKit library.
  */
 
 #ifndef lethe_qmom_field_function_h

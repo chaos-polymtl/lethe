@@ -16,12 +16,13 @@
 using namespace dealii;
 
 /**
- * @brief Find the candidate particle-wall collision pairs, which the fine
- * search checks for contact.
+ * @brief Finds unordered map of tuples (tuple of particle located in
+ * boundary cells, normal vector of the boundary face, a
+ * point on the face and the corresponding boundary cell) which shows the
+ * candidate particle-wall collision pairs.
  *
- * Each candidate is a tuple of a particle located in a boundary cell, the
- * normal vector of the boundary face, a point on the face and the boundary
- * cell.
+ * These collision candidates will be investigated in the fine search to check
+ * if they are in contact or not.
  *
  * @param boundary_cells_information Information of the boundary cells and
  * faces. This is the output of the FindBoundaryCellsInformation class.
@@ -42,12 +43,13 @@ find_particle_wall_contact_pairs(
     &particle_wall_contact_candidates);
 
 /**
- * @brief Find the candidate particle-wall collision pairs, which the fine
- * search checks for contact.
+ * @brief Finds unordered map of tuples (tuple of particle located in
+ * boundary cells, normal vector of the boundary face, a
+ * point on the face and the corresponding boundary cell) which shows the
+ * candidate particle-wall collision pairs.
  *
- * Each candidate is a tuple of a particle located in a boundary cell, the
- * normal vector of the boundary face, a point on the face and the boundary
- * cell.
+ * These collision candidates will be investigated in the fine search to check
+ * if they are in contact or not.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
@@ -142,11 +144,12 @@ find_particle_floating_wall_contact_pairs(
   const AdaptiveSparseContacts<dim, PropertiesIndex> &sparse_contacts_object);
 
 /**
- * @brief Find the candidate particle-floating mesh collision pairs, which the
- * fine search checks for contact.
+ * @brief Find a two-layered unordered map
+ * (particle_floating_mesh_contact_candidates) of particle iterators that
+ * shows the candidate particle-floating mesh collision candidates.
  *
- * They are stored in the two-layered unordered map
- * particle_floating_mesh_contact_candidates.
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not
  *
  * @param solid_surfaces_mesh_information Information of the solid surfaces mapped
  * in the background triangulation.
@@ -169,11 +172,12 @@ particle_solid_surfaces_contact_search(
 
 
 /**
- * @brief Find the candidate particle-floating mesh collision pairs, which the
- * fine search checks for contact.
+ * @brief Find a two-layered unordered map
+ * (particle_floating_mesh_contact_candidates) of particle iterators that
+ * shows the candidate particle-floating mesh collision candidates.
  *
- * They are stored in the two-layered unordered map
- * particle_floating_mesh_contact_candidates.
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.

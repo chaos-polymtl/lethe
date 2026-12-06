@@ -13,8 +13,9 @@ using namespace dealii;
 namespace Parameters
 {
   /**
-   * @brief Common parameters of a moving frame of reference in a simplified
-   * Arbitrary Lagrangian Eulerian (ALE) module.
+   * @brief An interface for all the common parameters required to consider
+   * a moving frame of reference in a simplified Arbitrary Lagrangian Eulerian
+   * (ALE) module.
    *
    * @tparam dim An integer that denotes the dimension of the space in which
    * the problem is solved.

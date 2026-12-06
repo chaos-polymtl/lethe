@@ -314,10 +314,10 @@ public:
   reinit_particle_fluid_forces();
 
   /**
-   * @brief Extract the velocity of the particles and calculate their total
-   * volume in the cell.
+   * @brief Extracts the velocity of the particles and calculates their total volume
+   * in the cell.
    *
-   * Both are stored as members of the scratch data.
+   * Both outcomes are stored as members of the scratch data class.
    *
    * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
    */
@@ -351,8 +351,9 @@ public:
 
 
   /**
-   * @brief Interpolate the fluid velocity, pressure and pressure gradient, and
-   * the velocity laplacian, curl and gradient, at the particle locations.
+   * @brief Interpolates the velocity and pressure of the fluid, as well as the
+   * pressure gradient, and the laplacian, curl and gradient of the velocity,
+   * at the locations of the particles.
    *
    * @param[in] q_particles_location Quadrature type object that contains the
    * location of the particles relative to the cell's frame of reference.
@@ -491,8 +492,10 @@ public:
     const Parameters::DragCoupling        &drag_coupling);
 
   /**
-   * @brief Calculate the variables needed to compute the particle-fluid
-   * interactions in the VANS equations, when CLS is used with CFD-DEM.
+   * @brief Calculates the variables needed to compute the particle fluid interactions
+   * in the VANS equations.
+   *
+   * This version of the function is used when CLS is used with CFD-DEM.
    *
    * @param[in] velocity_cell The active cell associated with the velocity and
    * pressure DoFHandler.

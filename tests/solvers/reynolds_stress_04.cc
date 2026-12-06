@@ -3,12 +3,11 @@
 
 /**
  * @brief This code tests the time-averaged Reynolds stresses and turbulent
- * kinetic energy at every degree of freedom.
- *
- * The finite elements carry more than one degree of freedom per component on
- * some mesh objects (Q3, Q4, unequal velocity and pressure degrees, bubble
- * enrichment), and the vector types and the degree of freedom numberings of the
- * three fluid dynamics solvers are tested.
+ * kinetic energy at every degree of freedom, for finite elements that carry
+ * more than one degree of freedom per component on some mesh objects (Q3, Q4,
+ * unequal velocity and pressure degrees, bubble enrichment), with the vector
+ * types and the degree of freedom numberings of the three fluid dynamics
+ * solvers.
  *
  * Analytical time-dependent velocity and pressure fields, which differ at every
  * support point, are interpolated at every time step. The reference averages,
@@ -281,11 +280,9 @@ struct QuantityError
 };
 
 /**
- * @brief Compute the time-averaged quantities with AverageVelocities and print
- * the maximal relative error of every averaged quantity.
- *
- * This is done for one finite element, degree of freedom numbering and vector
- * type.
+ * @brief Compute the time-averaged quantities with AverageVelocities for one
+ * finite element, degree of freedom numbering and vector type, and print the
+ * maximal relative error of every averaged quantity.
  *
  * @param[in] fe Finite element with dim velocity components and one pressure
  * component.

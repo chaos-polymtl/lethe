@@ -21,13 +21,11 @@
 using namespace dealii;
 
 /**
- * @brief Calculates the time-averaged velocities and pressure and the
- * independent components of the Reynolds stress tensor.
- *
- * The averages are \f$(\langle u \rangle, \langle v \rangle, \langle w \rangle,
- * \langle p \rangle)\f$ and the Reynolds stresses are \f$(\langle u'u' \rangle,
- * \langle v'v' \rangle, \langle w'w' \rangle, \langle u'v' \rangle, \langle
- * v'w' \rangle, \langle w'u' \rangle)\f$.
+ * @brief Calculates the time-averaged velocities and pressure \f$(\langle u
+ * \rangle, \langle v \rangle, \langle w \rangle, \langle p \rangle)\f$ and the
+ * independent components of the Reynolds stresses tensor \f$(\langle u'u'
+ * \rangle, \langle v'v' \rangle, \langle w'w' \rangle, \langle u'v' \rangle,
+ * \langle v'w' \rangle, \langle w'u' \rangle)\f$.
  *
  * The Reynolds stresses are computed at every velocity support point from the
  * degrees of freedom of the velocity components at that point. They are stored
@@ -53,8 +51,9 @@ class AverageVelocities
 {
 public:
   /**
-   * @brief Constructor that initializes the solution transfer objects of the
-   * velocity and the Reynolds stresses, and the averaging variables.
+   * @brief Constructor that initializes the solution transfer objects for the velocity
+   * and the Reynolds stresses, the total time for average and average
+   * calculation variables.
    *
    * @param[in] dof_handler Used to initialize the solution transfer objects
    * and to pair the degrees of freedom of the velocity components that share a
@@ -100,11 +99,10 @@ public:
   update_average_velocities();
 
   /**
-   * @brief Calculate the normal and shear time-averaged Reynolds stresses.
-   *
-   * The normal stresses are \f$(\langle u'u' \rangle, \langle v'v' \rangle,
-   * \langle w'w' \rangle)\f$ and the shear stresses are \f$(\langle u'v'
-   * \rangle, \langle v'w' \rangle, \langle w'u' \rangle)\f$.
+   * @brief Calculate normal and other resolved time-averaged Reynold stresses
+   * \f$(\langle u'u' \rangle, \langle v'v' \rangle, \langle w'w' \rangle)\f$
+   * and \f$(\langle u'v' \rangle, \langle v'w' \rangle, \langle w'u'
+   * \rangle)\f$.
    *
    * @param[in] local_evaluation_point The solution vector with no ghost cells.
    */
@@ -272,10 +270,9 @@ protected:
 
     /**
      * @brief Degree of freedom of the pressure at the same support point, or
-     * numbers::invalid_dof_index if there is none.
-     *
-     * This is the case e.g. at the velocity support points of a Q2-Q1 element
-     * that are not vertices.
+     * numbers::invalid_dof_index if the pressure has no degree of freedom
+     * there (e.g. at the velocity support points of a Q2-Q1 element that are
+     * not vertices).
      */
     types::global_dof_index pressure;
   };

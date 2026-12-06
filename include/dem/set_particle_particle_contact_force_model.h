@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2022, 2024, 2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2022, 2024 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_set_particle_particle_contact_force_model_h
@@ -10,10 +10,9 @@
 
 
 /**
- * @brief Return the particle-particle contact force model.
- *
- * It is built from the spring-dashpot model, the rolling resistance model and,
- * if applicable, the cohesive force model.
+ * @brief Return the particle-particle contact force model based on the
+ * spring-dashpot model and the rolling resistance model (and the cohesive
+ * force model if applicable).
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
@@ -51,11 +50,9 @@ set_rolling_resistance_model(
     &particle_particle_contact_force_object);
 
 /**
- * @brief Return the particle-particle contact force model of the force-chain
- * post-processing.
- *
- * It is built from the spring-dashpot model, the rolling resistance model and,
- * if applicable, the cohesive force model.
+ * @brief Return the particle-particle contact force model based on the
+ * spring-dashpot model and the rolling resistance model (and the cohesive
+ * force model if applicable) for the force-chain post-processing.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.

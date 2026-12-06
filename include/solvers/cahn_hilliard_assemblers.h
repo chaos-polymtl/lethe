@@ -26,9 +26,7 @@ using CahnHilliardAssemblerBase =
 
 
 /**
- * @brief Class that assembles the core of the Cahn-Hilliard equations.
- *
- * They are:
+ * @brief Class that assembles the core of the Cahn-Hilliard equation :
  * \f$ \frac{d \phi}{dt} +  (u \cdot \nabla) \phi - \nabla \cdot (M(\phi)\nabla
  * \eta) = 0 \\ \eta -  \frac{\lambda}{\epsilon^2}(\phi^3 - \phi) + \lambda
  * \nabla^2 \phi + \xi \nabla^2 \eta  = 0 \f$

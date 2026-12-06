@@ -101,10 +101,9 @@ public:
   percolate_time_vectors() = 0;
 
   /**
-   * @brief Modify the solution of the auxiliary physics.
+   * @brief Carry out modifications on the auxiliary physic solution.
    *
-   * The default implementation does nothing. The physics that need it, such as
-   * the free surface (see cls.h), override this function.
+   * To be defined for some physics only (eg. free surface, see cls.h).
    */
   virtual void
   modify_solution(){};
@@ -116,10 +115,10 @@ public:
   update_boundary_conditions(){};
 
   /**
-   * @brief Provide the DoF handler of the auxiliary physics.
+   * @brief Provide the dof handler associated with an auxiliary physics.
    *
-   * TODO: delete, since the auxiliary physics are supposed to pass their
-   * dof_handler to the multiphysics_interface directly.
+   * TODO : delete as the auxiliary physics are supposed to pass their
+   * dof_handler to the multiphysics_interface directly
    */
   virtual const DoFHandler<dim> &
   get_dof_handler() = 0;

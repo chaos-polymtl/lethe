@@ -61,10 +61,10 @@ public:
       &periodic_boundaries_cells_information);
 
   /**
-   * @brief Move the particles that cross a periodic boundary, on any side.
+   * @brief Moves particles crossing periodic boundaries (any side).
    *
-   * The particle_handler does not move them automatically since it is not
-   * linked to the triangulation and its periodic mapping.
+   * particle_handler doesn't allow automated particle displacement since it is
+   * not linked to triangulation and its periodic mapping.
    *
    * @param[in,out] particle_handler Particle handler of particles located in
    * boundary cells.

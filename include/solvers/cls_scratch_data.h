@@ -170,10 +170,9 @@ public:
                   const Parameters::ALE<dim>    &ale);
 
 
-  /** @brief Reinitialize the velocity of the scratch for internal or boundary
-   * faces.
+  /** @brief Reinitialize the content of the scratch regarding the velocity for internal/boundary faces.
    *
-   * The velocity is assumed to have been solved with a CG scheme.
+   * The velocity is inherently assumed to have been solved using a CG scheme.
    *
    * @param[in] cell The cell over which the assembly is being carried.
    *

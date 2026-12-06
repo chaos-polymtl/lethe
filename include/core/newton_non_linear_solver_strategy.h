@@ -7,8 +7,9 @@
 #include <core/physics_solver_strategy.h>
 
 /**
- * @brief Newton solver with \f$\alpha\f$ relaxation, which ensures that the
- * residual decreases monotonically.
+ * @brief Non-linear solver for non-linear systems of equations which uses a Newton
+ * method with \f$\alpha\f$ relaxation to ensure that the residual is
+ * monotonically decreasing.
  */
 template <typename VectorType>
 class NewtonNonLinearSolverStrategy : public PhysicsSolverStrategy<VectorType>

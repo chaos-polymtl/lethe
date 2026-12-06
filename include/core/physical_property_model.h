@@ -162,8 +162,9 @@ public:
                   std::vector<double> &jacobian_vector) = 0;
 
   /**
-   * @brief Provide the simulation control to the model, so that it can
-   * calculate properties that depend on time or on the time history.
+   * @brief Provides the physical property with the simulation control object ensuring
+   * that the PhysicalPropertyModel can calculate physical properties that
+   * depend on time or time-history
    *
    * @param p_simulation_control shared pointed to a SimulationControl object. A copy of this shared pointer is stored in the physical property.
    */

@@ -233,8 +233,9 @@ public:
 
 private:
   /**
-   * @brief Return the computational load of a cell, which the triangulation
-   * uses to partition the domain.
+   * @brief Indicates to the triangulation how much computational work is
+   * expected to happen on this cell, and consequently how the domain needs to
+   * be partitioned.
    *
    * Every MPI rank receives a roughly equal amount of work (potentially not an
    * equal number of cells). While the function is called from the outside,
@@ -263,8 +264,9 @@ private:
     const CellStatus status) const;
 
   /**
-   * @brief Return the computational load of a cell, adapted to its mobility
-   * status, which the triangulation uses to partition the domain.
+   * @brief Indicates to the triangulation how much computational work is
+   * expected to happen on this cell, and consequently how the domain needs to
+   * be partitioned.
    *
    * Only used with the Adaptive Sparse Contacts mechanism.
    *

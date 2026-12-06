@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief Tests the effective medium models of the electromagnetic properties of
- * a mixture of a fluid and an unresolved dispersed phase.
- *
- * The fluid is phase 1 and the dispersed phase is phase 2.
+ * @brief Tests the effective medium models of the electromagnetic properties
+ * of a mixture of a fluid (phase 1) and an unresolved dispersed phase
+ * (phase 2).
  *
  * The Bruggeman model is checked against reference values. The none model and
  * the field dependencies of the models are also tested. For each check, the
@@ -100,9 +99,8 @@ namespace
 
   /**
    * @brief Creates the physical properties of a mixture of one fluid and one
-   * unresolved dispersed phase.
-   *
-   * The mixture is defined by the fluid-dispersed phase material interaction 0.
+   * unresolved dispersed phase, defined by the fluid-dispersed phase material
+   * interaction 0.
    *
    * @param[in] fluid Material of the fluid (phase 1).
    * @param[in] dispersed_phase Material of the dispersed phase (phase 2).

@@ -113,8 +113,8 @@ namespace BoundaryConditions
 
 
 /**
- * @brief Boundary condition of the Cahn-Hilliard equation, in which the phase
- * and the chemical potential are given by individual functions.
+ * @brief Class that implements a boundary conditions for the Cahn-Hilliard equation
+ * where the phase and chemical potential are defined using individual functions
  */
 template <int dim>
 class CahnHilliardFunctionDefined : public Function<dim>

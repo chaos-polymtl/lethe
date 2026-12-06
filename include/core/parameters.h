@@ -754,8 +754,7 @@ namespace Parameters
   };
 
   /**
-   * @brief Physical properties due to the interaction between two different
-   * materials (fluid-fluid or fluid-solid).
+   * @brief MaterialInteractions - Class that defines physical properties due to interactions between two different materials (either fluid-fluid or fluid-solid).
    */
   class MaterialInteractions
   {
@@ -1298,14 +1297,15 @@ namespace Parameters
   {
   public:
     /**
-     * @brief Parameters of the bounding boxes of isocontours.
+     * @brief Isocontour bounding box parameters.
      *
-     * This is used to get the evolution of the bounding values (In 2D:
-     * \f$x_\mathrm{min}\f$, \f$x_\mathrm{max}\f$, \f$y_\mathrm{min}\f$, and
-     * \f$y_\mathrm{max}\f$; In 3D: \f$x_\mathrm{min}\f$, \f$x_\mathrm{max}\f$,
-     * \f$y_\mathrm{min}\f$, \f$y_\mathrm{max}\f$, \f$z_\mathrm{min}\f$, and
-     * \f$z_\mathrm{max}\f$) of one or many specified isocontours. The data of
-     * each isocontour is written in a separate file.
+     * This is used to get the
+     * evolution of the bounding values (In 2D: \f$x_\mathrm{min}\f$,
+     * \f$x_\mathrm{max}\f$, \f$y_\mathrm{min}\f$, and \f$y_\mathrm{max}\f$;
+     * In 3D: \f$x_\mathrm{min}\f$, \f$x_\mathrm{max}\f$, \f$y_\mathrm{min}\f$,
+     * \f$y_\mathrm{max}\f$, \f$z_\mathrm{min}\f$, and \f$z_\mathrm{max}\f$) of
+     * one or many specified isocontours.
+     * The data of each isocontour is written in a separate file.
      *
      * @remark At the moment, this is only implemented for the variables
      * 'temperature' and 'phase' (CLS phase indicator).
@@ -1797,8 +1797,9 @@ namespace Parameters
   };
 
   /**
-   * @brief Parameters that control the solution of the linear systems of each
-   * physics.
+   * @brief LinearSolver - Parameters that control the solution of the
+   * linear system of equations that arise from the finite element problem for
+   * each of the physics available in Lethe
    */
   struct LinearSolver
   {

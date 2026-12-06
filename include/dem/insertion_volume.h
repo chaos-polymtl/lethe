@@ -13,8 +13,9 @@ class InsertionVolume : public Insertion<dim, PropertiesIndex>
 {
 public:
   /**
-   * @brief Constructor that checks if the insertion box can hold the desired
-   * number of particles with the insertion parameters.
+   * @brief The constructor investigates if the insertion box is large enough
+   * to handle the desired number of particles with the specified insertion
+   * parameters.
    *
    * If the insertion box is not adequately large, the number of inserted
    * particles at each insertion step is updated. It also finds the insertion
@@ -78,8 +79,9 @@ public:
 
 private:
   /**
-   * @brief Reduce the number of particles inserted at this time step if it
-   * exceeds the capacity of the insertion box and the acceptance function.
+   * @brief Adjust the number of inserted particles for this insertion time step
+   * if the number required by the used is larger than what is allowed by the
+   * insertion box and the acceptance function.
    *
    * @param[in] insertion_information DEM insertion parameters declared in the
    * .prm

@@ -11,9 +11,9 @@ using namespace dealii;
 namespace Parameters
 {
   /**
-   * @brief Class used to rescale the physical properties when the main
-   * dimensions of the problem (length, mass, time and temperature) are not in
-   * SI units.
+   * @brief Class used to rescale physical properties for cases where the main dimensions
+   * of the problems (Length, Mass, Time and Temperature) are not expressed in
+   * SI, but are expressed in another set of units.
    *
    * For example, this can be used to carry out a simulation where the mesh is
    * expressed in millimeters instead of meters. This class is currently only

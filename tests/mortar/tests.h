@@ -67,10 +67,9 @@ hyper_shell_with_hyper_shell(const double        radius,
 }
 
 /**
- * @brief Create a grid by merging hyper_ball_balanced and
- * hyper_cube_with_cylindrical_hole geometries.
+ * @brief Create grid with hyper_ball_balanced and hyper_cube_with_cylindrical_hole geometries.
  *
- * Only the merged triangulation (and resulting grid) are stored.
+ * Only the merged triangulation (and resulting grid) are stored
  */
 template <int dim>
 void

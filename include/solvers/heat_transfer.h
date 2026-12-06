@@ -315,8 +315,10 @@ public:
   setup_dofs() override;
 
   /**
-   * @brief Set the initial temperature by interpolating the initial condition
-   * function.
+   * @brief Set up the initial conditions associated with the physics.
+   *
+   * heat_transfer allows a temperature function initial condition over the the
+   * domain.
    */
   void
   set_initial_conditions() override;
@@ -471,8 +473,9 @@ public:
 
 private:
   /**
-   * @brief Verify that a boundary condition is specified in the parameter file
-   * for every boundary of the triangulation.
+   * @brief Verify consistency of the input parameters for boundary
+   * conditions to ensure that for every boundary condition within the
+   * triangulation, a boundary condition has been specified in the input file.
    */
   void
   verify_consistency_of_boundary_conditions()
@@ -567,8 +570,9 @@ private:
   copy_local_rhs_to_global_rhs(const StabilizedMethodsCopyData &copy_data);
 
   /**
-   * @brief Calculate the temperature statistics on the domain: max, min,
-   * average and standard deviation.
+   * @brief Post-processing.
+   * Calculate temperature statistics on the domain : Max, min, average and
+   * standard-deviation.
    *
    * @param gather_cls Boolean true when CLS=true (multiphase flow), used to gather
    * CLS information.
@@ -589,7 +593,7 @@ private:
     const bool                       time_average);
 
   /**
-   * @brief Write the temperature statistics to an output file.
+   * @brief Post-processing. Write the temperature statistics to an output file.
    *
    * @param domain_name string indicating the postprocessed_fluid in the
    * console output, table and filename.
@@ -611,7 +615,7 @@ private:
   postprocess_algebraic_melt_volume();
 
   /**
-   * @brief Write the algebraic melt volume to an output file.
+   * @brief Post-processing. Write the algebraic melt volume to an output file.
    */
   void
   write_algebraic_melt_volume();
@@ -686,7 +690,7 @@ private:
     const VectorType                &current_solution_fd);
 
   /**
-   * @brief Write the heat transfer values to an output file.
+   * @brief Post-processing. Write the heat transfer values to an output file.
    *
    * @param domain_name string indicating the postprocessed_fluid in the
    * console output, table and filename.
@@ -750,8 +754,9 @@ private:
    */
   std::shared_ptr<SimulationControl> simulation_control;
   /**
-   * @brief DoF handler, which enumerates the degrees of freedom of the
-   * temperature on the triangulation.
+   * @brief Given a triangulation and a description of a finite element, this
+   * class enumerates degrees of freedom on all vertices, edges, faces, and
+   * cells of the triangulation.
    */
   std::shared_ptr<DoFHandler<dim>> dof_handler;
   /**
@@ -854,8 +859,11 @@ private:
   std::shared_ptr<std::vector<GlobalVectorType>> previous_solutions;
 
   /**
-   * @brief Transfer of the temperature from one mesh to another, used for mesh
-   * refinement and simulation restarts.
+   * @brief SolutionTransfer<dim, GlobalVectorType>> is
+   * used to implement the transfer of a discrete FE function
+   * (e.g. a solution vector) from one mesh to another.
+   *
+   * This Deal.ii class is used for mesh_refinement and simulation restarts.
    */
   std::shared_ptr<SolutionTransfer<dim, GlobalVectorType>> solution_transfer;
 
@@ -867,15 +875,15 @@ private:
     previous_solutions_transfer;
 
   /**
-   * @brief Enable the GGLS stabilization
-   * (https://onlinelibrary.wiley.com/doi/abs/10.1002/nme.2324).
+   * @brief Reference for GGLS https://onlinelibrary.wiley.com/doi/abs/10.1002/nme.2324
+   * Warning, this GGLS implementation is valid only for Linear elements
+   * Quad elements will be lacking the third derivative of the diffusion
+   * operator Whether this affects or not the final result is unclear to me at
+   * the moment.
    *
-   * Warning, this GGLS implementation is valid only for linear elements.
-   * Quadratic elements lack the third derivative of the diffusion operator, and
-   * whether this affects the final result is unclear. Additionally, this
-   * formulation does not use the gradient of the source term. Whether this is
-   * detrimental to the solution is also unclear, since the GGLS term scales as
-   * h^(order+1).
+   * Additionnaly, this formulation does not use the gradient of the source
+   * term. The same applies, I have no clue if this is detrimental or not to the
+   * solution since anyway the GGLS term scales as h^(order+1).
    */
   const bool GGLS = true;
 
