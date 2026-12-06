@@ -668,11 +668,11 @@ private:
   bool diffusion_matrix_is_assembled = false;
 
   /// ILU preconditioner of each transport matrix
-  std::vector<std::shared_ptr<TrilinosWrappers::PreconditionILU>>
+  std::vector<std::unique_ptr<TrilinosWrappers::PreconditionILU>>
     ilu_preconditioners;
 
   /// AMG preconditioner of each transport matrix
-  std::vector<std::shared_ptr<TrilinosWrappers::PreconditionAMG>>
+  std::vector<std::unique_ptr<TrilinosWrappers::PreconditionAMG>>
     amg_preconditioners;
 
   /// Ghosted present solution of each component:
