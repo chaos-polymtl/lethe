@@ -17,6 +17,11 @@ This section regroups preprints of journal articles already submitted, but which
 
 * `O. Marquis, M. Maier, and B. Blais, "A discontinuous Petrov-Galerkin finite-element framework for the simulation of microwave-heated flows," arXiv preprint arXiv:2609.03155, 2026. <https://doi.org/10.48550/arXiv.2609.03155>`_.
 
+2027
+----
+
+* `S. Zhou, K. Yu, J. Hao, Y. Li, and J. Xu, "Global stability analysis of incompressible flow in an asymmetric sudden expansion", Engineering Applications of Computational Fluid Mechanics, vol. 21, no. 1, p. 2767965, 2027 <https://doi.org/10.1080/19942060.2026.2767965>`_.
+
 2026
 ----
 
