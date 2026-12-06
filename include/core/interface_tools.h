@@ -234,7 +234,7 @@ namespace InterfaceTools
     const VectorType         &level_set_vector_relevant_copy);
 
   /**
-   * @brief Overload of the function above.
+   * @brief Overload of integrate_volume_and_surface() for a given @p iso_level.
    *
    * Here, the zero-contour of the level set field is defined with respect to
    * the @p iso_level value precised by shifting the values of the level set
