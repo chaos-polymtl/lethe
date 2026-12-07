@@ -725,8 +725,8 @@ TimeHarmonicMaxwellAssemblerCore<dim>::assemble_rhs(
 
   Vector<double> &l_vector = copy_data.l_vector;
 
-  // The imposed current densities in the DPG formulation are l = (J, F) - (M, I), 
-  // with J the electric current density and M the magnetic current density.
+  // The imposed current densities in the DPG formulation are l = (J, F) - (M,
+  // I), with J the electric current density and M the magnetic current density.
   for (unsigned int i = 0; i < scratch_data.n_base_functions_test; ++i)
     {
       const auto phi_i = scratch_data.phi_test[i];
