@@ -1347,9 +1347,19 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
         qmom_case.state_candidate(qmomkit::MomentSet(local_moments),
                                   evolution_options.realizability_policy);
 
+      // QMOMKit considers the moments empty when 0 <= M0 < cutoff, but
+      // rejects any negative M0. The transport, solved for a correction of
+      // the moments by an iterative solver, does not preserve the sign of a
+      // number density that vanishes, and can leave e.g. M0 = -1e-305. A
+      // number density smaller than the cutoff in magnitude is zero, whatever
+      // its sign.
+      const bool is_below_number_density_cutoff =
+        std::abs(local_moments[0]) < qmom_case.qmom_options.cutoff;
+
       // Without particles, only the nucleation changes the moments. Its rate
       // is integrated with the midpoint rule, exact for the constant model.
-      if (candidate.status == qmomkit::StateCandidateStatus::empty)
+      if (is_below_number_density_cutoff ||
+          candidate.status == qmomkit::StateCandidateStatus::empty)
         {
           if (this->phase_space_source_terms->nucleation_is_enabled())
             {
