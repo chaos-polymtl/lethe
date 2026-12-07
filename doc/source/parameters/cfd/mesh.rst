@@ -389,3 +389,5 @@ Material IDs are assigned as follows:
 * ``1``: waveguide.
 
 A ``CylindricalManifold`` (manifold id ``1``) is attached to the faces of the cylinder that lie on its lateral wall, so that mesh refinement preserves the shape of the cylinder. The face shared by the cylinder and the waveguide also follows this manifold: the cylinder stays a full cylinder and the waveguide ends on its lateral wall. The other faces and the cells keep a flat manifold, so that the inner rectangle, the layers of the ring and the walls of the waveguide stay straight.
+
+This mesh is used in the :doc:`../../examples/dem-mp/heated-rotating-drum/heated-rotating-drum` example.
