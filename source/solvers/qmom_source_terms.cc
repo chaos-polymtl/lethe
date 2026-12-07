@@ -430,11 +430,15 @@ QMOMLipidNanoparticleGrowth::compute_growth_rates(
           continue;
         }
 
-      // G = k_g xi C_inf (S - S*(xi)), negative below the equilibrium size
-      growth_rates[node] = mixture.parameters.growth_factor * size *
-                           state.solubility *
-                           (state.supersaturation -
-                            mixture.compute_equilibrium_supersaturation(size));
+      // G = k_g xi C_inf (S - S*(xi)), clipped at zero below the equilibrium
+      // size. Since S*(xi) = exp(alpha / xi) diverges as xi goes to zero, the
+      // nodes of the nuclei smaller than the critical size would shrink to
+      // zero in a finite time, which the moments cannot represent.
+      growth_rates[node] =
+        std::max(mixture.parameters.growth_factor * size * state.solubility *
+                   (state.supersaturation -
+                    mixture.compute_equilibrium_supersaturation(size)),
+                 0.);
     }
 }
 
