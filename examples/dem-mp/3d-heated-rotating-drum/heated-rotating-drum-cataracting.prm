@@ -21,16 +21,18 @@ set dimension = 3
 
 # The heating lasts 8571429 iterations of 7e-6 s (60 s) after the end of the
 # loading (iteration 142857): it ends at iteration 142857 + 8571429 = 8714286,
-# at t = 61 s.
+# at t = 61 s. The particles are written every 0.05 s (1201 outputs of
+# about 46 MB each, 55 GB in total).
 
 subsection simulation control
-  set time step         = 7e-6
-  set end control       = iteration
-  set iteration end     = 8714286
-  set log frequency     = 10000
-  set output frequency  = 100000
-  set output path       = ./output/
-  set output boundaries = false
+  set time step             = 7e-6
+  set end control           = iteration
+  set iteration end         = 8714286
+  set log frequency         = 10000
+  set output control        = time
+  set output time frequency = 0.05
+  set output path           = ./output/
+  set output boundaries     = false
 end
 
 #---------------------------------------------------
@@ -59,8 +61,35 @@ end
 #---------------------------------------------------
 
 # SiC particles in a stainless steel drum filled with air. The young modulus
-# entries are reduced to allow a larger time step, while the real young
-# modulus entries are used by the heat transfer model.
+# entries are reduced to 1e7 Pa, as in the rotating drum example of the DEM
+# (examples/dem/3d-rotating-drum), to allow a larger time step, while the heat
+# transfer model uses the real young modulus entries. Origin of the other
+# values:
+# - SiC density (3210 kg/m^3), thermal conductivity (120.92 W/(m K), rounded to
+#   120) and specific heat (676.63 J/(kg K), rounded to 676): CRC Materials
+#   Science and Engineering Handbook (J. F. Shackelford, 4th edition, CRC
+#   Press, 2016) and H. Goyal et al., Chemical Engineering Journal, vol. 430,
+#   133183, 2022;
+# - SiC real young modulus (410 GPa, within the 375-420 GPa of sintered SiC),
+#   poisson ratio (0.18, rounded from 0.183-0.192) and microhardness (25 GPa,
+#   Knoop hardness of 2500-2550 kg/mm^2): CRC handbook above, tables 2.13, 2.15
+#   and 2.12;
+# - stainless steel (AISI 304) real young modulus (193 GPa): CRC handbook above,
+#   table 1.106, and thermal conductivity (16.2 W/(m K) at 100 C):
+#   Cleveland-Cliffs, 304/304L Stainless Steel Product Data Bulletin, 2021;
+# - stainless steel microhardness (4 GPa): typical stainless steel contact of
+#   M. Bahrami et al., Journal of Thermophysics and Heat Transfer, vol. 18,
+#   326-332, 2004 (table 1);
+# - stainless steel poisson ratio (0.29, rounded from 0.289 at 295 K):
+#   H. M. Ledbetter, Journal of Applied Physics, vol. 52, 1587-1589, 1981;
+# - surface slope, surface roughness and thermal accommodation of the particles
+#   and of the wall, and properties of the air: same as the heated packed bed
+#   example (examples/dem-mp/3d-heated-packed-bed), which takes them from
+#   C. Beaulieu, Ph.D. thesis, Polytechnique Montreal, 2020, for stainless steel
+#   beads;
+# - restitution coefficients (0.9), friction coefficients (0.3 between the
+#   particles and 0.5 with the wall) and rolling friction coefficients (0.01):
+#   assumed values, not calibrated for SiC.
 
 subsection lagrangian physical properties
   set g                        = 9.81, 0.0, 0.0
@@ -90,7 +119,7 @@ subsection lagrangian physical properties
   set rolling friction wall        = 0.01
   set real young modulus wall      = 193e9
   set thermal conductivity wall    = 16.2
-  set microhardness wall           = 2e9
+  set microhardness wall           = 4e9
   set surface slope wall           = 0.056
   set surface roughness wall       = 0.1e-9
   set thermal accommodation wall   = 0.7

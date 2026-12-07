@@ -7,8 +7,8 @@
 #      the heating power P(t) = dE/dt. It also prints the wall temperature that
 #      delivers, during the same time, the energy of a microwave source of
 #      constant power;
-#   2. the mean, standard deviation, minimum and maximum of the particle
-#      temperature;
+#   2. the mean, minimum, maximum, and 10th and 90th percentiles of the particle
+#      temperature, and the relative spread of its rise;
 #   3. the mean particle temperature against the distance to the lateral wall
 #      of the drum, and against the position along its axis, at a few times.
 # The figures and the time evolution (heating-time-series.dat) are written in
@@ -32,8 +32,10 @@ import pyvista as pv
 output_folder = "output"
 pvd_file = "out.pvd"
 
-# Only one output out of output_step is read for the time evolution
-output_step = 5
+# Only one output out of output_step is read for the time evolution. The
+# heating writes an output every 0.05 s (1201 outputs). Reading one output
+# takes about 0.35 s, so reading all of them takes about 7 min.
+output_step = 1
 
 # Heating times (s) at which the temperature profiles are plotted. The closest
 # output is used.

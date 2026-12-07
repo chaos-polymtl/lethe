@@ -122,18 +122,19 @@ The time step, :math:`7 \times 10^{-6}` s, is :math:`14.7\%` of the Rayleigh tim
       set output boundaries = true
     end
 
-and the heating lasts :math:`8\,571\,429` iterations (:math:`60` s), so that it ends at iteration :math:`142\,857 + 8\,571\,429 = 8\,714\,286`. The outputs of the heating are written in a different folder, every :math:`0.07` s.
+and the heating lasts :math:`8\,571\,429` iterations (:math:`60` s), so that it ends at iteration :math:`142\,857 + 8\,571\,429 = 8\,714\,286`. The outputs of the heating are written in a different folder, every :math:`0.05` s of simulated time (``output control = time``), which gives :math:`1201` outputs of about :math:`46` MB each (:math:`55` GB in total).
 
 .. code-block:: text
 
     subsection simulation control
-      set time step         = 7e-6
-      set end control       = iteration
-      set iteration end     = 8714286
-      set log frequency     = 10000
-      set output frequency  = 10000
-      set output path       = ./output/
-      set output boundaries = false
+      set time step             = 7e-6
+      set end control           = iteration
+      set iteration end         = 8714286
+      set log frequency         = 10000
+      set output control        = time
+      set output time frequency = 0.05
+      set output path           = ./output/
+      set output boundaries     = false
     end
 
 
@@ -170,7 +171,15 @@ The heating reads the checkpoint of the loading, then writes its own checkpoints
 Lagrangian Physical Properties
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The particles are made of SiC, the walls of stainless steel, and the gas between them is air. The ``young modulus`` entries are reduced to :math:`10` MPa to allow a larger time step, while the heat transfer model uses the ``real young modulus`` entries to compute the contact areas.
+The particles are made of SiC, the walls of stainless steel, and the gas between them is air. The ``young modulus`` entries are reduced to :math:`10` MPa, as in the :doc:`../../dem/rotating-drum/rotating-drum` example, to allow a larger time step, while the heat transfer model uses the ``real young modulus`` entries to compute the contact areas. The other values come from:
+
+- the density (:math:`3210` kg/m³), thermal conductivity (:math:`120.92` W/(m K), rounded to :math:`120`) and specific heat (:math:`676.63` J/(kg K), rounded to :math:`676`) of SiC: Shackelford [#shackelford2016]_ and Goyal *et al.* [#goyal2022]_;
+- the real Young's modulus (:math:`410` GPa, within the :math:`375-420` GPa of sintered SiC), Poisson's ratio (:math:`0.18`, rounded from :math:`0.183-0.192`) and microhardness (:math:`25` GPa, Knoop hardness of :math:`2500-2550` kg/mm²) of SiC: Shackelford [#shackelford2016]_;
+- the real Young's modulus (:math:`193` GPa) of the stainless steel (AISI 304) walls: Shackelford [#shackelford2016]_, and their thermal conductivity (:math:`16.2` W/(m K) at :math:`100°C`): Cleveland-Cliffs [#clevelandcliffs2021]_;
+- the microhardness of the stainless steel walls (:math:`4` GPa): the typical stainless steel contact of Bahrami *et al.* [#bahrami2004]_;
+- the Poisson's ratio of the stainless steel walls (:math:`0.29`, rounded from :math:`0.289` at :math:`295` K): Ledbetter [#ledbetter1981]_;
+- the surface slope, surface roughness and thermal accommodation of the particles and of the walls, and the properties of the air: the :doc:`../heated-packed-bed/heated-packed-bed` example, which takes them from Beaulieu [#beaulieu2020]_ for stainless steel beads;
+- the restitution coefficients (:math:`0.9`), friction coefficients (:math:`0.3` between the particles and :math:`0.5` with the walls) and rolling friction coefficients (:math:`0.01`): assumed values, not calibrated for SiC.
 
 .. code-block:: text
 
@@ -202,7 +211,7 @@ The particles are made of SiC, the walls of stainless steel, and the gas between
       set rolling friction wall        = 0.01
       set real young modulus wall      = 193e9
       set thermal conductivity wall    = 16.2
-      set microhardness wall           = 2e9
+      set microhardness wall           = 4e9
       set surface slope wall           = 0.056
       set surface roughness wall       = 0.1e-9
       set thermal accommodation wall   = 0.7
@@ -416,8 +425,20 @@ Possibilities for Extension
 - Study the effect of the fill level or of the particle size on the heating of the bed.
 
 
----------
-Reference
----------
+----------
+References
+----------
 
 .. [#mellmann2001] \J. Mellmann, “The transverse motion of solids in rotating cylinders—forms of motion and transition behavior,” *Powder Technol.*, vol. 118, no. 3, pp. 251–270, Aug. 2001, doi: `10.1016/S0032-5910(00)00402-2 <https://doi.org/10.1016/S0032-5910(00)00402-2>`_\.
+
+.. [#shackelford2016] \J. F. Shackelford, Ed., *CRC Materials Science and Engineering Handbook*, 4th ed. Boca Raton, FL, USA: CRC Press, 2016, ISBN: 978-1-4822-1653-0.
+
+.. [#goyal2022] \H. Goyal, T.-Y. Chen, W. Chen, and D. G. Vlachos, “A review of microwave-assisted process intensified multiphase reactors,” *Chem. Eng. J.*, vol. 430, p. 133183, 2022, doi: `10.1016/j.cej.2021.133183 <https://doi.org/10.1016/j.cej.2021.133183>`_\.
+
+.. [#clevelandcliffs2021] Cleveland-Cliffs Inc., “304/304L stainless steel,” product data bulletin, May 2021. Available: `<https://d1io3yog0oux5.cloudfront.net/_7ce3a04c09e74bf31ff5f89fc888db25/clevelandcliffs/db/1190/10510/file/CLF_ProductData_304-304LSS_052021.pdf>`_\.
+
+.. [#bahrami2004] \M. Bahrami, M. M. Yovanovich, and J. R. Culham, “Thermal joint resistances of nonconforming rough surfaces with gas-filled gaps,” J. Thermophys. Heat Transf., vol. 18, no. 3, pp. 326–332, Jul. 2004, doi: `10.2514/1.5482 <https://doi.org/10.2514/1.5482>`_\.
+
+.. [#ledbetter1981] \H. M. Ledbetter, “Stainless-steel elastic constants at low temperatures,” *J. Appl. Phys.*, vol. 52, no. 3, pp. 1587–1589, Mar. 1981, doi: `10.1063/1.329644 <https://doi.org/10.1063/1.329644>`_\.
+
+.. [#beaulieu2020] \C. Beaulieu, “Impact de la ségrégation granulaire sur le transfert de chaleur dans un lit rotatif,” (Order No. 28990310), Ph.D. thesis, Polytechnique Montréal, 2020. Available: `<https://www.proquest.com/dissertations-thèses/impact-de-la-ségrégation-granulaire-sur-le/docview/2626891455/se-2>`_\.
