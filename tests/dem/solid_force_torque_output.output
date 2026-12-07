@@ -14,3 +14,4 @@ DEAL::                  time                   f_x                   f_y        
 DEAL::    3.000000000000e-03    1.000000000000e+00    2.000000000000e+00    3.000000000000e+00    4.000000000000e+00    5.000000000000e+00    6.000000000000e+00
 DEAL::New simulation overwriting an existing file
 DEAL::                  time                   f_x                   f_y                   f_z                   T_x                   T_y                   T_z
+DEAL::Output-file creation failure reported: true

@@ -91,6 +91,26 @@ test()
 
   deallog << "New simulation overwriting an existing file" << std::endl;
   print_file(filename);
+
+  // A regular file cannot be used as an output directory. Verify that this
+  // failure is reported instead of being silently ignored.
+  const std::string invalid_parent = "solid_force_output_parent_is_a_file";
+  std::ofstream(invalid_parent) << "not a directory";
+  bool write_failure_reported = false;
+  try
+    {
+      initialize_solid_forces_torques_file(invalid_parent + "/output.dat",
+                                           false,
+                                           0.,
+                                           time_tolerance);
+    }
+  catch (const std::exception &)
+    {
+      write_failure_reported = true;
+    }
+  AssertThrow(write_failure_reported,
+              ExcMessage("An output-file creation failure was not reported."));
+  deallog << "Output-file creation failure reported: true" << std::endl;
 }
 
 int

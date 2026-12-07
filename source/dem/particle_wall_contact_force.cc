@@ -157,6 +157,7 @@ ParticleWallContactForce<dim,
     const double dt,
     const std::vector<std::shared_ptr<SerialSolid<dim - 1, dim>>> &solids,
     ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome,
+    const bool                                    calculate_solid_loads,
     std::vector<Tensor<1, 3>>                    &solid_forces,
     std::vector<Tensor<1, 3>>                    &solid_torques)
 {
@@ -559,13 +560,16 @@ ParticleWallContactForce<dim,
               // force must not be taken at point_on_boundary here, since
               // tangential_torque already is the moment of the tangential
               // force about the particle center.
-              const Tensor<1, 3> solid_contact_force =
-                normal_force + tangential_force;
-              solid_forces[solid_counter] += solid_contact_force;
-              solid_torques[solid_counter] +=
-                cross_product_3d(particle_location_3d - center_of_rotation,
-                                 solid_contact_force) -
-                tangential_torque - rolling_resistance_torque;
+              if (calculate_solid_loads)
+                {
+                  const Tensor<1, 3> solid_contact_force =
+                    normal_force + tangential_force;
+                  solid_forces[solid_counter] += solid_contact_force;
+                  solid_torques[solid_counter] +=
+                    cross_product_3d(particle_location_3d - center_of_rotation,
+                                     solid_contact_force) -
+                    tangential_torque - rolling_resistance_torque;
+                }
 
               // Applying the calculated forces and torques on the particle
               this->apply_force_and_torque(

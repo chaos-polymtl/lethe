@@ -124,7 +124,12 @@ initialize_solid_forces_torques_file(const std::string &filename,
       // follows. A last row without an end of line, which was interrupted
       // while being written, is also discarded since tellg() fails when the
       // end of the file is reached.
-      std::ifstream  existing_file(filename);
+      std::ifstream existing_file(filename);
+      AssertThrow(existing_file.is_open(),
+                  ExcMessage("Could not open the solid force and torque output "
+                             "file '" +
+                             filename + "' while preparing a restart."));
+
       std::string    line;
       std::streamoff kept_size = 0;
       bool           is_header = true;
@@ -145,6 +150,10 @@ initialize_solid_forces_torques_file(const std::string &filename,
           kept_size = end_of_line;
           is_header = false;
         }
+      AssertThrow(!existing_file.bad(),
+                  ExcMessage("Could not read the solid force and torque output "
+                             "file '" +
+                             filename + "' while preparing a restart."));
       existing_file.close();
 
       std::filesystem::resize_file(filename,
@@ -156,9 +165,19 @@ initialize_solid_forces_torques_file(const std::string &filename,
     }
 
   std::ofstream file(filename);
+  AssertThrow(file.is_open(),
+              ExcMessage("Could not open the solid force and torque output "
+                         "file '" +
+                         filename + "' for writing."));
+
   for (const auto &column_name : solid_forces_torques_column_names)
     file << std::setw(solid_forces_torques_column_width) << column_name;
   file << '\n';
+  file.flush();
+  AssertThrow(file.good(),
+              ExcMessage("Could not write the solid force and torque output "
+                         "file '" +
+                         filename + "'."));
 }
 
 void
@@ -168,6 +187,10 @@ append_solid_forces_torques_to_file(const std::string  &filename,
                                     const Tensor<1, 3> &torque)
 {
   std::ofstream file(filename, std::ios::app);
+  AssertThrow(file.is_open(),
+              ExcMessage("Could not open the solid force and torque output "
+                         "file '" +
+                         filename + "' for appending."));
   file << std::scientific << std::setprecision(solid_forces_torques_precision);
 
   file << std::setw(solid_forces_torques_column_width) << time;
@@ -176,4 +199,9 @@ append_solid_forces_torques_to_file(const std::string  &filename,
   for (unsigned int d = 0; d < 3; ++d)
     file << std::setw(solid_forces_torques_column_width) << torque[d];
   file << '\n';
+  file.flush();
+  AssertThrow(file.good(),
+              ExcMessage("Could not append to the solid force and torque "
+                         "output file '" +
+                         filename + "'."));
 }

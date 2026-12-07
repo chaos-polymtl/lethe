@@ -111,3 +111,6 @@ When a simulation is restarted, the rows written after the checkpoint are remove
 
 .. warning::
  The force and torque on solid surfaces are only available in ``lethe-particles``. The CFD-DEM solvers do not support solid objects.
+
+.. warning::
+ This post-processing cannot be used with the ``packed`` insertion method. Packed insertion uses a non-physical shift contact model to remove overlaps, so there is no physical contact force to report.

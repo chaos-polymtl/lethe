@@ -291,6 +291,7 @@ test()
         dt,
         solids,
         contact_outcome,
+        true,
         solid_forces,
         solid_torques);
 
@@ -301,6 +302,34 @@ test()
                     particle_solid,
                     solid_forces,
                     solid_torques);
+    }
+
+  // Contact outcomes are still calculated when solid-load post-processing is
+  // disabled, but the extra force and torque accumulation is skipped.
+  reinitialize_contact_outcomes<3, PropertiesIndex>(particle_handler,
+                                                    contact_outcome);
+  force_object.calculate_particle_solid_object_contact(potentially_in_contact,
+                                                       dt,
+                                                       solids,
+                                                       contact_outcome,
+                                                       false,
+                                                       solid_forces,
+                                                       solid_torques);
+  bool particle_contact_force_was_calculated = false;
+  for (const auto &particle : particle_handler)
+    particle_contact_force_was_calculated |=
+      contact_outcome.force[particle.get_local_index()].norm() > 0.;
+  AssertThrow(
+    particle_contact_force_was_calculated,
+    ExcMessage(
+      "Particle-solid contact forces were not calculated while solid-load post-processing was disabled."));
+
+  for (unsigned int i_solid = 0; i_solid < solids.size(); ++i_solid)
+    {
+      AssertThrow(solid_forces[i_solid].norm() == 0.,
+                  ExcMessage("Solid force was accumulated while disabled."));
+      AssertThrow(solid_torques[i_solid].norm() == 0.,
+                  ExcMessage("Solid torque was accumulated while disabled."));
     }
 }
 

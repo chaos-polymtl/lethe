@@ -97,6 +97,13 @@ DEMSolver<dim, PropertiesIndex>::setup_parameters()
     ExcMessage(
       "Simplex meshes are not supported by DEM simulations. Set 'simplex = false' in the mesh subsection."));
 
+  AssertThrow(
+    !(parameters.post_processing.calculate_solid_forces_torques &&
+      parameters.insertion_info.insertion_method ==
+        InsertionInfo<dim>::InsertionMethod::packed),
+    ExcMessage(
+      "The force and torque on solid surfaces cannot be calculated with the packed insertion method because its shift contact model does not calculate physical contact forces."));
+
   // Print simulation starting information
   pcout << std::endl;
   std::stringstream ss;
@@ -623,6 +630,7 @@ DEMSolver<dim, PropertiesIndex>::particle_wall_contact_force()
           simulation_control->get_time_step(),
           solid_surfaces,
           contact_outcome,
+          parameters.post_processing.calculate_solid_forces_torques,
           solid_surfaces_force,
           solid_surfaces_torque);
     }
@@ -999,8 +1007,7 @@ template <int dim, typename PropertiesIndex>
 void
 DEMSolver<dim, PropertiesIndex>::setup_solid_forces_torques_output()
 {
-  if (!parameters.post_processing.calculate_solid_forces_torques ||
-      this_mpi_process != 0)
+  if (!parameters.post_processing.calculate_solid_forces_torques)
     return;
 
   // The rows of the files are written at iterations, which are one time step
@@ -1008,12 +1015,25 @@ DEMSolver<dim, PropertiesIndex>::setup_solid_forces_torques_output()
   // written after the checkpoint.
   const double time_tolerance = 0.5 * simulation_control->get_time_step();
 
-  for (const auto &solid_object : solid_surfaces)
-    initialize_solid_forces_torques_file(
-      solid_forces_torques_filename(parameters, solid_object->get_solid_id()),
-      parameters.restart.restart,
-      simulation_control->get_current_time(),
-      time_tolerance);
+  std::string output_error;
+  if (this_mpi_process == 0)
+    try
+      {
+        for (const auto &solid_object : solid_surfaces)
+          initialize_solid_forces_torques_file(
+            solid_forces_torques_filename(parameters,
+                                           solid_object->get_solid_id()),
+            parameters.restart.restart,
+            simulation_control->get_current_time(),
+            time_tolerance);
+      }
+    catch (const std::exception &exception)
+      {
+        output_error = exception.what();
+      }
+
+  output_error = Utilities::MPI::broadcast(mpi_communicator, output_error, 0);
+  AssertThrow(output_error.empty(), ExcMessage(output_error));
 }
 
 template <int dim, typename PropertiesIndex>
@@ -1049,9 +1069,6 @@ DEMSolver<dim, PropertiesIndex>::post_process_solid_forces_torques()
       }
   Utilities::MPI::sum(loads, mpi_communicator, loads);
 
-  if (this_mpi_process != 0)
-    return;
-
   std::vector<Tensor<1, 3>> forces(n_solids);
   std::vector<Tensor<1, 3>> torques(n_solids);
   std::vector<unsigned int> solid_ids(n_solids);
@@ -1066,12 +1083,27 @@ DEMSolver<dim, PropertiesIndex>::post_process_solid_forces_torques()
     }
 
   const double time = simulation_control->get_current_time();
-  for (unsigned int i_solid = 0; i_solid < n_solids; ++i_solid)
-    append_solid_forces_torques_to_file(
-      solid_forces_torques_filename(parameters, solid_ids[i_solid]),
-      time,
-      forces[i_solid],
-      torques[i_solid]);
+  std::string  output_error;
+  if (this_mpi_process == 0)
+    try
+      {
+        for (unsigned int i_solid = 0; i_solid < n_solids; ++i_solid)
+          append_solid_forces_torques_to_file(
+            solid_forces_torques_filename(parameters, solid_ids[i_solid]),
+            time,
+            forces[i_solid],
+            torques[i_solid]);
+      }
+    catch (const std::exception &exception)
+      {
+        output_error = exception.what();
+      }
+
+  output_error = Utilities::MPI::broadcast(mpi_communicator, output_error, 0);
+  AssertThrow(output_error.empty(), ExcMessage(output_error));
+
+  if (this_mpi_process != 0)
+    return;
 
   if (post_processing.solid_forces_torques_verbosity ==
       Parameters::Verbosity::verbose)

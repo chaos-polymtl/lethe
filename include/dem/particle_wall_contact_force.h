@@ -63,6 +63,8 @@ public:
    * @param[in] dt DEM time step.
    * @param[in] solids Floating solids.
    * @param[out] contact_outcome Interaction outcomes.
+   * @param[in] calculate_solid_loads Whether to accumulate the force and torque
+   * exerted on the solids.
    * @param[out] solid_forces Force exerted on each solid object by the
    * particles owned by this process. It is resized to the number of solids and
    * overwritten, so that it only holds the contribution of this call.
@@ -79,6 +81,7 @@ public:
     const double dt,
     const std::vector<std::shared_ptr<SerialSolid<dim - 1, dim>>> &solids,
     ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome,
+    const bool                                    calculate_solid_loads,
     std::vector<Tensor<1, 3>>                    &solid_forces,
     std::vector<Tensor<1, 3>>                    &solid_torques) = 0;
 
@@ -158,6 +161,8 @@ public:
    * @param[in] dt DEM time step.
    * @param[in] solids Floating solids.
    * @param[out] contact_outcome Interaction outcomes.
+   * @param[in] calculate_solid_loads Whether to accumulate the force and torque
+   * exerted on the solids.
    * @param[out] solid_forces Force exerted on each solid object by the
    * particles owned by this process. It is resized to the number of solids and
    * overwritten, so that it only holds the contribution of this call.
@@ -174,6 +179,7 @@ public:
     const double dt,
     const std::vector<std::shared_ptr<SerialSolid<dim - 1, dim>>> &solids,
     ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome,
+    const bool                                    calculate_solid_loads,
     std::vector<Tensor<1, 3>>                    &solid_forces,
     std::vector<Tensor<1, 3>>                    &solid_torques) override;
 
