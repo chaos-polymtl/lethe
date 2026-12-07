@@ -11,19 +11,14 @@
 # Manufactured solution, on the unit cube with perfect electric conductor
 # walls:
 #   E   = (gr + i gi) E0, E0 = (sin(pi y) sin(pi z), sin(pi x) sin(pi z),
-#                               sin(pi x) sin(pi y)),
+#                               sin(pi x) sin(pi y)), gr = 2, gi = 1,
 #   H   = curl E / (i omega mu), with mu the permeability of the fluid,
 #   M   = -(curl E - i omega mu_eff H) (Faraday law),
 #   J   = curl H + i omega eps_eff E (Ampere law),
 #   phi = phimin + (phimax - phimin) sin^2(pi x) sin^2(pi y) sin^2(pi z),
 # where eps_eff and mu_eff are the Bruggeman effective properties of the fluid
 # (epsfr + i epsfi, mu) and of the dispersed phase (epssr + i epssi,
-# musr + i musi). The imaginary parts of the permittivities include the
-# electric conductivity. The magnetic current density M is zero when both
-# phases have the same permeability. The angular frequency omega = pi/2
-# (frequency c/4 with a length of 1 m) is below the first resonance of the
-# cavity. The complex amplitude gr + i gi = 2 + i makes the real and imaginary
-# parts of E and H all non-zero and different.
+# musr + i musi).
 
 set dimension = 3
 

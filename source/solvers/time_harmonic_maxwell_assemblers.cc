@@ -725,28 +725,25 @@ TimeHarmonicMaxwellAssemblerCore<dim>::assemble_rhs(
 
   Vector<double> &l_vector = copy_data.l_vector;
 
-  // The imposed current density J enters the Ampère law, tested with the
-  // electric test functions F, and the imposed magnetic current density M
-  // enters the Faraday law, tested with the magnetic test functions I. Since
-  // the Faraday law reads curl E - i omega mu H = -M, the load vector is
-  // (J, F) - (M, I).
+  // The imposed current densities in the DPG formulation are l = (J, F) - (M, I), 
+  // with J the electric current density and M the magnetic current density.
   for (unsigned int i = 0; i < scratch_data.n_base_functions_test; ++i)
     {
       const auto phi_i = scratch_data.phi_test[i];
 
-      std::complex<double> w_J(0.);
-      std::complex<double> w_M(0.);
+      std::complex<double> value_J(0.);
+      std::complex<double> value_M(0.);
       for (unsigned int q = 0; q < n_q_points; ++q)
         {
-          w_J += scratch_data.current_density_values[q] * phi_i[q] * JxW[q];
-          w_M +=
+          value_J += scratch_data.current_density_values[q] * phi_i[q] * JxW[q];
+          value_M +=
             scratch_data.magnetic_current_density_values[q] * phi_i[q] * JxW[q];
         }
 
-      l_vector[test_dofs_F_real[i]] += w_J.real();
-      l_vector[test_dofs_F_imag[i]] += w_J.imag();
-      l_vector[test_dofs_I_real[i]] -= w_M.real();
-      l_vector[test_dofs_I_imag[i]] -= w_M.imag();
+      l_vector[test_dofs_F_real[i]] += value_J.real();
+      l_vector[test_dofs_F_imag[i]] += value_J.imag();
+      l_vector[test_dofs_I_real[i]] -= value_M.real();
+      l_vector[test_dofs_I_imag[i]] -= value_M.imag();
     }
 }
 
