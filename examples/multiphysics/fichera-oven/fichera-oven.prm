@@ -19,7 +19,7 @@ set dimension = 3
 subsection simulation control
   set method            = steady
   set output path       = ./output/
-  set number mesh adapt = 5
+  set number mesh adapt = 10
 end
 
 #---------------------------------------------------
