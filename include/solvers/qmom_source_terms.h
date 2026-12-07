@@ -658,12 +658,12 @@ public:
 };
 
 /**
- * @brief Growth of the lipid nanoparticles, with Ostwald ripening.
+ * @brief Growth of the lipid nanoparticles, without dissolution.
  *
- * The growth rate is \f$G = k_g \xi C_\infty (S - S^*(\xi))\f$, with
- * \f$k_g\f$ the growth factor and \f$S^*\f$ the equilibrium supersaturation
- * of a particle of size \f$\xi\f$. Particles smaller than their equilibrium
- * size (\f$G < 0\f$) dissolve.
+ * The growth rate is \f$G = \max(k_g \xi C_\infty (S - S^*(\xi)), 0)\f$,
+ * with \f$k_g\f$ the growth factor and \f$S^*\f$ the equilibrium
+ * supersaturation of a particle of size \f$\xi\f$. Particles smaller than
+ * their equilibrium size do not grow, but do not dissolve either.
  */
 class QMOMLipidNanoparticleGrowth : public QMOMGrowthModelBase
 {
