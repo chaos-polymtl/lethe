@@ -1,0 +1,256 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+
+# Listing of Parameters
+#----------------------
+
+# Production of empty lipid nanoparticles (LNP) in a 2D T-junction. The aqueous
+# buffer enters from the left, the lipids dissolved in ethanol from the side
+# branch, and the mixture leaves from the right. The kinetic parameters are the
+# best fit of the 0D calibration on the empty-LNP particle size distribution
+# at 24 h. See parameter_selection.md for the choice of every value.
+#
+# Units: lengths in mm and time in s. The QMOM scalars, moments and process
+# parameters stay in SI units, per m^3 of mixture, with the particle sizes in m:
+# - the transport of the QMOM scalars and moments in physical space is linear
+#   in these fields and only sees the mesh through the velocity and the
+#   diffusivities, given in mm. The unit of the fields therefore doesn't matter;
+# - the phase-space evolution (nucleation, growth and coalescence) is computed
+#   at each degree of freedom from its local values and never uses a length
+#   of the mesh. Its parameters come from the 0D calibration, in SI units.
+
+set dimension = 2
+
+#---------------------------------------------------
+# Simulation Control
+#---------------------------------------------------
+
+subsection simulation control
+  set method           = bdf1
+  set time end         = 5e-3
+  set time step        = 2e-6
+  set output path      = ./output/
+  set output name      = lipid_nanoparticles_t_junction
+  set output frequency = 25
+end
+
+#---------------------------------------------------
+# FEM
+#---------------------------------------------------
+
+subsection FEM
+  set velocity degree = 1
+  set pressure degree = 1
+  set qmom degree     = 0
+end
+
+#---------------------------------------------------
+# Mesh
+#---------------------------------------------------
+
+# d_left : d_right : d_side : L_left : L_right : L_side : L_mix, in mm
+
+subsection mesh
+  set type               = lethe
+  set grid type          = t_junction
+  set grid arguments     = 0.2 : 0.2 : 0.2 : 1 : 4 : 1 : 0.2
+  set initial refinement = 4
+end
+
+#---------------------------------------------------
+# Multiphysics
+#---------------------------------------------------
+
+subsection multiphysics
+  set qmom = true
+end
+
+#---------------------------------------------------
+# Physical Properties
+#---------------------------------------------------
+
+# Water-ethanol mixture at the flow rate ratio 3:1: dynamic viscosity 2e-3 Pa s
+# and density 945 kg/m^3, hence a kinematic viscosity of 2.116 mm^2/s. The
+# pressure is the kinematic pressure, in mm^2/s^2.
+
+subsection physical properties
+  set number of fluids = 1
+  subsection fluid 0
+    set kinematic viscosity = 2.116
+  end
+end
+
+#---------------------------------------------------
+# QMOM
+#---------------------------------------------------
+
+# SI units (see the header), except the diffusivities, in mm^2/s, which belong
+# to the transport in physical space
+
+subsection QMOM
+  set process = lipid_nanoparticle_production
+
+  # Ethanol, then free lipids, in mm^2/s (Stokes-Einstein estimates)
+  set scalar diffusivities = 3.79e-4, 2.06e-4
+
+  set enable nucleation  = true
+  set enable growth      = true
+  set enable coalescence = true
+
+  subsection lipid nanoparticle production
+    # 25 mol/m^3 in the aqueous buffer, diluted by the ethanol
+    set ion concentration mixture = 18.75
+
+    # Best fit of the 0D calibration (case 1865 of the empty-LNP 24 h sweep)
+    set nucleation factor = 2.719804400953789e+21
+    set surface tension   = 3.9500203129986004e-3
+    set growth factor     = 1.524278907238499
+    set peg factor        = 2.1989544317115566e-10
+  end
+end
+
+#---------------------------------------------------
+# Initial Conditions
+#---------------------------------------------------
+
+# Channels filled with the aqueous buffer at rest, without particles
+
+subsection initial conditions
+  set type = nodal
+  subsection uvwp
+    set Function expression = 0; 0; 0
+  end
+  subsection QMOM
+    subsection scalars
+      set Function expression = 0; 0
+    end
+  end
+end
+
+#---------------------------------------------------
+# Boundary Conditions
+#---------------------------------------------------
+
+# Poiseuille profiles of the mean velocities U = Q / (w h), in mm/s, of the
+# 10 mL/min total flow rate, split 3:1, in channels of width w = 0.2 mm and
+# depth h = 0.2 mm
+
+subsection boundary conditions
+  set number = 4
+  subsection bc 0
+    set id   = 0
+    set type = function
+    subsection u
+      set Function constants  = U=3125, w=0.2
+      set Function expression = 1.5 * U * (1 - (2 * y / w)^2)
+    end
+  end
+  subsection bc 1
+    set id   = 2
+    set type = function
+    subsection v
+      set Function constants  = U=1041.6666666666667, w=0.2
+      set Function expression = -1.5 * U * (1 - (2 * x / w)^2)
+    end
+  end
+  subsection bc 2
+    set id   = 1
+    set type = outlet
+    set beta = 1
+  end
+  subsection bc 3
+    set id   = 3
+    set type = noslip
+  end
+end
+
+#---------------------------------------------------
+# Boundary Conditions QMOM
+#---------------------------------------------------
+
+subsection boundary conditions qmom
+  set number = 4
+  subsection bc 0
+    set id   = 0
+    set type = dirichlet
+    subsection dirichlet
+      # Aqueous buffer: no ethanol, no lipids, no particles
+      subsection scalars
+        set Function expression = 0; 0
+      end
+    end
+  end
+  subsection bc 1
+    set id   = 2
+    set type = dirichlet
+    subsection dirichlet
+      # Pure ethanol (789 kg/m^3) with 11.73 kg/m^3 of lipids, no particles
+      subsection scalars
+        set Function expression = 789; 11.73
+      end
+    end
+  end
+  subsection bc 2
+    set id   = 1
+    set type = outlet
+  end
+  subsection bc 3
+    set id   = 3
+    set type = noflux
+  end
+end
+
+#---------------------------------------------------
+# Non-Linear Solver Control
+#---------------------------------------------------
+
+# The residuals of the momentum equations scale as length^3 / time^2
+
+subsection non-linear solver
+  subsection fluid dynamics
+    set verbosity      = verbose
+    set tolerance      = 1
+    set max iterations = 10
+  end
+end
+
+#---------------------------------------------------
+# Linear Solver Control
+#---------------------------------------------------
+
+# The moments of order k scale as (1e-9 m)^k times the number density: the
+# minimum residual of the QMOM solves is far below the smallest moment
+
+subsection linear solver
+  subsection fluid dynamics
+    set verbosity                             = verbose
+    set method                                = gmres
+    set max iters                             = 200
+    set relative residual                     = 1e-4
+    set minimum residual                      = 1e-2
+    set preconditioner                        = ilu
+    set ilu preconditioner fill               = 1
+    set ilu preconditioner absolute tolerance = 1e-14
+    set ilu preconditioner relative tolerance = 1.00
+  end
+  subsection qmom
+    set verbosity                             = verbose
+    set method                                = gmres
+    set max iters                             = 200
+    set max krylov vectors                    = 200
+    set relative residual                     = 1e-10
+    set minimum residual                      = 1e-100
+    set preconditioner                        = ilu
+    set ilu preconditioner fill               = 0
+    set ilu preconditioner absolute tolerance = 1e-14
+    set ilu preconditioner relative tolerance = 1.00
+  end
+end
+
+#---------------------------------------------------
+# Timer
+#---------------------------------------------------
+
+subsection timer
+  set type = end
+end
