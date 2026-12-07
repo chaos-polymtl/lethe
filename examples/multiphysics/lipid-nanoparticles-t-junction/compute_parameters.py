@@ -6,9 +6,11 @@ Compute the parameters of lipid_nanoparticles_t_junction.prm.
 
 1. Select the minimum-loss case of the 0D calibration sweep
    (lhs_samples_and_loss.csv of the empty-LNP 24 h sweep).
-2. Derive the operating point of the T-junction from the experimental
-   conditions of the 0D model (FRR, TFR, lipid concentration) and from the
+2. Derive the operating point of the T-mixer from the experimental
+   conditions of the 0D model (FRR, lipid concentration) and from the
    geometry chosen in the parameter file.
+3. Derive the velocities and Reynolds numbers of the branches at the
+   experimental flow rate.
 
 The computations are in SI units. The values of the parameter file that
 involve a length (velocities, viscosity, diffusivities) are printed in mm.
@@ -41,14 +43,20 @@ ion_concentration_aqueous = 25.0  # mol/m^3, 0D model
 
 # Experimental operating conditions of the empty-LNP dataset (0D model)
 flow_rate_ratio = 3.0  # aqueous:organic
-total_flow_rate = 10.0 / 60.0 * 1e-6  # 10 mL/min, in m^3/s
+experimental_total_flow_rate = 10.0 / 60.0 * 1e-6  # 10 mL/min, in m^3/s
 lipid_concentration_organic = 11.73  # kg/m^3
 
-# Geometry of the parameter file, in m (0.2 mm and 4 mm): width of every
-# branch, and depth of the channels, which the 2D model does not resolve
-channel_width = 200e-6
+# Geometry of the parameter file, in m: width of the outlet (side) branch,
+# depth of the channels, which the 2D model does not resolve, and length of
+# the outlet branch. The widths of the inlets follow the flow rate ratio and
+# add up to that of the outlet, so the mean velocity is the same in every
+# branch.
+outlet_width = 200e-6
 channel_depth = 200e-6
-outlet_length = 4e-3
+outlet_length = 0.6e-3
+aqueous_width = outlet_width * flow_rate_ratio / (flow_rate_ratio + 1.0)
+organic_width = outlet_width / (flow_rate_ratio + 1.0)
+
 
 
 def solubility(organic_volume_fraction):
@@ -129,16 +137,20 @@ print(f"  diffusivity, ethanol (Stokes-Einstein) = "
 print(f"  diffusivity, lipid (Stokes-Einstein)   = "
       f"{stokes_einstein_diffusivity(lipid_molecular_volume) * 1e6:.3g} mm^2/s")
 
-print("\nFlow in the T-junction")
-area = channel_width * channel_depth
-for name, flow_rate in [
+# 3. Flow in the T-mixer at the experimental flow rate
+outlet_area = outlet_width * channel_depth
+total_flow_rate = experimental_total_flow_rate
+outlet_velocity = total_flow_rate / outlet_area
+print(f"\nFlow in the T-mixer, total flow rate {total_flow_rate * 6e7:.4g} "
+      f"mL/min, residence time {outlet_length / outlet_velocity:.3g} s in the "
+      f"outlet branch")
+for name, flow_rate, width in [
         ("aqueous inlet", total_flow_rate * flow_rate_ratio
-         / (flow_rate_ratio + 1.0)),
-        ("organic inlet", total_flow_rate / (flow_rate_ratio + 1.0)),
-        ("outlet", total_flow_rate)]:
-    mean_velocity = flow_rate / area
-    print(f"  {name:13s}: mean velocity {mean_velocity * 1e3:.10g} mm/s, "
-          f"Re = {mean_velocity * channel_width / kinematic_viscosity:.0f}")
-outlet_velocity = total_flow_rate / area
-print(f"  residence time in the outlet branch = "
-      f"{outlet_length / outlet_velocity:.3g} s")
+         / (flow_rate_ratio + 1.0), aqueous_width),
+        ("organic inlet", total_flow_rate / (flow_rate_ratio + 1.0),
+         organic_width),
+        ("outlet", total_flow_rate, outlet_width)]:
+    mean_velocity = flow_rate / (width * channel_depth)
+    print(f"  {name:13s}: width {width * 1e3:.4g} mm, mean velocity "
+          f"{mean_velocity * 1e3:.10g} mm/s, "
+          f"Re = {mean_velocity * width / kinematic_viscosity:.3g}")

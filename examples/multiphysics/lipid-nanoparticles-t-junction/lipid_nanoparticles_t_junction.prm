@@ -4,11 +4,14 @@
 # Listing of Parameters
 #----------------------
 
-# Production of empty lipid nanoparticles (LNP) in a 2D T-junction. The aqueous
-# buffer enters from the left, the lipids dissolved in ethanol from the side
-# branch, and the mixture leaves from the right. The kinetic parameters are the
-# best fit of the 0D calibration on the empty-LNP particle size distribution
-# at 24 h. See parameter_selection.md for the choice of every value.
+# Production of empty lipid nanoparticles (LNP) in a 2D T-mixer. The aqueous
+# buffer enters from the left, the lipids dissolved in ethanol from the right,
+# and the mixture leaves through the middle (side) branch. The kinetic
+# parameters are the best fit of the 0D calibration on the empty-LNP particle
+# size distribution at 24 h, with the nucleation and growth sped up 10^4 times
+# so that the lipids precipitate within the mixer. The flow rate is that of the
+# experiments, 10 mL/min (Re = 394 in the outlet branch). See
+# parameter_selection.md for the choice of every value.
 #
 # Units: lengths in mm and time in s. The QMOM scalars, moments and process
 # parameters stay in SI units, per m^3 of mixture, with the particle sizes in m:
@@ -25,21 +28,42 @@ set dimension = 2
 # Simulation Control
 #---------------------------------------------------
 
+# The time step resolves the precipitation: in the 0D model with these
+# parameters, the lipids are depleted within about 50 time steps. The flow
+# crosses at most one cell per time step (CFL number of about 2 with the cell
+# size divided by the velocity degree, as computed by Lethe).
+
 subsection simulation control
   set method           = bdf1
   set time end         = 5e-3
-  set time step        = 2e-6
+  set time step        = 1e-6
   set output path      = ./output/
   set output name      = lipid_nanoparticles_t_junction
-  set output frequency = 25
+  set output frequency = 13
+end
+
+#---------------------------------------------------
+# Restart
+#---------------------------------------------------
+
+subsection restart
+  set checkpoint         = true
+  set checkpoint control = time
+  set time frequency     = 5e-4
+  set filename           = restart
+  set restart            = false
 end
 
 #---------------------------------------------------
 # FEM
 #---------------------------------------------------
 
+# Taylor-Hood velocity-pressure pair: the Q1-Q1 pair conserves mass too poorly
+# at this Reynolds number, and the conservative transport of the QMOM fields
+# then overshoots their bounds
+
 subsection FEM
-  set velocity degree = 1
+  set velocity degree = 2
   set pressure degree = 1
   set qmom degree     = 0
 end
@@ -53,8 +77,8 @@ end
 subsection mesh
   set type               = lethe
   set grid type          = t_junction
-  set grid arguments     = 0.2 : 0.2 : 0.2 : 1 : 4 : 1 : 0.2
-  set initial refinement = 4
+  set grid arguments     = 0.15 : 0.05 : 0.2 : 0.1 : 0.1 : 0.6 : 0.15
+  set initial refinement = 3
 end
 
 #---------------------------------------------------
@@ -97,14 +121,25 @@ subsection QMOM
   set enable growth      = true
   set enable coalescence = true
 
+  # The freshly nucleated moments can be too close to the boundary of the
+  # realizable set for a 4-node quadrature
+  subsection phase evolution
+    set enable adaptive node count = true
+  end
+
   subsection lipid nanoparticle production
     # 25 mol/m^3 in the aqueous buffer, diluted by the ethanol
     set ion concentration mixture = 18.75
 
-    # Best fit of the 0D calibration (case 1865 of the empty-LNP 24 h sweep)
-    set nucleation factor = 2.719804400953789e+21
+    # Best fit of the 0D calibration (case 1865 of the empty-LNP 24 h sweep),
+    # with the nucleation and growth factors multiplied by 10^4. In the 0D
+    # model, the lipids are then depleted within 0.13 ms instead of 1.3 s, and
+    # the distribution at 24 h doesn't change: the calibration fixes the ratio
+    # of these factors, not their magnitude. The factor 10^4 is a choice for
+    # this demonstration, not a calibrated value.
+    set nucleation factor = 2.719804400953789e+25
     set surface tension   = 3.9500203129986004e-3
-    set growth factor     = 1.524278907238499
+    set growth factor     = 1.524278907238499e+4
     set peg factor        = 2.1989544317115566e-10
   end
 end
@@ -113,7 +148,8 @@ end
 # Initial Conditions
 #---------------------------------------------------
 
-# Channels filled with the aqueous buffer at rest, without particles
+# Fluid at rest, without particles. The right branch holds the organic phase,
+# the rest of the channels the aqueous buffer.
 
 subsection initial conditions
   set type = nodal
@@ -122,7 +158,7 @@ subsection initial conditions
   end
   subsection QMOM
     subsection scalars
-      set Function expression = 0; 0
+      set Function expression = 789 * (x > 0.1); 11.73 * (x > 0.1)
     end
   end
 end
@@ -131,9 +167,10 @@ end
 # Boundary Conditions
 #---------------------------------------------------
 
-# Poiseuille profiles of the mean velocities U = Q / (w h), in mm/s, of the
-# 10 mL/min total flow rate, split 3:1, in channels of width w = 0.2 mm and
-# depth h = 0.2 mm
+# Poiseuille profiles of the mean velocity, in mm/s. The widths of the inlets
+# follow the flow rate ratio 3:1 and add up to that of the outlet, so the mean
+# velocity is the same in every branch: 4167 mm/s for the total flow rate of
+# the experiments, 10 mL/min, in channels of depth h = 0.2 mm
 
 subsection boundary conditions
   set number = 4
@@ -141,20 +178,20 @@ subsection boundary conditions
     set id   = 0
     set type = function
     subsection u
-      set Function constants  = U=3125, w=0.2
+      set Function constants  = U=4166.666666666667, w=0.15
       set Function expression = 1.5 * U * (1 - (2 * y / w)^2)
     end
   end
   subsection bc 1
-    set id   = 2
+    set id   = 1
     set type = function
-    subsection v
-      set Function constants  = U=1041.6666666666667, w=0.2
-      set Function expression = -1.5 * U * (1 - (2 * x / w)^2)
+    subsection u
+      set Function constants  = U=4166.666666666667, w=0.05
+      set Function expression = -1.5 * U * (1 - (2 * y / w)^2)
     end
   end
   subsection bc 2
-    set id   = 1
+    set id   = 2
     set type = outlet
     set beta = 1
   end
@@ -181,7 +218,7 @@ subsection boundary conditions qmom
     end
   end
   subsection bc 1
-    set id   = 2
+    set id   = 1
     set type = dirichlet
     subsection dirichlet
       # Pure ethanol (789 kg/m^3) with 11.73 kg/m^3 of lipids, no particles
@@ -191,7 +228,7 @@ subsection boundary conditions qmom
     end
   end
   subsection bc 2
-    set id   = 1
+    set id   = 2
     set type = outlet
   end
   subsection bc 3
@@ -201,15 +238,29 @@ subsection boundary conditions qmom
 end
 
 #---------------------------------------------------
+# Post-processing
+#---------------------------------------------------
+
+# Minimum, maximum, average and standard deviation of the QMOM scalars and
+# moments over the domain, at every time step. The whole table is rewritten in
+# output/qmom_statistics.dat every 100 time steps.
+
+subsection post-processing
+  set output frequency          = 100
+  set calculate qmom statistics = true
+end
+
+#---------------------------------------------------
 # Non-Linear Solver Control
 #---------------------------------------------------
 
-# The residuals of the momentum equations scale as length^3 / time^2
+# The residuals of the momentum equations, in mm^3/s^2, grow with the velocity
+# (estimate, to check on the first run)
 
 subsection non-linear solver
   subsection fluid dynamics
     set verbosity      = verbose
-    set tolerance      = 1
+    set tolerance      = 1e-4
     set max iterations = 10
   end
 end
@@ -227,14 +278,14 @@ subsection linear solver
     set method                                = gmres
     set max iters                             = 200
     set relative residual                     = 1e-4
-    set minimum residual                      = 1e-2
+    set minimum residual                      = 1e-9
     set preconditioner                        = ilu
     set ilu preconditioner fill               = 1
     set ilu preconditioner absolute tolerance = 1e-14
     set ilu preconditioner relative tolerance = 1.00
   end
   subsection qmom
-    set verbosity                             = verbose
+    set verbosity                             = quiet
     set method                                = gmres
     set max iters                             = 200
     set max krylov vectors                    = 200
