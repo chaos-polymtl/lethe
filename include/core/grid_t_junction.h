@@ -6,18 +6,36 @@
 
 #include <deal.II/grid/tria.h>
 
+#include <cstdint>
 #include <string>
 
 using namespace dealii;
 
 /**
+ * @brief Position of the left and right branches of the T-junction along the
+ * faces of the mixing zone they attach to.
+ *
+ * The positions are:
+ *  - centered: the branches are centered on the axis y = 0;
+ *  - flush: the branches are flush with the face of the mixing zone opposite
+ *    the side branch, so that no wall separates them from this face.
+ */
+enum class TJunctionBranchAlignment : std::int8_t
+{
+  centered,
+  flush
+};
+
+/**
  * @brief Class that creates a 2D T-junction: a main channel along x, made of a
  * left and a right branch, and a side branch along +y.
  *
- * The left and right branches share the axis y = 0 and the side branch the
- * axis x = 0. They attach perpendicularly to the faces of a rectangular
- * mixing zone, centered at the origin, of the length of the mixing zone
- * along each axis, enlarged to fit the branches wider than this length. The
+ * The side branch is centered on the axis x = 0, and the left and right
+ * branches are either centered on the axis y = 0 or flush with the face of
+ * the mixing zone opposite the side branch. They attach perpendicularly to
+ * the faces of a rectangular mixing zone, centered at the origin, of the
+ * length of the mixing zone along each axis, enlarged to fit the branches
+ * wider than this length. The
  * walls meet at right angles. The lengths of the branches are measured from
  * the mixing zone. The boundary IDs are 0 for the left opening, 1 for the
  * right opening, 2 for the side opening and 3 for the walls.
@@ -36,7 +54,8 @@ public:
    * @param[in] grid_arguments A string with 7 positive values separated by
    * colons, `d_left : d_right : d_side : L_left : L_right : L_side : L_mix`:
    * the widths of the left, right and side branches, their lengths, then the
-   * length of the mixing zone.
+   * length of the mixing zone. They can be followed by the alignment of the
+   * left and right branches, `centered` (the default) or `flush`.
    */
   GridTJunction(const std::string &grid_arguments);
 
@@ -64,6 +83,10 @@ private:
   /// Length of the sides of the mixing zone, before it is enlarged to fit the
   /// branches
   double mixing_zone_length;
+  /// Position of the left and right branches along the faces of the mixing
+  /// zone
+  TJunctionBranchAlignment branch_alignment =
+    TJunctionBranchAlignment::centered;
 };
 
 #endif

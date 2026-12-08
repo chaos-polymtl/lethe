@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/grid_t_junction.h>
+#include <core/utilities.h>
 
 #include <deal.II/base/exceptions.h>
 #include <deal.II/base/point.h>
@@ -37,28 +38,27 @@ namespace
 
   /**
    * @brief Compute the coordinates of the vertices that divide a face of the
-   * mixing zone, centered at the origin, where a branch, also centered,
-   * attaches. The face is divided at the walls of the branch, unless the
-   * branch covers the whole face.
+   * mixing zone, centered at the origin, where a branch attaches. The face is
+   * divided at the walls of the branch that do not lie at its ends.
    *
    * @param[in] face_length Length of the face.
-   * @param[in] branch_width Width of the branch, at most the length of the
-   * face.
-   * @param[in] tolerance Difference below which two lengths are equal.
+   * @param[in] branch_walls Coordinates of the two walls of the branch, in
+   * increasing order, within the face.
+   * @param[in] tolerance Difference below which two coordinates are equal.
    *
    * @return Coordinates of the vertices, in increasing order.
    */
   std::vector<double>
-  compute_face_partition(const double face_length,
-                         const double branch_width,
-                         const double tolerance)
+  compute_face_partition(const double                 face_length,
+                         const std::array<double, 2> &branch_walls,
+                         const double                 tolerance)
   {
-    if (face_length - branch_width > tolerance)
-      return {-0.5 * face_length,
-              -0.5 * branch_width,
-              0.5 * branch_width,
-              0.5 * face_length};
-    return {-0.5 * face_length, 0.5 * face_length};
+    std::vector<double> partition{-0.5 * face_length};
+    for (const double wall : branch_walls)
+      if (std::abs(wall) < 0.5 * face_length - tolerance)
+        partition.emplace_back(wall);
+    partition.emplace_back(0.5 * face_length);
+    return partition;
   }
 
   /**
@@ -119,13 +119,15 @@ GridTJunction<dim, spacedim>::GridTJunction(const std::string &grid_arguments)
 
   const std::vector<std::string> arguments =
     Utilities::split_string_list(grid_arguments, ':');
-  AssertThrow(arguments.size() == 7,
+  AssertThrow(arguments.size() == 7 || arguments.size() == 8,
               ExcMessage("The t_junction mesh needs 7 grid arguments, "
                          "d_left : d_right : d_side : L_left : L_right : "
-                         "L_side : L_mix, but " +
+                         "L_side : L_mix, optionally followed by the "
+                         "alignment of the left and right branches, but " +
                          std::to_string(arguments.size()) + " were given."));
 
-  const std::vector<double> values = Utilities::string_to_double(arguments);
+  const std::vector<double> values = Utilities::string_to_double(
+    std::vector<std::string>(arguments.begin(), arguments.begin() + 7));
   for (const double value : values)
     AssertThrow(value > 0.,
                 ExcMessage("The widths and lengths of the t_junction mesh "
@@ -139,6 +141,9 @@ GridTJunction<dim, spacedim>::GridTJunction(const std::string &grid_arguments)
   right_length       = values[4];
   side_length        = values[5];
   mixing_zone_length = values[6];
+
+  if (arguments.size() == 8)
+    branch_alignment = string_to_enum<TJunctionBranchAlignment>(arguments[7]);
 }
 
 template <>
@@ -161,16 +166,40 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
   const double x_max = 0.5 * mixing_zone_width + right_length;
   const double y_max = 0.5 * mixing_zone_height + side_length;
 
+  // Coordinates along y of the walls of a left or right branch
+  const auto compute_branch_walls =
+    [&](const double branch_width) -> std::array<double, 2> {
+    switch (branch_alignment)
+      {
+        case TJunctionBranchAlignment::centered:
+          return {{-0.5 * branch_width, 0.5 * branch_width}};
+        case TJunctionBranchAlignment::flush:
+          return {{-0.5 * mixing_zone_height,
+                   -0.5 * mixing_zone_height + branch_width}};
+      }
+    AssertThrow(false,
+                ExcMessage("The alignment \"" +
+                           enum_to_string(branch_alignment) +
+                           "\" of the branches of the t_junction mesh is not "
+                           "handled. Add a case for it to make_grid()."));
+    return {};
+  };
+  const std::array<double, 2> left_walls  = compute_branch_walls(left_width);
+  const std::array<double, 2> right_walls = compute_branch_walls(right_width);
+
   // The vertical lines of the mixing zone go through the walls of the side
   // branch. Its horizontal lines join the walls of the left branch to those
-  // of the right branch, and are sloped if these branches have different
-  // widths. A branch that covers its whole face takes the lines of the other.
+  // of the right branch, and are sloped if these walls are at different
+  // heights. A branch that covers its whole face takes the lines of the
+  // other.
   const std::vector<double> x_lines =
-    compute_face_partition(mixing_zone_width, side_width, tolerance);
+    compute_face_partition(mixing_zone_width,
+                           {{-0.5 * side_width, 0.5 * side_width}},
+                           tolerance);
   std::vector<double> left_y_lines =
-    compute_face_partition(mixing_zone_height, left_width, tolerance);
+    compute_face_partition(mixing_zone_height, left_walls, tolerance);
   std::vector<double> right_y_lines =
-    compute_face_partition(mixing_zone_height, right_width, tolerance);
+    compute_face_partition(mixing_zone_height, right_walls, tolerance);
   if (left_y_lines.size() < right_y_lines.size())
     left_y_lines = right_y_lines;
   else if (right_y_lines.size() < left_y_lines.size())
@@ -214,8 +243,8 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
   // Left and right branches, on the rows of their openings
   for (unsigned int i_y = 0; i_y + 1 < left_y_lines.size(); ++i_y)
     {
-      if (std::abs(left_y_lines[i_y] + left_y_lines[i_y + 1]) <
-          left_width - tolerance)
+      if (left_y_lines[i_y] > left_walls[0] - tolerance &&
+          left_y_lines[i_y + 1] < left_walls[1] + tolerance)
         add_block({{Point<2>(x_min, left_y_lines[i_y]),
                     Point<2>(x_lines.front(), left_y_lines[i_y]),
                     Point<2>(x_min, left_y_lines[i_y + 1]),
@@ -224,8 +253,8 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
                   n_cells_per_row[i_y],
                   vertices,
                   cells);
-      if (std::abs(right_y_lines[i_y] + right_y_lines[i_y + 1]) <
-          right_width - tolerance)
+      if (right_y_lines[i_y] > right_walls[0] - tolerance &&
+          right_y_lines[i_y + 1] < right_walls[1] + tolerance)
         add_block({{Point<2>(x_lines.back(), right_y_lines[i_y]),
                     Point<2>(x_max, right_y_lines[i_y]),
                     Point<2>(x_lines.back(), right_y_lines[i_y + 1]),
