@@ -625,6 +625,10 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::read_checkpoint()
   for (unsigned int i = 0; i < this->previous_solutions->size(); ++i)
     (*this->previous_solutions)[i].update_ghost_values();
 
+  // deal.II matches the deserialized vectors to the serialized ones by order,
+  // so they are read in the order write_checkpoint() prepares them.
+  this->multiphysics->read_checkpoint(this->get_checkpoint_slot_label());
+
   // Void Fraction Vectors
   std::vector<VectorType *> vf_system(
     1 + this->particle_projector.previous_void_fraction->size());
@@ -713,7 +717,6 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::read_checkpoint()
     {
       this->flow_control.read(prefix);
     }
-  this->multiphysics->read_checkpoint(this->get_checkpoint_slot_label());
 
   // Deserialize particles have the triangulation has been read
   this->particle_handler.deserialize();
