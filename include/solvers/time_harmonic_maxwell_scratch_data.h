@@ -9,6 +9,7 @@
 #include <solvers/physical_properties_manager.h>
 #include <solvers/physics_scratch_data.h>
 
+#include <deal.II/base/function.h>
 #include <deal.II/base/point.h>
 #include <deal.II/base/quadrature.h>
 #include <deal.II/base/table.h>
@@ -21,6 +22,8 @@
 #include <deal.II/fe/fe_values.h>
 #include <deal.II/fe/fe_values_extractors.h>
 #include <deal.II/fe/mapping.h>
+
+#include <deal.II/lac/vector.h>
 
 #include <array>
 #include <complex>
@@ -94,14 +97,15 @@ electromagnetic_properties_depend_on(
  * time-harmonic Maxwell equations. For each cell, it evaluates the base
  * functions of the test space (\f$\mathbf{F}\f$ and \f$\mathbf{I}\f$) with
  * their curls, the base functions of the interior trial space (\f$\mathbf{E}\f$
- * and \f$\mathbf{H}\f$) and the effective material properties at the quadrature
- * points. Additionally, for each face of the cell, it evaluates the base
- * functions of the tangential traces of the test space and the base functions
- * of the skeleton trial space (\f$\hat{\mathbf{E}}\f$ and
- * \f$\hat{\mathbf{H}}\f$), with their cross products with the normal. Since the
- * Nedelec base functions whose degrees of freedom are not located on a face
- * have a zero tangential trace on this face, only the base functions associated
- * with the face are evaluated.
+ * and \f$\mathbf{H}\f$), the imposed electric and magnetic current densities
+ * and the effective material properties at the quadrature points.
+ * Additionally, for each face of the cell, it evaluates the base functions of
+ * the tangential traces of the test space and the base functions of the
+ * skeleton trial space (\f$\hat{\mathbf{E}}\f$ and \f$\hat{\mathbf{H}}\f$),
+ * with their cross products with the normal. Since the Nedelec base functions
+ * whose degrees of freedom are not located on a face have a zero tangential
+ * trace on this face, only the base functions associated with the face are
+ * evaluated.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions. Only
  * dim = 3 is supported.
@@ -260,21 +264,32 @@ public:
 
   /**
    * @brief Reinitialize the content of the scratch for a cell. It evaluates
-   * the shape functions of the test and interior trial spaces at the
-   * quadrature points. The temperature values are set to zero and are only
-   * overwritten by reinit_temperature when the material of the cell depends on
-   * the temperature. Likewise, the void fraction values are set to one (pure
-   * fluid) and are only overwritten by reinit_void_fraction when the material
-   * of the cell depends on the void fraction.
+   * the shape functions of the test and interior trial spaces and the imposed
+   * electric and magnetic current densities at the quadrature points. The
+   * temperature values are set to zero and are only overwritten by
+   * reinit_temperature when the material of the cell depends on the
+   * temperature. Likewise, the void fraction values are set to one (pure fluid)
+   * and are only overwritten by reinit_void_fraction when the material of the
+   * cell depends on the void fraction.
    *
    * @param[in] cell The cell of the interior trial space DoFHandler over which
    * the assembly is carried out.
    *
    * @param[in] cell_test The same cell, but for the test space DoFHandler.
+   *
+   * @param[in] current_density_function Function of the imposed current
+   * density phasor with components (J_x_real, J_y_real, J_z_real, J_x_imag,
+   * J_y_imag, J_z_imag).
+   *
+   * @param[in] magnetic_current_density_function Function of the imposed
+   * magnetic current density phasor with components (M_x_real, M_y_real,
+   * M_z_real, M_x_imag, M_y_imag, M_z_imag).
    */
   void
   reinit(const typename DoFHandler<dim>::active_cell_iterator &cell,
-         const typename DoFHandler<dim>::active_cell_iterator &cell_test);
+         const typename DoFHandler<dim>::active_cell_iterator &cell_test,
+         const Function<dim> &current_density_function,
+         const Function<dim> &magnetic_current_density_function);
 
   /**
    * @brief Reinitialize the content of the scratch for a face of the current
@@ -473,6 +488,21 @@ public:
   std::vector<std::complex<double>> iwmu_JxW_container;
   // Cell container for the quadrature points
   std::vector<Point<dim>> quadrature_points;
+
+  // Imposed current density function values at the cell quadrature points,
+  // with components (J_x_real, J_y_real, J_z_real, J_x_imag, J_y_imag,
+  // J_z_imag)
+  std::vector<Vector<double>> current_density_function_values;
+  // Imposed current density (J_real + i J_imag) at the cell quadrature points
+  std::vector<Tensor<1, dim, std::complex<double>>> current_density_values;
+  // Imposed magnetic current density function values at the cell quadrature
+  // points, with components (M_x_real, M_y_real, M_z_real, M_x_imag,
+  // M_y_imag, M_z_imag)
+  std::vector<Vector<double>> magnetic_current_density_function_values;
+  // Imposed magnetic current density (M_real + i M_imag) at the cell
+  // quadrature points
+  std::vector<Tensor<1, dim, std::complex<double>>>
+    magnetic_current_density_values;
 
   // Temperature values at the cell quadrature points
   std::vector<double> temperature_values;

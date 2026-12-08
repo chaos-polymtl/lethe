@@ -1,0 +1,239 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+
+# This test verifies the imposed electric and magnetic current densities of the
+# time-harmonic Maxwell solver and its Bruggeman effective properties when the
+# void fraction varies in space, with the method of manufactured solutions. The
+# dispersed phase is lossy (dielectric and magnetic losses and conductivity), so
+# the effective permittivity and permeability are complex and vary in space.
+# The L2 errors of E and H must decrease at second order.
+#
+# Manufactured solution, on the unit cube with perfect electric conductor
+# walls:
+#   E   = (gr + i gi) E0, E0 = (sin(pi y) sin(pi z), sin(pi x) sin(pi z),
+#                               sin(pi x) sin(pi y)), gr = 2, gi = 1,
+#   H   = curl E / (i omega mu), with mu the permeability of the fluid,
+#   M   = -(curl E - i omega mu_eff H) (Faraday law),
+#   J   = curl H + i omega eps_eff E (Ampere law),
+#   phi = phimin + (phimax - phimin) sin^2(pi x) sin^2(pi y) sin^2(pi z),
+# where eps_eff and mu_eff are the Bruggeman effective properties of the fluid
+# (epsfr + i epsfi, mu) and of the dispersed phase (epssr + i epssi,
+# musr + i musi).
+
+set dimension = 3
+
+#---------------------------------------------------
+# Simulation Control
+#---------------------------------------------------
+
+subsection simulation control
+  set method            = steady
+  set output frequency  = 0
+  set number mesh adapt = 1
+end
+
+#---------------------------------------------------
+# Mesh Adaptation Control
+#---------------------------------------------------
+
+subsection mesh adaptation
+  set type = uniform
+end
+
+#---------------------------------------------------
+# Multiphysics
+#---------------------------------------------------
+
+subsection multiphysics
+  set fluid dynamics   = false
+  set electromagnetics = true
+end
+
+#---------------------------------------------------
+# Initial Conditions
+#---------------------------------------------------
+
+subsection initial conditions
+  set type = nodal
+  subsection uvwp
+    set Function expression = 0; 0; 0; 0
+  end
+end
+
+#---------------------------------------------------
+# FEM
+#---------------------------------------------------
+
+subsection FEM
+  set velocity degree      = 1
+  set pressure degree      = 1
+  set void fraction degree = 2
+
+  set electromagnetics trial degree = 1
+  set electromagnetics test degree  = 2
+end
+
+#---------------------------------------------------
+# Physical Properties
+#---------------------------------------------------
+
+subsection physical properties
+  set number of fluids = 1
+  subsection fluid 0
+    set electric conductivity model = constant
+    set electric conductivity       = 0.0
+
+    set electric permittivity model     = constant
+    set electric permittivity real part = 1.0
+    set electric permittivity imag part = 0.0
+
+    set magnetic permeability model     = constant
+    set magnetic permeability real part = 1.0
+    set magnetic permeability imag part = 0
+  end
+
+  set number of unresolved dispersed phases = 1
+  subsection unresolved dispersed phase 0
+    set electric conductivity model = constant
+    set electric conductivity       = 1.0
+
+    set electric permittivity model     = constant
+    set electric permittivity real part = 6.0
+    set electric permittivity imag part = 1.0
+
+    set magnetic permeability model     = constant
+    set magnetic permeability real part = 2.0
+    set magnetic permeability imag part = 0.5
+  end
+
+  set number of material interactions = 1
+  subsection material interaction 0
+    set type = fluid_dispersed_phase
+    subsection fluid-dispersed phase interaction
+      set fluid id           = 0
+      set dispersed phase id = 0
+
+      set electric permittivity effective medium model = bruggeman
+      set magnetic permeability effective medium model = bruggeman
+    end
+  end
+end
+
+#---------------------------------------------------
+# Mesh
+#---------------------------------------------------
+
+subsection mesh
+  set type               = dealii
+  set grid type          = hyper_cube
+  set grid arguments     = 0 : 1 : false
+  set initial refinement = 1
+end
+
+#---------------------------------------------------
+# Void Fraction
+#---------------------------------------------------
+
+subsection void fraction
+  set mode = function
+  subsection function
+    set Function constants  = phimin=0.3, phimax=1.0
+    set Function expression = phimin + (phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2))
+  end
+end
+
+#---------------------------------------------------
+# CFD-DEM
+#---------------------------------------------------
+
+subsection cfd-dem
+  set drag force     = false
+  set buoyancy force = false
+  set shear force    = false
+  set pressure force = false
+end
+
+#---------------------------------------------------
+# Time Harmonic Maxwell
+#---------------------------------------------------
+
+subsection time harmonic maxwell
+  set electromagnetic frequency = 74948114.5
+end
+
+#---------------------------------------------------
+# Boundary Conditions
+#---------------------------------------------------
+
+subsection boundary conditions
+  set number = 1
+  subsection bc 0
+    set id   = 0
+    set type = noslip
+  end
+end
+
+#---------------------------------------------------
+# Boundary Conditions Time Harmonic Maxwell
+#---------------------------------------------------
+
+subsection boundary conditions time harmonic maxwell
+  set number = 1
+  subsection bc 0
+    set id   = 0
+    set type = pec
+  end
+end
+
+#---------------------------------------------------
+# Source Term
+#---------------------------------------------------
+
+subsection source term
+  subsection electromagnetics
+    subsection current density
+      set Function constants  = omega=1.5707963267948966, phimin=0.3, phimax=1.0, epsfr=1.0, epsfi=0.0, epssr=6.0, epssi=2.0, mu=1.0, gr=2.0, gi=1.0
+      set Function expression = (-gi*(omega*(epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(-4*epsfi*epssi + 4*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))^(2)) + ((-8*epsfi*epssi + 8*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))/4) - 2*((pi)^(2))/(mu*omega)) - gr*omega*(epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*epsfi*epssi - 4*epsfr*epssr + ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 - ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))^(2)) + ((-8*epsfi*epssi + 8*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))*sign(8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))/4))*sin(pi*y)*sin(pi*z); (-gi*(omega*(epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(-4*epsfi*epssi + 4*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))^(2)) + ((-8*epsfi*epssi + 8*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))/4) - 2*((pi)^(2))/(mu*omega)) - gr*omega*(epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*epsfi*epssi - 4*epsfr*epssr + ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 - ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))^(2)) + ((-8*epsfi*epssi + 8*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))*sign(8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))/4))*sin(pi*x)*sin(pi*z); (-gi*(omega*(epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(-4*epsfi*epssi + 4*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))^(2)) + ((-8*epsfi*epssi + 8*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))/4) - 2*((pi)^(2))/(mu*omega)) - gr*omega*(epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*epsfi*epssi - 4*epsfr*epssr + ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 - ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))^(2)) + ((-8*epsfi*epssi + 8*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))*sign(8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))/4))*sin(pi*x)*sin(pi*y); (-gi*omega*(epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*epsfi*epssi - 4*epsfr*epssr + ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 - ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))^(2)) + ((-8*epsfi*epssi + 8*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))*sign(8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))/4) + gr*(omega*(epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(-4*epsfi*epssi + 4*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))^(2)) + ((-8*epsfi*epssi + 8*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))/4) - 2*((pi)^(2))/(mu*omega)))*sin(pi*y)*sin(pi*z); (-gi*omega*(epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*epsfi*epssi - 4*epsfr*epssr + ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 - ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))^(2)) + ((-8*epsfi*epssi + 8*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))*sign(8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))/4) + gr*(omega*(epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(-4*epsfi*epssi + 4*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))^(2)) + ((-8*epsfi*epssi + 8*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))/4) - 2*((pi)^(2))/(mu*omega)))*sin(pi*x)*sin(pi*z); (-gi*omega*(epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*epsfi*epssi - 4*epsfr*epssr + ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 - ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))^(2)) + ((-8*epsfi*epssi + 8*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))*sign(8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))/4) + gr*(omega*(epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(-4*epsfi*epssi + 4*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*epsfi*epssr + 8*epsfr*epssi + (epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(2*epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)))^(2)) + ((-8*epsfi*epssi + 8*epsfr*epssr - ((epsfi*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((epsfr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + epssr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))/4) - 2*((pi)^(2))/(mu*omega)))*sin(pi*x)*sin(pi*y)
+    end
+    subsection magnetic current density
+      set Function constants  = phimin=0.3, phimax=1.0, mu=1.0, musr=2.0, musi=0.5, gr=2.0, gi=1.0
+      set Function expression = pi*(-gi*(musi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*mu*musr - ((musi)^(2))*((3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2)^(2))/2 + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2))/2 - sqrt(((8*mu*musi - musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - 2*musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2)) + ((8*mu*musr - ((musi)^(2))*((3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2)^(2)) + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2)))^(2)))/2))*sign(8*mu*musi + musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))/4)/mu + gr*(-1 + (mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*mu*musr - ((musi)^(2))*((-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)^(2))/2 + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*mu*musi + musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((8*mu*musr - ((musi)^(2))*((-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)^(2)) + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))/4)/mu))*(cos(pi*y) - cos(pi*z))*sin(pi*x); pi*(-gi*(musi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*mu*musr - ((musi)^(2))*((3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2)^(2))/2 + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2))/2 - sqrt(((8*mu*musi - musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - 2*musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2)) + ((8*mu*musr - ((musi)^(2))*((3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2)^(2)) + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2)))^(2)))/2))*sign(8*mu*musi + musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))/4)/mu + gr*(-1 + (mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*mu*musr - ((musi)^(2))*((-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)^(2))/2 + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*mu*musi + musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((8*mu*musr - ((musi)^(2))*((-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)^(2)) + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))/4)/mu))*(-cos(pi*x) + cos(pi*z))*sin(pi*y); pi*(-gi*(musi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*mu*musr - ((musi)^(2))*((3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2)^(2))/2 + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2))/2 - sqrt(((8*mu*musi - musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - 2*musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2)) + ((8*mu*musr - ((musi)^(2))*((3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2)^(2)) + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2)))^(2)))/2))*sign(8*mu*musi + musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))/4)/mu + gr*(-1 + (mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*mu*musr - ((musi)^(2))*((-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)^(2))/2 + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*mu*musi + musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((8*mu*musr - ((musi)^(2))*((-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)^(2)) + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))/4)/mu))*(cos(pi*x) - cos(pi*y))*sin(pi*z); pi*(gi*(-1 + (mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*mu*musr - ((musi)^(2))*((-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)^(2))/2 + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*mu*musi + musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((8*mu*musr - ((musi)^(2))*((-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)^(2)) + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))/4)/mu) + gr*(musi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*mu*musr - ((musi)^(2))*((3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2)^(2))/2 + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2))/2 - sqrt(((8*mu*musi - musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - 2*musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2)) + ((8*mu*musr - ((musi)^(2))*((3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2)^(2)) + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2)))^(2)))/2))*sign(8*mu*musi + musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))/4)/mu)*(cos(pi*y) - cos(pi*z))*sin(pi*x); pi*(gi*(-1 + (mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*mu*musr - ((musi)^(2))*((-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)^(2))/2 + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*mu*musi + musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((8*mu*musr - ((musi)^(2))*((-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)^(2)) + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))/4)/mu) + gr*(musi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*mu*musr - ((musi)^(2))*((3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2)^(2))/2 + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2))/2 - sqrt(((8*mu*musi - musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - 2*musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2)) + ((8*mu*musr - ((musi)^(2))*((3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2)^(2)) + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2)))^(2)))/2))*sign(8*mu*musi + musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))/4)/mu)*(-cos(pi*x) + cos(pi*z))*sin(pi*y); pi*(gi*(-1 + (mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1)/4 + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*mu*musr - ((musi)^(2))*((-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)^(2))/2 + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2))/2 + sqrt(((8*mu*musi + musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)) + ((8*mu*musr - ((musi)^(2))*((-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)^(2)) + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))^(2)))^(2)))/2))/4)/mu) + gr*(musi*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2)/4 + sqrt(abs(4*mu*musr - ((musi)^(2))*((3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2)^(2))/2 + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2))/2 - sqrt(((8*mu*musi - musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - 2*musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2)) + ((8*mu*musr - ((musi)^(2))*((3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2)^(2)) + ((mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) - musr*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 2))^(2)))^(2)))/2))*sign(8*mu*musi + musi*(2*mu*(3*phimin + 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) - 1) + 2*musr*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))*(-3*phimin - 3*(phimax - phimin)*((sin(pi*x))^(2))*((sin(pi*y))^(2))*((sin(pi*z))^(2)) + 2))/4)/mu)*(cos(pi*x) - cos(pi*y))*sin(pi*z)
+    end
+  end
+end
+
+#---------------------------------------------------
+# Analytical Solution
+#---------------------------------------------------
+
+subsection analytical solution
+  set enable    = true
+  set verbosity = verbose
+  subsection electromagnetics
+    set Function constants  = omega=1.5707963267948966, mu=1.0, gr=2.0, gi=1.0
+    set Function expression = gr*sin(pi*y)*sin(pi*z); gr*sin(pi*x)*sin(pi*z); gr*sin(pi*x)*sin(pi*y); gi*sin(pi*y)*sin(pi*z); gi*sin(pi*x)*sin(pi*z); gi*sin(pi*x)*sin(pi*y); pi*gi*(cos(pi*y) - cos(pi*z))*sin(pi*x)/(mu*omega); pi*gi*(-cos(pi*x) + cos(pi*z))*sin(pi*y)/(mu*omega); pi*gi*(cos(pi*x) - cos(pi*y))*sin(pi*z)/(mu*omega); -pi*gr*(cos(pi*y) - cos(pi*z))*sin(pi*x)/(mu*omega); -pi*gr*(-cos(pi*x) + cos(pi*z))*sin(pi*y)/(mu*omega); -pi*gr*(cos(pi*x) - cos(pi*y))*sin(pi*z)/(mu*omega)
+  end
+end
+
+#---------------------------------------------------
+# Linear Solver Control
+#---------------------------------------------------
+
+subsection linear solver
+  subsection electromagnetics
+    set verbosity         = quiet
+    set preconditioner    = none
+    set relative residual = 1e-10
+    set minimum residual  = 1e-14
+  end
+end
+
+#---------------------------------------------------
+# Non-Linear Solver Control
+#---------------------------------------------------
+
+subsection non-linear solver
+  subsection fluid dynamics
+    set verbosity = quiet
+  end
+end
