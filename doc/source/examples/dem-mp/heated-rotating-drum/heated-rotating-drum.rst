@@ -39,7 +39,7 @@ The drum has a radius :math:`R = 69` mm and a length :math:`L = 185` mm, the siz
 This example is run in two stages:
 
 - During the loading (:math:`0-1` s), :math:`950\,000` SiC particles with a diameter of :math:`1` mm are inserted at :math:`20°C` in two batches, and settle under gravity. The bed fills about :math:`30\%` of the drum.
-- During the heating (:math:`1-61` s), the drum rotates at :math:`\omega = 0.843` rad/s, which corresponds to a Froude number :math:`\mathrm{Fr} = \omega^2 R / g = 0.005`, in the rolling regime [#mellmann2001]_. The lateral wall and the two end caps of the drum are at :math:`T_w = 120°C`, and the particles are heated by conduction through their contacts with the walls and with each other.
+- During the heating (:math:`1-61` s), the drum rotates at :math:`\omega = 0.843` rad/s, which corresponds to a Froude number :math:`\mathrm{Fr} = \omega^2 R / g = 0.005`, in the rolling regime [#mellmann2001]_. The bed first turns with the drum as a solid body. After a first avalanche, it rolls continuously from about :math:`1` s of rotation onward, with its free surface inclined at about :math:`25°` to the horizontal. The lateral wall and the two end caps of the drum are at :math:`T_w = 120°C`, and the particles are heated by conduction through their contacts with the walls and with each other.
 
 ..
     TODO: add a snapshot of the bed at the end of the loading and during the
@@ -179,7 +179,10 @@ The particles are made of SiC, the walls of stainless steel, and the gas between
 - the microhardness of the stainless steel walls (:math:`4` GPa): the typical stainless steel contact of Bahrami *et al.* [#bahrami2004]_;
 - the Poisson's ratio of the stainless steel walls (:math:`0.29`, rounded from :math:`0.289` at :math:`295` K): Ledbetter [#ledbetter1981]_;
 - the surface slope, surface roughness and thermal accommodation of the particles and of the walls, and the properties of the air: the :doc:`../heated-packed-bed/heated-packed-bed` example, which takes them from Beaulieu [#beaulieu2020]_ for stainless steel beads;
-- the restitution coefficients (:math:`0.9`), friction coefficients (:math:`0.3` between the particles and :math:`0.5` with the walls) and rolling friction coefficients (:math:`0.01`): assumed values, not calibrated for SiC.
+- the restitution coefficients (:math:`0.9`): assumed values, not calibrated for SiC;
+- the friction coefficients (:math:`0.3` for the particles and :math:`0.8` for the walls) and rolling friction coefficients (:math:`0.05` for the particles and :math:`0.1` for the walls): not calibrated for SiC, but chosen so that the bed rolls with the drum instead of slipping on its wall.
+
+Lethe computes the friction and rolling friction coefficients of a particle-wall contact as the harmonic mean of the particle and wall values, :math:`2ab/(a+b)`, which gives :math:`0.44` for the friction and :math:`0.067` for the rolling friction. With a wall friction coefficient of :math:`0.5` and rolling friction coefficients of :math:`0.01`, the bed slips on the wall of the drum: the particles touching the wall roll between the wall and the bed, like ball bearings, and the bed barely rotates. The rolling friction coefficients are increased to prevent this, but stay small, as for nearly spherical particles.
 
 .. code-block:: text
 
@@ -195,7 +198,7 @@ The particles are made of SiC, the walls of stainless steel, and the gas between
         set poisson ratio particles           = 0.18
         set restitution coefficient particles = 0.9
         set friction coefficient particles    = 0.3
-        set rolling friction particles        = 0.01
+        set rolling friction particles        = 0.05
         set real young modulus particles      = 410e9
         set thermal conductivity particles    = 120
         set specific heat particles           = 676
@@ -207,8 +210,8 @@ The particles are made of SiC, the walls of stainless steel, and the gas between
       set young modulus wall           = 1e7
       set poisson ratio wall           = 0.29
       set restitution coefficient wall = 0.9
-      set friction coefficient wall    = 0.5
-      set rolling friction wall        = 0.01
+      set friction coefficient wall    = 0.8
+      set rolling friction wall        = 0.1
       set real young modulus wall      = 193e9
       set thermal conductivity wall    = 16.2
       set microhardness wall           = 4e9

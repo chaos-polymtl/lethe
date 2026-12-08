@@ -81,9 +81,16 @@ end
 #   example (examples/dem-mp/3d-heated-packed-bed), which takes them from
 #   C. Beaulieu, Ph.D. thesis, Polytechnique Montreal, 2020, for stainless steel
 #   beads;
-# - restitution coefficients (0.9), friction coefficients (0.3 between the
-#   particles and 0.5 with the wall) and rolling friction coefficients (0.01):
-#   assumed values, not calibrated for SiC.
+# - restitution coefficients (0.9): assumed values, not calibrated for SiC;
+# - friction coefficients (0.3 for the particles, 0.8 for the wall) and rolling
+#   friction coefficients (0.05 for the particles, 0.1 for the wall): not
+#   calibrated for SiC, but chosen so that the bed rolls with the drum instead
+#   of slipping on its wall. The particle-wall contacts use the harmonic mean
+#   of the particle and wall values: 0.44 for the friction and 0.067 for the
+#   rolling friction. With a wall friction coefficient of 0.5 and rolling
+#   friction coefficients of 0.01, the bed slips: the particles touching the
+#   wall roll between the wall and the bed, like ball bearings. The rolling
+#   friction stays small, as for nearly spherical particles.
 
 subsection lagrangian physical properties
   set g                        = 9.81, 0.0, 0.0
@@ -97,7 +104,7 @@ subsection lagrangian physical properties
     set poisson ratio particles           = 0.18
     set restitution coefficient particles = 0.9
     set friction coefficient particles    = 0.3
-    set rolling friction particles        = 0.01
+    set rolling friction particles        = 0.05
     set real young modulus particles      = 410e9
     set thermal conductivity particles    = 120
     set specific heat particles           = 676
@@ -109,8 +116,8 @@ subsection lagrangian physical properties
   set young modulus wall           = 1e7
   set poisson ratio wall           = 0.29
   set restitution coefficient wall = 0.9
-  set friction coefficient wall    = 0.5
-  set rolling friction wall        = 0.01
+  set friction coefficient wall    = 0.8
+  set rolling friction wall        = 0.1
   set real young modulus wall      = 193e9
   set thermal conductivity wall    = 16.2
   set microhardness wall           = 4e9
