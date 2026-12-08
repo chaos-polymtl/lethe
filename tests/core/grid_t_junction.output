@@ -6,6 +6,8 @@ DEAL::Length of boundary 0: 1.00000
 DEAL::Length of boundary 1: 1.00000
 DEAL::Length of boundary 2: 1.00000
 DEAL::Length of boundary 3: 17.0000
+DEAL::Opening 0 spans y in [-0.500000, 0.500000]
+DEAL::Opening 1 spans y in [-0.500000, 0.500000]
 DEAL::Grid arguments: "1 : 2 : 0.5 : 3 : 4 : 2.5 : 1"
 DEAL::Number of active cells: 61
 DEAL::Area: 14.2500
@@ -13,6 +15,8 @@ DEAL::Length of boundary 0: 1.00000
 DEAL::Length of boundary 1: 2.00000
 DEAL::Length of boundary 2: 0.500000
 DEAL::Length of boundary 3: 21.5000
+DEAL::Opening 0 spans y in [-0.500000, 0.500000]
+DEAL::Opening 1 spans y in [-1.00000, 1.00000]
 DEAL::Grid arguments: "0.5 : 1 : 1 : 3 : 3 : 2 : 1.5"
 DEAL::Number of active cells: 48
 DEAL::Area: 8.75000
@@ -20,5 +24,27 @@ DEAL::Length of boundary 0: 0.500000
 DEAL::Length of boundary 1: 1.00000
 DEAL::Length of boundary 2: 1.00000
 DEAL::Length of boundary 3: 19.5000
+DEAL::Opening 0 spans y in [-0.250000, 0.250000]
+DEAL::Opening 1 spans y in [-0.500000, 0.500000]
+DEAL::Grid arguments: "0.5 : 1 : 1 : 3 : 3 : 2 : 1.5 : flush"
+DEAL::Number of active cells: 48
+DEAL::Area: 8.75000
+DEAL::Length of boundary 0: 0.500000
+DEAL::Length of boundary 1: 1.00000
+DEAL::Length of boundary 2: 1.00000
+DEAL::Length of boundary 3: 19.5000
+DEAL::Opening 0 spans y in [-0.750000, -0.250000]
+DEAL::Opening 1 spans y in [-0.750000, 0.250000]
+DEAL::Grid arguments: "0.15 : 0.05 : 0.2 : 0.1 : 0.1 : 0.6 : 0.15 : flush"
+DEAL::Number of active cells: 68
+DEAL::Area: 0.170000
+DEAL::Length of boundary 0: 0.150000
+DEAL::Length of boundary 1: 0.0500000
+DEAL::Length of boundary 2: 0.200000
+DEAL::Length of boundary 3: 1.90000
+DEAL::Opening 0 spans y in [-0.0750000, 0.0750000]
+DEAL::Opening 1 spans y in [-0.0750000, -0.0250000]
 DEAL::Grid arguments: "1 : -1 : 1 : 3 : 3 : 2 : 1"
 DEAL::Negative width rejected
+DEAL::Grid arguments: "1 : 1 : 1 : 3 : 3 : 2 : 1 : diagonal"
+DEAL::Unknown alignment rejected
