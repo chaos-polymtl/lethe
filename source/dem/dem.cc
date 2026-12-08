@@ -1278,8 +1278,7 @@ DEMSolver<dim, PropertiesIndex>::solve()
           integrate_temperature<dim, PropertiesIndex>(
             particle_handler,
             simulation_control->get_time_step(),
-            contact_outcome.heat_transfer_rate,
-            std::vector<double>(force.size()));
+            contact_outcome.heat_transfer_rate);
         }
 
       // Integration of force and velocity for new location of particles.

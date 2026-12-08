@@ -1465,8 +1465,7 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::dem_iterator()
       integrate_temperature<dim, PropertiesIndex>(
         this->particle_handler,
         dem_time_step,
-        contact_outcome.heat_transfer_rate,
-        std::vector<double>(contact_outcome.force.size()));
+        contact_outcome.heat_transfer_rate);
 
       // Update the temperature of the walls of the grid for the next DEM
       // iteration. The counter first iteration starts at 1 so the time is given

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2025-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
@@ -62,9 +62,7 @@ test()
 
   // Initialize variables
   std::vector<double> heat_transfer_rate;
-  std::vector<double> heat_source;
   heat_transfer_rate.push_back(0);
-  heat_source.push_back(0);
   double T_analytical;
   double particle_temperature_error_dt_1;
   double particle_temperature_error_dt_2;
@@ -77,8 +75,7 @@ test()
       heat_transfer_rate[0] = -particle_properties[PropertiesIndex::T];
       integrate_temperature<dim, PropertiesIndex>(particle_handler,
                                                   dt_1,
-                                                  heat_transfer_rate,
-                                                  heat_source);
+                                                  heat_transfer_rate);
       time += dt_1;
     }
 
@@ -105,8 +102,7 @@ test()
       heat_transfer_rate[0] = -particle_properties[PropertiesIndex::T];
       integrate_temperature<dim, PropertiesIndex>(particle_handler,
                                                   dt_2,
-                                                  heat_transfer_rate,
-                                                  heat_source);
+                                                  heat_transfer_rate);
       time += dt_2;
     }
 
