@@ -66,6 +66,7 @@ The default values of the QMOM parameters are given in the text box below:
 
     subsection phase evolution
       set enable adaptive node count = false
+      set minimum weight ratio       = 1e-10
       set relative tolerance         = 1e-08
       set absolute tolerance         = 1e-20
     end
@@ -155,6 +156,7 @@ Phase-Space Source Terms
 * ``phase evolution``: options of the phase-space evolution in QMOMKit.
 
   * ``enable adaptive node count``: whether QMOMKit may reduce the number of nodes of the phase-space quadrature when the moments are close to the boundary of the realizable set, instead of stopping the simulation with an error.
+  * ``minimum weight ratio``: with ``enable adaptive node count``, a phase-space quadrature whose smallest weight divided by its largest is smaller than or equal to this ratio is rejected, and the number of nodes is reduced. The reduced quadrature only keeps the lower-order moments: the higher-order ones are rebuilt from its nodes. Between 0 and 1; the default is that of QMOMKit.
   * ``relative tolerance``: relative tolerance of the adaptive Runge-Kutta integration of the growth of the nodes of the phase-space quadrature.
   * ``absolute tolerance``: absolute tolerance of this integration, in the unit of the positions of the nodes of the phase-space quadrature. It must be much smaller than these positions, so that the ``relative tolerance`` controls the integration.
 

@@ -849,6 +849,14 @@ Parameters::QMOMPhaseEvolution::declare_parameters(ParameterHandler &prm) const
       "Enable adaptive node count of the phase-space quadrature "
       "<true|false>");
 
+    prm.declare_entry("minimum weight ratio",
+                      Patterns::Tools::Convert<double>::to_string(
+                        defaults.minimum_weight_ratio),
+                      Patterns::Double(0., 1.),
+                      "Minimum ratio of the smallest to the largest weight of "
+                      "the phase-space quadrature, below which the adaptive "
+                      "node count reduces the number of nodes");
+
     prm.declare_entry("relative tolerance",
                       Patterns::Tools::Convert<double>::to_string(
                         defaults.relative_tolerance),
@@ -874,6 +882,7 @@ Parameters::QMOMPhaseEvolution::parse_parameters(ParameterHandler &prm)
   prm.enter_subsection("phase evolution");
   {
     enable_adaptive_node_count = prm.get_bool("enable adaptive node count");
+    minimum_weight_ratio       = prm.get_double("minimum weight ratio");
     relative_tolerance         = prm.get_double("relative tolerance");
     absolute_tolerance         = prm.get_double("absolute tolerance");
     AssertThrow(relative_tolerance > 0. && absolute_tolerance > 0.,
