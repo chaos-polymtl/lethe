@@ -16,7 +16,7 @@ integrate_temperature(Particles::ParticleHandler<dim> &particle_handler,
       const types::particle_index particle_id = particle->get_local_index();
       auto    particle_properties             = particle->get_properties();
       double &particle_heat_transfer_rate     = heat_transfer_rate[particle_id];
-      double  particle_heat_source =
+      const double particle_heat_source =
         particle_properties[PropertiesIndex::heat_source_term];
       const double mass_inverse =
         1 / particle_properties[PropertiesIndex::mass];
