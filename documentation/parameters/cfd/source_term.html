@@ -531,8 +531,8 @@ end
 <span id="ex-function"></span><h2>Examples of Function Expression<a class="headerlink" href="#examples-of-function-expression" title="Link to this heading">#</a></h2>
 <p>CFD source term with <code class="docutils literal notranslate"><span class="pre">Function</span> <span class="pre">constants</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>subsection fluid dynamics
-  set Function constants = A=2.0
-  set Function expression = A*y; -A*x; 0
+  set Function constants = A=2.0, B=1.0
+  set Function expression = A*y; -B*x; 0
 end
 </pre></div>
 </div>
@@ -559,13 +559,6 @@ end
 </dd>
 </dl>
 <p>In this example, the heat source term will vary within the calculation domain.</p>
-</div>
-<p>CFD source term with <code class="docutils literal notranslate"><span class="pre">Function</span> <span class="pre">constants</span></code>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>subsection fluid dynamics
-  set Function constants = A=2.0, B=1.0
-  set Function expression = A*y; -B*x; 0
-end
-</pre></div>
 </div>
 </section>
 </section>
