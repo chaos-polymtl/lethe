@@ -737,10 +737,10 @@ public:
    * not be zeroed when the matrix is assembled one side at a time (see
    * CouplingOperator::add_system_matrix_entries).
    *
-   * @return Number of coefficient entries, zero by default.
+   * @return Number of field variable entries per quadrature point, zero by default.
    */
   virtual unsigned int
-  n_coefficients() const
+  n_field_variables() const
   {
     return 0;
   }
@@ -1207,13 +1207,12 @@ public:
   data_size() const override;
 
   /**
-   * @brief Number of coefficient entries per quadrature point: the void
-   * fraction, stored last.
+   * @brief Number of field variable entries per quadrature point: in the case of VANS, there is only the void fraction, stored last in the data vector.
    *
    * @return One.
    */
   unsigned int
-  n_coefficients() const override;
+  n_field_variables() const override;
 
   void
   local_reinit(

@@ -3,9 +3,8 @@
 
 #-------------------------------------------------------------------------------
 # DESCRIPTION:
-# This test checks the implentation of the mortar method with the VANS solver in a transient simulation.
-# The void fraction varies in space and time.
-# The mortar interface is rotating at a constant speed.
+# This test checks the implentation of the mortar method with the VANS solver in a transient simulation and is based on case3_vans.
+# The void fraction varies in space and time, and the mortar interface is rotating at a constant speed.
 #-------------------------------------------------------------------------------
 
 # Listing of Parameters
@@ -19,8 +18,6 @@ set dimension = 2
 
 subsection simulation control
   set method               = bdf1
-  set number mesh adapt    = 0
-  set output name          = result_
   set output frequency     = 0
   set startup time scaling = 0.6
   set time end             = 1
@@ -59,7 +56,7 @@ subsection mortar
   subsection rotor angular velocity
     set Function expression = 1
   end
-  set verbosity = quiet
+  set verbosity = verbose
 end
 
 #---------------------------------------------------
