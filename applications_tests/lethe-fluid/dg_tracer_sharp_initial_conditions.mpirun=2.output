@@ -1,0 +1,56 @@
+Running on 2 MPI rank(s)...
+   Number of active cells:       256
+   Number of degrees of freedom: 867
+   Volume of triangulation:      1.000000e+00
+   Number of tracer degrees of freedom: 2304
+Tracer statistics: 
+	     Min: 0.000000e+00
+	     Max: 0.000000e+00
+	 Average: 0.000000e+00
+	 Std-Dev: 0.000000e+00
+------------------
+Tracer flow rates
+------------------
+Tracer flow rate at the boundaries: 
+	 boundary 0: 0.000000e+00
+	 boundary 1: 0.000000e+00
+	 boundary 2: 0.000000e+00
+	 boundary 3: 0.000000e+00
+
+*****************************
+Steady iteration:        1/2
+*****************************
+Tracer statistics: 
+	     Min: 0.000000e+00
+	     Max: 1.000000e+00
+	 Average: 5.000000e-01
+	 Std-Dev: 5.000000e-01
+------------------
+Tracer flow rates
+------------------
+Tracer flow rate at the boundaries: 
+	 boundary 0: 5.000000e-01
+	 boundary 1: -5.000000e-01
+	 boundary 2: 0.000000e+00
+	 boundary 3: 0.000000e+00
+
+*****************************
+Steady iteration:        2/2
+*****************************
+   Number of active cells:       1024
+   Number of degrees of freedom: 3267
+   Volume of triangulation:      1.000000e+00
+   Number of tracer degrees of freedom: 9216
+Tracer statistics: 
+	     Min: 0.000000e+00
+	     Max: 1.000000e+00
+	 Average: 5.000000e-01
+	 Std-Dev: 5.000000e-01
+------------------
+Tracer flow rates
+------------------
+Tracer flow rate at the boundaries: 
+	 boundary 0: 5.000000e-01
+	 boundary 1: -5.000000e-01
+	 boundary 2: 0.000000e+00
+	 boundary 3: 0.000000e+00
