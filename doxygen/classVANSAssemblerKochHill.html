@@ -116,10 +116,10 @@ Public Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim, typename PropertiesIndex&gt;<br />
 class VANSAssemblerKochHill&lt; dim, PropertiesIndex &gt;</div><p>Assembler for the drag force using the Koch and Hill drag model. </p>
-<p>The momentum exchange coefficient is computed as:     </p><p class="formulaDsp">
-\[\beta = \frac{18 \mu \varepsilon^2 (1 - \varepsilon)}{d_p^2}
-        \left(F_0 + \frac{1}{2} F_3 \varepsilon \text{Re}_p\right)
-        \frac{V_p}{1 - \varepsilon}
+<p>The momentum transfer coefficient of each particle is computed as:     </p><p class="formulaDsp">
+\[K = \frac{18 \nu \varepsilon^2 (1 - \varepsilon)}{d_p^2}
+    \left(F_0 + \frac{1}{2} F_3 \text{Re}_p\right)
+    \frac{V_p}{1 - \varepsilon}
 \]
 </p>
 <p>where \( F_0 \) and \( F_3 \) are defined as:</p>
@@ -129,7 +129,7 @@ class VANSAssemblerKochHill&lt; dim, PropertiesIndex &gt;</div><p>Assembler for 
        + 16.14(1-\varepsilon)}
       {1 + 0.681(1-\varepsilon)
        - 8.48(1-\varepsilon)^2
-       + 8.14(1-\varepsilon)^3}
+       + 8.16(1-\varepsilon)^3}
 \]
 </p>
 <p>For \( (1 - \varepsilon) \geq 0.4 \):   </p><p class="formulaDsp">
@@ -140,7 +140,9 @@ class VANSAssemblerKochHill&lt; dim, PropertiesIndex &gt;</div><p>Assembler for 
 \[F_3 = 0.0673 + 0.212(1-\varepsilon) + \frac{0.0232}{\varepsilon^5}
 \]
 </p>
-<p>where \( \varepsilon \) is the cell void fraction, \( \mu \) is the dynamic viscosity, \( d_p \) is the particle diameter, \( V_p \) is the particle volume, and \( \text{Re}_p \) is the particle Reynolds number.</p>
+<p>The drag force on the particle is  \( \mathbf{F}_d = \rho_f K \mathbf{u}_r
+\), where \( \varepsilon \) is the cell void fraction,  \( \text{Re}_p =
+\varepsilon \|\mathbf{u}_r\| d_p / \nu \) is the particle Reynolds number, \( \nu \) and \( \rho_f \) are the kinematic viscosity and the density of the fluid, \( d_p \) is the particle diameter, \( V_p \) is the particle volume, and \( \mathbf{u}_r \) is the relative velocity between the fluid and the particle.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions. </td></tr>
@@ -149,7 +151,7 @@ class VANSAssemblerKochHill&lt; dim, PropertiesIndex &gt;</div><p>Assembler for 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vans__assemblers_8h_source.html#l00440">440</a> of file <a class="el" href="vans__assemblers_8h_source.html">vans_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vans__assemblers_8h_source.html#l00455">455</a> of file <a class="el" href="vans__assemblers_8h_source.html">vans_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a82c3bfd81563a92223a7bae6c8201593" name="a82c3bfd81563a92223a7bae6c8201593"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a82c3bfd81563a92223a7bae6c8201593">&#9670;&#160;</a></span>VANSAssemblerKochHill()</h2>
@@ -184,9 +186,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vans__assemblers_8h_source.html#l00449">449</a> of file <a class="el" href="vans__assemblers_8h_source.html">vans_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vans__assemblers_8h_source.html#l00464">464</a> of file <a class="el" href="vans__assemblers_8h_source.html">vans_assemblers.h</a>.</p>
 
-<p class="reference">References <a class="el" href="vans__assemblers_8h_source.html#l00464">cfd_dem</a>.</p>
+<p class="reference">References <a class="el" href="vans__assemblers_8h_source.html#l00479">cfd_dem</a>.</p>
 
 </div>
 </div>
@@ -228,7 +230,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="vans__assemblers_8cc_source.html#l01245">1245</a> of file <a class="el" href="vans__assemblers_8cc_source.html">vans_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00899">NavierStokesScratchData&lt; dim &gt;::beta_drag</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00892">NavierStokesScratchData&lt; dim &gt;::cell_void_fraction</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00898">NavierStokesScratchData&lt; dim &gt;::cell_volume</a>, <a class="el" href="vans__assemblers_8h_source.html#l00464">cfd_dem</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00746">NavierStokesScratchData&lt; dim &gt;::density_at_particle_location</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00492">PhysicalPropertiesManager::density_is_constant()</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00900">NavierStokesScratchData&lt; dim &gt;::explicit_particle_volumetric_acceleration_on_fluid</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00879">NavierStokesScratchData&lt; dim &gt;::fluid_particle_relative_velocity_at_particle_location</a>, <a class="el" href="parameters__cfd__dem_8h_source.html#l00130">Parameters::fully_implicit</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00480">PhysicalPropertiesManager::is_non_newtonian()</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00758">NavierStokesScratchData&lt; dim &gt;::kinematic_viscosity_at_particle_location</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00896">NavierStokesScratchData&lt; dim &gt;::pic</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00714">NavierStokesScratchData&lt; dim &gt;::properties_manager</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00893">NavierStokesScratchData&lt; dim &gt;::Re_particle</a>, and <a class="el" href="parameters__cfd__dem_8h_source.html#l00132">Parameters::semi_implicit</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00899">NavierStokesScratchData&lt; dim &gt;::beta_drag</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00892">NavierStokesScratchData&lt; dim &gt;::cell_void_fraction</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00898">NavierStokesScratchData&lt; dim &gt;::cell_volume</a>, <a class="el" href="vans__assemblers_8h_source.html#l00479">cfd_dem</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00746">NavierStokesScratchData&lt; dim &gt;::density_at_particle_location</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00492">PhysicalPropertiesManager::density_is_constant()</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00900">NavierStokesScratchData&lt; dim &gt;::explicit_particle_volumetric_acceleration_on_fluid</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00879">NavierStokesScratchData&lt; dim &gt;::fluid_particle_relative_velocity_at_particle_location</a>, <a class="el" href="parameters__cfd__dem_8h_source.html#l00130">Parameters::fully_implicit</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00480">PhysicalPropertiesManager::is_non_newtonian()</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00758">NavierStokesScratchData&lt; dim &gt;::kinematic_viscosity_at_particle_location</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00896">NavierStokesScratchData&lt; dim &gt;::pic</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00714">NavierStokesScratchData&lt; dim &gt;::properties_manager</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00893">NavierStokesScratchData&lt; dim &gt;::Re_particle</a>, and <a class="el" href="parameters__cfd__dem_8h_source.html#l00132">Parameters::semi_implicit</a>.</p>
 
 </div>
 </div>
@@ -249,7 +251,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>CFD-DEM simulation parameters. </p>
 
-<p class="definition">Definition at line <a class="el" href="vans__assemblers_8h_source.html#l00464">464</a> of file <a class="el" href="vans__assemblers_8h_source.html">vans_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vans__assemblers_8h_source.html#l00479">479</a> of file <a class="el" href="vans__assemblers_8h_source.html">vans_assemblers.h</a>.</p>
 
 </div>
 </div>

@@ -80,6 +80,8 @@ This subsection includes parameters related to multiphase flow simulations using
    :header-rows: 1
    :align: center
 
+In this table, :math:`Re_p = \varepsilon_f \rho_f \left | \bf{u} - \bf{v} \right | d_p / \mu_f` is the particle Reynolds number, :math:`\varepsilon_f` is the void fraction, :math:`\rho_f` and :math:`\mu_f` are the density and the dynamic viscosity of the fluid, and :math:`d_p` and :math:`V_p` are the diameter and the volume of the particle. These correlations give the drag force alone: the pressure gradient force is the separate ``pressure force``.
+
 * The ``project particle forces`` option enables the inclusion of particle–fluid interaction forces directly in the VANS equations by projecting these forces from the particles onto the fluid using the ``qcm`` filter. Thus, it is only compatible with the ``qcm`` method, which can be selected in the void fraction subsection :doc:`void-fraction`. By default, this option is set to ``false``. In that case, the particle-fluid forces incorporated in the VANS equations are calculated in each cell as the average of the fluid forces acting on the particles within that cell.
 * The ``particle statistics`` parameter, when enabled, outputs statistics about the particles' velocity, kinetic energy, and the amount of contact detection.
 * The ``dem iteration control`` determines the strategy to carry out the DEM time-steps. Two modes are supported:
