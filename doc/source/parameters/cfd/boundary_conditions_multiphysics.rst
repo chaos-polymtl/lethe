@@ -502,7 +502,7 @@ For the continuum solid dynamics (solid phase of the Euler-Euler model), an exam
     * ``slip`` imposes a zero normal solid velocity;
     * ``function`` imposes the solid velocity and the solid volume fraction. The ``function`` subsection has ``dim + 1`` components: the components of the solid velocity followed by the solid volume fraction;
     * ``none`` imposes no constraint on the solid velocity. The boundary remains impermeable to the solid phase, as the continuity equation has no boundary flux there. This can be used, for example, on the distributor plate of a fluidized bed, so that the particles resting on it can lift off when the drag exceeds their weight;
-    * ``outlet`` imposes no constraint on the solid velocity and the solid volume fraction, to let the solid phase leave the domain;
+    * ``outlet`` lets the solid phase leave the domain: unlike ``none``, the boundary flux of the continuity equation will be kept on this boundary. It imposes no constraint on the solid velocity and the solid volume fraction. Until the equations are solved, ``outlet`` behaves like ``none`` (see the note below);
     * ``periodic`` to impose periodicity between boundaries. ``periodic id`` and ``periodic direction`` specify the id and direction of the matching periodic boundary condition. For example, if boundary id 0 (located at xmin) is matched with boundary id 1 (located at xmax), we would set ``id = 0``, ``periodic id = 1`` and ``periodic direction = 0``.
 
 .. note::
