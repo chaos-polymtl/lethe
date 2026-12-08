@@ -1338,7 +1338,7 @@ LetheGridTools::find_particle_triangle_projection(
                   else if (-e >= c)
                     t = 1;
                   else
-                    t = e / c;
+                    t = -e / c;
                 }
             }
           else
@@ -1574,7 +1574,7 @@ LetheGridTools::find_point_triangle_distance(
                       else if (-e >= c)
                         t = 1;
                       else
-                        t = e / c;
+                        t = -e / c;
                     }
                 }
               else

@@ -114,6 +114,28 @@ test()
       deallog << "  Normal vector: " << format_vector(normal_vector)
               << std::endl;
     }
+
+  /* Triangle with an obtuse angle at vertex 0. The closest point of the
+  particle center below lies on edge 0-2.
+  */
+  const std::vector<Point<3>> obtuse_triangle = {Point<3>(0., 0., 0.),
+                                                 Point<3>(1., 0., 0.),
+                                                 Point<3>(-1., 1., 0.)};
+  const Point<3>              particle_position(-0.5, -0.2, 0.05);
+
+  const auto projection_point =
+    std::get<1>(LetheGridTools::find_particle_triangle_projection(
+      LetheGridTools::prepare_triangle_projection_data(obtuse_triangle),
+      particle_position,
+      cutoff_distance));
+
+  deallog << "  Obtuse triangle" << std::endl;
+  deallog << "  Projection point: " << format_vector(projection_point)
+          << std::endl;
+  deallog << "  Distance: "
+          << LetheGridTools::find_point_triangle_distance(obtuse_triangle,
+                                                          particle_position)
+          << std::endl;
 }
 
 int
