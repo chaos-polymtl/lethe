@@ -9,7 +9,8 @@
 # and the mixture leaves through the middle (side) branch. The kinetic
 # parameters are the best fit of the 0D calibration on the empty-LNP particle
 # size distribution at 24 h, with the nucleation and growth sped up 10^4 times
-# so that the lipids precipitate within the mixer. The flow rate is that of the
+# so that the lipids precipitate within the mixer. The diffusion of the free
+# lipids to the particles limits their growth. The flow rate is that of the
 # experiments, 10 mL/min (Re = 394 in the outlet branch). See
 # parameter_selection.md for the choice of every value.
 #
@@ -141,6 +142,15 @@ subsection QMOM
     set surface tension   = 3.9500203129986004e-3
     set growth factor     = 1.524278907238499e+4
     set peg factor        = 2.1989544317115566e-10
+
+    # With the sped-up growth, the free lipids cannot diffuse to the particles
+    # larger than sqrt(4 D / (k_g rho_l)) = 7 nm as fast as the surface
+    # integration consumes them. Without this limitation, the few particles
+    # that stay in the recirculation above the organic inlet grow
+    # exponentially without bound. Diffusivity of the free lipids in m^2/s,
+    # the same as their scalar diffusivity.
+    set growth limitation = surface_integration_and_diffusion
+    set lipid diffusivity = 2.06e-10
   end
 end
 
