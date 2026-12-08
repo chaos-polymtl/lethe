@@ -1502,7 +1502,10 @@ VANSAssemblerGidaspow<dim, PropertiesIndex>::
       cell_void_fraction =
         std::min(scratch_data.cell_void_fraction[i_particle], 1.0);
 
-      // Gidaspow Drag Model
+      // Gidaspow Drag Model. This is the drag force alone, F_d = beta V_p
+      // (u - v) / (1 - eps) with the beta of Gidaspow (model A form). The
+      // pressure gradient force is applied separately (pressure force
+      // assembler), so it must not be included here.
       double particle_density =
         particle_properties[PropertiesIndex::mass] /
         (M_PI *
@@ -1512,7 +1515,7 @@ VANSAssemblerGidaspow<dim, PropertiesIndex>::
       if (cell_void_fraction > 0.8)
         {
           momentum_transfer_coefficient =
-            (18 * pow(cell_void_fraction, -3.65) *
+            (18 * pow(cell_void_fraction, -2.65) *
              (1 + 0.15 * pow(Re_p[i_particle], 0.687))) *
             (particle_properties[PropertiesIndex::mass] *
              kinematic_viscosity[i_particle] /
@@ -1524,10 +1527,8 @@ VANSAssemblerGidaspow<dim, PropertiesIndex>::
         {
           // Assuming the sphericity of particles = 1
           momentum_transfer_coefficient =
-            (150 * (1 - cell_void_fraction) /
-               Utilities::fixed_power<2, double>(cell_void_fraction) +
-             1.75 * Re_p[i_particle] /
-               Utilities::fixed_power<2, double>(cell_void_fraction)) *
+            ((150 * (1 - cell_void_fraction) + 1.75 * Re_p[i_particle]) /
+             cell_void_fraction) *
             (particle_properties[PropertiesIndex::mass] *
              kinematic_viscosity[i_particle] /
              (Utilities::fixed_power<2, double>(
