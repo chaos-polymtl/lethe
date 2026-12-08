@@ -53,7 +53,7 @@ lipid_concentration_organic = 11.73  # kg/m^3
 # branch.
 outlet_width = 200e-6
 channel_depth = 200e-6
-outlet_length = 0.6e-3
+outlet_length = 1.2e-3
 aqueous_width = outlet_width * flow_rate_ratio / (flow_rate_ratio + 1.0)
 organic_width = outlet_width / (flow_rate_ratio + 1.0)
 

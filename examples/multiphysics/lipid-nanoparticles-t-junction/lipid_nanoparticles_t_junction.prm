@@ -73,12 +73,17 @@ end
 # Mesh
 #---------------------------------------------------
 
-# d_left : d_right : d_side : L_left : L_right : L_side : L_mix, in mm
+# d_left : d_right : d_side : L_left : L_right : L_side : L_mix, in mm, then
+# the alignment of the inlets. The organic inlet (right) is flush with the end
+# of the mixing zone: centered, it would leave a dead corner below it, where
+# the fluid recirculates. The outlet branch contains the separation bubble
+# that the flow forms behind the corner of the aqueous inlet, about 0.8 mm
+# long, so that no fluid enters through the outlet.
 
 subsection mesh
   set type               = lethe
   set grid type          = t_junction
-  set grid arguments     = 0.15 : 0.05 : 0.2 : 0.1 : 0.1 : 0.6 : 0.15
+  set grid arguments     = 0.15 : 0.05 : 0.2 : 0.1 : 0.1 : 1.2 : 0.15 : flush
   set initial refinement = 3
 end
 
@@ -180,7 +185,9 @@ end
 # Poiseuille profiles of the mean velocity, in mm/s. The widths of the inlets
 # follow the flow rate ratio 3:1 and add up to that of the outlet, so the mean
 # velocity is the same in every branch: 4167 mm/s for the total flow rate of
-# the experiments, 10 mL/min, in channels of depth h = 0.2 mm
+# the experiments, 10 mL/min, in channels of depth h = 0.2 mm. The profile of
+# the organic inlet is centered on its axis, y_c = -0.05 mm, since the inlet is
+# flush with the end of the mixing zone.
 
 subsection boundary conditions
   set number = 4
@@ -196,8 +203,8 @@ subsection boundary conditions
     set id   = 1
     set type = function
     subsection u
-      set Function constants  = U=4166.666666666667, w=0.05
-      set Function expression = -1.5 * U * (1 - (2 * y / w)^2)
+      set Function constants  = U=4166.666666666667, w=0.05, y_c=-0.05
+      set Function expression = -1.5 * U * (1 - (2 * (y - y_c) / w)^2)
     end
   end
   subsection bc 2
