@@ -1458,8 +1458,6 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::dem_iterator()
   particle_wall_contact_force();
 
   // Integration of the temperature of the particles for the multiphysic DEM.
-  // The heat source is zero since the fluid does not exchange heat with the
-  // particles yet.
   if constexpr (DEM::has_thermal_properties<PropertiesIndex>)
     {
       integrate_temperature<dim, PropertiesIndex>(

@@ -10,7 +10,8 @@
 
 /**
  * @brief Implementation of an explicit euler time-stepping scheme for the integration
- * of the particles' temperature.
+ * of the particles' temperature. The heat source of each particle is carried in
+ * the particle properties in Watts.
  *
  * @tparam dim Integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
