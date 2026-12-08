@@ -47,6 +47,19 @@ where:
 - :math:`S^*` is the equilibrium supersaturation of a particle of size :math:`\xi`: particles grow when :math:`S > S^*`. Their dissolution when :math:`S < S^*` is not modeled: since :math:`S^*` diverges as :math:`\xi` goes to zero, the nuclei smaller than the critical size would shrink to zero in a finite time, which the moments cannot represent;
 - :math:`\alpha` is the capillary length.
 
+This growth rate is limited by the integration of the lipids at the surface of the particles (``growth limitation = surface_integration``). With ``growth limitation = surface_integration_and_diffusion``, the free lipids must also diffuse to a particle before they integrate at its surface. The integration gives :math:`G = k_g \xi (C_s - C_\text{eq})`, where :math:`C_s` is the free lipid concentration at the surface of the particle and :math:`C_\text{eq} = C_\infty S^*` its equilibrium concentration. For a spherical particle, whose mass grows as :math:`\rho_l (\pi / 2) \xi^2 G`, the quasi-steady diffusion of the free lipids gives the mass flux :math:`2 \pi \xi D (C - C_s)`, hence :math:`G = 4 D (C - C_s) / (\rho_l \xi)`. Eliminating :math:`C_s`:
+
+.. math::
+
+  G = \max\left(\frac{k_g \xi C_\infty \left(S - S^*\right)}{1 + k_g \rho_l \xi^2 / (4 D)}, 0\right)
+
+where:
+
+- :math:`D` is the diffusivity of the free lipids in the mixture;
+- :math:`\rho_l` is the density of the lipid in the particles.
+
+The diffusion limits the growth of the particles larger than :math:`\xi_c = \sqrt{4 D / (k_g \rho_l)}` (about 0.25 µm with the default parameters): their growth rate decreases as :math:`1 / \xi` instead of increasing as :math:`\xi`, so their size grows as the square root of time instead of exponentially.
+
 Nucleation
 ----------
 

@@ -102,7 +102,9 @@ The default values of the QMOM parameters are given in the text box below:
       set nuclei standard deviation = 2e-10
 
       # Growth
-      set growth factor = 11.88
+      set growth factor     = 11.88
+      set growth limitation = surface_integration
+      set lipid diffusivity = 2.06e-10
 
       # Coalescence
       set peg factor        = 6.5e-06
@@ -219,6 +221,12 @@ Lipid Nanoparticle Production
   * ``surface tension``: surface tension (interfacial energy) :math:`\gamma` of the particles, in :math:`\text{N} \cdot \text{m}^{-1}`.
   * ``nuclei standard deviation``: standard deviation of the size of the nuclei, in :math:`\text{m}`.
   * ``growth factor``: kinetic coefficient :math:`k_g` of the growth rate, in :math:`\text{m}^{3} \cdot \text{kg}^{-1} \cdot \text{s}^{-1}`.
+  * ``growth limitation``: processes that limit the growth rate. The choices are:
+
+    * ``surface_integration``: the integration of the lipids at the surface of the particles, as in Shin et al.
+    * ``surface_integration_and_diffusion``: the diffusion of the free lipids to the particles, in series with their integration at the surface. The diffusion slows down the growth of the particles larger than :math:`\sqrt{4 D / (k_g \rho_l)}`, about 0.25 µm with the default parameters.
+
+  * ``lipid diffusivity``: diffusivity :math:`D` of the free lipids in the mixture, in :math:`\text{m}^{2} \cdot \text{s}^{-1}`, used with ``surface_integration_and_diffusion``. The default value is the Stokes-Einstein diffusivity, rounded to three digits, of a sphere of the default ``lipid molecular volume``, in the default ``viscosity mixture`` at the default ``operating temperature``.
   * ``peg factor``: steric hindrance factor :math:`k_{PEG}` of the PEG lipids, the maximum attachment efficiency of the coalescence, between 0 and 1.
   * ``surface potential``: surface potential of the particles, in :math:`\text{V}`.
   * ``hamaker constant``: Hamaker constant of the particles in the mixture, in :math:`\text{J}`.

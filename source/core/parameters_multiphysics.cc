@@ -1319,6 +1319,21 @@ Parameters::QMOMLipidNanoparticleProduction::declare_parameters(
                       Patterns::Double(0.),
                       "Kinetic coefficient of the growth rate [m^3/(kg s)]");
 
+    declare_enum_entry(prm,
+                       "growth limitation",
+                       defaults.growth_limitation,
+                       "Processes that limit the growth rate: the integration "
+                       "of the lipids at the surface of the particles, alone "
+                       "or in series with the diffusion of the free lipids to "
+                       "the particles");
+
+    prm.declare_entry("lipid diffusivity",
+                      Patterns::Tools::Convert<double>::to_string(
+                        defaults.lipid_diffusivity),
+                      Patterns::Double(0.),
+                      "Diffusivity of the free lipids in the mixture, used "
+                      "when their diffusion limits the growth [m^2/s]");
+
     prm.declare_entry("peg factor",
                       Patterns::Tools::Convert<double>::to_string(
                         defaults.peg_factor),
@@ -1368,9 +1383,23 @@ Parameters::QMOMLipidNanoparticleProduction::parse_parameters(
     surface_tension           = prm.get_double("surface tension");
     nuclei_standard_deviation = prm.get_double("nuclei standard deviation");
     growth_factor             = prm.get_double("growth factor");
-    peg_factor                = prm.get_double("peg factor");
-    surface_potential         = prm.get_double("surface potential");
-    hamaker_constant          = prm.get_double("hamaker constant");
+    growth_limitation =
+      string_to_enum<Parameters::QMOMLipidNanoparticleGrowthLimitation>(
+        prm.get("growth limitation"));
+    lipid_diffusivity = prm.get_double("lipid diffusivity");
+    AssertThrow(
+      growth_limitation != Parameters::QMOMLipidNanoparticleGrowthLimitation::
+                             surface_integration_and_diffusion ||
+        lipid_diffusivity > 0.,
+      ExcMessage(
+        "The \"lipid diffusivity\" of the \"lipid nanoparticle production\" "
+        "subsection is " +
+        Utilities::to_string(lipid_diffusivity) +
+        ", but it must be strictly positive when the \"growth limitation\" "
+        "is surface_integration_and_diffusion."));
+    peg_factor        = prm.get_double("peg factor");
+    surface_potential = prm.get_double("surface potential");
+    hamaker_constant  = prm.get_double("hamaker constant");
   }
   prm.leave_subsection();
 }

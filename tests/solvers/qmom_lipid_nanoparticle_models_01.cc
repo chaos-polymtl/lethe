@@ -4,7 +4,9 @@
 /**
  * @brief Tests the models of the lipid nanoparticle production of the QMOM
  * physics (solubility, growth, nucleation and coalescence) and the consumption
- * of the free lipids by the particles.
+ * of the free lipids by the particles. The growth limited by the diffusion of
+ * the free lipids is tested against its limits, which the 0D implementation
+ * does not model.
  *
  * The reference values were computed with the 0D implementation of the same
  * models (QMOM_pharma_arena_0D of the DG-QMOM code within the CHAOS
@@ -21,6 +23,7 @@
 
 // Deal.II
 #include <deal.II/base/exceptions.h>
+#include <deal.II/base/utilities.h>
 
 // magic_enum
 #include <magic_enum.hpp>
@@ -182,6 +185,95 @@ namespace
     verify(growth_rates[3] == 0., "no growth of a node of zero size");
 
     deallog << "Growth: passed" << std::endl;
+  }
+
+  /**
+   * @brief Test the growth rates limited by the diffusion of the free lipids
+   * in series with their integration at the surface. With the crossover size
+   * xi_c = sqrt(4 D / (k_g rho_l)), they tend to the rates limited by the
+   * surface integration for the particles much smaller than xi_c, are half
+   * these rates at xi_c, and tend to the rates of the quasi-steady diffusion
+   * to a sphere, 4 D (C - C_eq) / (rho_l xi), for the particles much larger.
+   */
+  void
+  test_diffusion_limited_growth()
+  {
+    const Parameters::QMOM             qmom_parameters = get_qmom_parameters();
+    const QMOMLipidNanoparticleMixture surface_mixture(
+      qmom_parameters.lipid_nanoparticle_production,
+      qmom_parameters.physical_constants);
+    const QMOMLipidNanoparticleGrowth surface_growth(surface_mixture);
+
+    Parameters::QMOMLipidNanoparticleProduction diffusion_parameters =
+      qmom_parameters.lipid_nanoparticle_production;
+    diffusion_parameters.growth_limitation = Parameters::
+      QMOMLipidNanoparticleGrowthLimitation::surface_integration_and_diffusion;
+    const QMOMLipidNanoparticleMixture diffusion_mixture(
+      diffusion_parameters, qmom_parameters.physical_constants);
+    const QMOMLipidNanoparticleGrowth diffusion_growth(diffusion_mixture);
+
+    // About 255 nm with the default parameters
+    const double crossover_size =
+      std::sqrt(4. * diffusion_parameters.lipid_diffusivity /
+                (diffusion_parameters.growth_factor *
+                 diffusion_parameters.lipid_density));
+    const double small_size = 5e-9;
+    const double large_size = 1e3 * crossover_size;
+    // S*(0.5 nm) = exp(11.8) is larger than S = 424
+    const double below_equilibrium_size = 5e-10;
+
+    const std::vector<double> local_scalars =
+      get_reference_scalars(diffusion_mixture);
+    const std::vector<double> abscissas{small_size,
+                                        crossover_size,
+                                        large_size,
+                                        below_equilibrium_size};
+    std::vector<double>       surface_rates(abscissas.size());
+    std::vector<double>       diffusion_rates(abscissas.size());
+    surface_growth.compute_growth_rates(0.,
+                                        local_scalars,
+                                        abscissas,
+                                        surface_rates);
+    diffusion_growth.compute_growth_rates(0.,
+                                          local_scalars,
+                                          abscissas,
+                                          diffusion_rates);
+
+    // Small particles: the rate is reduced by a relative amount below
+    // (xi / xi_c)^2
+    const double small_size_ratio_squared =
+      Utilities::fixed_power<2>(small_size / crossover_size);
+    verify(diffusion_rates[0] <= surface_rates[0] &&
+             diffusion_rates[0] >=
+               (1. - small_size_ratio_squared) * surface_rates[0],
+           "diffusion-limited growth of a particle much smaller than the "
+           "crossover size");
+
+    // Crossover size: the two resistances are equal
+    verify_close(diffusion_rates[1],
+                 0.5 * surface_rates[1],
+                 "diffusion-limited growth at the crossover size");
+
+    // Large particles: the rate tends to the quasi-steady diffusion to a
+    // sphere, with a relative difference below (xi_c / xi)^2
+    const QMOMLipidNanoparticleLocalState state =
+      diffusion_mixture.compute_local_state(local_scalars);
+    const double diffusion_rate =
+      4. * diffusion_parameters.lipid_diffusivity * state.solubility *
+      (state.supersaturation -
+       diffusion_mixture.compute_equilibrium_supersaturation(large_size)) /
+      (diffusion_parameters.lipid_density * large_size);
+    verify(diffusion_rates[2] <= diffusion_rate &&
+             diffusion_rates[2] >=
+               (1. - Utilities::fixed_power<2>(crossover_size / large_size)) *
+                 diffusion_rate,
+           "diffusion-limited growth of a particle much larger than the "
+           "crossover size");
+
+    verify(diffusion_rates[3] == 0.,
+           "no dissolution below the equilibrium size with the diffusion");
+
+    deallog << "Diffusion-limited growth: passed" << std::endl;
   }
 
   /**
@@ -382,6 +474,7 @@ main()
       initlog();
       test_local_state();
       test_growth();
+      test_diffusion_limited_growth();
       test_nucleation();
       test_coalescence();
       test_lipid_consumption();

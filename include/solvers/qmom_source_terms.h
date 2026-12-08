@@ -660,10 +660,21 @@ public:
 /**
  * @brief Growth of the lipid nanoparticles, without dissolution.
  *
- * The growth rate is \f$G = \max(k_g \xi C_\infty (S - S^*(\xi)), 0)\f$,
- * with \f$k_g\f$ the growth factor and \f$S^*\f$ the equilibrium
- * supersaturation of a particle of size \f$\xi\f$. Particles smaller than
- * their equilibrium size do not grow, but do not dissolve either.
+ * The integration of the lipids at the surface of a particle of size \f$\xi\f$
+ * gives the growth rate \f$k_g \xi (C_s - C_\text{eq})\f$, with \f$k_g\f$ the
+ * growth factor, \f$C_s\f$ the free lipid concentration at the surface and
+ * \f$C_\text{eq} = C_\infty S^*(\xi)\f$ the equilibrium concentration of the
+ * particle. When the diffusion of the free lipids limits the growth as well,
+ * the quasi-steady diffusion to a sphere gives
+ * \f$4 D (C - C_s) / (\rho_l \xi)\f$, with \f$D\f$ the lipid diffusivity
+ * and \f$\rho_l\f$ the lipid density. Eliminating \f$C_s\f$:
+ * \f[
+ * G = \max\left(\frac{k_g \xi C_\infty (S - S^*(\xi))}
+ *                      {1 + k_g \rho_l \xi^2 / (4 D)}, 0\right),
+ * \f]
+ * where the denominator is 1 when only the surface integration limits the
+ * growth. Particles smaller than their equilibrium size do not grow, but do
+ * not dissolve either.
  */
 class QMOMLipidNanoparticleGrowth : public QMOMGrowthModelBase
 {
@@ -693,6 +704,11 @@ public:
 private:
   /// Properties of the mixture
   const QMOMLipidNanoparticleMixture mixture;
+
+  /// Coefficient \f$k_g \rho_l / (4 D)\f$ of the diffusion term of the
+  /// denominator of the growth rate, zero when only the surface integration
+  /// limits the growth [1/m^2]
+  const double diffusion_limitation_coefficient;
 };
 
 /**

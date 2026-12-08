@@ -780,6 +780,21 @@ namespace Parameters
   }
 
   /**
+   * @brief Processes that limit the growth of the lipid nanoparticles.
+   *
+   * The limitations are:
+   *  - surface_integration: the integration of the lipids at the surface of
+   *    the particles, as in Shin et al., Chem. Eng. J. 523 (2025);
+   *  - surface_integration_and_diffusion: the diffusion of the free lipids to
+   *    the particles, in series with their integration at the surface.
+   */
+  enum class QMOMLipidNanoparticleGrowthLimitation : std::int8_t
+  {
+    surface_integration,
+    surface_integration_and_diffusion
+  };
+
+  /**
    * @brief Process parameters of the lipid nanoparticle (LNP) production
    * simulated with the QMOM physics.
    *
@@ -840,6 +855,14 @@ namespace Parameters
     /* Growth */
     /// Kinetic coefficient of the growth rate [m^3/(kg s)]
     double growth_factor = 11.88;
+    /// Processes that limit the growth rate
+    QMOMLipidNanoparticleGrowthLimitation growth_limitation =
+      QMOMLipidNanoparticleGrowthLimitation::surface_integration;
+    /// Diffusivity of the free lipids in the mixture, used when their
+    /// diffusion limits the growth [m^2/s]. The default is the Stokes-Einstein
+    /// diffusivity, rounded to three digits, of the default lipid molecule in
+    /// the default mixture, at the default temperature.
+    double lipid_diffusivity = 2.06e-10;
 
     /* Coalescence */
     /// Steric hindrance factor of the PEG lipids, the maximum attachment

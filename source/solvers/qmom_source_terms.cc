@@ -404,9 +404,46 @@ QMOMLipidNanoparticleMixture::compute_electrostatic_prefactor(
          Utilities::fixed_power<2>(potential_factor);
 }
 
+namespace
+{
+  /**
+   * @brief Return the coefficient of the diffusion term of the denominator of
+   * the growth rate of the lipid nanoparticles.
+   *
+   * @param[in] parameters Parameters of the process.
+   *
+   * @return \f$k_g \rho_l / (4 D)\f$ when the diffusion of the free lipids
+   * limits the growth, zero otherwise, in 1/m^2.
+   */
+  double
+  get_diffusion_limitation_coefficient(
+    const Parameters::QMOMLipidNanoparticleProduction &parameters)
+  {
+    switch (parameters.growth_limitation)
+      {
+        case Parameters::QMOMLipidNanoparticleGrowthLimitation::
+          surface_integration:
+          return 0.;
+        case Parameters::QMOMLipidNanoparticleGrowthLimitation::
+          surface_integration_and_diffusion:
+          return parameters.growth_factor * parameters.lipid_density /
+                 (4. * parameters.lipid_diffusivity);
+      }
+    AssertThrow(false,
+                ExcMessage("The growth limitation \"" +
+                           enum_to_string(parameters.growth_limitation) +
+                           "\" of the lipid nanoparticle production is not "
+                           "handled by get_diffusion_limitation_coefficient(). "
+                           "Add a case for this limitation to its switch."));
+    return 0.;
+  }
+} // namespace
+
 QMOMLipidNanoparticleGrowth::QMOMLipidNanoparticleGrowth(
   const QMOMLipidNanoparticleMixture &mixture)
   : mixture(mixture)
+  , diffusion_limitation_coefficient(
+      get_diffusion_limitation_coefficient(mixture.parameters))
 {}
 
 void
@@ -430,14 +467,16 @@ QMOMLipidNanoparticleGrowth::compute_growth_rates(
           continue;
         }
 
-      // G = k_g xi C_inf (S - S*(xi)), clipped at zero below the equilibrium
-      // size. Since S*(xi) = exp(alpha / xi) diverges as xi goes to zero, the
-      // nodes of the nuclei smaller than the critical size would shrink to
-      // zero in a finite time, which the moments cannot represent.
+      // G = k_g xi C_inf (S - S*(xi)) / (1 + k_g rho_l xi^2 / (4 D)), clipped
+      // at zero below the equilibrium size. Since S*(xi) = exp(alpha / xi)
+      // diverges as xi goes to zero, the nodes of the nuclei smaller than the
+      // critical size would shrink to zero in a finite time, which the
+      // moments cannot represent.
       growth_rates[node] =
         std::max(mixture.parameters.growth_factor * size * state.solubility *
                    (state.supersaturation -
-                    mixture.compute_equilibrium_supersaturation(size)),
+                    mixture.compute_equilibrium_supersaturation(size)) /
+                   (1. + diffusion_limitation_coefficient * size * size),
                  0.);
     }
 }
