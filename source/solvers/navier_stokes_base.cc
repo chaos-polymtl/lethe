@@ -2071,10 +2071,10 @@ NavierStokesBase<dim, VectorType, DofsType>::reinit_mortar_operators()
   else
     AssertThrow(false, ExcMessage("Invalid mortar interface type."));
 
-
   // Create mortar coupling evaluator
   this->create_mortar_coupling_evaluator();
 
+  // Create mortar coupling operator
   this->mortar_coupling_operator =
     std::make_shared<CouplingOperator<dim, double>>(
       *this->get_mapping(),

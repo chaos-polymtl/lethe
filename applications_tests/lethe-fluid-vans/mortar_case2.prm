@@ -3,9 +3,8 @@
 
 #-------------------------------------------------------------------------------
 # DESCRIPTION:
-# This test checks the implentation of the mortar method with the VANS solver in a steady simulation.
-# The void fraction varies across the domain.
-# The mortar interface is not aligned.
+# This test checks the implentation of the mortar method with the VANS solver in a steady simulation and is based on case2_vans_A.
+# The void fraction varies across the domain, and the mortar interface is not aligned.
 #-------------------------------------------------------------------------------
 
 # Listing of Parameters
@@ -20,7 +19,6 @@ set dimension = 2
 subsection simulation control
   set method            = steady
   set number mesh adapt = 2
-  set output name       = mms2d_
   set output frequency  = 0
 end
 
@@ -159,7 +157,7 @@ end
 subsection analytical solution
   set enable = true
   subsection uvwp
-    set Function expression = exp(sin(pi*x)*sin(pi*y))/exp(1) ; exp(sin(pi*x)*sin(pi*y))/exp(1); 0.5 + 0.5*sin(pi*x)*sin(pi*y)
+    set Function expression = exp(sin(pi*x)*sin(pi*y))/exp(1) ; exp(sin(pi*x)*sin(pi*y))/exp(1) ; 0.5 + 0.5*sin(pi*x)*sin(pi*y)
   end
 end
 
