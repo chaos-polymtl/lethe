@@ -1,0 +1,135 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+
+#-------------------------------------------------------------------------------
+# DESCRIPTION:
+# This test checks the order of convergence of the SUPG stabilized tracer
+# equation with a source term and a first order reaction. It uses a 2D
+# manufactured solution with a constant velocity (1, 0.5), a low diffusivity, so
+# that advection dominates, and a reaction constant of 1.
+#-------------------------------------------------------------------------------
+
+# Listing of Parameters
+#----------------------
+
+set dimension = 2
+
+#---------------------------------------------------
+# Simulation Control
+#---------------------------------------------------
+
+subsection simulation control
+  set number mesh adapt = 3
+  set output frequency  = 0
+end
+
+#---------------------------------------------------
+# Multiphysics
+#---------------------------------------------------
+
+subsection multiphysics
+  set fluid dynamics = false
+  set tracer         = true
+end
+
+#---------------------------------------------------
+# Initial Conditions
+#---------------------------------------------------
+
+subsection initial conditions
+  subsection uvwp
+    set Function expression = 1; 0.5; 0
+  end
+end
+
+#---------------------------------------------------
+# Physical Properties
+#---------------------------------------------------
+
+subsection physical properties
+  subsection fluid 0
+    set tracer diffusivity       = 0.001
+    set tracer reaction constant = 1
+  end
+end
+
+#---------------------------------------------------
+# Mesh
+#---------------------------------------------------
+
+subsection mesh
+  set grid type          = hyper_rectangle
+  set grid arguments     = 0, 0 : 1, 1 : false
+  set initial refinement = 3
+end
+
+#---------------------------------------------------
+# Mesh Adaptation Control
+#---------------------------------------------------
+
+subsection mesh adaptation
+  set type = uniform
+end
+
+#---------------------------------------------------
+# Analytical Solution
+#---------------------------------------------------
+
+subsection analytical solution
+  set enable    = true
+  set verbosity = verbose
+  subsection uvwp
+    set Function expression = 1 ; 0.5 ; 0
+  end
+  subsection tracer
+    set Function expression = sin(pi*x)*sin(pi*y)
+  end
+end
+
+#---------------------------------------------------
+# Boundary Conditions Tracer
+#---------------------------------------------------
+
+subsection boundary conditions tracer
+  set number = 1
+  subsection bc 0
+    set id   = 0
+    set type = dirichlet
+    subsection dirichlet
+      set Function expression = 0
+    end
+  end
+end
+
+#---------------------------------------------------
+# Non-Linear Solver Control
+#---------------------------------------------------
+
+subsection non-linear solver
+  subsection tracer
+    set verbosity = quiet
+    set tolerance = 1e-10
+  end
+end
+
+#---------------------------------------------------
+# Linear Solver Control
+#---------------------------------------------------
+
+subsection linear solver
+  subsection tracer
+    set verbosity         = quiet
+    set relative residual = 1e-13
+    set minimum residual  = 1e-14
+  end
+end
+
+#---------------------------------------------------
+# Source Term
+#---------------------------------------------------
+
+subsection source term
+  subsection tracer
+    set Function expression = pi*cos(pi*x)*sin(pi*y) + 0.5*pi*sin(pi*x)*cos(pi*y) + 0.002*pi*pi*sin(pi*x)*sin(pi*y) + sin(pi*x)*sin(pi*y)
+  end
+end
