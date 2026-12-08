@@ -150,7 +150,8 @@ namespace DEM
      *
      * Manages the specific particle indices within the PropertyPool of the
      * ParticleHandler. In addition to the base DEM properties, DEM
-     * multiphysics particles carry temperature and specific heat properties.
+     * multiphysics particles carry temperature, heat source term, and specific
+     * heat properties.
      * @note A regular enum (not enum class) is used because an implicit
      * conversion to int is required to access particle properties.
      */
@@ -178,8 +179,10 @@ namespace DEM
       T = 9,
       /// Particle specific heat
       specific_heat = 10,
+      /// Particle heat source term [W]
+      heat_source_term = 11,
       /// Number of properties
-      n_properties = 11,
+      n_properties = 12,
     };
   } // namespace DEMMPProperties
 
@@ -252,8 +255,10 @@ namespace DEM
       T = 23,
       /// Particle specific heat
       specific_heat = 24,
+      /// Particle heat source term [W]
+      heat_source_term = 25,
       /// Number of properties
-      n_properties = 25,
+      n_properties = 26,
     };
   } // namespace CFDDEMMPProperties
 

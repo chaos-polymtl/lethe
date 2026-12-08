@@ -84,6 +84,8 @@ convert_particle_handler(
           ph_out_particle_properties[output::T] = particle_properties[input::T];
           ph_out_particle_properties[output::specific_heat] =
             particle_properties[input::specific_heat];
+          ph_out_particle_properties[output::heat_source_term] =
+            particle_properties[input::heat_source_term];
         }
 
       ph_out_properties.emplace_back(ph_out_particle_properties);

@@ -56,6 +56,8 @@ namespace DEM
         properties[PropertiesIndex::T] = std::make_pair("temperature", 1);
         properties[PropertiesIndex::specific_heat] =
           std::make_pair("specific_heat", 1);
+        properties[PropertiesIndex::heat_source_term] =
+          std::make_pair("heat_source_term", 1);
       }
     return properties;
   }
