@@ -79,8 +79,8 @@ CFD source term with ``Function constants``:
 .. code-block:: text
 
     subsection fluid dynamics
-      set Function constants = A=2.0
-      set Function expression = A*y; -A*x; 0
+      set Function constants = A=2.0, B=1.0
+      set Function expression = A*y; -B*x; 0
     end
 
 CFD source term varying in time:
@@ -106,13 +106,3 @@ Heat transfer source term with ``if()`` condition:
     * ``false``, the function expression takes the third parameter as value.
 
   In this example, the heat source term will vary within the calculation domain.
-
-CFD source term with ``Function constants``:
-
-.. code-block:: text
-
-    subsection fluid dynamics
-      set Function constants = A=2.0, B=1.0
-      set Function expression = A*y; -B*x; 0
-    end
-
