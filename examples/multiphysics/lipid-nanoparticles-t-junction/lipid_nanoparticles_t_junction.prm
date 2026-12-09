@@ -8,11 +8,10 @@
 # buffer enters from the left, the lipids dissolved in ethanol from the right,
 # and the mixture leaves through the middle (side) branch. The kinetic
 # parameters are the best fit of the 0D calibration on the empty-LNP particle
-# size distribution at 24 h, with the nucleation and growth sped up 10^4 times
-# so that the lipids precipitate within the mixer. The diffusion of the free
-# lipids to the particles limits their growth. The flow rate is that of the
-# experiments, 10 mL/min (Re = 394 in the outlet branch). See
-# parameter_selection.md for the choice of every value.
+# size distribution at 24 h. The diffusion of the free lipids to the particles
+# limits their growth. The flow rate is that of the experiments, 10 mL/min
+# (Re = 394 in the outlet branch). See parameter_selection.md for the choice of
+# every value.
 #
 # Units: lengths in mm and time in s. The QMOM scalars, moments and process
 # parameters stay in SI units, per m^3 of mixture, with the particle sizes in m:
@@ -29,10 +28,10 @@ set dimension = 2
 # Simulation Control
 #---------------------------------------------------
 
-# The time step resolves the precipitation: in the 0D model with these
-# parameters, the lipids are depleted within about 50 time steps. The flow
-# crosses at most one cell per time step (CFL number of about 2 with the cell
-# size divided by the velocity degree, as computed by Lethe).
+# The fastest fluid crosses about 1.3 cells per time step (CFL number of about
+# 2.4 with the cell size divided by the velocity degree, as computed by Lethe).
+# The precipitation is much slower: in the 0D model with these parameters, the
+# lipids are depleted between 0.5 and 1.4 s.
 
 subsection simulation control
   set method           = bdf1
@@ -137,23 +136,16 @@ subsection QMOM
     # 25 mol/m^3 in the aqueous buffer, diluted by the ethanol
     set ion concentration mixture = 18.75
 
-    # Best fit of the 0D calibration (case 1865 of the empty-LNP 24 h sweep),
-    # with the nucleation and growth factors multiplied by 10^4. In the 0D
-    # model, the lipids are then depleted within 0.13 ms instead of 1.3 s, and
-    # the distribution at 24 h doesn't change: the calibration fixes the ratio
-    # of these factors, not their magnitude. The factor 10^4 is a choice for
-    # this demonstration, not a calibrated value.
-    set nucleation factor = 2.719804400953789e+25
+    # Best fit of the 0D calibration (case 1865 of the empty-LNP 24 h sweep)
+    set nucleation factor = 2.719804400953789e+21
     set surface tension   = 3.9500203129986004e-3
-    set growth factor     = 1.524278907238499e+4
+    set growth factor     = 1.524278907238499
     set peg factor        = 2.1989544317115566e-10
 
-    # With the sped-up growth, the free lipids cannot diffuse to the particles
-    # larger than sqrt(4 D / (k_g rho_l)) = 7 nm as fast as the surface
-    # integration consumes them. Without this limitation, the few particles
-    # that stay in the recirculation above the organic inlet grow
-    # exponentially without bound. Diffusivity of the free lipids in m^2/s,
-    # the same as their scalar diffusivity.
+    # The free lipids cannot diffuse to the particles larger than
+    # sqrt(4 D / (k_g rho_l)) = 0.71 um as fast as the surface integration
+    # consumes them. Diffusivity of the free lipids in m^2/s, the same as their
+    # scalar diffusivity.
     set growth limitation = surface_integration_and_diffusion
     set lipid diffusivity = 2.06e-10
   end

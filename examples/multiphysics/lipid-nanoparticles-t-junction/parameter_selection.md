@@ -5,10 +5,9 @@ nanoparticles (LNP) in a 2D T-mixer. The aqueous buffer enters from the left
 (boundary 0), the lipids dissolved in ethanol from the right (boundary 1), and
 the mixture leaves through the middle (side) branch (boundary 2). The kinetic
 parameters come from the calibration of the 0D model of DG-QMOM
-(`QMOM_pharma_arena_0D/post-processing/empty_24h_sweep`), with the nucleation
-and growth sped up 10⁴ times (section 1). The flow rate is that of the
-experiments, 10 mL/min. The other values are those of the 0D model, or are
-derived from them.
+(`QMOM_pharma_arena_0D/post-processing/empty_24h_sweep`). The flow rate is
+that of the experiments, 10 mL/min. The other values are those of the 0D
+model, or are derived from them.
 
 **Units.** Lengths are in mm and times in s: the mesh, the velocities (mm/s),
 the kinematic viscosity and the diffusivities (mm²/s). The QMOM scalars,
@@ -28,7 +27,7 @@ python3 compute_parameters.py <DG-QMOM>/QMOM_pharma_arena_0D/post-processing/emp
 
 `mesh_annotated.png` shows the mesh, the dimensions and the residence times.
 
-## 1. Kinetic parameters: best fit of the 0D calibration, sped up 10⁴ times
+## 1. Kinetic parameters: best fit of the 0D calibration
 
 The 0D model (`qmom_pharma_arena`) is a perfectly mixed batch:
 - the lipids (11.73 kg/m³ in ethanol) are diluted at the flow rate ratio
@@ -44,14 +43,14 @@ measurements of the empty LNPs at 24 h:
   the simulated intensity-weighted size distributions, below 1 µm. The
   simulated distribution is the log-normal rebuilt from M5, M6 and M7.
 
-The minimum-loss case is `case_1865`, whose loss is 66.0:
+The parameter file uses the minimum-loss case, `case_1865`, whose loss is 66.0:
 
-| Parameter (`lipid nanoparticle production`) | Sampled range | Best fit | Parameter file (× 10⁴) |
-|---|---|---|---|
-| `nucleation factor` (1/m³/s) | 1e19 – 1e23 | 2.7198e21 | 2.7198e25 |
-| `growth factor` (m³/kg/s) | 0.1 – 30 | 1.5243 | 1.5243e4 |
-| `peg factor` (-) | 1e-12 – 1e-7 | 2.1990e-10 | 2.1990e-10 |
-| `surface tension` (N/m) | 3e-3 – 6e-3 | 3.9500e-3 | 3.9500e-3 |
+| Parameter (`lipid nanoparticle production`) | Sampled range | Selected |
+|---|---|---|
+| `nucleation factor` (1/m³/s) | 1e19 – 1e23 | 2.7198e21 |
+| `growth factor` (m³/kg/s) | 0.1 – 30 | 1.5243 |
+| `peg factor` (-) | 1e-12 – 1e-7 | 2.1990e-10 |
+| `surface tension` (N/m) | 3e-3 – 6e-3 | 3.9500e-3 |
 
 The 24 h distribution doesn't pin down every parameter. The 10 best cases
 share:
@@ -61,33 +60,16 @@ share:
 However, their nucleation factor spans 4e20 to 4e22, and their PEG factor
 1e-11 to 1e-8.
 
-**Speed-up.** At 10 mL/min, the fluid takes 0.32 ms from the junction to the
-outlet (section 3), while the best fit depletes the lipids between 0.5 and
-1.4 s. The parameter file therefore multiplies the nucleation and growth
-factors by 10⁴. The 0D model then depletes the lipids between 0.05 and
-0.14 ms.
-- **Why it was considered acceptable:** in the 0D model with the growth
-  limited by the surface integration only, multiplying both factors by any
-  value from 1e-2 to 1e4, with the PEG factor fixed, gives the same 24 h
-  distribution (z-average 73.05 nm, PDI 0.310). The calibration fixes the
-  ratio of the factors, not their magnitude.
-- **Other values tried:** with 10³, the lipids don't precipitate within the
-  mixer. With 10⁵, they are depleted in about 4 time steps of 1e-6 s, and the
-  phase-space step, which uses the scalars at the start of the step, drives
-  them negative.
-- **Not valid with the diffusion-limited growth (open issue).** The example
-  limits the growth by the diffusion of the free lipids (section 2), whose
-  diffusivity isn't sped up. The diffusion limits the growth of the particles
-  larger than ξ_c = sqrt(4 D / (k_g ρ_l)), which is 0.71 µm with the
-  calibrated growth factor and 7.1 nm with the sped-up one. Above 7 nm, the
-  growth is therefore much slower than 10⁴ times the calibrated one, while
-  the nucleation is still sped up 10⁴ times. The invariance above wasn't
-  checked with this growth law and is not expected to hold. A speed-up that
-  keeps ξ_c close to the measured sizes, about 70 nm or more, is at most 100
-  (ξ_c scales as 1/sqrt(speed-up)), but the lipids would then be depleted in
-  5 to 14 ms, much longer than the residence time in the mixer.
+**Time scales.** The best fit depletes the lipids between 0.5 and 1.4 s,
+while the fluid takes 0.32 ms from the junction to the outlet (section 3).
+Most of the precipitation is therefore expected downstream of the simulated
+mixer.
 
-The factor 10⁴ is a choice for this demonstration, not a calibrated value.
+An earlier version of this example multiplied the nucleation and growth
+factors by 10⁴, so that the lipids precipitated within the mixer. This
+speed-up was removed: the diffusivity of the free lipids, which limits the
+growth (section 2), wasn't sped up, so the speed-up changed the size
+distribution.
 
 ## 2. Other process parameters: those of the 0D model
 
@@ -117,18 +99,13 @@ diffusion of the free lipids to the particles in series:
 G = max(k_g ξ C_inf (S − S*) / (1 + k_g ρ_l ξ² / (4 D)), 0), with
 `lipid diffusivity` D = 2.06e-10 m²/s, the Stokes-Einstein estimate of
 section 3.
-- **Why:** with the sped-up surface-integration growth, which is proportional
-  to the size, the few particles that stay long in the supersaturated fluid
-  of the recirculations grow exponentially without bound, to sizes of 0.1 mm
-  to 4 m. M4 to M7 then fluctuate by orders of magnitude, as the adaptive node
-  count drops the node of the largest particles. With the diffusion, their
-  size grows as the square root of time above ξ_c.
-- **Effect:** in a former geometry of the example (organic inlet centered on
-  the axis of the aqueous inlet, outlet 0.6 mm long), after 1 ms, the fraction
-  of the lipids in particles at the outlet dropped from about 70 % to about
-  19 %, and d30 from 24 to 10 nm. The outlet d65 became steady (31 nm,
-  changes of at most 0.3 % between outputs), and no particle in the domain
-  exceeded 1 µm.
+- **Effect:** the diffusion limits the growth of the particles larger than
+  ξ_c = sqrt(4 D / (k_g ρ_l)) = 0.71 µm. Their size then grows as the square
+  root of time instead of exponentially.
+- **History:** this limitation was added for the sped-up version of the
+  example (section 1), in which ξ_c was 7.1 nm. Without it, the few particles
+  that stayed long in the supersaturated fluid of the recirculations grew
+  exponentially without bound, to sizes of 0.1 mm to 4 m.
 
 ## 3. Operating conditions and inlets
 
@@ -143,8 +120,7 @@ fraction, its value divided by 789 kg/m³.
 | Supersaturation | 0 | 0.61 | 424.4 |
 
 - The fully mixed state is the initial state of the 0D model: S = 424.4,
-  critical size 0.386 nm, nucleation rate 2.34e21 1/m³/s (2.34e25 1/m³/s
-  with the speed-up).
+  critical size 0.386 nm, nucleation rate 2.34e21 1/m³/s.
 - The organic inlet is undersaturated, so the particles only nucleate where the
   streams mix.
 
@@ -157,8 +133,7 @@ fraction, its value divided by 789 kg/m³.
   0.2 × 0.15 mm (`L_mix = 0.15`);
 - an organic inlet flush with the end wall of the mixing zone, opposite the
   outlet (`flush`). Centered on the axis of the aqueous inlet, it left a dead
-  corner between it and the end wall, where the fluid recirculated and the
-  particles accumulated.
+  corner between it and the end wall, where the fluid recirculated.
 
 The outlet branch is 1.2 mm long so that it contains the separation bubble
 that forms behind the corner of the aqueous inlet, about 0.8 mm long. With a
@@ -225,10 +200,9 @@ diffusion.
   configuration.
 - **Scalars beyond their bounds.** Even with Q2-Q1, the warning "QMOM scalars …
   outside their physical bounds" is printed at every time step:
-  - it concerns 0.8 to 3.3 % of the cells (246 cells at 5 ms);
-  - the ethanol reaches 887 kg/m³ and the free lipids 13.16 kg/m³ (12 %
-    above their inlet values), in the cell at the re-entrant corner of the
-    organic inlet;
+  - at 5 ms, the ethanol exceeds its inlet value in 246 cells (3.3 %);
+  - it reaches 887 kg/m³, 12 % above its inlet value, in the cell at the
+    re-entrant corner of the organic inlet;
   - at the re-entrant corners, the discrete velocity has a net inflow into
     some cells, where the conservative upwind transport accumulates the
     scalars and the moments;
@@ -249,16 +223,14 @@ diffusion.
   branch, 0.05 mm. `initial refinement = 3` divides them into 0.00625 mm
   cells: 32 across the outlet, 8 across the organic inlet, 7424 cells in all
   (68219 velocity and pressure degrees of freedom).
-- **Time step 1e-6 s.** The sped-up 0D model depletes the lipids within 50
-  to 140 time steps. The CFL number printed by Lethe is 2.4 (3.3 during the
-  first time steps). The implicit upwind step doesn't need a CFL number below
-  1 to stay positive.
+- **Time step 1e-6 s.** The flow sets it: the CFL number printed by Lethe is
+  2.4 (3.3 during the first time steps). The implicit upwind step doesn't
+  need a CFL number below 1 to stay positive.
   - The phase-space step uses the scalars at the start of the step. This is
     accurate as long as the time step is much shorter than the depletion of
-    the lipids.
+    the lipids, 0.5 to 1.4 s (section 1).
 - **End time 5 ms,** 15 times the mean residence time from the junction to
-  the outlet. The outlet averages are nearly steady after about 2.5 ms, but
-  still drift slowly at 5 ms (section 5).
+  the outlet. The flow is steady at 4 ms (section 5).
 - **Outputs every 13 time steps.** An odd period reveals oscillations with a
   period of 2 or 4 time steps.
 - **Checkpoints** every 0.5 ms of simulated time (`restart` subsection). To
@@ -270,7 +242,7 @@ diffusion.
 - **Fluid tolerances.** The momentum residuals scale as length³/time², i.e.
   mm³/s² here. The non-linear `tolerance` is 1e-4.
 - **QMOM `minimum residual = 1e-100`.** Moment M_k scales as M_0 (1e-9 m)^k,
-  e.g. M_7 ≈ 1e-42 for M_0 ≈ 1e21 1/m³. The minimum residual must stay far
+  e.g. M_7 ≈ 1e-45 for M_0 ≈ 1e18 1/m³. The minimum residual must stay far
   below it.
 - **`calculate qmom statistics = true`.** The minimum, maximum, average and
   standard deviation of the QMOM fields are computed at every time step and
@@ -278,27 +250,11 @@ diffusion.
 
 ## 5. Results
 
-The simulation takes 61 min on 10 MPI ranks for 5000 time steps:
-- the phase-space evolution takes 42 % of the time;
-- the linear solves of the fluid take 31 %, and the setup of their ILU
-  preconditioner 13 %.
-
-Averages over the outlet opening, weighted by the flow rate:
-
-| t (ms) | Ethanol (kg/m³) | M0 (1/m³) | Lipids in particles | d30 (nm) | d43 (nm) | z-average d65 (nm) | PDI |
-|---|---|---|---|---|---|---|---|
-| 0.3 | 65 | 3.8e21 | 54 % | 6.2 | 15.1 | 20.9 | 0.17 |
-| 0.5 | 193 | 3.0e21 | 79 % | 11.0 | 23.8 | 29.0 | 0.10 |
-| 1.0 | 197.3 | 2.8e21 | 65 % | 10.7 | 26.2 | 32.6 | 0.11 |
-| 2.0 | 197.5 | 2.5e21 | 56 % | 10.5 | 26.0 | 32.9 | 0.12 |
-| 3.0 | 198.2 | 2.5e21 | 55 % | 10.5 | 25.7 | 31.8 | 0.11 |
-| 4.0 | 198.3 | 2.4e21 | 55 % | 10.6 | 25.6 | 31.7 | 0.10 |
-| 5.0 | 198.8 | 2.4e21 | 54 % | 10.7 | 25.8 | 32.4 | 0.12 |
-
-The lipids in particles are ρ_l k_v M3, as a fraction of all the lipids,
-d_pq = (M_p / M_q)^(1/(p-q)), and PDI = M4 M6 / M5² − 1, the cumulant PDI of
-DLS for a scattered intensity proportional to d⁶. The table is the closest
-output (every 13 µs) to each time.
+**The particle results are not available yet with the calibrated kinetics.**
+The results below come from an earlier run with the nucleation and growth
+sped up 10⁴ times (section 1). The flow and the ethanol don't depend on the
+kinetics: the fluid has constant properties, and the phase-space step only
+changes the free lipids and the moments.
 
 - **Flow.** It is steady: between 4 and 5 ms, the velocity changes by at most
   1.6e-6 of its maximum, 8.4 m/s.
@@ -306,29 +262,14 @@ output (every 13 µs) to each time.
     bubble runs along the aqueous-side wall of the outlet branch to
     y = 0.88 mm, 0.4 mm before the outlet.
   - No fluid enters through the outlet.
-- **Particles reach the outlet.** The first particles leave between 0.1 and
-  0.2 ms, and the flow-weighted ethanol reaches its fully mixed value at
-  about 0.5 ms. The fraction of the lipids in particles peaks at 79 % at
-  0.5 ms, then settles at 54 to 55 % from 2.5 ms.
-- **Streams not mixed at the outlet.** Across the outlet, the ethanol goes
-  from 0 on the aqueous side to 740 kg/m³ on the organic side, instead of the
-  uniform 197.25 kg/m³ of the 0D model. The flow-weighted ethanol and total
-  lipids are within 0.8 % of their fully mixed values, 197.25 and
-  2.9325 kg/m³.
-- **Small and narrow particles.** d30 is 10.5 nm and the z-average 32 nm,
-  with a PDI of 0.10 to 0.12. The growth of the particles above ξ_c = 7 nm is
-  limited by diffusion (section 1).
-- **Not fully steady at 5 ms.**
-  - M0 at the outlet decreases by about 3 % per ms between 2 and 5 ms.
-  - From 4 ms, d65 rises from 31.7 to 32.4 nm and the PDI from 0.10 to 0.12.
-    A patch of larger particles moves slowly along the organic-side wall of
-    the outlet branch: the largest d65 in the domain at 5 ms, 78 nm, is next
-    to this wall at y = 1.14 mm. The fluid next to this wall takes about
-    10 ms to cross the outlet branch, so a longer simulation is needed to see
-    where the outlet settles.
+- **Streams not mixed at the outlet.** The flow-weighted ethanol at the
+  outlet reaches its fully mixed value at about 0.5 ms, and stays within
+  0.8 % of 197.25 kg/m³. Across the outlet, however, it goes from 0 on the
+  aqueous side to 740 kg/m³ on the organic side, instead of the uniform
+  197.25 kg/m³ of the 0D model.
 - **Not comparable to the DLS measurements** (z-average 77 to 88 nm and PDI
-  0.19 to 0.26, 24 h after mixing). The outlet is 0.3 ms after mixing, and
-  45 % of the lipids are still free there.
+  0.19 to 0.26, 24 h after mixing). The outlet is 0.3 ms after mixing, while
+  the 0D model depletes the lipids over 0.5 to 1.4 s.
 - **Mesh dependence.** Not assessed. Since the mixing of the streams comes
   from numerical diffusion (section 3), the supersaturation where the
   particles nucleate likely depends on the mesh.
