@@ -178,3 +178,26 @@ Write the equations and math symbols of the Doxygen documentation in LaTeX: ``\f
    * \f]
    * with \f$\mu\f$ and \f$s^2\f$ the mean and variance of \f$\ln \xi\f$.
    */
+
+Notation for Containers in Comments
+-----------------------------------
+
+A comment that describes the content of a container, such as those above the type aliases of ``include/dem/data_containers.h``, uses a compact notation in which each pair of brackets is one level of nesting:
+
+* ``[a]``: a list of ``a``, usually a ``std::vector``.
+* ``(a, b)``: a ``std::pair``, a ``std::tuple`` or a structure that groups ``a`` and ``b``.
+* ``<key, value>``: a map (``std::map``, ``std::unordered_map``, ``ankerl::unordered_dense::map``, ...) that associates a ``value`` with each ``key``.
+
+.. code-block:: cpp
+
+  // <particle id, [particle id]>
+  using particle_particle_candidates =
+    ankerl::unordered_dense::map<types::particle_index,
+                                 std::vector<types::particle_index>>;
+
+  // [[(background cell iterator, solid surface cell iterator)]]
+  using solid_surfaces_mesh_information = std::vector<std::vector<
+    std::pair<typename Triangulation<dim>::active_cell_iterator,
+              typename Triangulation<dim - 1, dim>::active_cell_iterator>>>;
+
+The first container associates a vector of particle ids with each particle id. The second is a vector of vectors of (background cell, solid surface cell) pairs. The notation gives the structure of a container, not the meaning of its indices: when it is not obvious, state it in words, for example "one vector of pairs per solid surface". The notation can also be used in a sentence, as in "@return One (triangle, [background cell]) pair per triangle".

@@ -151,6 +151,12 @@ The warnings build is Debug with `-Wall -Wextra -Wpedantic -pedantic-errors
    */
   ```
 
+- Describe the content of a container in a comment with the notation of the
+  coding standards: `[a]` a list of `a` (usually a `std::vector`), `(a, b)` a
+  pair, tuple or struct, `<key, value>` a map, nested as the types are:
+  `// [[(background cell iterator, solid surface cell iterator)]]`. State in
+  words what an index stands for when it is not obvious.
+
 - clang-format regroups and sorts includes (`IncludeBlocks: Regroup`): Lethe
   modules first, then deal.II, Boost, other third-party, and the standard
   library. Add an include anywhere in the block and run
