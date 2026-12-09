@@ -48,10 +48,17 @@ public:
     // The fluid must be lossless, since the energy equation of the fluid is not
     // solved and all the dissipated power is given to the particles. The
     // solution of the time-harmonic Maxwell solver must not be dimensionless,
-    // for the heat source to be a power.
+    // for the heat source to be a power. The void fraction must be calculated
+    // with the QCM, since the heat source uses the volumetric contributions of
+    // the particles that it calculates.
     if (cfd_parameters.multiphysics.electromagnetics &&
         dem_parameters.model_parameters.solver_type == DEM::SolverType::dem_mp)
       {
+        AssertThrow(
+          void_fraction->mode == Parameters::VoidFractionMode::qcm,
+          ExcMessage(
+            "The electromagnetic heat source of the particles requires the quadrature-centered method for the void fraction. Set the mode to qcm in the void fraction subsection."));
+
         AssertThrow(
           cfd_parameters.multiphysics.time_harmonic_maxwell_parameters
               .electromagnetic_scaling_type !=
