@@ -1773,7 +1773,9 @@ ParticleProjector<dim, PropertiesIndex>::
       // at the temperature of each particle. The material interaction is the
       // fluid-dispersed phase interaction of the single fluid and the single
       // dispersed phase, as in the time-harmonic Maxwell solver, so its phase 2
-      // is the material of the particles.
+      // is the material of the particles. As in the effective medium model, the
+      // imaginary part of the relative permittivity includes the conductivity
+      // (eps'' + sigma_r).
       const unsigned int material_interaction_id =
         physical_properties_manager.get_material_interaction_id(
           material_interactions_type::fluid_dispersed_phase, 0, 0);
@@ -1939,16 +1941,16 @@ ParticleProjector<dim, PropertiesIndex>::
 
                       particle_temperature_value =
                         particle_properties[PropertiesIndex::T];
-                      const double particle_electric_loss =
+                      const double particle_permittivity_imag =
                         permittivity_model->phase_2_value(particle_field_values)
                           .imag();
-                      const double particle_magnetic_loss =
+                      const double particle_permeability_imag =
                         permeability_model->phase_2_value(particle_field_values)
                           .imag();
 
                       total_weight +=
-                        (particle_electric_loss * electric_energy_density +
-                         particle_magnetic_loss * magnetic_energy_density) *
+                        (particle_permittivity_imag * electric_energy_density +
+                         particle_permeability_imag * magnetic_energy_density) *
                         particle_volume_ratio;
                     }
                 }
@@ -1978,6 +1980,117 @@ ParticleProjector<dim, PropertiesIndex>::
       // process must reach them, even without particles.
       electric_power_per_weight.update_ghost_values();
       magnetic_power_per_weight.update_ghost_values();
+
+      // Second pass: each locally owned particle i receives its share of the
+      // dissipated power,
+      // Q_i = Im eps_i sum_q V_iq R^E_q + Im mu_i sum_q V_iq R^H_q,
+      // where the sums run over the quadrature points of the cells around the
+      // cell of the particle. These are the quadrature points whose D_q
+      // includes the particle, since a cell is around another one if and only
+      // if the latter is around the former. The filter length, the volume
+      // share V_iq and the imaginary parts of the permittivity and permeability
+      // of the particle are calculated exactly as in the first pass, so that
+      // the powers given to the particles sum to the power dissipated at the
+      // quadrature points covered by particles. Ghost particles are not
+      // written, since each process integrates the temperature of its own
+      // particles.
+      double power_given_to_particles = 0.;
+
+      FEValues<dim> fe_values_quadrature_points(*mapping,
+                                                *fe,
+                                                *quadrature,
+                                                update_quadrature_points);
+
+      for (const auto &cell : dof_handler->active_cell_iterators())
+        {
+          if (!cell->is_locally_owned() ||
+              particle_handler->n_particles_in_cell(cell) == 0)
+            continue;
+
+          // Active neighbors include the current cell as well
+          const auto active_neighbors =
+            LetheGridTools::find_cells_around_cell<dim>(vertices_to_cell, cell);
+
+          // Locations of the quadrature points of the neighboring cells
+          std::vector<std::vector<Point<dim>>> neighbor_quadrature_points(
+            active_neighbors.size());
+          for (unsigned int m = 0; m < active_neighbors.size(); ++m)
+            {
+              fe_values_quadrature_points.reinit(active_neighbors[m]);
+              neighbor_quadrature_points[m] =
+                fe_values_quadrature_points.get_quadrature_points();
+            }
+
+          const auto pic = particle_handler->particles_in_cell(cell);
+          for (auto &particle : pic)
+            {
+              auto         particle_properties = particle.get_properties();
+              const double r_particle =
+                particle_properties[PropertiesIndex::dp] * 0.5;
+
+              particle_temperature_value =
+                particle_properties[PropertiesIndex::T];
+              const double particle_permittivity_imag =
+                permittivity_model->phase_2_value(particle_field_values).imag();
+              const double particle_permeability_imag =
+                permeability_model->phase_2_value(particle_field_values).imag();
+
+              // sum_q V_iq R^E_q and sum_q V_iq R^H_q, the electric and
+              // magnetic powers given to the particle per unit imaginary part
+              // of its relative permittivity and permeability
+              double electric_power_per_permittivity_imag = 0.;
+              double magnetic_power_per_permeability_imag = 0.;
+              for (unsigned int m = 0; m < active_neighbors.size(); ++m)
+                {
+                  // As in the first pass, the filter length is set by the
+                  // cell of the quadrature point
+                  if (calculate_filter_length_from_cell)
+                    filter_length = calculate_filter_length_from_cell_measure(
+                      active_neighbors[m]->measure());
+
+                  const types::global_dof_index first_point_index =
+                    active_neighbors[m]->global_active_cell_index() *
+                    n_q_points;
+
+                  for (unsigned int q = 0; q < n_q_points; ++q)
+                    {
+                      const double filter_value = evaluate_filter<filter_type>(
+                        r_particle,
+                        filter_length,
+                        particle.get_location().distance(
+                          neighbor_quadrature_points[m][q]));
+                      if (filter_value == 0.)
+                        continue;
+
+                      // V_iq, with the same expression as in the first pass
+                      const double particle_volume_ratio =
+                        (M_PI * Utilities::fixed_power<dim>(r_particle * 2.0) /
+                         (2 * dim)) /
+                        particle_properties
+                          [PropertiesIndex::volumetric_contribution] *
+                        filter_value;
+
+                      electric_power_per_permittivity_imag +=
+                        particle_volume_ratio *
+                        electric_power_per_weight(first_point_index + q);
+                      magnetic_power_per_permeability_imag +=
+                        particle_volume_ratio *
+                        magnetic_power_per_weight(first_point_index + q);
+                    }
+                }
+
+              // Q_i, written for every locally owned particle, so that no
+              // value of the previous time step remains
+              const double particle_heat_source =
+                particle_permittivity_imag *
+                  electric_power_per_permittivity_imag +
+                particle_permeability_imag *
+                  magnetic_power_per_permeability_imag;
+              particle_properties[PropertiesIndex::heat_source_term] =
+                particle_heat_source;
+              power_given_to_particles += particle_heat_source;
+            }
+        }
 
       const MPI_Comm mpi_communicator = triangulation->get_mpi_communicator();
       dissipated_power =
