@@ -1229,8 +1229,8 @@ QMOM<dim>::assemble_system_rhs()
                    ++i_scalar)
                 {
                   // Nitsche terms of the Dirichlet values of the scalars:
-                  // D_{\psi_c} * (penalty_factor * \phi_i - \nabla \phi_i . n)
-                  // * \zeta_{c,D}
+                  // \mathcal{D}_{\psi_c} * (penalty_factor * \phi_i
+                  // - \nabla \phi_i . n) * \zeta_{c,D}
                   copy_data.local_rhs[i_scalar](i) +=
                     scalar_diffusivities[i_scalar] *
                     dirichlet_values[i_scalar] * nitsche_factor;

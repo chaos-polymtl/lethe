@@ -54,11 +54,11 @@ Transport in Physical Space
 
 The scalars and the moments are transported by the velocity :math:`\mathbf{u}` of the fluid at the end of the time step, which is solved before the QMOM physics.
 
-Each scalar :math:`\psi_i`, :math:`0 \le i < n_s`, is advected and diffused, with a diffusivity :math:`D_i` and a source term :math:`S_{\psi_i}`:
+Each scalar :math:`\psi_i`, :math:`0 \le i < n_s`, is advected and diffused, with a diffusivity :math:`\mathcal{D}_i` and a source term :math:`S_{\psi_i}`:
 
 .. math::
 
-  \frac{\partial \psi_i}{\partial t} + \nabla \cdot (\mathbf{u} \psi_i) - \nabla \cdot (D_i \nabla \psi_i) = S_{\psi_i}
+  \frac{\partial \psi_i}{\partial t} + \nabla \cdot (\mathbf{u} \psi_i) - \nabla \cdot (\mathcal{D}_i \nabla \psi_i) = S_{\psi_i}
 
 The diffusivity of each scalar is constant and given by the ``scalar diffusivities`` of the QMOM subsection (see :doc:`../../../parameters/cfd/qmom`). It is zero by default, in which case the scalar is only advected.
 

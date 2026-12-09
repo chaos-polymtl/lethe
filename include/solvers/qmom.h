@@ -136,7 +136,7 @@ DeclExceptionMsg(
  *
  * In the assembly comments, \f$\zeta_c\f$ is the field of component c (see the
  * layout above), \f$\zeta_{c,D}\f$ its Dirichlet value, \f$S_{\zeta_c}\f$ its
- * source term and \f$D_{\psi_c}\f$ the diffusivity of scalar c.
+ * source term and \f$\mathcal{D}_{\psi_c}\f$ the diffusivity of scalar c.
  *
  * @tparam dim Number of spatial dimensions.
  */
