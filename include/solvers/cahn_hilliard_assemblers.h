@@ -182,7 +182,7 @@ public:
 
 
 /**
- * @brief Class that assembles the transient time arising from BDF time
+ * @brief Class that assembles the transient term arising from BDF time
  * integration for the Cahn-Hilliard equations.
  *
  * For example, if a BDF1 scheme is chosen, the following is assembled

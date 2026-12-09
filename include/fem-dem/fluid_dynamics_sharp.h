@@ -406,7 +406,7 @@ private:
   generate_cut_cells_map();
 
   /**
-   * @brief Create two maps, cut_cells_map and cells_inside map, to access the cells cut by particles and the cells inside the particles, respectively.
+   * @brief Create two maps, cut_cells_map and cells_inside_map, to access the cells cut by particles and the cells inside the particles, respectively.
    *
    * This function is only applicable if all particles are spheres. The map keys
    * are the particle's IDs. The algorithm was optimized to reduce the cost of
@@ -462,8 +462,8 @@ private:
     unsigned int                                          p);
 
   /**
-   * @brief Return a bool to define if a cell is contains inside an IB particle and the
-   * local DOFs of the cell for later us.
+   * @brief Return a bool to define if a cell is contained inside an IB particle and the
+   * local DOFs of the cell for later use.
    *
    * If the cell is cut, the function will return the id of the particle, else
    * it returns 0.

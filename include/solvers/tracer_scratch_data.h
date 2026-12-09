@@ -45,8 +45,8 @@ public:
    * @brief Creates the fe_values that will be used
    * to fill the member variables of the scratch.
    *
-   * It also allocated the necessary memory for all member variables. However,
-   * it does not do any evalution, since this needs to be done at the cell
+   * It also allocates the necessary memory for all member variables. However,
+   * it does not do any evaluation, since this needs to be done at the cell
    * level.
    *
    * @param fe The FESystem used to solve the Navier-Stokes equations

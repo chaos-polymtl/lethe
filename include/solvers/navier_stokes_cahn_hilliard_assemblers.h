@@ -65,7 +65,7 @@ public:
 
 
 /**
- * @brief Class that assembles the transient time arising from BDF time
+ * @brief Class that assembles the transient term arising from BDF time
  * integration for the Navier-Stokes equation with
  * free surface using Cahn-Hilliard modeling.
  *

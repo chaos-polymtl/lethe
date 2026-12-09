@@ -77,7 +77,7 @@ public:
 
 
 /**
- * @brief Class that assembles the transient time arising from BDF time
+ * @brief Class that assembles the transient term arising from BDF time
  * integration for the heat transfer solver.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions

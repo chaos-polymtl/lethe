@@ -58,7 +58,7 @@ public:
 
 
 /**
- * @brief Assemble the transient time arising from BDF time
+ * @brief Assemble the transient term arising from BDF time
  * integration for the isothermal compressible Navier Stokes equations.
  *
  * For example, if a BDF1 scheme is chosen, the following is assembled

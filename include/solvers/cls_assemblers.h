@@ -103,7 +103,7 @@ public:
 
 
 /**
- * @brief Assembles the transient time arising from BDF time
+ * @brief Assembles the transient term arising from BDF time
  * integration for the CLS equation.
  *
  * For example, if a BDF1 scheme is chosen, the following is assembled

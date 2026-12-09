@@ -63,7 +63,7 @@ public:
 
 
 /**
- * @brief Assembles the transient time arising from BDF time
+ * @brief Assembles the transient term arising from BDF time
  * integration for the Navier-Stokes equation with
  * free surface using CLS modeling.
  *

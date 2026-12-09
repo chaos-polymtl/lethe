@@ -13,7 +13,7 @@
 
 /**
  * @brief A pure virtual class that serves as an interface for all
- * of the assemblers for the Tracer equation
+ * of the assemblers for the tracer equation
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -82,7 +82,7 @@ public:
 
 
 /**
- * @brief Assemble the core (cells) of the Tracer equation for DG
+ * @brief Assemble the core (cells) of the tracer equation for DG
  * elements.
  *
  * This class assembles the weak form of:
@@ -123,8 +123,8 @@ public:
 
 
 /**
- * @brief Assemble the transient time arising from BDF time
- * integration for the Tracer equations.
+ * @brief Assemble the transient term arising from BDF time
+ * integration for the tracer equations.
  *
  * For example, if a BDF1 scheme is chosen, the following is assembled
  * \f$\frac{\mathbf{T}^{t+\Delta t}-\mathbf{T}^{t}}{\Delta t}\f$
@@ -169,7 +169,7 @@ public:
  * @brief Assembles the symmetric interior penalty (SIPG) method (or
  * Nitsche's method) for internal faces.
  *
- * This assembler is only required when solving the Tracer equation using a
+ * This assembler is only required when solving the tracer equation using a
  * discontinuous Galerkin discretization.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -211,7 +211,7 @@ public:
 /**
  * @brief Assembles Nitsche's method for boundary faces.
  *
- * This assembler is only required when solving the Tracer equation using a
+ * This assembler is only required when solving the tracer equation using a
  * discontinuous Galerkin discretization since the boundary conditions have to
  * be weakly imposed.
  *
@@ -258,7 +258,7 @@ public:
 };
 
 /**
- * @brief Assemble the reaction source term of the Tracer equation.
+ * @brief Assemble the reaction source term of the tracer equation.
  *
  * It assembles the term:
  * \f$ S = - R \= - k C \f$
