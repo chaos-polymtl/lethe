@@ -6,6 +6,8 @@
 #include <core/solutions_output.h>
 #include <core/vector.h>
 
+#include <solvers/time_harmonic_maxwell_scratch_data.h>
+
 #include <fem-dem/particle_projector.h>
 #include <fem-dem/quadrature_points_data_out.h>
 #include <fem-dem/vans_assemblers.h>
@@ -1711,9 +1713,247 @@ ParticleProjector<dim, PropertiesIndex>::
           "The electromagnetic heat source of the particles is not currently "
           "supported with periodic boundary conditions."));
 
-      // TEMPORARY (step 3a): pass 1 (power dissipated at the quadrature points
-      // and its share per unit weight, step 3b) and pass 2 (heat source of the
-      // particles, step 4) are added here.
+      // The power dissipated by the electromagnetic fields around each QCM
+      // quadrature point x_q is shared between the particles whose filter
+      // covers x_q. Particle j receives the fraction w_jq / D_q, where its
+      // weight w_jq = (Im eps_j e_q + Im mu_j h_q) V_jq is the power its
+      // material would dissipate in the fields at x_q (e_q = eps_0 |E|^2,
+      // h_q = mu_0 |H|^2, the electromagnetic energy densities) times its
+      // volume share V_jq, and D_q = sum_j w_jq. Since the material properties
+      // of a particle do not depend on x_q, its share is calculated in a second
+      // pass from the electric and magnetic powers per unit weight R^E_q = E_q
+      // P_q / D_q and R^H_q = H_q P_q / D_q. This first pass calculates R^E_q
+      // and R^H_q on the locally owned cells.
+      const unsigned int n_q_points = quadrature->size();
+
+      // The mapping and the quadrature of the QCM are used for all fields, so
+      // that the points are those at which the volumetric contributions of the
+      // particles were calculated.
+      FEValues<dim> fe_values_electromagnetics(
+        *mapping,
+        electromagnetics_dof_handler.get_fe(),
+        *quadrature,
+        update_values | update_quadrature_points | update_JxW_values);
+      FEValues<dim> fe_values_void_fraction(*mapping,
+                                            *fe,
+                                            *quadrature,
+                                            update_values);
+      FEValues<dim> fe_values_particle_temperature(*mapping,
+                                                   *particle_temperature.fe,
+                                                   *quadrature,
+                                                   update_values);
+
+      // The interior electromagnetic solution stores the real and imaginary
+      // parts of the electric field, then those of the magnetic field.
+      const FEValuesExtractors::Vector electric_field_real(0);
+      const FEValuesExtractors::Vector electric_field_imag(dim);
+      const FEValuesExtractors::Vector magnetic_field_real(2 * dim);
+      const FEValuesExtractors::Vector magnetic_field_imag(3 * dim);
+      std::vector<Tensor<1, dim>>      electric_field_real_values(n_q_points);
+      std::vector<Tensor<1, dim>>      electric_field_imag_values(n_q_points);
+      std::vector<Tensor<1, dim>>      magnetic_field_real_values(n_q_points);
+      std::vector<Tensor<1, dim>>      magnetic_field_imag_values(n_q_points);
+
+      // Fields on which the effective electromagnetic properties depend. As in
+      // the time-harmonic Maxwell solver, the projected particle temperature is
+      // the temperature of both phases of the mixture.
+      std::map<field, std::vector<double>> field_values;
+      std::vector<double>                 &temperature_values =
+        field_values[field::temperature];
+      temperature_values.resize(n_q_points);
+      std::vector<double> &void_fraction_values =
+        field_values[field::void_fraction];
+      void_fraction_values.resize(n_q_points);
+      std::vector<std::complex<double>> effective_electric_permittivities(
+        n_q_points);
+      std::vector<std::complex<double>> effective_magnetic_permeabilities(
+        n_q_points);
+
+      // Electromagnetic properties of the material of the particles, evaluated
+      // at the temperature of each particle. The material interaction is the
+      // fluid-dispersed phase interaction of the single fluid and the single
+      // dispersed phase, as in the time-harmonic Maxwell solver, so its phase 2
+      // is the material of the particles.
+      const unsigned int material_interaction_id =
+        physical_properties_manager.get_material_interaction_id(
+          material_interactions_type::fluid_dispersed_phase, 0, 0);
+      const std::shared_ptr<EffectiveMediumModel> permittivity_model =
+        physical_properties_manager.get_effective_electric_permittivity_imag(
+          material_interaction_id);
+      const std::shared_ptr<EffectiveMediumModel> permeability_model =
+        physical_properties_manager.get_effective_magnetic_permeability_imag(
+          material_interaction_id);
+      std::map<field, double> particle_field_values;
+      double                 &particle_temperature_value =
+        particle_field_values[field::temperature];
+
+      // Electric (R^E_q) and magnetic (R^H_q) powers per unit weight at the
+      // quadrature points, indexed by the active cell index and the quadrature
+      // point. They are zero where no particle covers the quadrature point.
+      std::vector<double> electric_power_per_weight(
+        triangulation->n_active_cells() * n_q_points, 0.);
+      std::vector<double> magnetic_power_per_weight(
+        triangulation->n_active_cells() * n_q_points, 0.);
+
+      // QCM filter characteristic length. As in the calculation of the
+      // volumetric contributions of the particles, it is set by the smoothing
+      // length if it is given, and otherwise by the measure of the cell of the
+      // quadrature point.
+      double filter_length                     = 0.;
+      bool   calculate_filter_length_from_cell = true;
+      if (void_fraction_parameters->qcm_smoothing_length > 1e-16)
+        {
+          filter_length = 0.5 * void_fraction_parameters->qcm_smoothing_length;
+          calculate_filter_length_from_cell = false;
+        }
+
+      // Power dissipated in the locally owned cells, and the part of it
+      // dissipated at quadrature points covered by no particle. The latter
+      // cannot be given to any particle.
+      double dissipated_power                   = 0.;
+      double dissipated_power_without_particles = 0.;
+
+      for (const auto &cell : dof_handler->active_cell_iterators())
+        {
+          if (!cell->is_locally_owned())
+            continue;
+
+          fe_values_electromagnetics.reinit(
+            cell->as_dof_handler_iterator(electromagnetics_dof_handler));
+          fe_values_electromagnetics[electric_field_real].get_function_values(
+            electromagnetics_solution, electric_field_real_values);
+          fe_values_electromagnetics[electric_field_imag].get_function_values(
+            electromagnetics_solution, electric_field_imag_values);
+          fe_values_electromagnetics[magnetic_field_real].get_function_values(
+            electromagnetics_solution, magnetic_field_real_values);
+          fe_values_electromagnetics[magnetic_field_imag].get_function_values(
+            electromagnetics_solution, magnetic_field_imag_values);
+
+          fe_values_void_fraction.reinit(cell);
+          fe_values_void_fraction.get_function_values(
+            *void_fraction_locally_relevant, void_fraction_values);
+
+          fe_values_particle_temperature.reinit(
+            cell->as_dof_handler_iterator(*particle_temperature.dof_handler));
+          fe_values_particle_temperature.get_function_values(
+            *particle_temperature_locally_relevant, temperature_values);
+
+          // Same effective properties as in the time-harmonic Maxwell solver
+          compute_effective_electromagnetic_properties(
+            physical_properties_manager,
+            field_values,
+            cell->material_id(),
+            effective_electric_permittivities,
+            effective_magnetic_permeabilities);
+
+          // Active neighbors include the current cell as well
+          const auto active_neighbors =
+            LetheGridTools::find_cells_around_cell<dim>(vertices_to_cell, cell);
+
+          if (calculate_filter_length_from_cell)
+            filter_length =
+              calculate_filter_length_from_cell_measure(cell->measure());
+
+          for (unsigned int q = 0; q < n_q_points; ++q)
+            {
+              const Point<dim> &quadrature_point =
+                fe_values_electromagnetics.quadrature_point(q);
+
+              // e_q and h_q
+              const double electric_energy_density =
+                vacuum_permittivity *
+                (electric_field_real_values[q].norm_square() +
+                 electric_field_imag_values[q].norm_square());
+              const double magnetic_energy_density =
+                vacuum_permeability *
+                (magnetic_field_real_values[q].norm_square() +
+                 magnetic_field_imag_values[q].norm_square());
+
+              // P_q, the dissipated power at the quadrature point
+              // (point_dissipated_power)
+              const double point_dissipated_power =
+                0.5 * angular_frequency *
+                (effective_electric_permittivities[q].imag() *
+                   electric_energy_density +
+                 effective_magnetic_permeabilities[q].imag() *
+                   magnetic_energy_density) *
+                fe_values_electromagnetics.JxW(q);
+              dissipated_power += point_dissipated_power;
+
+              // D_q, the sum of the weights of the particles, locally owned or
+              // ghost, whose filter covers the quadrature point
+              double total_weight = 0.;
+              for (const auto &neighbor : active_neighbors)
+                {
+                  const auto pic =
+                    particle_handler->particles_in_cell(neighbor);
+                  for (const auto &particle : pic)
+                    {
+                      const auto particle_properties =
+                        particle.get_properties();
+                      const double r_particle =
+                        particle_properties[PropertiesIndex::dp] * 0.5;
+
+                      const double filter_value = evaluate_filter<filter_type>(
+                        r_particle,
+                        filter_length,
+                        particle.get_location().distance(quadrature_point));
+                      if (filter_value == 0.)
+                        continue;
+
+                      // V_jq: the filter value normalized by the volumetric
+                      // contribution of the particle, so that the volume
+                      // shares of a particle sum to its volume (as in the
+                      // calculation of the void fraction)
+                      const double particle_volume_ratio =
+                        (M_PI * Utilities::fixed_power<dim>(r_particle * 2.0) /
+                         (2 * dim)) /
+                        particle_properties
+                          [PropertiesIndex::volumetric_contribution] *
+                        filter_value;
+
+                      particle_temperature_value =
+                        particle_properties[PropertiesIndex::T];
+                      const double particle_electric_loss =
+                        permittivity_model->phase_2_value(particle_field_values)
+                          .imag();
+                      const double particle_magnetic_loss =
+                        permeability_model->phase_2_value(particle_field_values)
+                          .imag();
+
+                      total_weight +=
+                        (particle_electric_loss * electric_energy_density +
+                         particle_magnetic_loss * magnetic_energy_density) *
+                        particle_volume_ratio;
+                    }
+                }
+
+              const unsigned int point_index =
+                cell->active_cell_index() * n_q_points + q;
+              if (total_weight > 0.)
+                {
+                  electric_power_per_weight[point_index] =
+                    electric_energy_density * point_dissipated_power /
+                    total_weight;
+                  magnetic_power_per_weight[point_index] =
+                    magnetic_energy_density * point_dissipated_power /
+                    total_weight;
+                }
+              else
+                dissipated_power_without_particles += point_dissipated_power;
+            }
+        }
+
+      const MPI_Comm mpi_communicator = triangulation->get_mpi_communicator();
+      dissipated_power =
+        Utilities::MPI::sum(dissipated_power, mpi_communicator);
+      dissipated_power_without_particles =
+        Utilities::MPI::sum(dissipated_power_without_particles,
+                            mpi_communicator);
+
+      pcout << "Electromagnetic power dissipated in the mixture: "
+            << dissipated_power << " (at quadrature points without particles: "
+            << dissipated_power_without_particles << ")" << std::endl;
     }
   else
     {
