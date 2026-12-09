@@ -1848,6 +1848,36 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::solve()
 
       this->iterate();
 
+      // Give the power dissipated by the electromagnetic fields to the
+      // particles as a heat source (thermal CFD-DEM simulations only). It is
+      // calculated at every time step, even when the electromagnetic fields
+      // were not solved again, since the particles have moved and heated.
+      if constexpr (DEM::has_thermal_properties<PropertiesIndex>)
+        {
+          if (this->simulation_parameters.multiphysics.electromagnetics)
+            {
+              TimerOutput::Scope t(
+                this->computing_timer,
+                "Calculate particle electromagnetic heat source");
+
+              const Parameters::Dimensionality &dimensionality =
+                this->simulation_parameters.dimensionality;
+
+              this->particle_projector
+                .calculate_particle_electromagnetic_heat_source(
+                  this->multiphysics->get_dof_handler(
+                    PhysicsID::electromagnetics),
+                  this->multiphysics->get_solution(PhysicsID::electromagnetics),
+                  this->simulation_parameters.physical_properties_manager,
+                  dimensionality.electromagnetic_angular_frequency(
+                    this->simulation_parameters.multiphysics
+                      .time_harmonic_maxwell_parameters
+                      .electromagnetic_frequency),
+                  dimensionality.vacuum_permittivity(),
+                  dimensionality.vacuum_permeability());
+            }
+        }
+
       // DEM iterations
       {
         announce_string(this->pcout, "DEM");

@@ -42,6 +42,44 @@ public:
 
     void_fraction->parse_parameters(prm);
     cfd_dem.parse_parameters(prm);
+
+    // With thermal particles (solver type = dem_mp), the power dissipated by
+    // the electromagnetic fields is given to the particles as a heat source.
+    // The fluid must be lossless, since the energy equation of the fluid is not
+    // solved and all the dissipated power is given to the particles. The
+    // solution of the time-harmonic Maxwell solver must not be dimensionless,
+    // for the heat source to be a power.
+    if (cfd_parameters.multiphysics.electromagnetics &&
+        dem_parameters.model_parameters.solver_type == DEM::SolverType::dem_mp)
+      {
+        AssertThrow(
+          cfd_parameters.multiphysics.time_harmonic_maxwell_parameters
+              .electromagnetic_scaling_type !=
+            Parameters::ElectromagneticScalingType::none,
+          ExcMessage(
+            "Time-harmonic Maxwell solution scaling is none, but the electromagnetic heat source of the particles requires a non-dimensionless solution."));
+
+        // Loss models of the fluid (fluid 0, material 0): the imaginary part of
+        // the electric permittivity, the electric conductivity and the
+        // imaginary part of the magnetic permeability. A model that depends on
+        // the temperature cannot be checked once for all temperatures, so only
+        // constant models equal to zero are accepted. The field values are not
+        // used by a constant model.
+        const PhysicalPropertiesManager &physical_properties_manager =
+          cfd_parameters.physical_properties_manager;
+        const std::vector<std::shared_ptr<PhysicalPropertyModel>>
+          fluid_loss_models = {
+            physical_properties_manager.get_electric_permittivity_imag(0, 0),
+            physical_properties_manager.get_electric_conductivity(0, 0),
+            physical_properties_manager.get_magnetic_permeability_imag(0, 0)};
+        const std::map<field, double> no_field_values;
+        for (const auto &fluid_loss_model : fluid_loss_models)
+          AssertThrow(
+            !fluid_loss_model->depends_on(field::temperature) &&
+              fluid_loss_model->value(no_field_values) == 0.,
+            ExcMessage(
+              "The electromagnetic heat source of the particles requires a lossless fluid, since the energy equation of the fluid is not solved. Use constant models equal to zero for the imaginary part of the electric permittivity, the electric conductivity and the imaginary part of the magnetic permeability of the fluid."));
+      }
   }
 };
 
