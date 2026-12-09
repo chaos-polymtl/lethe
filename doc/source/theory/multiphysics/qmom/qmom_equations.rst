@@ -73,7 +73,13 @@ The advection is discretized with an upwind flux on the interior faces. The diff
 Linear Systems
 ^^^^^^^^^^^^^^
 
-Since all the moments share the same element and the same velocity, they share the same advection matrix: it is assembled and preconditioned once per time step, then solved for the right-hand side of every moment. Each scalar has its own matrix, the advection matrix plus the diffusion matrix scaled by the diffusivity of the scalar, which is also preconditioned once per time step. The diffusion matrix is assembled once per mesh with a unit diffusivity. The linear systems are solved with the GMRES method and an ILU or AMG preconditioner.
+The scalars are advected and diffused, while the moments are only advected, so their linear systems differ:
+
+- all the :math:`n_s + K` components (the scalars, then the moments) share one advection matrix, which also contains the time derivative, assembled once per time step;
+- each scalar adds its own diffusion matrix, the unit-diffusivity matrix (assembled once per mesh) scaled by its diffusivity, so it has its own system matrix and preconditioner, built once per time step;
+- the moments use the advection matrix alone, with one preconditioner, but each has its own right-hand side; with the scalars, there are :math:`n_s + K` systems to solve, one per component.
+
+These systems are solved with GMRES and an ILU or AMG preconditioner.
 
 The equations are linear, so no non-linear solver is used. Since the moments have very different magnitudes, the tolerance of each scalar and moment is a relative residual times its initial residual, computed with the solution at the beginning of the time step as initial guess, but at least a minimum residual. The minimum residual should therefore be much smaller than the initial residual of the smallest moment.
 
