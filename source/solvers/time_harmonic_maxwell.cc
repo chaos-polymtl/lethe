@@ -142,21 +142,11 @@ TimeHarmonicMaxwell<dim>::TimeHarmonicMaxwell(
   for (unsigned int material_id = 0; material_id <= number_of_material_ids;
        ++material_id)
     {
-      const bool material_needs_temperature =
+      needs_temperature =
+        needs_temperature ||
         electromagnetic_properties_depend_on(physical_properties_manager,
                                              material_id,
                                              field::temperature);
-
-      // The temperature of an effective medium (e.g., the temperature of the
-      // particles in unresolved CFD-DEM simulations) is not available yet, so
-      // its electromagnetic properties must not depend on the temperature.
-      AssertThrow(
-        !(material_needs_temperature &&
-          physical_properties_manager.is_effective_medium(0, material_id)),
-        ExcMessage(
-          "Temperature-dependent electromagnetic properties are not supported yet for an effective medium (fluid-dispersed phase interaction). Use temperature-independent electromagnetic property models for the fluid and the unresolved dispersed phase."));
-
-      needs_temperature = needs_temperature || material_needs_temperature;
       needs_void_fraction =
         needs_void_fraction ||
         electromagnetic_properties_depend_on(physical_properties_manager,
@@ -166,15 +156,32 @@ TimeHarmonicMaxwell<dim>::TimeHarmonicMaxwell(
 
   if (needs_temperature)
     {
-      // If temperature-dependent electromagnetic properties are requested,
-      // heat transfer must be enabled.
-      const std::vector<PhysicsID> active_physics_ids =
-        multiphysics->get_active_physics();
-      AssertThrow(
-        std::ranges::find(active_physics_ids, PhysicsID::heat_transfer) !=
-          active_physics_ids.end(),
-        ExcMessage(
-          "User-defined temperature-dependent electromagnetic properties requested without heat transfer physics. Enable heat transfer in the multiphysics subsection."));
+      // If the temperature is needed, we determine which physics provides it:
+      // the heat transfer solution when the heat equation is solved, otherwise
+      // the projected particle temperature of CFD-DEM. The latter is only
+      // available with the volume-averaged Navier-Stokes (VANS) formulation of
+      // the fluid dynamics, which is the only formulation that provides the
+      // void fraction.
+      temperature_physics_id = multiphysics->get_fluid_dynamics_formulation() ==
+                                   FluidDynamicsFormulation::VANS ?
+                                 PhysicsID::particle_temperature :
+                                 PhysicsID::heat_transfer;
+
+      // If the heat transfer physics is not active, we throw an exception. The
+      // projected particle temperature is not an active physics. Its
+      // availability is checked at first use by get_dof_handler() and
+      // get_solution().
+      if (temperature_physics_id == PhysicsID::heat_transfer)
+        {
+          const std::vector<PhysicsID> active_physics_ids =
+            multiphysics->get_active_physics();
+
+          AssertThrow(
+            std::ranges::find(active_physics_ids, PhysicsID::heat_transfer) !=
+              active_physics_ids.end(),
+            ExcMessage(
+              "User-defined temperature-dependent electromagnetic properties requested without heat transfer physics. Enable heat transfer in the multiphysics subsection."));
+        }
     }
 
   if (needs_void_fraction)
@@ -444,14 +451,14 @@ TimeHarmonicMaxwell<dim>::compute_electromagnetic_scaling(
       if (needs_temperature)
         {
           dof_handler_temperature =
-            &this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
+            &this->multiphysics->get_dof_handler(temperature_physics_id);
           fe_face_values_temperature = std::make_unique<FEFaceValues<dim>>(
             *this->mapping,
             dof_handler_temperature->get_fe(),
             *this->face_quadrature,
             update_values | update_quadrature_points);
           temperature_solution =
-            &this->multiphysics->get_solution(PhysicsID::heat_transfer);
+            &this->multiphysics->get_solution(temperature_physics_id);
         }
 
       // Likewise, the void fraction field is only needed when at least one
@@ -859,7 +866,7 @@ TimeHarmonicMaxwell<dim>::compute_power_balance()
   if (needs_temperature)
     {
       dof_handler_temperature =
-        &this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
+        &this->multiphysics->get_dof_handler(temperature_physics_id);
       fe_values_temperature =
         std::make_unique<FEValues<dim>>(*this->mapping,
                                         dof_handler_temperature->get_fe(),
@@ -871,7 +878,7 @@ TimeHarmonicMaxwell<dim>::compute_power_balance()
                                             *this->face_quadrature,
                                             update_values);
       temperature_solution =
-        &this->multiphysics->get_solution(PhysicsID::heat_transfer);
+        &this->multiphysics->get_solution(temperature_physics_id);
     }
 
   // Likewise, the void fraction field is only needed when at least one
@@ -1602,7 +1609,7 @@ TimeHarmonicMaxwell<dim>::update_material_properties_dependencies()
   if (needs_temperature)
     {
       this->temperature_last_solved_solution =
-        this->multiphysics->get_solution(PhysicsID::heat_transfer);
+        this->multiphysics->get_solution(temperature_physics_id);
     }
 }
 
@@ -1745,7 +1752,7 @@ TimeHarmonicMaxwell<dim>::write_checkpoint(
 
       temperature_last_solved_solution_transfer =
         std::make_shared<SolutionTransfer<dim, GlobalVectorType>>(
-          this->multiphysics->get_dof_handler(PhysicsID::heat_transfer));
+          this->multiphysics->get_dof_handler(temperature_physics_id));
 
       temperature_sol_set_transfer.emplace_back(
         &temperature_last_solved_solution);
@@ -1787,7 +1794,7 @@ TimeHarmonicMaxwell<dim>::read_checkpoint(
   if (needs_temperature)
     {
       const auto &temperature_dof_handler =
-        this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
+        this->multiphysics->get_dof_handler(temperature_physics_id);
 
       const IndexSet locally_relevant_temperature_dofs =
         DoFTools::extract_locally_relevant_dofs(temperature_dof_handler);
@@ -2667,12 +2674,12 @@ TimeHarmonicMaxwell<dim>::should_solve_auxiliary_physics()
                 {
                   dof_handler_temperature =
                     &this->multiphysics->get_dof_handler(
-                      PhysicsID::heat_transfer);
+                      temperature_physics_id);
                   const QGauss<dim> temperature_quadrature(
                     dof_handler_temperature->get_fe().degree + 1);
                   n_q_points = temperature_quadrature.size();
                   temperature_current_solution =
-                    &this->multiphysics->get_solution(PhysicsID::heat_transfer);
+                    &this->multiphysics->get_solution(temperature_physics_id);
 
                   fe_values_temperature = std::make_unique<FEValues<dim>>(
                     *this->mapping,
@@ -2877,7 +2884,7 @@ TimeHarmonicMaxwell<dim>::assemble_system_matrix()
   if (needs_temperature)
     {
       const DoFHandler<dim> &dof_handler_ht =
-        this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
+        this->multiphysics->get_dof_handler(temperature_physics_id);
       scratch_data.enable_temperature(dof_handler_ht.get_fe(),
                                       *this->cell_quadrature,
                                       *this->face_quadrature,
@@ -2937,9 +2944,9 @@ TimeHarmonicMaxwell<dim>::assemble_local_dpg_system(
   if (scratch_data.cell_material_needs_temperature)
     {
       cell_temperature = cell->as_dof_handler_iterator(
-        this->multiphysics->get_dof_handler(PhysicsID::heat_transfer));
+        this->multiphysics->get_dof_handler(temperature_physics_id));
       temperature_solution =
-        &this->multiphysics->get_solution(PhysicsID::heat_transfer);
+        &this->multiphysics->get_solution(temperature_physics_id);
       scratch_data.reinit_temperature(cell_temperature, *temperature_solution);
     }
 
@@ -3248,7 +3255,7 @@ TimeHarmonicMaxwell<dim>::reconstruct_interior_solution()
   if (needs_temperature)
     {
       const DoFHandler<dim> &dof_handler_ht =
-        this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
+        this->multiphysics->get_dof_handler(temperature_physics_id);
       scratch_data.enable_temperature(dof_handler_ht.get_fe(),
                                       *this->cell_quadrature,
                                       *this->face_quadrature,
