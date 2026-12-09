@@ -26,7 +26,8 @@
  *    and cells 2 to 6 for triangle 1.
  * 2. Background cell candidates. find_triangle_background_cell_candidates()
  *    must add the neighboring cells of the mapped cells.
- *    Each cell once: cells 0 to 5 for triangle 0, and cells 1 to 7 for triangle 1.
+ *    Each cell once: cells 0 to 5 for triangle 0, and cells 1 to 7 for
+ * triangle 1.
  * 3. Broad search. Four particles are placed:
  *    - at (0.5, 0.5, 0.5), in cell 0, left of the surface;
  *    - at (3.5, 0.5, 0.8), in cell 3, 0.3 above the center of the surface;
