@@ -9,7 +9,7 @@ using namespace dealii;
 
 template <int dim>
 void
-find_triangle_background_cell_pairs(
+find_triangle_background_cell_candidates(
   const typename DEM::dem_data_structures<
     dim>::solid_surfaces_mesh_information::value_type &mapped_triangles,
   const typename DEM::dem_data_structures<dim>::cells_total_neighbor_list
@@ -828,7 +828,7 @@ particle_solid_surfaces_contact_search<
     &sparse_contacts_object);
 
 template void
-find_triangle_background_cell_pairs<2>(
+find_triangle_background_cell_candidates<2>(
   const DEM::dem_data_structures<2>::solid_surfaces_mesh_information::value_type
     &mapped_triangles,
   const DEM::dem_data_structures<2>::cells_total_neighbor_list
@@ -837,7 +837,7 @@ find_triangle_background_cell_pairs<2>(
     &triangle_background_cell_pairs);
 
 template void
-find_triangle_background_cell_pairs<3>(
+find_triangle_background_cell_candidates<3>(
   const DEM::dem_data_structures<3>::solid_surfaces_mesh_information::value_type
     &mapped_triangles,
   const DEM::dem_data_structures<3>::cells_total_neighbor_list

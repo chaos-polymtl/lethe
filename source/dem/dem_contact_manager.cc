@@ -62,7 +62,7 @@ DEMContactManager<dim, PropertiesIndex>::
   for (unsigned int solid_index = 0;
        solid_index < solid_surfaces_mesh_info.size();
        ++solid_index)
-    find_triangle_background_cell_pairs<dim>(
+    find_triangle_background_cell_candidates<dim>(
       solid_surfaces_mesh_info[solid_index],
       total_neighbor_list,
       solid_surfaces_triangle_background_cell_pairs[solid_index]);

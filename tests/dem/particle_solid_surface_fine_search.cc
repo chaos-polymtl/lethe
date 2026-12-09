@@ -2,16 +2,43 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief Test the fine search of the particle-triangle pairs of a solid
- * surface.
+ * @brief Test the particle-solid surface fine search.
  *
- * Particles are placed in the background cells around a triangle. The test
- * checks that particle_solid_surface_fine_search() makes a pair for every
- * particle of the candidate background cells, and none for the particles of
- * the other cells. It then stores a contact history in a pair and removes the
- * background cell of another particle from the candidates, as a new broad
- * search would. It checks that the pair found again keeps its contact history,
- * and that the particle whose cell is no longer a candidate loses its pair.
+ * The background mesh is the cube [-1, 1]^3, made of 4 x 4 x 4 cells. The
+ * solid surface used here is a single horizontal triangle, in the
+ * plane z = 0, with vertices:
+ * (-0.5, -0.5, 0),
+ *  (0.5, -0.5, 0) and
+ * (-0.5, 0.5, 0).
+ * Its long side lies on the line x + y = 0. The initial candidate
+ * background cells of the triangle are set by hand: the cells of particles 0,
+ * 1 and 3. Four particles of diameter 0.1 are placed, each in a different
+ * background cell:
+ * - particle 0 at (-0.2, -0.2, 0.04), 0.04 above the triangle;
+ * - particle 1 at (0.2, -0.2, 0.3), 0.3 above the long side of the triangle;
+ * - particle 2 at (-0.7, -0.7, -0.7), in the corner cell [-1, -0.5]^3, which
+ *   is not a candidate of the triangle;
+ * - particle 3 at (0.7, 0.7, 0.7), in the opposite corner cell [0.5, 1]^3,
+ *   far from the triangle.
+ *
+ * First fine search: particles 0, 1 and 3 must be contact candidates of the
+ * triangle, and particle 2 must not. Particle 3 is a contact candidate
+ * although it is far from the triangle, because the fine search keeps every
+ * particle stored in the candidate background cells, whatever its distance to
+ * the triangle.
+ *
+ * A tangential displacement of (1, 2, 3) is then stored in the contact history
+ * of particle 0, and the cell of particle 1 is removed from the candidates, as
+ * a new broad search would if the cell were no longer near the triangle.
+ *
+ * Second fine search:
+ * - particle 0 must stay a contact candidate, since it is in a candidate
+ *   background cell, and must keep its old contact history (a tangential
+ *   displacement of (1, 2, 3));
+ * - particle 1 must no longer be a contact candidate;
+ * - particle 2 must still not be a contact candidate;
+ * - particle 3 must stay a contact candidate, without contact history (a zero
+ *   tangential displacement).
  */
 
 // Deal.II
@@ -82,25 +109,27 @@ insert_particles(const parallel::distributed::Triangulation<3> &background_tria,
     }
 }
 
-// Print the ids of the particles that have a pair with a triangle, sorted
+// Print the ids of the contact candidates of the triangles, sorted
 void
-print_pairs(const typename DEM::dem_data_structures<
-              3>::triangle_from_mesh_to_particles_potentially_in_contact &pairs,
-            const std::vector<std::pair<Point<3>, std::string>> &locations)
+print_contact_candidates(
+  const typename DEM::dem_data_structures<3>::
+    triangle_from_mesh_to_particles_potentially_in_contact &contact_candidates,
+  const std::vector<std::pair<Point<3>, std::string>>      &locations)
 {
-  std::vector<types::particle_index> paired_particles;
-  for (const auto &[triangle, triangle_pairs] : pairs)
-    for (const auto &[particle_id, contact_info] : triangle_pairs)
-      paired_particles.push_back(particle_id);
-  std::ranges::sort(paired_particles);
-  for (const auto particle_id : paired_particles)
+  std::vector<types::particle_index> candidate_particles;
+  for (const auto &[triangle, triangle_contact_candidates] : contact_candidates)
+    for (const auto &[particle_id, contact_info] : triangle_contact_candidates)
+      candidate_particles.push_back(particle_id);
+  std::ranges::sort(candidate_particles);
+  for (const auto particle_id : candidate_particles)
     deallog << "Particle " << particle_id << " ("
-            << locations[particle_id].second << ") has a pair" << std::endl;
+            << locations[particle_id].second << ") is a contact candidate"
+            << std::endl;
 }
 
 template <typename PropertiesIndex>
 void
-test_pairs_and_contact_history()
+test_contact_candidates_and_history()
 {
   // Background mesh of 4 x 4 x 4 cells
   parallel::distributed::Triangulation<3> background_triangulation(
@@ -140,35 +169,34 @@ test_pairs_and_contact_history()
       GridTools::find_active_cell_around_point(background_triangulation,
                                                location));
 
-  // Every background cell is a candidate of the triangle, except the cell of
-  // particle 2
-  std::vector<typename Triangulation<3>::active_cell_iterator>
-    candidate_background_cells;
-  for (const auto &background_cell :
-       background_triangulation.active_cell_iterators())
-    if (background_cell != particle_cells[2])
-      candidate_background_cells.push_back(background_cell);
-
+  // The candidate background cells of the triangle are the cells of particles
+  // 0, 1 and 3
   typename DEM::dem_data_structures<3>::triangle_background_cell_candidates
-    candidates = {{triangle_cell, candidate_background_cells}};
+    background_cell_candidates = {
+      {triangle_cell,
+       {particle_cells[0], particle_cells[1], particle_cells[3]}}};
 
-  typename DEM::dem_data_structures<
-    3>::triangle_from_mesh_to_particles_potentially_in_contact pairs;
-  particle_solid_surface_fine_search<3>(candidates, particle_handler, pairs);
+  typename DEM::dem_data_structures<3>::
+    triangle_from_mesh_to_particles_potentially_in_contact contact_candidates;
+  particle_solid_surface_fine_search<3>(background_cell_candidates,
+                                        particle_handler,
+                                        contact_candidates);
 
   deallog << "Fine search" << std::endl;
-  print_pairs(pairs, particle_locations);
+  print_contact_candidates(contact_candidates, particle_locations);
 
-  // Store a contact history in the pair of particle 0, then remove the cell of
-  // particle 1 from the candidates, as a new broad search would if the cell
-  // were no longer near the triangle
+  // Store a contact history in the contact candidate particle 0, then remove
+  // the cell of particle 1 from the candidates, as a new broad search would if
+  // the cell were no longer near the triangle
   Tensor<1, 3> tangential_displacement;
-  tangential_displacement[0]                          = 1.;
-  tangential_displacement[1]                          = 2.;
-  tangential_displacement[2]                          = 3.;
-  pairs.begin()->second.at(0).tangential_displacement = tangential_displacement;
+  tangential_displacement[0] = 1.;
+  tangential_displacement[1] = 2.;
+  tangential_displacement[2] = 3.;
+  contact_candidates.begin()->second.at(0).tangential_displacement =
+    tangential_displacement;
 
-  auto &background_cells_of_triangle = candidates.front().second;
+  auto &background_cells_of_triangle =
+    background_cell_candidates.front().second;
   background_cells_of_triangle.erase(
     std::remove_if(background_cells_of_triangle.begin(),
                    background_cells_of_triangle.end(),
@@ -177,16 +205,20 @@ test_pairs_and_contact_history()
                    }),
     background_cells_of_triangle.end());
 
-  particle_solid_surface_fine_search<3>(candidates, particle_handler, pairs);
+  particle_solid_surface_fine_search<3>(background_cell_candidates,
+                                        particle_handler,
+                                        contact_candidates);
 
   deallog << "Fine search after the cell of particle 1 is removed from the "
              "candidates"
           << std::endl;
-  print_pairs(pairs, particle_locations);
-  deallog << "Tangential displacement kept by the pair of particle 0: "
-          << pairs.begin()->second.at(0).tangential_displacement << std::endl;
-  deallog << "Tangential displacement of the pair of particle 3: "
-          << pairs.begin()->second.at(3).tangential_displacement << std::endl;
+  print_contact_candidates(contact_candidates, particle_locations);
+  deallog << "Tangential displacement kept by particle 0: "
+          << contact_candidates.begin()->second.at(0).tangential_displacement
+          << std::endl;
+  deallog << "Tangential displacement of particle 3: "
+          << contact_candidates.begin()->second.at(3).tangential_displacement
+          << std::endl;
 }
 
 int
@@ -197,7 +229,8 @@ main(int argc, char **argv)
       Utilities::MPI::MPI_InitFinalize mpi_initialization(argc, argv, 1);
 
       initlog();
-      test_pairs_and_contact_history<DEM::DEMProperties::PropertiesIndex>();
+      test_contact_candidates_and_history<
+        DEM::DEMProperties::PropertiesIndex>();
     }
   catch (std::exception &exc)
     {

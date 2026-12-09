@@ -169,7 +169,7 @@ find_particle_floating_wall_contact_pairs(
  */
 template <int dim>
 void
-find_triangle_background_cell_pairs(
+find_triangle_background_cell_candidates(
   const typename DEM::dem_data_structures<
     dim>::solid_surfaces_mesh_information::value_type &mapped_triangles,
   const typename DEM::dem_data_structures<dim>::cells_total_neighbor_list
@@ -182,9 +182,9 @@ find_triangle_background_cell_pairs(
  * whose particles are contact candidates to it.
  *
  * For each triangle, the background cells found by
- * find_triangle_background_cell_pairs() are kept if they hold at least one
- * particle. The fine search then makes a particle-triangle pair with each
- * particle of these background cells.
+ * find_triangle_background_cell_candidates() are kept if they hold at least one
+ * particle. The fine search then stores each particle of these background
+ * cells as a contact candidate of the triangle.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  *
@@ -210,14 +210,14 @@ particle_solid_surfaces_contact_search(
     &triangle_background_cell_candidates);
 
 /**
-* @briefFind, for each triangle of each solid surface, the background cells
+ * @brief Find, for each triangle of each solid surface, the background cells
  * whose particles are contact candidates to it, with adaptive sparse
  * contacts.
  *
  * For each triangle, the background cells found by
- * find_triangle_background_cell_pairs() are kept if they are mobile and hold
- * at least one particle. The fine search then makes a particle-triangle pair
- * with each particle of these background cells.
+ * find_triangle_background_cell_candidates() are kept if they are mobile and
+ * hold at least one particle. The fine search then stores each particle of
+ * these background cells as a contact candidate of the triangle.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
