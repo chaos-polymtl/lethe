@@ -213,13 +213,8 @@ public:
     const double                                      neighborhood_threshold);
 
   /**
-   * @brief Execute the fine search of the particle-triangle pairs of a solid
+   * @brief Execute the fine search between the particle and a specific solid
    * surface.
-   *
-   * Every particle of the background cells given by the last broad search for
-   * each triangle of the solid surface makes a pair with the triangle (see
-   * particle_solid_surface_fine_search()). The pairs found by the previous fine
-   * search are replaced, and a pair found again keeps its contact history.
    *
    * @param[in] particle_handler Storage of particles and their accessor
    * functions.
@@ -244,8 +239,8 @@ public:
    * @brief Return the particle-floating mesh contact container.
    */
   inline typename dem_data_structures<
-    dim>::particle_floating_mesh_potentially_in_contact &
-  get_particle_floating_mesh_potentially_in_contact()
+    dim>::particle_solid_surface_potentially_in_contact &
+  get_particle_solid_surface_potentially_in_contact()
   {
     return particle_solid_surface_potentially_in_contact;
   }
@@ -407,7 +402,7 @@ private:
   // Container with all the contact information of the object in contact
   // with a particle
   typename dem_data_structures<
-    dim>::particle_floating_mesh_potentially_in_contact
+    dim>::particle_solid_surface_potentially_in_contact
     particle_solid_surface_potentially_in_contact;
   typename dem_data_structures<dim>::particle_wall_in_contact
     particle_floating_wall_in_contact;

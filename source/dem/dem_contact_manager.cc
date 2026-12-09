@@ -384,8 +384,9 @@ DEMContactManager<dim, PropertiesIndex>::
     const Particles::ParticleHandler<dim> &particle_handler,
     const unsigned int                     solid_index)
 {
-  // One container of particle-triangle pairs per solid surface, which the
-  // particle-solid surface force calculation loops over
+  // One container of triangle --> particles per solid surface, which the
+  // particle-solid surface force calculation loops over. Each pair represent a
+  // particle that is potentially in contact with its given triangle.
   particle_solid_surface_potentially_in_contact.resize(
     solid_surfaces_triangle_background_cell_candidates.size());
 
