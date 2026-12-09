@@ -84,8 +84,8 @@ insert_particles(const parallel::distributed::Triangulation<3> &background_tria,
 
 // Print the ids of the particles that have a pair with a triangle, sorted
 void
-print_pairs(const typename DEM::dem_data_structures<3>::
-              particle_triangle_cell_from_mesh_potentially_in_contact &pairs,
+print_pairs(const typename DEM::dem_data_structures<
+              3>::triangle_from_mesh_to_particles_potentially_in_contact &pairs,
             const std::vector<std::pair<Point<3>, std::string>> &locations)
 {
   std::vector<types::particle_index> paired_particles;
@@ -153,7 +153,7 @@ test_pairs_and_contact_history()
     candidates = {{triangle_cell, candidate_background_cells}};
 
   typename DEM::dem_data_structures<
-    3>::particle_triangle_cell_from_mesh_potentially_in_contact pairs;
+    3>::triangle_from_mesh_to_particles_potentially_in_contact pairs;
   particle_solid_surface_fine_search<3>(candidates, particle_handler, pairs);
 
   deallog << "Fine search" << std::endl;

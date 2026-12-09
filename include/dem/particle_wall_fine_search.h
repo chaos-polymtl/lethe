@@ -57,7 +57,8 @@ particle_floating_wall_fine_search(
 
 /**
  * @brief Find the particle-triangle pairs of a solid surface and store them in
- * particle_triangle_pairs.
+ * particle_triangle_pairs. A pair represent a particle that is potentially in
+ * contact with a triangle.
  *
  * The candidates of a triangle are the particles of the background cells
  * given by the broad search. Every candidate becomes a particle-triangle pair.
@@ -75,9 +76,10 @@ particle_floating_wall_fine_search(
  * candidates of the triangle of the pair.
  * @param[in] particle_handler Particle handler that gives the particles located
  * in each background cell.
- * @param[in,out] particle_triangle_pairs The particle-triangle pairs of the
- * solid surface and their contact information. The pairs of the previous fine
- * search are replaced by the pairs found by this one.
+ * @param[in,out] triangle_particles_potentially_in_contact_map The
+ * particle-triangle pairs of the solid surface and their contact information.
+ * The pairs of the previous fine search are replaced by the pairs found by this
+ * one.
  */
 template <int dim>
 void
@@ -86,7 +88,7 @@ particle_solid_surface_fine_search(
     triangle_background_cell_candidates &triangle_background_cell_candidates,
   const Particles::ParticleHandler<dim> &particle_handler,
   typename DEM::dem_data_structures<
-    dim>::particle_triangle_cell_from_mesh_potentially_in_contact
-    &particle_triangle_pairs);
+    dim>::triangle_from_mesh_to_particles_potentially_in_contact
+    &triangle_particles_potentially_in_contact_map);
 
 #endif
