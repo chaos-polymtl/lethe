@@ -141,64 +141,66 @@ public:
                   std::vector<double> &jacobian_vector) override;
 
   /**
-   * @brief Calculates the complex property of the fluid phase (phase 1) of the
-   * mixture, alone, before the mixing law. Its real part is the sum of the
-   * real part models and its imaginary part the sum of the imaginary part
-   * models (e.g., eps' + i (eps'' + sigma) for the permittivity). The full
-   * complex value is returned, whatever the part selected for the model.
+   * @brief Calculates the complex property of phase 1 of the mixture, alone,
+   * before the mixing law. Phase 1 is the phase whose volume fraction is the
+   * void fraction (the fluid of a fluid-dispersed phase interaction). Its real
+   * part is the sum of the real part models and its imaginary part the sum of
+   * the imaginary part models (e.g., eps' + i (eps'' + sigma) for the
+   * permittivity). The full complex value is returned, whatever the part
+   * selected for the model.
    *
-   * @param[in] field_values Values of the fields on which the models of the
-   * fluid phase depend.
+   * @param[in] field_values Values of the fields on which the models of phase
+   * 1 depend.
    *
-   * @return Complex property of the fluid phase.
+   * @return Complex property of phase 1.
    */
   std::complex<double>
-  fluid_phase_value(const std::map<field, double> &field_values) const;
+  phase_1_value(const std::map<field, double> &field_values) const;
 
   /**
-   * @brief Calculates the complex property of the fluid phase (phase 1) of the
-   * mixture at multiple points, alone, before the mixing law. See
-   * fluid_phase_value().
+   * @brief Calculates the complex property of phase 1 of the mixture at
+   * multiple points, alone, before the mixing law. See phase_1_value().
    *
-   * @param[in] field_vectors Values of the fields on which the models of the
-   * fluid phase depend at each point.
-   * @param[in,out] fluid_phase_property Complex property of the fluid phase at
-   * each point. Its size sets the number of points.
+   * @param[in] field_vectors Values of the fields on which the models of phase
+   * 1 depend at each point.
+   * @param[in,out] phase_1_property Complex property of phase 1 at each point.
+   * Its size sets the number of points.
    */
   void
-  fluid_phase_vector_value(
+  phase_1_vector_value(
     const std::map<field, std::vector<double>> &field_vectors,
-    std::vector<std::complex<double>>          &fluid_phase_property) const;
+    std::vector<std::complex<double>>          &phase_1_property) const;
 
   /**
-   * @brief Calculates the complex property of the dispersed phase (phase 2) of
-   * the mixture, alone, before the mixing law. Its real part is the sum of the
-   * real part models and its imaginary part the sum of the imaginary part
-   * models (e.g., eps' + i (eps'' + sigma) for the permittivity). The full
-   * complex value is returned, whatever the part selected for the model.
+   * @brief Calculates the complex property of phase 2 of the mixture, alone,
+   * before the mixing law. Phase 2 is the other phase of the mixture (the
+   * dispersed phase of a fluid-dispersed phase interaction). Its real part is
+   * the sum of the real part models and its imaginary part the sum of the
+   * imaginary part models (e.g., eps' + i (eps'' + sigma) for the
+   * permittivity). The full complex value is returned, whatever the part
+   * selected for the model.
    *
-   * @param[in] field_values Values of the fields on which the models of the
-   * dispersed phase depend.
+   * @param[in] field_values Values of the fields on which the models of phase
+   * 2 depend.
    *
-   * @return Complex property of the dispersed phase.
+   * @return Complex property of phase 2.
    */
   std::complex<double>
-  dispersed_phase_value(const std::map<field, double> &field_values) const;
+  phase_2_value(const std::map<field, double> &field_values) const;
 
   /**
-   * @brief Calculates the complex property of the dispersed phase (phase 2) of
-   * the mixture at multiple points, alone, before the mixing law. See
-   * dispersed_phase_value().
+   * @brief Calculates the complex property of phase 2 of the mixture at
+   * multiple points, alone, before the mixing law. See phase_2_value().
    *
-   * @param[in] field_vectors Values of the fields on which the models of the
-   * dispersed phase depend at each point.
-   * @param[in,out] dispersed_phase_property Complex property of the dispersed
-   * phase at each point. Its size sets the number of points.
+   * @param[in] field_vectors Values of the fields on which the models of phase
+   * 2 depend at each point.
+   * @param[in,out] phase_2_property Complex property of phase 2 at each point.
+   * Its size sets the number of points.
    */
   void
-  dispersed_phase_vector_value(
+  phase_2_vector_value(
     const std::map<field, std::vector<double>> &field_vectors,
-    std::vector<std::complex<double>>          &dispersed_phase_property) const;
+    std::vector<std::complex<double>>          &phase_2_property) const;
 
   /**
    * @brief Mixing law of the effective medium model.
