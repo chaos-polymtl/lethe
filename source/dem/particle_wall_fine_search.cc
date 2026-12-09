@@ -178,9 +178,9 @@ particle_solid_surface_fine_search(
   // between the triangles and the particles. That same map is moved into
   // previous_triangle_particle_potentially_in_contact_map, and
   // triangle_particles_potentially_in_contact_map is filled again from the
-  // candidates of the broad search. A triangle-particle pair found again gets
-  // back its contact history. The previous pairs of a triangle are freed once
-  // its new pairs are built.
+  // candidates of the broad search. A contact candidate found again gets back
+  // its contact history. The previous contact candidates of a triangle are
+  // freed once its new ones are stored.
   typename dem_data_structures<
     dim>::triangle_from_mesh_to_particles_potentially_in_contact
     previous_triangle_particle_potentially_in_contact_map =
@@ -276,7 +276,7 @@ particle_solid_surface_fine_search(
                     }
                 }
 
-              // New pair, without contact history
+              // New contact candidate, without contact history
               current_triangle_contact_candidates_map->emplace(
                 particle_id,
                 particle_wall_contact_info<dim>{particle,
@@ -288,9 +288,10 @@ particle_solid_surface_fine_search(
             }
         }
 
-      // The previous pairs of the triangle are no longer needed. Freeing them
-      // now keeps the previous and the new pairs from both being stored in
-      // full. Assigning an empty map releases the memory; clear() keeps it.
+      // The previous contact candidates of the triangle are no longer needed.
+      // Freeing them now keeps the previous and the new contact candidates
+      // from both being stored in full. Assigning an empty map releases the
+      // memory; clear() keeps it.
       if (triangle_has_previous_contact_candidates)
         previous_triangle_map_iterator->second =
           ankerl::unordered_dense::map<types::particle_index,

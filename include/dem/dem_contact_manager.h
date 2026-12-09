@@ -88,9 +88,9 @@ public:
    *
    * The background cells of a triangle are the background cells to which the
    * triangle is mapped and their neighbors (see
-   * find_triangle_background_cell_pairs()). This function is called after each
-   * mapping of the solid surfaces, once the neighbor lists of the background
-   * cells are up to date.
+   * find_triangle_background_cell_candidates()). This function is called after
+   * each mapping of the solid surfaces, once the neighbor lists of the
+   * background cells are up to date.
    *
    * @param[in] solid_surfaces_mesh_info Vector of vector of pairs. Each outer
    * vector is related to each solid surface. The inner vectors hold the pairs

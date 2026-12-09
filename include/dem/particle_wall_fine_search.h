@@ -56,9 +56,10 @@ particle_floating_wall_fine_search(
     &particle_floating_wall_in_contact);
 
 /**
- * @brief Find the triangle-particles pairs of a solid surface and store them in
- * triangle_particles_potentially_in_contact_map. A pair represent a particle
- * that is potentially in contact with a triangle.
+ * @brief Find the contact candidates of the triangles of a solid surface and
+ * store them in triangle_particles_potentially_in_contact_map. A contact
+ * candidate of a triangle is a particle that is potentially in contact with
+ * it.
  *
  * The contact candidates of a triangle are the particles that are owned by the
  * candidate background cells of that same triangle. Those candidate background
@@ -78,10 +79,10 @@ particle_floating_wall_fine_search(
  * candidates of the triangle of the pair.
  * @param[in] particle_handler Particle handler that gives the particles located
  * in each background cell.
- * @param[in,out] triangle_particles_potentially_in_contact_map The
- * particle-triangle pairs of the solid surface and their contact information.
- * The pairs of the previous fine search are replaced by the pairs found by this
- * one.
+ * @param[in,out] triangle_particles_potentially_in_contact_map The contact
+ * candidates of each triangle of the solid surface and their contact
+ * information. The contact candidates of the previous fine search are replaced
+ * by those found by this one.
  */
 template <int dim>
 void
