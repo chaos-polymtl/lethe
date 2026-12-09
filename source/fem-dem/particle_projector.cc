@@ -27,6 +27,7 @@
 
 #include <deal.II/numerics/vector_tools.h>
 
+#include <iomanip> // TEMPORARY: precision of the conservation check
 #include <type_traits>
 
 using namespace dealii;
@@ -2098,10 +2099,21 @@ ParticleProjector<dim, PropertiesIndex>::
       dissipated_power_without_particles =
         Utilities::MPI::sum(dissipated_power_without_particles,
                             mpi_communicator);
+      power_given_to_particles =
+        Utilities::MPI::sum(power_given_to_particles, mpi_communicator);
 
-      pcout << "Electromagnetic power dissipated in the mixture: "
+      // The power given to the particles equals the dissipated power minus the
+      // power dissipated at the quadrature points without particles, up to
+      // round-off
+      // TEMPORARY: precision 12 for the conservation check, remove the two
+      // setprecision and the iomanip include afterwards
+      pcout << std::setprecision(12)
+            << "Electromagnetic power dissipated in the mixture: "
             << dissipated_power << " (at quadrature points without particles: "
             << dissipated_power_without_particles << ")" << std::endl;
+      pcout << "Electromagnetic power given to the particles: "
+            << power_given_to_particles << std::endl
+            << std::setprecision(6);
     }
   else
     {
