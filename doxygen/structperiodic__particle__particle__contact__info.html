@@ -111,10 +111,11 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-struct periodic_particle_particle_contact_info&lt; dim &gt;</div><p>Derived struct of the base struct <a class="el" href="structparticle__particle__contact__info.html" title="Handle the information related to the calculation of the particle-particle contact force....">particle_particle_contact_info</a> for periodic particle-particle contacts. Adds a translation vector that brings particle_two into contact with particle_one. </p>
+struct periodic_particle_particle_contact_info&lt; dim &gt;</div><p>Derived struct of the base struct <a class="el" href="structparticle__particle__contact__info.html" title="Handle the information related to the calculation of the particle-particle contact force.">particle_particle_contact_info</a> for periodic particle-particle contacts. </p>
+<p>Adds a translation vector that brings particle_two into contact with particle_one.</p>
 <p>periodic_offset is also reused by particle_particle_fine_search as a cache of the nearest periodic image found on a previous call: for a persisting contact this translation is re-validated against the pair's current positions rather than recomputed from scratch on every call, since it practically never changes between fine search calls. </p>
 
-<p class="definition">Definition at line <a class="el" href="contact__info_8h_source.html#l00045">45</a> of file <a class="el" href="contact__info_8h_source.html">contact_info.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="contact__info_8h_source.html#l00049">49</a> of file <a class="el" href="contact__info_8h_source.html">contact_info.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="adedd495ef6aad4bff1591093d27ee064" name="adedd495ef6aad4bff1591093d27ee064"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adedd495ef6aad4bff1591093d27ee064">&#9670;&#160;</a></span>periodic_offset</h2>
@@ -130,7 +131,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="contact__info_8h_source.html#l00048">48</a> of file <a class="el" href="contact__info_8h_source.html">contact_info.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="contact__info_8h_source.html#l00052">52</a> of file <a class="el" href="contact__info_8h_source.html">contact_info.h</a>.</p>
 
 </div>
 </div>

@@ -267,15 +267,16 @@ Additional Inherited Members</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class RBFShape&lt; dim &gt;</div><p>RBF Shapes express the signed distance function as a linear combination of Radial Basis Functions (RBF), which have a defined support radius and basis function. A collection of nodes and weights compose the object. Outside of the domain covered by the nodes, the distance is computed by using the distance to a bounding box instead. </p>
+class RBFShape&lt; dim &gt;</div><p>RBF Shapes express the signed distance function as a linear combination of Radial Basis Functions (RBF), which have a defined support radius and basis function. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>Dimension of the shape </td></tr>
   </table>
   </dd>
 </dl>
+<p>A collection of nodes and weights compose the object. Outside of the domain covered by the nodes, the distance is computed by using the distance to a bounding box instead. </p>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02685">2685</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02676">2676</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
 <a id="a2060a8058a7a5a439d772319f39ec66b" name="a2060a8058a7a5a439d772319f39ec66b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2060a8058a7a5a439d772319f39ec66b">&#9670;&#160;</a></span>RBFBasisFunction</h2>
@@ -319,7 +320,7 @@ template&lt;int dim&gt; </div>
 <tr><td class="fieldname"><a id="a2060a8058a7a5a439d772319f39ec66baef23ef1d426ae1a73a7eed399cef707d" name="a2060a8058a7a5a439d772319f39ec66baef23ef1d426ae1a73a7eed399cef707d"></a>COS&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02694">2694</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02685">2685</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -350,8 +351,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>An <a class="el" href="classRBFShape.html" title="RBF Shapes express the signed distance function as a linear combination of Radial Basis Functions (RB...">RBFShape</a> represents a physical object by describing its signed distance field with a linear combination of radial basis functions. Each radial basis function has a location and properties that are used in the sum. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>An <a class="el" href="classRBFShape.html" title="RBF Shapes express the signed distance function as a linear combination of Radial Basis Functions (RB...">RBFShape</a> represents a physical object by describing its signed distance field with a linear combination of radial basis functions. </p>
+<p>Each radial basis function has a location and properties that are used in the sum. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">shape_arguments_str</td><td>the name of the file used to load the data </td></tr>
     <tr><td class="paramname">position</td><td>the location of the RBF shape </td></tr>
@@ -362,7 +363,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l01613">1613</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l03258">basis_functions</a>, <a class="el" href="shape_8h_source.html#l03224">filename</a>, <a class="el" href="shape_8h_source.html#l03232">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l03247">likely_nodes_map</a>, <a class="el" href="shape_8cc_source.html#l02099">load_data_from_file()</a>, <a class="el" href="shape_8h_source.html#l03248">max_number_of_inside_nodes</a>, <a class="el" href="shape_8h_source.html#l03251">maximal_support_radius</a>, <a class="el" href="shape_8h_source.html#l03255">nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03225">number_of_nodes</a>, <a class="el" href="shape_8h_source.html#l01391">Shape&lt; dim &gt;::orientation</a>, <a class="el" href="shape_8h_source.html#l01388">Shape&lt; dim &gt;::position</a>, <a class="el" href="shape_8h_source.html#l00086">Shape&lt; dim &gt;::Shape()</a>, <a class="el" href="shape_8h_source.html#l03257">support_radii</a>, <a class="el" href="shape_8h_source.html#l03259">useful_rbf_nodes</a>, and <a class="el" href="shape_8h_source.html#l03254">weights</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l03239">basis_functions</a>, <a class="el" href="shape_8h_source.html#l03205">filename</a>, <a class="el" href="shape_8h_source.html#l03213">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l03228">likely_nodes_map</a>, <a class="el" href="shape_8cc_source.html#l02099">load_data_from_file()</a>, <a class="el" href="shape_8h_source.html#l03229">max_number_of_inside_nodes</a>, <a class="el" href="shape_8h_source.html#l03232">maximal_support_radius</a>, <a class="el" href="shape_8h_source.html#l03236">nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03206">number_of_nodes</a>, <a class="el" href="shape_8h_source.html#l01387">Shape&lt; dim &gt;::orientation</a>, <a class="el" href="shape_8h_source.html#l01384">Shape&lt; dim &gt;::position</a>, <a class="el" href="shape_8h_source.html#l00088">Shape&lt; dim &gt;::Shape()</a>, <a class="el" href="shape_8h_source.html#l03238">support_radii</a>, <a class="el" href="shape_8h_source.html#l03240">useful_rbf_nodes</a>, and <a class="el" href="shape_8h_source.html#l03235">weights</a>.</p>
 
 </div>
 </div>
@@ -392,7 +393,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Compact polynomial function defined from 0 to 1. It preserves C0 continuity at distance=0, and C1 continuity at distance=1. </p>
+<p>Compact polynomial function defined from 0 to 1 that preserves C0 continuity at distance=0, and C1 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -400,7 +401,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02955">2955</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02949">2949</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -429,7 +430,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Derivative of a compact polynomial function defined from 0 to 1. It preserves C0 continuity at distance=0, and C1 continuity at distance=1. </p>
+<p>Derivative of a compact polynomial function defined from 0 to 1 that preserves C0 continuity at distance=0, and C1 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -437,7 +438,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03133">3133</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03119">3119</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -466,7 +467,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Compact polynomial function defined from 0 to 1. It preserves C0 continuity at distance=0, and C2 continuity at distance=1. </p>
+<p>Compact polynomial function defined from 0 to 1 that preserves C0 continuity at distance=0, and C2 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -474,7 +475,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02996">2996</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02987">2987</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -503,7 +504,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Derivative of a compact polynomial function defined from 0 to 1. It preserves C0 continuity at distance=0, and C2 continuity at distance=1. </p>
+<p>Derivative of a compact polynomial function defined from 0 to 1 that preserves C0 continuity at distance=0, and C2 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -511,7 +512,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03170">3170</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03153">3153</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -540,7 +541,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Compact polynomial function defined from 0 to 1. It preserves C1 continuity at distance=0, and C0 continuity at distance=1. </p>
+<p>Compact polynomial function defined from 0 to 1 that preserves C1 continuity at distance=0, and C0 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -548,7 +549,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02931">2931</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02927">2927</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -577,7 +578,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Derivative of a compact polynomial function defined from 0 to 1. It preserves C1 continuity at distance=0, and C0 continuity at distance=1. </p>
+<p>Derivative of a compact polynomial function defined from 0 to 1 that preserves C1 continuity at distance=0, and C0 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -585,7 +586,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03109">3109</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03097">3097</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -614,7 +615,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Compact polynomial function defined from 0 to 1. It preserves C1 continuity at distance=0, and C1 continuity at distance=1. </p>
+<p>Compact polynomial function defined from 0 to 1 that preserves C1 continuity at distance=0, and C1 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -622,7 +623,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02968">2968</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02961">2961</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -651,7 +652,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Derivative of a compact polynomial function defined from 0 to 1. It preserves C1 continuity at distance=0, and C1 continuity at distance=1. </p>
+<p>Derivative of a compact polynomial function defined from 0 to 1 that preserves C1 continuity at distance=0, and C1 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -659,7 +660,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03145">3145</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03130">3130</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -688,7 +689,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Compact polynomial function defined from 0 to 1. It preserves C1 continuity at distance=0, and C2 continuity at distance=1. </p>
+<p>Compact polynomial function defined from 0 to 1 that preserves C1 continuity at distance=0, and C2 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -696,7 +697,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03011">3011</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03001">3001</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -725,7 +726,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Derivative of a compact polynomial function defined from 0 to 1. It preserves C1 continuity at distance=0, and C2 continuity at distance=1. </p>
+<p>Derivative of a compact polynomial function defined from 0 to 1 that preserves C1 continuity at distance=0, and C2 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -733,7 +734,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03182">3182</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03164">3164</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -762,7 +763,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Compact polynomial function defined from 0 to 1. It preserves C2 continuity at distance=0, and C0 continuity at distance=1. </p>
+<p>Compact polynomial function defined from 0 to 1 that preserves C2 continuity at distance=0, and C0 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -770,7 +771,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02943">2943</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02938">2938</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -799,7 +800,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Derivative of a compact polynomial function defined from 0 to 1. It preserves C2 continuity at distance=0, and C0 continuity at distance=1. </p>
+<p>Derivative of a compact polynomial function defined from 0 to 1 that preserves C2 continuity at distance=0, and C0 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -807,7 +808,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03121">3121</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03108">3108</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -836,7 +837,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Compact polynomial function defined from 0 to 1. It preserves C2 continuity at distance=0, and C1 continuity at distance=1. </p>
+<p>Compact polynomial function defined from 0 to 1 that preserves C2 continuity at distance=0, and C1 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -844,7 +845,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02982">2982</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02974">2974</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -873,7 +874,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Derivative of a compact polynomial function defined from 0 to 1. It preserves C2 continuity at distance=0, and C1 continuity at distance=1. </p>
+<p>Derivative of a compact polynomial function defined from 0 to 1 that preserves C2 continuity at distance=0, and C1 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -881,7 +882,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03157">3157</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03141">3141</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -910,7 +911,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Compact polynomial function defined from 0 to 1. It preserves C2 continuity at distance=0, and C2 continuity at distance=1. </p>
+<p>Compact polynomial function defined from 0 to 1 that preserves C2 continuity at distance=0, and C2 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -918,7 +919,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03026">3026</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03015">3015</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -947,7 +948,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Derivative of a compact polynomial function defined from 0 to 1. It preserves C2 continuity at distance=0, and C2 continuity at distance=1. </p>
+<p>Derivative of a compact polynomial function defined from 0 to 1 that preserves C2 continuity at distance=0, and C2 continuity at distance=1. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -955,7 +956,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03197">3197</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03178">3178</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -992,7 +993,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03039">3039</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03028">3028</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1029,7 +1030,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03210">3210</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03191">3191</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1065,7 +1066,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l02034">2034</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l03232">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l03247">likely_nodes_map</a>, and <a class="el" href="shape_8h_source.html#l03251">maximal_support_radius</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l03213">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l03228">likely_nodes_map</a>, and <a class="el" href="shape_8h_source.html#l03232">maximal_support_radius</a>.</p>
 
 </div>
 </div>
@@ -1100,7 +1101,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l01819">1819</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l03226">bounding_box</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l03207">bounding_box</a>.</p>
 
 </div>
 </div>
@@ -1133,8 +1134,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the value of the basis function for a given distance. Inspired by Optimad Bitpit. <a href="https://github.com/optimad/bitpit">https://github.com/optimad/bitpit</a>. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Returns the value of the basis function for a given distance. </p>
+<p>Inspired by Optimad Bitpit. <a href="https://github.com/optimad/bitpit">https://github.com/optimad/bitpit</a> </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">basis_function</td><td>basis function to be used for calculation </td></tr>
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -1144,7 +1145,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l02256">2256</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l02704">C0C1</a>, <a class="el" href="shape_8h_source.html#l02955">c0c1()</a>, <a class="el" href="shape_8h_source.html#l02707">C0C2</a>, <a class="el" href="shape_8h_source.html#l02996">c0c2()</a>, <a class="el" href="shape_8h_source.html#l02702">C1C0</a>, <a class="el" href="shape_8h_source.html#l02931">c1c0()</a>, <a class="el" href="shape_8h_source.html#l02705">C1C1</a>, <a class="el" href="shape_8h_source.html#l02968">c1c1()</a>, <a class="el" href="shape_8h_source.html#l02708">C1C2</a>, <a class="el" href="shape_8h_source.html#l03011">c1c2()</a>, <a class="el" href="shape_8h_source.html#l02703">C2C0</a>, <a class="el" href="shape_8h_source.html#l02943">c2c0()</a>, <a class="el" href="shape_8h_source.html#l02706">C2C1</a>, <a class="el" href="shape_8h_source.html#l02982">c2c1()</a>, <a class="el" href="shape_8h_source.html#l02709">C2C2</a>, <a class="el" href="shape_8h_source.html#l03026">c2c2()</a>, <a class="el" href="shape_8h_source.html#l02710">COS</a>, <a class="el" href="shape_8h_source.html#l03039">cos()</a>, <a class="el" href="shape_8h_source.html#l02699">GAUSS90</a>, <a class="el" href="shape_8h_source.html#l02896">gauss90()</a>, <a class="el" href="shape_8h_source.html#l02700">GAUSS95</a>, <a class="el" href="shape_8h_source.html#l02907">gauss95()</a>, <a class="el" href="shape_8h_source.html#l02701">GAUSS99</a>, <a class="el" href="shape_8h_source.html#l02918">gauss99()</a>, <a class="el" href="shape_8h_source.html#l02698">LINEAR</a>, <a class="el" href="shape_8h_source.html#l02886">linear()</a>, <a class="el" href="shape_8h_source.html#l02697">WENDLANDC2</a>, and <a class="el" href="shape_8h_source.html#l02874">wendlandc2()</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l02695">C0C1</a>, <a class="el" href="shape_8h_source.html#l02949">c0c1()</a>, <a class="el" href="shape_8h_source.html#l02698">C0C2</a>, <a class="el" href="shape_8h_source.html#l02987">c0c2()</a>, <a class="el" href="shape_8h_source.html#l02693">C1C0</a>, <a class="el" href="shape_8h_source.html#l02927">c1c0()</a>, <a class="el" href="shape_8h_source.html#l02696">C1C1</a>, <a class="el" href="shape_8h_source.html#l02961">c1c1()</a>, <a class="el" href="shape_8h_source.html#l02699">C1C2</a>, <a class="el" href="shape_8h_source.html#l03001">c1c2()</a>, <a class="el" href="shape_8h_source.html#l02694">C2C0</a>, <a class="el" href="shape_8h_source.html#l02938">c2c0()</a>, <a class="el" href="shape_8h_source.html#l02697">C2C1</a>, <a class="el" href="shape_8h_source.html#l02974">c2c1()</a>, <a class="el" href="shape_8h_source.html#l02700">C2C2</a>, <a class="el" href="shape_8h_source.html#l03015">c2c2()</a>, <a class="el" href="shape_8h_source.html#l02701">COS</a>, <a class="el" href="shape_8h_source.html#l03028">cos()</a>, <a class="el" href="shape_8h_source.html#l02690">GAUSS90</a>, <a class="el" href="shape_8h_source.html#l02893">gauss90()</a>, <a class="el" href="shape_8h_source.html#l02691">GAUSS95</a>, <a class="el" href="shape_8h_source.html#l02904">gauss95()</a>, <a class="el" href="shape_8h_source.html#l02692">GAUSS99</a>, <a class="el" href="shape_8h_source.html#l02915">gauss99()</a>, <a class="el" href="shape_8h_source.html#l02689">LINEAR</a>, <a class="el" href="shape_8h_source.html#l02883">linear()</a>, <a class="el" href="shape_8h_source.html#l02688">WENDLANDC2</a>, and <a class="el" href="shape_8h_source.html#l02871">wendlandc2()</a>.</p>
 
 </div>
 </div>
@@ -1177,8 +1178,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the derivative of the basis function for a given distance. Inspired by Optimad Bitpit. <a href="https://github.com/optimad/bitpit">https://github.com/optimad/bitpit</a>. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Returns the derivative of the basis function for a given distance. </p>
+<p>Inspired by Optimad Bitpit. <a href="https://github.com/optimad/bitpit">https://github.com/optimad/bitpit</a> </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">basis_function</td><td>basis function to be used for calculation </td></tr>
     <tr><td class="paramname">distance</td><td>distance to the node normalized by the support radius </td></tr>
@@ -1188,7 +1189,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l02296">2296</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l02704">C0C1</a>, <a class="el" href="shape_8h_source.html#l03133">c0c1_derivative()</a>, <a class="el" href="shape_8h_source.html#l02707">C0C2</a>, <a class="el" href="shape_8h_source.html#l03170">c0c2_derivative()</a>, <a class="el" href="shape_8h_source.html#l02702">C1C0</a>, <a class="el" href="shape_8h_source.html#l03109">c1c0_derivative()</a>, <a class="el" href="shape_8h_source.html#l02705">C1C1</a>, <a class="el" href="shape_8h_source.html#l03145">c1c1_derivative()</a>, <a class="el" href="shape_8h_source.html#l02708">C1C2</a>, <a class="el" href="shape_8h_source.html#l03182">c1c2_derivative()</a>, <a class="el" href="shape_8h_source.html#l02703">C2C0</a>, <a class="el" href="shape_8h_source.html#l03121">c2c0_derivative()</a>, <a class="el" href="shape_8h_source.html#l02706">C2C1</a>, <a class="el" href="shape_8h_source.html#l03157">c2c1_derivative()</a>, <a class="el" href="shape_8h_source.html#l02709">C2C2</a>, <a class="el" href="shape_8h_source.html#l03197">c2c2_derivative()</a>, <a class="el" href="shape_8h_source.html#l02710">COS</a>, <a class="el" href="shape_8h_source.html#l03210">cosinus_derivative()</a>, <a class="el" href="shape_8h_source.html#l02699">GAUSS90</a>, <a class="el" href="shape_8h_source.html#l03071">gauss90_derivative()</a>, <a class="el" href="shape_8h_source.html#l02700">GAUSS95</a>, <a class="el" href="shape_8h_source.html#l03083">gauss95_derivative()</a>, <a class="el" href="shape_8h_source.html#l02701">GAUSS99</a>, <a class="el" href="shape_8h_source.html#l03095">gauss99_derivative()</a>, <a class="el" href="shape_8h_source.html#l02698">LINEAR</a>, <a class="el" href="shape_8h_source.html#l03061">linear_derivative()</a>, <a class="el" href="shape_8h_source.html#l02697">WENDLANDC2</a>, and <a class="el" href="shape_8h_source.html#l03050">wendlandc2_derivative()</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l02695">C0C1</a>, <a class="el" href="shape_8h_source.html#l03119">c0c1_derivative()</a>, <a class="el" href="shape_8h_source.html#l02698">C0C2</a>, <a class="el" href="shape_8h_source.html#l03153">c0c2_derivative()</a>, <a class="el" href="shape_8h_source.html#l02693">C1C0</a>, <a class="el" href="shape_8h_source.html#l03097">c1c0_derivative()</a>, <a class="el" href="shape_8h_source.html#l02696">C1C1</a>, <a class="el" href="shape_8h_source.html#l03130">c1c1_derivative()</a>, <a class="el" href="shape_8h_source.html#l02699">C1C2</a>, <a class="el" href="shape_8h_source.html#l03164">c1c2_derivative()</a>, <a class="el" href="shape_8h_source.html#l02694">C2C0</a>, <a class="el" href="shape_8h_source.html#l03108">c2c0_derivative()</a>, <a class="el" href="shape_8h_source.html#l02697">C2C1</a>, <a class="el" href="shape_8h_source.html#l03141">c2c1_derivative()</a>, <a class="el" href="shape_8h_source.html#l02700">C2C2</a>, <a class="el" href="shape_8h_source.html#l03178">c2c2_derivative()</a>, <a class="el" href="shape_8h_source.html#l02701">COS</a>, <a class="el" href="shape_8h_source.html#l03191">cosinus_derivative()</a>, <a class="el" href="shape_8h_source.html#l02690">GAUSS90</a>, <a class="el" href="shape_8h_source.html#l03060">gauss90_derivative()</a>, <a class="el" href="shape_8h_source.html#l02691">GAUSS95</a>, <a class="el" href="shape_8h_source.html#l03072">gauss95_derivative()</a>, <a class="el" href="shape_8h_source.html#l02692">GAUSS99</a>, <a class="el" href="shape_8h_source.html#l03084">gauss99_derivative()</a>, <a class="el" href="shape_8h_source.html#l02689">LINEAR</a>, <a class="el" href="shape_8h_source.html#l03050">linear_derivative()</a>, <a class="el" href="shape_8h_source.html#l02688">WENDLANDC2</a>, and <a class="el" href="shape_8h_source.html#l03039">wendlandc2_derivative()</a>.</p>
 
 </div>
 </div>
@@ -1225,7 +1226,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02896">2896</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02893">2893</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1262,7 +1263,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03071">3071</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03060">3060</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1299,7 +1300,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02907">2907</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02904">2904</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1336,7 +1337,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03083">3083</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03072">3072</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1373,7 +1374,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02918">2918</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02915">2915</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1410,7 +1411,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03095">3095</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03084">3084</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1454,7 +1455,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l01735">1735</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l03258">basis_functions</a>, <a class="el" href="shape_8h_source.html#l03226">bounding_box</a>, <a class="el" href="shape_8h_source.html#l01373">Shape&lt; dim &gt;::effective_radius</a>, <a class="el" href="shape_8cc_source.html#l02296">evaluate_basis_function_derivative()</a>, <a class="el" href="shape_8cc_source.html#l01735">gradient()</a>, <a class="el" href="shape_8h_source.html#l03232">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l03256">rotated_nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03257">support_radii</a>, and <a class="el" href="shape_8h_source.html#l03254">weights</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l03239">basis_functions</a>, <a class="el" href="shape_8h_source.html#l03207">bounding_box</a>, <a class="el" href="shape_8h_source.html#l01369">Shape&lt; dim &gt;::effective_radius</a>, <a class="el" href="shape_8cc_source.html#l02296">evaluate_basis_function_derivative()</a>, <a class="el" href="shape_8cc_source.html#l01735">gradient()</a>, <a class="el" href="shape_8h_source.html#l03213">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l03237">rotated_nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03238">support_radii</a>, and <a class="el" href="shape_8h_source.html#l03235">weights</a>.</p>
 
 </div>
 </div>
@@ -1506,7 +1507,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l01664">1664</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l03226">bounding_box</a>, <a class="el" href="shape_8cc_source.html#l01735">gradient()</a>, <a class="el" href="shape_8h_source.html#l01396">Shape&lt; dim &gt;::gradient_cache</a>, <a class="el" href="shape_8h_source.html#l01398">Shape&lt; dim &gt;::part_of_a_composite</a>, <a class="el" href="shape_8cc_source.html#l00207">Shape&lt; dim &gt;::point_to_string()</a>, and <a class="el" href="shape_8cc_source.html#l02337">swap_iterable_nodes()</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l03207">bounding_box</a>, <a class="el" href="shape_8cc_source.html#l01735">gradient()</a>, <a class="el" href="shape_8h_source.html#l01392">Shape&lt; dim &gt;::gradient_cache</a>, <a class="el" href="shape_8h_source.html#l01394">Shape&lt; dim &gt;::part_of_a_composite</a>, <a class="el" href="shape_8cc_source.html#l00207">Shape&lt; dim &gt;::point_to_string()</a>, and <a class="el" href="shape_8cc_source.html#l02337">swap_iterable_nodes()</a>.</p>
 
 </div>
 </div>
@@ -1532,7 +1533,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l01826">1826</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l03226">bounding_box</a>, <a class="el" href="shape_8h_source.html#l01383">Shape&lt; dim &gt;::bounding_box_center</a>, <a class="el" href="shape_8h_source.html#l01381">Shape&lt; dim &gt;::bounding_box_half_length</a>, <a class="el" href="shape_8h_source.html#l03255">nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03225">number_of_nodes</a>, <a class="el" href="shape_8h_source.html#l01391">Shape&lt; dim &gt;::orientation</a>, and <a class="el" href="shape_8cc_source.html#l00122">Shape&lt; dim &gt;::reverse_align_and_center()</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l03207">bounding_box</a>, <a class="el" href="shape_8h_source.html#l01379">Shape&lt; dim &gt;::bounding_box_center</a>, <a class="el" href="shape_8h_source.html#l01377">Shape&lt; dim &gt;::bounding_box_half_length</a>, <a class="el" href="shape_8h_source.html#l03236">nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03206">number_of_nodes</a>, <a class="el" href="shape_8h_source.html#l01387">Shape&lt; dim &gt;::orientation</a>, and <a class="el" href="shape_8cc_source.html#l00122">Shape&lt; dim &gt;::reverse_align_and_center()</a>.</p>
 
 </div>
 </div>
@@ -1569,7 +1570,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02886">2886</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02883">2883</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1606,7 +1607,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03061">3061</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03050">3050</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1627,11 +1628,12 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Load RBF data from file. To be called at initialization, after repartitioning or when shape has moved. This function is used only for RBF shapes and its composites at the moment. </p>
+<p>Load RBF data from file. </p>
+<p>To be called at initialization, after repartitioning or when shape has moved. This function is used only for RBF shapes and its composites at the moment. </p>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l02099">2099</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l03258">basis_functions</a>, <a class="el" href="shape_8h_source.html#l03226">bounding_box</a>, <a class="el" href="shape_8h_source.html#l01373">Shape&lt; dim &gt;::effective_radius</a>, <a class="el" href="shape_8h_source.html#l03224">filename</a>, <a class="el" href="utilities_8cc_source.html#l00299">fill_vectors_from_file()</a>, <a class="el" href="shape_8cc_source.html#l01826">initialize_bounding_box()</a>, <a class="el" href="shape_8h_source.html#l03232">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l03251">maximal_support_radius</a>, <a class="el" href="shape_8h_source.html#l03255">nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03225">number_of_nodes</a>, <a class="el" href="shape_8cc_source.html#l02243">rotate_nodes()</a>, <a class="el" href="shape_8h_source.html#l03256">rotated_nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03257">support_radii</a>, <a class="el" href="shape_8h_source.html#l03259">useful_rbf_nodes</a>, and <a class="el" href="shape_8h_source.html#l03254">weights</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l03239">basis_functions</a>, <a class="el" href="shape_8h_source.html#l03207">bounding_box</a>, <a class="el" href="shape_8h_source.html#l01369">Shape&lt; dim &gt;::effective_radius</a>, <a class="el" href="shape_8h_source.html#l03205">filename</a>, <a class="el" href="utilities_8cc_source.html#l00299">fill_vectors_from_file()</a>, <a class="el" href="shape_8cc_source.html#l01826">initialize_bounding_box()</a>, <a class="el" href="shape_8h_source.html#l03213">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l03232">maximal_support_radius</a>, <a class="el" href="shape_8h_source.html#l03236">nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03206">number_of_nodes</a>, <a class="el" href="shape_8cc_source.html#l02243">rotate_nodes()</a>, <a class="el" href="shape_8h_source.html#l03237">rotated_nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03238">support_radii</a>, <a class="el" href="shape_8h_source.html#l03240">useful_rbf_nodes</a>, and <a class="el" href="shape_8h_source.html#l03235">weights</a>.</p>
 
 </div>
 </div>
@@ -1656,8 +1658,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Remove data that affects only artificial cells (not locally owned and not ghost). The data is removed if it would never be accessed by the local process. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Remove data that affects only artificial cells (not locally owned and not ghost). </p>
+<p>The data is removed if it would never be accessed by the local process. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dof_handler</td><td>the reference to the new dof_handler </td></tr>
     <tr><td class="paramname">mesh_based_precalculations</td><td>mesh-based precalculations that can lead to slight shape misrepresentation (if RBF typed) </td></tr>
@@ -1667,7 +1669,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l02147">2147</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l03258">basis_functions</a>, <a class="el" href="shape_8h_source.html#l03232">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l03247">likely_nodes_map</a>, <a class="el" href="shape_8h_source.html#l03225">number_of_nodes</a>, <a class="el" href="shape_8h_source.html#l03256">rotated_nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03257">support_radii</a>, <a class="el" href="shape_8cc_source.html#l01859">update_precalculations()</a>, <a class="el" href="shape_8h_source.html#l03259">useful_rbf_nodes</a>, and <a class="el" href="shape_8h_source.html#l03254">weights</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l03239">basis_functions</a>, <a class="el" href="shape_8h_source.html#l03213">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l03228">likely_nodes_map</a>, <a class="el" href="shape_8h_source.html#l03206">number_of_nodes</a>, <a class="el" href="shape_8h_source.html#l03237">rotated_nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03238">support_radii</a>, <a class="el" href="shape_8cc_source.html#l01859">update_precalculations()</a>, <a class="el" href="shape_8h_source.html#l03240">useful_rbf_nodes</a>, and <a class="el" href="shape_8h_source.html#l03235">weights</a>.</p>
 
 </div>
 </div>
@@ -1692,7 +1694,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l02243">2243</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l03255">nodes_positions</a>, <a class="el" href="shape_8cc_source.html#l00122">Shape&lt; dim &gt;::reverse_align_and_center()</a>, <a class="el" href="shape_8h_source.html#l03256">rotated_nodes_positions</a>, and <a class="el" href="shape_8h_source.html#l03254">weights</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l03236">nodes_positions</a>, <a class="el" href="shape_8cc_source.html#l00122">Shape&lt; dim &gt;::reverse_align_and_center()</a>, <a class="el" href="shape_8h_source.html#l03237">rotated_nodes_positions</a>, and <a class="el" href="shape_8h_source.html#l03235">weights</a>.</p>
 
 </div>
 </div>
@@ -1721,13 +1723,13 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Return a pointer to a copy of the <a class="el" href="classShape.html" title="A base class used to represent geometrical entities. Its main uses are to return signed distance and ...">Shape</a>. </p>
+<p>Return a pointer to a copy of the <a class="el" href="classShape.html" title="A base class used to represent geometrical entities.">Shape</a>. </p>
 
 <p>Implements <a class="el" href="classShape.html#a25c5903e89944092d7bc932d8b71d996">Shape&lt; dim &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l01808">1808</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l03224">filename</a>, <a class="el" href="shape_8h_source.html#l01391">Shape&lt; dim &gt;::orientation</a>, and <a class="el" href="shape_8h_source.html#l01388">Shape&lt; dim &gt;::position</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l03205">filename</a>, <a class="el" href="shape_8h_source.html#l01387">Shape&lt; dim &gt;::orientation</a>, and <a class="el" href="shape_8h_source.html#l01384">Shape&lt; dim &gt;::position</a>.</p>
 
 </div>
 </div>
@@ -1758,7 +1760,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l02337">2337</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l03232">iterable_nodes</a>, and <a class="el" href="shape_8h_source.html#l03247">likely_nodes_map</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l03213">iterable_nodes</a>, and <a class="el" href="shape_8h_source.html#l03228">likely_nodes_map</a>.</p>
 
 </div>
 </div>
@@ -1794,7 +1796,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l01859">1859</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8cc_source.html#l02034">determine_likely_nodes_for_one_cell()</a>, <a class="el" href="shape_8h_source.html#l03249">dof_handler</a>, <a class="el" href="shape_8h_source.html#l03232">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l03247">likely_nodes_map</a>, <a class="el" href="shape_8h_source.html#l03248">max_number_of_inside_nodes</a>, <a class="el" href="shape_8h_source.html#l03251">maximal_support_radius</a>, <a class="el" href="shape_8h_source.html#l03225">number_of_nodes</a>, <a class="el" href="shape_8h_source.html#l03256">rotated_nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03259">useful_rbf_nodes</a>, and <a class="el" href="shape_8h_source.html#l03254">weights</a>.</p>
+<p class="reference">References <a class="el" href="shape_8cc_source.html#l02034">determine_likely_nodes_for_one_cell()</a>, <a class="el" href="shape_8h_source.html#l03230">dof_handler</a>, <a class="el" href="shape_8h_source.html#l03213">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l03228">likely_nodes_map</a>, <a class="el" href="shape_8h_source.html#l03229">max_number_of_inside_nodes</a>, <a class="el" href="shape_8h_source.html#l03232">maximal_support_radius</a>, <a class="el" href="shape_8h_source.html#l03206">number_of_nodes</a>, <a class="el" href="shape_8h_source.html#l03237">rotated_nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03240">useful_rbf_nodes</a>, and <a class="el" href="shape_8h_source.html#l03235">weights</a>.</p>
 
 </div>
 </div>
@@ -1827,7 +1829,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Return the evaluation of the signed distance function of this solid at the given point evaluation point. The computation and addition of the bounding box distance are necessary since the RBF nodes may not cover the whole simulation domain. In that case, it is assumed that the distance from the RBF object is approximately the same as the distance from the corresponding bounding box. </p>
+<p>Return the evaluation of the signed distance function of this solid at the given point evaluation point. </p>
+<p>The computation and addition of the bounding box distance are necessary since the RBF nodes may not cover the whole simulation domain. In that case, it is assumed that the distance from the RBF object is approximately the same as the distance from the corresponding bounding box.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">evaluation_point</td><td>The point at which the function will be evaluated </td></tr>
@@ -1840,7 +1843,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l01696">1696</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l03258">basis_functions</a>, <a class="el" href="shape_8h_source.html#l03226">bounding_box</a>, <a class="el" href="shape_8h_source.html#l01373">Shape&lt; dim &gt;::effective_radius</a>, <a class="el" href="shape_8cc_source.html#l02256">evaluate_basis_function()</a>, <a class="el" href="shape_8h_source.html#l03232">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l01404">Shape&lt; dim &gt;::layer_thickening</a>, <a class="el" href="shape_8cc_source.html#l00207">Shape&lt; dim &gt;::point_to_string()</a>, <a class="el" href="shape_8h_source.html#l03256">rotated_nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03257">support_radii</a>, <a class="el" href="shape_8cc_source.html#l01696">value()</a>, <a class="el" href="shape_8h_source.html#l01395">Shape&lt; dim &gt;::value_cache</a>, and <a class="el" href="shape_8h_source.html#l03254">weights</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l03239">basis_functions</a>, <a class="el" href="shape_8h_source.html#l03207">bounding_box</a>, <a class="el" href="shape_8h_source.html#l01369">Shape&lt; dim &gt;::effective_radius</a>, <a class="el" href="shape_8cc_source.html#l02256">evaluate_basis_function()</a>, <a class="el" href="shape_8h_source.html#l03213">iterable_nodes</a>, <a class="el" href="shape_8h_source.html#l01400">Shape&lt; dim &gt;::layer_thickening</a>, <a class="el" href="shape_8cc_source.html#l00207">Shape&lt; dim &gt;::point_to_string()</a>, <a class="el" href="shape_8h_source.html#l03237">rotated_nodes_positions</a>, <a class="el" href="shape_8h_source.html#l03238">support_radii</a>, <a class="el" href="shape_8cc_source.html#l01696">value()</a>, <a class="el" href="shape_8h_source.html#l01391">Shape&lt; dim &gt;::value_cache</a>, and <a class="el" href="shape_8h_source.html#l03235">weights</a>.</p>
 
 </div>
 </div>
@@ -1892,7 +1895,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l01634">1634</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l03226">bounding_box</a>, <a class="el" href="shape_8h_source.html#l01373">Shape&lt; dim &gt;::effective_radius</a>, <a class="el" href="shape_8h_source.html#l01398">Shape&lt; dim &gt;::part_of_a_composite</a>, <a class="el" href="shape_8cc_source.html#l00207">Shape&lt; dim &gt;::point_to_string()</a>, <a class="el" href="shape_8cc_source.html#l02337">swap_iterable_nodes()</a>, <a class="el" href="shape_8cc_source.html#l01696">value()</a>, and <a class="el" href="shape_8h_source.html#l01395">Shape&lt; dim &gt;::value_cache</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l03207">bounding_box</a>, <a class="el" href="shape_8h_source.html#l01369">Shape&lt; dim &gt;::effective_radius</a>, <a class="el" href="shape_8h_source.html#l01394">Shape&lt; dim &gt;::part_of_a_composite</a>, <a class="el" href="shape_8cc_source.html#l00207">Shape&lt; dim &gt;::point_to_string()</a>, <a class="el" href="shape_8cc_source.html#l02337">swap_iterable_nodes()</a>, <a class="el" href="shape_8cc_source.html#l01696">value()</a>, and <a class="el" href="shape_8h_source.html#l01391">Shape&lt; dim &gt;::value_cache</a>.</p>
 
 </div>
 </div>
@@ -1929,7 +1932,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02874">2874</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l02871">2871</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1966,7 +1969,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03050">3050</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03039">3039</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1985,7 +1988,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03258">3258</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03239">3239</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -2011,7 +2014,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03226">3226</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03207">3207</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -2037,7 +2040,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03249">3249</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03230">3230</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -2063,7 +2066,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03224">3224</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03205">3205</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -2089,7 +2092,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03232">3232</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03213">3213</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -2115,7 +2118,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03247">3247</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03228">3228</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -2141,7 +2144,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03248">3248</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03229">3229</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -2167,7 +2170,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03251">3251</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03232">3232</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -2185,7 +2188,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03255">3255</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03236">3236</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -2211,7 +2214,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03225">3225</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03206">3206</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -2229,7 +2232,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03256">3256</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03237">3237</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -2247,7 +2250,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03257">3257</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03238">3238</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -2265,7 +2268,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03259">3259</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03240">3240</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -2283,7 +2286,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03254">3254</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l03235">3235</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>

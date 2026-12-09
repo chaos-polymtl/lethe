@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="classHeatTransferAssemblerBDF.html" target="_top" xlink:title="Class that assembles the transient time arising from BDF time integration for the heat transfer solve...">
+<g id="a_Node000001"><a xlink:href="classHeatTransferAssemblerBDF.html" target="_top" xlink:title="Class that assembles the transient term arising from BDF time integration for the heat transfer solve...">
 <polygon fill="white" stroke="#666666" points="433.25,-657.5 283,-657.5 283,-624 433.25,-624 433.25,-657.5"/>
 <text xml:space="preserve" text-anchor="start" x="291" y="-644" font-family="Helvetica,sans-Serif" font-size="10.00">HeatTransferAssemblerBDF</text>
 <text xml:space="preserve" text-anchor="middle" x="358.12" y="-631.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -60,7 +60,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classHeatTransferAssemblerCore.html" target="_top" xlink:title="Class that assembles the core of the heat transfer equation. This class assembles the weak form of: &#160;...">
+<g id="a_Node000003"><a xlink:href="classHeatTransferAssemblerCore.html" target="_top" xlink:title="Assemble the core of the heat transfer equation.">
 <polygon fill="white" stroke="#666666" points="434.38,-553.5 281.88,-553.5 281.88,-520 434.38,-520 434.38,-553.5"/>
 <text xml:space="preserve" text-anchor="start" x="289.88" y="-540" font-family="Helvetica,sans-Serif" font-size="10.00">HeatTransferAssemblerCore</text>
 <text xml:space="preserve" text-anchor="middle" x="358.12" y="-527.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -79,7 +79,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classHeatTransferAssemblerDCDDstabilization.html" target="_top" xlink:title="Class that assembles the Discontinuity&#45;Capturing Directional Dissipation stabilization term for the h...">
+<g id="a_Node000004"><a xlink:href="classHeatTransferAssemblerDCDDstabilization.html" target="_top" xlink:title="Assemble the Discontinuity&#45;Capturing Directional Dissipation stabilization term for the heat transfer...">
 <polygon fill="white" stroke="#666666" points="467.75,-501.5 248.5,-501.5 248.5,-468 467.75,-468 467.75,-501.5"/>
 <text xml:space="preserve" text-anchor="start" x="256.5" y="-488" font-family="Helvetica,sans-Serif" font-size="10.00">HeatTransferAssemblerDCDDstabilization</text>
 <text xml:space="preserve" text-anchor="middle" x="358.12" y="-475.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -98,7 +98,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classHeatTransferAssemblerFreeSurfaceRadiationCLS.html" target="_top" xlink:title="Class that assembles the radiation sink for the heat transfer solver at the free surface (air/metal i...">
+<g id="a_Node000005"><a xlink:href="classHeatTransferAssemblerFreeSurfaceRadiationCLS.html" target="_top" xlink:title="Assemble the radiation sink for the heat transfer solver at the free surface (air/metal interface) wh...">
 <polygon fill="white" stroke="#666666" points="437.38,-449.5 278.88,-449.5 278.88,-416 437.38,-416 437.38,-449.5"/>
 <text xml:space="preserve" text-anchor="start" x="286.88" y="-436" font-family="Helvetica,sans-Serif" font-size="10.00">HeatTransferAssemblerFree</text>
 <text xml:space="preserve" text-anchor="middle" x="358.12" y="-423.25" font-family="Helvetica,sans-Serif" font-size="10.00">SurfaceRadiationCLS&lt; dim &gt;</text>
@@ -117,7 +117,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classHeatTransferAssemblerLaserExponentialDecay.html" target="_top" xlink:title="Class that assembles the laser heating as a volumetric source for the heat transfer solver....">
+<g id="a_Node000006"><a xlink:href="classHeatTransferAssemblerLaserExponentialDecay.html" target="_top" xlink:title="Assemble the laser heating as a volumetric source for the heat transfer solver.">
 <polygon fill="white" stroke="#666666" points="436.25,-397.5 280,-397.5 280,-364 436.25,-364 436.25,-397.5"/>
 <text xml:space="preserve" text-anchor="start" x="288" y="-384" font-family="Helvetica,sans-Serif" font-size="10.00">HeatTransferAssemblerLaser</text>
 <text xml:space="preserve" text-anchor="middle" x="358.12" y="-371.25" font-family="Helvetica,sans-Serif" font-size="10.00">ExponentialDecay&lt; dim &gt;</text>
@@ -136,7 +136,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classHeatTransferAssemblerLaserExponentialDecayCLS.html" target="_top" xlink:title="Class that assembles the laser heating as a volumetric source for the heat transfer solver when CLS i...">
+<g id="a_Node000007"><a xlink:href="classHeatTransferAssemblerLaserExponentialDecayCLS.html" target="_top" xlink:title="Assemble the laser heating as a volumetric source for the heat transfer solver when CLS is enabled.">
 <polygon fill="white" stroke="#666666" points="440,-345.5 276.25,-345.5 276.25,-312 440,-312 440,-345.5"/>
 <text xml:space="preserve" text-anchor="start" x="284.25" y="-332" font-family="Helvetica,sans-Serif" font-size="10.00">HeatTransferAssemblerLaser</text>
 <text xml:space="preserve" text-anchor="middle" x="358.12" y="-319.25" font-family="Helvetica,sans-Serif" font-size="10.00">ExponentialDecayCLS&lt; dim &gt;</text>
@@ -155,7 +155,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="classHeatTransferAssemblerLaserGaussianHeatFluxCLSInterface.html" target="_top" xlink:title="Class that assembles the laser heating as a surface flux for the heat transfer solver when CLS is ena...">
+<g id="a_Node000008"><a xlink:href="classHeatTransferAssemblerLaserGaussianHeatFluxCLSInterface.html" target="_top" xlink:title="Assemble the laser heating as a surface flux for the heat transfer solver when CLS is enabled.">
 <polygon fill="white" stroke="#666666" points="462.12,-293.5 254.12,-293.5 254.12,-260 462.12,-260 462.12,-293.5"/>
 <text xml:space="preserve" text-anchor="start" x="262.12" y="-280" font-family="Helvetica,sans-Serif" font-size="10.00">HeatTransferAssemblerLaser</text>
 <text xml:space="preserve" text-anchor="middle" x="358.12" y="-267.25" font-family="Helvetica,sans-Serif" font-size="10.00">GaussianHeatFluxCLSInterface&lt; dim &gt;</text>
@@ -174,7 +174,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classHeatTransferAssemblerLaserUniformHeatFluxCLSInterface.html" target="_top" xlink:title="Class that assembles the laser heating as a uniform surface flux for the heat transfer solver when CL...">
+<g id="a_Node000009"><a xlink:href="classHeatTransferAssemblerLaserUniformHeatFluxCLSInterface.html" target="_top" xlink:title="Assemble the laser heating as a uniform surface flux for the heat transfer solver when CLS is enabled...">
 <polygon fill="white" stroke="#666666" points="459.5,-241.5 256.75,-241.5 256.75,-208 459.5,-208 459.5,-241.5"/>
 <text xml:space="preserve" text-anchor="start" x="264.75" y="-228" font-family="Helvetica,sans-Serif" font-size="10.00">HeatTransferAssemblerLaser</text>
 <text xml:space="preserve" text-anchor="middle" x="358.12" y="-215.25" font-family="Helvetica,sans-Serif" font-size="10.00">UniformHeatFluxCLSInterface&lt; dim &gt;</text>
@@ -193,7 +193,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="classHeatTransferAssemblerMicrowaveHeatingTimeHarmonicMaxwell.html" target="_top" xlink:title="Class that assembles the time average electromagnetic heating for the heat transfer solver when the t...">
+<g id="a_Node000010"><a xlink:href="classHeatTransferAssemblerMicrowaveHeatingTimeHarmonicMaxwell.html" target="_top" xlink:title="Assemble the time average electromagnetic heating for the heat transfer solver when the time&#45;harmonic...">
 <polygon fill="white" stroke="#666666" points="462.5,-189.5 253.75,-189.5 253.75,-156 462.5,-156 462.5,-189.5"/>
 <text xml:space="preserve" text-anchor="start" x="261.75" y="-176" font-family="Helvetica,sans-Serif" font-size="10.00">HeatTransferAssemblerMicrowave</text>
 <text xml:space="preserve" text-anchor="middle" x="358.12" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">HeatingTimeHarmonicMaxwell&lt; dim &gt;</text>
@@ -250,7 +250,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="classHeatTransferAssemblerViscousDissipationCLS.html" target="_top" xlink:title="Class that assembles the viscous dissipation for the heat transfer solver, for the specific case of C...">
+<g id="a_Node000013"><a xlink:href="classHeatTransferAssemblerViscousDissipationCLS.html" target="_top" xlink:title="Assemble the viscous dissipation for the heat transfer solver, for the specific case of CLS simulatio...">
 <polygon fill="white" stroke="#666666" points="441.88,-33.5 274.38,-33.5 274.38,0 441.88,0 441.88,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="282.38" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">HeatTransferAssemblerViscous</text>
 <text xml:space="preserve" text-anchor="middle" x="358.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">DissipationCLS&lt; dim &gt;</text>

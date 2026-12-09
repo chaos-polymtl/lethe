@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="classBoundaryConditions_1_1HeatTransferBoundaryConditions.html" target="_top" xlink:title="This class manages the boundary conditions for Heat&#45;Transfer solver It introduces the boundary functi...">
+<g id="a_Node000001"><a xlink:href="classBoundaryConditions_1_1HeatTransferBoundaryConditions.html" target="_top" xlink:title="Manage the boundary conditions for the heat transfer solver.">
 <polygon fill="white" stroke="#666666" points="388.25,-46.25 205.75,-46.25 205.75,0 388.25,0 388.25,-46.25"/>
 <text xml:space="preserve" text-anchor="start" x="213.75" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">BoundaryConditions</text>
 <text xml:space="preserve" text-anchor="start" x="213.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">::HeatTransferBoundaryConditions</text>

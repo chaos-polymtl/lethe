@@ -132,7 +132,7 @@ class NavierStokesCLSAssemblerEvaporation&lt; dim &gt;</div><p>Assembles the mom
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00459">459</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00467">467</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a06940663586ed26038a7546e3b40490f" name="a06940663586ed26038a7546e3b40490f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a06940663586ed26038a7546e3b40490f">&#9670;&#160;</a></span>NavierStokesCLSAssemblerEvaporation()</h2>
@@ -163,9 +163,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00463">463</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00471">471</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00496">evaporation_model</a>, <a class="el" href="evaporation__model_8cc_source.html#l00007">EvaporationModel::model_cast()</a>, and <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00493">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00505">evaporation_model</a>, <a class="el" href="evaporation__model_8cc_source.html#l00007">EvaporationModel::model_cast()</a>, and <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00502">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -199,8 +199,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>assemble_matrix Adds the recoil pressure force to the strong residual used by the stabilization terms of the Jacobian. The force does not depend on the velocity or the pressure, so nothing is added to the local matrix. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Adds the recoil pressure force to the strong residual used by the stabilization terms of the Jacobian. </p>
+<p>The force does not depend on the velocity or the pressure, so nothing is added to the local matrix. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">scratch_data</td><td>(see base class) </td></tr>
     <tr><td class="paramname">copy_data</td><td>(see base class) </td></tr>
@@ -212,7 +212,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8cc_source.html#l01028">1028</a> of file <a class="el" href="navier__stokes__cls__assemblers_8cc_source.html">navier_stokes_cls_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00496">evaporation_model</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00825">NavierStokesScratchData&lt; dim &gt;::filtered_phase_gradient_values</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00773">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00826">NavierStokesScratchData&lt; dim &gt;::phase_gradient_values</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00908">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00505">evaporation_model</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00841">NavierStokesScratchData&lt; dim &gt;::filtered_phase_gradient_values</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00789">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00842">NavierStokesScratchData&lt; dim &gt;::phase_gradient_values</a>, <a class="el" href="copy__data_8h_source.html#l00261">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00924">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>.</p>
 
 </div>
 </div>
@@ -245,7 +245,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>assemble_rhs Assembles the rhs </p>
+<p>assemble_rhs Assembles the rhs. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">scratch_data</td><td>(see base class) </td></tr>
@@ -258,7 +258,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8cc_source.html#l01068">1068</a> of file <a class="el" href="navier__stokes__cls__assemblers_8cc_source.html">navier_stokes_cls_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00496">evaporation_model</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00825">NavierStokesScratchData&lt; dim &gt;::filtered_phase_gradient_values</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00784">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00256">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00772">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00773">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00826">NavierStokesScratchData&lt; dim &gt;::phase_gradient_values</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00808">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00908">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00505">evaporation_model</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00841">NavierStokesScratchData&lt; dim &gt;::filtered_phase_gradient_values</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00800">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00259">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00788">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00789">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00842">NavierStokesScratchData&lt; dim &gt;::phase_gradient_values</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00824">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="copy__data_8h_source.html#l00261">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00924">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>.</p>
 
 </div>
 </div>
@@ -285,7 +285,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00496">496</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00505">505</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 
 </div>
 </div>
@@ -311,7 +311,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00493">493</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00502">502</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 
 </div>
 </div>

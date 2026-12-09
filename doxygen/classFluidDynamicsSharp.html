@@ -361,7 +361,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00037">37</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00665">all_spheres</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00663">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00734">combined_shapes</a>, and <a class="el" href="fluid__dynamics__matrix__based_8cc_source.html#l00040">FluidDynamicsMatrixBased&lt; dim &gt;::FluidDynamicsMatrixBased()</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00670">all_spheres</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00668">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00739">combined_shapes</a>, and <a class="el" href="fluid__dynamics__matrix__based_8cc_source.html#l00040">FluidDynamicsMatrixBased&lt; dim &gt;::FluidDynamicsMatrixBased()</a>.</p>
 
 </div>
 </div>
@@ -424,7 +424,7 @@ template&lt;int dim&gt; </div>
 
 <p>Reimplemented from <a class="el" href="classPhysicsSolver.html#ae906f588bf88ac3971565a11b60c0b31">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00574">574</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00578">578</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -462,7 +462,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Apply the prescribed motion of a particle whose dynamics is not integrated, at the end of the current time step. The motion is given by the functions of the particle subsection or, if the particles are loaded from a file, by the constant velocity and angular velocity of the particle. </p>
+<p>Apply the prescribed motion of a particle whose dynamics is not integrated, at the end of the current time step. </p>
+<p>The motion is given by the functions of the particle subsection or, if the particles are loaded from a file, by the constant velocity and angular velocity of the particle.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">particle</td><td>Particle whose position, orientation, velocity and angular velocity are updated.</td></tr>
@@ -474,7 +475,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l02113">2113</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="ib__particle_8h_source.html#l00480">IBParticle&lt; dim &gt;::f_omega</a>, <a class="el" href="ib__particle_8h_source.html#l00488">IBParticle&lt; dim &gt;::f_orientation</a>, <a class="el" href="ib__particle_8h_source.html#l00472">IBParticle&lt; dim &gt;::f_position</a>, <a class="el" href="ib__particle_8h_source.html#l00464">IBParticle&lt; dim &gt;::f_velocity</a>, <a class="el" href="ib__particle_8h_source.html#l00411">IBParticle&lt; dim &gt;::omega</a>, <a class="el" href="ib__particle_8h_source.html#l00401">IBParticle&lt; dim &gt;::orientation</a>, <a class="el" href="ib__particle_8h_source.html#l00331">IBParticle&lt; dim &gt;::position</a>, <a class="el" href="ib__particle_8h_source.html#l00406">IBParticle&lt; dim &gt;::previous_orientation</a>, <a class="el" href="ib__particle_8h_source.html#l00336">IBParticle&lt; dim &gt;::previous_positions</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, and <a class="el" href="ib__particle_8h_source.html#l00381">IBParticle&lt; dim &gt;::velocity</a>.</p>
+<p class="reference">References <a class="el" href="ib__particle_8h_source.html#l00481">IBParticle&lt; dim &gt;::f_omega</a>, <a class="el" href="ib__particle_8h_source.html#l00489">IBParticle&lt; dim &gt;::f_orientation</a>, <a class="el" href="ib__particle_8h_source.html#l00473">IBParticle&lt; dim &gt;::f_position</a>, <a class="el" href="ib__particle_8h_source.html#l00465">IBParticle&lt; dim &gt;::f_velocity</a>, <a class="el" href="ib__particle_8h_source.html#l00412">IBParticle&lt; dim &gt;::omega</a>, <a class="el" href="ib__particle_8h_source.html#l00402">IBParticle&lt; dim &gt;::orientation</a>, <a class="el" href="ib__particle_8h_source.html#l00332">IBParticle&lt; dim &gt;::position</a>, <a class="el" href="ib__particle_8h_source.html#l00407">IBParticle&lt; dim &gt;::previous_orientation</a>, <a class="el" href="ib__particle_8h_source.html#l00337">IBParticle&lt; dim &gt;::previous_positions</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, and <a class="el" href="ib__particle_8h_source.html#l00382">IBParticle&lt; dim &gt;::velocity</a>.</p>
 
 </div>
 </div>
@@ -517,7 +518,7 @@ template&lt;int dim&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cell</td><td>The cell for which the local matrix is assembled.</td></tr>
-    <tr><td class="paramname">scratch_data</td><td>The scratch data which is used to store the calculated finite element information at the gauss point. See the documentation for <a class="el" href="classNavierStokesScratchData.html" title="Class that stores the information required by the assembly procedure for a Navier-Stokes equation....">NavierStokesScratchData</a> for more information</td></tr>
+    <tr><td class="paramname">scratch_data</td><td>The scratch data which is used to store the calculated finite element information at the gauss point. See the documentation for <a class="el" href="classNavierStokesScratchData.html" title="Store the information required by the assembly procedure for a Navier-Stokes equation.">NavierStokesScratchData</a> for more information</td></tr>
     <tr><td class="paramname">copy_data</td><td>The copy data which is used to store the results of the assembly over a cell This function is modified compared to the GLS function to take into account the cells that are cut or inside a particle </td></tr>
   </table>
   </dd>
@@ -527,7 +528,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04152">4152</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00990">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::assemblers</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00717">assemblers_inside_ib</a>, <a class="el" href="navier__stokes__scratch__data_8cc_source.html#l01087">NavierStokesScratchData&lt; dim &gt;::calculate_physical_properties()</a>, <a class="el" href="copy__data_8h_source.html#l00266">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_cut</a>, <a class="el" href="copy__data_8h_source.html#l00265">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_local</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00706">cells_inside_map</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00682">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00935">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::evaluation_point</a>, <a class="el" href="copy__data_8h_source.html#l00257">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_dof_indices</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00993">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::multiphysics</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00693">overconstrained_fluid_cell_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00942">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::previous_solutions</a>, <a class="el" href="navier__stokes__scratch__data_8cc_source.html#l00230">NavierStokesScratchData&lt; dim &gt;::reinit()</a>, <a class="el" href="navier__stokes__scratch__data_8cc_source.html#l00743">NavierStokesScratchData&lt; dim &gt;::reinit_cls()</a>, <a class="el" href="copy__data_8h_source.html#l00241">StabilizedMethodsTensorCopyData&lt; dim &gt;::reset()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00968">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::sdirk_vectors</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00906">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00996">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::assemblers</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00722">assemblers_inside_ib</a>, <a class="el" href="navier__stokes__scratch__data_8cc_source.html#l01087">NavierStokesScratchData&lt; dim &gt;::calculate_physical_properties()</a>, <a class="el" href="copy__data_8h_source.html#l00269">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_cut</a>, <a class="el" href="copy__data_8h_source.html#l00268">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_local</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00711">cells_inside_map</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00687">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00941">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::evaluation_point</a>, <a class="el" href="copy__data_8h_source.html#l00260">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_dof_indices</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::multiphysics</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00698">overconstrained_fluid_cell_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00948">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::previous_solutions</a>, <a class="el" href="navier__stokes__scratch__data_8cc_source.html#l00230">NavierStokesScratchData&lt; dim &gt;::reinit()</a>, <a class="el" href="navier__stokes__scratch__data_8cc_source.html#l00743">NavierStokesScratchData&lt; dim &gt;::reinit_cls()</a>, <a class="el" href="copy__data_8h_source.html#l00244">StabilizedMethodsTensorCopyData&lt; dim &gt;::reset()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00974">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::sdirk_vectors</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>.</p>
 
 </div>
 </div>
@@ -569,7 +570,7 @@ template&lt;int dim&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cell</td><td>The cell for which the local matrix is assembled.</td></tr>
-    <tr><td class="paramname">scratch_data</td><td>The scratch data which is used to store the calculated finite element information at the gauss point. See the documentation for <a class="el" href="classNavierStokesScratchData.html" title="Class that stores the information required by the assembly procedure for a Navier-Stokes equation....">NavierStokesScratchData</a> for more information</td></tr>
+    <tr><td class="paramname">scratch_data</td><td>The scratch data which is used to store the calculated finite element information at the gauss point. See the documentation for <a class="el" href="classNavierStokesScratchData.html" title="Store the information required by the assembly procedure for a Navier-Stokes equation.">NavierStokesScratchData</a> for more information</td></tr>
     <tr><td class="paramname">copy_data</td><td>The copy data which is used to store the results of the assembly over a cell </td></tr>
   </table>
   </dd>
@@ -579,7 +580,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04243">4243</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00990">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::assemblers</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00717">assemblers_inside_ib</a>, <a class="el" href="navier__stokes__scratch__data_8cc_source.html#l01087">NavierStokesScratchData&lt; dim &gt;::calculate_physical_properties()</a>, <a class="el" href="copy__data_8h_source.html#l00266">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_cut</a>, <a class="el" href="copy__data_8h_source.html#l00265">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_local</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00706">cells_inside_map</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00682">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00935">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::evaluation_point</a>, <a class="el" href="copy__data_8h_source.html#l00257">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_dof_indices</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00993">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::multiphysics</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00693">overconstrained_fluid_cell_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00942">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::previous_solutions</a>, <a class="el" href="navier__stokes__scratch__data_8cc_source.html#l00230">NavierStokesScratchData&lt; dim &gt;::reinit()</a>, <a class="el" href="navier__stokes__scratch__data_8cc_source.html#l00743">NavierStokesScratchData&lt; dim &gt;::reinit_cls()</a>, <a class="el" href="copy__data_8h_source.html#l00241">StabilizedMethodsTensorCopyData&lt; dim &gt;::reset()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00968">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::sdirk_vectors</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00906">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00996">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::assemblers</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00722">assemblers_inside_ib</a>, <a class="el" href="navier__stokes__scratch__data_8cc_source.html#l01087">NavierStokesScratchData&lt; dim &gt;::calculate_physical_properties()</a>, <a class="el" href="copy__data_8h_source.html#l00269">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_cut</a>, <a class="el" href="copy__data_8h_source.html#l00268">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_local</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00711">cells_inside_map</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00687">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00941">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::evaluation_point</a>, <a class="el" href="copy__data_8h_source.html#l00260">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_dof_indices</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::multiphysics</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00698">overconstrained_fluid_cell_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00948">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::previous_solutions</a>, <a class="el" href="navier__stokes__scratch__data_8cc_source.html#l00230">NavierStokesScratchData&lt; dim &gt;::reinit()</a>, <a class="el" href="navier__stokes__scratch__data_8cc_source.html#l00743">NavierStokesScratchData&lt; dim &gt;::reinit_cls()</a>, <a class="el" href="copy__data_8h_source.html#l00244">StabilizedMethodsTensorCopyData&lt; dim &gt;::reset()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00974">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::sdirk_vectors</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>.</p>
 
 </div>
 </div>
@@ -611,9 +612,9 @@ template&lt;int dim&gt; </div>
 <p>Call for the assembly of the matrix and the right hand side. </p>
 <dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000001">Deprecated</a></b></dt><dd>This function is to be deprecated when the non-linear solvers have been refactored to call for rhs and matrix assembly seperately. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00153">153</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00156">156</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00665">all_spheres</a>, <a class="el" href="fluid__dynamics__matrix__based_8cc_source.html#l00735">FluidDynamicsMatrixBased&lt; dim &gt;::assemble_system_matrix()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l01032">force_on_ib()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00085">generate_cut_cells_map()</a>, <a class="el" href="physics__solver_8h_source.html#l00167">PhysicsSolver&lt; GlobalVectorType &gt;::get_current_newton_iteration()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l02164">integrate_particles()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00517">optimized_generate_cut_cells_map()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03268">sharp_edge()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00668">some_particles_are_coupled</a>, and <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04978">update_precalculations_for_ib()</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00670">all_spheres</a>, <a class="el" href="fluid__dynamics__matrix__based_8cc_source.html#l00735">FluidDynamicsMatrixBased&lt; dim &gt;::assemble_system_matrix()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l01032">force_on_ib()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00085">generate_cut_cells_map()</a>, <a class="el" href="physics__solver_8h_source.html#l00176">PhysicsSolver&lt; GlobalVectorType &gt;::get_current_newton_iteration()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l02164">integrate_particles()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00517">optimized_generate_cut_cells_map()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03268">sharp_edge()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00673">some_particles_are_coupled</a>, and <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04978">update_precalculations_for_ib()</a>.</p>
 
 </div>
 </div>
@@ -646,7 +647,7 @@ template&lt;int dim&gt; </div>
 <dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000002">Deprecated</a></b></dt><dd>This function is to be deprecated when the non-linear solvers have been refactored to call for rhs and matrix assembly seperately.</dd></dl>
 <p>Modified version of assemble_matrix_and_rhs to include the presence of extra steps. For more detail see the same function in the <a class="el" href="fluid__dynamics__matrix__based_8h.html">fluid_dynamics_matrix_based.h</a> solver. </p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00192">192</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00195">195</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 <p class="reference">References <a class="el" href="fluid__dynamics__matrix__based_8cc_source.html#l00969">FluidDynamicsMatrixBased&lt; dim &gt;::assemble_system_rhs()</a>.</p>
 
@@ -683,7 +684,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00049">49</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00153">assemble_matrix_and_rhs()</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00156">assemble_matrix_and_rhs()</a>.</p>
 
 </div>
 </div>
@@ -718,7 +719,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00058">58</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00192">assemble_rhs()</a>, and <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03268">sharp_edge()</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00195">assemble_rhs()</a>, and <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03268">sharp_edge()</a>.</p>
 
 </div>
 </div>
@@ -774,7 +775,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03117">3117</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00731">ib_dem</a>, <a class="el" href="contact__info_8h_source.html#l00028">particle_particle_contact_info&lt; dim &gt;::particle_two</a>, <a class="el" href="contact__info_8h_source.html#l00030">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, and <a class="el" href="contact__info_8h_source.html#l00029">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00736">ib_dem</a>, <a class="el" href="contact__info_8h_source.html#l00030">particle_particle_contact_info&lt; dim &gt;::particle_two</a>, <a class="el" href="contact__info_8h_source.html#l00032">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, and <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>.</p>
 
 </div>
 </div>
@@ -812,7 +813,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Build a temporary <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> particle handler from the current Sharp-IB particles. </p>
+<p>Build a temporary <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> particle handler from the current Sharp-IB particles. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">particle_handler</td><td>Particle handler that stores the locally owned and ghosted Sharp-IB particles. </td></tr>
@@ -824,7 +825,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03071">3071</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03030">fill_particle_properties()</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00146">LetheGridTools::find_cell_around_point_with_tree()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, and <a class="el" href="update__local__particle__containers_8cc_source.html#l00013">update_particle_container()</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03030">fill_particle_properties()</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00146">LetheGridTools::find_cell_around_point_with_tree()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, and <a class="el" href="update__local__particle__containers_8cc_source.html#l00013">update_particle_container()</a>.</p>
 
 </div>
 </div>
@@ -853,11 +854,12 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Evaluate the L2 error on the computational domain if an analytical solution is given. This function is slightly different from its standard GLS counterpart as the cells that are cut by an immersed boundary should not be taken into account in the error evaluation. See "computation domain" definition in: L. Barbeau, S. Étienne, C. Béguin &amp; B. Blais, «Development of a high-order continuous Galerkin sharp-interface immersed boundary method and its application to incompressible flow problems,» Computers &amp; Fluids, 2020, in press, ref. CAF-D-20-0077. </p>
+<p>Evaluate the L2 error on the computational domain if an analytical solution is given. </p>
+<p>This function is slightly different from its standard GLS counterpart as the cells that are cut by an immersed boundary should not be taken into account in the error evaluation. See "computation domain" definition in: L. Barbeau, S. Étienne, C. Béguin &amp; B. Blais, «Development of a high-order continuous Galerkin sharp-interface immersed boundary method and its application to incompressible flow problems,» Computers &amp; Fluids, 2020, in press, ref. CAF-D-20-0077 </p>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l01845">1845</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00706">cells_inside_map</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00272">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::check_existance_of_bc()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00682">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00935">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::evaluation_point</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00917">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::exact_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00978">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::face_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00031">BoundaryConditions::function_weak</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00976">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00902">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00973">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::number_quadrature_points</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00693">overconstrained_fluid_cell_map</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00938">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::present_solution</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, and <a class="el" href="fluid__dynamics__boundary__conditions_8cc_source.html#l00302">FluidDynamicsVelocityFunctionDefined&lt; dim &gt;::value()</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00711">cells_inside_map</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00272">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::check_existance_of_bc()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00687">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00941">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::evaluation_point</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00923">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::exact_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00984">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::face_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00031">BoundaryConditions::function_weak</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00982">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00979">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::number_quadrature_points</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00698">overconstrained_fluid_cell_map</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::present_solution</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, and <a class="el" href="fluid__dynamics__boundary__conditions_8cc_source.html#l00302">FluidDynamicsVelocityFunctionDefined&lt; dim &gt;::value()</a>.</p>
 
 </div>
 </div>
@@ -895,7 +897,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Return a bool to define if a cell is cut by an IB particle and the local DOFs of the cell for later us. If the cell is cut, the function will return the id of the particle that cut it, else it returns 0. </p>
+<p>Return a bool to define if a cell is cut by an IB particle and the local DOFs of the cell for later use. </p>
+<p>If the cell is cut, the function will return the id of the particle that cut it, else it returns 0.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cell,the</td><td>cell that we verify whether it is cut or not.</td></tr>
@@ -941,7 +944,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Return a bool to define if a cell is cut by an IB. This function is built to handle special cases where the level set is always positive. </p>
+<p>Return a bool to define if a cell is cut by an IB. </p>
+<p>This function is built to handle special cases where the level set is always positive.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cell,the</td><td>cell that we verify whether it is cut or not.</td></tr>
@@ -953,7 +957,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00460">460</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, and <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00914">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, and <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>.</p>
 
 </div>
 </div>
@@ -991,7 +995,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Return a bool to define if a cell is contains inside an IB particle and the local DOFs of the cell for later us. If the cell is cut, the function will return the id of the particle, else it returns 0. </p>
+<p>Return a bool to define if a cell is contained inside an IB particle and the local DOFs of the cell for later use. </p>
+<p>If the cell is cut, the function will return the id of the particle, else it returns 0.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cell,the</td><td>cell that we verify whether it is cut or not.</td></tr>
@@ -1028,11 +1033,12 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>This function checks if all particles are spheres. If one of them is not, the code will use the regular generate_cut_cells function. If all particles are spheres, it uses the optimized_generate_cut_cells. </p>
+<p>Check whether all particles are spheres. </p>
+<p>If one of them is not, the code will use the regular generate_cut_cells function. If all particles are spheres, it uses the optimized_generate_cut_cells. </p>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00061">61</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00665">all_spheres</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00670">all_spheres</a>.</p>
 
 </div>
 </div>
@@ -1061,13 +1067,14 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Copy local cell information to global matrix This function is modified compared to the GLS function to take into account the cells that are cut or inside a particle. </p>
+<p>Copy local cell information to global matrix. </p>
+<p>This function is modified compared to the GLS function to take into account the cells that are cut or inside a particle </p>
 
 <p>Reimplemented from <a class="el" href="classFluidDynamicsMatrixBased.html#ac762ec75cd1d1c47ec5deebd82d54d2c">FluidDynamicsMatrixBased&lt; dim &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04229">4229</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00266">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_cut</a>, <a class="el" href="copy__data_8h_source.html#l00265">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_local</a>, <a class="el" href="copy__data_8h_source.html#l00257">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00255">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_matrix</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00927">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::zero_constraints</a>.</p>
+<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00269">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_cut</a>, <a class="el" href="copy__data_8h_source.html#l00268">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_local</a>, <a class="el" href="copy__data_8h_source.html#l00260">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_matrix</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00933">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::zero_constraints</a>.</p>
 
 </div>
 </div>
@@ -1096,13 +1103,14 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Copy local cell rhs information to global rhs This function is modified compared to the GLS function to take into account the cells that are cut or inside a particle. </p>
+<p>Copy local cell rhs information to global rhs. </p>
+<p>This function is modified compared to the GLS function to take into account the cells that are cut or inside a particle </p>
 
 <p>Reimplemented from <a class="el" href="classFluidDynamicsMatrixBased.html#a368346e9777ffb09492541270ed43198">FluidDynamicsMatrixBased&lt; dim &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04322">4322</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00266">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_cut</a>, <a class="el" href="copy__data_8h_source.html#l00265">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_local</a>, <a class="el" href="copy__data_8h_source.html#l00257">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00256">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00927">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::zero_constraints</a>.</p>
+<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00269">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_cut</a>, <a class="el" href="copy__data_8h_source.html#l00268">StabilizedMethodsTensorCopyData&lt; dim &gt;::cell_is_local</a>, <a class="el" href="copy__data_8h_source.html#l00260">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00259">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00933">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::zero_constraints</a>.</p>
 
 </div>
 </div>
@@ -1131,11 +1139,12 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Defines the particle structure and value based on the parameter file. This structure gives access to the position, velocity, force and other proprieties of each IB particle. All the variables defined for each of the particle are described in the class: IBparticle. see: \ib_particle.h. </p>
+<p>Define the particle structure and value based on the parameter file. </p>
+<p>This structure gives access to the position, velocity, force and other proprieties of each IB particle. All the variables defined for each of the particle are described in the class: IBparticle. see: \ib_particle.h </p>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00775">775</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00663">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00061">check_whether_all_particles_are_sphere()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00734">combined_shapes</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00731">ib_dem</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04710">load_particles_from_file()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00993">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::multiphysics</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00668">some_particles_are_coupled</a>, and <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00726">table_p</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00668">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00061">check_whether_all_particles_are_sphere()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00739">combined_shapes</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00736">ib_dem</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04710">load_particles_from_file()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::multiphysics</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00673">some_particles_are_coupled</a>, and <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00731">table_p</a>.</p>
 
 </div>
 </div>
@@ -1168,18 +1177,18 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Fill <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> particle properties from a Sharp-IB particle state. </p>
+<p>Fill <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> particle properties from a Sharp-IB particle state. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">particle</td><td>Sharp-IB particle whose properties are exported. </td></tr>
-    <tr><td class="paramname">properties</td><td><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> property vector to populate. </td></tr>
+    <tr><td class="paramname">properties</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> property vector to populate. </td></tr>
   </table>
   </dd>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03030">3030</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="ib__particle_8h_source.html#l00341">IBParticle&lt; dim &gt;::fluid_forces</a>, <a class="el" href="ib__particle_8h_source.html#l00372">IBParticle&lt; dim &gt;::fluid_torque</a>, <a class="el" href="ib__particle_8h_source.html#l00311">IBParticle&lt; dim &gt;::mass</a>, <a class="el" href="ib__particle_8h_source.html#l00411">IBParticle&lt; dim &gt;::omega</a>, <a class="el" href="ib__particle_8h_source.html#l00281">IBParticle&lt; dim &gt;::radius</a>, and <a class="el" href="ib__particle_8h_source.html#l00381">IBParticle&lt; dim &gt;::velocity</a>.</p>
+<p class="reference">References <a class="el" href="ib__particle_8h_source.html#l00342">IBParticle&lt; dim &gt;::fluid_forces</a>, <a class="el" href="ib__particle_8h_source.html#l00373">IBParticle&lt; dim &gt;::fluid_torque</a>, <a class="el" href="ib__particle_8h_source.html#l00312">IBParticle&lt; dim &gt;::mass</a>, <a class="el" href="ib__particle_8h_source.html#l00412">IBParticle&lt; dim &gt;::omega</a>, <a class="el" href="ib__particle_8h_source.html#l00282">IBParticle&lt; dim &gt;::radius</a>, and <a class="el" href="ib__particle_8h_source.html#l00382">IBParticle&lt; dim &gt;::velocity</a>.</p>
 
 </div>
 </div>
@@ -1208,11 +1217,12 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Store the solution of the particles dynamics parameters for integration. Defines the table to store the history of each of the particles. </p>
+<p>Store the solution of the particles dynamics parameters for integration. </p>
+<p>Defines the table to store the history of each of the particles. </p>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l02730">2730</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__post__processing_8h_source.html#l00024">DEM::omega</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00996">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00668">some_particles_are_coupled</a>, <a class="el" href="parameters_8h_source.html#l00091">Parameters::SimulationControl::steady</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00727">table_all_p</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00726">table_p</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00052">tensor_nd_to_2d()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00904">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::this_mpi_process</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
+<p class="reference">References <a class="el" href="dem__post__processing_8h_source.html#l00024">DEM::omega</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00673">some_particles_are_coupled</a>, <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00732">table_all_p</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00731">table_p</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00052">tensor_nd_to_2d()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::this_mpi_process</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>
@@ -1245,7 +1255,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l01032">1032</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="rheological__model_8h_source.html#l00690">calculate_shear_rate_magnitude()</a>, <a class="el" href="ib__stencil_8cc_source.html#l00043">IBStencil&lt; dim &gt;::coefficients()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00682">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00701">dof_with_more_then_one_particle</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00935">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::evaluation_point</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00978">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::face_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00713">ib_done</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00976">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00902">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00973">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::number_quadrature_points</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, <a class="el" href="ib__stencil_8cc_source.html#l00191">IBStencil&lt; dim &gt;::point_for_cell_detection()</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00996">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="ib__stencil_8cc_source.html#l00099">IBStencil&lt; dim &gt;::support_points_for_interpolation()</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00026">tensor_nd_to_3d()</a>, and <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00672">vertices_to_cell</a>.</p>
+<p class="reference">References <a class="el" href="rheological__model_8h_source.html#l00691">calculate_shear_rate_magnitude()</a>, <a class="el" href="ib__stencil_8cc_source.html#l00043">IBStencil&lt; dim &gt;::coefficients()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00687">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00706">dof_with_more_then_one_particle</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00941">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::evaluation_point</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00984">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::face_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00718">ib_done</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00982">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00979">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::number_quadrature_points</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, <a class="el" href="ib__stencil_8cc_source.html#l00191">IBStencil&lt; dim &gt;::point_for_cell_detection()</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="ib__stencil_8cc_source.html#l00099">IBStencil&lt; dim &gt;::support_points_for_interpolation()</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00026">tensor_nd_to_3d()</a>, and <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00677">vertices_to_cell</a>.</p>
 
 </div>
 </div>
@@ -1281,7 +1291,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l01703">1703</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00734">combined_shapes</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00682">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00740">levelset_gradient_postprocessor</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00738">levelset_postprocessor</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00693">overconstrained_fluid_cell_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00938">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00906">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00739">combined_shapes</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00687">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00745">levelset_gradient_postprocessor</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00743">levelset_postprocessor</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00698">overconstrained_fluid_cell_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>.</p>
 
 </div>
 </div>
@@ -1314,11 +1324,11 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>This function abstracts the generation of cell candidates that possibly are cut. </p>
+<p>Abstract the generation of cell candidates that possibly are cut. </p>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00655">655</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, and <a class="el" href="#af9f9524f6223b785d5cc644973e23e03">point_inside_cell()</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, and <a class="el" href="#af9f9524f6223b785d5cc644973e23e03">point_inside_cell()</a>.</p>
 
 </div>
 </div>
@@ -1351,7 +1361,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00085">85</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00460">cell_cut_by_p_absolute_distance()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00706">cells_inside_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00682">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00700">dof_overconstrained</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00701">dof_with_more_then_one_particle</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00699">local_dof_overconstrained</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00899">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::locally_owned_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00900">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::locally_relevant_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00976">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00902">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00693">overconstrained_fluid_cell_map</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00460">cell_cut_by_p_absolute_distance()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00711">cells_inside_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00687">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00705">dof_overconstrained</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00706">dof_with_more_then_one_particle</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00704">local_dof_overconstrained</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00905">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::locally_owned_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00906">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::locally_relevant_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00982">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00698">overconstrained_fluid_cell_map</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -1385,9 +1395,9 @@ template&lt;int dim&gt; </div>
 
 <p>Reimplemented from <a class="el" href="classPhysicsSolver.html#a890a9818cde0d3b89e38ece859b7733e">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00551">551</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00555">555</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
-<p class="reference">References <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00724">particle_residual</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00939">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::system_rhs</a>.</p>
+<p class="reference">References <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00729">particle_residual</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00945">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::system_rhs</a>.</p>
 
 </div>
 </div>
@@ -1420,7 +1430,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03182">3182</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03117">build_contact_containers()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03071">build_ib_particle_handler()</a>, <a class="el" href="visualization_8cc_source.html#l00015">Visualization&lt; dim, PropertiesIndex &gt;::build_patches()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00663">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00719">ib_particles_pvdhandler</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00721">ib_particles_pvdhandler_force_chains</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00976">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00902">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="dem__properties_8h_source.html#l00141">DEM::CFDDEMProperties::n_properties</a>, <a class="el" href="set__particle__particle__contact__force__model_8cc_source.html#l00171">set_force_chains_contact_force_model()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00996">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00906">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>, and <a class="el" href="solutions__output_8cc_source.html#l00017">write_vtu_and_pvd()</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03117">build_contact_containers()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03071">build_ib_particle_handler()</a>, <a class="el" href="visualization_8cc_source.html#l00015">Visualization&lt; dim, PropertiesIndex &gt;::build_patches()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00668">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00724">ib_particles_pvdhandler</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00726">ib_particles_pvdhandler_force_chains</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00982">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="dem__properties_8h_source.html#l00141">DEM::CFDDEMProperties::n_properties</a>, <a class="el" href="set__particle__particle__contact__force__model_8cc_source.html#l00171">set_force_chains_contact_force_model()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>, and <a class="el" href="solutions__output_8cc_source.html#l00017">write_vtu_and_pvd()</a>.</p>
 
 </div>
 </div>
@@ -1453,7 +1463,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l02164">2164</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l02113">apply_prescribed_particle_motion()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00734">combined_shapes</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00146">LetheGridTools::find_cell_around_point_with_tree()</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="physics__solver_8h_source.html#l00167">PhysicsSolver&lt; GlobalVectorType &gt;::get_current_newton_iteration()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00731">ib_dem</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="dem__post__processing_8h_source.html#l00024">DEM::omega</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00724">particle_residual</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="parameters_8h_source.html#l00063">Parameters::quiet</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00996">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00668">some_particles_are_coupled</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00906">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l02113">apply_prescribed_particle_motion()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00739">combined_shapes</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00146">LetheGridTools::find_cell_around_point_with_tree()</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="physics__solver_8h_source.html#l00176">PhysicsSolver&lt; GlobalVectorType &gt;::get_current_newton_iteration()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00736">ib_dem</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="dem__post__processing_8h_source.html#l00024">DEM::omega</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00729">particle_residual</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="parameters_8h_source.html#l00063">Parameters::quiet</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00673">some_particles_are_coupled</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>.</p>
 
 </div>
 </div>
@@ -1484,7 +1494,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04710">4710</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="utilities_8cc_source.html#l00352">fill_string_vectors_from_file()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="utilities_8cc_source.html#l00352">fill_string_vectors_from_file()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -1513,8 +1523,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Adapt the mesh around each immersed-boundary particle. The refinement zone is defined by a ring in 2D and a shell in 3D. The outside and inside radius of this ring\shell are defined relative to the particle radius by the immersed-boundary parameters "refine mesh inside radius factor" and "refine mesh outside radius factor". When enabled, distance-based coarsening is also applied outside the corresponding coarsening threshold. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Adapt the mesh around each immersed-boundary particle. </p>
+<p>The refinement zone is defined by a ring in 2D and a shell in 3D. The outside and inside radius of this ring\shell are defined relative to the particle radius by the immersed-boundary parameters "refine mesh inside
+radius factor" and "refine mesh outside radius factor". When enabled, distance-based coarsening is also applied outside the corresponding coarsening threshold. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">initial_refinement</td><td>A bool that indicates if this is the initial refinement cycle. </td></tr>
   </table>
@@ -1523,7 +1534,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00835">835</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00976">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00902">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00996">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00982">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -1552,11 +1563,12 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>This function is only applied if all particles are spheres. It creates two maps (cut_cells_map and cells_inside_map) to access the cells cut by particles and inside the particles, respectively. The map keys are the particle's IDs. The algorithm was optimized to reduce the cost of this step. </p>
+<p>Create two maps, cut_cells_map and cells_inside_map, to access the cells cut by particles and the cells inside the particles, respectively. </p>
+<p>This function is only applicable if all particles are spheres. The map keys are the particle's IDs. The algorithm was optimized to reduce the cost of this step. </p>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00517">517</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00706">cells_inside_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00682">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00655">generate_cut_cell_candidates()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00976">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, and <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00711">cells_inside_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00687">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00655">generate_cut_cell_candidates()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00982">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, and <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>.</p>
 
 </div>
 </div>
@@ -1631,7 +1643,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l01780">1780</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l01845">calculate_L2_error_particles()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01014">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::error_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00917">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::exact_solution</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l01297">NavierStokesBase&lt; dim, VectorType, DofsType &gt;::postprocess_fd()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00996">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l00091">Parameters::SimulationControl::steady</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00906">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l01845">calculate_L2_error_particles()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01020">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::error_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00923">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::exact_solution</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l01297">NavierStokesBase&lt; dim, VectorType, DofsType &gt;::postprocess_fd()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>
@@ -1666,7 +1678,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04477">4477</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00663">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00061">check_whether_all_particles_are_sphere()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="utilities_8cc_source.html#l00253">fill_table_from_file()</a>, <a class="el" href="utilities_8cc_source.html#l00299">fill_vectors_from_file()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03068">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::get_checkpoint_prefix()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00731">ib_dem</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00719">ib_particles_pvdhandler</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02203">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::read_checkpoint()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00726">table_p</a>, and <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04978">update_precalculations_for_ib()</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00668">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00061">check_whether_all_particles_are_sphere()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="utilities_8cc_source.html#l00253">fill_table_from_file()</a>, <a class="el" href="utilities_8cc_source.html#l00299">fill_vectors_from_file()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03068">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::get_checkpoint_prefix()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00736">ib_dem</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00724">ib_particles_pvdhandler</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02203">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::read_checkpoint()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00731">table_p</a>, and <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04978">update_precalculations_for_ib()</a>.</p>
 
 </div>
 </div>
@@ -1705,7 +1717,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00373">373</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8cc_source.html#l00833">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::box_refine_mesh()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00835">mesh_adapt_ib()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00816">NavierStokesBase&lt; dim, VectorType, DofsType &gt;::refine_mesh()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00906">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>, and <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04978">update_precalculations_for_ib()</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8cc_source.html#l00833">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::box_refine_mesh()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00835">mesh_adapt_ib()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00816">NavierStokesBase&lt; dim, VectorType, DofsType &gt;::refine_mesh()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>, and <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04978">update_precalculations_for_ib()</a>.</p>
 
 </div>
 </div>
@@ -1734,13 +1746,14 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>sets up the vector of assembler functions This function is modified compared to the GLS function to take into account the cells that are cut or inside a particle. Refer to 2 different assembler depending on what type of equations is assembled inside the particles. </p>
+<p>sets up the vector of assembler functions. </p>
+<p>This function is modified compared to the GLS function to take into account the cells that are cut or inside a particle. Refer to 2 different assembler depending on what type of equations is assembled inside the particles. </p>
 
 <p>Reimplemented from <a class="el" href="classFluidDynamicsMatrixBased.html#a53dc7e7aba58ac071e69f49b445d6169">FluidDynamicsMatrixBased&lt; dim &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04020">4020</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00990">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::assemblers</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00717">assemblers_inside_ib</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00272">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::check_existance_of_bc()</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00031">BoundaryConditions::function_weak</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00035">BoundaryConditions::outlet</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00032">BoundaryConditions::partial_slip</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00033">BoundaryConditions::pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00996">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l02329">Parameters::VelocitySource::srf</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00042">time_stepping_is_bdf()</a>, and <a class="el" href="time__integration__utilities_8h_source.html#l00060">time_stepping_is_sdirk()</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00996">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::assemblers</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00722">assemblers_inside_ib</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00272">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::check_existance_of_bc()</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00031">BoundaryConditions::function_weak</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00035">BoundaryConditions::outlet</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00032">BoundaryConditions::partial_slip</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00033">BoundaryConditions::pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l02339">Parameters::VelocitySource::srf</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00042">time_stepping_is_bdf()</a>, and <a class="el" href="time__integration__utilities_8h_source.html#l00060">time_stepping_is_sdirk()</a>.</p>
 
 </div>
 </div>
@@ -1769,11 +1782,12 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Modify the system matrix to impose IB condition using the sharp_edge approach. The detail of this approach are presented in : L. Barbeau, S. Étienne, C. Béguin &amp; B. Blais, «Development of a high-order continuous Galerkin sharp-interface immersed boundary method and its application to incompressible flow problems,» Computers &amp; Fluids, 2020, in press, ref. CAF-D-20-00773. </p>
+<p>Modify the system matrix to impose IB condition using the sharp_edge. approach. </p>
+<p>The detail of this approach are presented in : L. Barbeau, S. Étienne, C. Béguin &amp; B. Blais, «Development of a high-order continuous Galerkin sharp-interface immersed boundary method and its application to incompressible flow problems,» Computers &amp; Fluids, 2020, in press, ref. CAF-D-20-00773 </p>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03268">3268</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="#ac4a1ac86521f5f20f32e9acb7b883839">cell_cut()</a>, <a class="el" href="ib__stencil_8cc_source.html#l00043">IBStencil&lt; dim &gt;::coefficients()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00682">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00935">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::evaluation_point</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00340">LetheGridTools::find_cell_around_point_with_neighbors()</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00146">LetheGridTools::find_cell_around_point_with_tree()</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00367">LetheGridTools::find_cells_around_cell()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00713">ib_done</a>, <a class="el" href="ib__stencil_8cc_source.html#l00226">IBStencil&lt; dim &gt;::ib_velocity()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00899">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::locally_owned_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00976">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00928">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::nonzero_constraints</a>, <a class="el" href="ib__stencil_8cc_source.html#l00011">IBStencil&lt; dim &gt;::number_of_interpolation_support_points()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00973">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::number_quadrature_points</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00693">overconstrained_fluid_cell_map</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, <a class="el" href="ib__stencil_8cc_source.html#l00191">IBStencil&lt; dim &gt;::point_for_cell_detection()</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00996">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l00091">Parameters::SimulationControl::steady</a>, <a class="el" href="ib__stencil_8cc_source.html#l00099">IBStencil&lt; dim &gt;::support_points_for_interpolation()</a>, <a class="el" href="fluid__dynamics__matrix__based_8h_source.html#l00312">FluidDynamicsMatrixBased&lt; dim &gt;::system_matrix</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00939">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::system_rhs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00906">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00672">vertices_to_cell</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00927">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::zero_constraints</a>.</p>
+<p class="reference">References <a class="el" href="#ac4a1ac86521f5f20f32e9acb7b883839">cell_cut()</a>, <a class="el" href="ib__stencil_8cc_source.html#l00043">IBStencil&lt; dim &gt;::coefficients()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00687">cut_cells_map</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00941">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::evaluation_point</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::fe</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00340">LetheGridTools::find_cell_around_point_with_neighbors()</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00146">LetheGridTools::find_cell_around_point_with_tree()</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00367">LetheGridTools::find_cells_around_cell()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00718">ib_done</a>, <a class="el" href="ib__stencil_8cc_source.html#l00226">IBStencil&lt; dim &gt;::ib_velocity()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00905">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::locally_owned_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00982">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00934">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::nonzero_constraints</a>, <a class="el" href="ib__stencil_8cc_source.html#l00011">IBStencil&lt; dim &gt;::number_of_interpolation_support_points()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00979">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::number_quadrature_points</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00698">overconstrained_fluid_cell_map</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, <a class="el" href="ib__stencil_8cc_source.html#l00191">IBStencil&lt; dim &gt;::point_for_cell_detection()</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady</a>, <a class="el" href="ib__stencil_8cc_source.html#l00099">IBStencil&lt; dim &gt;::support_points_for_interpolation()</a>, <a class="el" href="fluid__dynamics__matrix__based_8h_source.html#l00316">FluidDynamicsMatrixBased&lt; dim &gt;::system_matrix</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00945">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::system_rhs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00677">vertices_to_cell</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00933">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::zero_constraints</a>.</p>
 
 </div>
 </div>
@@ -1802,14 +1816,14 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>solve Solves the Navier-Stokes problem </p>
+<p>solve Solves the Navier-Stokes problem. </p>
 <p>This functions solves the problem defined by the Navier-Stokes parameter by iterating through time or through the mesh refinements. </p>
 
 <p>Reimplemented from <a class="el" href="classFluidDynamicsMatrixBased.html#a0851f8761d15071cf776a0467b339eaa">FluidDynamicsMatrixBased&lt; dim &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04991">4991</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00665">all_spheres</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00663">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00775">define_particles()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00233">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dynamic_flow_control()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00978">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::face_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00205">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::finish_simulation()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00574">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::finish_time_step()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l02730">finish_time_step_particles()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l01032">force_on_ib()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::forcing_function</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00085">generate_cut_cells_map()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03182">handle_dem_particle_output_and_postprocessing()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00731">ib_dem</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00713">ib_done</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l02164">integrate_particles()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00665">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::iterate()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00976">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00993">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::multiphysics</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00517">optimized_generate_cut_cells_map()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00217">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::postprocess()</a>, <a class="el" href="grids_8cc_source.html#l00447">read_mesh_and_manifolds()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00373">refinement_control()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00253">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::set_initial_condition()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00236">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::setup_dofs()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00996">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00668">some_particles_are_coupled</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00906">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02152">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::update_boundary_conditions()</a>, <a class="el" href="fluid__dynamics__matrix__based_8cc_source.html#l00272">FluidDynamicsMatrixBased&lt; dim &gt;::update_multiphysics_time_average_solution()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04978">update_precalculations_for_ib()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00051">vertices_cell_mapping()</a>, and <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l01678">write_force_ib()</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00670">all_spheres</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00668">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00775">define_particles()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00233">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dynamic_flow_control()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00984">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::face_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00206">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::finish_simulation()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00574">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::finish_time_step()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l02730">finish_time_step_particles()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l01032">force_on_ib()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::forcing_function</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00085">generate_cut_cells_map()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l03182">handle_dem_particle_output_and_postprocessing()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00736">ib_dem</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00718">ib_done</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l02164">integrate_particles()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00665">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::iterate()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00982">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::multiphysics</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00517">optimized_generate_cut_cells_map()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00218">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::postprocess()</a>, <a class="el" href="grids_8cc_source.html#l00447">read_mesh_and_manifolds()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00373">refinement_control()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00254">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::set_initial_condition()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00237">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::setup_dofs()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00673">some_particles_are_coupled</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::triangulation</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02152">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::update_boundary_conditions()</a>, <a class="el" href="fluid__dynamics__matrix__based_8cc_source.html#l00272">FluidDynamicsMatrixBased&lt; dim &gt;::update_multiphysics_time_average_solution()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04978">update_precalculations_for_ib()</a>, <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00051">vertices_cell_mapping()</a>, and <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l01678">write_force_ib()</a>.</p>
 
 </div>
 </div>
@@ -1842,7 +1856,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04978">4978</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, and <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, and <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>.</p>
 
 </div>
 </div>
@@ -1871,11 +1885,12 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Map the vertex index to the cell that includes that vertex. This map is used to find all the cell close to a specific vertex. </p>
+<p>Map the vertex index to the cell that includes that vertex. </p>
+<p>This map is used to find all the cell close to a specific vertex. </p>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l00051">51</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00907">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00022">LetheGridTools::vertices_cell_mapping()</a>, and <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00672">vertices_to_cell</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::dof_handler</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00022">LetheGridTools::vertices_cell_mapping()</a>, and <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00677">vertices_to_cell</a>.</p>
 
 </div>
 </div>
@@ -1904,7 +1919,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Write a gls_sharp simulation checkpointing to allow for gls_sharp simulation restart This function stores all the previous' particles states in one file. Each row corresponds to one particle state. The file is structured as follows: </p>
+<p>Write a gls_sharp simulation checkpointing to allow for gls_sharp simulation restart. </p>
+<p>This function stores all the previous' particles states in one file. Each row corresponds to one particle state. The file is structured as follows:</p>
 <p>P0 state at time t</p>
 <p>P0 state at time t-dt</p>
 <p>P0 state at time t-2dt</p>
@@ -1917,7 +1933,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l04337">4337</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8cc_source.html#l03068">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::get_checkpoint_prefix()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00719">ib_particles_pvdhandler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00902">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::pvdhandler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00996">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, and <a class="el" href="navier__stokes__base_8cc_source.html#l03008">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::write_checkpoint()</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8cc_source.html#l03068">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::get_checkpoint_prefix()</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00724">ib_particles_pvdhandler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::pvdhandler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_control</a>, and <a class="el" href="navier__stokes__base_8cc_source.html#l03008">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::write_checkpoint()</a>.</p>
 
 </div>
 </div>
@@ -1950,7 +1966,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8cc_source.html#l01678">1678</a> of file <a class="el" href="fluid__dynamics__sharp_8cc_source.html">fluid_dynamics_sharp.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00902">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">particles</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00726">table_p</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00904">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::this_mpi_process</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00916">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::mpi_communicator</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">particles</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::simulation_parameters</a>, <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00731">table_p</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00910">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;::this_mpi_process</a>.</p>
 
 </div>
 </div>
@@ -1977,7 +1993,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00665">665</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00670">670</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2003,7 +2019,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00717">717</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00722">722</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2029,7 +2045,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00706">706</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00711">711</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2056,7 +2072,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Members </p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00663">663</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00668">668</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2082,7 +2098,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00734">734</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00739">739</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2108,7 +2124,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00682">682</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00687">687</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2134,7 +2150,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00700">700</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00705">705</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2160,7 +2176,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00701">701</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00706">706</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2186,7 +2202,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00731">731</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00736">736</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2212,7 +2228,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00713">713</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00718">718</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2238,7 +2254,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00719">719</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00724">724</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2264,7 +2280,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00721">721</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00726">726</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2290,7 +2306,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00740">740</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00745">745</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2316,7 +2332,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00738">738</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00743">743</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2342,7 +2358,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00699">699</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00704">704</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2368,7 +2384,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00693">693</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00698">698</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2394,7 +2410,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00724">724</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00729">729</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2420,7 +2436,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00723">723</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00728">728</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2446,7 +2462,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00668">668</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00673">673</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2472,7 +2488,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00727">727</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00732">732</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2498,7 +2514,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00726">726</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00731">731</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>
@@ -2524,7 +2540,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00672">672</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__sharp_8h_source.html#l00677">677</a> of file <a class="el" href="fluid__dynamics__sharp_8h_source.html">fluid_dynamics_sharp.h</a>.</p>
 
 </div>
 </div>

@@ -340,7 +340,7 @@ template&lt;int dim, typename number&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00035">35</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00206">cfd_dem_parameters</a>, <a class="el" href="parameters__cfd__dem_8h_source.html#l00144">Parameters::modelA</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8cc_source.html#l00079">NavierStokesOperatorBase&lt; dim, number &gt;::NavierStokesOperatorBase()</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00704">NavierStokesOperatorBase&lt; dim, number &gt;::store_previous_hessian</a>, and <a class="el" href="parameters__cfd__dem_8h_source.html#l00255">Parameters::CFDDEM::vans_model</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00210">cfd_dem_parameters</a>, <a class="el" href="parameters__cfd__dem_8h_source.html#l00144">Parameters::modelA</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8cc_source.html#l00079">NavierStokesOperatorBase&lt; dim, number &gt;::NavierStokesOperatorBase()</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00725">NavierStokesOperatorBase&lt; dim, number &gt;::store_previous_hessian</a>, and <a class="el" href="parameters__cfd__dem_8h_source.html#l00255">Parameters::CFDDEM::vans_model</a>.</p>
 
 </div>
 </div>
@@ -370,13 +370,14 @@ template&lt;int dim, typename number&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Precompute the forcing term at the quadrature points. In addition to the momentum forcing term, this also precomputes the mass source term, which is the last component of the forcing function. As in the matrix-based solvers, the mass source term is added to the continuity equation and its momentum (mass source times velocity) is added to the momentum equation. </p>
+<p>Precompute the forcing term at the quadrature points. </p>
+<p>In addition to the momentum forcing term, this also precomputes the mass source term, which is the last component of the forcing function. As in the matrix-based solvers, the mass source term is added to the continuity equation and its momentum (mass source times velocity) is added to the momentum equation. </p>
 
 <p>Reimplemented from <a class="el" href="classNavierStokesOperatorBase.html#ab28f65d6c368e788ff8faeb2f1750dcc">NavierStokesOperatorBase&lt; dim, number &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8cc_source.html#l00057">57</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8cc_source.html">fluid_dynamics_vans_matrix_free_operators.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__matrix__free__operators_8cc_source.html#l00395">NavierStokesOperatorBase&lt; dim, number &gt;::compute_forcing_term()</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00061">evaluate_function()</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00716">NavierStokesOperatorBase&lt; dim, number &gt;::forcing_function</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00175">mass_source_terms</a>, and <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00639">NavierStokesOperatorBase&lt; dim, number &gt;::matrix_free</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__matrix__free__operators_8cc_source.html#l00395">NavierStokesOperatorBase&lt; dim, number &gt;::compute_forcing_term()</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00065">evaluate_function()</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00737">NavierStokesOperatorBase&lt; dim, number &gt;::forcing_function</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00179">mass_source_terms</a>, and <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00656">NavierStokesOperatorBase&lt; dim, number &gt;::matrix_free</a>.</p>
 
 </div>
 </div>
@@ -431,7 +432,8 @@ template&lt;int dim, typename number&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Compute the terms required to assemble the particle-fluid forces at the gauss points. The function gathers the particle-fluid force (without drag), the particle-fluid drag and the particle velocity. The function assumes that the all of the fields gathered from the projectors are the forces acting on the particles due to the fluid. Consequently, since this aims to gather the forces that apply on the fluid due to the particles, a (-) multiplicator is applied during the gathering stage. With these three elements, the full particle-fluid coupling and its jacobian can be established within the matrix-free operator. </p>
+<p>Compute the terms required to assemble the particle-fluid forces at the gauss points. </p>
+<p>The function gathers the particle-fluid force (without drag), the particle-fluid drag and the particle velocity. The function assumes that the all of the fields gathered from the projectors are the forces acting on the particles due to the fluid. Consequently, since this aims to gather the forces that apply on the fluid due to the particles, a (-) multiplicator is applied during the gathering stage. With these three elements, the full particle-fluid coupling and its jacobian can be established within the matrix-free operator.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">fp_force_dof_handler</td><td>The dof handler associated with the particle-fluid forces. </td></tr>
@@ -448,7 +450,7 @@ template&lt;int dim, typename number&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8cc_source.html#l00216">216</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8cc_source.html">fluid_dynamics_vans_matrix_free_operators.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00206">cfd_dem_parameters</a>, <a class="el" href="parameters__cfd__dem_8h_source.html#l00134">Parameters::fully_explicit</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00639">NavierStokesOperatorBase&lt; dim, number &gt;::matrix_free</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00197">momentum_transfer_coefficient</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00189">particle_fluid_drag</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00182">particle_fluid_force</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00193">particle_velocity</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00740">NavierStokesOperatorBase&lt; dim, number &gt;::properties_manager</a>, and <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l01002">NavierStokesOperatorBase&lt; dim, number &gt;::timer</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00210">cfd_dem_parameters</a>, <a class="el" href="parameters__cfd__dem_8h_source.html#l00134">Parameters::fully_explicit</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00656">NavierStokesOperatorBase&lt; dim, number &gt;::matrix_free</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00201">momentum_transfer_coefficient</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00193">particle_fluid_drag</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00186">particle_fluid_force</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00197">particle_velocity</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00761">NavierStokesOperatorBase&lt; dim, number &gt;::properties_manager</a>, and <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l01026">NavierStokesOperatorBase&lt; dim, number &gt;::timer</a>.</p>
 
 </div>
 </div>
@@ -478,7 +480,8 @@ template&lt;int dim, typename number&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Compute the void fraction at the fluid quadrature point. This essentially calculates the void fraction, the void fraction gradient and the time derivative of the void fraction. </p>
+<p>Compute the void fraction at the fluid quadrature point. </p>
+<p>This essentially calculates the void fraction, the void fraction gradient and the time derivative of the void fraction.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">void_fraction_dof_handler</td><td>The dof handler associated with the void fraction</td></tr>
@@ -490,7 +493,7 @@ template&lt;int dim, typename number&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8cc_source.html#l00087">87</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8cc_source.html">fluid_dynamics_vans_matrix_free_operators.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00639">NavierStokesOperatorBase&lt; dim, number &gt;::matrix_free</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00171">time_derivative_void_fraction</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l01002">NavierStokesOperatorBase&lt; dim, number &gt;::timer</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00163">void_fraction</a>, and <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00167">void_fraction_gradient</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00656">NavierStokesOperatorBase&lt; dim, number &gt;::matrix_free</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00175">time_derivative_void_fraction</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l01026">NavierStokesOperatorBase&lt; dim, number &gt;::timer</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00167">void_fraction</a>, and <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00171">void_fraction_gradient</a>.</p>
 
 </div>
 </div>
@@ -532,7 +535,7 @@ template&lt;int dim, typename number&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8cc_source.html#l00522">522</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8cc_source.html">fluid_dynamics_vans_matrix_free_operators.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00722">NavierStokesOperatorBase&lt; dim, number &gt;::beta_force</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00206">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00757">NavierStokesOperatorBase&lt; dim, number &gt;::enable_hessians_jacobian</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00716">NavierStokesOperatorBase&lt; dim, number &gt;::forcing_function</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00769">NavierStokesOperatorBase&lt; dim, number &gt;::forcing_terms</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00201">grad_div_gamma</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00682">NavierStokesOperatorBase&lt; dim, number &gt;::has_solids</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00175">mass_source_terms</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00197">momentum_transfer_coefficient</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00799">NavierStokesOperatorBase&lt; dim, number &gt;::nonlinear_previous_gradient</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00815">NavierStokesOperatorBase&lt; dim, number &gt;::nonlinear_previous_hessian</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00807">NavierStokesOperatorBase&lt; dim, number &gt;::nonlinear_previous_hessian_diagonal</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00791">NavierStokesOperatorBase&lt; dim, number &gt;::nonlinear_previous_values</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00189">particle_fluid_drag</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00182">particle_fluid_force</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00193">particle_velocity</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00740">NavierStokesOperatorBase&lt; dim, number &gt;::properties_manager</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00734">NavierStokesOperatorBase&lt; dim, number &gt;::simulation_control</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00674">NavierStokesOperatorBase&lt; dim, number &gt;::solid_cell_mask</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00869">NavierStokesOperatorBase&lt; dim, number &gt;::stabilization_parameter</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00823">NavierStokesOperatorBase&lt; dim, number &gt;::time_derivatives_previous_solutions</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00042">time_stepping_is_bdf()</a>, <a class="el" href="multiphysics_8h_source.html#l00044">void_fraction</a>, and <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00167">void_fraction_gradient</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00743">NavierStokesOperatorBase&lt; dim, number &gt;::beta_force</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00210">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00779">NavierStokesOperatorBase&lt; dim, number &gt;::enable_hessians_jacobian</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00737">NavierStokesOperatorBase&lt; dim, number &gt;::forcing_function</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00791">NavierStokesOperatorBase&lt; dim, number &gt;::forcing_terms</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00205">grad_div_gamma</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00703">NavierStokesOperatorBase&lt; dim, number &gt;::has_solids</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00179">mass_source_terms</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00201">momentum_transfer_coefficient</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00821">NavierStokesOperatorBase&lt; dim, number &gt;::nonlinear_previous_gradient</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00837">NavierStokesOperatorBase&lt; dim, number &gt;::nonlinear_previous_hessian</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00829">NavierStokesOperatorBase&lt; dim, number &gt;::nonlinear_previous_hessian_diagonal</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00813">NavierStokesOperatorBase&lt; dim, number &gt;::nonlinear_previous_values</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00193">particle_fluid_drag</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00186">particle_fluid_force</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00197">particle_velocity</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00761">NavierStokesOperatorBase&lt; dim, number &gt;::properties_manager</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00755">NavierStokesOperatorBase&lt; dim, number &gt;::simulation_control</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00693">NavierStokesOperatorBase&lt; dim, number &gt;::solid_cell_mask</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00891">NavierStokesOperatorBase&lt; dim, number &gt;::stabilization_parameter</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00845">NavierStokesOperatorBase&lt; dim, number &gt;::time_derivatives_previous_solutions</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00042">time_stepping_is_bdf()</a>, <a class="el" href="multiphysics_8h_source.html#l00044">void_fraction</a>, and <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00171">void_fraction_gradient</a>.</p>
 
 </div>
 </div>
@@ -573,7 +576,7 @@ template&lt;int dim, typename number&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8cc_source.html#l00010">10</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8cc_source.html">fluid_dynamics_vans_matrix_free_operators.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00206">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8cc_source.html#l00953">NavierStokesOperatorBase&lt; dim, number &gt;::evaluate_non_linear_term_and_calculate_tau()</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00201">grad_div_gamma</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00639">NavierStokesOperatorBase&lt; dim, number &gt;::matrix_free</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00740">NavierStokesOperatorBase&lt; dim, number &gt;::properties_manager</a>, <a class="el" href="parameters_8h_source.html#l01009">Parameters::Stabilization::pspg_supg</a>, and <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00728">NavierStokesOperatorBase&lt; dim, number &gt;::stabilization</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00210">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8cc_source.html#l00953">NavierStokesOperatorBase&lt; dim, number &gt;::evaluate_non_linear_term_and_calculate_tau()</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00205">grad_div_gamma</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00656">NavierStokesOperatorBase&lt; dim, number &gt;::matrix_free</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00761">NavierStokesOperatorBase&lt; dim, number &gt;::properties_manager</a>, <a class="el" href="parameters_8h_source.html#l01013">Parameters::Stabilization::pspg_supg</a>, and <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00749">NavierStokesOperatorBase&lt; dim, number &gt;::stabilization</a>.</p>
 
 </div>
 </div>
@@ -632,7 +635,7 @@ template&lt;int dim, typename number&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8cc_source.html#l00809">809</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8cc_source.html">fluid_dynamics_vans_matrix_free_operators.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00722">NavierStokesOperatorBase&lt; dim, number &gt;::beta_force</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00206">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00763">NavierStokesOperatorBase&lt; dim, number &gt;::enable_hessians_residual</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00716">NavierStokesOperatorBase&lt; dim, number &gt;::forcing_function</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00769">NavierStokesOperatorBase&lt; dim, number &gt;::forcing_terms</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00201">grad_div_gamma</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00682">NavierStokesOperatorBase&lt; dim, number &gt;::has_solids</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00175">mass_source_terms</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00639">NavierStokesOperatorBase&lt; dim, number &gt;::matrix_free</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00197">momentum_transfer_coefficient</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00189">particle_fluid_drag</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00182">particle_fluid_force</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00193">particle_velocity</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00740">NavierStokesOperatorBase&lt; dim, number &gt;::properties_manager</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00734">NavierStokesOperatorBase&lt; dim, number &gt;::simulation_control</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00674">NavierStokesOperatorBase&lt; dim, number &gt;::solid_cell_mask</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00869">NavierStokesOperatorBase&lt; dim, number &gt;::stabilization_parameter</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00171">time_derivative_void_fraction</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00823">NavierStokesOperatorBase&lt; dim, number &gt;::time_derivatives_previous_solutions</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00042">time_stepping_is_bdf()</a>, <a class="el" href="multiphysics_8h_source.html#l00044">void_fraction</a>, and <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00167">void_fraction_gradient</a>.</p>
+<p class="reference">References <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00743">NavierStokesOperatorBase&lt; dim, number &gt;::beta_force</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00210">cfd_dem_parameters</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00785">NavierStokesOperatorBase&lt; dim, number &gt;::enable_hessians_residual</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00737">NavierStokesOperatorBase&lt; dim, number &gt;::forcing_function</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00791">NavierStokesOperatorBase&lt; dim, number &gt;::forcing_terms</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00205">grad_div_gamma</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00703">NavierStokesOperatorBase&lt; dim, number &gt;::has_solids</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00179">mass_source_terms</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00656">NavierStokesOperatorBase&lt; dim, number &gt;::matrix_free</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00201">momentum_transfer_coefficient</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00193">particle_fluid_drag</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00186">particle_fluid_force</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00197">particle_velocity</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00761">NavierStokesOperatorBase&lt; dim, number &gt;::properties_manager</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00755">NavierStokesOperatorBase&lt; dim, number &gt;::simulation_control</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00693">NavierStokesOperatorBase&lt; dim, number &gt;::solid_cell_mask</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00891">NavierStokesOperatorBase&lt; dim, number &gt;::stabilization_parameter</a>, <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00175">time_derivative_void_fraction</a>, <a class="el" href="fluid__dynamics__matrix__free__operators_8h_source.html#l00845">NavierStokesOperatorBase&lt; dim, number &gt;::time_derivatives_previous_solutions</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00042">time_stepping_is_bdf()</a>, <a class="el" href="multiphysics_8h_source.html#l00044">void_fraction</a>, and <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00171">void_fraction_gradient</a>.</p>
 
 </div>
 </div>
@@ -660,7 +663,7 @@ template&lt;int dim, typename number&gt; </div>
 </div><div class="memdoc">
 <p>Internal copy of the CFD-DEM parameters. This is used for grad-div stabilization and the drag coupling, but also to ensure that model A of the VANS equations is used, since model B is not supported. </p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00206">206</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00210">210</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
 
 </div>
 </div>
@@ -687,7 +690,7 @@ template&lt;int dim, typename number&gt; </div>
 </div><div class="memdoc">
 <p>Table with correct alignment for vectorization to store the values of the grad-div gamma parameter </p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00201">201</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00205">205</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
 
 </div>
 </div>
@@ -714,7 +717,7 @@ template&lt;int dim, typename number&gt; </div>
 </div><div class="memdoc">
 <p>Table with correct alignment for vectorization to store the values of the mass source term, which is the last component of the forcing function </p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00175">175</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00179">179</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
 
 </div>
 </div>
@@ -741,7 +744,7 @@ template&lt;int dim, typename number&gt; </div>
 </div><div class="memdoc">
 <p>Table with correct alignment for vectorization to store the values of the momentum transfer coefficient. </p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00197">197</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00201">201</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
 
 </div>
 </div>
@@ -768,7 +771,7 @@ template&lt;int dim, typename number&gt; </div>
 </div><div class="memdoc">
 <p>Table with correct alignment for vectorization to store the values of the particle-fluid drag. The drag force in this table is volumetric, resulting from the projection used, applied on the fluid by the particles and divided by the fluid density. It is only gathered for an explicit drag coupling. </p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00189">189</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00193">193</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
 
 </div>
 </div>
@@ -795,7 +798,7 @@ template&lt;int dim, typename number&gt; </div>
 </div><div class="memdoc">
 <p>Table with correct alignment for vectorization to store the values of the particle-fluid forces (without drag). These are the volumetric forces applied on the fluid by the particles, that is minus the projected hydrodynamic forces applied on the particles, divided by the fluid density. </p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00182">182</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00186">186</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
 
 </div>
 </div>
@@ -822,7 +825,7 @@ template&lt;int dim, typename number&gt; </div>
 </div><div class="memdoc">
 <p>Table with correct alignment for vectorization to store the values of the particle velocity. </p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00193">193</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00197">197</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
 
 </div>
 </div>
@@ -849,7 +852,7 @@ template&lt;int dim, typename number&gt; </div>
 </div><div class="memdoc">
 <p>Table with correct alignment for vectorization to store the values of the time derivative of the void fraction </p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00171">171</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00175">175</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
 
 </div>
 </div>
@@ -876,7 +879,7 @@ template&lt;int dim, typename number&gt; </div>
 </div><div class="memdoc">
 <p>Table with correct alignment for vectorization to store the values of the void fraction </p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00163">163</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00167">167</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
 
 </div>
 </div>
@@ -903,7 +906,7 @@ template&lt;int dim, typename number&gt; </div>
 </div><div class="memdoc">
 <p>Table with correct alignment for vectorization to store the values of the void fraction gradient </p>
 
-<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00167">167</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html#l00171">171</a> of file <a class="el" href="fluid__dynamics__vans__matrix__free__operators_8h_source.html">fluid_dynamics_vans_matrix_free_operators.h</a>.</p>
 
 </div>
 </div>

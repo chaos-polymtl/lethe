@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="classTracerAssemblerBoundaryNitsche.html" target="_top" xlink:title="Assembles Nitsche&#39;s method for boundary faces. This assembler is only required when solving the Trace...">
+<g id="a_Node000001"><a xlink:href="classTracerAssemblerBoundaryNitsche.html" target="_top" xlink:title="Assembles Nitsche&#39;s method for boundary faces.">
 <polygon fill="white" stroke="#666666" points="413.75,-85.5 233.5,-85.5 233.5,-52 413.75,-52 413.75,-85.5"/>
 <text xml:space="preserve" text-anchor="start" x="241.5" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">TracerAssemblerBoundaryNitsche</text>
 <text xml:space="preserve" text-anchor="middle" x="323.62" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -41,7 +41,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classTracerAssemblerSIPG.html" target="_top" xlink:title="Assembles the symmetric interior penalty (SIPG) method (or Nitsche&#39;s method) for internal faces....">
+<g id="a_Node000002"><a xlink:href="classTracerAssemblerSIPG.html" target="_top" xlink:title="Assembles the symmetric interior penalty (SIPG) method (or Nitsche&#39;s method) for internal faces.">
 <polygon fill="white" stroke="#666666" points="383.38,-33.5 263.88,-33.5 263.88,0 383.38,0 383.38,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="271.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">TracerAssemblerSIPG</text>
 <text xml:space="preserve" text-anchor="middle" x="323.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>

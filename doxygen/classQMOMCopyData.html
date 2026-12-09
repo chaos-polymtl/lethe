@@ -115,9 +115,10 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ae446c77f62f63e86ed87af70c78c3a8b" id="r_ae446c77f62f63e86ed87af70c78c3a8b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structQMOMCopyData_1_1FaceData.html">FaceData</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae446c77f62f63e86ed87af70c78c3a8b">face_data</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Local contributions of one cell to the transport matrix, shared by all the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> components, and to the right-hand side of every component. The contributions of the interior faces to the matrix are stored separately, since they couple the degrees of freedom of two cells. </p>
+<div class="textblock"><p>Local contributions of one cell to the transport matrix, shared by all the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> components, and to the right-hand side of every component. </p>
+<p>The contributions of the interior faces to the matrix are stored separately, since they couple the degrees of freedom of two cells. </p>
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00158">158</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00160">160</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a0d14ad740bd4af434b3cc1fde670f15d" name="a0d14ad740bd4af434b3cc1fde670f15d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0d14ad740bd4af434b3cc1fde670f15d">&#9670;&#160;</a></span>QMOMCopyData()</h2>
@@ -155,9 +156,9 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00167">167</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00169">169</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
-<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00181">local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00174">local_matrix</a>, and <a class="el" href="copy__data_8h_source.html#l00178">local_rhs</a>.</p>
+<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00183">local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00176">local_matrix</a>, and <a class="el" href="copy__data_8h_source.html#l00180">local_rhs</a>.</p>
 
 </div>
 </div>
@@ -175,7 +176,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Whether the cell is locally owned, i.e. whether local_matrix and local_rhs are valid </p>
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00185">185</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00187">187</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -193,7 +194,7 @@ Public Attributes</h2></td></tr>
 
 <p>Contributions of the interior faces assembled with the cell. </p>
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00200">200</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00202">202</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -211,7 +212,7 @@ Public Attributes</h2></td></tr>
 
 <p>Global indices of the degrees of freedom of the cell. </p>
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00181">181</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00183">183</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -229,7 +230,7 @@ Public Attributes</h2></td></tr>
 
 <p>Contributions of the cell and of its boundary faces to the matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00174">174</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00176">176</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -246,7 +247,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Contributions of the cell and of its boundary faces to the right-hand side of every component: local_rhs[component] </p>
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00178">178</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00180">180</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>

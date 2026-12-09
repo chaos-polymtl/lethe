@@ -11,7 +11,7 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="classPhysicsSolver.html" target="_top" xlink:title="Contain all the common elements of a physics solver. It creates the non&#45;linear solver as specified by...">
+<g id="a_Node000000"><a xlink:href="classPhysicsSolver.html" target="_top" xlink:title="Contain all the common elements of a physics solver.">
 <polygon fill="white" stroke="#666666" points="166.38,-494.12 7.12,-494.12 7.12,-473.38 166.38,-473.38 166.38,-494.12"/>
 <text xml:space="preserve" text-anchor="middle" x="86.75" y="-480.62" font-family="Helvetica,sans-Serif" font-size="10.00">PhysicsSolver&lt; VectorType &gt;</text>
 </a>
@@ -219,7 +219,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="classHeatTransfer.html" target="_top" xlink:title="Implementation of heat transfer as an auxiliary physics. The heat equation is weakly coupled to the v...">
+<g id="a_Node000013"><a xlink:href="classHeatTransfer.html" target="_top" xlink:title="Implementation of heat transfer as an auxiliary physics.">
 <polygon fill="white" stroke="#666666" points="584.25,-189.12 464.75,-189.12 464.75,-168.38 584.25,-168.38 584.25,-189.12"/>
 <text xml:space="preserve" text-anchor="middle" x="524.5" y="-175.62" font-family="Helvetica,sans-Serif" font-size="10.00">HeatTransfer&lt; dim &gt;</text>
 </a>
@@ -452,7 +452,7 @@
 <!-- Node26 -->
 <g id="Node000026" class="node">
 <title>Node26</title>
-<g id="a_Node000026"><a xlink:href="classParticleProjector.html" target="_top" xlink:title="Particle information projection. This class manages the calculation of the projection of the particle...">
+<g id="a_Node000026"><a xlink:href="classParticleProjector.html" target="_top" xlink:title="Manage the calculation of the projection of the particle fields onto a triangulation.">
 <polygon fill="white" stroke="#666666" points="590.25,-448.5 458.75,-448.5 458.75,-415 590.25,-415 590.25,-448.5"/>
 <text xml:space="preserve" text-anchor="start" x="466.75" y="-435" font-family="Helvetica,sans-Serif" font-size="10.00">ParticleProjector&lt;</text>
 <text xml:space="preserve" text-anchor="middle" x="524.5" y="-422.25" font-family="Helvetica,sans-Serif" font-size="10.00"> dim, PropertiesIndex &gt;</text>

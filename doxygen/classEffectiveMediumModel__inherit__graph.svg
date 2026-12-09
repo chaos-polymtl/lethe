@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Effective medium model for the calculation of a physical property of a mixture of two phases....">
+<g id="a_Node000001"><a xlink:title="Effective medium model for the calculation of a physical property of a mixture of two phases.">
 <polygon fill="#999999" stroke="#666666" points="224.62,-90.25 96.12,-90.25 96.12,-69.5 224.62,-69.5 224.62,-90.25"/>
 <text xml:space="preserve" text-anchor="middle" x="160.38" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">EffectiveMediumModel</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classBruggemanEffectiveMediumModel.html" target="_top" xlink:title="Two&#45;phase Bruggeman effective medium approximation for spherical inclusions. With the void fraction &#160;...">
+<g id="a_Node000003"><a xlink:href="classBruggemanEffectiveMediumModel.html" target="_top" xlink:title="Two&#45;phase Bruggeman effective medium approximation for spherical inclusions.">
 <polygon fill="white" stroke="#666666" points="154.75,-33.5 0,-33.5 0,0 154.75,0 154.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BruggemanEffectiveMedium</text>
 <text xml:space="preserve" text-anchor="middle" x="77.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Model</text>
@@ -39,7 +39,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classNoEffectiveMediumModel.html" target="_top" xlink:title="Mixture without effective medium model: the mixture property is the property of phase 1....">
+<g id="a_Node000004"><a xlink:href="classNoEffectiveMediumModel.html" target="_top" xlink:title="Mixture without effective medium model: the mixture property is the property of phase 1.">
 <polygon fill="white" stroke="#666666" points="314.38,-27.12 172.38,-27.12 172.38,-6.38 314.38,-6.38 314.38,-27.12"/>
 <text xml:space="preserve" text-anchor="middle" x="243.38" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">NoEffectiveMediumModel</text>
 </a>
@@ -57,7 +57,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classPhysicalPropertyModel.html" target="_top" xlink:title="Abstract class that defines the interface for a physical property model Physical property model provi...">
+<g id="a_Node000002"><a xlink:href="classPhysicalPropertyModel.html" target="_top" xlink:title="Abstract class that defines the interface for a physical property model.">
 <polygon fill="white" stroke="#666666" points="224.25,-147 96.5,-147 96.5,-126.25 224.25,-126.25 224.25,-147"/>
 <text xml:space="preserve" text-anchor="middle" x="160.38" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00">PhysicalPropertyModel</text>
 </a>

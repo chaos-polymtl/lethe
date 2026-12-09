@@ -1,5 +1,5 @@
 <map id="CLSAssemblerCore&lt; dim &gt;" name="CLSAssemblerCore&lt; dim &gt;">
-<area shape="rect" id="Node000001" title="Class that assembles the core of the CLS solver. According to the following weak form: &#160;with an SUPG ..." alt="" coords="6,81,207,109"/>
+<area shape="rect" id="Node000001" title="Assembles the core of the CLS solver according to the following weak form: &#160;with an SUPG stabilizatio..." alt="" coords="6,81,207,109"/>
 <area shape="rect" id="Node000002" href="$classPhysicsAssemblerBase.html" title=" " alt="" coords="5,5,208,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,47,109,82,104,79,105,51"/>
 </map>

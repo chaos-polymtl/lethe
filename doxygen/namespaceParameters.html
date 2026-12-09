@@ -325,7 +325,7 @@ Functions</h2></td></tr>
 <div class="line">    std::map&lt;dealii::types::boundary_id, PeriodicBoundary&gt;</div>
 </div><!-- fragment -->
 <p>The periodic boundary pairs of a simulation, keyed by the principal (first) boundary id of each pair. </p>
-<p>CFD and <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> simulations declare their boundary conditions through different parameter classes (<a class="el" href="classBoundaryConditions_1_1BoundaryConditions.html" title="This class is the base class for all boundary conditions. It stores the general information that all ...">BoundaryConditions::BoundaryConditions&lt;BoundaryType&gt;</a> and <a class="el" href="structParameters_1_1Lagrangian_1_1BCDEM.html" title="Boundary conditions for DEM simulations.">Parameters::Lagrangian::BCDEM</a> respectively), but both describe periodicity with this container, so that a single routine, <a class="el" href="grids_8h.html#a1e8fefbdbf5ca4f3a0e95354da101185" title="Modifies the triangulation to set up its periodic boundary conditions.">setup_periodic_boundary_conditions()</a>, sets up the periodicity of the triangulation for either solver. </p>
+<p>CFD and <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> simulations declare their boundary conditions through different parameter classes (<a class="el" href="classBoundaryConditions_1_1BoundaryConditions.html" title="Base class for all boundary conditions.">BoundaryConditions::BoundaryConditions&lt;BoundaryType&gt;</a> and <a class="el" href="structParameters_1_1Lagrangian_1_1BCDEM.html" title="Boundary conditions for DEM simulations.">Parameters::Lagrangian::BCDEM</a> respectively), but both describe periodicity with this container, so that a single routine, <a class="el" href="grids_8h.html#a1e8fefbdbf5ca4f3a0e95354da101185" title="Modifies the triangulation to set up its periodic boundary conditions.">setup_periodic_boundary_conditions()</a>, sets up the periodicity of the triangulation for either solver. </p>
 
 <p class="definition">Definition at line <a class="el" href="periodic__boundary_8h_source.html#l00036">36</a> of file <a class="el" href="periodic__boundary_8h_source.html">periodic_boundary.h</a>.</p>
 
@@ -461,8 +461,8 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Type of electromagnetic scaling to apply to the solution of the time-harmonic Maxwell solver after solving the linear system. This is relevant when the user wants to recover the physical solution in dimensional units from the dimensionless solution. </p>
-<ul>
+<p>Type of electromagnetic scaling to apply to the solution of the time-harmonic Maxwell solver after solving the linear system. </p>
+<p>This is relevant when the user wants to recover the physical solution in dimensional units from the dimensionless solution.</p><ul>
 <li>none: no scaling will be applied to the solution after solving the linear system, so the solution will be in dimensionless units.</li>
 <li>electric_field: the solution will be scaled by the electric scaling factor given from the user input parameter. This factor needs to match the dimensionality of the problem.</li>
 <li>magnetic_field: the solution will be scaled by the magnetic scaling factor given from the user input parameter. This factor needs to match the dimensionality of the problem.</li>
@@ -475,7 +475,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ae2409eaf7621323659ebf4a3ec3c77d2a62cd275989e78ee56a81f0265a87562e" name="ae2409eaf7621323659ebf4a3ec3c77d2a62cd275989e78ee56a81f0265a87562e"></a>power&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00144">144</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00152">152</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -503,7 +503,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="aea64bd5414c051b692d8df44e5ccd369a3c78b35502b2693fefdfc51cba3a53a5" name="aea64bd5414c051b692d8df44e5ccd369a3c78b35502b2693fefdfc51cba3a53a5"></a>manual&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00094">94</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00098">98</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -535,7 +535,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00103">103</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00107">107</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -570,7 +570,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="af7f1dc7c6e6c0acaebb4395af3c3f07ba5c0dbba3a6ee4ac0eb26cfee75ccb8b4" name="af7f1dc7c6e6c0acaebb4395af3c3f07ba5c0dbba3a6ee4ac0eb26cfee75ccb8b4"></a>tanh&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00087">87</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00091">91</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -625,7 +625,8 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Class to account for different fluid indicators. This is used for multiphase simulations in <a class="el" href="classParameters_1_1PostProcessing.html" title="Postprocessing - Defines the parameters for the post-processing. In Lethe, post-processing implies th...">PostProcessing</a>, in <a class="el" href="structParameters_1_1CLS.html" title="CLS - Defines the parameters for free surface simulations using the CLS method. Has to be declared be...">CLS</a> (see parameter_multiphysics.h), and in <a class="el" href="structParameters_1_1VelocitySource.html" title="VelocitySource - Adds velocity-dependent source term to the Navier-Stokes equations with the appropri...">VelocitySource</a> (phase change Carman-Kozeny permeability model). </p>
+<p>Class to account for different fluid indicators. </p>
+<p>This is used for multiphase simulations in <a class="el" href="classParameters_1_1PostProcessing.html" title="Define the parameters for the post-processing.">PostProcessing</a>, in <a class="el" href="structParameters_1_1CLS.html" title="Defines the parameters for free surface simulations using the CLS method.">CLS</a> (see parameter_multiphysics.h), and in <a class="el" href="structParameters_1_1VelocitySource.html" title="Adds velocity-dependent source term to the Navier-Stokes equations with the appropriate jacobian matr...">VelocitySource</a> (phase change Carman-Kozeny permeability model). </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="af7808f8635a6a7dc05ee8c1487118f2faea61fe9da357a6b89244c413e4acf11f" name="af7808f8635a6a7dc05ee8c1487118f2faea61fe9da357a6b89244c413e4acf11f"></a>fluid_0&#160;</td><td class="fielddoc"><p>fluid 0 only </p>
 </td></tr>
@@ -635,7 +636,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l00074">74</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l00075">75</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -705,7 +706,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="afdb1b04689ac746aed8ed58f90fa4855ac1c425268e68385d1ab5074c17a94f14" name="afdb1b04689ac746aed8ed58f90fa4855ac1c425268e68385d1ab5074c17a94f14"></a>function&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00689">689</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00700">700</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -751,7 +752,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ab94fb2081fcd1b3587eb7249d321ef89a60ba97903782b06ec74363098e7697d9" name="ab94fb2081fcd1b3587eb7249d321ef89a60ba97903782b06ec74363098e7697d9"></a>chi_squared&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00919">919</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00930">930</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -787,7 +788,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a036cfc93397c499e10ff7ef7b3450c15ac1c425268e68385d1ab5074c17a94f14" name="a036cfc93397c499e10ff7ef7b3450c15ac1c425268e68385d1ab5074c17a94f14"></a>function&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00581">581</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00592">592</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -819,7 +820,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00760">760</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00771">771</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -853,7 +854,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a4eeb91f6f1fd12f4c6b2c4259fc40085ac1c425268e68385d1ab5074c17a94f14" name="a4eeb91f6f1fd12f4c6b2c4259fc40085ac1c425268e68385d1ab5074c17a94f14"></a>function&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00631">631</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00642">642</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -883,7 +884,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="aa1aad565d06130ff92d60f4b98b9e1f3a28d39ac7af5f1c4aa5c13b6466200eba" name="aa1aad565d06130ff92d60f4b98b9e1f3a28d39ac7af5f1c4aa5c13b6466200eba"></a>lipid_nanoparticle_production&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00751">751</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00762">762</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -917,7 +918,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="aec26a1b6eefc3583c45b415f2fa91e78a09393b89e071daa6711ae0a264f34398" name="aec26a1b6eefc3583c45b415f2fa91e78a09393b89e071daa6711ae0a264f34398"></a>strang&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00741">741</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00752">752</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -955,7 +956,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a34edd9cb3faad925234f73958172eb84a338eb4303c1c9e5f2b2eed4bce1fd873" name="a34edd9cb3faad925234f73958172eb84a338eb4303c1c9e5f2b2eed4bce1fd873"></a>piecewise_polynomial&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00074">74</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00077">77</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -993,7 +994,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="aa2e0fb6073129a03752879571fee0f3fa65a383f3960a0cb2b8b0ace54817d575" name="aa2e0fb6073129a03752879571fee0f3fa65a383f3960a0cb2b8b0ace54817d575"></a>geometric&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00036">36</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00037">37</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -1027,7 +1028,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a18e7a3c8a6fc1a1320cca7af11b021d1a8cb043b2dace9afc0680e6bae5cd316f" name="a18e7a3c8a6fc1a1320cca7af11b021d1a8cb043b2dace9afc0680e6bae5cd316f"></a>adaptive&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00051">51</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00053">53</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -1098,7 +1099,7 @@ iteration".</li>
 <tr><td class="fieldname"><a id="aa00157f43a0189c3afc66a469b3e7aaeaf0598264a691a8f62272aca0e79af374" name="aa00157f43a0189c3afc66a469b3e7aaeaf0598264a691a8f62272aca0e79af374"></a>threshold&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00168">168</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00177">177</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -1263,7 +1264,7 @@ iteration".</li>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00119">119</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00124">124</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -1283,12 +1284,12 @@ iteration".</li>
       </table>
 </div><div class="memdoc">
 
-<p>Return the deprecated strings of the parameters parsed into a <a class="el" href="#af7808f8635a6a7dc05ee8c1487118f2f" title="Class to account for different fluid indicators. This is used for multiphase simulations in PostProce...">FluidIndicator</a>, which remain accepted in parameter files. </p>
-<dl class="section return"><dt>Returns</dt><dd>The deprecated strings, each paired with its <a class="el" href="#af7808f8635a6a7dc05ee8c1487118f2f" title="Class to account for different fluid indicators. This is used for multiphase simulations in PostProce...">FluidIndicator</a>. </dd></dl>
+<p>Return the deprecated strings of the parameters parsed into a <a class="el" href="#af7808f8635a6a7dc05ee8c1487118f2f" title="Class to account for different fluid indicators.">FluidIndicator</a>, which remain accepted in parameter files. </p>
+<dl class="section return"><dt>Returns</dt><dd>The deprecated strings, each paired with its <a class="el" href="#af7808f8635a6a7dc05ee8c1487118f2f" title="Class to account for different fluid indicators.">FluidIndicator</a>. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="parameters_8cc_source.html#l00116">116</a> of file <a class="el" href="parameters_8cc_source.html">parameters.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l00076">fluid_0</a>, and <a class="el" href="parameters_8h_source.html#l00077">fluid_1</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l00077">fluid_0</a>, and <a class="el" href="parameters_8h_source.html#l00078">fluid_1</a>.</p>
 
 </div>
 </div>
@@ -1340,9 +1341,9 @@ iteration".</li>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Number of parameters of the family. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8cc_source.html#l01402">1402</a> of file <a class="el" href="parameters__multiphysics_8cc_source.html">parameters_multiphysics.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8cc_source.html#l01403">1403</a> of file <a class="el" href="parameters__multiphysics_8cc_source.html">parameters_multiphysics.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00926">beta</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00927">chi</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00928">chi_squared</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00924">gamma</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00923">lognormal</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00921">none</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00922">normal</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l00925">weibull</a>.</p>
+<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00937">beta</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00938">chi</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00939">chi_squared</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00935">gamma</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00934">lognormal</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00932">none</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00933">normal</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l00936">weibull</a>.</p>
 
 </div>
 </div>
@@ -1378,7 +1379,7 @@ iteration".</li>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Index of the scalar, which is also its <a class="el" href="structParameters_1_1QMOM.html" title="Parameters of the quadrature method of moments (QMOM) physics, declared in the &quot;QMOM&quot; subsection.">QMOM</a> component. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00777">777</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters__multiphysics_8h_source.html#l00788">788</a> of file <a class="el" href="parameters__multiphysics_8h_source.html">parameters_multiphysics.h</a>.</p>
 
 </div>
 </div>
@@ -1405,12 +1406,12 @@ iteration".</li>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">file_name</td><td>Name of the parameter file from which the sizes are parsed</td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">require_subsection_size</td><td>If true, the parameter file must indicate the size of at least one variable size subsection, which is the case for every solver for which a "boundary conditions" subsection is mandatory. The <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> solvers, whose boundary conditions are declared in a "DEM boundary conditions" subsection with a "number of boundary
+    <tr><td class="paramdir">[in]</td><td class="paramname">require_subsection_size</td><td>If true, the parameter file must indicate the size of at least one variable size subsection, which is the case for every solver for which a "boundary conditions" subsection is mandatory. The <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> solvers, whose boundary conditions are declared in a "DEM boundary conditions" subsection with a "number of boundary
 conditions" entry, set this to false and consequently obtain a size of zero for parameter files that do not declare any manifold.</td></tr>
   </table>
   </dd>
 </dl>
-<p>//TODO make the size of the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> boundary conditions parsed instead.</p>
+<p>//TODO make the size of the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> boundary conditions parsed instead.</p>
 <dl class="section return"><dt>Returns</dt><dd>The size of the variable size subsections of the parameter file. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="parameters_8cc_source.html#l00133">133</a> of file <a class="el" href="parameters_8cc_source.html">parameters.cc</a>.</p>
@@ -1463,7 +1464,7 @@ conditions" entry, set this to false and consequently obtain a size of zero for 
 
 <p class="definition">Definition at line <a class="el" href="parameters_8cc_source.html#l00125">125</a> of file <a class="el" href="parameters_8cc_source.html">parameters.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l00076">fluid_0</a>, and <a class="el" href="parameters_8h_source.html#l00077">fluid_1</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l00077">fluid_0</a>, and <a class="el" href="parameters_8h_source.html#l00078">fluid_1</a>.</p>
 
 </div>
 </div>

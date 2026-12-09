@@ -137,7 +137,8 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f84176ad5081553f88d2b5d2525e">VectorType</a>&gt;<br />
-class PhysicsSolver&lt; VectorType &gt;</div><p>Contain all the common elements of a physics solver. It creates the non-linear solver as specified by the user using the parameters file and provides all the necessary elements needed by the solver to solve a physics problem. </p>
+class PhysicsSolver&lt; VectorType &gt;</div><p>Contain all the common elements of a physics solver. </p>
+<p>It creates the non-linear solver as specified by the user using the parameters file and provides all the necessary elements needed by the solver to solve a physics problem.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">non_linear_solver_parameters</td><td>Set of parameters that will be used to construct the non-linear solver. </td></tr>
@@ -145,7 +146,7 @@ class PhysicsSolver&lt; VectorType &gt;</div><p>Contain all the common elements 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00027">27</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00028">28</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a1b5dd7b4e42a885ef133816445eb3a15" name="a1b5dd7b4e42a885ef133816445eb3a15"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1b5dd7b4e42a885ef133816445eb3a15">&#9670;&#160;</a></span>PhysicsSolver() <span class="overload">[1/2]</span></h2>
@@ -172,9 +173,9 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00180">180</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00189">189</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00172">pcout</a>, and <a class="el" href="parameters_8h_source.html#l01735">Parameters::NonLinearSolver::solver</a>.</p>
+<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00181">pcout</a>, and <a class="el" href="parameters_8h_source.html#l01743">Parameters::NonLinearSolver::solver</a>.</p>
 
 </div>
 </div>
@@ -195,11 +196,12 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
       </table>
 </div><div class="memdoc">
 
-<p>Constructor for the linear physics. Since the Physics is linear, a LinearSolutionStrategy is automatically generated as a <a class="el" href="classPhysicsSolverStrategy.html" title="Base class that works as an interface for all solver strategies (either non-linear or linear) for all...">PhysicsSolverStrategy</a>. </p>
+<p>Constructor for the linear physics. </p>
+<p>Since the Physics is linear, a LinearSolutionStrategy is automatically generated as a <a class="el" href="classPhysicsSolverStrategy.html" title="Base class that works as an interface for all solver strategies (either non-linear or linear) for all...">PhysicsSolverStrategy</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00207">207</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00216">216</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00172">pcout</a>, and <a class="el" href="physics__solver_8h_source.html#l00176">physics_solving_strategy</a>.</p>
+<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00181">pcout</a>, and <a class="el" href="physics__solver_8h_source.html#l00185">physics_solving_strategy</a>.</p>
 
 </div>
 </div>
@@ -230,9 +232,9 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 
 <p>Destructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00051">51</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00055">55</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00176">physics_solving_strategy</a>.</p>
+<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00185">physics_solving_strategy</a>.</p>
 
 </div>
 </div>
@@ -268,7 +270,7 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 
 <p>Reimplemented in <a class="el" href="classFluidDynamicsSharp.html#adec4a2117cc0e74b039b9905ba5ccf28">FluidDynamicsSharp&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00158">158</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00167">167</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
 
 </div>
 </div>
@@ -299,7 +301,7 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 
 <p>Applies constraints to a local_evaluation_point. </p>
 
-<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00091">91</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00095">95</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
 
 <p class="reference">References <a class="el" href="#ae6cc2bfa320526e438a44bd6dc8ee804">get_local_evaluation_point()</a>, and <a class="el" href="#abf527a264ed49a5327db8f48e16ee182">get_nonzero_constraints()</a>.</p>
 
@@ -394,9 +396,9 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 
 <p>Return the current newton iteration of this physics solver. </p>
 
-<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00167">167</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00176">176</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00176">physics_solving_strategy</a>.</p>
+<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00185">physics_solving_strategy</a>.</p>
 
 </div>
 </div>
@@ -425,12 +427,13 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 </table>
 </div><div class="memdoc">
 
-<p>Default way to evaluate the residual for the nonlinear solver, which is simply the norm of the RHS vector. Some application may use more complex evaluation of the residual and override this method. </p>
+<p>Default way to evaluate the residual for the nonlinear solver, which is simply the norm of the RHS vector. </p>
+<p>Some application may use more complex evaluation of the residual and override this method.</p>
 <dl class="section return"><dt>Returns</dt><dd>l2 norm of the RHS vector. </dd></dl>
 
 <p>Reimplemented in <a class="el" href="classFluidDynamicsSharp.html#a84ad77a2439c541b39467e8c4713b3e2">FluidDynamicsSharp&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00140">140</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00149">149</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
 
 <p class="reference">References <a class="el" href="#aaadb8be69e716aaa9541f4984a20508f">get_system_rhs()</a>.</p>
 
@@ -461,7 +464,8 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 </table>
 </div><div class="memdoc">
 
-<p>Getter methods that give access to the private attributes of the physics being solved. These methods must be provided by the physics as they are the key to solve a problem using Lethe. </p>
+<p>Getter methods that give access to the private attributes of the physics being solved. </p>
+<p>These methods must be provided by the physics as they are the key to solve a problem using Lethe. </p>
 
 <p>Implemented in <a class="el" href="classCahnHilliard.html#a87db56ed143980f752f45c934b2d5d6e">CahnHilliard&lt; dim &gt;</a>, <a class="el" href="classCLSPDEBasedInterfaceReinitialization.html#ab4bd6fd5db8587d530d9a6b67cce3b34">CLSPDEBasedInterfaceReinitialization&lt; dim &gt;</a>, <a class="el" href="classConservativeLevelSet.html#a2f5f4ef42d0004bfc94dfb3ba377a615">ConservativeLevelSet&lt; dim &gt;</a>, <a class="el" href="classContinuumSolidDynamics.html#a245c3dc5e21e401eee54f18bef08022c">ContinuumSolidDynamics&lt; dim &gt;</a>, <a class="el" href="classHeatTransfer.html#adc88c61fbeab9af46c7b2dbc4b610946">HeatTransfer&lt; dim &gt;</a>, <a class="el" href="classNavierStokesBase.html#a5c2cf0b92ff20b65dd4d43d1ea7a2466">NavierStokesBase&lt; dim, VectorType, DofsType &gt;</a>, <a class="el" href="classNavierStokesBase.html#a5c2cf0b92ff20b65dd4d43d1ea7a2466">NavierStokesBase&lt; dim, GlobalBlockVectorType, std::vector&lt; IndexSet &gt; &gt;</a>, <a class="el" href="classNavierStokesBase.html#a5c2cf0b92ff20b65dd4d43d1ea7a2466">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;</a>, <a class="el" href="classNavierStokesBase.html#a5c2cf0b92ff20b65dd4d43d1ea7a2466">NavierStokesBase&lt; dim, LinearAlgebra::distributed::Vector&lt; double &gt;, IndexSet &gt;</a>, <a class="el" href="classQMOM.html#ac88a7316687c2013ceba6c5d27d5ef06">QMOM&lt; dim &gt;</a>, <a class="el" href="classTimeHarmonicMaxwell.html#a2bbe4008b095e596e3185fe5087299a4">TimeHarmonicMaxwell&lt; dim &gt;</a>, and <a class="el" href="classTracer.html#a73a2a6eb04cad41b1923dda75d4462ea">Tracer&lt; dim &gt;</a>.</p>
 
@@ -608,7 +612,8 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 </table>
 </div><div class="memdoc">
 
-<p>Return the metric for residual rescaling. By default, should return 1. If the rescale_residual_by_volume is set to true, the method returns the square root of the global volume of the triangulation. </p>
+<p>Return the metric for residual rescaling. </p>
+<p>By default, should return 1. If the rescale_residual_by_volume is set to true, the method returns the square root of the global volume of the triangulation.</p>
 <dl class="section return"><dt>Returns</dt><dd>Rescale metric. </dd></dl>
 
 <p>Implemented in <a class="el" href="classCahnHilliard.html#ad36bd97e4148737a79228f211b976f1d">CahnHilliard&lt; dim &gt;</a>, <a class="el" href="classCLSPDEBasedInterfaceReinitialization.html#a084afdf9e7e4be272fce971cd00fea76">CLSPDEBasedInterfaceReinitialization&lt; dim &gt;</a>, <a class="el" href="classConservativeLevelSet.html#a241a956ff13e39f38647a1e2bca705da">ConservativeLevelSet&lt; dim &gt;</a>, <a class="el" href="classContinuumSolidDynamics.html#a623e55fb64e82ebf51b08ca9b2b950b0">ContinuumSolidDynamics&lt; dim &gt;</a>, <a class="el" href="classHeatTransfer.html#aad19ec75bfee83084d7ca870fcd6d3fe">HeatTransfer&lt; dim &gt;</a>, <a class="el" href="classNavierStokesBase.html#a17b73199dbbb5f6c5b49f24fc727bb13">NavierStokesBase&lt; dim, VectorType, DofsType &gt;</a>, <a class="el" href="classNavierStokesBase.html#a17b73199dbbb5f6c5b49f24fc727bb13">NavierStokesBase&lt; dim, GlobalBlockVectorType, std::vector&lt; IndexSet &gt; &gt;</a>, <a class="el" href="classNavierStokesBase.html#a17b73199dbbb5f6c5b49f24fc727bb13">NavierStokesBase&lt; dim, GlobalVectorType, IndexSet &gt;</a>, <a class="el" href="classNavierStokesBase.html#a17b73199dbbb5f6c5b49f24fc727bb13">NavierStokesBase&lt; dim, LinearAlgebra::distributed::Vector&lt; double &gt;, IndexSet &gt;</a>, <a class="el" href="classQMOM.html#a4497d906a207da16eda42cb34ebb8d5a">QMOM&lt; dim &gt;</a>, <a class="el" href="classTimeHarmonicMaxwell.html#a08a6df54ece4f89429bcfd2c1dfdec1b">TimeHarmonicMaxwell&lt; dim &gt;</a>, and <a class="el" href="classTracer.html#a772f8c0d8a44d6072873f5ba49dada67">Tracer&lt; dim &gt;</a>.</p>
@@ -725,9 +730,9 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 
 <p>Solve the global system of equations according to a given strategy, either linear or not. </p>
 
-<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00216">216</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00225">225</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00176">physics_solving_strategy</a>.</p>
+<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00185">physics_solving_strategy</a>.</p>
 
 </div>
 </div>
@@ -777,7 +782,7 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00172">172</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00181">181</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
 
 </div>
 </div>
@@ -803,7 +808,7 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00176">176</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00185">185</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
 
 </div>
 </div>
@@ -821,7 +826,7 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00173">173</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physics__solver_8h_source.html#l00182">182</a> of file <a class="el" href="physics__solver_8h_source.html">physics_solver.h</a>.</p>
 
 </div>
 </div>

@@ -140,7 +140,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespaceParameters_1_1Lagrangian.html#a2d003242b66f27f8c1fae956bd3c958a">Parameters::Lagrangian::ParticleParticleContactForceModel</a> force_model, <a class="el" href="namespaceParameters_1_1Lagrangian.html#ac41aed1853eee7a1933daa560973327b">Parameters::Lagrangian::RollingResistanceMethod</a> rolling_friction_model&gt;<br />
-class ParticlesForceChains&lt; dim, PropertiesIndex, force_model, rolling_friction_model &gt;</div><p>Class that carries out the calculation of particle-particle contact force and the visualization of force chains by writing vtu files, pvtu files and a pvd file. Instead of using an inheritance hierarchy to distinguish between the contact model, the class is templated with the type of force model and rolling friction model. Consequently, the code for each combination of force model is generated at compile time. </p>
+class ParticlesForceChains&lt; dim, PropertiesIndex, force_model, rolling_friction_model &gt;</div><p>Calculate the particle-particle contact force and the visualization of force chains by writing vtu files, pvtu files and a pvd file. </p>
+<p>Instead of using an inheritance hierarchy to distinguish between the contact model, the class is templated with the type of force model and rolling friction model. Consequently, the code for each combination of force model is generated at compile time.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>The dimension of the problem </td></tr>
@@ -150,7 +151,7 @@ class ParticlesForceChains&lt; dim, PropertiesIndex, force_model, rolling_fricti
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="force__chains__visualization_8h_source.html#l00109">109</a> of file <a class="el" href="force__chains__visualization_8h_source.html">force_chains_visualization.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="force__chains__visualization_8h_source.html#l00112">112</a> of file <a class="el" href="force__chains__visualization_8h_source.html">force_chains_visualization.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a856a18cf85ad10b3f9fba814bff27291" name="a856a18cf85ad10b3f9fba814bff27291"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a856a18cf85ad10b3f9fba814bff27291">&#9670;&#160;</a></span>ParticlesForceChains()</h2>
@@ -242,7 +243,8 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p>Calculate normal forces between all touching particles with <a class="el" href="classParticleParticleContactForce.html" title="Execute calculation of particle-particle contact forces including linear, non-linear contact models,...">ParticleParticleContactForce</a> class' methods. Stock normal forces and particles position in vectors. </p>
+<p>Calculate normal forces between all touching particles with <a class="el" href="classParticleParticleContactForce.html" title="Execute calculation of particle-particle contact forces including linear, non-linear contact models,...">ParticleParticleContactForce</a> class' methods. </p>
+<p>Stock normal forces and particles position in vectors.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">local_adjacent_particles</td><td>Container of the contact pair candidates information for calculation of the local particle-particle contact forces. </td></tr>
@@ -257,7 +259,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 
 <p class="definition">Definition at line <a class="el" href="force__chains__visualization_8cc_source.html#l00066">66</a> of file <a class="el" href="force__chains__visualization_8cc_source.html">force_chains_visualization.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="force__chains__visualization_8h_source.html#l00194">execute_contact_calculation()</a>.</p>
+<p class="reference">References <a class="el" href="force__chains__visualization_8h_source.html#l00199">execute_contact_calculation()</a>.</p>
 
 </div>
 </div>
@@ -297,7 +299,8 @@ template&lt;<a class="el" href="contact__type_8h.html#a280ac7ff91d81eba6f834d2de
 </table>
 </div><div class="memdoc">
 
-<p>Execute the contact calculation step for the particle-particle contact only for local-local and local-ghost contacts with no periodicity. This is a simplified version of the contact calculation of the particle-particle contact forces class, without the other contact types and the update of the particles forces, torques and tangential displacement. </p>
+<p>Execute the contact calculation step for the particle-particle contact only for local-local and local-ghost contacts with no periodicity. </p>
+<p>This is a simplified version of the contact calculation of the particle-particle contact forces class, without the other contact types and the update of the particles forces, torques and tangential displacement.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">contact_type</td><td>The type of contact to be calculated. </td></tr>
@@ -313,9 +316,9 @@ template&lt;<a class="el" href="contact__type_8h.html#a280ac7ff91d81eba6f834d2de
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="force__chains__visualization_8h_source.html#l00194">194</a> of file <a class="el" href="force__chains__visualization_8h_source.html">force_chains_visualization.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="force__chains__visualization_8h_source.html#l00199">199</a> of file <a class="el" href="force__chains__visualization_8h_source.html">force_chains_visualization.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00344">ParticleParticleContactForce&lt; dim, PropertiesIndex, force_model, rolling_friction_model &gt;::calculate_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00487">ParticleParticleContactForce&lt; dim, PropertiesIndex, force_model, rolling_friction_model &gt;::get_force_calculation_threshold_distance()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00291">ParticleParticleContactForce&lt; dim, PropertiesIndex, force_model, rolling_friction_model &gt;::get_location()</a>, <a class="el" href="contact__type_8h_source.html#l00013">ghost_particle_particle</a>, and <a class="el" href="force__chains__visualization_8h_source.html#l00295">update_contact_information()</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00346">ParticleParticleContactForce&lt; dim, PropertiesIndex, force_model, rolling_friction_model &gt;::calculate_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00489">ParticleParticleContactForce&lt; dim, PropertiesIndex, force_model, rolling_friction_model &gt;::get_force_calculation_threshold_distance()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00293">ParticleParticleContactForce&lt; dim, PropertiesIndex, force_model, rolling_friction_model &gt;::get_location()</a>, <a class="el" href="contact__type_8h_source.html#l00013">ghost_particle_particle</a>, and <a class="el" href="force__chains__visualization_8h_source.html#l00300">update_contact_information()</a>.</p>
 
 </div>
 </div>
@@ -429,7 +432,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="force__chains__visualization_8h_source.html#l00295">295</a> of file <a class="el" href="force__chains__visualization_8h_source.html">force_chains_visualization.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="force__chains__visualization_8h_source.html#l00300">300</a> of file <a class="el" href="force__chains__visualization_8h_source.html">force_chains_visualization.h</a>.</p>
 
 </div>
 </div>
@@ -495,8 +498,8 @@ template&lt;int dim, typename PropertiesIndex, ParticleParticleContactForceModel
 <p>Output the force chains in VTU and PVTU files for each iteration and a PVD file. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">dem_parameters</td><td><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> parameters declared in the .prm file. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">pvd_handler</td><td>a <a class="el" href="classPVDHandler.html" title="The PVDHandler class manages the storage of the information required to write pvd file....">PVDHandler</a> to store the information about the file name and time associated with it. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dem_parameters</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> parameters declared in the .prm file. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pvd_handler</td><td>a <a class="el" href="classPVDHandler.html" title="The PVDHandler class manages the storage of the information required to write pvd file.">PVDHandler</a> to store the information about the file name and time associated with it. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">mpi_communicator</td><td>The mpi communicator. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">folder</td><td>a string that contains the path where the results are to be saved. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">iter</td><td>the iteration number associated with the file. </td></tr>
@@ -511,7 +514,7 @@ template&lt;int dim, typename PropertiesIndex, ParticleParticleContactForceModel
 
 <p class="definition">Definition at line <a class="el" href="force__chains__visualization_8cc_source.html#l00101">101</a> of file <a class="el" href="force__chains__visualization_8cc_source.html">force_chains_visualization.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="pvd__handler_8h_source.html#l00036">PVDHandler::append()</a>, <a class="el" href="force__chains__visualization_8cc_source.html#l00067">calculate_force_chains()</a>, <a class="el" href="force__chains__visualization_8cc_source.html#l00043">multi_general_cell()</a>, <a class="el" href="parameters_8h_source.html#l00178">Parameters::SimulationControl::output_name</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00026">DEMSolverParameters&lt; dim &gt;::simulation_control</a>, and <a class="el" href="pvd__handler_8h_source.html#l00043">PVDHandler::times_and_names</a>.</p>
+<p class="reference">References <a class="el" href="pvd__handler_8h_source.html#l00037">PVDHandler::append()</a>, <a class="el" href="force__chains__visualization_8cc_source.html#l00067">calculate_force_chains()</a>, <a class="el" href="force__chains__visualization_8cc_source.html#l00043">multi_general_cell()</a>, <a class="el" href="parameters_8h_source.html#l00179">Parameters::SimulationControl::output_name</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00026">DEMSolverParameters&lt; dim &gt;::simulation_control</a>, and <a class="el" href="pvd__handler_8h_source.html#l00044">PVDHandler::times_and_names</a>.</p>
 
 </div>
 </div>

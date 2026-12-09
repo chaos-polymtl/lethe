@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="classBoundaryConditions_1_1CahnHilliardBoundaryConditions.html" target="_top" xlink:title="This class manages the boundary conditions for the Cahn&#45;Hilliard solver It introduces the boundary fu...">
+<g id="a_Node000001"><a xlink:href="classBoundaryConditions_1_1CahnHilliardBoundaryConditions.html" target="_top" xlink:title="Manage the boundary conditions for the Cahn&#45;Hilliard solver.">
 <polygon fill="white" stroke="#666666" points="383.75,-46.25 203.5,-46.25 203.5,0 383.75,0 383.75,-46.25"/>
 <text xml:space="preserve" text-anchor="start" x="211.5" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">BoundaryConditions</text>
 <text xml:space="preserve" text-anchor="start" x="211.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">::CahnHilliardBoundaryConditions</text>

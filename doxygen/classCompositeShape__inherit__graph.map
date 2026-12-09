@@ -1,6 +1,6 @@
 <map id="CompositeShape&lt; dim &gt;" name="CompositeShape&lt; dim &gt;">
 <area shape="rect" id="Node000001" title="This class was designed so that specific composite shapes could be defined through the parameter file..." alt="" coords="5,174,192,201"/>
-<area shape="rect" id="Node000002" href="$classShape.html" title="A base class used to represent geometrical entities. Its main uses are to return signed distance and ..." alt="" coords="40,98,157,126"/>
+<area shape="rect" id="Node000002" href="$classShape.html" title="A base class used to represent geometrical entities." alt="" coords="40,98,157,126"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,140,101,174,96,172,97,143"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="11,5,186,50"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="100,63,101,98,96,97,97,68"/>

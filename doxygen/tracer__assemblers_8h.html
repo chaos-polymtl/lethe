@@ -148,9 +148,9 @@ template&lt;int dim&gt; </div>
 <b>Initial value:</b><div class="fragment"><div class="line"> </div>
 <div class="line">  <a class="code hl_class" href="classPhysicsAssemblerBase.html">PhysicsAssemblerBase&lt;TracerScratchData&lt;dim&gt;</a>, <a class="code hl_class" href="classStabilizedMethodsCopyData.html">StabilizedMethodsCopyData</a>&gt;</div>
 <div class="ttc" id="aclassPhysicsAssemblerBase_html"><div class="ttname"><a href="classPhysicsAssemblerBase.html">PhysicsAssemblerBase</a></div><div class="ttdoc">Base class for assembler objects of physics and subequations.</div><div class="ttdef"><b>Definition</b> <a href="physics__assemblers_8h_source.html#l00017">physics_assemblers.h:18</a></div></div>
-<div class="ttc" id="aclassStabilizedMethodsCopyData_html"><div class="ttname"><a href="classStabilizedMethodsCopyData.html">StabilizedMethodsCopyData</a></div><div class="ttdoc">Class responsible for storing the information calculated using the assembly of stabilized scalar equa...</div><div class="ttdef"><b>Definition</b> <a href="copy__data_8h_source.html#l00066">copy_data.h:67</a></div></div>
+<div class="ttc" id="aclassStabilizedMethodsCopyData_html"><div class="ttname"><a href="classStabilizedMethodsCopyData.html">StabilizedMethodsCopyData</a></div><div class="ttdoc">Store the information calculated using the assembly of stabilized scalar equations.</div><div class="ttdef"><b>Definition</b> <a href="copy__data_8h_source.html#l00067">copy_data.h:68</a></div></div>
 </div><!-- fragment -->
-<p>A pure virtual class that serves as an interface for all of the assemblers for the <a class="el" href="classTracer.html">Tracer</a> equation. </p>
+<p>A pure virtual class that serves as an interface for all of the assemblers for the tracer equation. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions </td></tr>
@@ -177,10 +177,11 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line"> </div>
 <div class="line">  <a class="code hl_class" href="classPhysicsFaceAssemblerBase.html">PhysicsFaceAssemblerBase&lt;TracerScratchData&lt;dim&gt;</a>, <a class="code hl_class" href="classStabilizedDGMethodsCopyData.html">StabilizedDGMethodsCopyData</a>&gt;</div>
-<div class="ttc" id="aclassPhysicsFaceAssemblerBase_html"><div class="ttname"><a href="classPhysicsFaceAssemblerBase.html">PhysicsFaceAssemblerBase</a></div><div class="ttdoc">Base class for assembler objects of physics and subequations that require a face assembly....</div><div class="ttdef"><b>Definition</b> <a href="physics__assemblers_8h_source.html#l00067">physics_assemblers.h:68</a></div></div>
-<div class="ttc" id="aclassStabilizedDGMethodsCopyData_html"><div class="ttname"><a href="classStabilizedDGMethodsCopyData.html">StabilizedDGMethodsCopyData</a></div><div class="ttdoc">Responsible for storing the information calculated using the discontinuous galerkin (DG) assembly of ...</div><div class="ttdef"><b>Definition</b> <a href="copy__data_8h_source.html#l00126">copy_data.h:127</a></div></div>
+<div class="ttc" id="aclassPhysicsFaceAssemblerBase_html"><div class="ttname"><a href="classPhysicsFaceAssemblerBase.html">PhysicsFaceAssemblerBase</a></div><div class="ttdoc">Base class for assembler objects of physics and subequations that require a face assembly.</div><div class="ttdef"><b>Definition</b> <a href="physics__assemblers_8h_source.html#l00068">physics_assemblers.h:69</a></div></div>
+<div class="ttc" id="aclassStabilizedDGMethodsCopyData_html"><div class="ttname"><a href="classStabilizedDGMethodsCopyData.html">StabilizedDGMethodsCopyData</a></div><div class="ttdoc">Store the information calculated using the discontinuous galerkin (DG) assembly of stabilized scalar ...</div><div class="ttdef"><b>Definition</b> <a href="copy__data_8h_source.html#l00127">copy_data.h:128</a></div></div>
 </div><!-- fragment -->
-<p>A pure virtual class that serves as an interface for boundary and internal faces that occur when using a discontinuous Galerkin discretization. The main difference between the TracerFaceAssembler and the TracerAssembler is that the TracerFaceAssembler assembles the matrix and rhs for internal faces and thus requires the <a class="el" href="classStabilizedDGMethodsCopyData.html" title="Responsible for storing the information calculated using the discontinuous galerkin (DG) assembly of ...">StabilizedDGMethodsCopyData</a> class. </p>
+<p>A pure virtual class that serves as an interface for boundary and internal faces that occur when using a discontinuous Galerkin discretization. </p>
+<p>The main difference between the TracerFaceAssembler and the TracerAssembler is that the TracerFaceAssembler assembles the matrix and rhs for internal faces and thus requires the <a class="el" href="classStabilizedDGMethodsCopyData.html" title="Store the information calculated using the discontinuous galerkin (DG) assembly of stabilized scalar ...">StabilizedDGMethodsCopyData</a> class.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions </td></tr>
@@ -188,7 +189,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="tracer__assemblers_8h_source.html#l00038">38</a> of file <a class="el" href="tracer__assemblers_8h_source.html">tracer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tracer__assemblers_8h_source.html#l00039">39</a> of file <a class="el" href="tracer__assemblers_8h_source.html">tracer_assemblers.h</a>.</p>
 
 </div>
 </div>

@@ -1,5 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classPhysicsSolver.html" title="Contain all the common elements of a physics solver. It creates the non&#45;linear solver as specified by..." alt="" coords="15,83,227,111"/>
+<area shape="rect" id="Node000000" href="$classPhysicsSolver.html" title="Contain all the common elements of a physics solver." alt="" coords="15,83,227,111"/>
 <area shape="rect" id="Node000001" href="$classAuxiliaryPhysics.html" title=" " alt="" coords="318,75,490,119"/>
 <area shape="poly" id="edge239_Node000000_Node000001" title=" " alt="" coords="241,95,319,95,315,99,244,99"/>
 <area shape="rect" id="Node000003" href="$classNavierStokesBase.html" title=" " alt="" coords="312,5,496,50"/>
@@ -21,7 +21,7 @@
 <area shape="poly" id="edge245_Node000009_Node000011" title=" " alt="" coords="439,586,499,636,535,661,572,683,625,704,620,704,570,687,532,666,496,640,438,591"/>
 <area shape="rect" id="Node000012" href="$classContinuumSolidDynamics.html" title="Solid phase of the Euler&#45;Euler model, solved as an auxiliary physics coupled to the VANS fluid dynami..." alt="" coords="610,421,799,466"/>
 <area shape="poly" id="edge246_Node000009_Node000012" title=" " alt="" coords="461,524,570,476,612,465,607,467,572,481,463,528"/>
-<area shape="rect" id="Node000013" href="$classHeatTransfer.html" title="Implementation of heat transfer as an auxiliary physics. The heat equation is weakly coupled to the v..." alt="" coords="625,490,784,518"/>
+<area shape="rect" id="Node000013" href="$classHeatTransfer.html" title="Implementation of heat transfer as an auxiliary physics." alt="" coords="625,490,784,518"/>
 <area shape="poly" id="edge247_Node000009_Node000013" title=" " alt="" coords="505,536,627,517,622,518,506,541"/>
 <area shape="rect" id="Node000014" href="$classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol..." alt="" coords="644,542,765,570"/>
 <area shape="poly" id="edge248_Node000009_Node000014" title=" " alt="" coords="506,553,646,555,641,556,506,558"/>
@@ -46,7 +46,7 @@
 <area shape="poly" id="edge259_Node000005_Node000022" title=" " alt="" coords="251,233,306,234,302,237,254,238"/>
 <area shape="rect" id="Node000023" href="$classCLSLinearSubequationsSolver.html" title="Generalized solver for CLS linear subequations." alt="" coords="598,213,812,258"/>
 <area shape="poly" id="edge260_Node000022_Node000023" title=" " alt="" coords="518,233,600,235,595,237,519,238"/>
-<area shape="rect" id="Node000026" href="$classParticleProjector.html" title="Particle information projection. This class manages the calculation of the projection of the particle..." alt="" coords="617,144,792,189"/>
+<area shape="rect" id="Node000026" href="$classParticleProjector.html" title="Manage the calculation of the projection of the particle fields onto a triangulation." alt="" coords="617,144,792,189"/>
 <area shape="poly" id="edge263_Node000022_Node000026" title=" " alt="" coords="517,207,619,185,614,188,520,212"/>
 <area shape="rect" id="Node000024" href="$classCLSCurvatureProjection.html" title="CLS curvature L2 projection solver." alt="" coords="902,213,1076,258"/>
 <area shape="poly" id="edge261_Node000023_Node000024" title=" " alt="" coords="827,233,904,235,899,236,828,238"/>

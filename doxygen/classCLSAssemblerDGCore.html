@@ -111,7 +111,8 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class CLSAssemblerDGCore&lt; dim &gt;</div><p>Class that assembles the core (cells) of the CLS equation for DG elements. This class assembles the weak form of: \(\mathbf{u} \cdot \nabla \phi = 0 \). </p>
+class CLSAssemblerDGCore&lt; dim &gt;</div><p>Assembles the core (cells) of the CLS equation for DG elements. </p>
+<p>This class assembles the weak form of: \(\mathbf{u} \cdot \nabla \phi = 0 \)</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions </td></tr>
@@ -119,7 +120,7 @@ class CLSAssemblerDGCore&lt; dim &gt;</div><p>Class that assembles the core (cel
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="cls__assemblers_8h_source.html#l00220">220</a> of file <a class="el" href="cls__assemblers_8h_source.html">cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__assemblers_8h_source.html#l00222">222</a> of file <a class="el" href="cls__assemblers_8h_source.html">cls_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ac5526132e782a767db19d15414f68690" name="ac5526132e782a767db19d15414f68690"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac5526132e782a767db19d15414f68690">&#9670;&#160;</a></span>CLSAssemblerDGCore()</h2>
@@ -191,7 +192,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="cls__assemblers_8cc_source.html#l00464">464</a> of file <a class="el" href="cls__assemblers_8cc_source.html">cls_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="cls__scratch__data_8h_source.html#l00221">CLSScratchData&lt; dim &gt;::grad_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00202">CLSScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00104">StabilizedMethodsCopyData::local_matrix</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00196">CLSScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00198">CLSScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00220">CLSScratchData&lt; dim &gt;::phi</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00234">CLSScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="cls__scratch__data_8h_source.html#l00226">CLSScratchData&lt; dim &gt;::grad_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00207">CLSScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00105">StabilizedMethodsCopyData::local_matrix</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00201">CLSScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00203">CLSScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00225">CLSScratchData&lt; dim &gt;::phi</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00239">CLSScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -237,7 +238,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="cls__assemblers_8cc_source.html#l00506">506</a> of file <a class="el" href="cls__assemblers_8cc_source.html">cls_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="cls__scratch__data_8h_source.html#l00221">CLSScratchData&lt; dim &gt;::grad_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00202">CLSScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00105">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00196">CLSScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00198">CLSScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00207">CLSScratchData&lt; dim &gt;::present_phase_values</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00234">CLSScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="cls__scratch__data_8h_source.html#l00226">CLSScratchData&lt; dim &gt;::grad_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00207">CLSScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00106">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00201">CLSScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00203">CLSScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00212">CLSScratchData&lt; dim &gt;::present_phase_values</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00239">CLSScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>

@@ -1,5 +1,5 @@
 <map id="InterfacePropertyModel" name="InterfacePropertyModel">
-<area shape="rect" id="Node000001" title="Abstract class that defines the interface for a interface property model. Interface property model pr..." alt="" coords="5,114,180,142"/>
+<area shape="rect" id="Node000001" title="Abstract class that defines the interface for a interface property model." alt="" coords="5,114,180,142"/>
 <area shape="rect" id="Node000002" href="$classMobilityCahnHilliardModel.html" title="Implementation of the computation of the mobility for Cahn&#45;Hilliard equations." alt="" coords="228,83,422,111"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,112,230,109,225,111,196,117"/>
 <area shape="rect" id="Node000005" href="$classSurfaceTensionModel.html" title="Abstract class that allows to calculate the surface tension coefficient." alt="" coords="245,143,404,171"/>

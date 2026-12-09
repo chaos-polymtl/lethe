@@ -1,5 +1,5 @@
 <map id="CLSAssemblerBDF&lt; dim &gt;" name="CLSAssemblerBDF&lt; dim &gt;">
-<area shape="rect" id="Node000001" title="Class that assembles the transient time arising from BDF time integration for the CLS equation...." alt="" coords="8,81,205,109"/>
+<area shape="rect" id="Node000001" title="Assembles the transient term arising from BDF time integration for the CLS equation." alt="" coords="8,81,205,109"/>
 <area shape="rect" id="Node000002" href="$classPhysicsAssemblerBase.html" title=" " alt="" coords="5,5,208,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,47,109,82,104,79,105,51"/>
 </map>

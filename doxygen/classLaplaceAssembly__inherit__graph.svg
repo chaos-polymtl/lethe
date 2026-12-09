@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Class that assembles a Poisson problem for all velocity components and pressure variables....">
+<g id="a_Node000001"><a xlink:title="Assemble a Poisson problem for all velocity components and pressure variables according to the follow...">
 <polygon fill="#999999" stroke="#666666" points="149.5,-20.75 6.75,-20.75 6.75,0 149.5,0 149.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="78.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">LaplaceAssembly&lt; dim &gt;</text>
 </a>

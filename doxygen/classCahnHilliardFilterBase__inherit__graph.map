@@ -1,6 +1,6 @@
 <map id="CahnHilliardFilterBase" name="CahnHilliardFilterBase">
 <area shape="rect" id="Node000001" title="Filter phase fraction according to the selected filtering method." alt="" coords="182,5,348,33"/>
-<area shape="rect" id="Node000002" href="$classCahnHilliardClipFilter.html" title="Calculate a filtered phase fraction for Cahn&#45;Hilliard simulations. In this case, a simple clamping is..." alt="" coords="5,81,165,109"/>
+<area shape="rect" id="Node000002" href="$classCahnHilliardClipFilter.html" title="Calculate a filtered phase fraction for Cahn&#45;Hilliard simulations." alt="" coords="5,81,165,109"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,40,118,83,116,78,216,38"/>
 <area shape="rect" id="Node000003" href="$classCahnHilliardNoFilter.html" title="Used as a default when no filter is applied to the phase fraction." alt="" coords="189,81,341,109"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="267,47,267,82,263,79,263,51"/>

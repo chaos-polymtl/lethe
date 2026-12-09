@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Insertion of particles using cells cut by a plane. Particle insertion using cells cut by a plane....">
+<g id="a_Node000001"><a xlink:title="Insertion of particles using cells cut by a plane.">
 <polygon fill="#999999" stroke="#666666" points="131.5,-33.5 12.75,-33.5 12.75,0 131.5,0 131.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="20.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">InsertionPlane&lt; dim,</text>
 <text xml:space="preserve" text-anchor="middle" x="72.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00"> PropertiesIndex &gt;</text>

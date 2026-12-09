@@ -108,9 +108,10 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:aad324db0b67a3b3e792d8891bf0ea4f9" id="r_aad324db0b67a3b3e792d8891bf0ea4f9"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::pair&lt; double, std::string &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad324db0b67a3b3e792d8891bf0ea4f9">times_and_names</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The <a class="el" href="classPVDHandler.html" title="The PVDHandler class manages the storage of the information required to write pvd file....">PVDHandler</a> class manages the storage of the information required to write pvd file. It is particularly necessary for simulations which must be restarted from checkpoint since it manages the continuity of the pvd output. </p>
+<div class="textblock"><p>The <a class="el" href="classPVDHandler.html" title="The PVDHandler class manages the storage of the information required to write pvd file.">PVDHandler</a> class manages the storage of the information required to write pvd file. </p>
+<p>It is particularly necessary for simulations which must be restarted from checkpoint since it manages the continuity of the pvd output. </p>
 
-<p class="definition">Definition at line <a class="el" href="pvd__handler_8h_source.html#l00016">16</a> of file <a class="el" href="pvd__handler_8h_source.html">pvd_handler.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pvd__handler_8h_source.html#l00017">17</a> of file <a class="el" href="pvd__handler_8h_source.html">pvd_handler.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="adda153f105c911860df4812ea429421a" name="adda153f105c911860df4812ea429421a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adda153f105c911860df4812ea429421a">&#9670;&#160;</a></span>append()</h2>
@@ -139,9 +140,9 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pvd__handler_8h_source.html#l00036">36</a> of file <a class="el" href="pvd__handler_8h_source.html">pvd_handler.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pvd__handler_8h_source.html#l00037">37</a> of file <a class="el" href="pvd__handler_8h_source.html">pvd_handler.h</a>.</p>
 
-<p class="reference">References <a class="el" href="pvd__handler_8h_source.html#l00043">times_and_names</a>.</p>
+<p class="reference">References <a class="el" href="pvd__handler_8h_source.html#l00044">times_and_names</a>.</p>
 
 </div>
 </div>
@@ -160,17 +161,17 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>read Reads the content of a pvd times_and_names checpoint </p>
+<p>read Reads the content of a pvd times_and_names checpoint. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">filename</td><td>Name of the file frin which the <a class="el" href="classPVDHandler.html" title="The PVDHandler class manages the storage of the information required to write pvd file....">PVDHandler</a> content is read </td></tr>
+    <tr><td class="paramname">filename</td><td>Name of the file frin which the <a class="el" href="classPVDHandler.html" title="The PVDHandler class manages the storage of the information required to write pvd file.">PVDHandler</a> content is read </td></tr>
   </table>
   </dd>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="pvd__handler_8cc_source.html#l00025">25</a> of file <a class="el" href="pvd__handler_8cc_source.html">pvd_handler.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="pvd__handler_8h_source.html#l00036">append()</a>, <a class="el" href="utilities_8cc_source.html#l00225">check_file_exists()</a>, and <a class="el" href="pvd__handler_8h_source.html#l00043">times_and_names</a>.</p>
+<p class="reference">References <a class="el" href="pvd__handler_8h_source.html#l00037">append()</a>, <a class="el" href="utilities_8cc_source.html#l00225">check_file_exists()</a>, and <a class="el" href="pvd__handler_8h_source.html#l00044">times_and_names</a>.</p>
 
 </div>
 </div>
@@ -189,17 +190,17 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>save Saves the content of the pvd times_and_names to a file </p>
+<p>save Saves the content of the pvd times_and_names to a file. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">filename</td><td>Name of the file to which the <a class="el" href="classPVDHandler.html" title="The PVDHandler class manages the storage of the information required to write pvd file....">PVDHandler</a> content is save </td></tr>
+    <tr><td class="paramname">filename</td><td>Name of the file to which the <a class="el" href="classPVDHandler.html" title="The PVDHandler class manages the storage of the information required to write pvd file.">PVDHandler</a> content is save </td></tr>
   </table>
   </dd>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="pvd__handler_8cc_source.html#l00012">12</a> of file <a class="el" href="pvd__handler_8cc_source.html">pvd_handler.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="pvd__handler_8h_source.html#l00043">times_and_names</a>.</p>
+<p class="reference">References <a class="el" href="pvd__handler_8h_source.html#l00044">times_and_names</a>.</p>
 
 </div>
 </div>
@@ -216,7 +217,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pvd__handler_8h_source.html#l00043">43</a> of file <a class="el" href="pvd__handler_8h_source.html">pvd_handler.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pvd__handler_8h_source.html#l00044">44</a> of file <a class="el" href="pvd__handler_8h_source.html">pvd_handler.h</a>.</p>
 
 </div>
 </div>

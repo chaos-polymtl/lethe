@@ -119,7 +119,8 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class QuadraturePointsDataOut&lt; dim &gt;</div><p>Build point patches located at quadrature points for visualization, for example to display the QCM filter spheres centered at each quadrature point. Each quadrature point stores its filter radius, filter diameter and the global active index of the cell it belongs to. </p>
+class QuadraturePointsDataOut&lt; dim &gt;</div><p>Build point patches located at quadrature points for visualization, for example to display the QCM filter spheres centered at each quadrature point. </p>
+<p>Each quadrature point stores its filter radius, filter diameter and the global active index of the cell it belongs to.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions. </td></tr>
@@ -127,7 +128,7 @@ class QuadraturePointsDataOut&lt; dim &gt;</div><p>Build point patches located a
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="quadrature__points__data__out_8h_source.html#l00028">28</a> of file <a class="el" href="quadrature__points__data__out_8h_source.html">quadrature_points_data_out.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quadrature__points__data__out_8h_source.html#l00030">30</a> of file <a class="el" href="quadrature__points__data__out_8h_source.html">quadrature_points_data_out.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a516623c99acb1f434d7af01aa2c9695d" name="a516623c99acb1f434d7af01aa2c9695d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a516623c99acb1f434d7af01aa2c9695d">&#9670;&#160;</a></span>build_patches()</h2>
@@ -160,7 +161,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Build one point patch per quadrature point of every locally owned cell. Each patch stores the filter radius, the filter diameter and the global active index of the cell that owns the quadrature point. </p>
+<p>Build one point patch per quadrature point of every locally owned cell. </p>
+<p>Each patch stores the filter radius, the filter diameter and the global active index of the cell that owns the quadrature point.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">dof_handler</td><td>DoFHandler whose active cells are traversed. </td></tr>
@@ -173,7 +175,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="quadrature__points__data__out_8cc_source.html#l00010">10</a> of file <a class="el" href="quadrature__points__data__out_8cc_source.html">quadrature_points_data_out.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="quadrature__points__data__out_8h_source.html#l00073">dataset_names</a>, and <a class="el" href="quadrature__points__data__out_8h_source.html#l00070">patches</a>.</p>
+<p class="reference">References <a class="el" href="quadrature__points__data__out_8h_source.html#l00077">dataset_names</a>, and <a class="el" href="quadrature__points__data__out_8h_source.html#l00074">patches</a>.</p>
 
 </div>
 </div>
@@ -204,9 +206,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implementation of the corresponding function of the base class. </p>
 
-<p class="definition">Definition at line <a class="el" href="quadrature__points__data__out_8h_source.html#l00064">64</a> of file <a class="el" href="quadrature__points__data__out_8h_source.html">quadrature_points_data_out.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quadrature__points__data__out_8h_source.html#l00068">68</a> of file <a class="el" href="quadrature__points__data__out_8h_source.html">quadrature_points_data_out.h</a>.</p>
 
-<p class="reference">References <a class="el" href="quadrature__points__data__out_8h_source.html#l00073">dataset_names</a>.</p>
+<p class="reference">References <a class="el" href="quadrature__points__data__out_8h_source.html#l00077">dataset_names</a>.</p>
 
 </div>
 </div>
@@ -237,9 +239,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implementation of the corresponding function of the base class. </p>
 
-<p class="definition">Definition at line <a class="el" href="quadrature__points__data__out_8h_source.html#l00055">55</a> of file <a class="el" href="quadrature__points__data__out_8h_source.html">quadrature_points_data_out.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quadrature__points__data__out_8h_source.html#l00059">59</a> of file <a class="el" href="quadrature__points__data__out_8h_source.html">quadrature_points_data_out.h</a>.</p>
 
-<p class="reference">References <a class="el" href="quadrature__points__data__out_8h_source.html#l00070">patches</a>.</p>
+<p class="reference">References <a class="el" href="quadrature__points__data__out_8h_source.html#l00074">patches</a>.</p>
 
 </div>
 </div>
@@ -271,7 +273,7 @@ template&lt;int dim&gt; </div>
 </div><!-- fragment -->
 <p>Names of the data fields stored in each patch, in row order. </p>
 
-<p class="definition">Definition at line <a class="el" href="quadrature__points__data__out_8h_source.html#l00073">73</a> of file <a class="el" href="quadrature__points__data__out_8h_source.html">quadrature_points_data_out.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quadrature__points__data__out_8h_source.html#l00077">77</a> of file <a class="el" href="quadrature__points__data__out_8h_source.html">quadrature_points_data_out.h</a>.</p>
 
 </div>
 </div>
@@ -297,9 +299,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Point patches filled by <a class="el" href="#a516623c99acb1f434d7af01aa2c9695d" title="Build one point patch per quadrature point of every locally owned cell. Each patch stores the filter ...">build_patches()</a> and written by the base class. </p>
+<p>Point patches filled by <a class="el" href="#a516623c99acb1f434d7af01aa2c9695d" title="Build one point patch per quadrature point of every locally owned cell.">build_patches()</a> and written by the base class. </p>
 
-<p class="definition">Definition at line <a class="el" href="quadrature__points__data__out_8h_source.html#l00070">70</a> of file <a class="el" href="quadrature__points__data__out_8h_source.html">quadrature_points_data_out.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quadrature__points__data__out_8h_source.html#l00074">74</a> of file <a class="el" href="quadrature__points__data__out_8h_source.html">quadrature_points_data_out.h</a>.</p>
 
 </div>
 </div>

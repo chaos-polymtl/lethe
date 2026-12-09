@@ -119,9 +119,10 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:ae5c76554a4701ba2a5b401f3ae57d559" id="r_ae5c76554a4701ba2a5b401f3ae57d559"><td class="memItemLeft" align="right" valign="top">std::map&lt; <a class="el" href="physical__property__model_8h.html#a0b2c854385812ebfac83689a5c3ead58">field</a>, bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5c76554a4701ba2a5b401f3ae57d559">model_depends_on</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Abstract class that defines the interface for a interface property model. Interface property model provides an abstract interface to calculate the value of an interface property or a vector of interface property value for given field value. By default, the interface does not require that all (or any) fields be specified. This is why a map is used to pass the dependent variable. To allow for the calculation of the appropriate jacobian matrix (when that is necessary) the interface also provides a jacobian function, which must provide the derivative with respect to the field specified as an argument. </p>
+<div class="textblock"><p>Abstract class that defines the interface for a interface property model. </p>
+<p>Interface property model provides an abstract interface to calculate the value of an interface property or a vector of interface property value for given field value. By default, the interface does not require that all (or any) fields be specified. This is why a map is used to pass the dependent variable. To allow for the calculation of the appropriate jacobian matrix (when that is necessary) the interface also provides a jacobian function, which must provide the derivative with respect to the field specified as an argument. </p>
 
-<p class="definition">Definition at line <a class="el" href="interface__property__model_8h_source.html#l00022">22</a> of file <a class="el" href="interface__property__model_8h_source.html">interface_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interface__property__model_8h_source.html#l00023">23</a> of file <a class="el" href="interface__property__model_8h_source.html">interface_property_model.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad5a30d304ce21abf3baf295b20b81598" name="ad5a30d304ce21abf3baf295b20b81598"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad5a30d304ce21abf3baf295b20b81598">&#9670;&#160;</a></span>InterfacePropertyModel()</h2>
@@ -148,9 +149,9 @@ Protected Attributes</h2></td></tr>
 
 <p>class Default constructor. Set the model_depends_on to false for all variables. </p>
 
-<p class="definition">Definition at line <a class="el" href="interface__property__model_8h_source.html#l00028">28</a> of file <a class="el" href="interface__property__model_8h_source.html">interface_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interface__property__model_8h_source.html#l00029">29</a> of file <a class="el" href="interface__property__model_8h_source.html">interface_property_model.h</a>.</p>
 
-<p class="reference">References <a class="el" href="interface__property__model_8h_source.html#l00159">model_depends_on</a>, <a class="el" href="physical__property__model_8h_source.html#l00045">phase_order_cahn_hilliard</a>, <a class="el" href="physical__property__model_8h_source.html#l00044">pressure</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, and <a class="el" href="physical__property__model_8h_source.html#l00042">temperature_p1</a>.</p>
+<p class="reference">References <a class="el" href="interface__property__model_8h_source.html#l00162">model_depends_on</a>, <a class="el" href="physical__property__model_8h_source.html#l00045">phase_order_cahn_hilliard</a>, <a class="el" href="physical__property__model_8h_source.html#l00044">pressure</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, and <a class="el" href="physical__property__model_8h_source.html#l00042">temperature_p1</a>.</p>
 
 </div>
 </div>
@@ -205,11 +206,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns true if the <a class="el" href="classInterfacePropertyModel.html" title="Abstract class that defines the interface for a interface property model. Interface property model pr...">InterfacePropertyModel</a> depends on a field, false if not. </p>
+<p>Returns true if the <a class="el" href="classInterfacePropertyModel.html" title="Abstract class that defines the interface for a interface property model.">InterfacePropertyModel</a> depends on a field, false if not. </p>
 
-<p class="definition">Definition at line <a class="el" href="interface__property__model_8h_source.html#l00047">47</a> of file <a class="el" href="interface__property__model_8h_source.html">interface_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interface__property__model_8h_source.html#l00048">48</a> of file <a class="el" href="interface__property__model_8h_source.html">interface_property_model.h</a>.</p>
 
-<p class="reference">References <a class="el" href="interface__property__model_8h_source.html#l00159">model_depends_on</a>.</p>
+<p class="reference">References <a class="el" href="interface__property__model_8h_source.html#l00162">model_depends_on</a>.</p>
 
 </div>
 </div>
@@ -240,7 +241,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>jacobian Calculates the jacobian (the partial derivative) of the interface property with respect to a field </p>
+<p>jacobian Calculates the jacobian (the partial derivative) of the interface property with respect to a field. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">field_values</td><td>Value of the various fields on which the property may depend. </td></tr>
@@ -281,8 +282,8 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>numerical_jacobian Calculates the jacobian through a forward finite difference (Euler) approximation. This approach, although not preferable, is meant as a fall-back when calculating the jacobian manually is too difficult. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>numerical_jacobian Calculates the jacobian through a forward finite difference (Euler) approximation. </p>
+<p>This approach, although not preferable, is meant as a fall-back when calculating the jacobian manually is too difficult. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fields_values</td><td>The values of the various fields </td></tr>
     <tr><td class="paramname">id</td><td>Field id of the field with respect to which the jacobian should be calculated </td></tr>
@@ -291,7 +292,7 @@ Protected Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd></dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="interface__property__model_8h_source.html#l00103">103</a> of file <a class="el" href="interface__property__model_8h_source.html">interface_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interface__property__model_8h_source.html#l00105">105</a> of file <a class="el" href="interface__property__model_8h_source.html">interface_property_model.h</a>.</p>
 
 <p class="reference">References <a class="el" href="#aa62a1d4d9fe1ab5ccc430fb78310bfaa">value()</a>.</p>
 
@@ -365,7 +366,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>vector_jacobian Calculate the derivative of the property with respect to a field </p>
+<p>vector_jacobian Calculate the derivative of the property with respect to a field. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">field_vectors</td><td>Vector for the values of the fields used to evaluate the property </td></tr>
@@ -411,8 +412,8 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>vector_numerical_jacobian Calculates the vector of jacobian through forward finite difference (Euler) approximation. This approach, although not preferable, is meant as a fall-back when calculating the jacobian manually is too difficult. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>vector_numerical_jacobian Calculates the vector of jacobian through forward finite difference (Euler) approximation. </p>
+<p>This approach, although not preferable, is meant as a fall-back when calculating the jacobian manually is too difficult. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">field_vectors</td><td></td></tr>
     <tr><td class="paramname">field_id</td><td></td></tr>
@@ -422,7 +423,7 @@ Protected Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd></dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="interface__property__model_8h_source.html#l00124">124</a> of file <a class="el" href="interface__property__model_8h_source.html">interface_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interface__property__model_8h_source.html#l00127">127</a> of file <a class="el" href="interface__property__model_8h_source.html">interface_property_model.h</a>.</p>
 
 <p class="reference">References <a class="el" href="#abc8d04bb0981eda0c4ba069359511bf6">vector_value()</a>.</p>
 
@@ -455,7 +456,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>vector_value Calculates the values of an interface property for multiple points </p>
+<p>vector_value Calculates the values of an interface property for multiple points. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">field_vectors</td><td></td></tr>
@@ -488,7 +489,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="interface__property__model_8h_source.html#l00159">159</a> of file <a class="el" href="interface__property__model_8h_source.html">interface_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interface__property__model_8h_source.html#l00162">162</a> of file <a class="el" href="interface__property__model_8h_source.html">interface_property_model.h</a>.</p>
 
 </div>
 </div>

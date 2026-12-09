@@ -1,5 +1,5 @@
 <map id="BoundaryConditions::QMOMBoundaryConditions&lt; dim &gt;" name="BoundaryConditions::QMOMBoundaryConditions&lt; dim &gt;">
-<area shape="rect" id="Node000001" title="Boundary conditions of the QMOM physics. They apply to the advective flux of all the QMOM fields (sca..." alt="" coords="5,115,210,177"/>
+<area shape="rect" id="Node000001" title="Boundary conditions of the QMOM physics." alt="" coords="5,115,210,177"/>
 <area shape="rect" id="Node000002" href="$classBoundaryConditions_1_1BoundaryConditions.html" title=" " alt="" coords="14,5,201,67"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,80,110,115,105,114,106,85"/>
 </map>

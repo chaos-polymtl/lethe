@@ -211,7 +211,7 @@ Static Protected Attributes</h2></td></tr>
 <li>Singly Diagonally Implicit Runge-Kutta (SDIRK) methods</li>
 <li>Steady-state methods</li>
 </ul>
-<p>Derived classes implement specific simulation control strategies for transient, steady-state, adjoint, and specialized simulations (e.g., <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a>, ray tracing).</p>
+<p>Derived classes implement specific simulation control strategies for transient, steady-state, adjoint, and specialized simulations (e.g., <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a>, ray tracing).</p>
 <dl class="section note"><dt>Note</dt><dd>This class handles serialization through <a class="el" href="#a9711044f9d9cba8a344f640d55c0e1ff" title="Save the simulation control information to a checkpoint file.">save()</a> and <a class="el" href="#a414fd0b7da77e067991b56af939ee66f" title="Read the simulation control information from a checkpoint file.">read()</a> methods to enable checkpointing and restart capabilities. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00042">42</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
@@ -242,7 +242,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="simulation__control_8cc_source.html#l00015">15</a> of file <a class="el" href="simulation__control_8cc_source.html">simulation_control.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00187">adapt_with_capillary_time_step_ratio</a>, <a class="el" href="simulation__control_8h_source.html#l00056">assembly_method</a>, <a class="el" href="simulation__control_8h_source.html#l00269">bdf_coefs</a>, <a class="el" href="simulation__control_8h_source.html#l00258">bdf_start_method</a>, <a class="el" href="simulation__control_8h_source.html#l00146">capillary_time_step_constraint</a>, <a class="el" href="simulation__control_8h_source.html#l00112">CFL</a>, <a class="el" href="simulation__control_8h_source.html#l00169">current_capillary_time_step_ratio</a>, <a class="el" href="simulation__control_8h_source.html#l00059">current_time</a>, <a class="el" href="parameters_8h_source.html#l00102">Parameters::SimulationControl::dt</a>, <a class="el" href="simulation__control_8h_source.html#l00100">end_iteration</a>, <a class="el" href="simulation__control_8h_source.html#l00071">end_time</a>, <a class="el" href="simulation__control_8h_source.html#l00255">first_assembly</a>, <a class="el" href="simulation__control_8h_source.html#l00238">group_files</a>, <a class="el" href="simulation__control_8h_source.html#l00068">initial_time_step</a>, <a class="el" href="simulation__control_8h_source.html#l00097">iteration_number</a>, <a class="el" href="simulation__control_8h_source.html#l00224">log_frequency</a>, <a class="el" href="simulation__control_8h_source.html#l00232">log_precision</a>, <a class="el" href="simulation__control_8h_source.html#l00163">max_capillary_time_step_ratio</a>, <a class="el" href="simulation__control_8h_source.html#l00120">max_CFL</a>, <a class="el" href="simulation__control_8h_source.html#l00046">method</a>, <a class="el" href="simulation__control_8h_source.html#l00208">n_previous_time_steps</a>, <a class="el" href="simulation__control_8h_source.html#l00103">number_mesh_adapt</a>, <a class="el" href="simulation__control_8h_source.html#l00252">output_boundaries</a>, <a class="el" href="simulation__control_8h_source.html#l00216">output_iteration_frequency</a>, <a class="el" href="simulation__control_8h_source.html#l00241">output_name</a>, <a class="el" href="simulation__control_8h_source.html#l00244">output_path</a>, <a class="el" href="simulation__control_8h_source.html#l00062">previous_time</a>, <a class="el" href="simulation__control_8h_source.html#l00190">residual</a>, <a class="el" href="simulation__control_8h_source.html#l00266">startup_timestep_scaling</a>, <a class="el" href="simulation__control_8h_source.html#l00197">stop_tolerance</a>, <a class="el" href="simulation__control_8h_source.html#l00235">subdivision</a>, <a class="el" href="simulation__control_8h_source.html#l00065">time_step</a>, <a class="el" href="simulation__control_8h_source.html#l00080">time_step_independent_of_end_time</a>, and <a class="el" href="simulation__control_8h_source.html#l00090">time_step_vector</a>.</p>
+<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00187">adapt_with_capillary_time_step_ratio</a>, <a class="el" href="simulation__control_8h_source.html#l00056">assembly_method</a>, <a class="el" href="simulation__control_8h_source.html#l00269">bdf_coefs</a>, <a class="el" href="simulation__control_8h_source.html#l00258">bdf_start_method</a>, <a class="el" href="simulation__control_8h_source.html#l00146">capillary_time_step_constraint</a>, <a class="el" href="simulation__control_8h_source.html#l00112">CFL</a>, <a class="el" href="simulation__control_8h_source.html#l00169">current_capillary_time_step_ratio</a>, <a class="el" href="simulation__control_8h_source.html#l00059">current_time</a>, <a class="el" href="parameters_8h_source.html#l00103">Parameters::SimulationControl::dt</a>, <a class="el" href="simulation__control_8h_source.html#l00100">end_iteration</a>, <a class="el" href="simulation__control_8h_source.html#l00071">end_time</a>, <a class="el" href="simulation__control_8h_source.html#l00255">first_assembly</a>, <a class="el" href="simulation__control_8h_source.html#l00238">group_files</a>, <a class="el" href="simulation__control_8h_source.html#l00068">initial_time_step</a>, <a class="el" href="simulation__control_8h_source.html#l00097">iteration_number</a>, <a class="el" href="simulation__control_8h_source.html#l00224">log_frequency</a>, <a class="el" href="simulation__control_8h_source.html#l00232">log_precision</a>, <a class="el" href="simulation__control_8h_source.html#l00163">max_capillary_time_step_ratio</a>, <a class="el" href="simulation__control_8h_source.html#l00120">max_CFL</a>, <a class="el" href="simulation__control_8h_source.html#l00046">method</a>, <a class="el" href="simulation__control_8h_source.html#l00208">n_previous_time_steps</a>, <a class="el" href="simulation__control_8h_source.html#l00103">number_mesh_adapt</a>, <a class="el" href="simulation__control_8h_source.html#l00252">output_boundaries</a>, <a class="el" href="simulation__control_8h_source.html#l00216">output_iteration_frequency</a>, <a class="el" href="simulation__control_8h_source.html#l00241">output_name</a>, <a class="el" href="simulation__control_8h_source.html#l00244">output_path</a>, <a class="el" href="simulation__control_8h_source.html#l00062">previous_time</a>, <a class="el" href="simulation__control_8h_source.html#l00190">residual</a>, <a class="el" href="simulation__control_8h_source.html#l00266">startup_timestep_scaling</a>, <a class="el" href="simulation__control_8h_source.html#l00197">stop_tolerance</a>, <a class="el" href="simulation__control_8h_source.html#l00235">subdivision</a>, <a class="el" href="simulation__control_8h_source.html#l00065">time_step</a>, <a class="el" href="simulation__control_8h_source.html#l00080">time_step_independent_of_end_time</a>, and <a class="el" href="simulation__control_8h_source.html#l00090">time_step_vector</a>.</p>
 
 </div>
 </div>
@@ -335,7 +335,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="classSimulationControlTransient.html#a74d0fb44b9447a364e2a7df92620d7b9">SimulationControlTransient</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00426">426</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00427">427</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00065">time_step</a>.</p>
 
@@ -364,9 +364,10 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Restore the current time to \(t_{n+1}\) after all the stages of a multi-stage method have been solved. This reproduces exactly the value computed in <a class="el" href="#a67aa726e7105dd0af92f47dac688e001" title="Pure virtual function to control the progression of the simulation.">integrate()</a>, where current_time = previous_time + time_step. </p>
+<p>Restore the current time to \(t_{n+1}\) after all the stages of a multi-stage method have been solved. </p>
+<p>This reproduces exactly the value computed in <a class="el" href="#a67aa726e7105dd0af92f47dac688e001" title="Pure virtual function to control the progression of the simulation.">integrate()</a>, where current_time = previous_time + time_step. </p>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00731">731</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00737">737</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00059">current_time</a>, <a class="el" href="simulation__control_8h_source.html#l00062">previous_time</a>, and <a class="el" href="simulation__control_8h_source.html#l00065">time_step</a>.</p>
 
@@ -398,7 +399,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get current assembly method. </p>
 <dl class="section return"><dt>Returns</dt><dd>Current time stepping method used for assembly </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00797">797</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00803">803</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00056">assembly_method</a>.</p>
 
@@ -431,7 +432,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Returns the BDF coefficients used for time integration. These coefficients are updated by <a class="el" href="#abe52d59fd85debfd1210c552f1356424" title="Update the BDF coefficients.">update_bdf_coefficients()</a> when the time step or assembly method changes.</p>
 <dl class="section return"><dt>Returns</dt><dd>Const reference to the BDF coefficients vector </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00861">861</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00867">867</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00269">bdf_coefs</a>.</p>
 
@@ -463,7 +464,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get current CFL number. </p>
 <dl class="section return"><dt>Returns</dt><dd>Current CFL condition value </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00753">753</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00759">759</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00112">CFL</a>.</p>
 
@@ -526,7 +527,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get current capillary time-step ratio (Δt/Δt_σ). </p>
 <dl class="section return"><dt>Returns</dt><dd>Current capillary time-step ratio (Δt/Δt_σ) value </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00764">764</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00770">770</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00169">current_capillary_time_step_ratio</a>.</p>
 
@@ -558,7 +559,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get current simulation time. </p>
 <dl class="section return"><dt>Returns</dt><dd>Current simulation time </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00693">693</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00696">696</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00059">current_time</a>.</p>
 
@@ -590,7 +591,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get number of parallel files to generate for output. </p>
 <dl class="section return"><dt>Returns</dt><dd>Number of parallel output files </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00671">671</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00674">674</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00238">group_files</a>.</p>
 
@@ -622,7 +623,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get current iteration number. </p>
 <dl class="section return"><dt>Returns</dt><dd>Current iteration number </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00638">638</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00641">641</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00097">iteration_number</a>.</p>
 
@@ -654,7 +655,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get log frequency. </p>
 <dl class="section return"><dt>Returns</dt><dd>Frequency at which the status of the simulation is written to the terminal </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00786">786</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00792">792</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00224">log_frequency</a>.</p>
 
@@ -686,7 +687,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get log precision. </p>
 <dl class="section return"><dt>Returns</dt><dd>Number of significant digits displayed on the standard outputs </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00682">682</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00685">685</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00232">log_precision</a>.</p>
 
@@ -719,7 +720,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Returns the number of previous solution vectors required for the current time stepping method (e.g., 1 for BDF1, 2 for BDF2, etc.).</p>
 <dl class="section return"><dt>Returns</dt><dd>Number of previous solutions needed for the current method </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00823">823</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00829">829</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00046">method</a>, and <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>.</p>
 
@@ -748,7 +749,8 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Return the number of stages associated with the time-stepping method. For SDIRK methods, the number of stages is given by the last digit of the method name. For other methods, the number of stages is 1. </p>
+<p>Return the number of stages associated with the time-stepping method. </p>
+<p>For SDIRK methods, the number of stages is given by the last digit of the method name. For other methods, the number of stages is 1.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">method</td><td>The time-stepping method for which the number of stages is requested.</td></tr>
@@ -789,7 +791,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get number of mesh subdivisions for output. </p>
 <dl class="section return"><dt>Returns</dt><dd>Number of mesh subdivisions to be used when outputting the results </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00775">775</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00781">781</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00235">subdivision</a>.</p>
 
@@ -821,7 +823,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Check if the boundaries of the domain should be outputted when writing results. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if boundaries should be included in output, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00478">478</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00479">479</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00252">output_boundaries</a>.</p>
 
@@ -853,7 +855,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get output file name prefix. </p>
 <dl class="section return"><dt>Returns</dt><dd>Output file name prefix </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00649">649</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00652">652</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00241">output_name</a>.</p>
 
@@ -885,7 +887,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get output directory path. </p>
 <dl class="section return"><dt>Returns</dt><dd>Output directory path </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00660">660</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00663">663</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00244">output_path</a>.</p>
 
@@ -917,7 +919,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get previous simulation time. </p>
 <dl class="section return"><dt>Returns</dt><dd>Previous simulation time </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00704">704</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00707">707</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00062">previous_time</a>.</p>
 
@@ -950,7 +952,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Creates a vector containing the current time and previous times based on the time step history. The times are calculated by subtracting the accumulated time steps from the current time.</p>
 <dl class="section return"><dt>Returns</dt><dd>Vector of simulation times (current and previous) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00838">838</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00844">844</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00059">current_time</a>, <a class="el" href="simulation__control_8h_source.html#l00208">n_previous_time_steps</a>, and <a class="el" href="simulation__control_8h_source.html#l00090">time_step_vector</a>.</p>
 
@@ -982,7 +984,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get current time step. </p>
 <dl class="section return"><dt>Returns</dt><dd>Current time step value </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00627">627</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00630">630</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00065">time_step</a>.</p>
 
@@ -1014,7 +1016,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Get time step history vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Vector containing previous time steps </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00742">742</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00748">748</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00090">time_step_vector</a>.</p>
 
@@ -1139,7 +1141,7 @@ Static Protected Attributes</h2></td></tr>
 <p>Establish if the iteration is the first iteration or if the simulation has not begun. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if iteration_number &lt;= 1, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00366">366</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00367">367</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00097">iteration_number</a>.</p>
 
@@ -1171,9 +1173,9 @@ Static Protected Attributes</h2></td></tr>
 <p>Establish if the method is a BDF method. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if the method is BDF1, BDF2, BDF3, or steady BDF, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00391">391</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00392">392</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l00093">Parameters::SimulationControl::bdf1</a>, <a class="el" href="parameters_8h_source.html#l00094">Parameters::SimulationControl::bdf2</a>, <a class="el" href="parameters_8h_source.html#l00095">Parameters::SimulationControl::bdf3</a>, <a class="el" href="simulation__control_8h_source.html#l00046">method</a>, and <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady_bdf</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l00094">Parameters::SimulationControl::bdf1</a>, <a class="el" href="parameters_8h_source.html#l00095">Parameters::SimulationControl::bdf2</a>, <a class="el" href="parameters_8h_source.html#l00096">Parameters::SimulationControl::bdf3</a>, <a class="el" href="simulation__control_8h_source.html#l00046">method</a>, and <a class="el" href="parameters_8h_source.html#l00093">Parameters::SimulationControl::steady_bdf</a>.</p>
 
 </div>
 </div>
@@ -1205,7 +1207,7 @@ Static Protected Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>true if this is the first assembly, false otherwise</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>This method has a side effect: it sets first_assembly to false after being called when it returns true. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00509">509</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00510">510</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00255">first_assembly</a>.</p>
 
@@ -1242,7 +1244,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="simulation__control_8cc_source.html#l00071">71</a> of file <a class="el" href="simulation__control_8cc_source.html">simulation_control.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00638">get_iteration_number()</a>, and <a class="el" href="simulation__control_8h_source.html#l00216">output_iteration_frequency</a>.</p>
+<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00641">get_iteration_number()</a>, and <a class="el" href="simulation__control_8h_source.html#l00216">output_iteration_frequency</a>.</p>
 
 </div>
 </div>
@@ -1271,7 +1273,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="simulation__control_8cc_source.html#l00083">83</a> of file <a class="el" href="simulation__control_8cc_source.html">simulation_control.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l02147">Parameters::MeshAdaptation::frequency</a>, <a class="el" href="simulation__control_8h_source.html#l00638">get_iteration_number()</a>, <a class="el" href="simulation__control_8cc_source.html#l00083">is_refinement_step()</a>, and <a class="el" href="parameters_8h_source.html#l02148">Parameters::MeshAdaptation::refinement_at_frequency</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l02156">Parameters::MeshAdaptation::frequency</a>, <a class="el" href="simulation__control_8h_source.html#l00641">get_iteration_number()</a>, <a class="el" href="simulation__control_8cc_source.html#l00083">is_refinement_step()</a>, and <a class="el" href="parameters_8h_source.html#l02157">Parameters::MeshAdaptation::refinement_at_frequency</a>.</p>
 
 </div>
 </div>
@@ -1301,9 +1303,9 @@ Static Protected Attributes</h2></td></tr>
 <p>Establish if the method is an SDIRK method. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if the method is sdirk22, sdirk33, or sdirk45, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00406">406</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00407">407</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
-<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00046">method</a>, <a class="el" href="parameters_8h_source.html#l00096">Parameters::SimulationControl::sdirk22</a>, <a class="el" href="parameters_8h_source.html#l00097">Parameters::SimulationControl::sdirk33</a>, and <a class="el" href="parameters_8h_source.html#l00098">Parameters::SimulationControl::sdirk45</a>.</p>
+<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00046">method</a>, <a class="el" href="parameters_8h_source.html#l00097">Parameters::SimulationControl::sdirk22</a>, <a class="el" href="parameters_8h_source.html#l00098">Parameters::SimulationControl::sdirk33</a>, and <a class="el" href="parameters_8h_source.html#l00099">Parameters::SimulationControl::sdirk45</a>.</p>
 
 </div>
 </div>
@@ -1333,9 +1335,9 @@ Static Protected Attributes</h2></td></tr>
 <p>Establish if the simulation is a steady-state simulation. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if the method is steady or steady_bdf, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00377">377</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00378">378</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
-<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00046">method</a>, <a class="el" href="parameters_8h_source.html#l00091">Parameters::SimulationControl::steady</a>, and <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady_bdf</a>.</p>
+<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00046">method</a>, <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady</a>, and <a class="el" href="parameters_8h_source.html#l00093">Parameters::SimulationControl::steady_bdf</a>.</p>
 
 </div>
 </div>
@@ -1368,7 +1370,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="simulation__control_8cc_source.html#l00207">207</a> of file <a class="el" href="simulation__control_8cc_source.html">simulation_control.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00638">get_iteration_number()</a>, and <a class="el" href="simulation__control_8h_source.html#l00224">log_frequency</a>.</p>
+<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00641">get_iteration_number()</a>, and <a class="el" href="simulation__control_8h_source.html#l00224">log_frequency</a>.</p>
 
 </div>
 </div>
@@ -1395,11 +1397,12 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Update initial time step to respect the capillary time-step constraint. If the initial time step is already below the capillary time step, then we do not change it. </p>
+<p>Update initial time step to respect the capillary time-step constraint. </p>
+<p>If the initial time step is already below the capillary time step, then we do not change it. </p>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00582">582</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00585">585</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
-<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00146">capillary_time_step_constraint</a>, <a class="el" href="simulation__control_8h_source.html#l00068">initial_time_step</a>, <a class="el" href="simulation__control_8h_source.html#l00163">max_capillary_time_step_ratio</a>, and <a class="el" href="simulation__control_8h_source.html#l00567">set_current_time_step()</a>.</p>
+<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00146">capillary_time_step_constraint</a>, <a class="el" href="simulation__control_8h_source.html#l00068">initial_time_step</a>, <a class="el" href="simulation__control_8h_source.html#l00163">max_capillary_time_step_ratio</a>, and <a class="el" href="simulation__control_8h_source.html#l00568">set_current_time_step()</a>.</p>
 
 </div>
 </div>
@@ -1428,7 +1431,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p>Check if VTU/PVTU/PVD outputs are disabled. </p>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00456">456</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00457">457</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00216">output_iteration_frequency</a>.</p>
 
@@ -1502,7 +1505,7 @@ Static Protected Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00616">616</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00619">619</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00190">residual</a>.</p>
 
@@ -1617,7 +1620,7 @@ Static Protected Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00808">808</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00814">814</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00056">assembly_method</a>.</p>
 
@@ -1655,7 +1658,7 @@ Static Protected Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00550">550</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00551">551</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00146">capillary_time_step_constraint</a>.</p>
 
@@ -1693,7 +1696,7 @@ Static Protected Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00535">535</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00536">536</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00112">CFL</a>.</p>
 
@@ -1724,7 +1727,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p>Set the current capillary time-step ratio (Δt/Δt_σ). </p>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00594">594</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00597">597</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00146">capillary_time_step_constraint</a>, <a class="el" href="simulation__control_8h_source.html#l00169">current_capillary_time_step_ratio</a>, and <a class="el" href="simulation__control_8h_source.html#l00065">time_step</a>.</p>
 
@@ -1763,7 +1766,7 @@ Static Protected Attributes</h2></td></tr>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>new_time_step must be positive (cannot go backward in time) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00567">567</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00568">568</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00065">time_step</a>.</p>
 
@@ -1792,7 +1795,8 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Move the current time to an intermediate stage of a multi-stage (SDIRK) method, \(t_{stage} = t_n + c_i \Delta t\), so that time-dependent functions (forcing, boundary conditions) are evaluated at the time of the stage being solved. <a class="el" href="#a93d9ea98e682dbe484c57c96132786b6" title="Restore the current time to  after all the stages of a multi-stage method have been solved....">end_stages()</a> must be called once all the stages have been solved. </p>
+<p>Move the current time to an intermediate stage of a multi-stage (SDIRK) method, \(t_{stage} = t_n + c_i \Delta t\), so that time-dependent functions (forcing, boundary conditions) are evaluated at the time of the stage being solved. </p>
+<p><a class="el" href="#a93d9ea98e682dbe484c57c96132786b6" title="Restore the current time to  after all the stages of a multi-stage method have been solved.">end_stages()</a> must be called once all the stages have been solved.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">c_i</td><td>Time fraction of the stage within the time step (c coefficient of the Butcher tableau). </td></tr>
@@ -1800,7 +1804,7 @@ Static Protected Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00720">720</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="simulation__control_8h_source.html#l00724">724</a> of file <a class="el" href="simulation__control_8h_source.html">simulation_control.h</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00059">current_time</a>, <a class="el" href="simulation__control_8h_source.html#l00062">previous_time</a>, and <a class="el" href="simulation__control_8h_source.html#l00065">time_step</a>.</p>
 
@@ -1826,7 +1830,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="simulation__control_8cc_source.html#l00098">98</a> of file <a class="el" href="simulation__control_8cc_source.html">simulation_control.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00056">assembly_method</a>, <a class="el" href="parameters_8h_source.html#l00093">Parameters::SimulationControl::bdf1</a>, <a class="el" href="parameters_8h_source.html#l00094">Parameters::SimulationControl::bdf2</a>, <a class="el" href="parameters_8h_source.html#l00095">Parameters::SimulationControl::bdf3</a>, <a class="el" href="simulation__control_8h_source.html#l00258">bdf_start_method</a>, <a class="el" href="simulation__control_8h_source.html#l00068">initial_time_step</a>, <a class="el" href="simulation__control_8h_source.html#l00097">iteration_number</a>, <a class="el" href="simulation__control_8h_source.html#l00046">method</a>, <a class="el" href="parameters_8h_source.html#l00204">Parameters::SimulationControl::multiple_step_bdf</a>, <a class="el" href="simulation__control_8h_source.html#l00567">set_current_time_step()</a>, and <a class="el" href="simulation__control_8h_source.html#l00266">startup_timestep_scaling</a>.</p>
+<p class="reference">References <a class="el" href="simulation__control_8h_source.html#l00056">assembly_method</a>, <a class="el" href="parameters_8h_source.html#l00094">Parameters::SimulationControl::bdf1</a>, <a class="el" href="parameters_8h_source.html#l00095">Parameters::SimulationControl::bdf2</a>, <a class="el" href="parameters_8h_source.html#l00096">Parameters::SimulationControl::bdf3</a>, <a class="el" href="simulation__control_8h_source.html#l00258">bdf_start_method</a>, <a class="el" href="simulation__control_8h_source.html#l00068">initial_time_step</a>, <a class="el" href="simulation__control_8h_source.html#l00097">iteration_number</a>, <a class="el" href="simulation__control_8h_source.html#l00046">method</a>, <a class="el" href="parameters_8h_source.html#l00205">Parameters::SimulationControl::multiple_step_bdf</a>, <a class="el" href="simulation__control_8h_source.html#l00568">set_current_time_step()</a>, and <a class="el" href="simulation__control_8h_source.html#l00266">startup_timestep_scaling</a>.</p>
 
 </div>
 </div>

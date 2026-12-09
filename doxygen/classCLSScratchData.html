@@ -155,7 +155,8 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class CLSScratchData&lt; dim &gt;</div><p>Store the information required by the assembly procedure for a CLS free surface equation. Consequently, this class calculates the phase values (values, gradients, laplacians) and the shape method (values, gradients, laplacians) at all the gauss points for all degrees of freedom and stores it into arrays. This class serves as a separation between the evaluation at the gauss point of the variables of interest and their use in the assembly, which is carried out by the assembler methods. </p>
+class CLSScratchData&lt; dim &gt;</div><p>Store the information required by the assembly procedure for a CLS free surface equation. </p>
+<p>Consequently, this class calculates the phase values (values, gradients, laplacians) and the shape method (values, gradients, laplacians) at all the gauss points for all degrees of freedom and stores it into arrays. This class serves as a separation between the evaluation at the gauss point of the variables of interest and their use in the assembly, which is carried out by the assembler methods.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the dimension of the space in which the flow is solved </td></tr>
@@ -163,7 +164,7 @@ class CLSScratchData&lt; dim &gt;</div><p>Store the information required by the 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00036">36</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00037">37</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a77ec52f07728e22c87598c6e44a21a60" name="a77ec52f07728e22c87598c6e44a21a60"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a77ec52f07728e22c87598c6e44a21a60">&#9670;&#160;</a></span>CLSScratchData() <span class="overload">[1/2]</span></h2>
@@ -211,7 +212,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Constructor. The constructor creates the fe_values that will be used to fill the member variables of the scratch. It also allocated the necessary memory for all member variables. However, it does not do any evaluation, since this needs to be done at the cell level. </p>
+<p>Create the fe_values that will be used to fill the member variables of the scratch. </p>
+<p>It also allocates the necessary memory for all member variables. However, it does not do any evaluation, since this needs to be done at the cell level.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">simulation_control</td><td>The <a class="el" href="classSimulationControl.html" title="Base class for controlling steady-state and transient simulations in Lethe.">SimulationControl</a> object that holds information related to the control of the steady-state or transient simulation. This is used to extrapolate velocity solutions in time for transient simulation.</td></tr>
@@ -227,7 +229,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="cls__scratch__data_8cc_source.html#l00013">13</a> of file <a class="el" href="cls__scratch__data_8cc_source.html">cls_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="cls__scratch__data_8cc_source.html#l00067">allocate()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00230">fe_face_values_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00195">fe_interface_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00194">fe_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00229">fe_values_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00190">properties_manager</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00187">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="cls__scratch__data_8cc_source.html#l00067">allocate()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00235">fe_face_values_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00200">fe_interface_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00199">fe_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00234">fe_values_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00195">properties_manager</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00192">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -248,7 +250,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Copy Constructor. Same as the main constructor. This constructor only uses the other scratch to build the FeValues, it does not copy the content of the other scratch into itself since, by definition of the WorkStream mechanism it is assumed that the content of the scratch will be reset on a cell basis. </p>
+<p>Copy constructor (same as main constructor). </p>
+<p>Only uses the other scratch to build the FeValues; it does not copy the content of the other scratch into itself since, by definition of the WorkStream mechanism it is assumed that the content of the scratch will be reset on a cell basis.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">sd</td><td>The scratch data to be copied </td></tr>
@@ -258,7 +261,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="cls__scratch__data_8cc_source.html#l00040">40</a> of file <a class="el" href="cls__scratch__data_8cc_source.html">cls_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="cls__scratch__data_8cc_source.html#l00067">allocate()</a>, <a class="el" href="cls__scratch__data_8cc_source.html#l00013">CLSScratchData()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00230">fe_face_values_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00195">fe_interface_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00194">fe_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00229">fe_values_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00190">properties_manager</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00187">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="cls__scratch__data_8cc_source.html#l00067">allocate()</a>, <a class="el" href="cls__scratch__data_8cc_source.html#l00013">CLSScratchData()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00235">fe_face_values_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00200">fe_interface_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00199">fe_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00234">fe_values_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00195">properties_manager</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00192">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -295,7 +298,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="cls__scratch__data_8cc_source.html#l00067">67</a> of file <a class="el" href="cls__scratch__data_8cc_source.html">cls_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="cls__scratch__data_8h_source.html#l00194">fe_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00221">grad_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00222">hess_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00202">JxW</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00223">laplacian_phi</a>, <a class="el" href="bdf_8h_source.html#l00084">maximum_number_of_previous_solutions()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00196">n_dofs</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00198">n_q_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00208">phase_gradients</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00211">phase_laplacians</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00220">phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00207">present_phase_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00209">previous_phase_gradients</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00212">previous_phase_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00235">previous_velocity_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00232">velocities_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00237">velocity_divergences</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00236">velocity_gradient_values</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00234">velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="cls__scratch__data_8h_source.html#l00199">fe_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00226">grad_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00227">hess_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00207">JxW</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00228">laplacian_phi</a>, <a class="el" href="bdf_8h_source.html#l00084">maximum_number_of_previous_solutions()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00201">n_dofs</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00203">n_q_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00213">phase_gradients</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00216">phase_laplacians</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00225">phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00212">present_phase_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00214">previous_phase_gradients</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00217">previous_phase_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00240">previous_velocity_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00237">velocities_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00242">velocity_divergences</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00241">velocity_gradient_values</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00239">velocity_values</a>.</p>
 
 </div>
 </div>
@@ -346,7 +349,7 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 
 <p class="definition">Definition at line <a class="el" href="cls__scratch__data_8cc_source.html#l00109">109</a> of file <a class="el" href="cls__scratch__data_8cc_source.html">cls_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="cls__scratch__data_8h_source.html#l00199">cell_size</a>, <a class="el" href="core_2utilities_8h_source.html#l01001">compute_cell_diameter()</a>, <a class="el" href="core_2utilities_8h_source.html#l01029">compute_cell_measure_with_JxW()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00194">fe_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00221">grad_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00222">hess_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00202">JxW</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00223">laplacian_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00196">n_dofs</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00198">n_q_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00208">phase_gradients</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00211">phase_laplacians</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00220">phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00207">present_phase_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00209">previous_phase_gradients</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00212">previous_phase_values</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00203">quadrature_points</a>.</p>
+<p class="reference">References <a class="el" href="cls__scratch__data_8h_source.html#l00204">cell_size</a>, <a class="el" href="core_2utilities_8h_source.html#l01018">compute_cell_diameter()</a>, <a class="el" href="core_2utilities_8h_source.html#l01046">compute_cell_measure_with_JxW()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00199">fe_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00226">grad_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00227">hess_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00207">JxW</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00228">laplacian_phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00201">n_dofs</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00203">n_q_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00213">phase_gradients</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00216">phase_laplacians</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00225">phi</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00212">present_phase_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00214">previous_phase_gradients</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00217">previous_phase_values</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00208">quadrature_points</a>.</p>
 
 </div>
 </div>
@@ -383,7 +386,8 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
       </table>
 </div><div class="memdoc">
 
-<p>Reinitialize the content of the scratch regarding the velocity for internal/boundary faces. The velocity is inherently assumed to have been solved using a CG scheme. </p>
+<p>Reinitialize the content of the scratch regarding the velocity for internal/boundary faces. </p>
+<p>The velocity is inherently assumed to have been solved using a CG scheme.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">cell</td><td>The cell over which the assembly is being carried.</td></tr>
@@ -395,7 +399,7 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 
 <p class="definition">Definition at line <a class="el" href="cls__scratch__data_8cc_source.html#l00261">261</a> of file <a class="el" href="cls__scratch__data_8cc_source.html">cls_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="ale_8h_source.html#l00064">Parameters::ALE&lt; dim &gt;::enabled()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00204">face_quadrature_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00240">face_velocity_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00230">fe_face_values_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00232">velocities_fd</a>, and <a class="el" href="ale_8h_source.html#l00056">Parameters::ALE&lt; dim &gt;::velocity</a>.</p>
+<p class="reference">References <a class="el" href="ale_8h_source.html#l00064">Parameters::ALE&lt; dim &gt;::enabled()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00209">face_quadrature_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00245">face_velocity_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00235">fe_face_values_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00237">velocities_fd</a>, and <a class="el" href="ale_8h_source.html#l00056">Parameters::ALE&lt; dim &gt;::velocity</a>.</p>
 
 </div>
 </div>
@@ -463,7 +467,7 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 
 <p class="definition">Definition at line <a class="el" href="cls__scratch__data_8cc_source.html#l00157">157</a> of file <a class="el" href="cls__scratch__data_8cc_source.html">cls_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="cls__scratch__data_8h_source.html#l00204">face_quadrature_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00195">fe_interface_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00197">n_interface_dofs</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00217">phase_value_jump</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00215">values_here</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00216">values_there</a>.</p>
+<p class="reference">References <a class="el" href="cls__scratch__data_8h_source.html#l00209">face_quadrature_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00200">fe_interface_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00202">n_interface_dofs</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00222">phase_value_jump</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00220">values_here</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00221">values_there</a>.</p>
 
 </div>
 </div>
@@ -519,7 +523,7 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 
 <p class="definition">Definition at line <a class="el" href="cls__scratch__data_8cc_source.html#l00193">193</a> of file <a class="el" href="cls__scratch__data_8cc_source.html">cls_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="bdf_8h_source.html#l00133">bdf_extrapolate()</a>, <a class="el" href="ale_8h_source.html#l00064">Parameters::ALE&lt; dim &gt;::enabled()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00229">fe_values_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00198">n_q_points</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00235">previous_velocity_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00203">quadrature_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00187">simulation_control</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00042">time_stepping_is_bdf()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00232">velocities_fd</a>, <a class="el" href="ale_8h_source.html#l00056">Parameters::ALE&lt; dim &gt;::velocity</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00237">velocity_divergences</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00236">velocity_gradient_values</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00234">velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="bdf_8h_source.html#l00133">bdf_extrapolate()</a>, <a class="el" href="ale_8h_source.html#l00064">Parameters::ALE&lt; dim &gt;::enabled()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00234">fe_values_fd</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00203">n_q_points</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00240">previous_velocity_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00208">quadrature_points</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00192">simulation_control</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00042">time_stepping_is_bdf()</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00237">velocities_fd</a>, <a class="el" href="ale_8h_source.html#l00056">Parameters::ALE&lt; dim &gt;::velocity</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00242">velocity_divergences</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00241">velocity_gradient_values</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00239">velocity_values</a>.</p>
 
 </div>
 </div>
@@ -538,7 +542,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00199">199</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00204">204</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -556,7 +560,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00204">204</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00209">209</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -574,7 +578,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00240">240</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00245">245</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -592,7 +596,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00230">230</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00235">235</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -610,7 +614,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00195">195</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00200">200</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -628,7 +632,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00194">194</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00199">199</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -647,7 +651,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Scratch component for the Navier-Stokes component </p>
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00229">229</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00234">234</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -665,7 +669,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00191">191</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00196">196</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -683,7 +687,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00221">221</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00226">226</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -701,7 +705,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00222">222</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00227">227</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -719,7 +723,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00202">202</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00207">207</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -737,7 +741,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00223">223</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00228">228</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -755,7 +759,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00196">196</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00201">201</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -773,7 +777,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00197">197</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00202">202</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -791,7 +795,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00198">198</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00203">203</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -809,7 +813,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00208">208</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00213">213</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -827,7 +831,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00211">211</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00216">216</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -845,7 +849,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00217">217</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00222">222</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -863,7 +867,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00220">220</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00225">225</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -881,7 +885,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00207">207</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00212">212</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -899,7 +903,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00209">209</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00214">214</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -917,7 +921,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00212">212</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00217">217</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -935,7 +939,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00235">235</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00240">240</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -953,7 +957,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00190">190</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00195">195</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -971,7 +975,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00203">203</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00208">208</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -989,7 +993,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00187">187</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00192">192</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -1007,7 +1011,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00215">215</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00220">220</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -1025,7 +1029,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00216">216</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00221">221</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -1043,7 +1047,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00232">232</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00237">237</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -1061,7 +1065,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00237">237</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00242">242</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -1079,7 +1083,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00236">236</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00241">241</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -1097,7 +1101,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00234">234</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__scratch__data_8h_source.html#l00239">239</a> of file <a class="el" href="cls__scratch__data_8h_source.html">cls_scratch_data.h</a>.</p>
 
 </div>
 </div>

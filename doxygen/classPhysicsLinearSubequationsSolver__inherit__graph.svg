@@ -40,7 +40,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classParticleProjector.html" target="_top" xlink:title="Particle information projection. This class manages the calculation of the projection of the particle...">
+<g id="a_Node000006"><a xlink:href="classParticleProjector.html" target="_top" xlink:title="Manage the calculation of the projection of the particle fields onto a triangulation.">
 <polygon fill="white" stroke="#666666" points="375.12,-103 243.62,-103 243.62,-69.5 375.12,-69.5 375.12,-103"/>
 <text xml:space="preserve" text-anchor="start" x="251.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">ParticleProjector&lt;</text>
 <text xml:space="preserve" text-anchor="middle" x="309.38" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00"> dim, PropertiesIndex &gt;</text>

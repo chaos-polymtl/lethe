@@ -1,6 +1,6 @@
 <map id="CutHollowSphere&lt; dim &gt;" name="CutHollowSphere&lt; dim &gt;">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,174,194,201"/>
-<area shape="rect" id="Node000002" href="$classShape.html" title="A base class used to represent geometrical entities. Its main uses are to return signed distance and ..." alt="" coords="41,98,158,126"/>
+<area shape="rect" id="Node000002" href="$classShape.html" title="A base class used to represent geometrical entities." alt="" coords="41,98,158,126"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,140,102,174,97,172,98,143"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="12,5,187,50"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,63,102,98,97,97,98,68"/>

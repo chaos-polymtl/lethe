@@ -149,7 +149,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>The constructor to the integrator class is currently blank Eventually it might be a good idea to have the integration class contain the index to the velocity property, the force property and the acceleration property manually. </p>
+<p>The constructor to the integrator class is currently blank. </p>
+<p>Eventually it might be a good idea to have the integration class contain the index to the velocity property, the force property and the acceleration property manually </p>
 
 </div>
 </div>
@@ -359,7 +360,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Integrate the closing step of the scheme, which is carried out once the final position is reached. The positions are never modified. Schemes that store the velocities staggered by half a time step advance them by half a time step here, which synchronizes them with the positions. Schemes whose velocities are already synchronized leave them untouched. </p>
+<p>Integrate the closing step of the scheme, which is carried out once the final position is reached. </p>
+<p>The positions are never modified. Schemes that store the velocities staggered by half a time step advance them by half a time step here, which synchronizes them with the positions. Schemes whose velocities are already synchronized leave them untouched.</p>
 <p>Whatever the scheme, the force and the torque containers are reset, since they have been filled by the force evaluation that precedes this call.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -436,7 +438,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Integrate the closing step of the scheme when the adaptive sparse contacts are enabled. Only the particles located in mobile cells have their velocities advanced, the other ones only have their force and torque reset. </p>
+<p>Integrate the closing step of the scheme when the adaptive sparse contacts are enabled. </p>
+<p>Only the particles located in mobile cells have their velocities advanced, the other ones only have their force and torque reset.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">particle_handler</td><td>The particle handler whose particle motion we wish to integrate </td></tr>
@@ -504,7 +507,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Integrate the opening step of the scheme, which is carried out once, at the very first time step. Whatever the scheme, this advances the positions by a full time step, exactly like <a class="el" href="#ab2e9a98de375547a9c0dbd0334b1c93a" title="Integrate particles&#39; velocity and position.">integrate()</a> does. Schemes that are not self-starting, that is, schemes that store the velocities staggered by half a time step with respect to the positions, use it to bring their velocities to t(1/2) while the positions reach t(1). Self-starting schemes simply carry out a regular step. </p>
+<p>Integrate the opening step of the scheme, which is carried out once, at the very first time step. </p>
+<p>Whatever the scheme, this advances the positions by a full time step, exactly like <a class="el" href="#ab2e9a98de375547a9c0dbd0334b1c93a" title="Integrate particles&#39; velocity and position.">integrate()</a> does. Schemes that are not self-starting, that is, schemes that store the velocities staggered by half a time step with respect to the positions, use it to bring their velocities to t(1/2) while the positions reach t(1). Self-starting schemes simply carry out a regular step.</p>
 <p>Calling this at the first time step is unconditional: it is up to the scheme, and not to the solver, to decide what an opening step means.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">

@@ -128,7 +128,8 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim, int spacedim&gt;<br />
-class GridUniformChannelWithMeshedCylinder&lt; dim, spacedim &gt;</div><p>Generates a rectangular channel mesh with a meshed cylinder obstacle. By default, this geometry defines two material IDs. The obstacle is assigned the material_id = 1 and the remaining domain is assigned material_id = 0. The obstacle can be optionally removed by setting <code class="param">mesh_obstacle</code> to false, in which case the entire domain is assigned material_id = 0. </p>
+class GridUniformChannelWithMeshedCylinder&lt; dim, spacedim &gt;</div><p>Generates a rectangular channel mesh with a meshed cylinder obstacle. </p>
+<p>By default, this geometry defines two material IDs. The obstacle is assigned the material_id = 1 and the remaining domain is assigned material_id = 0. The obstacle can be optionally removed by setting <code class="param">mesh_obstacle</code> to false, in which case the entire domain is assigned material_id = 0.</p>
 <p>The mesh consists of three concentric regions around the cylinder:</p><ol type="1">
 <li>An inner balanced disk of radius <code class="param">inner_radius</code> (hyper_ball_balanced).</li>
 <li>A transition shell between <code class="param">inner_radius</code> and <code class="param">outer_radius</code>, whose diagonal vertices are adjusted to form a square.</li>
@@ -140,7 +141,7 @@ class GridUniformChannelWithMeshedCylinder&lt; dim, spacedim &gt;</div><p>Genera
 <li>TransfiniteInterpolationManifold on the remaining domain (manifold_id = 0). </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00042">42</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00045">45</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad8c611501601bd9f60ac56ef861eb74d" name="ad8c611501601bd9f60ac56ef861eb74d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad8c611501601bd9f60ac56ef861eb74d">&#9670;&#160;</a></span>GridUniformChannelWithMeshedCylinder()</h2>
@@ -204,7 +205,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8cc_source.html#l00013">13</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8cc_source.html">grid_uniform_channel_with_meshed_cylinder.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00154">bottom_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00158">center</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00188">colorize</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00176">height</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00160">inner_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00185">mesh_obstacle</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00179">n_slices</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00162">outer_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00165">pad_bottom</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00171">pad_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00174">pad_right</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00168">pad_top</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00156">top_right</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00182">use_transfinite_region</a>, and <a class="el" href="core_2utilities_8h_source.html#l00968">value_string_to_tensor()</a>.</p>
+<p class="reference">References <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00157">bottom_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00161">center</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00191">colorize</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00179">height</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00163">inner_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00188">mesh_obstacle</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00182">n_slices</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00165">outer_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00168">pad_bottom</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00174">pad_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00177">pad_right</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00171">pad_top</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00159">top_right</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00185">use_transfinite_region</a>, and <a class="el" href="core_2utilities_8h_source.html#l00985">value_string_to_tensor()</a>.</p>
 
 </div>
 </div>
@@ -310,7 +311,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8cc_source.html#l00153">153</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8cc_source.html">grid_uniform_channel_with_meshed_cylinder.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00154">bottom_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00158">center</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00188">colorize</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00160">inner_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00185">mesh_obstacle</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00162">outer_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00165">pad_bottom</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00171">pad_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00174">pad_right</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00168">pad_top</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00156">top_right</a>, and <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00182">use_transfinite_region</a>.</p>
+<p class="reference">References <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00157">bottom_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00161">center</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00191">colorize</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00163">inner_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00188">mesh_obstacle</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00165">outer_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00168">pad_bottom</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00174">pad_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00177">pad_right</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00171">pad_top</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00159">top_right</a>, and <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00185">use_transfinite_region</a>.</p>
 
 </div>
 </div>
@@ -331,7 +332,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8cc_source.html#l00411">411</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8cc_source.html">grid_uniform_channel_with_meshed_cylinder.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00154">bottom_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00158">center</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00188">colorize</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8cc_source.html#l00153">generate_2d_channel_mesh()</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00160">inner_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00162">outer_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00165">pad_bottom</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00171">pad_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00174">pad_right</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00168">pad_top</a>, and <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00156">top_right</a>.</p>
+<p class="reference">References <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00157">bottom_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00161">center</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00191">colorize</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8cc_source.html#l00153">generate_2d_channel_mesh()</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00163">inner_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00165">outer_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00168">pad_bottom</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00174">pad_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00177">pad_right</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00171">pad_top</a>, and <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00159">top_right</a>.</p>
 
 </div>
 </div>
@@ -352,7 +353,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8cc_source.html#l00430">430</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8cc_source.html">grid_uniform_channel_with_meshed_cylinder.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00154">bottom_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00158">center</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00188">colorize</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8cc_source.html#l00153">generate_2d_channel_mesh()</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00176">height</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00160">inner_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00185">mesh_obstacle</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00179">n_slices</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00162">outer_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00165">pad_bottom</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00171">pad_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00174">pad_right</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00168">pad_top</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00156">top_right</a>, and <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00182">use_transfinite_region</a>.</p>
+<p class="reference">References <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00157">bottom_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00161">center</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00191">colorize</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8cc_source.html#l00153">generate_2d_channel_mesh()</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00179">height</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00163">inner_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00188">mesh_obstacle</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00182">n_slices</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00165">outer_radius</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00168">pad_bottom</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00174">pad_left</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00177">pad_right</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00171">pad_top</a>, <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00159">top_right</a>, and <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00185">use_transfinite_region</a>.</p>
 
 </div>
 </div>
@@ -418,7 +419,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p>Point that define the bottom-left of the channel in the xy-plane. </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00154">154</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00157">157</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>
@@ -446,7 +447,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p>Point that define the center of the cylinder in the xy-plane. </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00158">158</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00161">161</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>
@@ -473,7 +474,7 @@ template&lt;int dim, int spacedim&gt; </div>
 </div><div class="memdoc">
 <p>Whether to assign distinct boundary IDs to the channel boundaries following the subdivided_hyper_rectangle convention. </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00188">188</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00191">191</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>
@@ -501,7 +502,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p>Extrusion height in the z direction, 3D only. </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00176">176</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00179">179</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>
@@ -529,7 +530,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p>Radius of the cylinder. </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00160">160</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00163">163</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>
@@ -556,7 +557,7 @@ template&lt;int dim, int spacedim&gt; </div>
 </div><div class="memdoc">
 <p>Whether to keep the obstacle mesh (false removes the cylinder cells from the cylinder). </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00185">185</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00188">188</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>
@@ -583,7 +584,7 @@ template&lt;int dim, int spacedim&gt; </div>
 </div><div class="memdoc">
 <p>Number of layers in the z direction, 3D only. Minimum is 2, which corresponds to a single layer of cells in the z direction. </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00179">179</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00182">182</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>
@@ -611,7 +612,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p>Radius of the transition region between the cylinder and the channel. </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00162">162</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00165">165</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>
@@ -638,7 +639,7 @@ template&lt;int dim, int spacedim&gt; </div>
 </div><div class="memdoc">
 <p>Number of additional cells to be added to pad the channel from center - inner_radius - outer_radius to the channel bottom boundary (-y direction). </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00165">165</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00168">168</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>
@@ -665,7 +666,7 @@ template&lt;int dim, int spacedim&gt; </div>
 </div><div class="memdoc">
 <p>Number of additional cells to be added to pad the channel from center - inner_radius - outer_radius to the channel left boundary (-x direction). </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00171">171</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00174">174</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>
@@ -692,7 +693,7 @@ template&lt;int dim, int spacedim&gt; </div>
 </div><div class="memdoc">
 <p>Number of additional cells to be added to pad the channel from center + inner_radius + outer_radius to the channel right boundary (+x direction). </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00174">174</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00177">177</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>
@@ -719,7 +720,7 @@ template&lt;int dim, int spacedim&gt; </div>
 </div><div class="memdoc">
 <p>Number of additional cells to be added to pad the channel from center + inner_radius + outer_radius to the channel top boundary (+y direction). </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00168">168</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00171">171</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>
@@ -747,7 +748,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p>Point that define the top-right of the channel in the xy-plane. </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00156">156</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00159">159</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>
@@ -774,7 +775,7 @@ template&lt;int dim, int spacedim&gt; </div>
 </div><div class="memdoc">
 <p>Whether to use transfinite interpolation for the transition region between the cylinder and the channel. </p>
 
-<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00182">182</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html#l00185">185</a> of file <a class="el" href="grid__uniform__channel__with__meshed__cylinder_8h_source.html">grid_uniform_channel_with_meshed_cylinder.h</a>.</p>
 
 </div>
 </div>

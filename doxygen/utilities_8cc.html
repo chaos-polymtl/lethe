@@ -396,7 +396,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00930">930</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l01540">points_are_in_domain()</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l01562">points_are_in_domain()</a>.</p>
 
 </div>
 </div>
@@ -471,7 +471,7 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
 
 <p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l01027">1027</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l01540">points_are_in_domain()</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l01562">points_are_in_domain()</a>.</p>
 
 </div>
 </div>
@@ -1140,7 +1140,8 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
       </table>
 </div><div class="memdoc">
 
-<p>function that read a file that was build from a dealii table and fill 2 vectors. The first vector contains all the columns names and the second one contained all the column data. </p>
+<p>Read a file that was build from a dealii table and fill 2 vectors. </p>
+<p>The first vector contains all the columns names and the second one contained all the column data.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">map</td><td>A map used to store the data based on column names. </td></tr>
@@ -1171,7 +1172,8 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
       </table>
 </div><div class="memdoc">
 
-<p>Extract the dimension in which to run Lethe from the contents of the parameter file. This is something that we need to do before processing the parameter file since we need to know whether to use the dim=2 or dim=3 instantiation of the main classes. </p>
+<p>Extract the dimension in which to run Lethe from the contents of the parameter file. </p>
+<p>This is something that we need to do before processing the parameter file since we need to know whether to use the dim=2 or dim=3 instantiation of the main classes.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">file_name[in]</td><td>The file name from which dimension is read </td></tr>
@@ -1204,7 +1206,8 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
       </table>
 </div><div class="memdoc">
 
-<p>Retrieves the value of a specific parameter from an input file. Returns an empty string if the parameter is not found. This function is adapted from ASPECT and is mainly used to parse the dimension of the problem before creating the full parameter parser. </p>
+<p>Retrieves the value of a specific parameter from an input file. </p>
+<p>Returns an empty string if the parameter is not found. This function is adapted from ASPECT and is mainly used to parse the dimension of the problem before creating the full parameter parser.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">file_name</td><td>File from which we retrieve the parameter. </td></tr>
@@ -1239,11 +1242,12 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
       </table>
 </div><div class="memdoc">
 
-<p>Extract the maximum value between the number of boundary conditions and the number of manifolds from the file. This value is linked to the "number" string defined in the simulation parameter file. It provides an estimate for the amount of parameters or manifolds and is used to determine the size of the vectors that will store boundary conditions and manifold data. This feature will need to be monitored extensively in the future. </p>
+<p>Extract the maximum value between the number of boundary conditions and the number of manifolds from the file. </p>
+<p>This value is linked to the "number" string defined in the simulation parameter file. It provides an estimate for the amount of parameters or manifolds and is used to determine the size of the vectors that will store boundary conditions and manifold data. This feature will need to be monitored extensively in the future.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">file_name</td><td>The file name from which the number of boundary conditions is read</td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">require_subsection_size</td><td>If true, the file must contain at least one "number" entry and an exception is raised otherwise. Solvers for which no variable size subsection is mandatory, such as the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> solvers whose boundary conditions are declared with a "number of boundary conditions" entry, set this to false. A file without any "number" entry then yields a size of zero.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">require_subsection_size</td><td>If true, the file must contain at least one "number" entry and an exception is raised otherwise. Solvers for which no variable size subsection is mandatory, such as the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> solvers whose boundary conditions are declared with a "number of boundary conditions" entry, set this to false. A file without any "number" entry then yields a size of zero.</td></tr>
   </table>
   </dd>
 </dl>
@@ -2577,7 +2581,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Print a warning stating that a deprecated value was given to a parameter, along with the value which replaces it. The warning is only printed by the first MPI process. </p>
+<p>Print a warning stating that a deprecated value was given to a parameter, along with the value which replaces it. </p>
+<p>The warning is only printed by the first MPI process.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">parameter_name</td><td>Name of the parameter in the parameter file.</td></tr>

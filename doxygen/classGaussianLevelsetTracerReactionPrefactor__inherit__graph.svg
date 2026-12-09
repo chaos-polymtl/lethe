@@ -39,7 +39,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classPhysicalPropertyModel.html" target="_top" xlink:title="Abstract class that defines the interface for a physical property model Physical property model provi...">
+<g id="a_Node000003"><a xlink:href="classPhysicalPropertyModel.html" target="_top" xlink:title="Abstract class that defines the interface for a physical property model.">
 <polygon fill="white" stroke="#666666" points="151,-147 23.25,-147 23.25,-126.25 151,-126.25 151,-147"/>
 <text xml:space="preserve" text-anchor="middle" x="87.12" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00">PhysicalPropertyModel</text>
 </a>

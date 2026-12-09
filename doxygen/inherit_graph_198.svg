@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="classCLSAssemblerBDF.html" target="_top" xlink:title="Class that assembles the transient time arising from BDF time integration for the CLS equation....">
+<g id="a_Node000001"><a xlink:href="classCLSAssemblerBDF.html" target="_top" xlink:title="Assembles the transient term arising from BDF time integration for the CLS equation.">
 <polygon fill="white" stroke="#666666" points="380.75,-163.12 232.75,-163.12 232.75,-142.38 380.75,-142.38 380.75,-163.12"/>
 <text xml:space="preserve" text-anchor="middle" x="306.75" y="-149.62" font-family="Helvetica,sans-Serif" font-size="10.00">CLSAssemblerBDF&lt; dim &gt;</text>
 </a>
@@ -40,7 +40,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classCLSAssemblerCore.html" target="_top" xlink:title="Class that assembles the core of the CLS solver. According to the following weak form: &#160;with an SUPG ...">
+<g id="a_Node000002"><a xlink:href="classCLSAssemblerCore.html" target="_top" xlink:title="Assembles the core of the CLS solver according to the following weak form: &#160;with an SUPG stabilizatio...">
 <polygon fill="white" stroke="#666666" points="381.88,-124.12 231.62,-124.12 231.62,-103.38 381.88,-103.38 381.88,-124.12"/>
 <text xml:space="preserve" text-anchor="middle" x="306.75" y="-110.62" font-family="Helvetica,sans-Serif" font-size="10.00">CLSAssemblerCore&lt; dim &gt;</text>
 </a>
@@ -77,7 +77,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classCLSAssemblerDGCore.html" target="_top" xlink:title="Class that assembles the core (cells) of the CLS equation for DG elements. This class assembles the w...">
+<g id="a_Node000004"><a xlink:href="classCLSAssemblerDGCore.html" target="_top" xlink:title="Assembles the core (cells) of the CLS equation for DG elements.">
 <polygon fill="white" stroke="#666666" points="368.75,-33.5 244.75,-33.5 244.75,0 368.75,0 368.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="252.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">CLSAssemblerDGCore</text>
 <text xml:space="preserve" text-anchor="middle" x="306.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>

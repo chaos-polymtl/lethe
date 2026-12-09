@@ -207,7 +207,7 @@ template&lt;int dim&gt; </div>
 <p>Carries out adding new elements with the boundary cells (cells with boundary faces) and information (point and normal vector) of their neighbor boundary cells to the boundary_cells_information. By adding these elements, the broad and fine searches will search for potential contacts of the particles in each boundary cell with the boundary neighbors of these cells. This function is used to solve the problem of late contact detection in triangulations with curved boundaries.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">triangulation</td><td>Triangulation used in the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> simulation </td></tr>
+    <tr><td class="paramname">triangulation</td><td>Triangulation used in the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> simulation </td></tr>
     <tr><td class="paramname">boundary_cells_information</td><td>A container that contains the information of all the boundary cells with boundary faces </td></tr>
     <tr><td class="paramname">outlet_boundaries</td><td>A set which contains the outlet boundary IDs </td></tr>
     <tr><td class="paramname">global_boundary_cells_information</td><td>A map that contains the geometrical information of all (global) boundary cells </td></tr>
@@ -217,7 +217,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8cc_source.html#l00704">704</a> of file <a class="el" href="find__boundary__cells__information_8cc_source.html">find_boundary_cells_information.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00204">boundary_cells_information</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00022">boundary_cells_info_struct&lt; dim &gt;::cell</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00210">global_boundary_cells_information</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00028">boundary_cells_info_struct&lt; dim &gt;::global_face_id</a>, and <a class="el" href="boundary__cells__info__struct_8h_source.html#l00034">boundary_cells_info_struct&lt; dim &gt;::point_on_face</a>.</p>
+<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00206">boundary_cells_information</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00022">boundary_cells_info_struct&lt; dim &gt;::cell</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00212">global_boundary_cells_information</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00028">boundary_cells_info_struct&lt; dim &gt;::global_face_id</a>, and <a class="el" href="boundary__cells__info__struct_8h_source.html#l00034">boundary_cells_info_struct&lt; dim &gt;::point_on_face</a>.</p>
 
 </div>
 </div>
@@ -272,7 +272,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8cc_source.html#l00486">486</a> of file <a class="el" href="find__boundary__cells__information_8cc_source.html">find_boundary_cells_information.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00204">boundary_cells_information</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00022">boundary_cells_info_struct&lt; dim &gt;::cell</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00247">display_diamond_cells_warning</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00460">find_global_boundary_cells_with_faces()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00210">global_boundary_cells_information</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00237">global_boundary_cells_with_faces</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00028">boundary_cells_info_struct&lt; dim &gt;::global_face_id</a>, and <a class="el" href="find__boundary__cells__information_8h_source.html#l00219">local_cells_with_boundary_lines</a>.</p>
+<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00206">boundary_cells_information</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00022">boundary_cells_info_struct&lt; dim &gt;::cell</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00249">display_diamond_cells_warning</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00460">find_global_boundary_cells_with_faces()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00212">global_boundary_cells_information</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00239">global_boundary_cells_with_faces</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00028">boundary_cells_info_struct&lt; dim &gt;::global_face_id</a>, and <a class="el" href="find__boundary__cells__information_8h_source.html#l00221">local_cells_with_boundary_lines</a>.</p>
 
 </div>
 </div>
@@ -317,7 +317,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>The build function builds all the boundary cell information structure that finds which cell has a boundary face, boundary line or a boundary point. Additionally, it identifies which cells are located in the vicinity (controlled by the max cell diameter) of floating walls. </p>
+<p>The build function builds all the boundary cell information structure that finds which cell has a boundary face, boundary line or a boundary point. </p>
+<p>Additionally, it identifies which cells are located in the vicinity (controlled by the max cell diameter) of floating walls.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">triangulation</td><td>Triangulation to access the information of the cells </td></tr>
@@ -332,7 +333,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8cc_source.html#l00026">26</a> of file <a class="el" href="find__boundary__cells__information_8cc_source.html">find_boundary_cells_information.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="find__boundary__cells__information_8cc_source.html#l00704">add_boundary_neighbors_of_boundary_cells()</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00486">add_cells_with_boundary_lines_to_boundary_cells()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00229">boundary_cells_for_floating_walls</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00204">boundary_cells_information</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00233">boundary_cells_with_faces</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00214">boundary_cells_with_lines</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00223">boundary_cells_with_points</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00248">display_pw_contact_expansion_warning</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00654">find_boundary_cells_for_floating_walls()</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00128">find_boundary_cells_information()</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00285">find_particle_point_and_line_contact_cells()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00210">global_boundary_cells_information</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00237">global_boundary_cells_with_faces</a>, and <a class="el" href="find__boundary__cells__information_8h_source.html#l00219">local_cells_with_boundary_lines</a>.</p>
+<p class="reference">References <a class="el" href="find__boundary__cells__information_8cc_source.html#l00704">add_boundary_neighbors_of_boundary_cells()</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00486">add_cells_with_boundary_lines_to_boundary_cells()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00231">boundary_cells_for_floating_walls</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00206">boundary_cells_information</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00235">boundary_cells_with_faces</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00216">boundary_cells_with_lines</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00225">boundary_cells_with_points</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00250">display_pw_contact_expansion_warning</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00654">find_boundary_cells_for_floating_walls()</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00128">find_boundary_cells_information()</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00285">find_particle_point_and_line_contact_cells()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00212">global_boundary_cells_information</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00239">global_boundary_cells_with_faces</a>, and <a class="el" href="find__boundary__cells__information_8h_source.html#l00221">local_cells_with_boundary_lines</a>.</p>
 
 </div>
 </div>
@@ -369,7 +370,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8cc_source.html#l00096">96</a> of file <a class="el" href="find__boundary__cells__information_8cc_source.html">find_boundary_cells_information.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="find__boundary__cells__information_8cc_source.html#l00486">add_cells_with_boundary_lines_to_boundary_cells()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00229">boundary_cells_for_floating_walls</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00204">boundary_cells_information</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00233">boundary_cells_with_faces</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00214">boundary_cells_with_lines</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00223">boundary_cells_with_points</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00128">find_boundary_cells_information()</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00285">find_particle_point_and_line_contact_cells()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00210">global_boundary_cells_information</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00237">global_boundary_cells_with_faces</a>, and <a class="el" href="find__boundary__cells__information_8h_source.html#l00219">local_cells_with_boundary_lines</a>.</p>
+<p class="reference">References <a class="el" href="find__boundary__cells__information_8cc_source.html#l00486">add_cells_with_boundary_lines_to_boundary_cells()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00231">boundary_cells_for_floating_walls</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00206">boundary_cells_information</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00235">boundary_cells_with_faces</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00216">boundary_cells_with_lines</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00225">boundary_cells_with_points</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00128">find_boundary_cells_information()</a>, <a class="el" href="find__boundary__cells__information_8cc_source.html#l00285">find_particle_point_and_line_contact_cells()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00212">global_boundary_cells_information</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00239">global_boundary_cells_with_faces</a>, and <a class="el" href="find__boundary__cells__information_8h_source.html#l00221">local_cells_with_boundary_lines</a>.</p>
 
 </div>
 </div>
@@ -418,7 +419,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8cc_source.html#l00654">654</a> of file <a class="el" href="find__boundary__cells__information_8cc_source.html">find_boundary_cells_information.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00229">boundary_cells_for_floating_walls</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00762">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::floating_walls_normal_vectors</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00756">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::floating_walls_number</a>, and <a class="el" href="parameters__lagrangian_8h_source.html#l00759">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::points_on_walls</a>.</p>
+<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00231">boundary_cells_for_floating_walls</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00762">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::floating_walls_normal_vectors</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00756">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::floating_walls_number</a>, and <a class="el" href="parameters__lagrangian_8h_source.html#l00759">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::points_on_walls</a>.</p>
 
 </div>
 </div>
@@ -461,7 +462,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8cc_source.html#l00128">128</a> of file <a class="el" href="find__boundary__cells__information_8cc_source.html">find_boundary_cells_information.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00204">boundary_cells_information</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00233">boundary_cells_with_faces</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00025">boundary_cells_info_struct&lt; dim &gt;::boundary_id</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00022">boundary_cells_info_struct&lt; dim &gt;::cell</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00210">global_boundary_cells_information</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00028">boundary_cells_info_struct&lt; dim &gt;::global_face_id</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00031">boundary_cells_info_struct&lt; dim &gt;::normal_vector</a>, and <a class="el" href="boundary__cells__info__struct_8h_source.html#l00034">boundary_cells_info_struct&lt; dim &gt;::point_on_face</a>.</p>
+<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00206">boundary_cells_information</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00235">boundary_cells_with_faces</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00025">boundary_cells_info_struct&lt; dim &gt;::boundary_id</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00022">boundary_cells_info_struct&lt; dim &gt;::cell</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00212">global_boundary_cells_information</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00028">boundary_cells_info_struct&lt; dim &gt;::global_face_id</a>, <a class="el" href="boundary__cells__info__struct_8h_source.html#l00031">boundary_cells_info_struct&lt; dim &gt;::normal_vector</a>, and <a class="el" href="boundary__cells__info__struct_8h_source.html#l00034">boundary_cells_info_struct&lt; dim &gt;::point_on_face</a>.</p>
 
 </div>
 </div>
@@ -504,7 +505,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8cc_source.html#l00460">460</a> of file <a class="el" href="find__boundary__cells__information_8cc_source.html">find_boundary_cells_information.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00237">global_boundary_cells_with_faces</a>.</p>
+<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00239">global_boundary_cells_with_faces</a>.</p>
 
 </div>
 </div>
@@ -542,7 +543,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8cc_source.html#l00285">285</a> of file <a class="el" href="find__boundary__cells__information_8cc_source.html">find_boundary_cells_information.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00214">boundary_cells_with_lines</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00223">boundary_cells_with_points</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00219">local_cells_with_boundary_lines</a>, and <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>.</p>
+<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00216">boundary_cells_with_lines</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00225">boundary_cells_with_points</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00221">local_cells_with_boundary_lines</a>, and <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>.</p>
 
 </div>
 </div>
@@ -571,9 +572,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00067">67</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00069">69</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
-<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00204">boundary_cells_information</a>.</p>
+<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00206">boundary_cells_information</a>.</p>
 
 </div>
 </div>
@@ -602,9 +603,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00087">87</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00089">89</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
-<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00229">boundary_cells_for_floating_walls</a>.</p>
+<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00231">boundary_cells_for_floating_walls</a>.</p>
 
 </div>
 </div>
@@ -633,9 +634,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00079">79</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00081">81</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
-<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00214">boundary_cells_with_lines</a>.</p>
+<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00216">boundary_cells_with_lines</a>.</p>
 
 </div>
 </div>
@@ -664,9 +665,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00073">73</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00075">75</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
-<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00223">boundary_cells_with_points</a>.</p>
+<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00225">boundary_cells_with_points</a>.</p>
 
 </div>
 </div>
@@ -696,7 +697,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8cc_source.html#l00224">224</a> of file <a class="el" href="find__boundary__cells__information_8cc_source.html">find_boundary_cells_information.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00233">boundary_cells_with_faces</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>, and <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00026">tensor_nd_to_3d()</a>.</p>
+<p class="reference">References <a class="el" href="find__boundary__cells__information_8h_source.html#l00235">boundary_cells_with_faces</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>, and <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00026">tensor_nd_to_3d()</a>.</p>
 
 </div>
 </div>
@@ -723,7 +724,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00229">229</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00231">231</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
 </div>
 </div>
@@ -749,7 +750,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00204">204</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00206">206</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
 </div>
 </div>
@@ -775,7 +776,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00233">233</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00235">235</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
 </div>
 </div>
@@ -801,7 +802,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00214">214</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00216">216</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
 </div>
 </div>
@@ -827,7 +828,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00223">223</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00225">225</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
 </div>
 </div>
@@ -853,7 +854,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00247">247</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00249">249</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
 </div>
 </div>
@@ -879,7 +880,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00248">248</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00250">250</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
 </div>
 </div>
@@ -905,7 +906,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00210">210</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00212">212</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
 </div>
 </div>
@@ -931,7 +932,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00237">237</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00239">239</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
 </div>
 </div>
@@ -957,7 +958,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00219">219</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00221">221</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
 </div>
 </div>
@@ -983,7 +984,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00244">244</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="find__boundary__cells__information_8h_source.html#l00246">246</a> of file <a class="el" href="find__boundary__cells__information_8h_source.html">find_boundary_cells_information.h</a>.</p>
 
 </div>
 </div>

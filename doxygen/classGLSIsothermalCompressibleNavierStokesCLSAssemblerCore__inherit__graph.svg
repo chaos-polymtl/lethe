@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Class that assembles the core of the Navier&#45;Stokes equation with free surface using CLS modeling....">
+<g id="a_Node000001"><a xlink:title="Assemble the core of the Navier&#45;Stokes equation with free surface using CLS modeling and a full GLS s...">
 <polygon fill="#999999" stroke="#666666" points="214.75,-33.5 0,-33.5 0,0 214.75,0 214.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">GLSIsothermalCompressible</text>
 <text xml:space="preserve" text-anchor="middle" x="107.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">NavierStokesCLSAssemblerCore&lt; dim &gt;</text>

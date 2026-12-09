@@ -1,5 +1,5 @@
 <map id="TracerAssemblerDGCore&lt; dim &gt;" name="TracerAssemblerDGCore&lt; dim &gt;">
-<area shape="rect" id="Node000001" title="Class that assembles the core (cells) of the Tracer equation for DG elements. This class assembles th..." alt="" coords="5,98,185,143"/>
+<area shape="rect" id="Node000001" title="Assemble the core (cells) of the tracer equation for DG elements." alt="" coords="5,98,185,143"/>
 <area shape="rect" id="Node000002" href="$classPhysicsAssemblerBase.html" title=" " alt="" coords="14,5,176,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,64,98,99,92,97,93,68"/>
 </map>

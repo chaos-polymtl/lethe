@@ -149,7 +149,7 @@ Private Attributes</h2></td></tr>
 class AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;</div><p>Mechanism that disables contacts computation through mobility status of cells based on granular temperature. </p>
 <p>The general idea behind the algorithm:</p>
 <p>It uses the granular temperature to determinate if particles in a cell are sufficiently mobile that the contact forces are worth computation. A cell having a granular temperature under a threshold (default is 1e-4) will have an inactive or advected status which makes them rejected in the broad search step. There is also an extra layer of mobile cells around the current mobile cells to propagate the motion of particles. Additionally, there is another layer of cells around those mobile cells that are flagged as static_active or advected_active cells.</p>
-<p>While the inactive status makes the particles static (no further handling), the advected status will lead to computation and application of a cell-averaged advected term. This term is computed from the last average velocity and acceleration of the particles when the cell had a mobile status, or at the first <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> time step of a CFD iteration in CFD-DEM (ensures an update of the hydrodynamic forces). Those forces are reapplied after each <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> time step.</p>
+<p>While the inactive status makes the particles static (no further handling), the advected status will lead to computation and application of a cell-averaged advected term. This term is computed from the last average velocity and acceleration of the particles when the cell had a mobile status, or at the first <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> time step of a CFD iteration in CFD-DEM (ensures an update of the hydrodynamic forces). Those forces are reapplied after each <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> time step.</p>
 <p>Particles in cells with an inactive status results in skipping the fine contact search, the p-p &amp; p-w forces computation and the velocity and position update. It reduces the computational cost of the simulation when particles are not moving.</p>
 <p>Particles in cells with an advected status results in skipping the fine contact search, the p-p &amp; p-w forces computations, but they do have a velocity and position update through the advection term. This is critical for CFD-DEM.</p>
 <p>In summary, cells are flagged using a mobility status:</p><ul>
@@ -229,7 +229,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8cc_source.html#l00013">13</a> of file <a class="el" href="adaptive__sparse__contacts_8cc_source.html">adaptive_sparse_contacts.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00472">advect_particles_enabled</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00467">sparse_contacts_enabled</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00485">advect_particles_enabled</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00480">sparse_contacts_enabled</a>.</p>
 
 </div>
 </div>
@@ -263,18 +263,19 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Assign the mobility status to the cell. No need to update the node status. Only use for active status assignment since nodes are not evaluated after this step. </p>
+<p>Set the mobility status of the cell, without its nodes, if the cell has no status yet. </p>
+<p>Used when the nodes are not evaluated afterwards: for the active and inactive cells, and for all the cells when the mobility statuses are reset.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">cell_id</td><td>The current cell index. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">cell_status</td><td>The mobility status of cell to assign. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cell_status</td><td>The mobility status to assign to the cell. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00425">425</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00436">436</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00442">cell_mobility_status</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00454">cell_mobility_status</a>.</p>
 
 </div>
 </div>
@@ -317,20 +318,21 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Assign the mobility status to the cell, its nodes, and its periodic coinciding nodes from the periodic nodes map. If required, this will prevent overwriting a node status prevailing over the initial one. For instance, empty status must not be overwritten by mobile status because all cells with this node will be part of the additional mobile layer and will wrongly propagate mobility status to the next cells. </p>
+<p>Set the mobility status of the cell, if it has none yet, and of its nodes and their periodic nodes. </p>
+<p>A node takes <code class="param">node_status</code> only if it comes later than its current status in the order inactive &lt; static_active &lt; advected &lt; advected_active &lt; mobile &lt; empty of <a class="el" href="#a9cf65bd3e1a790313fcf3f6b708ab230">mobility_status</a>, and its periodic node takes the resulting status of the node under the same condition. For instance, an empty node must not become mobile: the next cells sharing this node would no longer be detected as next to an empty cell, and the mobile region would miss a layer.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">cell_id</td><td>The current cell index. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">dof_indices</td><td>The vector of the DoF indices of the cell. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">cell_status</td><td>The mobility status of cell to assign. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">node_status</td><td>The current mobility status of the node. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cell_status</td><td>The mobility status to assign to the cell. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">node_status</td><td>The mobility status to assign to the nodes. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00389">389</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00397">397</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00442">cell_mobility_status</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00449">mobility_at_nodes</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00454">periodic_node_ids</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00454">cell_mobility_status</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00462">mobility_at_nodes</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00467">periodic_node_ids</a>.</p>
 
 </div>
 </div>
@@ -421,9 +423,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00303">303</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00307">307</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00442">cell_mobility_status</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00454">cell_mobility_status</a>.</p>
 
 </div>
 </div>
@@ -454,9 +456,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Give the map of the mobility status of the cells. </p>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00330">330</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00334">334</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00442">cell_mobility_status</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00454">cell_mobility_status</a>.</p>
 
 </div>
 </div>
@@ -493,9 +495,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00318">318</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00322">322</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00442">cell_mobility_status</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00454">cell_mobility_status</a>.</p>
 
 </div>
 </div>
@@ -526,9 +528,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Give the map of the cell-averaged velocities and accelerations * dt. </p>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00340">340</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00344">344</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00462">cell_velocities_accelerations</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00475">cell_velocities_accelerations</a>.</p>
 
 </div>
 </div>
@@ -559,9 +561,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Give the advected particles flag. </p>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00349">349</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00353">353</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00472">advect_particles_enabled</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00485">advect_particles_enabled</a>.</p>
 
 </div>
 </div>
@@ -617,7 +619,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8cc_source.html#l00129">129</a> of file <a class="el" href="adaptive__sparse__contacts_8cc_source.html">adaptive_sparse_contacts.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00472">advect_particles_enabled</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00158">advected</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00159">advected_active</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00389">assign_mobility_status()</a>, <a class="el" href="adaptive__sparse__contacts_8cc_source.html#l00037">calculate_granular_temperature_and_solid_fraction()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00442">cell_mobility_status</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00161">empty</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00477">granular_temperature_threshold</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00156">inactive</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00436">local_and_ghost_cells</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">mobile</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00449">mobility_at_nodes</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00482">solid_fraction_threshold</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00467">sparse_contacts_enabled</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00157">static_active</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00485">advect_particles_enabled</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00158">advected</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00159">advected_active</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00397">assign_mobility_status()</a>, <a class="el" href="adaptive__sparse__contacts_8cc_source.html#l00037">calculate_granular_temperature_and_solid_fraction()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00454">cell_mobility_status</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00161">empty</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00490">granular_temperature_threshold</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00156">inactive</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00448">local_and_ghost_cells</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">mobile</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00462">mobility_at_nodes</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00495">solid_fraction_threshold</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00480">sparse_contacts_enabled</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00157">static_active</a>.</p>
 
 </div>
 </div>
@@ -646,7 +648,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Map the periodic nodes pairs of the triangulation using the constraints. It allows to compare the mobility status of the nodes with the status of the periodic node. </p>
+<p>Map the periodic nodes pairs of the triangulation using the constraints. </p>
+<p>It allows to compare the mobility status of the nodes with the status of the periodic node.</p>
 <p>Note: this might not be the efficient way to pair the periodic nodes.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -655,9 +658,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00279">279</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00283">283</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00454">periodic_node_ids</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00467">periodic_node_ids</a>.</p>
 
 </div>
 </div>
@@ -707,7 +710,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00177">177</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00472">advect_particles_enabled</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00477">granular_temperature_threshold</a>, <a class="el" href="dem__action__manager_8h_source.html#l00132">DEMActionManager::set_sparse_contacts_enabled()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00482">solid_fraction_threshold</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00467">sparse_contacts_enabled</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00485">advect_particles_enabled</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00490">granular_temperature_threshold</a>, <a class="el" href="dem__action__manager_8h_source.html#l00133">DEMActionManager::set_sparse_contacts_enabled()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00495">solid_fraction_threshold</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00480">sparse_contacts_enabled</a>.</p>
 
 </div>
 </div>
@@ -742,20 +745,21 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Calculate or update the cell-averaged velocities and accelerations of the cells. This is used for the advection of particles during integration and the velocities and accelerations map is fully updated at least at each CFD time step since the first <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> iteration computes every contact. This map is also partially updated when cell is mobile in the Verlet integration (not implemented for other scheme). Since this step loops over all the particles of mobile cells and new values of velocities are computed, this helps to have a more accurate value of the average velocities and accelerations when applied to the particles in next <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> time steps. </p>
+<p>Calculate or update the cell-averaged velocities and accelerations of the cells. </p>
+<p>This is used for the advection of particles during integration and the velocities and accelerations map is fully updated at least at each CFD time step since the first <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> iteration computes every contact. This map is also partially updated when cell is mobile in the Verlet integration (not implemented for other scheme). Since this step loops over all the particles of mobile cells and new values of velocities are computed, this helps to have a more accurate value of the average velocities and accelerations when applied to the particles in next <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> time steps.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">particle_handler</td><td>The particle handler that contains all the particles. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">g</td><td>The external forces, same for all cells (gravity or other sources). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">force</td><td>The contact or hydrodynamic forces. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td>The <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> time step. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td>The <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> time step. </td></tr>
   </table>
   </dd>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8cc_source.html#l00362">362</a> of file <a class="el" href="adaptive__sparse__contacts_8cc_source.html">adaptive_sparse_contacts.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00462">cell_velocities_accelerations</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00436">local_and_ghost_cells</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00467">sparse_contacts_enabled</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00475">cell_velocities_accelerations</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00448">local_and_ghost_cells</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00480">sparse_contacts_enabled</a>.</p>
 
 </div>
 </div>
@@ -776,7 +780,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Create or update a set of the active and ghost cells so that there is no loop over all the cells of the triangulation for the granular temperature and solid fraction calculation, and during the identification of the mobility status. This set prevents 4 iteration steps over all the cells and the verification if the cell is locally owned, ghost or not. This set is updated at every load balance step since cells are redistributed among processors. </p>
+<p>Create or update a set of the active and ghost cells so that there is no loop over all the cells of the triangulation for the granular temperature and solid fraction calculation, and during the identification of the mobility status. </p>
+<p>This set prevents 4 iteration steps over all the cells and the verification if the cell is locally owned, ghost or not. This set is updated at every load balance step since cells are redistributed among processors.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">background_dh</td><td>The DoFHandler of the background grid. </td></tr>
@@ -786,7 +791,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8cc_source.html#l00020">20</a> of file <a class="el" href="adaptive__sparse__contacts_8cc_source.html">adaptive_sparse_contacts.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00436">local_and_ghost_cells</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00467">sparse_contacts_enabled</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00448">local_and_ghost_cells</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00480">sparse_contacts_enabled</a>.</p>
 
 </div>
 </div>
@@ -815,7 +820,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Flag for the advection of particles. </p>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00472">472</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00485">485</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
 </div>
 </div>
@@ -843,7 +848,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Map of cell mobility status: &lt;cell index: mobility status&gt;. </p>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00442">442</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00454">454</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
 </div>
 </div>
@@ -871,7 +876,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Map of cell velocities and accelerations * dt: &lt;cell iterator: &lt;velocity, acceleration * dt&gt;&gt;. </p>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00462">462</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00475">475</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
 </div>
 </div>
@@ -899,7 +904,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Threshold value for granular temperature. </p>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00477">477</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00490">490</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
 </div>
 </div>
@@ -925,9 +930,10 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Set of locally owned and ghost cells: &lt;local/ghost cells&gt; Used to loop over only the locally owned and ghost cells without looping over all the cells in the triangulation numerous times. </p>
+<p>Set of locally owned and ghost cells: &lt;local/ghost cells&gt;. </p>
+<p>Used to loop over only the locally owned and ghost cells without looping over all the cells in the triangulation numerous times. </p>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00436">436</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00448">448</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
 </div>
 </div>
@@ -953,9 +959,10 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Vector of mobility status at nodes: [mobility status] Used to check the value at node to determine the mobility status of the cell, this type of vector is used to allow update values in parallel. </p>
+<p>Vector of mobility status at nodes: [mobility status]. </p>
+<p>Used to check the value at node to determine the mobility status of the cell, this type of vector is used to allow update values in parallel. </p>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00449">449</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00462">462</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
 </div>
 </div>
@@ -983,7 +990,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Map of periodic nodes: &lt;periodic node index: coinciding node index&gt;. </p>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00454">454</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00467">467</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
 </div>
 </div>
@@ -1011,7 +1018,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Threshold value for solid fraction. </p>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00482">482</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00495">495</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
 </div>
 </div>
@@ -1039,7 +1046,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Flag for adaptive sparse contacts enabling. Useful to exit functions. </p>
 
-<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00467">467</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00480">480</a> of file <a class="el" href="adaptive__sparse__contacts_8h_source.html">adaptive_sparse_contacts.h</a>.</p>
 
 </div>
 </div>

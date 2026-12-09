@@ -277,7 +277,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="postprocessing__cfd_8cc_source.html#l00756">756</a> of file <a class="el" href="postprocessing__cfd_8cc_source.html">postprocessing_cfd.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="rheological__model_8h_source.html#l00690">calculate_shear_rate_magnitude()</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00151">PhysicalPropertiesManager::get_rheology()</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, and <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>.</p>
+<p class="reference">References <a class="el" href="rheological__model_8h_source.html#l00691">calculate_shear_rate_magnitude()</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00152">PhysicalPropertiesManager::get_rheology()</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, and <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>.</p>
 
 </div>
 </div>
@@ -1072,7 +1072,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="postprocessing__cfd_8cc_source.html#l00233">233</a> of file <a class="el" href="postprocessing__cfd_8cc_source.html">postprocessing_cfd.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l01001">compute_cell_diameter()</a>, and <a class="el" href="core_2utilities_8h_source.html#l01029">compute_cell_measure_with_JxW()</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l01018">compute_cell_diameter()</a>, and <a class="el" href="core_2utilities_8h_source.html#l01046">compute_cell_measure_with_JxW()</a>.</p>
 
 </div>
 </div>
@@ -1785,7 +1785,8 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
       </table>
 </div><div class="memdoc">
 
-<p>calculate_flow_rate. This function calculates the volumetric flow rate at the selected boundary. It actually calculates the flow rate through the summation of the value at each cell surface with the normal vector, the velocity value and the area. </p>
+<p>Calculates the volumetric flow rate at the selected boundary. </p>
+<p>It actually calculates the flow rate through the summation of the value at each cell surface with the normal vector, the velocity value and the area.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dof_handler.</td><td>The argument used to get finite elements</td></tr>
@@ -1858,7 +1859,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="postprocessing__cfd_8cc_source.html#l00881">881</a> of file <a class="el" href="postprocessing__cfd_8cc_source.html">postprocessing_cfd.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="rheological__model_8h_source.html#l00690">calculate_shear_rate_magnitude()</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00151">PhysicalPropertiesManager::get_rheology()</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, and <a class="el" href="boundary__conditions_8h_source.html#l00034">BoundaryConditions::BoundaryConditions&lt; BoundaryType &gt;::type</a>.</p>
+<p class="reference">References <a class="el" href="rheological__model_8h_source.html#l00691">calculate_shear_rate_magnitude()</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00152">PhysicalPropertiesManager::get_rheology()</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, and <a class="el" href="boundary__conditions_8h_source.html#l00035">BoundaryConditions::BoundaryConditions&lt; BoundaryType &gt;::type</a>.</p>
 
 </div>
 </div>
@@ -2998,7 +2999,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
       </table>
 </div><div class="memdoc">
 
-<p>Calculate the average power done by pressure in the simulation domain. The average power is defined as ∫u.∇pdΩ/∫1dΩ </p>
+<p>Calculate the average power done by pressure in the simulation domain. The average power is defined as ∫u.∇pdΩ/∫1dΩ. </p>
 <dl class="section return"><dt>Returns</dt><dd>Average power done by pressure in the simulation domain Post-processing function</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -3263,7 +3264,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="postprocessing__cfd_8cc_source.html#l01054">1054</a> of file <a class="el" href="postprocessing__cfd_8cc_source.html">postprocessing_cfd.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="rheological__model_8h_source.html#l00690">calculate_shear_rate_magnitude()</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00151">PhysicalPropertiesManager::get_rheology()</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00132">BoundaryConditions::FluidDynamicsBoundaryConditions&lt; dim &gt;::navier_stokes_functions</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, and <a class="el" href="boundary__conditions_8h_source.html#l00034">BoundaryConditions::BoundaryConditions&lt; BoundaryType &gt;::type</a>.</p>
+<p class="reference">References <a class="el" href="rheological__model_8h_source.html#l00691">calculate_shear_rate_magnitude()</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00152">PhysicalPropertiesManager::get_rheology()</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00133">BoundaryConditions::FluidDynamicsBoundaryConditions&lt; dim &gt;::navier_stokes_functions</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, and <a class="el" href="boundary__conditions_8h_source.html#l00035">BoundaryConditions::BoundaryConditions&lt; BoundaryType &gt;::type</a>.</p>
 
 </div>
 </div>
@@ -3553,7 +3554,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
       </table>
 </div><div class="memdoc">
 
-<p>Calculate the viscous dissipation of kinetic energy which is defined as ∫∇u.τdΩ/∫1dΩ </p>
+<p>Calculate the viscous dissipation of kinetic energy which is defined as ∫∇u.τdΩ/∫1dΩ. </p>
 <dl class="section return"><dt>Returns</dt><dd>Viscous dissipation of kinetic energy Post-processing function</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -3568,7 +3569,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="postprocessing__cfd_8cc_source.html#l00542">542</a> of file <a class="el" href="postprocessing__cfd_8cc_source.html">postprocessing_cfd.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="rheological__model_8h_source.html#l00690">calculate_shear_rate_magnitude()</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00151">PhysicalPropertiesManager::get_rheology()</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, and <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>.</p>
+<p class="reference">References <a class="el" href="rheological__model_8h_source.html#l00691">calculate_shear_rate_magnitude()</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00152">PhysicalPropertiesManager::get_rheology()</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, and <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>.</p>
 
 </div>
 </div>

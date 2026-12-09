@@ -116,7 +116,8 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class GLSNavierStokesCahnHilliardAssemblerBDF&lt; dim &gt;</div><p>Class that assembles the transient time arising from BDF time integration for the Navier-Stokes equation with free surface using Cahn-Hilliard modeling. For example, if a BDF1 scheme is chosen, the following is assembled \(\frac{(\rho \mathbf{u})^{t+\Delta t}-(\rho \mathbf{u})^{t}}{\Delta t} \). </p>
+class GLSNavierStokesCahnHilliardAssemblerBDF&lt; dim &gt;</div><p>Class that assembles the transient term arising from BDF time integration for the Navier-Stokes equation with free surface using Cahn-Hilliard modeling. </p>
+<p>For example, if a BDF1 scheme is chosen, the following is assembled \(\frac{(\rho \mathbf{u})^{t+\Delta t}-(\rho \mathbf{u})^{t}}{\Delta t} \)</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions </td></tr>
@@ -124,7 +125,7 @@ class GLSNavierStokesCahnHilliardAssemblerBDF&lt; dim &gt;</div><p>Class that as
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html#l00077">77</a> of file <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html">navier_stokes_cahn_hilliard_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html#l00081">81</a> of file <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html">navier_stokes_cahn_hilliard_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a913fe4973b51879cb204b66731e0566f" name="a913fe4973b51879cb204b66731e0566f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a913fe4973b51879cb204b66731e0566f">&#9670;&#160;</a></span>GLSNavierStokesCahnHilliardAssemblerBDF()</h2>
@@ -151,9 +152,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html#l00081">81</a> of file <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html">navier_stokes_cahn_hilliard_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html#l00085">85</a> of file <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html">navier_stokes_cahn_hilliard_assemblers.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html#l00104">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html#l00108">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -187,7 +188,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>assemble_matrix Assembles the matrix </p>
+<p>assemble_matrix Assembles the matrix. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">scratch_data</td><td>(see base class) </td></tr>
@@ -200,7 +201,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8cc_source.html#l00334">334</a> of file <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8cc_source.html">navier_stokes_cahn_hilliard_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00716">NavierStokesScratchData&lt; dim &gt;::density</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00784">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00255">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_matrix</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00772">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00773">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00808">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00803">NavierStokesScratchData&lt; dim &gt;::previous_velocity_values</a>, <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html#l00104">simulation_control</a>, <a class="el" href="copy__data_8h_source.html#l00259">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_jacobian</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00791">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00732">NavierStokesScratchData&lt; dim &gt;::density</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00800">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_matrix</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00788">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00789">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00824">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00819">NavierStokesScratchData&lt; dim &gt;::previous_velocity_values</a>, <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html#l00108">simulation_control</a>, <a class="el" href="copy__data_8h_source.html#l00262">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_jacobian</a>, <a class="el" href="copy__data_8h_source.html#l00261">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00807">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -233,7 +234,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>assemble_rhs Assembles the rhs </p>
+<p>assemble_rhs Assembles the rhs. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">scratch_data</td><td>(see base class) </td></tr>
@@ -246,7 +247,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8cc_source.html#l00393">393</a> of file <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8cc_source.html">navier_stokes_cahn_hilliard_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00716">NavierStokesScratchData&lt; dim &gt;::density</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00784">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00256">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00772">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00773">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00808">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00803">NavierStokesScratchData&lt; dim &gt;::previous_velocity_values</a>, <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html#l00104">simulation_control</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00791">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00732">NavierStokesScratchData&lt; dim &gt;::density</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00800">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00259">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00788">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00789">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00824">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00819">NavierStokesScratchData&lt; dim &gt;::previous_velocity_values</a>, <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html#l00108">simulation_control</a>, <a class="el" href="copy__data_8h_source.html#l00261">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00807">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -265,7 +266,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html#l00104">104</a> of file <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html">navier_stokes_cahn_hilliard_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html#l00108">108</a> of file <a class="el" href="navier__stokes__cahn__hilliard__assemblers_8h_source.html">navier_stokes_cahn_hilliard_assemblers.h</a>.</p>
 
 </div>
 </div>

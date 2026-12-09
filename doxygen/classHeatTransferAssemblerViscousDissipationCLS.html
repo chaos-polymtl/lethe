@@ -117,7 +117,8 @@ Protected Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class HeatTransferAssemblerViscousDissipationCLS&lt; dim &gt;</div><p>Class that assembles the viscous dissipation for the heat transfer solver, for the specific case of CLS simulations. The only difference compared to the regular one is that the viscous dissipation can be applied in one of the fluids rather than both, through the viscous_dissipative_fluid parameter. </p>
+class HeatTransferAssemblerViscousDissipationCLS&lt; dim &gt;</div><p>Assemble the viscous dissipation for the heat transfer solver, for the specific case of CLS simulations. </p>
+<p>The only difference compared to the regular one is that the viscous dissipation can be applied in one of the fluids rather than both, through the viscous_dissipative_fluid parameter.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions</td></tr>
@@ -132,7 +133,7 @@ class HeatTransferAssemblerViscousDissipationCLS&lt; dim &gt;</div><p>Class that
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00228">228</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00230">230</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ae42e6e3f2e0ce99d8fe31e14efe24f0a" name="ae42e6e3f2e0ce99d8fe31e14efe24f0a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae42e6e3f2e0ce99d8fe31e14efe24f0a">&#9670;&#160;</a></span>HeatTransferAssemblerViscousDissipationCLS()</h2>
@@ -163,9 +164,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00232">232</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00234">234</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer__assemblers_8h_source.html#l00253">simulation_control</a>, and <a class="el" href="heat__transfer__assemblers_8h_source.html#l00254">viscous_dissipative_fluid</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer__assemblers_8h_source.html#l00255">simulation_control</a>, and <a class="el" href="heat__transfer__assemblers_8h_source.html#l00256">viscous_dissipative_fluid</a>.</p>
 
 </div>
 </div>
@@ -243,7 +244,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>assemble_rhs Assembles the rhs </p>
+<p>assemble_rhs Assembles the rhs. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">scratch_data</td><td>(see base class) </td></tr>
@@ -256,7 +257,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8cc_source.html#l00565">565</a> of file <a class="el" href="heat__transfer__assemblers_8cc_source.html">heat_transfer_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l00078">Parameters::both</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00273">HeatTransferScratchData&lt; dim &gt;::dynamic_viscosity</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00301">HeatTransferScratchData&lt; dim &gt;::fe_values_T</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00334">HeatTransferScratchData&lt; dim &gt;::filtered_phase_values</a>, <a class="el" href="parameters_8h_source.html#l00076">Parameters::fluid_0</a>, <a class="el" href="parameters_8h_source.html#l00077">Parameters::fluid_1</a>, <a class="el" href="copy__data_8h_source.html#l00105">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00302">HeatTransferScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00303">HeatTransferScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00321">HeatTransferScratchData&lt; dim &gt;::phi_T</a>, <a class="el" href="heat__transfer__assemblers_8h_source.html#l00253">simulation_control</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00367">HeatTransferScratchData&lt; dim &gt;::velocity_gradient_values</a>, and <a class="el" href="heat__transfer__assemblers_8h_source.html#l00254">viscous_dissipative_fluid</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l00079">Parameters::both</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00278">HeatTransferScratchData&lt; dim &gt;::dynamic_viscosity</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00306">HeatTransferScratchData&lt; dim &gt;::fe_values_T</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00339">HeatTransferScratchData&lt; dim &gt;::filtered_phase_values</a>, <a class="el" href="parameters_8h_source.html#l00077">Parameters::fluid_0</a>, <a class="el" href="parameters_8h_source.html#l00078">Parameters::fluid_1</a>, <a class="el" href="copy__data_8h_source.html#l00106">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00307">HeatTransferScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00308">HeatTransferScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00326">HeatTransferScratchData&lt; dim &gt;::phi_T</a>, <a class="el" href="heat__transfer__assemblers_8h_source.html#l00255">simulation_control</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00372">HeatTransferScratchData&lt; dim &gt;::velocity_gradient_values</a>, and <a class="el" href="heat__transfer__assemblers_8h_source.html#l00256">viscous_dissipative_fluid</a>.</p>
 
 </div>
 </div>
@@ -283,7 +284,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00253">253</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00255">255</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
 
 </div>
 </div>
@@ -309,7 +310,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00254">254</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00256">256</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
 
 </div>
 </div>

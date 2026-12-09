@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Base class for the particle&#45;wall contact force models This class does not implement any of the models...">
+<g id="a_Node000001"><a xlink:title="Base class for the particle&#45;wall contact force models.">
 <polygon fill="#999999" stroke="#666666" points="163.75,-46.25 0,-46.25 0,-12.75 163.75,-12.75 163.75,-46.25"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">ParticleWallContactForce</text>
 <text xml:space="preserve" text-anchor="middle" x="81.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">Base&lt; dim, PropertiesIndex &gt;</text>

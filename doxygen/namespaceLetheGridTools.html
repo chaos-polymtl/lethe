@@ -189,7 +189,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="aa73fd4047286eeafd3b77323f913b364a8b2daa8ea3781a11ebed7fca802656bf" name="aa73fd4047286eeafd3b77323f913b364a8b2daa8ea3781a11ebed7fca802656bf"></a>no_contact&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="lethe__grid__tools_8h_source.html#l00289">289</a> of file <a class="el" href="lethe__grid__tools_8h_source.html">lethe_grid_tools.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lethe__grid__tools_8h_source.html#l00278">278</a> of file <a class="el" href="lethe__grid__tools_8h_source.html">lethe_grid_tools.h</a>.</p>
 
 </div>
 </div>
@@ -239,7 +239,7 @@ template&lt;int dim&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Linear velocity at <code class="param">point</code> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lethe__grid__tools_8h_source.html#l00490">490</a> of file <a class="el" href="lethe__grid__tools_8h_source.html">lethe_grid_tools.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lethe__grid__tools_8h_source.html#l00488">488</a> of file <a class="el" href="lethe__grid__tools_8h_source.html">lethe_grid_tools.h</a>.</p>
 
 </div>
 </div>
@@ -496,7 +496,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Return a vector of cells around a cell. The vector of cells includes all the cells that share a vertex with the initial cell, including the initial cell. </p>
+<p>Return a vector of DoFHandler cells around a cell. </p>
+<p>The vector of cells includes all the cells that share a vertex with the initial cell, including the initial cell.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cell</td><td>The initial cell. We want to know all the cells that share a vertex with this cell. </td></tr>
@@ -530,7 +531,8 @@ template&lt;int dim, int spacedim = dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Return a vector of cells around a cell. This vector includes all the cells that share a vertex with the initial cell, including the initial cell. </p>
+<p>Return a vector of Triangulation cells around a cell. </p>
+<p>This vector includes all the cells that share a vertex with the initial cell, including the initial cell.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cell</td><td>The initial cell. We want to know all the cells that share a vertex with this cell. </td></tr>
@@ -579,7 +581,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Return a vector of cells around an edge cell in spacedim. An edge cell as a dim of 1. </p>
+<p>Return a vector of cells around an edge cell in spacedim. </p>
+<p>An edge cell as a dim of 1.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">point_1</td><td>The first point that describes the edge</td></tr>
@@ -621,7 +624,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Return a vector of cells around a flat cell in spacedim. A flat cell has a dim of spacedim-1. </p>
+<p>Return a vector of cells around a flat cell in spacedim. </p>
+<p>A flat cell has a dim of spacedim-1.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cell</td><td>The cell that describes the flat. We want to know all the cells that are cut by the flat.</td></tr>
@@ -742,7 +746,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Calculates the intersection points between a line and a sphere. The full calculation is taken from Geometric Tools for Computer Graphics, Eberly 2003 Chapter 11.3.2 - LINEAR COMPONENTS AND A SPHERE. The entire reference is available at: <a href="https://www.sciencedirect.com/science/article/pii/B978155860594750014X">https://www.sciencedirect.com/science/article/pii/B978155860594750014X</a>. </p>
+<p>Calculates the intersection points between a line and a sphere. </p>
+<p>The full calculation is taken from Geometric Tools for Computer Graphics, Eberly 2003 Chapter 11.3.2 - LINEAR COMPONENTS AND A SPHERE. The entire reference is available at: <a href="https://www.sciencedirect.com/science/article/pii/B978155860594750014X">https://www.sciencedirect.com/science/article/pii/B978155860594750014X</a></p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">line_start</td><td>The starting point of the line </td></tr>
@@ -784,7 +789,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Finds the contact point between a triangle (defined using three vertices) and a particle center, the normal contact vector and the contact type. The particle center is first compared to the plane formed by the triangle. If the particle is farther from the plane than the defined cutoff distance, the function returns right away with a "pass_distance_check = false". Otherwise, the full contact point calculation is taken from Geometric Tools for Computer Graphics, Eberly 2003 Chapter 10.3.2 - Point to triangle. The entire reference is available at: <a href="https://www.sciencedirect.com/science/article/pii/B9781558605947500138">https://www.sciencedirect.com/science/article/pii/B9781558605947500138</a> A full implementation of the above reference is also available here: <a href="https://www.geometrictools.com/Documentation/DistancePoint3Triangle3.pdf">https://www.geometrictools.com/Documentation/DistancePoint3Triangle3.pdf</a> Variables name are taken straight from this reference to ensure a better readability. </p>
+<p>Finds the contact point between a triangle (defined using three vertices) and a particle center, the normal contact vector and the contact type. </p>
+<p>The particle center is first compared to the plane formed by the triangle. If the particle is farther from the plane than the defined cutoff distance, the function returns right away with a "pass_distance_check = false". Otherwise, the full contact point calculation is taken from Geometric Tools for Computer Graphics, Eberly 2003 Chapter 10.3.2 - Point to triangle. The entire reference is available at: <a href="https://www.sciencedirect.com/science/article/pii/B9781558605947500138">https://www.sciencedirect.com/science/article/pii/B9781558605947500138</a> A full implementation of the above reference is also available here: <a href="https://www.geometrictools.com/Documentation/DistancePoint3Triangle3.pdf">https://www.geometrictools.com/Documentation/DistancePoint3Triangle3.pdf</a> Variables name are taken straight from this reference to ensure a better readability.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions.</td></tr>
@@ -837,7 +843,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Calculate the minimum distance between a point and a line (defined using its orign and direction). The full calculation is taken from Geometric Tools for Computer Graphics, Eberly 2003 Chapter 10.2 - Point to linear component. The entire reference is available at: <a href="https://www.sciencedirect.com/science/article/pii/B9781558605947500138">https://www.sciencedirect.com/science/article/pii/B9781558605947500138</a> A full implementation of the above reference is also available here: <a href="https://www.geometrictools.com/Documentation/DistancePointLine.pdf">https://www.geometrictools.com/Documentation/DistancePointLine.pdf</a> Variables name are taken straight from this reference to ensure a better readability. </p>
+<p>Calculate the minimum distance between a point and a line (defined using its orign and direction). </p>
+<p>The full calculation is taken from Geometric Tools for Computer Graphics, Eberly 2003 Chapter 10.2 - Point to linear component. The entire reference is available at: <a href="https://www.sciencedirect.com/science/article/pii/B9781558605947500138">https://www.sciencedirect.com/science/article/pii/B9781558605947500138</a> A full implementation of the above reference is also available here: <a href="https://www.geometrictools.com/Documentation/DistancePointLine.pdf">https://www.geometrictools.com/Documentation/DistancePointLine.pdf</a> Variables name are taken straight from this reference to ensure a better readability.</p>
 <dl class="section return"><dt>Returns</dt><dd>A distance</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -849,7 +856,7 @@ template&lt;int dim&gt; </div>
 </dl>
 <p>return distance </p>
 
-<p class="definition">Definition at line <a class="el" href="lethe__grid__tools_8h_source.html#l00446">446</a> of file <a class="el" href="lethe__grid__tools_8h_source.html">lethe_grid_tools.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lethe__grid__tools_8h_source.html#l00443">443</a> of file <a class="el" href="lethe__grid__tools_8h_source.html">lethe_grid_tools.h</a>.</p>
 
 </div>
 </div>
@@ -874,7 +881,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Calculates the distance between points and a triangle (defined using three vertices). The full calculation is taken from Geometric Tools for Computer Graphics, Eberly 2003 Chapter 10.3.2 - Point to triangle. The entire reference is available at: <a href="https://www.sciencedirect.com/science/article/pii/B9781558605947500138">https://www.sciencedirect.com/science/article/pii/B9781558605947500138</a> A full implementation of the above reference is also available here: <a href="https://www.geometrictools.com/Documentation/DistancePoint3Triangle3.pdf">https://www.geometrictools.com/Documentation/DistancePoint3Triangle3.pdf</a> Variables name are taken straight from this reference to ensure a better readability. </p>
+<p>Calculates the distance between points and a triangle (defined using three vertices). </p>
+<p>The full calculation is taken from Geometric Tools for Computer Graphics, Eberly 2003 Chapter 10.3.2 - Point to triangle. The entire reference is available at: <a href="https://www.sciencedirect.com/science/article/pii/B9781558605947500138">https://www.sciencedirect.com/science/article/pii/B9781558605947500138</a> A full implementation of the above reference is also available here: <a href="https://www.geometrictools.com/Documentation/DistancePoint3Triangle3.pdf">https://www.geometrictools.com/Documentation/DistancePoint3Triangle3.pdf</a> Variables name are taken straight from this reference to ensure a better readability.</p>
 <dl class="section return"><dt>Returns</dt><dd>A distance</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">

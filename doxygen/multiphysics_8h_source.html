@@ -194,7 +194,7 @@ $(function() {
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="comment"></span> </div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment">/**</span></div>
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment"> * @brief Utility function used for parsing physics-based</span></div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment"> * parameters</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment"> * parameters.</span></div>
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="comment"> *</span></div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment"> */</span></div>
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="keyword">inline</span> <a class="code hl_enumeration" href="multiphysics_8h.html#ae14bb720bc9a37edc36fb8d90df712c2">PhysicsID</a></div>
@@ -275,35 +275,36 @@ $(function() {
 <div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span><span class="comment"></span> </div>
 <div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span><span class="comment">/**</span></div>
 <div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="comment"> * @brief Gets for every available Variable the string corresponding to the variable.</span></div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="comment"> * Words are separated by underscores to form 1-word strings used for example in</span></div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="comment"> * column names in output .dat files.</span></div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="comment"> * @param variable Variable of interest.</span></div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><span class="comment"> * @return 1-word string corresponding to the variable specified:</span></div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="comment"> *  - @p &quot;velocity&quot;</span></div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span><span class="comment"> *  - @p &quot;pressure&quot;</span></div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span><span class="comment"> *  - @p &quot;phase&quot;</span></div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="comment"> *  - @p &quot;temperature&quot;</span></div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span><span class="comment"> *  - @p &quot;phase_cahn_hilliard&quot;</span></div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span><span class="comment"> *  - @p &quot;chemical_potential_cahn_hilliard&quot;</span></div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span><span class="comment"> *  - @p &quot;tracer&quot;</span></div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span><span class="comment"> *  - @p &quot;electric_field&quot;</span></div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span><span class="comment"> *  - @p &quot;magnetic_field&quot;</span></div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="comment"> *  - @p &quot;electromagnetic_fields&quot;</span></div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span><span class="keyword">inline</span> std::string</div>
-<div class="foldopen" id="foldopen00197" data-start="{" data-end="}">
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="multiphysics_8h.html#a7be3e9bc0bf6f0d57839285e5faeb15e">  197</a></span><a class="code hl_function" href="multiphysics_8h.html#a7be3e9bc0bf6f0d57839285e5faeb15e">get_variable_string_with_underscores</a>(<a class="code hl_enumeration" href="multiphysics_8h.html#a2cbb04ef215561a69b48772159577fdd">Variable</a> variable)</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>{</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>  std::string variable_string = <a class="code hl_function" href="multiphysics_8h.html#a765daeead76a98c8b7cfbcce5f7dfcff">get_variable_string</a>(variable);</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>  std::ranges::replace(variable_string, <span class="charliteral">&#39; &#39;</span>, <span class="charliteral">&#39;_&#39;</span>);</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>  <span class="keywordflow">return</span> variable_string;</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>}</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="comment"> * Words are separated by underscores to form 1-word strings used for example in</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span><span class="comment"> * column names in output .dat files.</span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span><span class="comment"> * @param variable Variable of interest.</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="comment"> * @return 1-word string corresponding to the variable specified:</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span><span class="comment"> *  - @p &quot;velocity&quot;</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span><span class="comment"> *  - @p &quot;pressure&quot;</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="comment"> *  - @p &quot;phase&quot;</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span><span class="comment"> *  - @p &quot;temperature&quot;</span></div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span><span class="comment"> *  - @p &quot;phase_cahn_hilliard&quot;</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span><span class="comment"> *  - @p &quot;chemical_potential_cahn_hilliard&quot;</span></div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span><span class="comment"> *  - @p &quot;tracer&quot;</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span><span class="comment"> *  - @p &quot;electric_field&quot;</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="comment"> *  - @p &quot;magnetic_field&quot;</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span><span class="comment"> *  - @p &quot;electromagnetic_fields&quot;</span></div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span><span class="keyword">inline</span> std::string</div>
+<div class="foldopen" id="foldopen00198" data-start="{" data-end="}">
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno"><a class="line" href="multiphysics_8h.html#a7be3e9bc0bf6f0d57839285e5faeb15e">  198</a></span><a class="code hl_function" href="multiphysics_8h.html#a7be3e9bc0bf6f0d57839285e5faeb15e">get_variable_string_with_underscores</a>(<a class="code hl_enumeration" href="multiphysics_8h.html#a2cbb04ef215561a69b48772159577fdd">Variable</a> variable)</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>{</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>  std::string variable_string = <a class="code hl_function" href="multiphysics_8h.html#a765daeead76a98c8b7cfbcce5f7dfcff">get_variable_string</a>(variable);</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>  std::ranges::replace(variable_string, <span class="charliteral">&#39; &#39;</span>, <span class="charliteral">&#39;_&#39;</span>);</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>  <span class="keywordflow">return</span> variable_string;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>}</div>
 </div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span> </div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="amultiphysics_8h_html_a2cbb04ef215561a69b48772159577fdd"><div class="ttname"><a href="multiphysics_8h.html#a2cbb04ef215561a69b48772159577fdd">Variable</a></div><div class="ttdeci">Variable</div><div class="ttdoc">Solution fields of the different physics that are used as an indicator for multiple purposes (e....</div><div class="ttdef"><b>Definition</b> <a href="#l00077">multiphysics.h:78</a></div></div>
 <div class="ttc" id="amultiphysics_8h_html_a2cbb04ef215561a69b48772159577fdda00c53276617bee8b9d1ea3ed7edc0ff3"><div class="ttname"><a href="multiphysics_8h.html#a2cbb04ef215561a69b48772159577fdda00c53276617bee8b9d1ea3ed7edc0ff3">Variable::chemical_potential_cahn_hilliard</a></div><div class="ttdeci">@ chemical_potential_cahn_hilliard</div><div class="ttdoc">Chemical potential scalar field from Cahn Hilliard.</div><div class="ttdef"><b>Definition</b> <a href="#l00089">multiphysics.h:89</a></div></div>
 <div class="ttc" id="amultiphysics_8h_html_a2cbb04ef215561a69b48772159577fdda2b10330fe7e35354ff14a91b5af1c176"><div class="ttname"><a href="multiphysics_8h.html#a2cbb04ef215561a69b48772159577fdda2b10330fe7e35354ff14a91b5af1c176">Variable::electromagnetic_fields</a></div><div class="ttdeci">@ electromagnetic_fields</div><div class="ttdoc">Combination of both electric and magnetic fields from electromagnetics.</div><div class="ttdef"><b>Definition</b> <a href="#l00097">multiphysics.h:97</a></div></div>
@@ -320,7 +321,7 @@ $(function() {
 <div class="ttc" id="amultiphysics_8h_html_a2e64db3af4eb5ce13914ce8be125c2c2ac00f0c4675b91fb8b918e4079a0b1bac"><div class="ttname"><a href="multiphysics_8h.html#a2e64db3af4eb5ce13914ce8be125c2c2ac00f0c4675b91fb8b918e4079a0b1bac">FluidDynamicsFormulation::standard</a></div><div class="ttdeci">@ standard</div><div class="ttdoc">Standard Navier-Stokes equations.</div><div class="ttdef"><b>Definition</b> <a href="#l00067">multiphysics.h:67</a></div></div>
 <div class="ttc" id="amultiphysics_8h_html_a331f630c1e59005e3f3f498d7be39eec"><div class="ttname"><a href="multiphysics_8h.html#a331f630c1e59005e3f3f498d7be39eec">get_physics_id</a></div><div class="ttdeci">PhysicsID get_physics_id(const std::string &amp;physics_name)</div><div class="ttdoc">Utility function used for parsing physics-based parameters.</div><div class="ttdef"><b>Definition</b> <a href="#l00106">multiphysics.h:106</a></div></div>
 <div class="ttc" id="amultiphysics_8h_html_a765daeead76a98c8b7cfbcce5f7dfcff"><div class="ttname"><a href="multiphysics_8h.html#a765daeead76a98c8b7cfbcce5f7dfcff">get_variable_string</a></div><div class="ttdeci">std::string get_variable_string(Variable variable)</div><div class="ttdoc">Gets for every available Variable the string corresponding to the variable.</div><div class="ttdef"><b>Definition</b> <a href="#l00150">multiphysics.h:150</a></div></div>
-<div class="ttc" id="amultiphysics_8h_html_a7be3e9bc0bf6f0d57839285e5faeb15e"><div class="ttname"><a href="multiphysics_8h.html#a7be3e9bc0bf6f0d57839285e5faeb15e">get_variable_string_with_underscores</a></div><div class="ttdeci">std::string get_variable_string_with_underscores(Variable variable)</div><div class="ttdoc">Gets for every available Variable the string corresponding to the variable. Words are separated by un...</div><div class="ttdef"><b>Definition</b> <a href="#l00197">multiphysics.h:197</a></div></div>
+<div class="ttc" id="amultiphysics_8h_html_a7be3e9bc0bf6f0d57839285e5faeb15e"><div class="ttname"><a href="multiphysics_8h.html#a7be3e9bc0bf6f0d57839285e5faeb15e">get_variable_string_with_underscores</a></div><div class="ttdeci">std::string get_variable_string_with_underscores(Variable variable)</div><div class="ttdoc">Gets for every available Variable the string corresponding to the variable.</div><div class="ttdef"><b>Definition</b> <a href="#l00198">multiphysics.h:198</a></div></div>
 <div class="ttc" id="amultiphysics_8h_html_ae14bb720bc9a37edc36fb8d90df712c2"><div class="ttname"><a href="multiphysics_8h.html#ae14bb720bc9a37edc36fb8d90df712c2">PhysicsID</a></div><div class="ttdeci">PhysicsID</div><div class="ttdoc">Unique identifiers for each physics module in Lethe.</div><div class="ttdef"><b>Definition</b> <a href="#l00028">multiphysics.h:29</a></div></div>
 <div class="ttc" id="amultiphysics_8h_html_ae14bb720bc9a37edc36fb8d90df712c2a0bb34d58a3e8914bc47bf4b415f206c2"><div class="ttname"><a href="multiphysics_8h.html#ae14bb720bc9a37edc36fb8d90df712c2a0bb34d58a3e8914bc47bf4b415f206c2">fluid_dynamics</a></div><div class="ttdeci">@ fluid_dynamics</div><div class="ttdoc">Fluid Dynamics (Velocity,Pressure).</div><div class="ttdef"><b>Definition</b> <a href="#l00031">multiphysics.h:31</a></div></div>
 <div class="ttc" id="amultiphysics_8h_html_ae14bb720bc9a37edc36fb8d90df712c2a2e78b488fad96c81e519df6382b7784c"><div class="ttname"><a href="multiphysics_8h.html#ae14bb720bc9a37edc36fb8d90df712c2a2e78b488fad96c81e519df6382b7784c">qmom</a></div><div class="ttdeci">@ qmom</div><div class="ttdef"><b>Definition</b> <a href="#l00057">multiphysics.h:57</a></div></div>

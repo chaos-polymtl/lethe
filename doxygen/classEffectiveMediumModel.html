@@ -169,9 +169,10 @@ Additional Inherited Members</h2></td></tr>
  }</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Effective medium model for the calculation of a physical property of a mixture of two phases. The mixture and its two phases are defined by a material interaction. The property of each phase is calculated with the physical property models of its material. The mixing is done with complex values to allow for the calculation of complex properties, such as the complex permittivity or permeability. The mixture property depends on the fields on which the models of the phases used by the mixing law depend, and on the fields required by the mixing law itself (e.g., the void fraction). </p>
+<div class="textblock"><p>Effective medium model for the calculation of a physical property of a mixture of two phases. </p>
+<p>The mixture and its two phases are defined by a material interaction. The property of each phase is calculated with the physical property models of its material. The mixing is done with complex values to allow for the calculation of complex properties, such as the complex permittivity or permeability. The mixture property depends on the fields on which the models of the phases used by the mixing law depend, and on the fields required by the mixing law itself (e.g., the void fraction). </p>
 
-<p class="definition">Definition at line <a class="el" href="effective__medium__model_8h_source.html#l00048">48</a> of file <a class="el" href="effective__medium__model_8h_source.html">effective_medium_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="effective__medium__model_8h_source.html#l00050">50</a> of file <a class="el" href="effective__medium__model_8h_source.html">effective_medium_model.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="acd98c933a4a20888f3bee0337cc9a123" name="acd98c933a4a20888f3bee0337cc9a123"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acd98c933a4a20888f3bee0337cc9a123">&#9670;&#160;</a></span>EffectiveMediumModel()</h2>
@@ -202,7 +203,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Constructor. Gets the materials of the two phases from the material interaction, creates the models of their property and sets the fields on which these models depend. </p>
+<p>Constructor: gets the materials of the two phases from the material interaction, creates the models of their property and sets the fields on which these models depend. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">physical_properties</td><td>Physical properties parameters. </td></tr>
@@ -215,7 +216,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="effective__medium__model_8cc_source.html#l00012">12</a> of file <a class="el" href="effective__medium__model_8cc_source.html">effective_medium_model.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="effective__medium__model_8cc_source.html#l00145">add_phase_dependencies()</a>, <a class="el" href="effective__medium__model_8h_source.html#l00265">complex_component</a>, <a class="el" href="effective__medium__model_8cc_source.html#l00162">create_phase_models()</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00053">fluid_dispersed_phase</a>, <a class="el" href="parameters_8h_source.html#l00806">Parameters::MaterialInteractions::fluid_dispersed_phase_interaction_with_material_interaction_id</a>, <a class="el" href="parameters_8h_source.html#l00844">Parameters::PhysicalProperties::fluids</a>, <a class="el" href="classParameters_1_1MaterialInteractions.html#a157ad035a5932f82d26ab5c72f407cc6">Parameters::MaterialInteractions::material_interaction_type</a>, <a class="el" href="parameters_8h_source.html#l00861">Parameters::PhysicalProperties::material_interactions</a>, <a class="el" href="parameters_8h_source.html#l00845">Parameters::PhysicalProperties::number_of_fluids</a>, <a class="el" href="parameters_8h_source.html#l00862">Parameters::PhysicalProperties::number_of_material_interactions</a>, <a class="el" href="parameters_8h_source.html#l00856">Parameters::PhysicalProperties::number_of_unresolved_dispersed_phases</a>, <a class="el" href="effective__medium__model_8h_source.html#l00196">phase_1_models</a>, <a class="el" href="effective__medium__model_8h_source.html#l00199">phase_2_models</a>, and <a class="el" href="parameters_8h_source.html#l00855">Parameters::PhysicalProperties::unresolved_dispersed_phases</a>.</p>
+<p class="reference">References <a class="el" href="effective__medium__model_8cc_source.html#l00145">add_phase_dependencies()</a>, <a class="el" href="effective__medium__model_8h_source.html#l00271">complex_component</a>, <a class="el" href="effective__medium__model_8cc_source.html#l00162">create_phase_models()</a>, <a class="el" href="physical__properties__manager_8h_source.html#l00053">fluid_dispersed_phase</a>, <a class="el" href="parameters_8h_source.html#l00809">Parameters::MaterialInteractions::fluid_dispersed_phase_interaction_with_material_interaction_id</a>, <a class="el" href="parameters_8h_source.html#l00848">Parameters::PhysicalProperties::fluids</a>, <a class="el" href="classParameters_1_1MaterialInteractions.html#a157ad035a5932f82d26ab5c72f407cc6">Parameters::MaterialInteractions::material_interaction_type</a>, <a class="el" href="parameters_8h_source.html#l00865">Parameters::PhysicalProperties::material_interactions</a>, <a class="el" href="parameters_8h_source.html#l00849">Parameters::PhysicalProperties::number_of_fluids</a>, <a class="el" href="parameters_8h_source.html#l00866">Parameters::PhysicalProperties::number_of_material_interactions</a>, <a class="el" href="parameters_8h_source.html#l00860">Parameters::PhysicalProperties::number_of_unresolved_dispersed_phases</a>, <a class="el" href="effective__medium__model_8h_source.html#l00202">phase_1_models</a>, <a class="el" href="effective__medium__model_8h_source.html#l00205">phase_2_models</a>, and <a class="el" href="parameters_8h_source.html#l00859">Parameters::PhysicalProperties::unresolved_dispersed_phases</a>.</p>
 
 </div>
 </div>
@@ -253,7 +254,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="effective__medium__model_8cc_source.html#l00145">145</a> of file <a class="el" href="effective__medium__model_8cc_source.html">effective_medium_model.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="effective__medium__model_8h_source.html#l00183">EffectiveMediumModel::PhaseModels::imaginary_part_terms</a>, <a class="el" href="physical__property__model_8h_source.html#l00249">PhysicalPropertyModel::model_depends_on</a>, and <a class="el" href="effective__medium__model_8h_source.html#l00179">EffectiveMediumModel::PhaseModels::real_part_terms</a>.</p>
+<p class="reference">References <a class="el" href="effective__medium__model_8h_source.html#l00189">EffectiveMediumModel::PhaseModels::imaginary_part_terms</a>, <a class="el" href="physical__property__model_8h_source.html#l00253">PhysicalPropertyModel::model_depends_on</a>, and <a class="el" href="effective__medium__model_8h_source.html#l00185">EffectiveMediumModel::PhaseModels::real_part_terms</a>.</p>
 
 </div>
 </div>
@@ -343,7 +344,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="effective__medium__model_8cc_source.html#l00162">162</a> of file <a class="el" href="effective__medium__model_8cc_source.html">effective_medium_model.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="effective__medium__model_8h_source.html#l00034">electric_permittivity</a>, <a class="el" href="effective__medium__model_8h_source.html#l00183">EffectiveMediumModel::PhaseModels::imaginary_part_terms</a>, <a class="el" href="effective__medium__model_8h_source.html#l00035">magnetic_permeability</a>, <a class="el" href="electric__conductivity__model_8cc_source.html#l00007">ElectricConductivityModel::model_cast()</a>, <a class="el" href="electric__permittivity__model_8cc_source.html#l00026">ElectricPermittivityModel::model_cast_imag()</a>, <a class="el" href="magnetic__permeability__model_8cc_source.html#l00026">MagneticPermeabilityModel::model_cast_imag()</a>, <a class="el" href="electric__permittivity__model_8cc_source.html#l00007">ElectricPermittivityModel::model_cast_real()</a>, <a class="el" href="magnetic__permeability__model_8cc_source.html#l00007">MagneticPermeabilityModel::model_cast_real()</a>, and <a class="el" href="effective__medium__model_8h_source.html#l00179">EffectiveMediumModel::PhaseModels::real_part_terms</a>.</p>
+<p class="reference">References <a class="el" href="effective__medium__model_8h_source.html#l00034">electric_permittivity</a>, <a class="el" href="effective__medium__model_8h_source.html#l00189">EffectiveMediumModel::PhaseModels::imaginary_part_terms</a>, <a class="el" href="effective__medium__model_8h_source.html#l00035">magnetic_permeability</a>, <a class="el" href="electric__conductivity__model_8cc_source.html#l00007">ElectricConductivityModel::model_cast()</a>, <a class="el" href="electric__permittivity__model_8cc_source.html#l00026">ElectricPermittivityModel::model_cast_imag()</a>, <a class="el" href="magnetic__permeability__model_8cc_source.html#l00026">MagneticPermeabilityModel::model_cast_imag()</a>, <a class="el" href="electric__permittivity__model_8cc_source.html#l00007">ElectricPermittivityModel::model_cast_real()</a>, <a class="el" href="magnetic__permeability__model_8cc_source.html#l00007">MagneticPermeabilityModel::model_cast_real()</a>, and <a class="el" href="effective__medium__model_8h_source.html#l00185">EffectiveMediumModel::PhaseModels::real_part_terms</a>.</p>
 
 </div>
 </div>
@@ -381,7 +382,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="effective__medium__model_8cc_source.html#l00237">237</a> of file <a class="el" href="effective__medium__model_8cc_source.html">effective_medium_model.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="effective__medium__model_8h_source.html#l00265">complex_component</a>, and <a class="el" href="physical__property__model_8h_source.html#l00086">PhysicalPropertyModel::real</a>.</p>
+<p class="reference">References <a class="el" href="effective__medium__model_8h_source.html#l00271">complex_component</a>, and <a class="el" href="physical__property__model_8h_source.html#l00088">PhysicalPropertyModel::real</a>.</p>
 
 </div>
 </div>
@@ -424,7 +425,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="effective__medium__model_8cc_source.html#l00246">246</a> of file <a class="el" href="effective__medium__model_8cc_source.html">effective_medium_model.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="effective__medium__model_8h_source.html#l00034">electric_permittivity</a>, <a class="el" href="parameters_8h_source.html#l00796">Parameters::MaterialInteractions::electric_permittivity_effective_medium_model</a>, <a class="el" href="effective__medium__model_8h_source.html#l00035">magnetic_permeability</a>, <a class="el" href="parameters_8h_source.html#l00798">Parameters::MaterialInteractions::magnetic_permeability_effective_medium_model</a>, and <a class="el" href="parameters_8h_source.html#l00791">Parameters::MaterialInteractions::none</a>.</p>
+<p class="reference">References <a class="el" href="effective__medium__model_8h_source.html#l00034">electric_permittivity</a>, <a class="el" href="parameters_8h_source.html#l00799">Parameters::MaterialInteractions::electric_permittivity_effective_medium_model</a>, <a class="el" href="effective__medium__model_8h_source.html#l00035">magnetic_permeability</a>, <a class="el" href="parameters_8h_source.html#l00801">Parameters::MaterialInteractions::magnetic_permeability_effective_medium_model</a>, and <a class="el" href="parameters_8h_source.html#l00794">Parameters::MaterialInteractions::none</a>.</p>
 
 </div>
 </div>
@@ -469,7 +470,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="effective__medium__model_8cc_source.html#l00129">129</a> of file <a class="el" href="effective__medium__model_8cc_source.html">effective_medium_model.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00186">PhysicalPropertyModel::numerical_jacobian()</a>.</p>
+<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00189">PhysicalPropertyModel::numerical_jacobian()</a>.</p>
 
 </div>
 </div>
@@ -565,7 +566,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="effective__medium__model_8cc_source.html#l00192">192</a> of file <a class="el" href="effective__medium__model_8cc_source.html">effective_medium_model.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="effective__medium__model_8h_source.html#l00183">EffectiveMediumModel::PhaseModels::imaginary_part_terms</a>, and <a class="el" href="effective__medium__model_8h_source.html#l00179">EffectiveMediumModel::PhaseModels::real_part_terms</a>.</p>
+<p class="reference">References <a class="el" href="effective__medium__model_8h_source.html#l00189">EffectiveMediumModel::PhaseModels::imaginary_part_terms</a>, and <a class="el" href="effective__medium__model_8h_source.html#l00185">EffectiveMediumModel::PhaseModels::real_part_terms</a>.</p>
 
 </div>
 </div>
@@ -613,7 +614,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="effective__medium__model_8cc_source.html#l00208">208</a> of file <a class="el" href="effective__medium__model_8cc_source.html">effective_medium_model.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="effective__medium__model_8h_source.html#l00183">EffectiveMediumModel::PhaseModels::imaginary_part_terms</a>, and <a class="el" href="effective__medium__model_8h_source.html#l00179">EffectiveMediumModel::PhaseModels::real_part_terms</a>.</p>
+<p class="reference">References <a class="el" href="effective__medium__model_8h_source.html#l00189">EffectiveMediumModel::PhaseModels::imaginary_part_terms</a>, and <a class="el" href="effective__medium__model_8h_source.html#l00185">EffectiveMediumModel::PhaseModels::real_part_terms</a>.</p>
 
 </div>
 </div>
@@ -653,7 +654,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="effective__medium__model_8cc_source.html#l00092">92</a> of file <a class="el" href="effective__medium__model_8cc_source.html">effective_medium_model.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="#a0e82059c7d85027546c5266b5c37a470">apply_mixing_law()</a>, <a class="el" href="effective__medium__model_8cc_source.html#l00237">get_complex_component()</a>, <a class="el" href="effective__medium__model_8h_source.html#l00196">phase_1_models</a>, <a class="el" href="effective__medium__model_8h_source.html#l00199">phase_2_models</a>, and <a class="el" href="effective__medium__model_8cc_source.html#l00192">phase_value()</a>.</p>
+<p class="reference">References <a class="el" href="#a0e82059c7d85027546c5266b5c37a470">apply_mixing_law()</a>, <a class="el" href="effective__medium__model_8cc_source.html#l00237">get_complex_component()</a>, <a class="el" href="effective__medium__model_8h_source.html#l00202">phase_1_models</a>, <a class="el" href="effective__medium__model_8h_source.html#l00205">phase_2_models</a>, and <a class="el" href="effective__medium__model_8cc_source.html#l00192">phase_value()</a>.</p>
 
 </div>
 </div>
@@ -755,7 +756,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="effective__medium__model_8cc_source.html#l00136">136</a> of file <a class="el" href="effective__medium__model_8cc_source.html">effective_medium_model.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00207">PhysicalPropertyModel::vector_numerical_jacobian()</a>.</p>
+<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00211">PhysicalPropertyModel::vector_numerical_jacobian()</a>.</p>
 
 </div>
 </div>
@@ -799,7 +800,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="effective__medium__model_8cc_source.html#l00104">104</a> of file <a class="el" href="effective__medium__model_8cc_source.html">effective_medium_model.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="effective__medium__model_8cc_source.html#l00237">get_complex_component()</a>, <a class="el" href="effective__medium__model_8h_source.html#l00196">phase_1_models</a>, <a class="el" href="effective__medium__model_8h_source.html#l00199">phase_2_models</a>, <a class="el" href="effective__medium__model_8cc_source.html#l00208">phase_vector_value()</a>, and <a class="el" href="#ab3a7bc02d30d2fbc4bc6ad88a8e56f66">vector_apply_mixing_law()</a>.</p>
+<p class="reference">References <a class="el" href="effective__medium__model_8cc_source.html#l00237">get_complex_component()</a>, <a class="el" href="effective__medium__model_8h_source.html#l00202">phase_1_models</a>, <a class="el" href="effective__medium__model_8h_source.html#l00205">phase_2_models</a>, <a class="el" href="effective__medium__model_8cc_source.html#l00208">phase_vector_value()</a>, and <a class="el" href="#ab3a7bc02d30d2fbc4bc6ad88a8e56f66">vector_apply_mixing_law()</a>.</p>
 
 </div>
 </div>
@@ -826,7 +827,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Part of the mixture property returned by the model. </p>
 
-<p class="definition">Definition at line <a class="el" href="effective__medium__model_8h_source.html#l00265">265</a> of file <a class="el" href="effective__medium__model_8h_source.html">effective_medium_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="effective__medium__model_8h_source.html#l00271">271</a> of file <a class="el" href="effective__medium__model_8h_source.html">effective_medium_model.h</a>.</p>
 
 </div>
 </div>
@@ -852,7 +853,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Models of the property of phase 1. </p>
 
-<p class="definition">Definition at line <a class="el" href="effective__medium__model_8h_source.html#l00196">196</a> of file <a class="el" href="effective__medium__model_8h_source.html">effective_medium_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="effective__medium__model_8h_source.html#l00202">202</a> of file <a class="el" href="effective__medium__model_8h_source.html">effective_medium_model.h</a>.</p>
 
 </div>
 </div>
@@ -878,7 +879,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Models of the property of phase 2. </p>
 
-<p class="definition">Definition at line <a class="el" href="effective__medium__model_8h_source.html#l00199">199</a> of file <a class="el" href="effective__medium__model_8h_source.html">effective_medium_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="effective__medium__model_8h_source.html#l00205">205</a> of file <a class="el" href="effective__medium__model_8h_source.html">effective_medium_model.h</a>.</p>
 
 </div>
 </div>

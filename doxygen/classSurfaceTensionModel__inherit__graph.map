@@ -4,7 +4,7 @@
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,120,113,158,109,154,163,117"/>
 <area shape="rect" id="Node000004" href="$classSurfaceTensionLinear.html" title="Linear surface tension. The surface tension is given by: sigma_0 + dsimga/dT * (T&#45;T_0)." alt="" coords="206,157,366,184"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="220,116,272,156,266,156,219,121"/>
-<area shape="rect" id="Node000002" href="$classInterfacePropertyModel.html" title="Abstract class that defines the interface for a interface property model. Interface property model pr..." alt="" coords="103,5,277,33"/>
+<area shape="rect" id="Node000002" href="$classInterfacePropertyModel.html" title="Abstract class that defines the interface for a interface property model." alt="" coords="103,5,277,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,46,193,81,187,80,189,51"/>
 <area shape="rect" id="Node000005" href="$classSurfaceTensionPhaseChange.html" title="Linear surface tension with phase change. The surface tension is given by: alpha_l*(sigma_0 + dsigma/..." alt="" coords="182,232,390,260"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="288,198,288,233,284,230,284,202"/>

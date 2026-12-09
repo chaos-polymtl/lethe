@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classPhysicsSolver.html" target="_top" xlink:title="Contain all the common elements of a physics solver. It creates the non&#45;linear solver as specified by...">
+<g id="a_Node000002"><a xlink:href="classPhysicsSolver.html" target="_top" xlink:title="Contain all the common elements of a physics solver.">
 <polygon fill="white" stroke="#666666" points="159.25,-90.25 0,-90.25 0,-69.5 159.25,-69.5 159.25,-90.25"/>
 <text xml:space="preserve" text-anchor="middle" x="79.62" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">PhysicsSolver&lt; VectorType &gt;</text>
 </a>

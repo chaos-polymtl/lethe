@@ -1,5 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
 <area shape="rect" id="Node000000" href="$classBoundaryConditions_1_1BoundaryConditions.html" title=" " alt="" coords="5,5,255,84"/>
-<area shape="rect" id="Node000001" href="$classBoundaryConditions_1_1TimeHarmonicMaxwellBoundaryConditions.html" title="This class manages the boundary conditions for Time Harmonic Maxwell solver. It introduces the bounda..." alt="" coords="303,14,545,76"/>
+<area shape="rect" id="Node000001" href="$classBoundaryConditions_1_1TimeHarmonicMaxwellBoundaryConditions.html" title="Manage the boundary conditions for the time&#45;harmonic Maxwell solver." alt="" coords="303,14,545,76"/>
 <area shape="poly" id="edge27_Node000000_Node000001" title=" " alt="" coords="270,42,305,44,300,45,270,47"/>
 </map>

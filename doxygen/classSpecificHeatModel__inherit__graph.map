@@ -4,6 +4,6 @@
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="158,118,105,158,102,154,153,119"/>
 <area shape="rect" id="Node000004" href="$classPhaseChangeSpecificHeat.html" title="Phase change specific heat model." alt="" coords="190,157,381,184"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="216,116,270,156,265,156,215,121"/>
-<area shape="rect" id="Node000002" href="$classPhysicalPropertyModel.html" title="Abstract class that defines the interface for a physical property model Physical property model provi..." alt="" coords="100,5,271,33"/>
+<area shape="rect" id="Node000002" href="$classPhysicalPropertyModel.html" title="Abstract class that defines the interface for a physical property model." alt="" coords="100,5,271,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,47,188,82,183,79,184,51"/>
 </map>

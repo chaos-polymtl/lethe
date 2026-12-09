@@ -115,8 +115,8 @@ Protected Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim, typename PropertiesIndex&gt;<br />
-class ParticleWallContactForceBase&lt; dim, PropertiesIndex &gt;</div><p>Base class for the particle-wall contact force models This class does not implement any of the models, but ensures that an interface without template specialization is available. All the actual implementation of the models are carried out in the <a class="el" href="classParticleWallContactForce.html" title="Execute calculation of particle-wall contacts.">ParticleWallContactForce</a> class which is templated by the contact model type. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
+class ParticleWallContactForceBase&lt; dim, PropertiesIndex &gt;</div><p>Base class for the particle-wall contact force models. </p>
+<p>This class does not implement any of the models, but ensures that an interface without template specialization is available. All the actual implementation of the models are carried out in the <a class="el" href="classParticleWallContactForce.html" title="Execute calculation of particle-wall contacts.">ParticleWallContactForce</a> class which is templated by the contact model type. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions. </td></tr>
     <tr><td class="paramname">PropertiesIndex</td><td>Index of the properties used within the ParticleHandler. </td></tr>
@@ -169,7 +169,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">particle_floating_mesh_potentially_in_contact</td><td>A container that stores the information of particle-floating mesh contact. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> time step. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> time step. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">solids</td><td>Floating solids. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">contact_outcome</td><td>Interaction outcomes. </td></tr>
   </table>
@@ -218,7 +218,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">particle_wall_pairs_in_contact</td><td>Required information for the calculation of the particle-wall contact. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> time step. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> time step. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">contact_outcome</td><td>Interaction outcomes. </td></tr>
   </table>
   </dd>

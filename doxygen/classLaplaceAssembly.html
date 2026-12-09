@@ -116,7 +116,7 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class LaplaceAssembly&lt; dim &gt;</div><p>Class that assembles a Poisson problem for all velocity components and pressure variables. According to the following weak form: d^2 U/dx^2=0 and d^2 P/dx^2=0. </p>
+class LaplaceAssembly&lt; dim &gt;</div><p>Assemble a Poisson problem for all velocity components and pressure variables according to the following weak form: d^2 U/dx^2=0 and d^2 P/dx^2=0. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions </td></tr>
@@ -124,7 +124,7 @@ class LaplaceAssembly&lt; dim &gt;</div><p>Class that assembles a Poisson proble
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00454">454</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00457">457</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad7998a42b17bade2aa9459053c06fbc4" name="ad7998a42b17bade2aa9459053c06fbc4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad7998a42b17bade2aa9459053c06fbc4">&#9670;&#160;</a></span>LaplaceAssembly()</h2>
@@ -151,9 +151,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00457">457</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00460">460</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__assemblers_8h_source.html#l00479">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__assemblers_8h_source.html#l00482">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -187,7 +187,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>assemble_matrix Assembles the matrix </p>
+<p>assemble_matrix Assembles the matrix. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">scratch_data</td><td>(see base class) </td></tr>
@@ -200,7 +200,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8cc_source.html#l01675">1675</a> of file <a class="el" href="navier__stokes__assemblers_8cc_source.html">navier_stokes_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00774">NavierStokesScratchData&lt; dim &gt;::cell_size</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00814">NavierStokesScratchData&lt; dim &gt;::grad_phi_p</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00812">NavierStokesScratchData&lt; dim &gt;::grad_phi_u</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00784">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00721">NavierStokesScratchData&lt; dim &gt;::kinematic_viscosity_scale</a>, <a class="el" href="copy__data_8h_source.html#l00255">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_matrix</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00772">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00773">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, and <a class="el" href="navier__stokes__assemblers_8h_source.html#l00479">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00790">NavierStokesScratchData&lt; dim &gt;::cell_size</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00830">NavierStokesScratchData&lt; dim &gt;::grad_phi_p</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00828">NavierStokesScratchData&lt; dim &gt;::grad_phi_u</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00800">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00737">NavierStokesScratchData&lt; dim &gt;::kinematic_viscosity_scale</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_matrix</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00788">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00789">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, and <a class="el" href="navier__stokes__assemblers_8h_source.html#l00482">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -233,7 +233,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>assemble_rhs Assembles the rhs </p>
+<p>assemble_rhs Assembles the rhs. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">scratch_data</td><td>(see base class) </td></tr>
@@ -246,7 +246,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8cc_source.html#l01735">1735</a> of file <a class="el" href="navier__stokes__assemblers_8cc_source.html">navier_stokes_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00774">NavierStokesScratchData&lt; dim &gt;::cell_size</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00788">NavierStokesScratchData&lt; dim &gt;::components</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00814">NavierStokesScratchData&lt; dim &gt;::grad_phi_p</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00812">NavierStokesScratchData&lt; dim &gt;::grad_phi_u</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00784">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00721">NavierStokesScratchData&lt; dim &gt;::kinematic_viscosity_scale</a>, <a class="el" href="copy__data_8h_source.html#l00256">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00772">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00773">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00801">NavierStokesScratchData&lt; dim &gt;::pressure_gradients</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00734">NavierStokesScratchData&lt; dim &gt;::pressure_scaling_factor</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00479">simulation_control</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00793">NavierStokesScratchData&lt; dim &gt;::velocity_gradients</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00790">NavierStokesScratchData&lt; dim &gt;::cell_size</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00804">NavierStokesScratchData&lt; dim &gt;::components</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00830">NavierStokesScratchData&lt; dim &gt;::grad_phi_p</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00828">NavierStokesScratchData&lt; dim &gt;::grad_phi_u</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00800">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00737">NavierStokesScratchData&lt; dim &gt;::kinematic_viscosity_scale</a>, <a class="el" href="copy__data_8h_source.html#l00259">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00788">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00789">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00817">NavierStokesScratchData&lt; dim &gt;::pressure_gradients</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00750">NavierStokesScratchData&lt; dim &gt;::pressure_scaling_factor</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00482">simulation_control</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00809">NavierStokesScratchData&lt; dim &gt;::velocity_gradients</a>.</p>
 
 </div>
 </div>
@@ -265,7 +265,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00479">479</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00482">482</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
 
 </div>
 </div>

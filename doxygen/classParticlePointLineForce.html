@@ -119,7 +119,8 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim, typename PropertiesIndex&gt;<br />
-class ParticlePointLineForce&lt; dim, PropertiesIndex &gt;</div><p>Calculate the non-linear particle-point and particle-line contact force using the information obtained from the fine search and physical properties of particles and walls. Since the inputs and the calculation method of particle-point and particle-line contact forces are similar, we only used one function for both tasks. </p>
+class ParticlePointLineForce&lt; dim, PropertiesIndex &gt;</div><p>Calculate the non-linear particle-point and particle-line contact force using the information obtained from the fine search and physical properties of particles and walls. </p>
+<p>Since the inputs and the calculation method of particle-point and particle-line contact forces are similar, we only used one function for both tasks.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions. </td></tr>
@@ -128,7 +129,7 @@ class ParticlePointLineForce&lt; dim, PropertiesIndex &gt;</div><p>Calculate the
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__point__line__contact__force_8h_source.html#l00030">30</a> of file <a class="el" href="particle__point__line__contact__force_8h_source.html">particle_point_line_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__point__line__contact__force_8h_source.html#l00032">32</a> of file <a class="el" href="particle__point__line__contact__force_8h_source.html">particle_point_line_contact_force.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a484c2db8b8bff05a445816395621fbcf" name="a484c2db8b8bff05a445816395621fbcf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a484c2db8b8bff05a445816395621fbcf">&#9670;&#160;</a></span>ParticlePointLineForce()</h2>
@@ -202,7 +203,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Add the displacement that separates a particle from the boundary point or line it overlaps to the displacement of the particle. The displacement is along the normal from the closest point of the boundary to the particle center. As in the particle-wall shift model, its norm is the normal overlap multiplied by the packed particle-wall overlap factor, plus the particle diameter multiplied by the packed clearance ratio. </p>
+<p>Add the displacement that separates a particle from the boundary point or line it overlaps to the displacement of the particle. </p>
+<p>The displacement is along the normal from the closest point of the boundary to the particle center. As in the particle-wall shift model, its norm is the normal overlap multiplied by the packed particle-wall overlap factor, plus the particle diameter multiplied by the packed clearance ratio.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">particle</td><td>Iterator of the particle in contact. </td></tr>
@@ -216,7 +218,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="particle__point__line__contact__force_8cc_source.html#l00323">323</a> of file <a class="el" href="particle__point__line__contact__force_8cc_source.html">particle_point_line_contact_force.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__point__line__contact__force_8h_source.html#l00174">n_contacts</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00528">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::packed_clearance_ratio</a>, and <a class="el" href="parameters__lagrangian_8h_source.html#l00522">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::packed_particle_wall_overlap_factor</a>.</p>
+<p class="reference">References <a class="el" href="particle__point__line__contact__force_8h_source.html#l00179">n_contacts</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00528">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::packed_clearance_ratio</a>, and <a class="el" href="parameters__lagrangian_8h_source.html#l00522">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::packed_particle_wall_overlap_factor</a>.</p>
 
 </div>
 </div>
@@ -250,7 +252,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">particle_line_pairs_in_contact</td><td>Required information for calculation of the particle-line contact force </td></tr>
-    <tr><td class="paramname">physical_properties</td><td><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> physical_properties declared in the .prm file </td></tr>
+    <tr><td class="paramname">physical_properties</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> physical_properties declared in the .prm file </td></tr>
     <tr><td class="paramname">force</td><td>Force acting on particles </td></tr>
   </table>
   </dd>
@@ -288,7 +290,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Calculate the displacements that separate the particles from the boundary lines they overlap. This "contact force" model is used by the packed insertion method. </p>
+<p>Calculate the displacements that separate the particles from the boundary lines they overlap. </p>
+<p>This "contact force" model is used by the packed insertion method.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">particle_line_pairs_in_contact</td><td>Required information for calculation of the particle-line contacts. </td></tr>
@@ -334,7 +337,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">particle_point_pairs_in_contact</td><td>Required information for calculation of the particle-point contact force </td></tr>
-    <tr><td class="paramname">physical_properties</td><td><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> physical_properties declared in the .prm file </td></tr>
+    <tr><td class="paramname">physical_properties</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> physical_properties declared in the .prm file </td></tr>
     <tr><td class="paramname">force</td><td>Force acting on particles </td></tr>
   </table>
   </dd>
@@ -372,7 +375,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Calculate the displacements that separate the particles from the boundary points they overlap. This "contact force" model is used by the packed insertion method. </p>
+<p>Calculate the displacements that separate the particles from the boundary points they overlap. </p>
+<p>This "contact force" model is used by the packed insertion method.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">particle_point_pairs_in_contact</td><td>Required information for calculation of the particle-point contacts. </td></tr>
@@ -464,9 +468,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Return the number of particle-point and particle-line contacts that occurred in the present pseudo-time step when using the packed insertion method. </p>
 
-<p class="definition">Definition at line <a class="el" href="particle__point__line__contact__force_8h_source.html#l00117">117</a> of file <a class="el" href="particle__point__line__contact__force_8h_source.html">particle_point_line_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__point__line__contact__force_8h_source.html#l00121">121</a> of file <a class="el" href="particle__point__line__contact__force_8h_source.html">particle_point_line_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__point__line__contact__force_8h_source.html#l00174">n_contacts</a>.</p>
+<p class="reference">References <a class="el" href="particle__point__line__contact__force_8h_source.html#l00179">n_contacts</a>.</p>
 
 </div>
 </div>
@@ -497,9 +501,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Reset the counter of number of contacts for the next pseudo-time step. </p>
 
-<p class="definition">Definition at line <a class="el" href="particle__point__line__contact__force_8h_source.html#l00126">126</a> of file <a class="el" href="particle__point__line__contact__force_8h_source.html">particle_point_line_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__point__line__contact__force_8h_source.html#l00130">130</a> of file <a class="el" href="particle__point__line__contact__force_8h_source.html">particle_point_line_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__point__line__contact__force_8h_source.html#l00174">n_contacts</a>.</p>
+<p class="reference">References <a class="el" href="particle__point__line__contact__force_8h_source.html#l00179">n_contacts</a>.</p>
 
 </div>
 </div>
@@ -528,7 +532,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Number of particle-point and particle-line contacts in the present pseudo-time step when using the packed insertion method. </p>
 
-<p class="definition">Definition at line <a class="el" href="particle__point__line__contact__force_8h_source.html#l00174">174</a> of file <a class="el" href="particle__point__line__contact__force_8h_source.html">particle_point_line_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__point__line__contact__force_8h_source.html#l00179">179</a> of file <a class="el" href="particle__point__line__contact__force_8h_source.html">particle_point_line_contact_force.h</a>.</p>
 
 </div>
 </div>

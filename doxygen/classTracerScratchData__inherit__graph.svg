@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Class that stores the information required by the assembly procedure for a Tracer advection&#45;diffusion...">
+<g id="a_Node000001"><a xlink:title="Stores the information required by the assembly procedure for a tracer advection&#45;diffusion equation.">
 <polygon fill="#999999" stroke="#666666" points="124.38,-33.5 11.62,-33.5 11.62,0 124.38,0 124.38,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="19.62" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">TracerScratchData&lt;</text>
 <text xml:space="preserve" text-anchor="middle" x="68" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00"> dim &gt;</text>

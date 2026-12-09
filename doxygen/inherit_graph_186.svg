@@ -11,7 +11,7 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="classParticleFieldQCM.html" target="_top" xlink:title="ParticleFieldQCM calculator. This class stores the required information for the calculation of a fiel...">
+<g id="a_Node000000"><a xlink:href="classParticleFieldQCM.html" target="_top" xlink:title="Store the required information for the calculation of a field or a particle&#45;fluid interaction onto a ...">
 <polygon fill="white" stroke="#666666" points="137.5,-46.25 0,-46.25 0,0 137.5,0 137.5,-46.25"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">ParticleFieldQCM&lt; dim,</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00"> n_components, property</text>

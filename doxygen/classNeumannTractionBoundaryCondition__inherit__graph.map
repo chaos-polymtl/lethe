@@ -1,5 +1,5 @@
 <map id="NeumannTractionBoundaryCondition&lt; dim &gt;" name="NeumannTractionBoundaryCondition&lt; dim &gt;">
-<area shape="rect" id="Node000001" title="Class that assembles a Neumann traction boundary condition. According to the following weak form: &#160;&#160;a..." alt="" coords="5,98,265,143"/>
+<area shape="rect" id="Node000001" title="Assemble a Neumann traction boundary condition according to the following weak form: &#160;&#160;at the boundar..." alt="" coords="5,98,265,143"/>
 <area shape="rect" id="Node000002" href="$classPhysicsAssemblerBase.html" title=" " alt="" coords="31,5,239,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,64,137,99,133,97,133,68"/>
 </map>

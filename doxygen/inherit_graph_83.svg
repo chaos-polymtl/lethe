@@ -11,7 +11,7 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="structLetheGridTools_1_1hash__cell.html" target="_top" xlink:title="A functor that provides a unique and uniformly distributed hash for a a cell. Used to store cells in ...">
+<g id="a_Node000000"><a xlink:href="structLetheGridTools_1_1hash__cell.html" target="_top" xlink:title="Provide a unique and uniformly distributed hash for a a cell.">
 <polygon fill="white" stroke="#666666" points="117.25,-33.5 0,-33.5 0,0 117.25,0 117.25,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">LetheGridTools::hash</text>
 <text xml:space="preserve" text-anchor="middle" x="58.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">_cell&lt; dim &gt;</text>

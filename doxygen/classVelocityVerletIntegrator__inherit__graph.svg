@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Implementation of a classical velocity verlet scheme for the integration of the particle motion....">
+<g id="a_Node000001"><a xlink:title="Implementation of a classical velocity verlet scheme for the integration of the particle motion.">
 <polygon fill="#999999" stroke="#666666" points="144.62,-33.5 4.88,-33.5 4.88,0 144.62,0 144.62,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="12.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">VelocityVerletIntegrator</text>
 <text xml:space="preserve" text-anchor="middle" x="74.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim, PropertiesIndex &gt;</text>

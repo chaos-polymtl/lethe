@@ -205,7 +205,8 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Apply the heat transfer to a local particle. This function is used for local-ghost particle pairs or particle-wall pairs in contact. The heat transfer is only applied to the local particle, thus particle one should be the local particle here. </p>
+<p>Apply the heat transfer to a local particle. </p>
+<p>This function is used for local-ghost particle pairs or particle-wall pairs in contact. The heat transfer is only applied to the local particle, thus particle one should be the local particle here.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">temperature_one</td><td>Temperature of particle one. </td></tr>
@@ -630,10 +631,11 @@ template&lt;<a class="el" href="contact__type_8h.html#a280ac7ff91d81eba6f834d2de
       </table>
 </div><div class="memdoc">
 
-<p>Set the time of the temperature functions of the walls of the grid with a temperature boundary condition. It does nothing if no wall has a temperature boundary condition. </p>
+<p>Set the time of the temperature functions of the walls of the grid with a temperature boundary condition. </p>
+<p>It does nothing if no wall has a temperature boundary condition.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">boundary_conditions</td><td><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> boundary conditions, which hold the temperature functions of the walls. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">boundary_conditions</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> boundary conditions, which hold the temperature functions of the walls. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">time</td><td>Time at which the temperature of the walls is evaluated. </td></tr>
   </table>
   </dd>

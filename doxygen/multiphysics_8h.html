@@ -224,7 +224,7 @@ Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="ae14bb720bc9a37edc36fb8d90df712c2a8e850192410dab47698910ff083c9728" name="ae14bb720bc9a37edc36fb8d90df712c2a8e850192410dab47698910ff083c9728"></a>continuum_solid_dynamics&#160;</td><td class="fielddoc"><p>Euler-Euler solid phase (solid velocity, solid volume fraction). </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ae14bb720bc9a37edc36fb8d90df712c2abc5383c45cee0b8fe446f4248a18874f" name="ae14bb720bc9a37edc36fb8d90df712c2abc5383c45cee0b8fe446f4248a18874f"></a>particle_temperature&#160;</td><td class="fielddoc"><p>Projected particle temperature from <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> (not an auxiliary physics). Like the void fraction, it is computed by the particle projector of the VANS solvers and registered by them in the multiphysics interface. Only available with the VANS formulation in thermal CFD-DEM simulations (solver type = dem_mp). </p>
+<tr><td class="fieldname"><a id="ae14bb720bc9a37edc36fb8d90df712c2abc5383c45cee0b8fe446f4248a18874f" name="ae14bb720bc9a37edc36fb8d90df712c2abc5383c45cee0b8fe446f4248a18874f"></a>particle_temperature&#160;</td><td class="fielddoc"><p>Projected particle temperature from <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> (not an auxiliary physics). Like the void fraction, it is computed by the particle projector of the VANS solvers and registered by them in the multiphysics interface. Only available with the VANS formulation in thermal CFD-DEM simulations (solver type = dem_mp). </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ae14bb720bc9a37edc36fb8d90df712c2a2e78b488fad96c81e519df6382b7784c" name="ae14bb720bc9a37edc36fb8d90df712c2a2e78b488fad96c81e519df6382b7784c"></a>qmom&#160;</td><td class="fielddoc"><p>Quadrature method of moments (scalars and moments of the particle size distribution) </p>
 </td></tr>
@@ -387,7 +387,8 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets for every available <a class="el" href="#a2cbb04ef215561a69b48772159577fdd" title="Solution fields of the different physics that are used as an indicator for multiple purposes (e....">Variable</a> the string corresponding to the variable. Words are separated by underscores to form 1-word strings used for example in column names in output .dat files. </p>
+<p>Gets for every available <a class="el" href="#a2cbb04ef215561a69b48772159577fdd" title="Solution fields of the different physics that are used as an indicator for multiple purposes (e....">Variable</a> the string corresponding to the variable. </p>
+<p>Words are separated by underscores to form 1-word strings used for example in column names in output .dat files.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">variable</td><td><a class="el" href="#a2cbb04ef215561a69b48772159577fdd" title="Solution fields of the different physics that are used as an indicator for multiple purposes (e....">Variable</a> of interest.</td></tr>
@@ -408,7 +409,7 @@ Functions</h2></td></tr>
 </ul>
 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="multiphysics_8h_source.html#l00197">197</a> of file <a class="el" href="multiphysics_8h_source.html">multiphysics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="multiphysics_8h_source.html#l00198">198</a> of file <a class="el" href="multiphysics_8h_source.html">multiphysics.h</a>.</p>
 
 <p class="reference">References <a class="el" href="multiphysics_8h_source.html#l00150">get_variable_string()</a>.</p>
 

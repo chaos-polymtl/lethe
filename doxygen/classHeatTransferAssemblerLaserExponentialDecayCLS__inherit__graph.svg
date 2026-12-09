@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Class that assembles the laser heating as a volumetric source for the heat transfer solver when CLS i...">
+<g id="a_Node000001"><a xlink:title="Assemble the laser heating as a volumetric source for the heat transfer solver when CLS is enabled.">
 <polygon fill="#999999" stroke="#666666" points="163.75,-33.5 0,-33.5 0,0 163.75,0 163.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">HeatTransferAssemblerLaser</text>
 <text xml:space="preserve" text-anchor="middle" x="81.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">ExponentialDecayCLS&lt; dim &gt;</text>

@@ -185,7 +185,8 @@ Protected Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class Shape&lt; dim &gt;</div><p>A base class used to represent geometrical entities. Its main uses are to return signed distance and its gradient. It inherits AutoDerivativeFunction so that it can evaluate gradients even when they are not implemented analytically. </p>
+class Shape&lt; dim &gt;</div><p>A base class used to represent geometrical entities. </p>
+<p>Its main uses are to return signed distance and its gradient. It inherits AutoDerivativeFunction so that it can evaluate gradients even when they are not implemented analytically.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the dimension of the space in which the flow is solved </td></tr>
@@ -193,7 +194,7 @@ class Shape&lt; dim &gt;</div><p>A base class used to represent geometrical enti
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00052">52</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00053">53</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
 <a id="a394819ce751267dc955abe4ad18ebdeb" name="a394819ce751267dc955abe4ad18ebdeb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a394819ce751267dc955abe4ad18ebdeb">&#9670;&#160;</a></span>ShapeType</h2>
@@ -217,7 +218,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>enum class that associate an integer index tp each type of shape. The enumerator names are the values of the "type" parameter of the particles. </p>
+<p>enum class that associates an integer index to each type of shape. </p>
+<p>The enumerator names are the values of the "type" parameter of the particles. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a394819ce751267dc955abe4ad18ebdeba34248a9bfcbd589d9b5fccb6a0ac6963" name="a394819ce751267dc955abe4ad18ebdeba34248a9bfcbd589d9b5fccb6a0ac6963"></a>sphere&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a394819ce751267dc955abe4ad18ebdeba5e823699ab574e039128ab15f59e472a" name="a394819ce751267dc955abe4ad18ebdeba5e823699ab574e039128ab15f59e472a"></a>hyper_rectangle&#160;</td><td class="fielddoc"></td></tr>
@@ -236,7 +238,7 @@ template&lt;int dim&gt; </div>
 <tr><td class="fieldname"><a id="a394819ce751267dc955abe4ad18ebdebabb302c9b5204d593ba3657055842a5fb" name="a394819ce751267dc955abe4ad18ebdebabb302c9b5204d593ba3657055842a5fb"></a>plane&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00060">60</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00062">62</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -285,9 +287,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00086">86</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00088">88</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01373">effective_radius</a>, <a class="el" href="shape_8h_source.html#l01404">layer_thickening</a>, <a class="el" href="shape_8h_source.html#l01391">orientation</a>, <a class="el" href="shape_8h_source.html#l01398">part_of_a_composite</a>, and <a class="el" href="shape_8h_source.html#l01388">position</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01369">effective_radius</a>, <a class="el" href="shape_8h_source.html#l01400">layer_thickening</a>, <a class="el" href="shape_8h_source.html#l01387">orientation</a>, <a class="el" href="shape_8h_source.html#l01394">part_of_a_composite</a>, and <a class="el" href="shape_8h_source.html#l01384">position</a>.</p>
 
 </div>
 </div>
@@ -309,8 +311,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Most value functions assume that the particle's position is at the origin and that the shape is aligned with one of the main axes. This function returns a point that is rotated and translated, in accordance with the current shape position and orientation, so that subsequent calculations for the value function are made more easily; it abstracts a step that is required in the value function for most shapes. </p>
-<p>Returns the centered and aligned point used on the level set evaluation.</p>
+<p>Returns the centered and aligned point used on the level set evaluation. </p>
+<p>Most value functions assume that the particle's position is at the origin and that the shape is aligned with one of the main axes. This function returns a point that is rotated and translated, in accordance with the current shape position and orientation, so that subsequent calculations for the value function are made more easily; it abstracts a step that is required in the value function for most shapes.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">evaluation_point</td><td>The point that will be recentered and realigned </td></tr>
@@ -321,7 +323,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l00044">44</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01373">effective_radius</a>, <a class="el" href="shape_8h_source.html#l01391">orientation</a>, and <a class="el" href="shape_8h_source.html#l01388">position</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01369">effective_radius</a>, <a class="el" href="shape_8h_source.html#l01387">orientation</a>, and <a class="el" href="shape_8h_source.html#l01384">position</a>.</p>
 
 </div>
 </div>
@@ -350,8 +352,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Check if the bounding box of this shape and another one are overlapping. This function uses the Separating Axis Theorem (SAT) to perform the bounding box check. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Check if the bounding box of this shape and another one are overlapping. </p>
+<p>This function uses the Separating Axis Theorem (SAT) to perform the bounding box check. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">shape</td><td>The shape with which the distance is evaluated </td></tr>
   </table>
@@ -359,9 +361,9 @@ template&lt;int dim&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>This function returns false if the shapes are not overlapping. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00781">781</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00785">785</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01383">bounding_box_center</a>, <a class="el" href="shape_8h_source.html#l01381">bounding_box_half_length</a>, <a class="el" href="shape_8h_source.html#l01404">layer_thickening</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00096">point_nd_to_2d()</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>, <a class="el" href="shape_8h_source.html#l01388">position</a>, <a class="el" href="shape_8h_source.html#l01402">rotation_matrix</a>, <a class="el" href="shape_8h_source.html#l00086">Shape()</a>, and <a class="el" href="#ad5f4333acae9352a237b917a6eb49ae9">value()</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01379">bounding_box_center</a>, <a class="el" href="shape_8h_source.html#l01377">bounding_box_half_length</a>, <a class="el" href="shape_8h_source.html#l01400">layer_thickening</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00096">point_nd_to_2d()</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>, <a class="el" href="shape_8h_source.html#l01384">position</a>, <a class="el" href="shape_8h_source.html#l01398">rotation_matrix</a>, <a class="el" href="shape_8h_source.html#l00088">Shape()</a>, and <a class="el" href="#ad5f4333acae9352a237b917a6eb49ae9">value()</a>.</p>
 
 </div>
 </div>
@@ -396,7 +398,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l00031">31</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01397">closest_point_cache</a>, <a class="el" href="shape_8h_source.html#l01396">gradient_cache</a>, and <a class="el" href="shape_8h_source.html#l01395">value_cache</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01393">closest_point_cache</a>, <a class="el" href="shape_8h_source.html#l01392">gradient_cache</a>, and <a class="el" href="shape_8h_source.html#l01391">value_cache</a>.</p>
 
 </div>
 </div>
@@ -433,7 +435,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l00244">244</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01373">effective_radius</a>, and <a class="el" href="#ad5f4333acae9352a237b917a6eb49ae9">value()</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01369">effective_radius</a>, and <a class="el" href="#ad5f4333acae9352a237b917a6eb49ae9">value()</a>.</p>
 
 </div>
 </div>
@@ -485,7 +487,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l00224">224</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01373">effective_radius</a>, <a class="el" href="shape_8cc_source.html#l00272">gradient_with_cell_guess()</a>, and <a class="el" href="shape_8cc_source.html#l00262">value_with_cell_guess()</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01369">effective_radius</a>, <a class="el" href="shape_8cc_source.html#l00272">gradient_with_cell_guess()</a>, and <a class="el" href="shape_8cc_source.html#l00262">value_with_cell_guess()</a>.</p>
 
 </div>
 </div>
@@ -577,9 +579,9 @@ template&lt;int dim&gt; </div>
 
 <p>Reimplemented in <a class="el" href="classSphere.html#a9a3f8d78bafc7150cde751188512d649">Sphere&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00485">485</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00488">488</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01383">bounding_box_center</a>, <a class="el" href="shape_8h_source.html#l00781">bounding_box_contact()</a>, <a class="el" href="shape_8h_source.html#l01381">bounding_box_half_length</a>, <a class="el" href="shape_8cc_source.html#l00224">closest_surface_point()</a>, <a class="el" href="shape_8h_source.html#l01373">effective_radius</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>, <a class="el" href="shape_8h_source.html#l01388">position</a>, <a class="el" href="shape_8h_source.html#l01402">rotation_matrix</a>, <a class="el" href="shape_8h_source.html#l00086">Shape()</a>, <a class="el" href="shape_8h_source.html#l00132">smooth_max()</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00052">tensor_nd_to_2d()</a>, and <a class="el" href="#ad5f4333acae9352a237b917a6eb49ae9">value()</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01379">bounding_box_center</a>, <a class="el" href="shape_8h_source.html#l00785">bounding_box_contact()</a>, <a class="el" href="shape_8h_source.html#l01377">bounding_box_half_length</a>, <a class="el" href="shape_8cc_source.html#l00224">closest_surface_point()</a>, <a class="el" href="shape_8h_source.html#l01369">effective_radius</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>, <a class="el" href="shape_8h_source.html#l01384">position</a>, <a class="el" href="shape_8h_source.html#l01398">rotation_matrix</a>, <a class="el" href="shape_8h_source.html#l00088">Shape()</a>, <a class="el" href="shape_8h_source.html#l00135">smooth_max()</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00052">tensor_nd_to_2d()</a>, and <a class="el" href="#ad5f4333acae9352a237b917a6eb49ae9">value()</a>.</p>
 
 </div>
 </div>
@@ -643,9 +645,9 @@ template&lt;int dim&gt; </div>
 
 <p>Reimplemented in <a class="el" href="classSphere.html#add85859c27507d5d53542a1f854e123c">Sphere&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00162">162</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00165">165</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01383">bounding_box_center</a>, <a class="el" href="shape_8h_source.html#l00781">bounding_box_contact()</a>, <a class="el" href="shape_8h_source.html#l01381">bounding_box_half_length</a>, <a class="el" href="shape_8cc_source.html#l00224">closest_surface_point()</a>, <a class="el" href="shape_8h_source.html#l01373">effective_radius</a>, <a class="el" href="shape_8cc_source.html#l00272">gradient_with_cell_guess()</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>, <a class="el" href="shape_8h_source.html#l01388">position</a>, <a class="el" href="shape_8h_source.html#l01402">rotation_matrix</a>, <a class="el" href="shape_8h_source.html#l00086">Shape()</a>, <a class="el" href="shape_8h_source.html#l00132">smooth_max()</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00052">tensor_nd_to_2d()</a>, and <a class="el" href="shape_8cc_source.html#l00262">value_with_cell_guess()</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01379">bounding_box_center</a>, <a class="el" href="shape_8h_source.html#l00785">bounding_box_contact()</a>, <a class="el" href="shape_8h_source.html#l01377">bounding_box_half_length</a>, <a class="el" href="shape_8cc_source.html#l00224">closest_surface_point()</a>, <a class="el" href="shape_8h_source.html#l01369">effective_radius</a>, <a class="el" href="shape_8cc_source.html#l00272">gradient_with_cell_guess()</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>, <a class="el" href="shape_8h_source.html#l01384">position</a>, <a class="el" href="shape_8h_source.html#l01398">rotation_matrix</a>, <a class="el" href="shape_8h_source.html#l00088">Shape()</a>, <a class="el" href="shape_8h_source.html#l00135">smooth_max()</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00052">tensor_nd_to_2d()</a>, and <a class="el" href="shape_8cc_source.html#l00262">value_with_cell_guess()</a>.</p>
 
 </div>
 </div>
@@ -676,9 +678,9 @@ template&lt;int dim&gt; </div>
 
 <p>Returns the bounding box position. </p>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01267">1267</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01265">1265</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01383">bounding_box_center</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01379">bounding_box_center</a>.</p>
 
 </div>
 </div>
@@ -709,9 +711,9 @@ template&lt;int dim&gt; </div>
 
 <p>Returns the bounding box half length. </p>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01257">1257</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01255">1255</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01381">bounding_box_half_length</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01377">bounding_box_half_length</a>.</p>
 
 </div>
 </div>
@@ -742,9 +744,9 @@ template&lt;int dim&gt; </div>
 
 <p>Returns the orientation of the shape. </p>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01237">1237</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01235">1235</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01391">orientation</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01387">orientation</a>.</p>
 
 </div>
 </div>
@@ -775,9 +777,9 @@ template&lt;int dim&gt; </div>
 
 <p>Returns the position of the shape. </p>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01227">1227</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01225">1225</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01388">position</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01384">position</a>.</p>
 
 </div>
 </div>
@@ -808,9 +810,9 @@ template&lt;int dim&gt; </div>
 
 <p>Returns the orientation of the shape. </p>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01247">1247</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01245">1245</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01402">rotation_matrix</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01398">rotation_matrix</a>.</p>
 
 </div>
 </div>
@@ -926,9 +928,9 @@ template&lt;int dim&gt; </div>
 
 <p>Reimplemented in <a class="el" href="classSphere.html#ac2ded1d768510df6814ddc537b2ee249">Sphere&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01117">1117</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01118">1118</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01373">effective_radius</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01369">effective_radius</a>.</p>
 
 </div>
 </div>
@@ -961,7 +963,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Return the curvature of the level at a given point using the cell guess functions. </p>
+<p>Return the curvature of the level set at a given point using the cell guess functions. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cell</td><td>The cell that is likely to contain the evaluation point </td></tr>
@@ -974,7 +976,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01145">1145</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01373">effective_radius</a>, and <a class="el" href="shape_8cc_source.html#l00272">gradient_with_cell_guess()</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01369">effective_radius</a>, and <a class="el" href="shape_8cc_source.html#l00272">gradient_with_cell_guess()</a>.</p>
 
 </div>
 </div>
@@ -995,7 +997,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>This function returns a point in a string of text. This is used in the cache of the shape. </p>
+<p>Returns a point in a string of text. </p>
+<p>This is used in the cache of the shape.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">evaluation_point</td><td>is the point that is transformed to its text form. </td></tr>
@@ -1036,7 +1039,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="shape_8cc_source.html#l00122">122</a> of file <a class="el" href="shape_8cc_source.html">shape.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01373">effective_radius</a>, <a class="el" href="shape_8h_source.html#l01391">orientation</a>, and <a class="el" href="shape_8h_source.html#l01388">position</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01369">effective_radius</a>, <a class="el" href="shape_8h_source.html#l01387">orientation</a>, and <a class="el" href="shape_8h_source.html#l01384">position</a>.</p>
 
 </div>
 </div>
@@ -1065,7 +1068,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Function that return the XYZ rotation angles from a rotation matrix. </p>
+<p>Function that returns the XYZ rotation angles from a rotation matrix. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">rotation_matrix_representation</td><td>The rotation matrix. </td></tr>
@@ -1073,7 +1076,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01361">1361</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01357">1357</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1112,9 +1115,9 @@ template&lt;int dim&gt; </div>
 
 <p>Reimplemented in <a class="el" href="classCompositeShape.html#aa01c6ca901fc3e2762b0baf686b9d33b">CompositeShape&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01349">1349</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01346">1346</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01404">layer_thickening</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01400">layer_thickening</a>.</p>
 
 </div>
 </div>
@@ -1151,9 +1154,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01193">1193</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01191">1191</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8cc_source.html#l00031">clear_cache()</a>, <a class="el" href="shape_8h_source.html#l01391">orientation</a>, and <a class="el" href="shape_8h_source.html#l01402">rotation_matrix</a>.</p>
+<p class="reference">References <a class="el" href="shape_8cc_source.html#l00031">clear_cache()</a>, <a class="el" href="shape_8h_source.html#l01387">orientation</a>, and <a class="el" href="shape_8h_source.html#l01398">rotation_matrix</a>.</p>
 
 </div>
 </div>
@@ -1182,17 +1185,17 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Defines if this shape is part of a composite. If true, cache management is deactivated and delegated to the upper level shape, to avoid cache duplication. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Defines if this shape is part of a composite. </p>
+<p>If true, cache management is deactivated and delegated to the upper level shape, to avoid cache duplication. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">is_part_of_a_composite</td><td>is true if this shape is a constituent of a composite shape </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01334">1334</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01332">1332</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8h_source.html#l01398">part_of_a_composite</a>.</p>
+<p class="reference">References <a class="el" href="shape_8h_source.html#l01394">part_of_a_composite</a>.</p>
 
 </div>
 </div>
@@ -1231,9 +1234,9 @@ template&lt;int dim&gt; </div>
 
 <p>Reimplemented in <a class="el" href="classOpenCascadeShape.html#a552e8985bec2f9ad893235502c350b62">OpenCascadeShape&lt; dim &gt;</a>, and <a class="el" href="classSphere.html#a7a62ccd8adb5caf255b60f066e4a4059">Sphere&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01180">1180</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01179">1179</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
-<p class="reference">References <a class="el" href="shape_8cc_source.html#l00031">clear_cache()</a>, and <a class="el" href="shape_8h_source.html#l01388">position</a>.</p>
+<p class="reference">References <a class="el" href="shape_8cc_source.html#l00031">clear_cache()</a>, and <a class="el" href="shape_8h_source.html#l01384">position</a>.</p>
 
 </div>
 </div>
@@ -1281,7 +1284,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00132">132</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l00135">135</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1310,7 +1313,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Return a pointer to a copy of the <a class="el" href="classShape.html" title="A base class used to represent geometrical entities. Its main uses are to return signed distance and ...">Shape</a>. </p>
+<p>Return a pointer to a copy of the <a class="el" href="classShape.html" title="A base class used to represent geometrical entities.">Shape</a>. </p>
 
 <p>Implemented in <a class="el" href="classCompositeShape.html#a481712b330c3aed755919edf261f2734">CompositeShape&lt; dim &gt;</a>, <a class="el" href="classCone.html#ad52c50f6181c3b00148d30521fbf811a">Cone&lt; dim &gt;</a>, <a class="el" href="classCutHollowSphere.html#a9e87cfc4471ef31ecb82f180c6e50fea">CutHollowSphere&lt; dim &gt;</a>, <a class="el" href="classCylinder.html#a5cc0794b9cbdd83c9bd059e3cf303c0f">Cylinder&lt; dim &gt;</a>, <a class="el" href="classCylindricalHelix.html#a371b5f5039772e5a2819c663d2512d2d">CylindricalHelix&lt; dim &gt;</a>, <a class="el" href="classCylindricalTube.html#a6c2e8559c5d98df6f7da97455b0ef30e">CylindricalTube&lt; dim &gt;</a>, <a class="el" href="classDeathStar.html#a652aa39af9629478267788958864d65a">DeathStar&lt; dim &gt;</a>, <a class="el" href="classEllipsoid.html#a733d5f2fcac8e54d4a68f9a81a01b233">Ellipsoid&lt; dim &gt;</a>, <a class="el" href="classHyperRectangle.html#ab282bf8609bda6bb287cea73c85d863c">HyperRectangle&lt; dim &gt;</a>, <a class="el" href="classOpenCascadeShape.html#a39a35b98c8599260163bcf12330f80a4">OpenCascadeShape&lt; dim &gt;</a>, <a class="el" href="classPlane.html#a1dc05173a5398bd312697c11fffdf6ce">Plane&lt; dim &gt;</a>, <a class="el" href="classRBFShape.html#a721338733c1b0dee4d9b3d65b4e77aaf">RBFShape&lt; dim &gt;</a>, <a class="el" href="classSphere.html#ac52fb4960a306f15b2ebad63f6051b5a">Sphere&lt; dim &gt;</a>, <a class="el" href="classSuperquadric.html#aab17aefb0f4a526ac51e1f3d771a7103">Superquadric&lt; dim &gt;</a>, and <a class="el" href="classTorus.html#ae14b58bef17316f45b5ebc36c2f81193">Torus&lt; dim &gt;</a>.</p>
 
@@ -1345,7 +1348,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Return the evaluation of the signed distance function of this solid at the given point evaluation point Most level set functions implemented come from Inigo Quilez: iquilezles.org/articles/distfunctions. </p>
+<p>Return the evaluation of the signed distance function of this solid at the given point evaluation point. </p>
+<p>Most level set functions implemented come from Inigo Quilez: iquilezles.org/articles/distfunctions</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">evaluation_point</td><td>The point at which the function will be evaluated </td></tr>
@@ -1425,7 +1429,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01378">1378</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01374">1374</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1443,7 +1447,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01383">1383</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01379">1379</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1461,7 +1465,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01381">1381</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01377">1377</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1487,7 +1491,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01397">1397</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01393">1393</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1505,7 +1509,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01373">1373</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01369">1369</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1531,7 +1535,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01396">1396</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01392">1392</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1557,7 +1561,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01404">1404</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01400">1400</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1583,7 +1587,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01391">1391</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01387">1387</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1609,7 +1613,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01398">1398</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01394">1394</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1635,7 +1639,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01388">1388</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01384">1384</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1661,7 +1665,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01402">1402</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01398">1398</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>
@@ -1703,7 +1707,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01395">1395</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_8h_source.html#l01391">1391</a> of file <a class="el" href="shape_8h_source.html">shape.h</a>.</p>
 
 </div>
 </div>

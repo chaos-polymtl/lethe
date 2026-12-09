@@ -4,7 +4,7 @@
 <area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="153,302,246,275,243,279,156,307"/>
 <area shape="rect" id="Node000002" href="$classPeriodicHillsPushForward.html" title="The push_forward &amp; the pull_back classes create the vector_value functions gradient function and beca..." alt="" coords="228,301,413,346"/>
 <area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="194,321,229,322,225,325,197,325"/>
-<area shape="rect" id="Node000003" href="$classShape.html" title="A base class used to represent geometrical entities. Its main uses are to return signed distance and ..." alt="" coords="262,369,378,397"/>
+<area shape="rect" id="Node000003" href="$classShape.html" title="A base class used to represent geometrical entities." alt="" coords="262,369,378,397"/>
 <area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="162,339,267,367,263,370,163,344"/>
 <area shape="rect" id="Node000004" href="$classCompositeShape.html" title="This class was designed so that specific composite shapes could be defined through the parameter file..." alt="" coords="470,5,657,33"/>
 <area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="391,370,411,356,426,337,435,318,444,279,442,241,434,202,426,163,424,124,433,84,444,64,459,44,478,32,474,36,463,48,448,67,438,86,430,124,432,162,439,201,447,240,449,280,440,319,430,340,415,360,395,374"/>
@@ -32,7 +32,7 @@
 <area shape="poly" id="edge15_Node000003_Node000015" title=" " alt="" coords="336,409,358,445,386,486,421,528,462,562,495,579,490,579,460,567,417,531,382,490,353,448,335,414"/>
 <area shape="rect" id="Node000016" href="$classSphere.html" title=" " alt="" coords="503,629,624,657"/>
 <area shape="poly" id="edge16_Node000003_Node000016" title=" " alt="" coords="331,409,350,456,378,511,415,567,437,592,463,614,482,626,505,636,500,635,480,630,459,619,434,596,411,570,373,514,346,458,330,414"/>
-<area shape="rect" id="Node000017" href="$classSuperquadric.html" title="This class defines superquadric shapes. Their signed distance function is: &#160;." alt="" coords="483,681,644,709"/>
+<area shape="rect" id="Node000017" href="$classSuperquadric.html" title="This class defines superquadric shapes." alt="" coords="483,681,644,709"/>
 <area shape="poly" id="edge17_Node000003_Node000017" title=" " alt="" coords="328,410,345,467,370,536,409,607,434,639,463,666,485,682,480,681,459,671,430,642,405,609,366,538,340,468,327,415"/>
 <area shape="rect" id="Node000018" href="$classTorus.html" title=" " alt="" coords="508,733,619,761"/>
 <area shape="poly" id="edge18_Node000003_Node000018" title=" " alt="" coords="326,410,339,476,363,559,381,603,403,645,430,684,463,718,484,732,511,743,505,742,482,737,459,723,426,688,398,648,376,605,358,561,334,477,324,415"/>

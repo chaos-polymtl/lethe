@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="This class manages the boundary conditions for Time Harmonic Maxwell solver. It introduces the bounda...">
+<g id="a_Node000001"><a xlink:title="Manage the boundary conditions for the time&#45;harmonic Maxwell solver.">
 <polygon fill="#999999" stroke="#666666" points="184.38,-46.25 2.62,-46.25 2.62,0 184.38,0 184.38,-46.25"/>
 <text xml:space="preserve" text-anchor="start" x="10.62" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">BoundaryConditions</text>
 <text xml:space="preserve" text-anchor="start" x="10.62" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">::TimeHarmonicMaxwellBoundary</text>

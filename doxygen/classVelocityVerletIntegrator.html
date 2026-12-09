@@ -116,7 +116,8 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim, typename PropertiesIndex&gt;<br />
-class VelocityVerletIntegrator&lt; dim, PropertiesIndex &gt;</div><p>Implementation of a classical velocity verlet scheme for the integration of the particle motion. Note that reinitialization of force and torque is also integrated into integration class. </p>
+class VelocityVerletIntegrator&lt; dim, PropertiesIndex &gt;</div><p>Implementation of a classical velocity verlet scheme for the integration of the particle motion. </p>
+<p>Note that reinitialization of force and torque is also integrated into integration class.</p>
 <p>Velocity Verlet is a second-order integration scheme. It is implemented in its staggered (leapfrog) form: the velocities are stored at the half steps and the positions at the integer steps. Consequently, carrying out n time steps requires n + 1 integration operations.</p>
 <p>Calculation procedure:</p>
 <p>Opening half step (integrate_start), carried out once at the first time step v(1/2) = v(0) + 1/2 * a(0) * dt x(1) = x(0) + v(1/2) * dt</p>
@@ -130,7 +131,7 @@ class VelocityVerletIntegrator&lt; dim, PropertiesIndex &gt;</div><p>Implementat
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="velocity__verlet__integrator_8h_source.html#l00043">43</a> of file <a class="el" href="velocity__verlet__integrator_8h_source.html">velocity_verlet_integrator.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="velocity__verlet__integrator_8h_source.html#l00045">45</a> of file <a class="el" href="velocity__verlet__integrator_8h_source.html">velocity_verlet_integrator.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad4db5aec3018a5ba657330f8bfed0175" name="ad4db5aec3018a5ba657330f8bfed0175"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad4db5aec3018a5ba657330f8bfed0175">&#9670;&#160;</a></span>VelocityVerletIntegrator()</h2>
@@ -210,7 +211,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </div><div class="memdoc">
 
 <p>Carry out a regular step of the Velocity Verlet scheme, that is, a full velocity step followed by a full position step. </p>
-<p>This function is called at every time step but the first one, which is handled by <a class="el" href="#a36828fcf0a2bfd316c9d717887477d8f" title="Integrate the opening half step of the Velocity Verlet scheme, which starts the staggering....">integrate_start()</a>. It assumes that the velocities are already staggered, that is, that they are known at t(n-1/2) whereas the positions are known at t(n), and it preserves that staggering:</p>
+<p>This function is called at every time step but the first one, which is handled by <a class="el" href="#a36828fcf0a2bfd316c9d717887477d8f" title="Integrate the opening half step of the Velocity Verlet scheme, which starts the staggering.">integrate_start()</a>. It assumes that the velocities are already staggered, that is, that they are known at t(n-1/2) whereas the positions are known at t(n), and it preserves that staggering:</p>
 <p>a(n) = g + F(n) / m v(n+1/2) = v(n-1/2) + a(n) * dt x(n+1) = x(n) + v(n+1/2) * dt</p>
 <p>The velocity is advanced before the position and the updated velocity is the one used to advance the position, which is what makes the scheme second order and symplectic. Note that the acceleration is evaluated from the force accumulated by the contact force objects since the previous step, hence the force and the torque containers are reset to zero once they have been consumed. The angular velocity is advanced in the same manner from the torque and the moment of inertia.</p>
 <p>All three components of the velocity and of the angular velocity are advanced, even in 2D, since the third component of the angular velocity is the one that carries the rotation in 2D. Only the first <code class="param">dim</code> components of the position are advanced.</p>
@@ -313,7 +314,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="velocity__verlet__integrator_8cc_source.html#l00294">294</a> of file <a class="el" href="velocity__verlet__integrator_8cc_source.html">velocity_verlet_integrator.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00330">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::get_mobility_status()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00349">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::has_advected_particles()</a>, <a class="el" href="velocity__verlet__integrator_8cc_source.html#l00214">integrate()</a>, <a class="el" href="velocity__verlet__integrator_8cc_source.html#l00440">integrate_with_advected_particles()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::mobile</a>, and <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00334">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::get_mobility_status()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00353">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::has_advected_particles()</a>, <a class="el" href="velocity__verlet__integrator_8cc_source.html#l00214">integrate()</a>, <a class="el" href="velocity__verlet__integrator_8cc_source.html#l00440">integrate_with_advected_particles()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::mobile</a>, and <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>.</p>
 
 </div>
 </div>
@@ -366,7 +367,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Integrate the closing half step of the Velocity Verlet scheme. The velocities are advanced by half a time step to synchronize them with the positions. The positions are left untouched. </p>
+<p>Integrate the closing half step of the Velocity Verlet scheme. </p>
+<p>The velocities are advanced by half a time step to synchronize them with the positions. The positions are left untouched.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">particle_handler</td><td>The particle handler whose particle motion we wish to integrate </td></tr>
@@ -444,7 +446,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Integrate the closing half step of the Velocity Verlet scheme when the adaptive sparse contacts are enabled. Only the particles located in mobile cells have their velocities advanced, the other ones only have their force and torque reset. </p>
+<p>Integrate the closing half step of the Velocity Verlet scheme when the adaptive sparse contacts are enabled. </p>
+<p>Only the particles located in mobile cells have their velocities advanced, the other ones only have their force and torque reset.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">particle_handler</td><td>The particle handler whose particle motion we wish to integrate </td></tr>
@@ -463,7 +466,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="velocity__verlet__integrator_8cc_source.html#l00119">119</a> of file <a class="el" href="velocity__verlet__integrator_8cc_source.html">velocity_verlet_integrator.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00330">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::get_mobility_status()</a>, <a class="el" href="velocity__verlet__integrator_8cc_source.html#l00070">integrate_end()</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::mobile</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00334">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::get_mobility_status()</a>, <a class="el" href="velocity__verlet__integrator_8cc_source.html#l00070">integrate_end()</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::mobile</a>.</p>
 
 </div>
 </div>
@@ -516,7 +519,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Integrate the opening half step of the Velocity Verlet scheme, which starts the staggering. The velocities are advanced by half a time step, from v(0) to v(1/2), whereas the positions are advanced by a full time step, from x(0) to x(1). No time is therefore lost by the opening step: it consumes a full time step of the simulation, only the velocity is lagging by dt/2. </p>
+<p>Integrate the opening half step of the Velocity Verlet scheme, which starts the staggering. </p>
+<p>The velocities are advanced by half a time step, from v(0) to v(1/2), whereas the positions are advanced by a full time step, from x(0) to x(1). No time is therefore lost by the opening step: it consumes a full time step of the simulation, only the velocity is lagging by dt/2.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">particle_handler</td><td>The particle handler whose particle motion we wish to integrate </td></tr>
@@ -588,7 +592,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="velocity__verlet__integrator_8cc_source.html#l00439">439</a> of file <a class="el" href="velocity__verlet__integrator_8cc_source.html">velocity_verlet_integrator.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00330">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::get_mobility_status()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00340">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::get_velocities_accelerations()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::mobile</a>, and <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00334">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::get_mobility_status()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00344">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::get_velocities_accelerations()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::mobile</a>, and <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>.</p>
 
 </div>
 </div>

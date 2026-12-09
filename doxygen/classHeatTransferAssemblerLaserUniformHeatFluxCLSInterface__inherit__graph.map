@@ -1,5 +1,5 @@
 <map id="HeatTransferAssemblerLaserUniformHeatFluxCLSInterface&lt; dim &gt;" name="HeatTransferAssemblerLaserUniformHeatFluxCLSInterface&lt; dim &gt;">
-<area shape="rect" id="Node000001" title="Class that assembles the laser heating as a uniform surface flux for the heat transfer solver when CL..." alt="" coords="5,98,276,143"/>
+<area shape="rect" id="Node000001" title="Assemble the laser heating as a uniform surface flux for the heat transfer solver when CLS is enabled..." alt="" coords="5,98,276,143"/>
 <area shape="rect" id="Node000002" href="$classPhysicsAssemblerBase.html" title=" " alt="" coords="38,5,243,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,64,143,99,138,97,139,68"/>
 </map>

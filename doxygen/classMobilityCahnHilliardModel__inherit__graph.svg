@@ -58,7 +58,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classInterfacePropertyModel.html" target="_top" xlink:title="Abstract class that defines the interface for a interface property model. Interface property model pr...">
+<g id="a_Node000002"><a xlink:href="classInterfacePropertyModel.html" target="_top" xlink:title="Abstract class that defines the interface for a interface property model.">
 <polygon fill="white" stroke="#666666" points="220.25,-147 89.5,-147 89.5,-126.25 220.25,-126.25 220.25,-147"/>
 <text xml:space="preserve" text-anchor="middle" x="154.88" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00">InterfacePropertyModel</text>
 </a>

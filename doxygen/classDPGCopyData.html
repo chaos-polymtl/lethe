@@ -131,11 +131,12 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a6b3ef1bfc171f18c0b494ae8df2d48a6" id="r_a6b3ef1bfc171f18c0b494ae8df2d48a6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b3ef1bfc171f18c0b494ae8df2d48a6">cell_is_local</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Class responsible for storing the local system of an ultraweak Discontinuous Petrov-Galerkin (DPG) discretization. The assemblers fill the uncondensed local system: the Gram matrix of the test space \(G\), the matrices of the bilinear form in the cell interior \(B\) and on the skeleton \(\hat{B}\), and the load vector \(l\). The solver then condenses this system on the skeleton unknowns using the operators \(M_1 = B^\dagger G^{-1} B\), \(M_2 = B^\dagger G^{-1} \hat{B}\),  \(M_3 = \hat{B}^\dagger G^{-1}
+<div class="textblock"><p>Store the local system of an ultraweak Discontinuous Petrov-Galerkin (DPG) discretization. </p>
+<p>The assemblers fill the uncondensed local system: the Gram matrix of the test space \(G\), the matrices of the bilinear form in the cell interior \(B\) and on the skeleton \(\hat{B}\), and the load vector \(l\). The solver then condenses this system on the skeleton unknowns using the operators \(M_1 = B^\dagger G^{-1} B\), \(M_2 = B^\dagger G^{-1} \hat{B}\),  \(M_3 = \hat{B}^\dagger G^{-1}
 *\hat{B}\), and the vectors \(M_4 l = B^\dagger G^{-1} l\) and  \(M_5 l =
 *\hat{B}^\dagger G^{-1} l\), and stores either the condensed skeleton system (assembly) or the reconstructed interior solution (interior reconstruction). </p>
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00282">282</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00287">287</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a9e689cf93a852d1d0f8c40c2ffe3435a" name="a9e689cf93a852d1d0f8c40c2ffe3435a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9e689cf93a852d1d0f8c40c2ffe3435a">&#9670;&#160;</a></span>DPGCopyData()</h2>
@@ -169,7 +170,7 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Constructor. Allocates the memory of all the local matrices and vectors from the number of degrees of freedom per cell of each finite element space. </p>
+<p>Allocates the memory of all the local matrices and vectors from the number of degrees of freedom per cell of each finite element space. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">n_dofs_test</td><td>Number of degrees of freedom per cell of the test space.</td></tr>
@@ -179,9 +180,9 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00299">299</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00304">304</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
-<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00397">active_cell_index</a>, <a class="el" href="copy__data_8h_source.html#l00349">B_hat_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00347">B_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00403">cell_is_local</a>, <a class="el" href="copy__data_8h_source.html#l00354">G_inverse_B</a>, <a class="el" href="copy__data_8h_source.html#l00356">G_inverse_B_hat</a>, <a class="el" href="copy__data_8h_source.html#l00345">G_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00351">l_vector</a>, <a class="el" href="copy__data_8h_source.html#l00378">local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00392">local_dof_indices_trial_interior</a>, <a class="el" href="copy__data_8h_source.html#l00383">local_interior_rhs</a>, <a class="el" href="copy__data_8h_source.html#l00385">local_interior_solution</a>, <a class="el" href="copy__data_8h_source.html#l00374">local_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00390">local_residual</a>, <a class="el" href="copy__data_8h_source.html#l00395">local_residual_norm_squared</a>, <a class="el" href="copy__data_8h_source.html#l00376">local_rhs</a>, <a class="el" href="copy__data_8h_source.html#l00381">local_skeleton_solution</a>, <a class="el" href="copy__data_8h_source.html#l00369">M1_inverse_M2</a>, <a class="el" href="copy__data_8h_source.html#l00359">M1_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00361">M2_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00363">M3_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00365">M4_l</a>, <a class="el" href="copy__data_8h_source.html#l00367">M5_l</a>, <a class="el" href="copy__data_8h_source.html#l00371">tmp_matrix_M2M1M2</a>, and <a class="el" href="copy__data_8h_source.html#l00388">tmp_vector_reconstruction</a>.</p>
+<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00403">active_cell_index</a>, <a class="el" href="copy__data_8h_source.html#l00355">B_hat_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00353">B_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00409">cell_is_local</a>, <a class="el" href="copy__data_8h_source.html#l00360">G_inverse_B</a>, <a class="el" href="copy__data_8h_source.html#l00362">G_inverse_B_hat</a>, <a class="el" href="copy__data_8h_source.html#l00351">G_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00357">l_vector</a>, <a class="el" href="copy__data_8h_source.html#l00384">local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00398">local_dof_indices_trial_interior</a>, <a class="el" href="copy__data_8h_source.html#l00389">local_interior_rhs</a>, <a class="el" href="copy__data_8h_source.html#l00391">local_interior_solution</a>, <a class="el" href="copy__data_8h_source.html#l00380">local_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00396">local_residual</a>, <a class="el" href="copy__data_8h_source.html#l00401">local_residual_norm_squared</a>, <a class="el" href="copy__data_8h_source.html#l00382">local_rhs</a>, <a class="el" href="copy__data_8h_source.html#l00387">local_skeleton_solution</a>, <a class="el" href="copy__data_8h_source.html#l00375">M1_inverse_M2</a>, <a class="el" href="copy__data_8h_source.html#l00365">M1_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00367">M2_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00369">M3_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00371">M4_l</a>, <a class="el" href="copy__data_8h_source.html#l00373">M5_l</a>, <a class="el" href="copy__data_8h_source.html#l00377">tmp_matrix_M2M1M2</a>, and <a class="el" href="copy__data_8h_source.html#l00394">tmp_vector_reconstruction</a>.</p>
 
 </div>
 </div>
@@ -209,11 +210,12 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Resets the uncondensed local system to zero. The \(M_1\) matrix is also reset since LAPACKFullMatrix keeps track of its factorization status and forbids writing into it or factorizing it again once it has been factorized. </p>
+<p>Resets the uncondensed local system to zero. </p>
+<p>The \(M_1\) matrix is also reset since LAPACKFullMatrix keeps track of its factorization status and forbids writing into it or factorizing it again once it has been factorized. </p>
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00335">335</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00341">341</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
-<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00349">B_hat_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00347">B_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00345">G_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00351">l_vector</a>, and <a class="el" href="copy__data_8h_source.html#l00359">M1_matrix</a>.</p>
+<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00355">B_hat_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00353">B_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00351">G_matrix</a>, <a class="el" href="copy__data_8h_source.html#l00357">l_vector</a>, and <a class="el" href="copy__data_8h_source.html#l00365">M1_matrix</a>.</p>
 
 </div>
 </div>
@@ -230,7 +232,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00397">397</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00403">403</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -246,7 +248,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00349">349</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00355">355</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -262,7 +264,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00347">347</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00353">353</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -278,7 +280,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00403">403</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00409">409</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -294,7 +296,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00354">354</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00360">360</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -310,7 +312,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00356">356</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00362">362</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -326,7 +328,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00345">345</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00351">351</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -342,7 +344,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00351">351</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00357">357</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -358,7 +360,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00378">378</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00384">384</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -374,7 +376,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00392">392</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00398">398</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -390,7 +392,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00383">383</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00389">389</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -406,7 +408,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00385">385</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00391">391</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -422,7 +424,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00374">374</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00380">380</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -438,7 +440,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00390">390</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00396">396</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -454,7 +456,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00395">395</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00401">401</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -470,7 +472,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00376">376</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00382">382</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -486,7 +488,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00381">381</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00387">387</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -502,7 +504,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00369">369</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00375">375</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -518,7 +520,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00359">359</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00365">365</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -534,7 +536,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00361">361</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00367">367</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -550,7 +552,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00363">363</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00369">369</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -566,7 +568,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00365">365</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00371">371</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -582,7 +584,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00367">367</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00373">373</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -598,7 +600,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00371">371</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00377">377</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>
@@ -614,7 +616,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00388">388</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="copy__data_8h_source.html#l00394">394</a> of file <a class="el" href="copy__data_8h_source.html">copy_data.h</a>.</p>
 
 </div>
 </div>

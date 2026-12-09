@@ -1,5 +1,5 @@
 <map id="TracerAssemblerCore&lt; dim &gt;" name="TracerAssemblerCore&lt; dim &gt;">
-<area shape="rect" id="Node000001" title="Class that assembles the core of the Tracer equation. This class assembles the weak form of: &#160;with an..." alt="" coords="6,98,166,143"/>
+<area shape="rect" id="Node000001" title="Assemble the core of the tracer equation." alt="" coords="6,98,166,143"/>
 <area shape="rect" id="Node000002" href="$classPhysicsAssemblerBase.html" title=" " alt="" coords="5,5,167,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,64,89,99,83,97,84,68"/>
 </map>

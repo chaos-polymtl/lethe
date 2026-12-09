@@ -128,11 +128,12 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:acbb825bacc8a90a9be6b3b59a3b5545c" id="r_acbb825bacc8a90a9be6b3b59a3b5545c"><td class="memItemLeft" align="right" valign="top">std::map&lt; <a class="el" href="physical__property__model_8h.html#a0b2c854385812ebfac83689a5c3ead58">field</a>, bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acbb825bacc8a90a9be6b3b59a3b5545c">model_depends_on</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p><a class="el" href="classEvaporationModel.html" title="EvaporationModel. Abstract class that allows to calculate the evaporation mass, heat and momentum flu...">EvaporationModel</a>. Abstract class that allows to calculate the evaporation mass, heat and momentum fluxes. This model computes all the terms required for the assembly of the governing equations, i.e., Navier-Stokes momentum and energy, when evaporation is considered. The former terms are the momentum flux (i.e., pressure) acting on the evaporative front in the normal direction, the heat flux, acting at the same location as a cooling term, and the fluxes' jacobian, if required. </p>
+<div class="textblock"><p>Abstract class that allows to calculate the evaporation mass, heat and momentum fluxes. </p>
+<p>This model computes all the terms required for the assembly of the governing equations, i.e., Navier-Stokes momentum and energy, when evaporation is considered. The former terms are the momentum flux (i.e., pressure) acting on the evaporative front in the normal direction, the heat flux, acting at the same location as a cooling term, and the fluxes' jacobian, if required.</p>
 <p>The EvaporativeModel is the parent class, and its children are specific types of evaporative models, e.g., constant, temperature dependent. The selected model is instantiated in the assemblers' constructor (<a class="el" href="classNavierStokesCLSAssemblerEvaporation.html" title="Assembles the momentum source due to evaporation for the Navier-Stokes equations.">NavierStokesCLSAssemblerEvaporation</a> and/or <a class="el" href="classHeatTransferAssemblerCLSEvaporation.html" title="Class that assembles the evaporation sink for the heat transfer solver at the free surface (air/metal...">HeatTransferAssemblerCLSEvaporation</a>), using the model_cast method according to the evaporation model parameters.</p>
-<p>The assemblers call the required method of the <a class="el" href="classEvaporationModel.html" title="EvaporationModel. Abstract class that allows to calculate the evaporation mass, heat and momentum flu...">EvaporationModel</a> for either the assembly of the rhs or matrix terms. Hence, no matter the selected evaporation model, the same assembler is called, avoiding repetitions of the assembler classes. </p>
+<p>The assemblers call the required method of the <a class="el" href="classEvaporationModel.html" title="Abstract class that allows to calculate the evaporation mass, heat and momentum fluxes.">EvaporationModel</a> for either the assembly of the rhs or matrix terms. Hence, no matter the selected evaporation model, the same assembler is called, avoiding repetitions of the assembler classes. </p>
 
-<p class="definition">Definition at line <a class="el" href="evaporation__model_8h_source.html#l00036">36</a> of file <a class="el" href="evaporation__model_8h_source.html">evaporation_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="evaporation__model_8h_source.html#l00037">37</a> of file <a class="el" href="evaporation__model_8h_source.html">evaporation_model.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aa6cfe42a89971b142ac67b774f52f3b6" name="aa6cfe42a89971b142ac67b774f52f3b6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa6cfe42a89971b142ac67b774f52f3b6">&#9670;&#160;</a></span>EvaporationModel()</h2>
@@ -210,18 +211,18 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns true if the <a class="el" href="classEvaporationModel.html" title="EvaporationModel. Abstract class that allows to calculate the evaporation mass, heat and momentum flu...">EvaporationModel</a> depends on a field, false if not. </p>
+<p>Returns true if the <a class="el" href="classEvaporationModel.html" title="Abstract class that allows to calculate the evaporation mass, heat and momentum fluxes.">EvaporationModel</a> depends on a field, false if not. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">id</td><td>Identifier of the field for which the function is called. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Boolean stating if the <a class="el" href="classEvaporationModel.html" title="EvaporationModel. Abstract class that allows to calculate the evaporation mass, heat and momentum flu...">EvaporationModel</a> depends on the field. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Boolean stating if the <a class="el" href="classEvaporationModel.html" title="Abstract class that allows to calculate the evaporation mass, heat and momentum fluxes.">EvaporationModel</a> depends on the field. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="evaporation__model_8h_source.html#l00062">62</a> of file <a class="el" href="evaporation__model_8h_source.html">evaporation_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="evaporation__model_8h_source.html#l00063">63</a> of file <a class="el" href="evaporation__model_8h_source.html">evaporation_model.h</a>.</p>
 
-<p class="reference">References <a class="el" href="evaporation__model_8h_source.html#l00193">model_depends_on</a>.</p>
+<p class="reference">References <a class="el" href="evaporation__model_8h_source.html#l00194">model_depends_on</a>.</p>
 
 </div>
 </div>
@@ -487,14 +488,14 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Instantiates and returns a pointer to an <a class="el" href="classEvaporationModel.html" title="EvaporationModel. Abstract class that allows to calculate the evaporation mass, heat and momentum flu...">EvaporationModel</a> object by casting it to the proper child class. </p>
+<p>Instantiates and returns a pointer to an <a class="el" href="classEvaporationModel.html" title="Abstract class that allows to calculate the evaporation mass, heat and momentum fluxes.">EvaporationModel</a> object by casting it to the proper child class. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">evaporation_parameters</td><td>Evaporation model parameters. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the instantiated <a class="el" href="classEvaporationModel.html" title="EvaporationModel. Abstract class that allows to calculate the evaporation mass, heat and momentum flu...">EvaporationModel</a>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the instantiated <a class="el" href="classEvaporationModel.html" title="Abstract class that allows to calculate the evaporation mass, heat and momentum fluxes.">EvaporationModel</a>. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="evaporation__model_8cc_source.html#l00007">7</a> of file <a class="el" href="evaporation__model_8cc_source.html">evaporation_model.cc</a>.</p>
 
@@ -686,7 +687,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="evaporation__model_8h_source.html#l00193">193</a> of file <a class="el" href="evaporation__model_8h_source.html">evaporation_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="evaporation__model_8h_source.html#l00194">194</a> of file <a class="el" href="evaporation__model_8h_source.html">evaporation_model.h</a>.</p>
 
 </div>
 </div>

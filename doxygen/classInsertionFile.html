@@ -169,19 +169,20 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>The <a class="el" href="classInsertionFile.html">InsertionFile</a> class inserts particles using data stored in a file. This allows the insertion of any number of particles at a well-controlled location with any diameter value, translation, angular velocity and temperature. </p>
+<p>The <a class="el" href="classInsertionFile.html">InsertionFile</a> class inserts particles using data stored in a file. </p>
+<p>This allows the insertion of any number of particles at a well-controlled location with any diameter value, translation, angular velocity and temperature.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">size_distribution_object_container</td><td>Contains all distribution for each particle type </td></tr>
     <tr><td class="paramname">triangulation</td><td>Triangulation to access the cells in which the particles are inserted </td></tr>
-    <tr><td class="paramname">dem_parameters</td><td><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> parameters declared in the .prm file </td></tr>
+    <tr><td class="paramname">dem_parameters</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> parameters declared in the .prm file </td></tr>
   </table>
   </dd>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="insertion__file_8cc_source.html#l00011">11</a> of file <a class="el" href="insertion__file_8cc_source.html">insertion_file.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="insertion__file_8h_source.html#l00104">current_file_id</a>, <a class="el" href="insertion__file_8h_source.html#l00101">current_inserting_particle_type</a>, <a class="el" href="insertion_8cc_source.html#l00010">Insertion&lt; dim, PropertiesIndex &gt;::Insertion()</a>, <a class="el" href="insertion__file_8h_source.html#l00108">insertion_files</a>, <a class="el" href="insertion__file_8h_source.html#l00105">number_of_files</a>, and <a class="el" href="insertion__file_8h_source.html#l00100">remaining_particles_of_each_type</a>.</p>
+<p class="reference">References <a class="el" href="insertion__file_8h_source.html#l00107">current_file_id</a>, <a class="el" href="insertion__file_8h_source.html#l00104">current_inserting_particle_type</a>, <a class="el" href="insertion_8cc_source.html#l00010">Insertion&lt; dim, PropertiesIndex &gt;::Insertion()</a>, <a class="el" href="insertion__file_8h_source.html#l00111">insertion_files</a>, <a class="el" href="insertion__file_8h_source.html#l00108">number_of_files</a>, and <a class="el" href="insertion__file_8h_source.html#l00103">remaining_particles_of_each_type</a>.</p>
 
 </div>
 </div>
@@ -217,10 +218,11 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Carries out assigning the properties of inserted particles specifically for the file insertion method. In this method, the initial translation and angular velocities, the temperature and the diameter of each particles is set. </p>
+<p>Carries out assigning the properties of inserted particles specifically for the file insertion method. </p>
+<p>In this method, the initial translation and angular velocities, the temperature and the diameter of each particles is set.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">dem_parameters</td><td><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> parameters declared in the .prm file</td></tr>
+    <tr><td class="paramname">dem_parameters</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> parameters declared in the .prm file</td></tr>
     <tr><td class="paramname">inserted_this_step_this_proc</td><td>Number of particles that are inserted at each insertion step on each processor. This value can change in the last insertion step to reach the desired number of particles</td></tr>
     <tr><td class="paramname">particles_data</td><td>Contains the particles</td></tr>
     <tr><td class="paramname">particle_properties</td><td>Properties of all inserted particles at each insertion step </td></tr>
@@ -230,7 +232,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="insertion__file_8cc_source.html#l00141">141</a> of file <a class="el" href="insertion__file_8cc_source.html">insertion_file.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="insertion__file_8h_source.html#l00101">current_inserting_particle_type</a>, <a class="el" href="dem__properties_8h_source.html#l00355">DEM::has_thermal_properties</a>, and <a class="el" href="dem__solver__parameters_8h_source.html#l00028">DEMSolverParameters&lt; dim &gt;::lagrangian_physical_properties</a>.</p>
+<p class="reference">References <a class="el" href="insertion__file_8h_source.html#l00104">current_inserting_particle_type</a>, <a class="el" href="dem__properties_8h_source.html#l00355">DEM::has_thermal_properties</a>, and <a class="el" href="dem__solver__parameters_8h_source.html#l00028">DEMSolverParameters&lt; dim &gt;::lagrangian_physical_properties</a>.</p>
 
 </div>
 </div>
@@ -269,9 +271,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Implements <a class="el" href="classInsertion.html#ae7c88428e0a6aaf1c41c5799f26a1896">Insertion&lt; dim, PropertiesIndex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00092">92</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00095">95</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
 
-<p class="reference">References <a class="el" href="insertion__file_8h_source.html#l00104">current_file_id</a>, <a class="el" href="insertion__file_8h_source.html#l00101">current_inserting_particle_type</a>, and <a class="el" href="insertion__file_8h_source.html#l00100">remaining_particles_of_each_type</a>.</p>
+<p class="reference">References <a class="el" href="insertion__file_8h_source.html#l00107">current_file_id</a>, <a class="el" href="insertion__file_8h_source.html#l00104">current_inserting_particle_type</a>, and <a class="el" href="insertion__file_8h_source.html#l00103">remaining_particles_of_each_type</a>.</p>
 
 </div>
 </div>
@@ -309,12 +311,13 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>The <a class="el" href="classInsertionFile.html">InsertionFile</a> class inserts particles using data stored in a file. This allows the insertion of any number of particles at a well-controlled location with any diameter value, translation, angular velocity and temperature. </p>
+<p>The <a class="el" href="classInsertionFile.html">InsertionFile</a> class inserts particles using data stored in a file. </p>
+<p>This allows the insertion of any number of particles at a well-controlled location with any diameter value, translation, angular velocity and temperature.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">particle_handler</td><td>The particle handler of particles which are being inserted </td></tr>
     <tr><td class="paramname">triangulation</td><td>Triangulation to access the cells in which the particles are inserted </td></tr>
-    <tr><td class="paramname">dem_parameters</td><td><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> parameters declared in the .prm file </td></tr>
+    <tr><td class="paramname">dem_parameters</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> parameters declared in the .prm file </td></tr>
   </table>
   </dd>
 </dl>
@@ -323,7 +326,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="insertion__file_8cc_source.html#l00030">30</a> of file <a class="el" href="insertion__file_8cc_source.html">insertion_file.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="insertion__file_8cc_source.html#l00142">assign_particle_properties_for_file_insertion()</a>, <a class="el" href="insertion__file_8h_source.html#l00104">current_file_id</a>, <a class="el" href="insertion__file_8h_source.html#l00101">current_inserting_particle_type</a>, <a class="el" href="utilities_8cc_source.html#l00299">fill_vectors_from_file()</a>, <a class="el" href="insertion_8cc_source.html#l00134">Insertion&lt; dim, PropertiesIndex &gt;::find_cells_in_removing_box()</a>, <a class="el" href="insertion__file_8h_source.html#l00108">insertion_files</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00028">DEMSolverParameters&lt; dim &gt;::lagrangian_physical_properties</a>, <a class="el" href="insertion_8h_source.html#l00181">Insertion&lt; dim, PropertiesIndex &gt;::mark_for_update</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00184">Parameters::Lagrangian::LagrangianPhysicalProperties::number</a>, <a class="el" href="insertion__file_8h_source.html#l00105">number_of_files</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00138">Parameters::Lagrangian::LagrangianPhysicalProperties::particle_type_number</a>, <a class="el" href="insertion_8cc_source.html#l00044">Insertion&lt; dim, PropertiesIndex &gt;::print_insertion_info()</a>, <a class="el" href="insertion__file_8h_source.html#l00100">remaining_particles_of_each_type</a>, <a class="el" href="insertion_8cc_source.html#l00186">Insertion&lt; dim, PropertiesIndex &gt;::remove_particles_in_box()</a>, and <a class="el" href="insertion_8h_source.html#l00170">Insertion&lt; dim, PropertiesIndex &gt;::removing_particles_in_region</a>.</p>
+<p class="reference">References <a class="el" href="insertion__file_8cc_source.html#l00142">assign_particle_properties_for_file_insertion()</a>, <a class="el" href="insertion__file_8h_source.html#l00107">current_file_id</a>, <a class="el" href="insertion__file_8h_source.html#l00104">current_inserting_particle_type</a>, <a class="el" href="utilities_8cc_source.html#l00299">fill_vectors_from_file()</a>, <a class="el" href="insertion_8cc_source.html#l00134">Insertion&lt; dim, PropertiesIndex &gt;::find_cells_in_removing_box()</a>, <a class="el" href="insertion__file_8h_source.html#l00111">insertion_files</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00028">DEMSolverParameters&lt; dim &gt;::lagrangian_physical_properties</a>, <a class="el" href="insertion_8h_source.html#l00185">Insertion&lt; dim, PropertiesIndex &gt;::mark_for_update</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00184">Parameters::Lagrangian::LagrangianPhysicalProperties::number</a>, <a class="el" href="insertion__file_8h_source.html#l00108">number_of_files</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00138">Parameters::Lagrangian::LagrangianPhysicalProperties::particle_type_number</a>, <a class="el" href="insertion_8cc_source.html#l00044">Insertion&lt; dim, PropertiesIndex &gt;::print_insertion_info()</a>, <a class="el" href="insertion__file_8h_source.html#l00103">remaining_particles_of_each_type</a>, <a class="el" href="insertion_8cc_source.html#l00186">Insertion&lt; dim, PropertiesIndex &gt;::remove_particles_in_box()</a>, and <a class="el" href="insertion_8h_source.html#l00174">Insertion&lt; dim, PropertiesIndex &gt;::removing_particles_in_region</a>.</p>
 
 </div>
 </div>
@@ -362,9 +365,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Implements <a class="el" href="classInsertion.html#addda914be05260ece7ad5c1f9b6e53ed">Insertion&lt; dim, PropertiesIndex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00079">79</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00082">82</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
 
-<p class="reference">References <a class="el" href="insertion__file_8h_source.html#l00104">current_file_id</a>, <a class="el" href="insertion__file_8h_source.html#l00101">current_inserting_particle_type</a>, and <a class="el" href="insertion__file_8h_source.html#l00100">remaining_particles_of_each_type</a>.</p>
+<p class="reference">References <a class="el" href="insertion__file_8h_source.html#l00107">current_file_id</a>, <a class="el" href="insertion__file_8h_source.html#l00104">current_inserting_particle_type</a>, and <a class="el" href="insertion__file_8h_source.html#l00103">remaining_particles_of_each_type</a>.</p>
 
 </div>
 </div>
@@ -383,7 +386,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00104">104</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00107">107</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
 
 </div>
 </div>
@@ -401,7 +404,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00101">101</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00104">104</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
 
 </div>
 </div>
@@ -419,7 +422,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00108">108</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00111">111</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
 
 </div>
 </div>
@@ -437,7 +440,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00105">105</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00108">108</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
 
 </div>
 </div>
@@ -455,7 +458,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00100">100</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__file_8h_source.html#l00103">103</a> of file <a class="el" href="insertion__file_8h_source.html">insertion_file.h</a>.</p>
 
 </div>
 </div>

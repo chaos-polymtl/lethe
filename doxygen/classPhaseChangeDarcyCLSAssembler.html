@@ -117,7 +117,8 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class PhaseChangeDarcyCLSAssembler&lt; dim &gt;</div><p>Assembles a phase change Darcy forcing term for a CLS two-fluid simulation. The term \(-\phi \beta_D  \mathbf{u} \) is added to the right hand-side of the Navier-Stokes equations to prohibit the motion of a material. In the phase change model, the value of the \( \beta_D \) coefficient depends on the temperature field and the material (fluid) properties. Generally, this is used to impose the stasis in the solid phase. This generally leads to a better conditioning of the linear system than increasing the viscosity of the solid phase. </p>
+class PhaseChangeDarcyCLSAssembler&lt; dim &gt;</div><p>Assembles a phase change Darcy forcing term for a CLS two-fluid simulation. </p>
+<p>The term \(-\phi \beta_D  \mathbf{u} \) is added to the right hand-side of the Navier-Stokes equations to prohibit the motion of a material. In the phase change model, the value of the \( \beta_D \) coefficient depends on the temperature field and the material (fluid) properties. Generally, this is used to impose the stasis in the solid phase. This generally leads to a better conditioning of the linear system than increasing the viscosity of the solid phase.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions </td></tr>
@@ -125,7 +126,7 @@ class PhaseChangeDarcyCLSAssembler&lt; dim &gt;</div><p>Assembles a phase change
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00122">122</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00126">126</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aa0c9771f4833ef34825be71368714366" name="aa0c9771f4833ef34825be71368714366"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa0c9771f4833ef34825be71368714366">&#9670;&#160;</a></span>PhaseChangeDarcyCLSAssembler()</h2>
@@ -156,9 +157,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00125">125</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00129">129</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00171">enable_darcy_multiply_by_density</a>, and <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00156">phase_change_parameters_vector</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00175">enable_darcy_multiply_by_density</a>, and <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00160">phase_change_parameters_vector</a>.</p>
 
 </div>
 </div>
@@ -205,7 +206,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8cc_source.html#l00470">470</a> of file <a class="el" href="navier__stokes__cls__assemblers_8cc_source.html">navier_stokes_cls_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00737">NavierStokesScratchData&lt; dim &gt;::density_0</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00738">NavierStokesScratchData&lt; dim &gt;::density_1</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00171">enable_darcy_multiply_by_density</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00822">NavierStokesScratchData&lt; dim &gt;::filtered_phase_values</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00784">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00255">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_matrix</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00772">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00773">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00156">phase_change_parameters_vector</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00808">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="copy__data_8h_source.html#l00259">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_jacobian</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00908">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00791">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00753">NavierStokesScratchData&lt; dim &gt;::density_0</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00754">NavierStokesScratchData&lt; dim &gt;::density_1</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00175">enable_darcy_multiply_by_density</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00838">NavierStokesScratchData&lt; dim &gt;::filtered_phase_values</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00800">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_matrix</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00788">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00789">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00160">phase_change_parameters_vector</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00824">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="copy__data_8h_source.html#l00262">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_jacobian</a>, <a class="el" href="copy__data_8h_source.html#l00261">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00924">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00807">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -238,7 +239,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>assemble_rhs Assembles the weak form of: \(-\beta_D  \mathbf{u} \) </p>
+<p>assemble_rhs Assembles the weak form of: \(-\beta_D  \mathbf{u} \). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">scratch_data</td><td>(see base class) </td></tr>
@@ -251,7 +252,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8cc_source.html#l00550">550</a> of file <a class="el" href="navier__stokes__cls__assemblers_8cc_source.html">navier_stokes_cls_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00737">NavierStokesScratchData&lt; dim &gt;::density_0</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00738">NavierStokesScratchData&lt; dim &gt;::density_1</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00171">enable_darcy_multiply_by_density</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00822">NavierStokesScratchData&lt; dim &gt;::filtered_phase_values</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00784">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00256">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00772">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00773">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00156">phase_change_parameters_vector</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00808">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00908">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00791">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00753">NavierStokesScratchData&lt; dim &gt;::density_0</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00754">NavierStokesScratchData&lt; dim &gt;::density_1</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00175">enable_darcy_multiply_by_density</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00838">NavierStokesScratchData&lt; dim &gt;::filtered_phase_values</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00800">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00259">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00788">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00789">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00160">phase_change_parameters_vector</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00824">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="copy__data_8h_source.html#l00261">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00924">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00807">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -284,7 +285,7 @@ template&lt;int dim&gt; </div>
 </p>
 <p>with \(\rho\) the density, \(K\) the Darcy penalty, and \(\vec{u}\) the velocity. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00171">171</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00175">175</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 
 </div>
 </div>
@@ -310,7 +311,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00156">156</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00160">160</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 
 </div>
 </div>

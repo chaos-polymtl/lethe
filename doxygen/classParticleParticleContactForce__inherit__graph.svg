@@ -22,7 +22,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classParticleParticleContactForceBase.html" target="_top" xlink:title="Base class for the particle&#45;particle contact force models This class does not implement any of the mo...">
+<g id="a_Node000002"><a xlink:href="classParticleParticleContactForceBase.html" target="_top" xlink:title="Base class for the particle&#45;particle contact force models.">
 <polygon fill="white" stroke="#666666" points="169.75,-115.75 6,-115.75 6,-82.25 169.75,-82.25 169.75,-115.75"/>
 <text xml:space="preserve" text-anchor="start" x="14" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">ParticleParticleContactForce</text>
 <text xml:space="preserve" text-anchor="middle" x="87.88" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">Base&lt; dim, PropertiesIndex &gt;</text>

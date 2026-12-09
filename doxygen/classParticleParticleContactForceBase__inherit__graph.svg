@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Base class for the particle&#45;particle contact force models This class does not implement any of the mo...">
+<g id="a_Node000001"><a xlink:title="Base class for the particle&#45;particle contact force models.">
 <polygon fill="#999999" stroke="#666666" points="163.75,-71.88 0,-71.88 0,-38.38 163.75,-38.38 163.75,-71.88"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-58.38" font-family="Helvetica,sans-Serif" font-size="10.00">ParticleParticleContactForce</text>
 <text xml:space="preserve" text-anchor="middle" x="81.88" y="-45.62" font-family="Helvetica,sans-Serif" font-size="10.00">Base&lt; dim, PropertiesIndex &gt;</text>
@@ -61,7 +61,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classParticlesForceChains.html" target="_top" xlink:title="Class that carries out the calculation of particle&#45;particle contact force and the visualization of fo...">
+<g id="a_Node000003"><a xlink:href="classParticlesForceChains.html" target="_top" xlink:title="Calculate the particle&#45;particle contact force and the visualization of force chains by writing vtu fi...">
 <polygon fill="white" stroke="#666666" points="567.75,-116.62 411.5,-116.62 411.5,-57.62 567.75,-57.62 567.75,-116.62"/>
 <text xml:space="preserve" text-anchor="start" x="419.5" y="-103.12" font-family="Helvetica,sans-Serif" font-size="10.00">ParticlesForceChains</text>
 <text xml:space="preserve" text-anchor="start" x="419.5" y="-90.38" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim, PropertiesIndex,</text>

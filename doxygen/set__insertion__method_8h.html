@@ -152,19 +152,20 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Set up the particle insertion method for the simulation. Creates and configures the appropriate insertion object based on the simulation parameters (e.g., volume insertion, plane insertion, etc.). </p>
+<p>Set up the particle insertion method for the simulation. </p>
+<p>Creates and configures the appropriate insertion object based on the simulation parameters (e.g., volume insertion, plane insertion, etc.).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">size_distribution_object_container</td><td>Contains all distribution for each particle type. </td></tr>
     <tr><td class="paramname">triangulation</td><td>Triangulation to access the cells in which the particles will be inserted. </td></tr>
-    <tr><td class="paramname">dem_parameters</td><td><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> parameters declared in the .prm file. </td></tr>
+    <tr><td class="paramname">dem_parameters</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> parameters declared in the .prm file. </td></tr>
     <tr><td class="paramname">maximum_particle_diameter</td><td>Maximum particle diameter based on values defined in the parameter handler.</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Shared pointer to the configured insertion object </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="set__insertion__method_8h_source.html#l00032">32</a> of file <a class="el" href="set__insertion__method_8h_source.html">set_insertion_method.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="set__insertion__method_8h_source.html#l00033">33</a> of file <a class="el" href="set__insertion__method_8h_source.html">set_insertion_method.h</a>.</p>
 
 <p class="reference">References <a class="el" href="dem__solver__parameters_8h_source.html#l00029">DEMSolverParameters&lt; dim &gt;::insertion_info</a>.</p>
 

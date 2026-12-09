@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000000" href="$classPhysicsAssemblerBase.html" title=" " alt="" coords="5,101,289,162"/>
 <area shape="rect" id="Node000001" href="$classCahnHilliardAssemblerAngleOfContact.html" title="Class that assembles the boundary condition on the angle of contact in the Cahn&#45;Hilliard equations." alt="" coords="337,5,544,50"/>
 <area shape="poly" id="edge158_Node000000_Node000001" title=" " alt="" coords="245,93,336,60,373,49,368,52,338,65,247,98"/>
-<area shape="rect" id="Node000002" href="$classCahnHilliardAssemblerBDF.html" title="Class that assembles the transient time arising from BDF time integration for the Cahn&#45;Hilliard equat..." alt="" coords="342,75,539,119"/>
+<area shape="rect" id="Node000002" href="$classCahnHilliardAssemblerBDF.html" title="Class that assembles the transient term arising from BDF time integration for the Cahn&#45;Hilliard equat..." alt="" coords="342,75,539,119"/>
 <area shape="poly" id="edge159_Node000000_Node000002" title=" " alt="" coords="303,111,344,108,339,109,305,116"/>
 <area shape="rect" id="Node000003" href="$classCahnHilliardAssemblerCore.html" title="Class that assembles the core of the Cahn&#45;Hilliard equation : &#160;&#160;." alt="" coords="340,144,540,189"/>
 <area shape="poly" id="edge160_Node000000_Node000003" title=" " alt="" coords="304,148,342,154,337,155,304,153"/>

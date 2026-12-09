@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="A base class used to represent geometrical entities. Its main uses are to return signed distance and ...">
+<g id="a_Node000001"><a xlink:title="A base class used to represent geometrical entities.">
 <polygon fill="#999999" stroke="#666666" points="254,-293.75 166.75,-293.75 166.75,-273 254,-273 254,-293.75"/>
 <text xml:space="preserve" text-anchor="middle" x="210.38" y="-280.25" font-family="Helvetica,sans-Serif" font-size="10.00">Shape&lt; dim &gt;</text>
 </a>
@@ -254,7 +254,7 @@
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="classSuperquadric.html" target="_top" xlink:title="This class defines superquadric shapes. Their signed distance function is: &#160;.">
+<g id="a_Node000016"><a xlink:href="classSuperquadric.html" target="_top" xlink:title="This class defines superquadric shapes.">
 <polygon fill="white" stroke="#666666" points="427.5,-59.75 306.5,-59.75 306.5,-39 427.5,-39 427.5,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="367" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Superquadric&lt; dim &gt;</text>
 </a>

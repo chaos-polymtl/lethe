@@ -11,7 +11,7 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="classPhysicalPropertiesManager.html" target="_top" xlink:title="Class that manages the physical properties model which are required to calculate the various physical...">
+<g id="a_Node000000"><a xlink:href="classPhysicalPropertiesManager.html" target="_top" xlink:title="Manages the physical properties model which are required to calculate the various physical properties...">
 <polygon fill="white" stroke="#666666" points="148.75,-20.75 0,-20.75 0,0 148.75,0 148.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="74.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">PhysicalPropertiesManager</text>
 </a>

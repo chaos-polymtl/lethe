@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Class that assembles the core (cells) of the CLS equation for DG elements. This class assembles the w...">
+<g id="a_Node000001"><a xlink:title="Assembles the core (cells) of the CLS equation for DG elements.">
 <polygon fill="#999999" stroke="#666666" points="137.88,-33.5 13.88,-33.5 13.88,0 137.88,0 137.88,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="21.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">CLSAssemblerDGCore</text>
 <text xml:space="preserve" text-anchor="middle" x="75.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>

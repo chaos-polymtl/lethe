@@ -626,9 +626,15 @@
 </section>
 <section id="doxygen-documentation">
 <h2>Doxygen Documentation<a class="headerlink" href="#doxygen-documentation" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Every function is documented in its header with Doxygen: a <code class="docutils literal notranslate"><span class="pre">&#64;brief</span></code>, a <code class="docutils literal notranslate"><span class="pre">&#64;param</span></code> for each argument, a <code class="docutils literal notranslate"><span class="pre">&#64;tparam</span></code> for each template parameter and a <code class="docutils literal notranslate"><span class="pre">&#64;return</span></code> if it returns a value.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">&#64;brief</span></code> is one or two short sentences that state what the function does. Details, such as the method, the assumptions, or the references, go in a paragraph after it.</p></li>
+</ul>
 <p>Write the equations and math symbols of the Doxygen documentation in LaTeX: <code class="docutils literal notranslate"><span class="pre">\f$</span> <span class="pre">...</span> <span class="pre">\f$</span></code> for an inline formula and <code class="docutils literal notranslate"><span class="pre">\f[</span> <span class="pre">...</span> <span class="pre">\f]</span></code> for a displayed equation. Units, such as <code class="docutils literal notranslate"><span class="pre">m^3/s</span></code>, and the comments inside functions stay in plain text.</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
-<span class="cm"> * @brief Moments of the log-normal distribution of the nuclei sizes,</span>
+<span class="cm"> * @brief Moments of the log-normal distribution of the nuclei sizes.</span>
+<span class="cm"> *</span>
+<span class="cm"> * The moment of order \f$k\f$ is</span>
 <span class="cm"> * \f[</span>
 <span class="cm"> * E[\xi^k] = \exp\left(k \mu + \frac{k^2 s^2}{2}\right),</span>
 <span class="cm"> * \f]</span>

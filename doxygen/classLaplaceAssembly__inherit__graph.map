@@ -1,5 +1,5 @@
 <map id="LaplaceAssembly&lt; dim &gt;" name="LaplaceAssembly&lt; dim &gt;">
-<area shape="rect" id="Node000001" title="Class that assembles a Poisson problem for all velocity components and pressure variables...." alt="" coords="14,98,205,126"/>
+<area shape="rect" id="Node000001" title="Assemble a Poisson problem for all velocity components and pressure variables according to the follow..." alt="" coords="14,98,205,126"/>
 <area shape="rect" id="Node000002" href="$classPhysicsAssemblerBase.html" title=" " alt="" coords="5,5,214,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,64,112,98,107,96,108,68"/>
 </map>

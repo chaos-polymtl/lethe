@@ -226,10 +226,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class HeatTransfer&lt; dim &gt;</div><p>Implementation of heat transfer as an auxiliary physics. The heat equation is weakly coupled to the velocity field. Equation solved:  \( \rho C_p \cdot \left( \frac{dT}{dt} + u \cdot \nabla T \right) =
-k \cdot \nabla^2 T + \tau : \nabla u \). </p>
+class HeatTransfer&lt; dim &gt;</div><p>Implementation of heat transfer as an auxiliary physics. </p>
+<p>The heat equation is weakly coupled to the velocity field. Equation solved:  \( \rho C_p \cdot \left( \frac{dT}{dt} + u \cdot \nabla T \right) =
+k \cdot \nabla^2 T + \tau : \nabla u \) </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00060">60</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00061">61</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a05d42bde180f27c31b710e5efe296971" name="a05d42bde180f27c31b710e5efe296971"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a05d42bde180f27c31b710e5efe296971">&#9670;&#160;</a></span>HeatTransfer()</h2>
@@ -270,7 +271,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Constructor of the <a class="el" href="classHeatTransfer.html" title="Implementation of heat transfer as an auxiliary physics. The heat equation is weakly coupled to the v...">HeatTransfer</a> object. </p>
+<p>Constructor of the <a class="el" href="classHeatTransfer.html" title="Implementation of heat transfer as an auxiliary physics.">HeatTransfer</a> object. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">multiphysics_interface</td><td>Map of the auxiliary physics that will be solved on top of a computational fluid dynamic simulation.</td></tr>
@@ -281,9 +282,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00081">81</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00082">82</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="auxiliary__physics_8h_source.html#l00056">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;::AuxiliaryPhysics()</a>, <a class="el" href="heat__transfer_8h_source.html#l00903">average_temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00774">cell_quadrature</a>, <a class="el" href="heat__transfer_8h_source.html#l00723">computing_timer</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00779">face_quadrature</a>, <a class="el" href="heat__transfer_8h_source.html#l00754">fe</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="bdf_8h_source.html#l00084">maximum_number_of_previous_solutions()</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="physics__solver_8h_source.html#l00176">PhysicsSolver&lt; GlobalVectorType &gt;::physics_solving_strategy</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00844">previous_solutions</a>, <a class="el" href="heat__transfer_8h_source.html#l00859">previous_solutions_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00744">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00852">solution_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00942">temperature_isocontour_bounding_values_tables</a>, <a class="el" href="heat__transfer_8h_source.html#l00769">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00898">thermal_conductivity_models</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="auxiliary__physics_8h_source.html#l00057">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;::AuxiliaryPhysics()</a>, <a class="el" href="heat__transfer_8h_source.html#l00921">average_temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00786">cell_quadrature</a>, <a class="el" href="heat__transfer_8h_source.html#l00733">computing_timer</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00791">face_quadrature</a>, <a class="el" href="heat__transfer_8h_source.html#l00765">fe</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="bdf_8h_source.html#l00084">maximum_number_of_previous_solutions()</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="physics__solver_8h_source.html#l00185">PhysicsSolver&lt; GlobalVectorType &gt;::physics_solving_strategy</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00858">previous_solutions</a>, <a class="el" href="heat__transfer_8h_source.html#l00874">previous_solutions_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00755">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00867">solution_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00960">temperature_isocontour_bounding_values_tables</a>, <a class="el" href="heat__transfer_8h_source.html#l00781">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00916">thermal_conductivity_models</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -327,7 +328,7 @@ template&lt;int dim&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cell</td><td>The cell for which the local matrix is assembled.</td></tr>
-    <tr><td class="paramname">scratch_data</td><td>The scratch data which is used to store the calculated finite element information at the gauss point. See the documentation for <a class="el" href="classHeatTransferScratchData.html" title="Class that stores the information required by the assembly procedure for a heat transfer advection-di...">HeatTransferScratchData</a> for more information</td></tr>
+    <tr><td class="paramname">scratch_data</td><td>The scratch data which is used to store the calculated finite element information at the gauss point. See the documentation for <a class="el" href="classHeatTransferScratchData.html" title="Store the information required by the assembly procedure for a heat transfer advection-diffusion equa...">HeatTransferScratchData</a> for more information</td></tr>
     <tr><td class="paramname">copy_data</td><td>The copy data which is used to store the results of the assembly over a cell </td></tr>
   </table>
   </dd>
@@ -335,7 +336,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00488">488</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00875">assemblers</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00431">HeatTransferScratchData&lt; dim &gt;::calculate_physical_properties()</a>, <a class="el" href="copy__data_8h_source.html#l00113">StabilizedMethodsCopyData::cell_is_local</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="multiphysics_8h_source.html#l00046">electromagnetics</a>, <a class="el" href="heat__transfer_8h_source.html#l00798">evaluation_point</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="copy__data_8h_source.html#l00106">StabilizedMethodsCopyData::local_dof_indices</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="heat__transfer_8h_source.html#l00844">previous_solutions</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00154">HeatTransferScratchData&lt; dim &gt;::reinit()</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00362">HeatTransferScratchData&lt; dim &gt;::reinit_cls()</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00253">HeatTransferScratchData&lt; dim &gt;::reinit_fluid_dynamics()</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00414">HeatTransferScratchData&lt; dim &gt;::reinit_time_harmonic_maxwell()</a>, <a class="el" href="copy__data_8h_source.html#l00092">StabilizedMethodsCopyData::reset()</a>, <a class="el" href="heat__transfer_8h_source.html#l00744">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00892">assemblers</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00431">HeatTransferScratchData&lt; dim &gt;::calculate_physical_properties()</a>, <a class="el" href="copy__data_8h_source.html#l00114">StabilizedMethodsCopyData::cell_is_local</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="multiphysics_8h_source.html#l00046">electromagnetics</a>, <a class="el" href="heat__transfer_8h_source.html#l00810">evaluation_point</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="copy__data_8h_source.html#l00107">StabilizedMethodsCopyData::local_dof_indices</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="heat__transfer_8h_source.html#l00858">previous_solutions</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00154">HeatTransferScratchData&lt; dim &gt;::reinit()</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00362">HeatTransferScratchData&lt; dim &gt;::reinit_cls()</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00253">HeatTransferScratchData&lt; dim &gt;::reinit_fluid_dynamics()</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00414">HeatTransferScratchData&lt; dim &gt;::reinit_time_harmonic_maxwell()</a>, <a class="el" href="copy__data_8h_source.html#l00093">StabilizedMethodsCopyData::reset()</a>, <a class="el" href="heat__transfer_8h_source.html#l00755">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -377,7 +378,7 @@ template&lt;int dim&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cell</td><td>The cell for which the local matrix is assembled.</td></tr>
-    <tr><td class="paramname">scratch_data</td><td>The scratch data which is used to store the calculated finite element information at the gauss point. See the documentation for <a class="el" href="classHeatTransferScratchData.html" title="Class that stores the information required by the assembly procedure for a heat transfer advection-di...">HeatTransferScratchData</a> for more information</td></tr>
+    <tr><td class="paramname">scratch_data</td><td>The scratch data which is used to store the calculated finite element information at the gauss point. See the documentation for <a class="el" href="classHeatTransferScratchData.html" title="Store the information required by the assembly procedure for a heat transfer advection-diffusion equa...">HeatTransferScratchData</a> for more information</td></tr>
     <tr><td class="paramname">copy_data</td><td>The copy data which is used to store the results of the assembly over a cell </td></tr>
   </table>
   </dd>
@@ -385,7 +386,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00685">685</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00875">assemblers</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00431">HeatTransferScratchData&lt; dim &gt;::calculate_physical_properties()</a>, <a class="el" href="copy__data_8h_source.html#l00113">StabilizedMethodsCopyData::cell_is_local</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="multiphysics_8h_source.html#l00046">electromagnetics</a>, <a class="el" href="heat__transfer_8h_source.html#l00798">evaluation_point</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="copy__data_8h_source.html#l00106">StabilizedMethodsCopyData::local_dof_indices</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="heat__transfer_8h_source.html#l00844">previous_solutions</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00154">HeatTransferScratchData&lt; dim &gt;::reinit()</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00362">HeatTransferScratchData&lt; dim &gt;::reinit_cls()</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00253">HeatTransferScratchData&lt; dim &gt;::reinit_fluid_dynamics()</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00414">HeatTransferScratchData&lt; dim &gt;::reinit_time_harmonic_maxwell()</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00157">HeatTransferScratchData&lt; dim &gt;::reinit_velocity_gradient()</a>, <a class="el" href="copy__data_8h_source.html#l00092">StabilizedMethodsCopyData::reset()</a>, <a class="el" href="heat__transfer_8h_source.html#l00744">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00892">assemblers</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00431">HeatTransferScratchData&lt; dim &gt;::calculate_physical_properties()</a>, <a class="el" href="copy__data_8h_source.html#l00114">StabilizedMethodsCopyData::cell_is_local</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="multiphysics_8h_source.html#l00046">electromagnetics</a>, <a class="el" href="heat__transfer_8h_source.html#l00810">evaluation_point</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="copy__data_8h_source.html#l00107">StabilizedMethodsCopyData::local_dof_indices</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="heat__transfer_8h_source.html#l00858">previous_solutions</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00154">HeatTransferScratchData&lt; dim &gt;::reinit()</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00362">HeatTransferScratchData&lt; dim &gt;::reinit_cls()</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00253">HeatTransferScratchData&lt; dim &gt;::reinit_fluid_dynamics()</a>, <a class="el" href="heat__transfer__scratch__data_8cc_source.html#l00414">HeatTransferScratchData&lt; dim &gt;::reinit_time_harmonic_maxwell()</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00161">HeatTransferScratchData&lt; dim &gt;::reinit_velocity_gradient()</a>, <a class="el" href="copy__data_8h_source.html#l00093">StabilizedMethodsCopyData::reset()</a>, <a class="el" href="heat__transfer_8h_source.html#l00755">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -411,7 +412,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00032">32</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8cc_source.html#l00053">assemble_nitsche_heat_restriction()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00430">assemble_system_matrix()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00627">assemble_system_rhs()</a>, and <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8cc_source.html#l00053">assemble_nitsche_heat_restriction()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00430">assemble_system_matrix()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00627">assemble_system_rhs()</a>, and <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -443,7 +444,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00053">53</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00798">evaluation_point</a>, <a class="el" href="heat__transfer_8h_source.html#l00754">fe</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00828">system_matrix</a>, <a class="el" href="heat__transfer_8h_source.html#l00817">system_rhs</a>, and <a class="el" href="heat__transfer_8h_source.html#l00824">zero_constraints</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00810">evaluation_point</a>, <a class="el" href="heat__transfer_8h_source.html#l00765">fe</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00842">system_matrix</a>, <a class="el" href="heat__transfer_8h_source.html#l00829">system_rhs</a>, and <a class="el" href="heat__transfer_8h_source.html#l00838">zero_constraints</a>.</p>
 
 </div>
 </div>
@@ -469,7 +470,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00044">44</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8cc_source.html#l00053">assemble_nitsche_heat_restriction()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00627">assemble_system_rhs()</a>, and <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8cc_source.html#l00053">assemble_nitsche_heat_restriction()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00627">assemble_system_rhs()</a>, and <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -504,7 +505,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00430">430</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8cc_source.html#l00488">assemble_local_system_matrix()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00053">assemble_nitsche_heat_restriction()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00945">calculate_delta_T_ref()</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00723">computing_timer</a>, <a class="el" href="heat__transfer_8cc_source.html#l00612">copy_local_matrix_to_global_matrix()</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="multiphysics_8h_source.html#l00046">electromagnetics</a>, <a class="el" href="heat__transfer_8h_source.html#l00754">fe</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="heat__transfer_8cc_source.html#l00276">setup_assemblers()</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00828">system_matrix</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8cc_source.html#l00488">assemble_local_system_matrix()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00053">assemble_nitsche_heat_restriction()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00945">calculate_delta_T_ref()</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00733">computing_timer</a>, <a class="el" href="heat__transfer_8cc_source.html#l00612">copy_local_matrix_to_global_matrix()</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="multiphysics_8h_source.html#l00046">electromagnetics</a>, <a class="el" href="heat__transfer_8h_source.html#l00765">fe</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="heat__transfer_8cc_source.html#l00276">setup_assemblers()</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00842">system_matrix</a>.</p>
 
 </div>
 </div>
@@ -539,7 +540,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00627">627</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8cc_source.html#l00685">assemble_local_system_rhs()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00053">assemble_nitsche_heat_restriction()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00945">calculate_delta_T_ref()</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00723">computing_timer</a>, <a class="el" href="heat__transfer_8cc_source.html#l00812">copy_local_rhs_to_global_rhs()</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="multiphysics_8h_source.html#l00046">electromagnetics</a>, <a class="el" href="heat__transfer_8h_source.html#l00754">fe</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="heat__transfer_8cc_source.html#l00276">setup_assemblers()</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00817">system_rhs</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8cc_source.html#l00685">assemble_local_system_rhs()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00053">assemble_nitsche_heat_restriction()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00945">calculate_delta_T_ref()</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00733">computing_timer</a>, <a class="el" href="heat__transfer_8cc_source.html#l00812">copy_local_rhs_to_global_rhs()</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="multiphysics_8h_source.html#l00046">electromagnetics</a>, <a class="el" href="heat__transfer_8h_source.html#l00765">fe</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="heat__transfer_8cc_source.html#l00276">setup_assemblers()</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00829">system_rhs</a>.</p>
 
 </div>
 </div>
@@ -571,7 +572,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00945">945</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="time__integration__utilities_8h_source.html#l00015">is_steady()</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00844">previous_solutions</a>, and <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="time__integration__utilities_8h_source.html#l00015">is_steady()</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00858">previous_solutions</a>, and <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -596,7 +597,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00971">971</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00774">cell_quadrature</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00754">fe</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00744">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00769">temperature_mapping</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00786">cell_quadrature</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00765">fe</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00755">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00781">temperature_mapping</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -642,7 +643,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01326">1326</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8cc_source.html#l01350">compute_kelly()</a>, <a class="el" href="heat__transfer_8h_source.html#l00754">fe</a>, <a class="el" href="parameters_8h_source.html#l02098">Parameters::MultipleAdaptationParameters::kelly</a>, and <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8cc_source.html#l01350">compute_kelly()</a>, <a class="el" href="heat__transfer_8h_source.html#l00765">fe</a>, <a class="el" href="parameters_8h_source.html#l02106">Parameters::MultipleAdaptationParameters::kelly</a>, and <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>.</p>
 
 </div>
 </div>
@@ -667,7 +668,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Compute the Kelly error estimator on the temperature variable for mesh refinement. See : <a href="https://www.dealii.org/current/doxygen/deal.II/classKellyErrorEstimator.html">https://www.dealii.org/current/doxygen/deal.II/classKellyErrorEstimator.html</a> for more information on the Kelly error estimator. </p>
+<p>Compute the Kelly error estimator on the temperature variable for mesh refinement. </p>
+<p>See : <a href="https://www.dealii.org/current/doxygen/deal.II/classKellyErrorEstimator.html">https://www.dealii.org/current/doxygen/deal.II/classKellyErrorEstimator.html</a> for more information on the Kelly error estimator.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">estimated_error_per_cell</td><td>The deal.II vector of estimated_error_per_cell </td></tr>
@@ -678,7 +680,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01350">1350</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00779">face_quadrature</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, and <a class="el" href="heat__transfer_8h_source.html#l00769">temperature_mapping</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00791">face_quadrature</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, and <a class="el" href="heat__transfer_8h_source.html#l00781">temperature_mapping</a>.</p>
 
 </div>
 </div>
@@ -711,7 +713,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00612">612</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00113">StabilizedMethodsCopyData::cell_is_local</a>, <a class="el" href="copy__data_8h_source.html#l00106">StabilizedMethodsCopyData::local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00104">StabilizedMethodsCopyData::local_matrix</a>, <a class="el" href="heat__transfer_8h_source.html#l00828">system_matrix</a>, and <a class="el" href="heat__transfer_8h_source.html#l00824">zero_constraints</a>.</p>
+<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00114">StabilizedMethodsCopyData::cell_is_local</a>, <a class="el" href="copy__data_8h_source.html#l00107">StabilizedMethodsCopyData::local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00105">StabilizedMethodsCopyData::local_matrix</a>, <a class="el" href="heat__transfer_8h_source.html#l00842">system_matrix</a>, and <a class="el" href="heat__transfer_8h_source.html#l00838">zero_constraints</a>.</p>
 
 </div>
 </div>
@@ -744,7 +746,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00812">812</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00113">StabilizedMethodsCopyData::cell_is_local</a>, <a class="el" href="copy__data_8h_source.html#l00106">StabilizedMethodsCopyData::local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00105">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="heat__transfer_8h_source.html#l00817">system_rhs</a>, and <a class="el" href="heat__transfer_8h_source.html#l00824">zero_constraints</a>.</p>
+<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00114">StabilizedMethodsCopyData::cell_is_local</a>, <a class="el" href="copy__data_8h_source.html#l00107">StabilizedMethodsCopyData::local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00106">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="heat__transfer_8h_source.html#l00829">system_rhs</a>, and <a class="el" href="heat__transfer_8h_source.html#l00838">zero_constraints</a>.</p>
 
 </div>
 </div>
@@ -779,7 +781,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01016">1016</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00500">announce_string()</a>, <a class="el" href="heat__transfer_8h_source.html#l00723">computing_timer</a>, <a class="el" href="parameters_8h_source.html#l01051">Parameters::Timer::end</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">error_table</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="parameters_8h_source.html#l00063">Parameters::quiet</a>, <a class="el" href="heat__transfer_8h_source.html#l00744">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l00091">Parameters::SimulationControl::steady</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="heat__transfer_8h_source.html#l00733">computing_timer</a>, <a class="el" href="parameters_8h_source.html#l01055">Parameters::Timer::end</a>, <a class="el" href="heat__transfer_8h_source.html#l00773">error_table</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="parameters_8h_source.html#l00063">Parameters::quiet</a>, <a class="el" href="heat__transfer_8h_source.html#l00755">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -815,7 +817,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00826">826</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00920">average_heat_flux_postprocessors</a>, <a class="el" href="heat__transfer_8h_source.html#l00903">average_temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00908">average_temperature_to_output</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00914">heat_flux_postprocessors</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00898">thermal_conductivity_models</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00938">average_heat_flux_postprocessors</a>, <a class="el" href="heat__transfer_8h_source.html#l00921">average_temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00926">average_temperature_to_output</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00932">heat_flux_postprocessors</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00916">thermal_conductivity_models</a>.</p>
 
 </div>
 </div>
@@ -851,7 +853,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01366">1366</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00761">error_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00889">heat_flux_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00931">melt_volume_alge_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00936">melt_volume_geo_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00881">statistics_table</a>, <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>, and <a class="el" href="heat__transfer_8h_source.html#l00942">temperature_isocontour_bounding_values_tables</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00773">error_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00907">heat_flux_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00949">melt_volume_alge_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00954">melt_volume_geo_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00898">statistics_table</a>, <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>, and <a class="el" href="heat__transfer_8h_source.html#l00960">temperature_isocontour_bounding_values_tables</a>.</p>
 
 </div>
 </div>
@@ -880,14 +882,15 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Getter method to access the private attribute dof_handler for the physic currently solved. NB : dof_handler is now passed to the multiphysics interface at the end of the setup_dofs method. </p>
+<p>Getter method to access the private attribute dof_handler for the physic currently solved. </p>
+<p>NB : dof_handler is now passed to the multiphysics interface at the end of the setup_dofs method.</p>
 <dl class="section return"><dt>Returns</dt><dd>A list of the indices of the degrees of freedom. </dd></dl>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#af12247ba26a29f99e637d62ed93d1e92">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00355">355</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00361">361</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>.</p>
 
 </div>
 </div>
@@ -921,9 +924,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classPhysicsSolver.html#afb198eb8763f9770a48edccd21073731">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00367">367</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00373">373</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00798">evaluation_point</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00810">evaluation_point</a>.</p>
 
 </div>
 </div>
@@ -957,9 +960,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classPhysicsSolver.html#ae6cc2bfa320526e438a44bd6dc8ee804">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00380">380</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00386">386</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00803">local_evaluation_point</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00815">local_evaluation_point</a>.</p>
 
 </div>
 </div>
@@ -993,9 +996,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classPhysicsSolver.html#afb66d0340d77e712bca30814eef04e5d">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00392">392</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00398">398</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00809">newton_update</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00821">newton_update</a>.</p>
 
 </div>
 </div>
@@ -1029,9 +1032,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classPhysicsSolver.html#abf527a264ed49a5327db8f48e16ee182">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00432">432</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00439">439</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00823">nonzero_constraints</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00837">nonzero_constraints</a>.</p>
 
 </div>
 </div>
@@ -1060,14 +1063,15 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Getter method to access the private attribute present_solution for the physic currently solved. NB : present_solution is now passed to the multiphysics interface at the end of the setup_dofs method. </p>
+<p>Getter method to access the private attribute present_solution for the physic currently solved. </p>
+<p>NB : present_solution is now passed to the multiphysics interface at the end of the setup_dofs method.</p>
 <dl class="section return"><dt>Returns</dt><dd>A vector containing all the values of the solution. </dd></dl>
 
 <p>Implements <a class="el" href="classPhysicsSolver.html#a0a64669b4bbd93475dc816a8291a588f">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00406">406</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00413">413</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>.</p>
 
 </div>
 </div>
@@ -1096,14 +1100,15 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Return the metric for residual rescaling. By default, should return 1. If the rescale_residual_by_volume is set to true, the method returns the global volume of the triangulation. </p>
+<p>Return the metric for residual rescaling. </p>
+<p>By default, should return 1. If the rescale_residual_by_volume is set to true, the method returns the global volume of the triangulation.</p>
 <dl class="section return"><dt>Returns</dt><dd>Rescale metric. </dd></dl>
 
 <p>Implements <a class="el" href="classPhysicsSolver.html#a365035283c1495135aaee11de8abaa19">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00457">457</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00465">465</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00769">temperature_mapping</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00781">temperature_mapping</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -1137,9 +1142,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classPhysicsSolver.html#aaadb8be69e716aaa9541f4984a20508f">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00418">418</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00425">425</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00817">system_rhs</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00829">system_rhs</a>.</p>
 
 </div>
 </div>
@@ -1172,9 +1177,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classPhysicsSolver.html#abfa7bc1385779d5c7175411f4c8e3264">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00441">441</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00448">448</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00809">newton_update</a>, and <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00821">newton_update</a>, and <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>.</p>
 
 </div>
 </div>
@@ -1209,7 +1214,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01266">1266</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00500">announce_string()</a>, <a class="el" href="heat__transfer_8h_source.html#l00723">computing_timer</a>, and <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="heat__transfer_8h_source.html#l00733">computing_timer</a>, and <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>.</p>
 
 </div>
 </div>
@@ -1244,7 +1249,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01052">1052</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, and <a class="el" href="heat__transfer_8h_source.html#l00844">previous_solutions</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, and <a class="el" href="heat__transfer_8h_source.html#l00858">previous_solutions</a>.</p>
 
 </div>
 </div>
@@ -1279,7 +1284,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01293">1293</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00903">average_temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00788">locally_owned_dofs</a>, <a class="el" href="heat__transfer_8h_source.html#l00823">nonzero_constraints</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00844">previous_solutions</a>, <a class="el" href="heat__transfer_8h_source.html#l00859">previous_solutions_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00852">solution_transfer</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00921">average_temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00800">locally_owned_dofs</a>, <a class="el" href="heat__transfer_8h_source.html#l00837">nonzero_constraints</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00858">previous_solutions</a>, <a class="el" href="heat__transfer_8h_source.html#l00874">previous_solutions_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00867">solution_transfer</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -1308,13 +1313,14 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Postprocess the auxiliary physics results. Post-processing this case implies the calculation of all derived quantities using the solution vector of the physics. It does not concern the output of the solution using the DataOutObject, which is accomplished through the attach_solution_to_output function. </p>
+<p>Postprocess the auxiliary physics results. </p>
+<p>Post-processing this case implies the calculation of all derived quantities using the solution vector of the physics. It does not concern the output of the solution using the DataOutObject, which is accomplished through the attach_solution_to_output function </p>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#a5cddfe1a7224404a899d7564d908d098">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01063">1063</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00903">average_temperature</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l01232">calculate_L2_error()</a>, <a class="el" href="heat__transfer_8h_source.html#l00723">computing_timer</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">error_table</a>, <a class="el" href="parameters_8h_source.html#l00076">Parameters::fluid_0</a>, <a class="el" href="parameters_8h_source.html#l00077">Parameters::fluid_1</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8cc_source.html#l02180">postprocess_algebraic_melt_volume()</a>, <a class="el" href="heat__transfer_8cc_source.html#l02355">postprocess_geometric_melt_volume_and_surface()</a>, <a class="el" href="heat__transfer_8cc_source.html#l02505">postprocess_heat_flux_on_bc()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00174">postprocess_heat_flux_on_nitsche_ib()</a>, <a class="el" href="interface__tools_8cc_source.html#l01767">InterfaceTools::postprocess_isocontour_bounding_values()</a>, <a class="el" href="heat__transfer_8cc_source.html#l01953">postprocess_temperature_statistics()</a>, <a class="el" href="heat__transfer_8cc_source.html#l02785">postprocess_thermal_energy_in_fluid()</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00744">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00769">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>, <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>, <a class="el" href="heat__transfer_8cc_source.html#l02336">write_algebraic_melt_volume()</a>, <a class="el" href="heat__transfer_8cc_source.html#l02485">write_geometric_melt_volume()</a>, <a class="el" href="heat__transfer_8cc_source.html#l02995">write_heat_flux()</a>, <a class="el" href="interface__tools_8cc_source.html#l01871">InterfaceTools::write_isocontour_bounding_values_tables()</a>, and <a class="el" href="heat__transfer_8cc_source.html#l02162">write_temperature_statistics()</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00921">average_temperature</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l01232">calculate_L2_error()</a>, <a class="el" href="heat__transfer_8h_source.html#l00733">computing_timer</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00773">error_table</a>, <a class="el" href="parameters_8h_source.html#l00077">Parameters::fluid_0</a>, <a class="el" href="parameters_8h_source.html#l00078">Parameters::fluid_1</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8cc_source.html#l02180">postprocess_algebraic_melt_volume()</a>, <a class="el" href="heat__transfer_8cc_source.html#l02355">postprocess_geometric_melt_volume_and_surface()</a>, <a class="el" href="heat__transfer_8cc_source.html#l02505">postprocess_heat_flux_on_bc()</a>, <a class="el" href="heat__transfer_8cc_source.html#l00174">postprocess_heat_flux_on_nitsche_ib()</a>, <a class="el" href="interface__tools_8cc_source.html#l01767">InterfaceTools::postprocess_isocontour_bounding_values()</a>, <a class="el" href="heat__transfer_8cc_source.html#l01953">postprocess_temperature_statistics()</a>, <a class="el" href="heat__transfer_8cc_source.html#l02785">postprocess_thermal_energy_in_fluid()</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00755">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00781">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>, <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>, <a class="el" href="heat__transfer_8cc_source.html#l02336">write_algebraic_melt_volume()</a>, <a class="el" href="heat__transfer_8cc_source.html#l02485">write_geometric_melt_volume()</a>, <a class="el" href="heat__transfer_8cc_source.html#l02995">write_heat_flux()</a>, <a class="el" href="interface__tools_8cc_source.html#l01871">InterfaceTools::write_isocontour_bounding_values_tables()</a>, and <a class="el" href="heat__transfer_8cc_source.html#l02162">write_temperature_statistics()</a>.</p>
 
 </div>
 </div>
@@ -1343,12 +1349,13 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Compute the algebraic (phase indicator and liquid fraction weighted) melt volume (3D) or surface (2D) in a domain. The monitored fluid must be selected with <a class="el" href="classParameters_1_1PostProcessing.html#a80e3523df4e5252ee9a373e6cc0dd2d2" title="FluidIndicator corresponding to the fluid which has phase change.">Parameters::PostProcessing::monitored_fluid_with_phase_change</a>. </p>
+<p>Compute the algebraic (phase indicator and liquid fraction weighted) melt volume (3D) or surface (2D) in a domain. </p>
+<p>The monitored fluid must be selected with <a class="el" href="classParameters_1_1PostProcessing.html#a80e3523df4e5252ee9a373e6cc0dd2d2" title="FluidIndicator corresponding to the fluid which has phase change.">Parameters::PostProcessing::monitored_fluid_with_phase_change</a>.</p>
 <dl class="section remark"><dt>Remarks</dt><dd>For CLS multiphase flow, only one of the fluids can be monitored. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l02180">2180</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="phase__change_8h_source.html#l00021">calculate_liquid_fraction()</a>, <a class="el" href="heat__transfer_8h_source.html#l00774">cell_quadrature</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00754">fe</a>, <a class="el" href="parameters_8h_source.html#l00076">Parameters::fluid_0</a>, <a class="el" href="parameters_8h_source.html#l00077">Parameters::fluid_1</a>, <a class="el" href="heat__transfer_8h_source.html#l00931">melt_volume_alge_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00744">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00769">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
+<p class="reference">References <a class="el" href="phase__change_8h_source.html#l00021">calculate_liquid_fraction()</a>, <a class="el" href="heat__transfer_8h_source.html#l00786">cell_quadrature</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00765">fe</a>, <a class="el" href="parameters_8h_source.html#l00077">Parameters::fluid_0</a>, <a class="el" href="parameters_8h_source.html#l00078">Parameters::fluid_1</a>, <a class="el" href="heat__transfer_8h_source.html#l00949">melt_volume_alge_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00755">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00781">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>
@@ -1377,12 +1384,13 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Compute the geometric melt volume (3D) or surface (2D) and the contour surface area (3D) or length (2D) in a domain. The melt region is delimited by the <a class="el" href="classParameters_1_1PostProcessing.html#add8657ebd771ad00c333891f3cdb7790" title="Melting temperature iso-value.">Parameters::PostProcessing::melting_temperature</a> isosurface (3D) or isocurve (2D) within the subdomain occupied by the fluid selected with <a class="el" href="classParameters_1_1PostProcessing.html#a80e3523df4e5252ee9a373e6cc0dd2d2" title="FluidIndicator corresponding to the fluid which has phase change.">Parameters::PostProcessing::monitored_fluid_with_phase_change</a>. </p>
+<p>Compute the geometric melt volume (3D) or surface (2D) and the contour surface area (3D) or length (2D) in a domain. </p>
+<p>The melt region is delimited by the <a class="el" href="classParameters_1_1PostProcessing.html#add8657ebd771ad00c333891f3cdb7790" title="Melting temperature iso-value.">Parameters::PostProcessing::melting_temperature</a> isosurface (3D) or isocurve (2D) within the subdomain occupied by the fluid selected with <a class="el" href="classParameters_1_1PostProcessing.html#a80e3523df4e5252ee9a373e6cc0dd2d2" title="FluidIndicator corresponding to the fluid which has phase change.">Parameters::PostProcessing::monitored_fluid_with_phase_change</a>.</p>
 <dl class="section remark"><dt>Remarks</dt><dd>For CLS multiphase flow, only one of the fluids can be monitored. The volume is computed as the geometrical volume with respect to the phase indicator isocurve (isosurface) of value 0.5. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l02355">2355</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00754">fe</a>, <a class="el" href="parameters_8h_source.html#l00077">Parameters::fluid_1</a>, <a class="el" href="interface__tools_8cc_source.html#l00073">InterfaceTools::integrate_volume_and_surface()</a>, <a class="el" href="heat__transfer_8h_source.html#l00936">melt_volume_geo_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00744">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
+<p class="reference">References <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00765">fe</a>, <a class="el" href="parameters_8h_source.html#l00078">Parameters::fluid_1</a>, <a class="el" href="interface__tools_8cc_source.html#l00073">InterfaceTools::integrate_volume_and_surface()</a>, <a class="el" href="heat__transfer_8h_source.html#l00954">melt_volume_geo_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00755">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>
@@ -1427,7 +1435,7 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l02505">2505</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00307">calculate_point_property()</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00779">face_quadrature</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="heat__transfer_8h_source.html#l00889">heat_flux_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00744">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00769">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00898">thermal_conductivity_models</a>, <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00307">calculate_point_property()</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00791">face_quadrature</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="heat__transfer_8h_source.html#l00907">heat_flux_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00755">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00781">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00916">thermal_conductivity_models</a>, <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>
@@ -1459,7 +1467,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00174">174</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00754">fe</a>, <a class="el" href="heat__transfer_8h_source.html#l00889">heat_flux_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00765">fe</a>, <a class="el" href="heat__transfer_8h_source.html#l00907">heat_flux_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>
@@ -1515,7 +1523,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01953">1953</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00903">average_temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00774">cell_quadrature</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00754">fe</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8cc_source.html#l03013">set_phase_coefficient()</a>, <a class="el" href="heat__transfer_8h_source.html#l00744">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00881">statistics_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00769">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00921">average_temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00786">cell_quadrature</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00765">fe</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8cc_source.html#l03013">set_phase_coefficient()</a>, <a class="el" href="heat__transfer_8h_source.html#l00755">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00898">statistics_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00781">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>
@@ -1573,7 +1581,7 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l02785">2785</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00307">calculate_point_property()</a>, <a class="el" href="heat__transfer_8h_source.html#l00774">cell_quadrature</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="heat__transfer_8h_source.html#l00889">heat_flux_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8cc_source.html#l03013">set_phase_coefficient()</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00769">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00307">calculate_point_property()</a>, <a class="el" href="heat__transfer_8h_source.html#l00786">cell_quadrature</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="heat__transfer_8h_source.html#l00907">heat_flux_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8cc_source.html#l03013">set_phase_coefficient()</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00781">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>
@@ -1608,7 +1616,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01277">1277</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00903">average_temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00844">previous_solutions</a>, <a class="el" href="heat__transfer_8h_source.html#l00859">previous_solutions_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00852">solution_transfer</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00921">average_temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00858">previous_solutions</a>, <a class="el" href="heat__transfer_8h_source.html#l00874">previous_solutions_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00867">solution_transfer</a>.</p>
 
 </div>
 </div>
@@ -1649,7 +1657,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01476">1476</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00903">average_temperature</a>, <a class="el" href="core_2utilities_8h_source.html#l00634">deserialize_tables_vector()</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8cc_source.html#l01366">gather_tables()</a>, <a class="el" href="heat__transfer_8h_source.html#l00788">locally_owned_dofs</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00844">previous_solutions</a>, <a class="el" href="heat__transfer_8h_source.html#l00744">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00852">solution_transfer</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00921">average_temperature</a>, <a class="el" href="core_2utilities_8h_source.html#l00638">deserialize_tables_vector()</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8cc_source.html#l01366">gather_tables()</a>, <a class="el" href="heat__transfer_8h_source.html#l00800">locally_owned_dofs</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00858">previous_solutions</a>, <a class="el" href="heat__transfer_8h_source.html#l00755">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00867">solution_transfer</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -1678,13 +1686,14 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Set up the initial conditions associated with the physics. heat_transfer allows a temperature function initial condition over the the domain. </p>
+<p>Set up the initial conditions associated with the physics. </p>
+<p>heat_transfer allows a temperature function initial condition over the the domain. </p>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#aeecb470de43133aa878a5e9499509b31">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01754">1754</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00809">newton_update</a>, <a class="el" href="heat__transfer_8h_source.html#l00823">nonzero_constraints</a>, <a class="el" href="heat__transfer_8cc_source.html#l01052">percolate_time_vectors()</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00769">temperature_mapping</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00821">newton_update</a>, <a class="el" href="heat__transfer_8h_source.html#l00837">nonzero_constraints</a>, <a class="el" href="heat__transfer_8cc_source.html#l01052">percolate_time_vectors()</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00781">temperature_mapping</a>.</p>
 
 </div>
 </div>
@@ -1738,7 +1747,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l03013">3013</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l00076">Parameters::fluid_0</a>, and <a class="el" href="parameters_8h_source.html#l00077">Parameters::fluid_1</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l00077">Parameters::fluid_0</a>, and <a class="el" href="parameters_8h_source.html#l00078">Parameters::fluid_1</a>.</p>
 
 </div>
 </div>
@@ -1763,7 +1772,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01790">1790</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00838">amg_preconditioner</a>, <a class="el" href="heat__transfer_8h_source.html#l00723">computing_timer</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00754">fe</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00828">system_matrix</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00852">amg_preconditioner</a>, <a class="el" href="heat__transfer_8h_source.html#l00733">computing_timer</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00765">fe</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00842">system_matrix</a>.</p>
 
 </div>
 </div>
@@ -1796,7 +1805,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l00276">276</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00875">assemblers</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00146">Parameters::none</a>, <a class="el" href="heat__transfer_8h_source.html#l00744">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00042">time_stepping_is_bdf()</a>, and <a class="el" href="time__integration__utilities_8h_source.html#l00060">time_stepping_is_sdirk()</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00892">assemblers</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00154">Parameters::none</a>, <a class="el" href="heat__transfer_8h_source.html#l00755">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00042">time_stepping_is_bdf()</a>, and <a class="el" href="time__integration__utilities_8h_source.html#l00060">time_stepping_is_sdirk()</a>.</p>
 
 </div>
 </div>
@@ -1831,7 +1840,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01550">1550</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00903">average_temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00754">fe</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00803">local_evaluation_point</a>, <a class="el" href="heat__transfer_8h_source.html#l00788">locally_owned_dofs</a>, <a class="el" href="heat__transfer_8h_source.html#l00793">locally_relevant_dofs</a>, <a class="el" href="heat__transfer_8h_source.html#l00717">multiphysics</a>, <a class="el" href="heat__transfer_8h_source.html#l00809">newton_update</a>, <a class="el" href="heat__transfer_8h_source.html#l00823">nonzero_constraints</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer__boundary__conditions_8h_source.html#l00028">BoundaryConditions::periodic</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00844">previous_solutions</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00828">system_matrix</a>, <a class="el" href="heat__transfer_8h_source.html#l00817">system_rhs</a>, <a class="el" href="heat__transfer__boundary__conditions_8h_source.html#l00026">BoundaryConditions::temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00769">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>, <a class="el" href="heat__transfer_8h_source.html#l00473">verify_consistency_of_boundary_conditions()</a>, and <a class="el" href="heat__transfer_8h_source.html#l00824">zero_constraints</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00921">average_temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00765">fe</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00815">local_evaluation_point</a>, <a class="el" href="heat__transfer_8h_source.html#l00800">locally_owned_dofs</a>, <a class="el" href="heat__transfer_8h_source.html#l00805">locally_relevant_dofs</a>, <a class="el" href="heat__transfer_8h_source.html#l00727">multiphysics</a>, <a class="el" href="heat__transfer_8h_source.html#l00821">newton_update</a>, <a class="el" href="heat__transfer_8h_source.html#l00837">nonzero_constraints</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="heat__transfer__boundary__conditions_8h_source.html#l00028">BoundaryConditions::periodic</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00858">previous_solutions</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00842">system_matrix</a>, <a class="el" href="heat__transfer_8h_source.html#l00829">system_rhs</a>, <a class="el" href="heat__transfer__boundary__conditions_8h_source.html#l00026">BoundaryConditions::temperature</a>, <a class="el" href="heat__transfer_8h_source.html#l00781">temperature_mapping</a>, <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>, <a class="el" href="heat__transfer_8h_source.html#l00481">verify_consistency_of_boundary_conditions()</a>, and <a class="el" href="heat__transfer_8h_source.html#l00838">zero_constraints</a>.</p>
 
 </div>
 </div>
@@ -1856,7 +1865,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01767">1767</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00723">computing_timer</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00833">ilu_preconditioner</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00828">system_matrix</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00733">computing_timer</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="heat__transfer_8h_source.html#l00847">ilu_preconditioner</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00842">system_matrix</a>.</p>
 
 </div>
 </div>
@@ -1891,7 +1900,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01866">1866</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l01837">Parameters::LinearSolver::amg</a>, <a class="el" href="heat__transfer_8h_source.html#l00838">amg_preconditioner</a>, <a class="el" href="heat__transfer_8h_source.html#l00723">computing_timer</a>, <a class="el" href="heat__transfer_8h_source.html#l00457">get_residual_rescale_metric()</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="parameters_8h_source.html#l01836">Parameters::LinearSolver::ilu</a>, <a class="el" href="heat__transfer_8h_source.html#l00833">ilu_preconditioner</a>, <a class="el" href="heat__transfer_8h_source.html#l00788">locally_owned_dofs</a>, <a class="el" href="heat__transfer_8h_source.html#l00809">newton_update</a>, <a class="el" href="physics__solver_8h_source.html#l00172">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="parameters_8h_source.html#l00063">Parameters::quiet</a>, <a class="el" href="heat__transfer_8cc_source.html#l01790">setup_amg()</a>, <a class="el" href="heat__transfer_8cc_source.html#l01767">setup_ilu()</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00828">system_matrix</a>, <a class="el" href="heat__transfer_8h_source.html#l00817">system_rhs</a>, <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>, and <a class="el" href="heat__transfer_8h_source.html#l00824">zero_constraints</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l01845">Parameters::LinearSolver::amg</a>, <a class="el" href="heat__transfer_8h_source.html#l00852">amg_preconditioner</a>, <a class="el" href="heat__transfer_8h_source.html#l00733">computing_timer</a>, <a class="el" href="heat__transfer_8h_source.html#l00465">get_residual_rescale_metric()</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="parameters_8h_source.html#l01844">Parameters::LinearSolver::ilu</a>, <a class="el" href="heat__transfer_8h_source.html#l00847">ilu_preconditioner</a>, <a class="el" href="heat__transfer_8h_source.html#l00800">locally_owned_dofs</a>, <a class="el" href="heat__transfer_8h_source.html#l00821">newton_update</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="parameters_8h_source.html#l00063">Parameters::quiet</a>, <a class="el" href="heat__transfer_8cc_source.html#l01790">setup_amg()</a>, <a class="el" href="heat__transfer_8cc_source.html#l01767">setup_ilu()</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00842">system_matrix</a>, <a class="el" href="heat__transfer_8h_source.html#l00829">system_rhs</a>, <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>, and <a class="el" href="heat__transfer_8h_source.html#l00838">zero_constraints</a>.</p>
 
 </div>
 </div>
@@ -1926,7 +1935,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01694">1694</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00750">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00788">locally_owned_dofs</a>, <a class="el" href="heat__transfer_8h_source.html#l00793">locally_relevant_dofs</a>, <a class="el" href="heat__transfer_8h_source.html#l00823">nonzero_constraints</a>, <a class="el" href="heat__transfer__boundary__conditions_8h_source.html#l00028">BoundaryConditions::periodic</a>, <a class="el" href="heat__transfer_8h_source.html#l00744">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer__boundary__conditions_8h_source.html#l00026">BoundaryConditions::temperature</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00761">dof_handler</a>, <a class="el" href="heat__transfer_8h_source.html#l00800">locally_owned_dofs</a>, <a class="el" href="heat__transfer_8h_source.html#l00805">locally_relevant_dofs</a>, <a class="el" href="heat__transfer_8h_source.html#l00837">nonzero_constraints</a>, <a class="el" href="heat__transfer__boundary__conditions_8h_source.html#l00028">BoundaryConditions::periodic</a>, <a class="el" href="heat__transfer_8h_source.html#l00755">simulation_control</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer__boundary__conditions_8h_source.html#l00026">BoundaryConditions::temperature</a>.</p>
 
 </div>
 </div>
@@ -1957,9 +1966,9 @@ template&lt;int dim&gt; </div>
 
 <p>Verify consistency of the input parameters for boundary conditions to ensure that for every boundary condition within the triangulation, a boundary condition has been specified in the input file. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00473">473</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00481">481</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -1992,7 +2001,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l02336">2336</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00931">melt_volume_alge_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00949">melt_volume_alge_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -2033,7 +2042,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l01434">1434</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00903">average_temperature</a>, <a class="el" href="heat__transfer_8cc_source.html#l01366">gather_tables()</a>, <a class="el" href="heat__transfer_8h_source.html#l00813">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00844">previous_solutions</a>, <a class="el" href="core_2utilities_8h_source.html#l00606">serialize_tables_vector()</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00852">solution_transfer</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00921">average_temperature</a>, <a class="el" href="heat__transfer_8cc_source.html#l01366">gather_tables()</a>, <a class="el" href="heat__transfer_8h_source.html#l00825">present_solution</a>, <a class="el" href="heat__transfer_8h_source.html#l00858">previous_solutions</a>, <a class="el" href="core_2utilities_8h_source.html#l00609">serialize_tables_vector()</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00867">solution_transfer</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -2066,7 +2075,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l02485">2485</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00936">melt_volume_geo_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00954">melt_volume_geo_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -2105,7 +2114,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l02995">2995</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00889">heat_flux_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00907">heat_flux_table</a>, <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -2144,7 +2153,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer_8cc_source.html#l02162">2162</a> of file <a class="el" href="heat__transfer_8cc_source.html">heat_transfer.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00728">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00881">statistics_table</a>, and <a class="el" href="heat__transfer_8h_source.html#l00737">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer_8h_source.html#l00738">simulation_parameters</a>, <a class="el" href="heat__transfer_8h_source.html#l00898">statistics_table</a>, and <a class="el" href="heat__transfer_8h_source.html#l00747">triangulation</a>.</p>
 
 </div>
 </div>
@@ -2173,7 +2182,7 @@ template&lt;int dim&gt; </div>
 
 <p>AMG preconditioner used by the iterative linear solver. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00838">838</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00852">852</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2201,7 +2210,7 @@ template&lt;int dim&gt; </div>
 
 <p>Assemblers for the matrix and the right hand side (RHS). </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00875">875</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00892">892</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2229,7 +2238,7 @@ template&lt;int dim&gt; </div>
 
 <p>Compute local average heat flux quantities from temperature field and material properties. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00920">920</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00938">938</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2257,7 +2266,7 @@ template&lt;int dim&gt; </div>
 
 <p>Compute the average temperature in time. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00903">903</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00921">921</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2285,7 +2294,7 @@ template&lt;int dim&gt; </div>
 
 <p>Locally owned average temperature calculated using the <a class="el" href="classAverageScalar.html" title="Calculates the time-averaged scalar field.">AverageScalar</a> object. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00908">908</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00926">926</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2313,7 +2322,7 @@ template&lt;int dim&gt; </div>
 
 <p>Approximate an integral by evaluating the integrand at specific points and summing the point values with specific weights. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00774">774</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00786">786</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2341,7 +2350,7 @@ template&lt;int dim&gt; </div>
 
 <p>Store information related to the computing time such as CPU times or wall time. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00723">723</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00733">733</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2369,7 +2378,7 @@ template&lt;int dim&gt; </div>
 
 <p>Given a triangulation and a description of a finite element, this class enumerates degrees of freedom on all vertices, edges, faces, and cells of the triangulation. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00750">750</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00761">761</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2395,9 +2404,10 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Store some convergence data, such as residuals of the cg-method, or some evaluated <em>L<sup>2</sup></em>-errors of discrete solutions. Evaluate convergence rates or orders. </p>
+<p>Store some convergence data, such as residuals of the cg-method, or some evaluated <em>L<sup>2</sup></em>-errors of discrete solutions. </p>
+<p>Evaluate convergence rates or orders. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00761">761</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00773">773</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2425,7 +2435,7 @@ template&lt;int dim&gt; </div>
 
 <p>The point at which the evaluation is performed. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00798">798</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00810">810</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2453,7 +2463,7 @@ template&lt;int dim&gt; </div>
 
 <p>Approximate an integral by evaluating the integrand at specific points and summing the point values with specific weights. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00779">779</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00791">791</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2481,7 +2491,7 @@ template&lt;int dim&gt; </div>
 
 <p>The base class for finite element. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00754">754</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00765">765</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2507,9 +2517,10 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Reference for GGLS <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/nme.2324">https://onlinelibrary.wiley.com/doi/abs/10.1002/nme.2324</a> Warning, this GGLS implementation is valid only for Linear elements Quad elements will be lacking the third derivative of the diffusion operator Whether this affects or not the final result is unclear to me at the moment. Additionnaly, this formulation does not use the gradient of the source term. The same applies, I have no clue if this is detrimental or not to the solution since anyway the GGLS term scales as h^(order+1). </p>
+<p>Reference for GGLS <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/nme.2324">https://onlinelibrary.wiley.com/doi/abs/10.1002/nme.2324</a> Warning, this GGLS implementation is valid only for Linear elements Quad elements will be lacking the third derivative of the diffusion operator Whether this affects or not the final result is unclear to me at the moment. </p>
+<p>Additionnaly, this formulation does not use the gradient of the source term. The same applies, I have no clue if this is detrimental or not to the solution since anyway the GGLS term scales as h^(order+1). </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00870">870</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00887">887</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2537,7 +2548,7 @@ template&lt;int dim&gt; </div>
 
 <p>Compute local heat flux quantities from temperature field and material properties. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00914">914</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00932">932</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2563,14 +2574,14 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Contain heat flux information used for post-processing: </p>
+<p>Contain heat flux information used for post-processing. </p>
 <ul>
 <li>the total fluxes on a boundary: \((-k \nabla T + u \rho C_p) \cdot n \)</li>
 <li>the convective heat flux on a boundary: \( h(T-T_{inf}) \)</li>
 <li>the total fluxes on the nitsche immersed boundaries (if active) </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00889">889</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00907">907</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2598,7 +2609,7 @@ template&lt;int dim&gt; </div>
 
 <p>ILU preconditioner used by the iterative linear solver. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00833">833</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00847">847</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2626,7 +2637,7 @@ template&lt;int dim&gt; </div>
 
 <p>The local evaluation point. Ghosts cells are not considered in this evaluation. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00803">803</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00815">815</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2654,7 +2665,7 @@ template&lt;int dim&gt; </div>
 
 <p>Store a subset of the DoF indices that are stored on a particular processor on a distributed architecture. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00788">788</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00800">800</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2682,7 +2693,7 @@ template&lt;int dim&gt; </div>
 
 <p>Store a subset of the DoF indices that contains both the locally_owned_dofs and the DoF indices on ghost cells. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00793">793</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00805">805</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2710,7 +2721,7 @@ template&lt;int dim&gt; </div>
 
 <p>Liquid fraction in the domain. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00931">931</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00949">949</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2738,7 +2749,7 @@ template&lt;int dim&gt; </div>
 
 <p>Evolution of the melt volume in the simulated domain. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00936">936</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00954">954</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2764,7 +2775,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00717">717</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00727">727</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2790,9 +2801,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>The direction \( \delta u^n \) used to perform the newton iteration in \( u^{n+1} = u^n + \alpha ^n \delta u ^n \). Where \( \alpha ^n \) is the size of the step. </p>
+<p>The direction \( \delta u^n \) used to perform the newton iteration in \( u^{n+1} = u^n + \alpha ^n \delta u ^n \), where \( \alpha ^n \) is the size of the step. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00809">809</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00821">821</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2818,9 +2829,10 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Store the nonzero constraints that arise from several sources such as boundary conditions and hanging nodes in the mesh. See the deal.II documentation on constraints on degrees of freedom for more information. </p>
+<p>Store the nonzero constraints that arise from several sources such as boundary conditions and hanging nodes in the mesh. </p>
+<p>See the deal.II documentation on constraints on degrees of freedom for more information. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00823">823</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00837">837</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2848,7 +2860,7 @@ template&lt;int dim&gt; </div>
 
 <p>A vector containing all the values of the solution. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00813">813</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00825">825</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2876,7 +2888,7 @@ template&lt;int dim&gt; </div>
 
 <p>Previous solution vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00844">844</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00858">858</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2904,7 +2916,7 @@ template&lt;int dim&gt; </div>
 
 <p>previous_solutions_transfer occupies the same role as solution_transfer but for solutions at previous time steps. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00859">859</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00874">874</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2930,9 +2942,10 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Responsible for the control of steady-state and transient simulations. Contains all the information related to time stepping and the stopping criteria. See simulation_control abstract class for more information. </p>
+<p>Responsible for the control of steady-state and transient simulations. </p>
+<p>Contains all the information related to time stepping and the stopping criteria. See simulation_control abstract class for more information. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00744">744</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00755">755</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2960,7 +2973,7 @@ template&lt;int dim&gt; </div>
 
 <p>Contain the simulation parameter file information. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00728">728</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00738">738</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -2986,9 +2999,10 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>SolutionTransfer&lt;dim, GlobalVectorType&gt;&gt; is used to implement the transfer of a discrete FE function (e.g. a solution vector) from one mesh to another. This Deal.ii class is used for mesh_refinement and simulation restarts. </p>
+<p>SolutionTransfer&lt;dim, GlobalVectorType&gt;&gt; is used to implement the transfer of a discrete FE function (e.g. a solution vector) from one mesh to another. </p>
+<p>This Deal.ii class is used for mesh_refinement and simulation restarts. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00852">852</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00867">867</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -3016,7 +3030,7 @@ template&lt;int dim&gt; </div>
 
 <p>Temperature statistics table used for post-processing. It contains the minimum , maximum, average and standard deviation of the temperature. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00881">881</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00898">898</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -3044,7 +3058,7 @@ template&lt;int dim&gt; </div>
 
 <p>The system matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00828">828</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00842">842</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -3072,7 +3086,7 @@ template&lt;int dim&gt; </div>
 
 <p>The right hand side vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00817">817</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00829">829</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -3100,7 +3114,7 @@ template&lt;int dim&gt; </div>
 
 <p>Vector of tables containing evolution of temperature isocontour bounding values. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00942">942</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00960">960</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -3128,7 +3142,7 @@ template&lt;int dim&gt; </div>
 
 <p>Transformation which maps point in the reference cell to points in the actual grid cell. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00769">769</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00781">781</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -3156,7 +3170,7 @@ template&lt;int dim&gt; </div>
 
 <p>Abstract class that allows to calculate the thermal conductivity on each quadrature point using the temperature of the fluid. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00898">898</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00916">916</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -3184,7 +3198,7 @@ template&lt;int dim&gt; </div>
 
 <p>Collection of cells that cover the domain on which one wants to solve a partial differential equation. </p>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00737">737</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00747">747</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>
@@ -3210,7 +3224,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00824">824</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer_8h_source.html#l00838">838</a> of file <a class="el" href="heat__transfer_8h_source.html">heat_transfer.h</a>.</p>
 
 </div>
 </div>

@@ -125,11 +125,11 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a06efe704a72e33f04217f00c05b3474e" id="r_a06efe704a72e33f04217f00c05b3474e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06efe704a72e33f04217f00c05b3474e">time_step</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Controls <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> sub iteration logic. </p>
-<p>The <a class="el" href="classSubSimulationControlDEM.html" title="Controls DEM sub iteration logic.">SubSimulationControlDEM</a> class is responsible for managing the progression of the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> component of a CFD-DEM simulation.</p>
-<p>This class supports two approaches for the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> iteration:</p><ul>
-<li>Fixed number of iterations: In this case, a fixed number of <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> iterations is carried out for each CFD time step. If the CFD uses adaptive time stepping, then the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> simulation time step may change dynamically during the simulation.</li>
-<li>Fixed fraction of Rayleigh characteristic time: In this case, the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> time step is fixed to a fraction of the Rayleigh characteristic time step. This means that the number of <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> iterations per CFD time step is adjusted dynamically. </li>
+<div class="textblock"><p>Controls <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> sub iteration logic. </p>
+<p>The <a class="el" href="classSubSimulationControlDEM.html" title="Controls DEM sub iteration logic.">SubSimulationControlDEM</a> class is responsible for managing the progression of the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> component of a CFD-DEM simulation.</p>
+<p>This class supports two approaches for the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> iteration:</p><ul>
+<li>Fixed number of iterations: In this case, a fixed number of <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> iterations is carried out for each CFD time step. If the CFD uses adaptive time stepping, then the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> simulation time step may change dynamically during the simulation.</li>
+<li>Fixed fraction of Rayleigh characteristic time: In this case, the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> time step is fixed to a fraction of the Rayleigh characteristic time step. This means that the number of <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> iterations per CFD time step is adjusted dynamically. </li>
 </ul>
 
 <p class="definition">Definition at line <a class="el" href="sub__simulation__control_8h_source.html#l00044">44</a> of file <a class="el" href="sub__simulation__control_8h_source.html">sub_simulation_control.h</a>.</p>
@@ -154,12 +154,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Type of iteration method for <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> sub simulation control. </p>
+<p>Type of iteration method for <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> sub simulation control. </p>
 <p>Declares the types of sub simulation control that are available for CFD-DEM simulations. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a779f3e8fea85594fecbda36bd89ec7aeab4ea9a273afa37493fd9abb43cacc97d" name="a779f3e8fea85594fecbda36bd89ec7aeab4ea9a273afa37493fd9abb43cacc97d"></a>fixed_number_of_iterations&#160;</td><td class="fielddoc"><p>Fixed number of <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> iterations per CFD time step. </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a779f3e8fea85594fecbda36bd89ec7aeab4ea9a273afa37493fd9abb43cacc97d" name="a779f3e8fea85594fecbda36bd89ec7aeab4ea9a273afa37493fd9abb43cacc97d"></a>fixed_number_of_iterations&#160;</td><td class="fielddoc"><p>Fixed number of <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> iterations per CFD time step. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a779f3e8fea85594fecbda36bd89ec7aeaca5d2fe2e0fdac6a3d2110f463cd2ab4" name="a779f3e8fea85594fecbda36bd89ec7aeaca5d2fe2e0fdac6a3d2110f463cd2ab4"></a>fixed_fraction_of_rayleigh_time_step&#160;</td><td class="fielddoc"><p><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> time step is fixed at a constant fraction of the Rayleigh time step. </p>
+<tr><td class="fieldname"><a id="a779f3e8fea85594fecbda36bd89ec7aeaca5d2fe2e0fdac6a3d2110f463cd2ab4" name="a779f3e8fea85594fecbda36bd89ec7aeaca5d2fe2e0fdac6a3d2110f463cd2ab4"></a>fixed_fraction_of_rayleigh_time_step&#160;</td><td class="fielddoc"><p><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> time step is fixed at a constant fraction of the Rayleigh time step. </p>
 </td></tr>
 </table>
 
@@ -203,14 +203,14 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Construct a <a class="el" href="classSubSimulationControlDEM.html" title="Controls DEM sub iteration logic.">SubSimulationControlDEM</a> object. </p>
-<p>Depending on the iteration logic, the constructor calculates the total number of <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> iterations and the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> time step. When using a fixed number of iterations, the time step is derived from the time interval and the coupling frequency. When using a fixed fraction of the Rayleigh characteristic time, the time step is set to the specified fraction and the number of iterations is derived accordingly.</p>
+<p>Depending on the iteration logic, the constructor calculates the total number of <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> iterations and the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> time step. When using a fixed number of iterations, the time step is derived from the time interval and the coupling frequency. When using a fixed fraction of the Rayleigh characteristic time, the time step is set to the specified fraction and the number of iterations is derived accordingly.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">iteration_logic</td><td>The logic used to determine the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> sub iteration time step and number of iterations. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">time_interval</td><td>The time interval over which the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> sub iterations are to be carried out. This corresponds to the CFD time step. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">coupling_frequency</td><td>The number of <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> iterations per CFD time step. Only used when <code class="param">iteration_logic</code> is <a class="el" href="#a779f3e8fea85594fecbda36bd89ec7aeab4ea9a273afa37493fd9abb43cacc97d" title="Fixed number of DEM iterations per CFD time step.">DEMSubIterationLogic::fixed_number_of_iterations</a>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">iteration_logic</td><td>The logic used to determine the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> sub iteration time step and number of iterations. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">time_interval</td><td>The time interval over which the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> sub iterations are to be carried out. This corresponds to the CFD time step. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">coupling_frequency</td><td>The number of <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> iterations per CFD time step. Only used when <code class="param">iteration_logic</code> is <a class="el" href="#a779f3e8fea85594fecbda36bd89ec7aeab4ea9a273afa37493fd9abb43cacc97d" title="Fixed number of DEM iterations per CFD time step.">DEMSubIterationLogic::fixed_number_of_iterations</a>. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">rayleigh_characteristic_time</td><td>The Rayleigh characteristic time step of the particles. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">fraction_of_rayleigh_characteristic_time</td><td>The target fraction of the Rayleigh characteristic time to use as the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> time step. Only used when <code class="param">iteration_logic</code> is <a class="el" href="#a779f3e8fea85594fecbda36bd89ec7aeaca5d2fe2e0fdac6a3d2110f463cd2ab4" title="DEM time step is fixed at a constant fraction of the Rayleigh time step.">DEMSubIterationLogic::fixed_fraction_of_rayleigh_time_step</a>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">fraction_of_rayleigh_characteristic_time</td><td>The target fraction of the Rayleigh characteristic time to use as the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> time step. Only used when <code class="param">iteration_logic</code> is <a class="el" href="#a779f3e8fea85594fecbda36bd89ec7aeaca5d2fe2e0fdac6a3d2110f463cd2ab4" title="DEM time step is fixed at a constant fraction of the Rayleigh time step.">DEMSubIterationLogic::fixed_fraction_of_rayleigh_time_step</a>. </td></tr>
   </table>
   </dd>
 </dl>
@@ -245,8 +245,8 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Get the current <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> sub iteration number. </p>
-<dl class="section return"><dt>Returns</dt><dd>The current iteration number within the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> sub simulation. </dd></dl>
+<p>Get the current <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> sub iteration number. </p>
+<dl class="section return"><dt>Returns</dt><dd>The current iteration number within the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> sub simulation. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="sub__simulation__control_8h_source.html#l00114">114</a> of file <a class="el" href="sub__simulation__control_8h_source.html">sub_simulation_control.h</a>.</p>
 
@@ -277,8 +277,8 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Get the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> sub simulation time step. </p>
-<dl class="section return"><dt>Returns</dt><dd>The time step used for the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> sub iterations. </dd></dl>
+<p>Get the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> sub simulation time step. </p>
+<dl class="section return"><dt>Returns</dt><dd>The time step used for the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> sub iterations. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="sub__simulation__control_8h_source.html#l00125">125</a> of file <a class="el" href="sub__simulation__control_8h_source.html">sub_simulation_control.h</a>.</p>
 
@@ -309,7 +309,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Check if this is the first <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> sub iteration. </p>
+<p>Check if this is the first <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> sub iteration. </p>
 <p>The first iteration corresponds to either the state before the sub simulation control has started iterating (iteration_number == 0) or the first iteration it is actually carrying out (iteration_number == 1).</p>
 <dl class="section return"><dt>Returns</dt><dd>true if this is the first iteration, false otherwise. </dd></dl>
 
@@ -342,8 +342,8 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Check if this is the last <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> sub iteration. </p>
-<p>The last iteration is reached when the iteration number equals the total number of iterations required to complete the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> sub simulation within the current CFD time step.</p>
+<p>Check if this is the last <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> sub iteration. </p>
+<p>The last iteration is reached when the iteration number equals the total number of iterations required to complete the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> sub simulation within the current CFD time step.</p>
 <dl class="section return"><dt>Returns</dt><dd>true if this is the last iteration, false otherwise. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="sub__simulation__control_8h_source.html#l00155">155</a> of file <a class="el" href="sub__simulation__control_8h_source.html">sub_simulation_control.h</a>.</p>
@@ -367,8 +367,8 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Advance the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> sub simulation by one iteration. </p>
-<p>Increments the iteration counter by one and checks whether additional iterations are required to complete the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> sub simulation within the current CFD time step. As long as this method returns true, the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> simulation should continue iterating.</p>
+<p>Advance the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> sub simulation by one iteration. </p>
+<p>Increments the iteration counter by one and checks whether additional iterations are required to complete the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> sub simulation within the current CFD time step. As long as this method returns true, the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> simulation should continue iterating.</p>
 <dl class="section return"><dt>Returns</dt><dd>true if more iterations are needed, false if the sub simulation is complete. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="sub__simulation__control_8cc_source.html#l00075">75</a> of file <a class="el" href="sub__simulation__control_8cc_source.html">sub_simulation_control.cc</a>.</p>
@@ -448,7 +448,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Logic used for the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> iterations. </p>
+<p>Logic used for the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> iterations. </p>
 
 <p class="definition">Definition at line <a class="el" href="sub__simulation__control_8h_source.html#l00162">162</a> of file <a class="el" href="sub__simulation__control_8h_source.html">sub_simulation_control.h</a>.</p>
 

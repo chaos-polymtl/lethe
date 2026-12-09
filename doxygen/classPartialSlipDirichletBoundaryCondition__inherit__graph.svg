@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Class that assembles the special case of partial slip condition using the weak formulation of a Diric...">
+<g id="a_Node000001"><a xlink:title="Assemble the special case of partial slip condition using the weak formulation of a Dirichlet boundar...">
 <polygon fill="#999999" stroke="#666666" points="154.38,-33.5 1.88,-33.5 1.88,0 154.38,0 154.38,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="9.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">PartialSlipDirichletBoundary</text>
 <text xml:space="preserve" text-anchor="middle" x="78.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Condition&lt; dim &gt;</text>

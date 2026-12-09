@@ -191,7 +191,8 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p><a class="el" href="classAuxiliaryPhysics.html">AuxiliaryPhysics</a> - Base constructor for Auxiliary physics. This constructor builds an auxiliary physics which solves a non-linear problem. Consequently, the auxiliary physics must assemble its right-hand-side and matrix in the residual form. This means that the solution is reached when |R(u)|=0 where R is the residual vector and u the solution. </p>
+<p>Base constructor for non-linear auxiliary physics. </p>
+<p>This constructor builds an auxiliary physics which solves a non-linear problem. Consequently, the auxiliary physics must assemble its right-hand-side and matrix in the residual form. This means that the solution is reached when |R(u)|=0 where R is the residual vector and u the solution.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">non_linear_solver_parameters</td><td><a class="el" href="namespaceParameters.html">Parameters</a> for the non-linear solvers that drives the solution of the non-linear physics. </td></tr>
@@ -199,9 +200,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00056">56</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00057">57</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00180">PhysicsSolver&lt; VectorType &gt;::PhysicsSolver()</a>.</p>
+<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00189">PhysicsSolver&lt; VectorType &gt;::PhysicsSolver()</a>.</p>
 
 </div>
 </div>
@@ -230,11 +231,12 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p><a class="el" href="classAuxiliaryPhysics.html">AuxiliaryPhysics</a> - Base constructor for Auxiliary physics. This constructor builds an auxiliary physics which solves a linear problem. Consequently, the auxiliary physics must assemble its right-hand-side and matrix in the form Au=b. </p>
+<p>Base constructor for linear auxiliary physics. </p>
+<p>This constructor builds an auxiliary physics which solves a linear problem. Consequently, the auxiliary physics must assemble its right-hand-side and matrix in the form Au=b. </p>
 
-<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00067">67</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00069">69</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00180">PhysicsSolver&lt; VectorType &gt;::PhysicsSolver()</a>.</p>
+<p class="reference">References <a class="el" href="physics__solver_8h_source.html#l00189">PhysicsSolver&lt; VectorType &gt;::PhysicsSolver()</a>.</p>
 
 </div>
 </div>
@@ -371,7 +373,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Reimplemented in <a class="el" href="classCahnHilliard.html#afce4ed0d7f29285c9a96f5257db89f48">CahnHilliard&lt; dim &gt;</a>, <a class="el" href="classConservativeLevelSet.html#ae3dd4d03831f9b9c5994c74380c68e5e">ConservativeLevelSet&lt; dim &gt;</a>, <a class="el" href="classContinuumSolidDynamics.html#a428354ddc8526846f962863231b01fc3">ContinuumSolidDynamics&lt; dim &gt;</a>, <a class="el" href="classHeatTransfer.html#a7447e2540ba5d2c11c4320c8388fa0fa">HeatTransfer&lt; dim &gt;</a>, <a class="el" href="classQMOM.html#a5949a4f04479df471c8788868d28c230">QMOM&lt; dim &gt;</a>, <a class="el" href="classTimeHarmonicMaxwell.html#a54741c7370a294a8680a19cdb0f5eeae">TimeHarmonicMaxwell&lt; dim &gt;</a>, and <a class="el" href="classTracer.html#aed23220122e490c3ebda3336276adf3a">Tracer&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00083">83</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00085">85</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
 
 </div>
 </div>
@@ -432,7 +434,8 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p>Provide the dof handler associated with an auxiliary physics TODO : delete as the auxiliary physics are supposed to pass their dof_handler to the multiphysics_interface directly. </p>
+<p>Provide the dof handler associated with an auxiliary physics. </p>
+<p>TODO : delete as the auxiliary physics are supposed to pass their dof_handler to the multiphysics_interface directly </p>
 
 <p>Implemented in <a class="el" href="classCahnHilliard.html#a5346a4f335a4e5deb15ea9b0f2393e16">CahnHilliard&lt; dim &gt;</a>, <a class="el" href="classConservativeLevelSet.html#aad6a78e5dfa9ae5d38ec7257f23abc0d">ConservativeLevelSet&lt; dim &gt;</a>, <a class="el" href="classContinuumSolidDynamics.html#a2d3ea2ba80d9a48cc41da5ee21eda44e">ContinuumSolidDynamics&lt; dim &gt;</a>, <a class="el" href="classHeatTransfer.html#aa44413febcf358e27983ae7a851d16c4">HeatTransfer&lt; dim &gt;</a>, <a class="el" href="classQMOM.html#a8d40fdff626e4e3783c69cf8c60d1ef0">QMOM&lt; dim &gt;</a>, <a class="el" href="classTimeHarmonicMaxwell.html#ad7abbb9dcbffdbbfb588295875dcdca6">TimeHarmonicMaxwell&lt; dim &gt;</a>, and <a class="el" href="classTracer.html#a77845404417ec823247bc56c5f3ef82b">Tracer&lt; dim &gt;</a>.</p>
 
@@ -463,11 +466,12 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p>Carry out modifications on the auxiliary physic solution. To be defined for some physics only (eg. free surface, see <a class="el" href="cls_8h.html">cls.h</a>). </p>
+<p>Carry out modifications on the auxiliary physic solution. </p>
+<p>To be defined for some physics only (eg. free surface, see <a class="el" href="cls_8h.html">cls.h</a>). </p>
 
 <p>Reimplemented in <a class="el" href="classCahnHilliard.html#a66eb728bcf77d15809adb397558f0681">CahnHilliard&lt; dim &gt;</a>, <a class="el" href="classConservativeLevelSet.html#a38a9189e1b9034343448a965e0ca0585">ConservativeLevelSet&lt; dim &gt;</a>, <a class="el" href="classTimeHarmonicMaxwell.html#acd2a7ad74cdd88844047f901f46fd865">TimeHarmonicMaxwell&lt; dim &gt;</a>, and <a class="el" href="classTracer.html#a896e2a2c869162a258cf3258aabdb4a9">Tracer&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00106">106</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00109">109</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
 
 </div>
 </div>
@@ -558,7 +562,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p>post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh </p>
+<p>post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh. </p>
 
 <p>Implemented in <a class="el" href="classCahnHilliard.html#aa67bd4ae2b4f0a07d92224ef73b01e4e">CahnHilliard&lt; dim &gt;</a>, <a class="el" href="classConservativeLevelSet.html#acb9f9759f8123f761494d75ac1619ba5">ConservativeLevelSet&lt; dim &gt;</a>, <a class="el" href="classContinuumSolidDynamics.html#a8a72296357fa0e48f3644b9bb6bf8521">ContinuumSolidDynamics&lt; dim &gt;</a>, <a class="el" href="classHeatTransfer.html#a647057ca3043ee2d38e880e1366be62d">HeatTransfer&lt; dim &gt;</a>, <a class="el" href="classQMOM.html#aa61952c1bb16c4b868e8375164d1cc08">QMOM&lt; dim &gt;</a>, <a class="el" href="classTimeHarmonicMaxwell.html#a14993cfc634d9468b847593c1ba2935c">TimeHarmonicMaxwell&lt; dim &gt;</a>, and <a class="el" href="classTracer.html#a795a508e06b9df7eff9187203b4be415">Tracer&lt; dim &gt;</a>.</p>
 
@@ -589,7 +593,8 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p>Postprocess the auxiliary physics results. Post-processing this case implies the calculation of all derived quantities using the solution vector of the physics. It does not concern the output of the solution using the DataOutObject, which is accomplished through the attach_solution_to_output function. </p>
+<p>Postprocess the auxiliary physics results. </p>
+<p>Post-processing this case implies the calculation of all derived quantities using the solution vector of the physics. It does not concern the output of the solution using the DataOutObject, which is accomplished through the attach_solution_to_output function </p>
 
 <p>Implemented in <a class="el" href="classCahnHilliard.html#ae7097ba585595d2f1d00ea69498e7603">CahnHilliard&lt; dim &gt;</a>, <a class="el" href="classConservativeLevelSet.html#a4d990a130cbff0d8461624e3612f3901">ConservativeLevelSet&lt; dim &gt;</a>, <a class="el" href="classContinuumSolidDynamics.html#ae5de6d2b98f18197fb5ff9d343305686">ContinuumSolidDynamics&lt; dim &gt;</a>, <a class="el" href="classHeatTransfer.html#ab8b8c17211654416df6da0ddf54e91ad">HeatTransfer&lt; dim &gt;</a>, <a class="el" href="classQMOM.html#a2b3c760e39e8d79332430728d30b1900">QMOM&lt; dim &gt;</a>, <a class="el" href="classTimeHarmonicMaxwell.html#a4e05f6e3520d6f75e73469a9b9c86a42">TimeHarmonicMaxwell&lt; dim &gt;</a>, and <a class="el" href="classTracer.html#ac4b7c30629b580945490919c0427db12">Tracer&lt; dim &gt;</a>.</p>
 
@@ -620,7 +625,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p>pre_mesh_adaption Prepares the auxiliary physics variables for a mesh refinement/coarsening </p>
+<p>pre_mesh_adaption Prepares the auxiliary physics variables for a mesh refinement/coarsening. </p>
 
 <p>Implemented in <a class="el" href="classCahnHilliard.html#afa1b7715047c80410dcca6a64b040e74">CahnHilliard&lt; dim &gt;</a>, <a class="el" href="classConservativeLevelSet.html#a53bd748af5758234191dce0877813892">ConservativeLevelSet&lt; dim &gt;</a>, <a class="el" href="classContinuumSolidDynamics.html#a341dbbffa541355100e1d451c216f277">ContinuumSolidDynamics&lt; dim &gt;</a>, <a class="el" href="classHeatTransfer.html#a9424b244231895ee5b12f1fd16c6a09c">HeatTransfer&lt; dim &gt;</a>, <a class="el" href="classQMOM.html#afc1ad5dc2f61b378ec4a6a9ac8f45182">QMOM&lt; dim &gt;</a>, <a class="el" href="classTimeHarmonicMaxwell.html#a0e1602a38ad161756a2a29dee2a56b72">TimeHarmonicMaxwell&lt; dim &gt;</a>, and <a class="el" href="classTracer.html#a5c2e4178c68808459672f3607e0b80b1">Tracer&lt; dim &gt;</a>.</p>
 
@@ -688,7 +693,8 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p>Sets-up the initial conditions associated with the physics. Generally, physics only support imposing nodal values, but some physics additionally support the use of L2 projection or steady-state solutions. </p>
+<p>Sets-up the initial conditions associated with the physics. </p>
+<p>Generally, physics only support imposing nodal values, but some physics additionally support the use of L2 projection or steady-state solutions. </p>
 
 <p>Implemented in <a class="el" href="classCahnHilliard.html#ade1e46e3e24c91cf566a00a799c75e36">CahnHilliard&lt; dim &gt;</a>, <a class="el" href="classConservativeLevelSet.html#aa3a375cfc60635b7d3d4f1c75ca674c3">ConservativeLevelSet&lt; dim &gt;</a>, <a class="el" href="classContinuumSolidDynamics.html#a5afd9f6c8a7234b2b9b98a958766bc39">ContinuumSolidDynamics&lt; dim &gt;</a>, <a class="el" href="classHeatTransfer.html#af7e209dda017e39d3988b1e3f3751857">HeatTransfer&lt; dim &gt;</a>, <a class="el" href="classQMOM.html#a3f90067240a91be4d3914010530c95da">QMOM&lt; dim &gt;</a>, <a class="el" href="classTimeHarmonicMaxwell.html#aa0b0db3cffcae0bc3b9f0d0a2ba7ce21">TimeHarmonicMaxwell&lt; dim &gt;</a>, and <a class="el" href="classTracer.html#ab09781c62a32bbf7bfcc87e501deb8a0">Tracer&lt; dim &gt;</a>.</p>
 
@@ -756,7 +762,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Reimplemented in <a class="el" href="classQMOM.html#a6ae08442774715f0657b15ab9d4abdd1">QMOM&lt; dim &gt;</a>, and <a class="el" href="classTimeHarmonicMaxwell.html#a19bce29a7b265f24d66bbead2898be6b">TimeHarmonicMaxwell&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00211">211</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00217">217</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
 
 </div>
 </div>
@@ -789,7 +795,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Reimplemented in <a class="el" href="classContinuumSolidDynamics.html#a8decf5e37c37403c4a0d00927b6aaf12">ContinuumSolidDynamics&lt; dim &gt;</a>, and <a class="el" href="classTimeHarmonicMaxwell.html#a2d3c064b6bf670746350109f43b90062">TimeHarmonicMaxwell&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00217">217</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00223">223</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
 
 </div>
 </div>
@@ -822,7 +828,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Reimplemented in <a class="el" href="classCahnHilliard.html#af92cd0dbe8d21a2b38062e4fa49e39b1">CahnHilliard&lt; dim &gt;</a>, <a class="el" href="classConservativeLevelSet.html#a3f7af5331ceaf727e98dbd32c804b845">ConservativeLevelSet&lt; dim &gt;</a>, <a class="el" href="classHeatTransfer.html#aae39576731dcd9328bf2c3b7c72db6ac">HeatTransfer&lt; dim &gt;</a>, <a class="el" href="classQMOM.html#ad3d2a58554d3fa2a000191f43f015fce">QMOM&lt; dim &gt;</a>, <a class="el" href="classTimeHarmonicMaxwell.html#a384f172408c3a5059c6d0581ff915673">TimeHarmonicMaxwell&lt; dim &gt;</a>, and <a class="el" href="classTracer.html#aa403435dbd466e2e896452662bb16ade">Tracer&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00112">112</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="auxiliary__physics_8h_source.html#l00115">115</a> of file <a class="el" href="auxiliary__physics_8h_source.html">auxiliary_physics.h</a>.</p>
 
 </div>
 </div>

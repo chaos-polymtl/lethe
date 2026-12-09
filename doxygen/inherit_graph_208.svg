@@ -20,7 +20,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="classCLSScratchData.html" target="_top" xlink:title="Store the information required by the assembly procedure for a CLS free surface equation....">
+<g id="a_Node000001"><a xlink:href="classCLSScratchData.html" target="_top" xlink:title="Store the information required by the assembly procedure for a CLS free surface equation.">
 <polygon fill="white" stroke="#666666" points="321.88,-318.12 187.38,-318.12 187.38,-297.38 321.88,-297.38 321.88,-318.12"/>
 <text xml:space="preserve" text-anchor="middle" x="254.62" y="-304.62" font-family="Helvetica,sans-Serif" font-size="10.00">CLSScratchData&lt; dim &gt;</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classCahnHilliardScratchData.html" target="_top" xlink:title="Class that stores the information required by the assembly procedure for the Cahn&#45;Hilliard equations....">
+<g id="a_Node000002"><a xlink:href="classCahnHilliardScratchData.html" target="_top" xlink:title="Store the information required by the assembly procedure for the Cahn&#45;Hilliard equations.">
 <polygon fill="white" stroke="#666666" points="322.25,-279.5 187,-279.5 187,-246 322.25,-246 322.25,-279.5"/>
 <text xml:space="preserve" text-anchor="start" x="195" y="-266" font-family="Helvetica,sans-Serif" font-size="10.00">CahnHilliardScratchData</text>
 <text xml:space="preserve" text-anchor="middle" x="254.62" y="-253.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -57,7 +57,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classHeatTransferScratchData.html" target="_top" xlink:title="Class that stores the information required by the assembly procedure for a heat transfer advection&#45;di...">
+<g id="a_Node000003"><a xlink:href="classHeatTransferScratchData.html" target="_top" xlink:title="Store the information required by the assembly procedure for a heat transfer advection&#45;diffusion equa...">
 <polygon fill="white" stroke="#666666" points="323.38,-227.5 185.88,-227.5 185.88,-194 323.38,-194 323.38,-227.5"/>
 <text xml:space="preserve" text-anchor="start" x="193.88" y="-214" font-family="Helvetica,sans-Serif" font-size="10.00">HeatTransferScratchData</text>
 <text xml:space="preserve" text-anchor="middle" x="254.62" y="-201.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -76,7 +76,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classNavierStokesScratchData.html" target="_top" xlink:title="Class that stores the information required by the assembly procedure for a Navier&#45;Stokes equation....">
+<g id="a_Node000004"><a xlink:href="classNavierStokesScratchData.html" target="_top" xlink:title="Store the information required by the assembly procedure for a Navier&#45;Stokes equation.">
 <polygon fill="white" stroke="#666666" points="324.5,-175.5 184.75,-175.5 184.75,-142 324.5,-142 324.5,-175.5"/>
 <text xml:space="preserve" text-anchor="start" x="192.75" y="-162" font-family="Helvetica,sans-Serif" font-size="10.00">NavierStokesScratchData</text>
 <text xml:space="preserve" text-anchor="middle" x="254.62" y="-149.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -132,7 +132,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classTracerScratchData.html" target="_top" xlink:title="Class that stores the information required by the assembly procedure for a Tracer advection&#45;diffusion...">
+<g id="a_Node000007"><a xlink:href="classTracerScratchData.html" target="_top" xlink:title="Stores the information required by the assembly procedure for a tracer advection&#45;diffusion equation.">
 <polygon fill="white" stroke="#666666" points="311,-33.5 198.25,-33.5 198.25,0 311,0 311,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="206.25" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">TracerScratchData&lt;</text>
 <text xml:space="preserve" text-anchor="middle" x="254.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00"> dim &gt;</text>

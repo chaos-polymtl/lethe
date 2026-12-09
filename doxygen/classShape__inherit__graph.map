@@ -1,5 +1,5 @@
 <map id="Shape&lt; dim &gt;" name="Shape&lt; dim &gt;">
-<area shape="rect" id="Node000001" title="A base class used to represent geometrical entities. Its main uses are to return signed distance and ..." alt="" coords="228,369,344,397"/>
+<area shape="rect" id="Node000001" title="A base class used to represent geometrical entities." alt="" coords="228,369,344,397"/>
 <area shape="rect" id="Node000003" href="$classCompositeShape.html" title="This class was designed so that specific composite shapes could be defined through the parameter file..." alt="" coords="402,5,588,33"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="285,353,289,290,305,206,318,162,336,119,360,79,390,44,411,32,408,36,394,48,364,82,341,122,323,164,310,208,295,290,290,354"/>
 <area shape="rect" id="Node000004" href="$classCone.html" title=" " alt="" coords="440,57,549,85"/>
@@ -26,7 +26,7 @@
 <area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="296,409,312,446,332,487,359,528,394,562,426,580,421,581,390,567,355,531,327,490,307,448,295,414"/>
 <area shape="rect" id="Node000015" href="$classSphere.html" title=" " alt="" coords="434,629,555,657"/>
 <area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="293,409,305,456,324,511,353,567,372,592,394,614,413,626,436,637,431,637,410,631,390,619,368,596,348,570,319,513,300,458,291,414"/>
-<area shape="rect" id="Node000016" href="$classSuperquadric.html" title="This class defines superquadric shapes. Their signed distance function is: &#160;." alt="" coords="414,681,575,709"/>
+<area shape="rect" id="Node000016" href="$classSuperquadric.html" title="This class defines superquadric shapes." alt="" coords="414,681,575,709"/>
 <area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="290,410,300,467,317,536,330,572,347,606,368,638,394,666,416,683,411,682,390,671,364,642,342,609,325,574,312,537,294,468,288,415"/>
 <area shape="rect" id="Node000017" href="$classTorus.html" title=" " alt="" coords="440,733,550,761"/>
 <area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="288,410,295,476,310,559,323,602,341,645,364,684,394,719,415,733,441,743,436,743,413,737,390,722,360,687,336,647,318,604,305,560,289,477,286,415"/>

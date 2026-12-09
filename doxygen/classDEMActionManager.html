@@ -161,9 +161,9 @@ Static Private Attributes</h2></td></tr>
 <tr class="memitem:aac5081d95eda43a409d30d646cc0cf20" id="r_aac5081d95eda43a409d30d646cc0cf20"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classDEMActionManager.html">DEMActionManager</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac5081d95eda43a409d30d646cc0cf20">instance</a> = nullptr</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Manage the actions to be performed in the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> solver and on the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> part of the coupling CFD-DEM solver. </p>
+<div class="textblock"><p>Manage the actions to be performed in the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> solver and on the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> part of the coupling CFD-DEM solver. </p>
 <p>Any event that needs some following actions is handled by the action manager. The event communicates to the action manager that it happened and the action manager will change the trigger flags to the actions to be taken. When this action is about to be performed, it checks with the action manager if it should be triggered. Many events can trigger the same actions, but when the action is about to be performed, it only checks if it has to be performed, not what event have happened.</p>
-<p>If you implement a new feature that needs resetting or contact search after (or other actions), you should add a new "step" function to the action manager that will set the trigger to the action to be performed. If you implement new actions, you should add a new trigger flag and a new check function to the action manager. Obviously, you should also have to initialize the trigger in the constructor, and reset it in the reset function called after a <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> iteration. If the action depends on a enabling of a feature, you should add a new function to set the enabled flag. </p>
+<p>If you implement a new feature that needs resetting or contact search after (or other actions), you should add a new "step" function to the action manager that will set the trigger to the action to be performed. If you implement new actions, you should add a new trigger flag and a new check function to the action manager. Obviously, you should also have to initialize the trigger in the constructor, and reset it in the reset function called after a <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> iteration. If the action depends on a enabling of a feature, you should add a new function to set the enabled flag. </p>
 
 <p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00030">30</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -227,9 +227,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Constructor of the <a class="el" href="classDEMActionManager.html" title="Manage the actions to be performed in the DEM solver and on the DEM part of the coupling CFD-DEM solv...">DEMActionManager</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00430">430</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00432">432</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00512">background_cells_search_tree_update_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00484">clear_tangential_displacement_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00495">contact_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00469">grid_motion_enabled</a>, <a class="el" href="dem__action__manager_8h_source.html#l00479">load_balance_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00522">mobility_status_reset_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00454">periodic_boundaries_enabled</a>, <a class="el" href="dem__action__manager_8h_source.html#l00474">read_checkpoint_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00490">resize_containers_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00501">solid_object_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00459">solid_objects_enabled</a>, <a class="el" href="dem__action__manager_8h_source.html#l00517">sparse_contacts_cells_update_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00464">sparse_contacts_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00514">background_cells_search_tree_update_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00486">clear_tangential_displacement_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00497">contact_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00471">grid_motion_enabled</a>, <a class="el" href="dem__action__manager_8h_source.html#l00481">load_balance_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00524">mobility_status_reset_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00456">periodic_boundaries_enabled</a>, <a class="el" href="dem__action__manager_8h_source.html#l00476">read_checkpoint_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00492">resize_containers_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00503">solid_object_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00461">solid_objects_enabled</a>, <a class="el" href="dem__action__manager_8h_source.html#l00519">sparse_contacts_cells_update_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00466">sparse_contacts_enabled</a>.</p>
 
 </div>
 </div>
@@ -261,9 +261,9 @@ Static Private Attributes</h2></td></tr>
 <p>It is the case when the locally owned background cells changed in the current time step (first time step, restart or load balancing), or at every time step if the grid moves, since the grid motion moves the centers of the background cells.</p>
 <dl class="section return"><dt>Returns</dt><dd>True if the R-tree of the background cells needs to be rebuilt. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00383">383</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00384">384</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00512">background_cells_search_tree_update_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00469">grid_motion_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00514">background_cells_search_tree_update_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00471">grid_motion_enabled</a>.</p>
 
 </div>
 </div>
@@ -292,9 +292,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Check if the tangential displacement history needs to be cleared. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00392">392</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00393">393</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00484">clear_tangential_displacement_trigger</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00486">clear_tangential_displacement_trigger</a>.</p>
 
 </div>
 </div>
@@ -323,9 +323,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Check if the contact search needs to be performed. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00348">348</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00349">349</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00495">contact_search_trigger</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00497">contact_search_trigger</a>.</p>
 
 </div>
 </div>
@@ -355,9 +355,9 @@ Static Private Attributes</h2></td></tr>
 <p>Check if the solid objects are enabled to perform some actions that are not handled by triggers of the action manager. </p>
 <dl class="section return"><dt>Returns</dt><dd>True if the solid objects are enabled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00181">181</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00182">182</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00469">grid_motion_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00471">grid_motion_enabled</a>.</p>
 
 </div>
 </div>
@@ -386,9 +386,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Check if the repartitioning (load balancing) needs to be performed. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00339">339</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00340">340</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00479">load_balance_trigger</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00481">load_balance_trigger</a>.</p>
 
 </div>
 </div>
@@ -417,9 +417,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Check if the mobility status need to be reset to mobile. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00410">410</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00411">411</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00522">mobility_status_reset_trigger</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00524">mobility_status_reset_trigger</a>.</p>
 
 </div>
 </div>
@@ -449,9 +449,9 @@ Static Private Attributes</h2></td></tr>
 <p>Check if the periodic boundaries are enabled to perform some actions that are not handled by triggers of the action manager. </p>
 <dl class="section return"><dt>Returns</dt><dd>True if the periodic boundaries are enabled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00094">94</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00095">95</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00454">periodic_boundaries_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00456">periodic_boundaries_enabled</a>.</p>
 
 </div>
 </div>
@@ -480,9 +480,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Check if the containers need to be resized. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00401">401</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00402">402</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00490">resize_containers_trigger</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00492">resize_containers_trigger</a>.</p>
 
 </div>
 </div>
@@ -511,9 +511,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Check if checkpoint needs to be read. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00330">330</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00331">331</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00474">read_checkpoint_trigger</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00476">read_checkpoint_trigger</a>.</p>
 
 </div>
 </div>
@@ -542,9 +542,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Check if the solid object has to be searched. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00366">366</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00367">367</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00501">solid_object_search_trigger</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00503">solid_object_search_trigger</a>.</p>
 
 </div>
 </div>
@@ -574,9 +574,9 @@ Static Private Attributes</h2></td></tr>
 <p>Check if the solid objects are enabled to perform some actions that are not handled by triggers of the action manager. </p>
 <dl class="section return"><dt>Returns</dt><dd>True if the solid objects are enabled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00122">122</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00123">123</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00459">solid_objects_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00461">solid_objects_enabled</a>.</p>
 
 </div>
 </div>
@@ -606,9 +606,9 @@ Static Private Attributes</h2></td></tr>
 <p>Check if the sparse contacts is enabled to perform some actions that are not handled by triggers of the action manager. </p>
 <dl class="section return"><dt>Returns</dt><dd>True if the sparse contacts is enabled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00160">160</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00161">161</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00464">sparse_contacts_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00466">sparse_contacts_enabled</a>.</p>
 
 </div>
 </div>
@@ -637,9 +637,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Check if the sparse contacts cells need to be updated. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00357">357</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00358">358</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00517">sparse_contacts_cells_update_trigger</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00519">sparse_contacts_cells_update_trigger</a>.</p>
 
 </div>
 </div>
@@ -671,9 +671,9 @@ Static Private Attributes</h2></td></tr>
 <li>contact search: might be from a selected frequency for the contact search (frequent method) or from the displacement evaluation (dynamic) </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00271">271</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00272">272</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00495">contact_search_trigger</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00497">contact_search_trigger</a>.</p>
 
 </div>
 </div>
@@ -700,14 +700,14 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Set trigger that the mobility status need to be reset to mobile at the first <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> time step if the sparse contacts are enabled. </p>
+<p>Set trigger that the mobility status need to be reset to mobile at the first <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> time step if the sparse contacts are enabled. </p>
 <p>It trigger:</p><ul>
-<li>mobility status reset: all the mobility status of the cells need to be mobile since the velocity of the particles are not yet computed and the status can not be evaluated. In the case of CFD-DEM, we force the full computation of the particles at the first <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> time step since hydrodynamic forces, which have just been calculated, may change the behavior of particles. </li>
+<li>mobility status reset: all the mobility status of the cells need to be mobile since the velocity of the particles are not yet computed and the status can not be evaluated. In the case of CFD-DEM, we force the full computation of the particles at the first <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> time step since hydrodynamic forces, which have just been calculated, may change the behavior of particles. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00304">304</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00305">305</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00522">mobility_status_reset_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00464">sparse_contacts_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00524">mobility_status_reset_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00466">sparse_contacts_enabled</a>.</p>
 
 </div>
 </div>
@@ -738,7 +738,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="dem__action__manager_8cc_source.html#l00009">9</a> of file <a class="el" href="dem__action__manager_8cc_source.html">dem_action_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00430">DEMActionManager()</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00449">instance</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00432">DEMActionManager()</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00451">instance</a>.</p>
 
 </div>
 </div>
@@ -765,14 +765,14 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Set trigger for the contact search to be performed at the last <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> iteration of the CFD iteration. </p>
+<p>Set trigger for the contact search to be performed at the last <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> iteration of the CFD iteration. </p>
 <p>It triggers:</p><ul>
 <li>contact search: the contact search is performed in order to call the sorting of particles in cells and for the update of the particle reference locations prior of the void fraction calculation. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00321">321</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00322">322</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00495">contact_search_trigger</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00497">contact_search_trigger</a>.</p>
 
 </div>
 </div>
@@ -810,9 +810,9 @@ Static Private Attributes</h2></td></tr>
 <li>update the sparse contacts cells (if enabled): the sparse contacts cells need to be updated since they only contain local and ghost cells. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00234">234</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00235">235</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00512">background_cells_search_tree_update_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00484">clear_tangential_displacement_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00495">contact_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00479">load_balance_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00490">resize_containers_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00501">solid_object_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00459">solid_objects_enabled</a>, <a class="el" href="dem__action__manager_8h_source.html#l00517">sparse_contacts_cells_update_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00464">sparse_contacts_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00514">background_cells_search_tree_update_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00486">clear_tangential_displacement_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00497">contact_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00481">load_balance_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00492">resize_containers_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00503">solid_object_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00461">solid_objects_enabled</a>, <a class="el" href="dem__action__manager_8h_source.html#l00519">sparse_contacts_cells_update_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00466">sparse_contacts_enabled</a>.</p>
 
 </div>
 </div>
@@ -879,9 +879,9 @@ Static Private Attributes</h2></td></tr>
 <li>contact search: since there are new particles in the simulation, contact search needs to be performed for all particles. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00256">256</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00257">257</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00495">contact_search_trigger</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00497">contact_search_trigger</a>.</p>
 
 </div>
 </div>
@@ -908,11 +908,12 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Reset all triggers to false. TODO: modify the handling of the contact search at counter = 1 because of the resetting of the mobility status. </p>
+<p>Reset all triggers to false. </p>
+<p>TODO: modify the handling of the contact search at counter = 1 because of the resetting of the mobility status. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00062">62</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00063">63</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00512">background_cells_search_tree_update_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00484">clear_tangential_displacement_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00495">contact_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00479">load_balance_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00522">mobility_status_reset_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00474">read_checkpoint_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00501">solid_object_search_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00517">sparse_contacts_cells_update_trigger</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00514">background_cells_search_tree_update_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00486">clear_tangential_displacement_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00497">contact_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00481">load_balance_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00524">mobility_status_reset_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00476">read_checkpoint_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00503">solid_object_search_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00519">sparse_contacts_cells_update_trigger</a>.</p>
 
 </div>
 </div>
@@ -942,9 +943,9 @@ Static Private Attributes</h2></td></tr>
 <p>Set triggers for actions to be performed in the current time step because the simulation starts from restart files (previously called checkpoint step). </p>
 <p>It triggers the reading of checkpoints, the contact search, clearing the contact structures, the solid object mapping and the rebuild of the R-tree of the background cells (if enabled), and the update of the sparse contacts cells (if enabled). </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00197">197</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00198">198</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00512">background_cells_search_tree_update_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00484">clear_tangential_displacement_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00495">contact_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00474">read_checkpoint_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00501">solid_object_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00459">solid_objects_enabled</a>, <a class="el" href="dem__action__manager_8h_source.html#l00517">sparse_contacts_cells_update_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00464">sparse_contacts_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00514">background_cells_search_tree_update_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00486">clear_tangential_displacement_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00497">contact_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00476">read_checkpoint_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00503">solid_object_search_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00461">solid_objects_enabled</a>, <a class="el" href="dem__action__manager_8h_source.html#l00519">sparse_contacts_cells_update_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00466">sparse_contacts_enabled</a>.</p>
 
 </div>
 </div>
@@ -973,9 +974,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag that the grid will motion in the simulation. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00169">169</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00170">170</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00469">grid_motion_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00471">grid_motion_enabled</a>.</p>
 
 </div>
 </div>
@@ -1004,9 +1005,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag that there are periodic boundary in the simulation. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00082">82</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00083">83</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00454">periodic_boundaries_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00456">periodic_boundaries_enabled</a>.</p>
 
 </div>
 </div>
@@ -1035,9 +1036,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag that there are solid objects in the simulation. Already trigger a solid object search in the background map. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00104">104</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00105">105</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00512">background_cells_search_tree_update_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00501">solid_object_search_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00459">solid_objects_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00514">background_cells_search_tree_update_trigger</a>, <a class="el" href="dem__action__manager_8h_source.html#l00503">solid_object_search_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00461">solid_objects_enabled</a>.</p>
 
 </div>
 </div>
@@ -1066,9 +1067,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Disables the ASC. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00145">145</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00146">146</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00522">mobility_status_reset_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00464">sparse_contacts_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00524">mobility_status_reset_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00466">sparse_contacts_enabled</a>.</p>
 
 </div>
 </div>
@@ -1097,9 +1098,9 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag that the ASC is enabled and trigger a mobility status reset to initialize the containers. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00132">132</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00133">133</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00522">mobility_status_reset_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00464">sparse_contacts_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00524">mobility_status_reset_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00466">sparse_contacts_enabled</a>.</p>
 
 </div>
 </div>
@@ -1129,9 +1130,9 @@ Static Private Attributes</h2></td></tr>
 <p>Set triggers for actions to be performed in the current time step because of a solid object search step. </p>
 <p>It triggers the solid object search and the contact search. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00283">283</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00284">284</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00495">contact_search_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00501">solid_object_search_trigger</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00497">contact_search_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00503">solid_object_search_trigger</a>.</p>
 
 </div>
 </div>
@@ -1158,11 +1159,12 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Check if the default broad search functions should be used. It depends if adaptive sparse contacts is enabled, if so, it is a step where the mobility status are reset. </p>
+<p>Check if the default broad search functions should be used. </p>
+<p>It depends if adaptive sparse contacts is enabled, if so, it is a step where the mobility status are reset. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00421">421</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00423">423</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00522">mobility_status_reset_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00464">sparse_contacts_enabled</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8h_source.html#l00524">mobility_status_reset_trigger</a>, and <a class="el" href="dem__action__manager_8h_source.html#l00466">sparse_contacts_enabled</a>.</p>
 
 </div>
 </div>
@@ -1190,7 +1192,7 @@ Static Private Attributes</h2></td></tr>
 <p>Flag of the trigger for the rebuild of the R-tree of the locally owned background cells used by the solid object search. </p>
 <p>Triggers are reset at the end of each time step, so it is set by the same events as solid_object_search_trigger: the R-tree is rebuilt in the same time step as the background cells change, right before the solid objects are mapped. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00512">512</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00514">514</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1216,7 +1218,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag of the trigger for clearing the tangential displacement history. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00484">484</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00486">486</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1242,7 +1244,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag of the trigger for the contact search. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00495">495</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00497">497</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1268,7 +1270,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag for motion of grid in the simulation. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00469">469</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00471">471</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1294,7 +1296,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Pointer to the unique of the <a class="el" href="classDEMActionManager.html" title="Manage the actions to be performed in the DEM solver and on the DEM part of the coupling CFD-DEM solv...">DEMActionManager</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00449">449</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00451">451</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1320,7 +1322,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag of the trigger for load balancing execution. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00479">479</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00481">481</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1346,7 +1348,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag of the trigger for the mobility status reset to mobile status. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00522">522</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00524">524</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1372,7 +1374,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag for periodic boundaries in the simulation. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00454">454</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00456">456</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1398,7 +1400,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag of the trigger for reading the checkpoint. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00474">474</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00476">476</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1424,7 +1426,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag of the trigger for resize the vector dependant of the local particles. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00490">490</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00492">492</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1450,7 +1452,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag of the trigger for the solid object search, mapping the solid with the background triangulation. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00501">501</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00503">503</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1476,7 +1478,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag for solid objects in the simulation. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00459">459</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00461">461</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1502,7 +1504,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag of the trigger for the update of the sparse contacts cells. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00517">517</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00519">519</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1528,7 +1530,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Flag for the enabling of the sparse contacts. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00464">464</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__action__manager_8h_source.html#l00466">466</a> of file <a class="el" href="dem__action__manager_8h_source.html">dem_action_manager.h</a>.</p>
 
 </div>
 </div>

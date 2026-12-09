@@ -133,7 +133,7 @@ class PhaseChangeCarmanKozenyCLSAssembler&lt; dim &gt;</div><p>Assembler of the 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00181">181</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00185">185</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a7a157a0635e9e6b1079b7e2b94956e8b" name="a7a157a0635e9e6b1079b7e2b94956e8b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7a157a0635e9e6b1079b7e2b94956e8b">&#9670;&#160;</a></span>PhaseChangeCarmanKozenyCLSAssembler()</h2>
@@ -192,9 +192,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00209">209</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00213">213</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00327">carman_kozeny_permeability_area_inv</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00333">carman_kozeny_tolerance</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00277">compute_permeability_area_inverse()</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00321">fluid_has_phase_change</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00302">indentify_fluid_with_phase_change()</a>, and <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00339">phase_change_parameters_vector</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00333">carman_kozeny_permeability_area_inv</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00339">carman_kozeny_tolerance</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00281">compute_permeability_area_inverse()</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00327">fluid_has_phase_change</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00308">indentify_fluid_with_phase_change()</a>, and <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00345">phase_change_parameters_vector</a>.</p>
 
 </div>
 </div>
@@ -232,7 +232,7 @@ template&lt;int dim&gt; </div>
 <p class="formulaDsp">
 \[\boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\mu}{A_\mathrm{perm}}
 \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
-\delta}\right] \boldsymbol{u} \]
+\delta}\right] \boldsymbol{u}, \]
 </p>
 <p>with \(\mu\) the dynamic viscosity, \(A_\mathrm{perm}\) the permeability area, \(\alpha_\mathrm{l}\) the liquid fraction, \(\delta\) a tolerance to avoid division by zero in the solid, and \(\boldsymbol{u}\) the velocity.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -247,7 +247,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8cc_source.html#l00629">629</a> of file <a class="el" href="navier__stokes__cls__assemblers_8cc_source.html">navier_stokes_cls_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00327">carman_kozeny_permeability_area_inv</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00333">carman_kozeny_tolerance</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00748">NavierStokesScratchData&lt; dim &gt;::dynamic_viscosity_0</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00749">NavierStokesScratchData&lt; dim &gt;::dynamic_viscosity_1</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00822">NavierStokesScratchData&lt; dim &gt;::filtered_phase_values</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00321">fluid_has_phase_change</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00784">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00255">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_matrix</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00772">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00773">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00339">phase_change_parameters_vector</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00808">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="copy__data_8h_source.html#l00259">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_jacobian</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00908">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00791">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00333">carman_kozeny_permeability_area_inv</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00339">carman_kozeny_tolerance</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00764">NavierStokesScratchData&lt; dim &gt;::dynamic_viscosity_0</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00765">NavierStokesScratchData&lt; dim &gt;::dynamic_viscosity_1</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00838">NavierStokesScratchData&lt; dim &gt;::filtered_phase_values</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00327">fluid_has_phase_change</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00800">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_matrix</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00788">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00789">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00345">phase_change_parameters_vector</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00824">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="copy__data_8h_source.html#l00262">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_jacobian</a>, <a class="el" href="copy__data_8h_source.html#l00261">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00924">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00807">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -284,7 +284,7 @@ template&lt;int dim&gt; </div>
 <p class="formulaDsp">
 \[\boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\mu}{A_\mathrm{perm}}
 \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
-\delta}\right] \boldsymbol{u} \]
+\delta}\right] \boldsymbol{u}, \]
 </p>
 <p>with \(\mu\) the dynamic viscosity, \(A_\mathrm{perm}\) the permeability area, \(\alpha_\mathrm{l}\) the liquid fraction, \(\delta\) a tolerance to avoid division by zero in the solid, and \(\boldsymbol{u}\) the velocity.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -299,7 +299,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8cc_source.html#l00722">722</a> of file <a class="el" href="navier__stokes__cls__assemblers_8cc_source.html">navier_stokes_cls_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00327">carman_kozeny_permeability_area_inv</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00333">carman_kozeny_tolerance</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00748">NavierStokesScratchData&lt; dim &gt;::dynamic_viscosity_0</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00749">NavierStokesScratchData&lt; dim &gt;::dynamic_viscosity_1</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00822">NavierStokesScratchData&lt; dim &gt;::filtered_phase_values</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00321">fluid_has_phase_change</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00784">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00256">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00772">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00773">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00339">phase_change_parameters_vector</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00808">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00908">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00791">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00333">carman_kozeny_permeability_area_inv</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00339">carman_kozeny_tolerance</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00764">NavierStokesScratchData&lt; dim &gt;::dynamic_viscosity_0</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00765">NavierStokesScratchData&lt; dim &gt;::dynamic_viscosity_1</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00838">NavierStokesScratchData&lt; dim &gt;::filtered_phase_values</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00327">fluid_has_phase_change</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00800">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00259">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00788">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00789">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00345">phase_change_parameters_vector</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00824">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="copy__data_8h_source.html#l00261">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00924">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00807">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -337,7 +337,7 @@ template&lt;int dim&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Vector of inverse values of the Carman-Kozeny permeability areas. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00277">277</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00281">281</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 
 </div>
 </div>
@@ -370,7 +370,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Checks which fluid(s) has/have phase change and returns a vector of boolean indicating if each fluid has phase change (<code class="param">true</code>) or not (<code class="param">false</code>). The indices of the vector correspond to the fluid ID. </p>
+<p>Checks which fluid(s) has/have phase change and returns a vector of boolean indicating if each fluid has phase change (<code class="param">true</code>) or not (<code class="param">false</code>). </p>
+<p>The indices of the vector correspond to the fluid ID.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">fluid_with_phase_change</td><td>Indicates which fluid(s) has/have phase change. </td></tr>
@@ -380,9 +381,9 @@ template&lt;int dim&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Vector of boolean indicating which fluid(s) has/have phase change. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00302">302</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00308">308</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l00076">Parameters::fluid_0</a>, and <a class="el" href="parameters_8h_source.html#l00077">Parameters::fluid_1</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l00077">Parameters::fluid_0</a>, and <a class="el" href="parameters_8h_source.html#l00078">Parameters::fluid_1</a>.</p>
 
 </div>
 </div>
@@ -410,7 +411,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Vector of one over the permeability area of the pseudo-porous bed (solid phase) for each simulated fluid. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00327">327</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00333">333</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 
 </div>
 </div>
@@ -437,7 +438,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Vector of tolerances in the Carman-Kozeny source term that avoids division by zero in the solid phase for each simulated fluid. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00333">333</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00339">339</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 
 </div>
 </div>
@@ -464,7 +465,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Vector where each bool indicates if the corresponding fluid has phase change or not. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00321">321</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00327">327</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 
 </div>
 </div>
@@ -491,7 +492,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Phase change parameters for the liquidus and solidus temperature of each fluid. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00339">339</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__cls__assemblers_8h_source.html#l00345">345</a> of file <a class="el" href="navier__stokes__cls__assemblers_8h_source.html">navier_stokes_cls_assemblers.h</a>.</p>
 
 </div>
 </div>

@@ -23,7 +23,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="classBlockNavierStokesAssemblerCore.html" target="_top" xlink:title="Class that assembles the core of the Navier&#45;Stokes equation. According to the following weak form: &#160;&#160;...">
+<g id="a_Node000001"><a xlink:href="classBlockNavierStokesAssemblerCore.html" target="_top" xlink:title="Assemble the core of the Navier&#45;Stokes equation according to the following weak form: &#160;&#160;with a grad&#45;d...">
 <polygon fill="white" stroke="#666666" points="413.38,-1863.5 254.12,-1863.5 254.12,-1830 413.38,-1830 413.38,-1863.5"/>
 <text xml:space="preserve" text-anchor="start" x="262.12" y="-1850" font-family="Helvetica,sans-Serif" font-size="10.00">BlockNavierStokesAssembler</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-1837.25" font-family="Helvetica,sans-Serif" font-size="10.00">Core&lt; dim &gt;</text>
@@ -61,7 +61,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classGLSIsothermalCompressibleNavierStokesAssemblerBDF.html" target="_top" xlink:title="Class that assembles the transient time arising from BDF time integration for the isothermal compress...">
+<g id="a_Node000003"><a xlink:href="classGLSIsothermalCompressibleNavierStokesAssemblerBDF.html" target="_top" xlink:title="Assemble the transient term arising from BDF time integration for the isothermal compressible Navier ...">
 <polygon fill="white" stroke="#666666" points="430.62,-1759.5 236.88,-1759.5 236.88,-1726 430.62,-1726 430.62,-1759.5"/>
 <text xml:space="preserve" text-anchor="start" x="244.88" y="-1746" font-family="Helvetica,sans-Serif" font-size="10.00">GLSIsothermalCompressible</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-1733.25" font-family="Helvetica,sans-Serif" font-size="10.00">NavierStokesAssemblerBDF&lt; dim &gt;</text>
@@ -80,7 +80,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classGLSIsothermalCompressibleNavierStokesAssemblerCore.html" target="_top" xlink:title="Class that assembles the core of the isothermal compressible Navier&#45;Stokes equations....">
+<g id="a_Node000004"><a xlink:href="classGLSIsothermalCompressibleNavierStokesAssemblerCore.html" target="_top" xlink:title="Assemble the core of the isothermal compressible Navier&#45;Stokes equations with a full GLS stabilizatio...">
 <polygon fill="white" stroke="#666666" points="431.75,-1707.5 235.75,-1707.5 235.75,-1674 431.75,-1674 431.75,-1707.5"/>
 <text xml:space="preserve" text-anchor="start" x="243.75" y="-1694" font-family="Helvetica,sans-Serif" font-size="10.00">GLSIsothermalCompressible</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-1681.25" font-family="Helvetica,sans-Serif" font-size="10.00">NavierStokesAssemblerCore&lt; dim &gt;</text>
@@ -118,7 +118,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classGLSIsothermalCompressibleNavierStokesCLSAssemblerCore.html" target="_top" xlink:title="Class that assembles the core of the Navier&#45;Stokes equation with free surface using CLS modeling....">
+<g id="a_Node000006"><a xlink:href="classGLSIsothermalCompressibleNavierStokesCLSAssemblerCore.html" target="_top" xlink:title="Assemble the core of the Navier&#45;Stokes equation with free surface using CLS modeling and a full GLS s...">
 <polygon fill="white" stroke="#666666" points="441.12,-1603.5 226.38,-1603.5 226.38,-1570 441.12,-1570 441.12,-1603.5"/>
 <text xml:space="preserve" text-anchor="start" x="234.38" y="-1590" font-family="Helvetica,sans-Serif" font-size="10.00">GLSIsothermalCompressible</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-1577.25" font-family="Helvetica,sans-Serif" font-size="10.00">NavierStokesCLSAssemblerCore&lt; dim &gt;</text>
@@ -137,7 +137,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classGLSNavierStokesAssemblerBDF.html" target="_top" xlink:title="Class that assembles the transient time arising from BDF time integration for the Navier Stokes equat...">
+<g id="a_Node000007"><a xlink:href="classGLSNavierStokesAssemblerBDF.html" target="_top" xlink:title="Assemble the transient term arising from BDF time integration for the Navier Stokes equations.">
 <polygon fill="white" stroke="#666666" points="409.25,-1551.5 258.25,-1551.5 258.25,-1518 409.25,-1518 409.25,-1551.5"/>
 <text xml:space="preserve" text-anchor="start" x="266.25" y="-1538" font-family="Helvetica,sans-Serif" font-size="10.00">GLSNavierStokesAssembler</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-1525.25" font-family="Helvetica,sans-Serif" font-size="10.00">BDF&lt; dim &gt;</text>
@@ -156,7 +156,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="classGLSNavierStokesAssemblerCore.html" target="_top" xlink:title="Class that assembles the core of the Navier&#45;Stokes equation. According to the following weak form: &#160;&#160;...">
+<g id="a_Node000008"><a xlink:href="classGLSNavierStokesAssemblerCore.html" target="_top" xlink:title="Assemble the core of the Navier&#45;Stokes equation with a full GLS stabilization including the laplacian...">
 <polygon fill="white" stroke="#666666" points="409.25,-1499.5 258.25,-1499.5 258.25,-1466 409.25,-1466 409.25,-1499.5"/>
 <text xml:space="preserve" text-anchor="start" x="266.25" y="-1486" font-family="Helvetica,sans-Serif" font-size="10.00">GLSNavierStokesAssembler</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-1473.25" font-family="Helvetica,sans-Serif" font-size="10.00">Core&lt; dim &gt;</text>
@@ -194,7 +194,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="classGLSNavierStokesAssemblerSDIRK.html" target="_top" xlink:title="Class that assembles the transient term arising from SDIRK time integration for the Navier Stokes equ...">
+<g id="a_Node000010"><a xlink:href="classGLSNavierStokesAssemblerSDIRK.html" target="_top" xlink:title="Assemble the transient term arising from SDIRK time integration for the Navier Stokes equations.">
 <polygon fill="white" stroke="#666666" points="409.25,-1395.5 258.25,-1395.5 258.25,-1362 409.25,-1362 409.25,-1395.5"/>
 <text xml:space="preserve" text-anchor="start" x="266.25" y="-1382" font-family="Helvetica,sans-Serif" font-size="10.00">GLSNavierStokesAssembler</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-1369.25" font-family="Helvetica,sans-Serif" font-size="10.00">SDIRK&lt; dim &gt;</text>
@@ -232,7 +232,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="classGLSNavierStokesCLSAssemblerBDF.html" target="_top" xlink:title="Assembles the transient time arising from BDF time integration for the Navier&#45;Stokes equation with fr...">
+<g id="a_Node000012"><a xlink:href="classGLSNavierStokesCLSAssemblerBDF.html" target="_top" xlink:title="Assembles the transient term arising from BDF time integration for the Navier&#45;Stokes equation with fr...">
 <polygon fill="white" stroke="#666666" points="418.62,-1291.5 248.88,-1291.5 248.88,-1258 418.62,-1258 418.62,-1291.5"/>
 <text xml:space="preserve" text-anchor="start" x="256.88" y="-1278" font-family="Helvetica,sans-Serif" font-size="10.00">GLSNavierStokesCLSAssembler</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-1265.25" font-family="Helvetica,sans-Serif" font-size="10.00">BDF&lt; dim &gt;</text>
@@ -251,7 +251,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="classGLSNavierStokesCLSAssemblerCore.html" target="_top" xlink:title="Assembles the core of the Navier&#45;Stokes equation with free surface using CLS modeling....">
+<g id="a_Node000013"><a xlink:href="classGLSNavierStokesCLSAssemblerCore.html" target="_top" xlink:title="Assembles the core of the Navier&#45;Stokes equation with free surface using CLS modeling and an SUPG and...">
 <polygon fill="white" stroke="#666666" points="418.62,-1239.5 248.88,-1239.5 248.88,-1206 418.62,-1206 418.62,-1239.5"/>
 <text xml:space="preserve" text-anchor="start" x="256.88" y="-1226" font-family="Helvetica,sans-Serif" font-size="10.00">GLSNavierStokesCLSAssembler</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-1213.25" font-family="Helvetica,sans-Serif" font-size="10.00">Core&lt; dim &gt;</text>
@@ -327,7 +327,7 @@
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="classGLSNavierStokesCahnHilliardAssemblerBDF.html" target="_top" xlink:title="Class that assembles the transient time arising from BDF time integration for the Navier&#45;Stokes equat...">
+<g id="a_Node000017"><a xlink:href="classGLSNavierStokesCahnHilliardAssemblerBDF.html" target="_top" xlink:title="Class that assembles the transient term arising from BDF time integration for the Navier&#45;Stokes equat...">
 <polygon fill="white" stroke="#666666" points="413.38,-1031.5 254.12,-1031.5 254.12,-998 413.38,-998 413.38,-1031.5"/>
 <text xml:space="preserve" text-anchor="start" x="262.12" y="-1018" font-family="Helvetica,sans-Serif" font-size="10.00">GLSNavierStokesCahnHilliard</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-1005.25" font-family="Helvetica,sans-Serif" font-size="10.00">AssemblerBDF&lt; dim &gt;</text>
@@ -346,7 +346,7 @@
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="classGLSNavierStokesCahnHilliardAssemblerCore.html" target="_top" xlink:title="Class that assembles the core of the Navier&#45;Stokes equation with free surface using Cahn&#45;Hilliard mod...">
+<g id="a_Node000018"><a xlink:href="classGLSNavierStokesCahnHilliardAssemblerCore.html" target="_top" xlink:title="Assemble the core of the Navier&#45;Stokes equation with free surface using Cahn&#45;Hilliard modeling and an...">
 <polygon fill="white" stroke="#666666" points="413.38,-979.5 254.12,-979.5 254.12,-946 413.38,-946 413.38,-979.5"/>
 <text xml:space="preserve" text-anchor="start" x="262.12" y="-966" font-family="Helvetica,sans-Serif" font-size="10.00">GLSNavierStokesCahnHilliard</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-953.25" font-family="Helvetica,sans-Serif" font-size="10.00">AssemblerCore&lt; dim &gt;</text>
@@ -365,7 +365,7 @@
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="classLaplaceAssembly.html" target="_top" xlink:title="Class that assembles a Poisson problem for all velocity components and pressure variables....">
+<g id="a_Node000019"><a xlink:href="classLaplaceAssembly.html" target="_top" xlink:title="Assemble a Poisson problem for all velocity components and pressure variables according to the follow...">
 <polygon fill="white" stroke="#666666" points="405.12,-928.12 262.38,-928.12 262.38,-907.38 405.12,-907.38 405.12,-928.12"/>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-914.62" font-family="Helvetica,sans-Serif" font-size="10.00">LaplaceAssembly&lt; dim &gt;</text>
 </a>
@@ -402,7 +402,7 @@
 <!-- Node21 -->
 <g id="Node000021" class="node">
 <title>Node21</title>
-<g id="a_Node000021"><a xlink:href="classNeumannTractionBoundaryCondition.html" target="_top" xlink:title="Class that assembles a Neumann traction boundary condition. According to the following weak form: &#160;&#160;a...">
+<g id="a_Node000021"><a xlink:href="classNeumannTractionBoundaryCondition.html" target="_top" xlink:title="Assemble a Neumann traction boundary condition according to the following weak form: &#160;&#160;at the boundar...">
 <polygon fill="white" stroke="#666666" points="431,-837.5 236.5,-837.5 236.5,-804 431,-804 431,-837.5"/>
 <text xml:space="preserve" text-anchor="start" x="244.5" y="-824" font-family="Helvetica,sans-Serif" font-size="10.00">NeumannTractionBoundaryCondition</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-811.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -440,7 +440,7 @@
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="classPSPGSUPGNavierStokesAssemblerCore.html" target="_top" xlink:title="Class that assembles the core of the Navier&#45;Stokes equation. According to the following weak form: &#160;&#160;...">
+<g id="a_Node000023"><a xlink:href="classPSPGSUPGNavierStokesAssemblerCore.html" target="_top" xlink:title="Assemble the core of the Navier&#45;Stokes equation according to the following weak form: &#160;&#160;with an SUPG ...">
 <polygon fill="white" stroke="#666666" points="426.12,-733.5 241.38,-733.5 241.38,-700 426.12,-700 426.12,-733.5"/>
 <text xml:space="preserve" text-anchor="start" x="249.38" y="-720" font-family="Helvetica,sans-Serif" font-size="10.00">PSPGSUPGNavierStokesAssembler</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-707.25" font-family="Helvetica,sans-Serif" font-size="10.00">Core&lt; dim &gt;</text>
@@ -459,7 +459,7 @@
 <!-- Node24 -->
 <g id="Node000024" class="node">
 <title>Node24</title>
-<g id="a_Node000024"><a xlink:href="classPartialSlipDirichletBoundaryCondition.html" target="_top" xlink:title="Class that assembles the special case of partial slip condition using the weak formulation of a Diric...">
+<g id="a_Node000024"><a xlink:href="classPartialSlipDirichletBoundaryCondition.html" target="_top" xlink:title="Assemble the special case of partial slip condition using the weak formulation of a Dirichlet boundar...">
 <polygon fill="white" stroke="#666666" points="410,-681.5 257.5,-681.5 257.5,-648 410,-648 410,-681.5"/>
 <text xml:space="preserve" text-anchor="start" x="265.5" y="-668" font-family="Helvetica,sans-Serif" font-size="10.00">PartialSlipDirichletBoundary</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-655.25" font-family="Helvetica,sans-Serif" font-size="10.00">Condition&lt; dim &gt;</text>
@@ -516,7 +516,7 @@
 <!-- Node27 -->
 <g id="Node000027" class="node">
 <title>Node27</title>
-<g id="a_Node000027"><a xlink:href="classPhaseChangeDarcyAssembly.html" target="_top" xlink:title="Class that assembles a phase change Darcy forcing term. This term adds &#160;to the right hand&#45;side of the...">
+<g id="a_Node000027"><a xlink:href="classPhaseChangeDarcyAssembly.html" target="_top" xlink:title="Assemble a phase change Darcy forcing term.">
 <polygon fill="white" stroke="#666666" points="413,-525.5 254.5,-525.5 254.5,-492 413,-492 413,-525.5"/>
 <text xml:space="preserve" text-anchor="start" x="262.5" y="-512" font-family="Helvetica,sans-Serif" font-size="10.00">PhaseChangeDarcyAssembly</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-499.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -535,7 +535,7 @@
 <!-- Node28 -->
 <g id="Node000028" class="node">
 <title>Node28</title>
-<g id="a_Node000028"><a xlink:href="classPhaseChangeDarcyCLSAssembler.html" target="_top" xlink:title="Assembles a phase change Darcy forcing term for a CLS two&#45;fluid simulation. The term &#160;is added to the...">
+<g id="a_Node000028"><a xlink:href="classPhaseChangeDarcyCLSAssembler.html" target="_top" xlink:title="Assembles a phase change Darcy forcing term for a CLS two&#45;fluid simulation.">
 <polygon fill="white" stroke="#666666" points="424.25,-473.5 243.25,-473.5 243.25,-440 424.25,-440 424.25,-473.5"/>
 <text xml:space="preserve" text-anchor="start" x="251.25" y="-460" font-family="Helvetica,sans-Serif" font-size="10.00">PhaseChangeDarcyCLSAssembler</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-447.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -573,7 +573,7 @@
 <!-- Node30 -->
 <g id="Node000030" class="node">
 <title>Node30</title>
-<g id="a_Node000030"><a xlink:href="classThermalBuoyancyAssembly.html" target="_top" xlink:title="Class that assembles a thermal buoyancy forcing term using the Boussinesq approximation....">
+<g id="a_Node000030"><a xlink:href="classThermalBuoyancyAssembly.html" target="_top" xlink:title="Assemble a thermal buoyancy forcing term using the Boussinesq approximation.">
 <polygon fill="white" stroke="#666666" points="410,-369.5 257.5,-369.5 257.5,-336 410,-336 410,-369.5"/>
 <text xml:space="preserve" text-anchor="start" x="265.5" y="-356" font-family="Helvetica,sans-Serif" font-size="10.00">ThermalBuoyancyAssembly</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-343.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -592,7 +592,7 @@
 <!-- Node31 -->
 <g id="Node000031" class="node">
 <title>Node31</title>
-<g id="a_Node000031"><a xlink:href="classThermalBuoyancyAssemblyCLS.html" target="_top" xlink:title="Assembles the thermal buoyancy source term for CLS simulations. This assembler includes density expli...">
+<g id="a_Node000031"><a xlink:href="classThermalBuoyancyAssemblyCLS.html" target="_top" xlink:title="Assembles the thermal buoyancy source term for CLS simulations.">
 <polygon fill="white" stroke="#666666" points="419,-317.5 248.5,-317.5 248.5,-284 419,-284 419,-317.5"/>
 <text xml:space="preserve" text-anchor="start" x="256.5" y="-304" font-family="Helvetica,sans-Serif" font-size="10.00">ThermalBuoyancyAssemblyCLS</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-291.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -704,7 +704,7 @@
 <!-- Node37 -->
 <g id="Node000037" class="node">
 <title>Node37</title>
-<g id="a_Node000037"><a xlink:href="classWeakDirichletBoundaryCondition.html" target="_top" xlink:title="Class that assembles the weak formulation of a Dirichlet boundary condition using the Nitsche method....">
+<g id="a_Node000037"><a xlink:href="classWeakDirichletBoundaryCondition.html" target="_top" xlink:title="Assemble the weak formulation of a Dirichlet boundary condition using the Nitsche method according to...">
 <polygon fill="white" stroke="#666666" points="422.38,-33.5 245.12,-33.5 245.12,0 422.38,0 422.38,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="253.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">WeakDirichletBoundaryCondition</text>
 <text xml:space="preserve" text-anchor="middle" x="333.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>

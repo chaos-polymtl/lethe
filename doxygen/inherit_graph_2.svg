@@ -58,7 +58,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classShape.html" target="_top" xlink:title="A base class used to represent geometrical entities. Its main uses are to return signed distance and ...">
+<g id="a_Node000003"><a xlink:href="classShape.html" target="_top" xlink:title="A base class used to represent geometrical entities.">
 <polygon fill="white" stroke="#666666" points="279.88,-293.75 192.62,-293.75 192.62,-273 279.88,-273 279.88,-293.75"/>
 <text xml:space="preserve" text-anchor="middle" x="236.25" y="-280.25" font-family="Helvetica,sans-Serif" font-size="10.00">Shape&lt; dim &gt;</text>
 </a>
@@ -310,7 +310,7 @@
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="classSuperquadric.html" target="_top" xlink:title="This class defines superquadric shapes. Their signed distance function is: &#160;.">
+<g id="a_Node000017"><a xlink:href="classSuperquadric.html" target="_top" xlink:title="This class defines superquadric shapes.">
 <polygon fill="white" stroke="#666666" points="479.25,-59.75 358.25,-59.75 358.25,-39 479.25,-39 479.25,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="418.75" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Superquadric&lt; dim &gt;</text>
 </a>

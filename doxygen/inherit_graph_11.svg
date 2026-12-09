@@ -11,7 +11,7 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="classBoundaryConditions_1_1BoundaryConditions.html" target="_top" xlink:title="This class is the base class for all boundary conditions. It stores the general information that all ...">
+<g id="a_Node000000"><a xlink:href="classBoundaryConditions_1_1BoundaryConditions.html" target="_top" xlink:title="Base class for all boundary conditions.">
 <polygon fill="white" stroke="#666666" points="120.25,-46.25 0,-46.25 0,0 120.25,0 120.25,-46.25"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">BoundaryConditions</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">::BoundaryConditions</text>

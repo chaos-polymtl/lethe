@@ -116,7 +116,8 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class HeatTransferAssemblerDCDDstabilization&lt; dim &gt;</div><p>Class that assembles the Discontinuity-Capturing Directional Dissipation stabilization term for the heat transfer solver. For more information see Tezduyar, T. E. (2003). Computation of moving boundaries and interfaces and stabilization parameters. International Journal for Numerical Methods in Fluids, 43(5), 555-575. The implementation is based on equations (70) and (79), which are adapted for the heat transfer solver. </p>
+class HeatTransferAssemblerDCDDstabilization&lt; dim &gt;</div><p>Assemble the Discontinuity-Capturing Directional Dissipation stabilization term for the heat transfer solver. </p>
+<p>For more information see Tezduyar, T. E. (2003). Computation of moving boundaries and interfaces and stabilization parameters. International Journal for Numerical Methods in Fluids, 43(5), 555-575. The implementation is based on equations (70) and (79), which are adapted for the heat transfer solver.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions</td></tr>
@@ -130,7 +131,7 @@ class HeatTransferAssemblerDCDDstabilization&lt; dim &gt;</div><p>Class that ass
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00276">276</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00279">279</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ab92b344171adff7d36ef24ad2c550e7b" name="ab92b344171adff7d36ef24ad2c550e7b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab92b344171adff7d36ef24ad2c550e7b">&#9670;&#160;</a></span>HeatTransferAssemblerDCDDstabilization()</h2>
@@ -157,9 +158,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00280">280</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00283">283</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer__assemblers_8h_source.html#l00298">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer__assemblers_8h_source.html#l00301">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -206,7 +207,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8cc_source.html#l00648">648</a> of file <a class="el" href="heat__transfer__assemblers_8cc_source.html">heat_transfer_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00304">HeatTransferScratchData&lt; dim &gt;::cell_size</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00272">HeatTransferScratchData&lt; dim &gt;::density</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00318">HeatTransferScratchData&lt; dim &gt;::global_delta_T_ref</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00322">HeatTransferScratchData&lt; dim &gt;::grad_phi_T</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00015">is_steady()</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00308">HeatTransferScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00104">StabilizedMethodsCopyData::local_matrix</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00302">HeatTransferScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00303">HeatTransferScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00317">HeatTransferScratchData&lt; dim &gt;::previous_temperature_gradients</a>, <a class="el" href="heat__transfer__assemblers_8h_source.html#l00298">simulation_control</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00270">HeatTransferScratchData&lt; dim &gt;::specific_heat</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00313">HeatTransferScratchData&lt; dim &gt;::temperature_gradients</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00366">HeatTransferScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00309">HeatTransferScratchData&lt; dim &gt;::cell_size</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00277">HeatTransferScratchData&lt; dim &gt;::density</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00323">HeatTransferScratchData&lt; dim &gt;::global_delta_T_ref</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00327">HeatTransferScratchData&lt; dim &gt;::grad_phi_T</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00015">is_steady()</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00313">HeatTransferScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00105">StabilizedMethodsCopyData::local_matrix</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00307">HeatTransferScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00308">HeatTransferScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00322">HeatTransferScratchData&lt; dim &gt;::previous_temperature_gradients</a>, <a class="el" href="heat__transfer__assemblers_8h_source.html#l00301">simulation_control</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00275">HeatTransferScratchData&lt; dim &gt;::specific_heat</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00318">HeatTransferScratchData&lt; dim &gt;::temperature_gradients</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00371">HeatTransferScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -239,7 +240,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>assemble_rhs Assembles the rhs </p>
+<p>assemble_rhs Assembles the rhs. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">scratch_data</td><td>(see base class) </td></tr>
@@ -252,7 +253,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8cc_source.html#l00738">738</a> of file <a class="el" href="heat__transfer__assemblers_8cc_source.html">heat_transfer_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00304">HeatTransferScratchData&lt; dim &gt;::cell_size</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00272">HeatTransferScratchData&lt; dim &gt;::density</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00301">HeatTransferScratchData&lt; dim &gt;::fe_values_T</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00318">HeatTransferScratchData&lt; dim &gt;::global_delta_T_ref</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00322">HeatTransferScratchData&lt; dim &gt;::grad_phi_T</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00015">is_steady()</a>, <a class="el" href="copy__data_8h_source.html#l00105">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00302">HeatTransferScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00303">HeatTransferScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00317">HeatTransferScratchData&lt; dim &gt;::previous_temperature_gradients</a>, <a class="el" href="heat__transfer__assemblers_8h_source.html#l00298">simulation_control</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00270">HeatTransferScratchData&lt; dim &gt;::specific_heat</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00313">HeatTransferScratchData&lt; dim &gt;::temperature_gradients</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00366">HeatTransferScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00309">HeatTransferScratchData&lt; dim &gt;::cell_size</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00277">HeatTransferScratchData&lt; dim &gt;::density</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00306">HeatTransferScratchData&lt; dim &gt;::fe_values_T</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00323">HeatTransferScratchData&lt; dim &gt;::global_delta_T_ref</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00327">HeatTransferScratchData&lt; dim &gt;::grad_phi_T</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00015">is_steady()</a>, <a class="el" href="copy__data_8h_source.html#l00106">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00307">HeatTransferScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00308">HeatTransferScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00322">HeatTransferScratchData&lt; dim &gt;::previous_temperature_gradients</a>, <a class="el" href="heat__transfer__assemblers_8h_source.html#l00301">simulation_control</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00275">HeatTransferScratchData&lt; dim &gt;::specific_heat</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00318">HeatTransferScratchData&lt; dim &gt;::temperature_gradients</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00371">HeatTransferScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -271,7 +272,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00298">298</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00301">301</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
 
 </div>
 </div>

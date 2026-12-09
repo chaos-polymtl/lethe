@@ -117,7 +117,8 @@ Protected Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class HeatTransferAssemblerLaserGaussianHeatFluxCLSInterface&lt; dim &gt;</div><p>Class that assembles the laser heating as a surface flux for the heat transfer solver when CLS is enabled. The laser heat flux is applied at the CLS interface (where the phase gradient is non-null). </p>
+class HeatTransferAssemblerLaserGaussianHeatFluxCLSInterface&lt; dim &gt;</div><p>Assemble the laser heating as a surface flux for the heat transfer solver when CLS is enabled. </p>
+<p>The laser heat flux is applied at the CLS interface (where the phase gradient is non-null).</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions</td></tr>
@@ -132,7 +133,7 @@ class HeatTransferAssemblerLaserGaussianHeatFluxCLSInterface&lt; dim &gt;</div><
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00368">368</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00375">375</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a9f471806c41689c2826dee40de90dc11" name="a9f471806c41689c2826dee40de90dc11"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9f471806c41689c2826dee40de90dc11">&#9670;&#160;</a></span>HeatTransferAssemblerLaserGaussianHeatFluxCLSInterface()</h2>
@@ -163,9 +164,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00372">372</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00379">379</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer__assemblers_8h_source.html#l00399">laser_parameters</a>, and <a class="el" href="heat__transfer__assemblers_8h_source.html#l00398">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer__assemblers_8h_source.html#l00406">laser_parameters</a>, and <a class="el" href="heat__transfer__assemblers_8h_source.html#l00405">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -199,7 +200,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>assemble_matrix Assembles the matrix </p>
+<p>assemble_matrix Assembles the matrix. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">scratch_data</td><td>(see base class) </td></tr>
@@ -243,7 +244,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>assemble_rhs Assembles the rhs </p>
+<p>assemble_rhs Assembles the rhs. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">scratch_data</td><td>(see base class) </td></tr>
@@ -256,7 +257,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8cc_source.html#l00981">981</a> of file <a class="el" href="heat__transfer__assemblers_8cc_source.html">heat_transfer_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00301">HeatTransferScratchData&lt; dim &gt;::fe_values_T</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00335">HeatTransferScratchData&lt; dim &gt;::filtered_phase_gradient_values</a>, <a class="el" href="lethe__grid__tools_8h_source.html#l00446">LetheGridTools::find_point_line_distance()</a>, <a class="el" href="heat__transfer__assemblers_8h_source.html#l00399">laser_parameters</a>, <a class="el" href="copy__data_8h_source.html#l00105">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00302">HeatTransferScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00303">HeatTransferScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00336">HeatTransferScratchData&lt; dim &gt;::phase_gradient_values</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00321">HeatTransferScratchData&lt; dim &gt;::phi_T</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00309">HeatTransferScratchData&lt; dim &gt;::quadrature_points</a>, <a class="el" href="heat__transfer__assemblers_8h_source.html#l00398">simulation_control</a>, and <a class="el" href="copy__data_8h_source.html#l00107">StabilizedMethodsCopyData::strong_residual</a>.</p>
+<p class="reference">References <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00306">HeatTransferScratchData&lt; dim &gt;::fe_values_T</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00340">HeatTransferScratchData&lt; dim &gt;::filtered_phase_gradient_values</a>, <a class="el" href="lethe__grid__tools_8h_source.html#l00443">LetheGridTools::find_point_line_distance()</a>, <a class="el" href="heat__transfer__assemblers_8h_source.html#l00406">laser_parameters</a>, <a class="el" href="copy__data_8h_source.html#l00106">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00307">HeatTransferScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00308">HeatTransferScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00341">HeatTransferScratchData&lt; dim &gt;::phase_gradient_values</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00326">HeatTransferScratchData&lt; dim &gt;::phi_T</a>, <a class="el" href="heat__transfer__scratch__data_8h_source.html#l00314">HeatTransferScratchData&lt; dim &gt;::quadrature_points</a>, <a class="el" href="heat__transfer__assemblers_8h_source.html#l00405">simulation_control</a>, and <a class="el" href="copy__data_8h_source.html#l00108">StabilizedMethodsCopyData::strong_residual</a>.</p>
 
 </div>
 </div>
@@ -283,7 +284,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00399">399</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00406">406</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
 
 </div>
 </div>
@@ -309,7 +310,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00398">398</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="heat__transfer__assemblers_8h_source.html#l00405">405</a> of file <a class="el" href="heat__transfer__assemblers_8h_source.html">heat_transfer_assemblers.h</a>.</p>
 
 </div>
 </div>

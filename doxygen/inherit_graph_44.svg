@@ -20,7 +20,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="structFluidDynamicsSharp_1_1Visualization__IB.html" target="_top" xlink:title="Defines a struct with methods that allow the generation of a visualisation of the IB_particles....">
+<g id="a_Node000001"><a xlink:href="structFluidDynamicsSharp_1_1Visualization__IB.html" target="_top" xlink:title="Defines a struct with methods that allow the generation of a visualisation of the IB_particles.">
 <polygon fill="white" stroke="#666666" points="324.88,-189.5 183.62,-189.5 183.62,-156 324.88,-156 324.88,-189.5"/>
 <text xml:space="preserve" text-anchor="start" x="191.62" y="-176" font-family="Helvetica,sans-Serif" font-size="10.00">FluidDynamicsSharp</text>
 <text xml:space="preserve" text-anchor="middle" x="254.25" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;::Visualization_IB</text>
@@ -39,7 +39,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classInterfaceTools_1_1InterfaceReconstructionDataOut.html" target="_top" xlink:title="Interface to build the patches of the interface reconstruction vertices for visualization....">
+<g id="a_Node000002"><a xlink:href="classInterfaceTools_1_1InterfaceReconstructionDataOut.html" target="_top" xlink:title="Interface to build the patches of the interface reconstruction vertices for visualization.">
 <polygon fill="white" stroke="#666666" points="339.5,-137.5 169,-137.5 169,-104 339.5,-104 339.5,-137.5"/>
 <text xml:space="preserve" text-anchor="start" x="177" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">InterfaceTools::Interface</text>
 <text xml:space="preserve" text-anchor="middle" x="254.25" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">ReconstructionDataOut&lt; dim &gt;</text>

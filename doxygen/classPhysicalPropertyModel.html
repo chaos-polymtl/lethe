@@ -137,9 +137,10 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a1af766ed5b3d57c7caa9cb7bfa701a49" id="r_a1af766ed5b3d57c7caa9cb7bfa701a49"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classSimulationControl.html">SimulationControl</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1af766ed5b3d57c7caa9cb7bfa701a49">simulation_control</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Abstract class that defines the interface for a physical property model Physical property model provides an abstract interface to calculate the value of a physical property or a vector of physical property value for given field value. By default, the interface does not require that all (or any) fields be specified. This is why a map is used to pass the dependent variable. To allow for the calculation of the appropriate jacobian matrix (when that is necessary) the interface also provides a jacobian function, which must provide the derivative with respect to the field specified as an argument. </p>
+<div class="textblock"><p>Abstract class that defines the interface for a physical property model. </p>
+<p>Physical property model provides an abstract interface to calculate the value of a physical property or a vector of physical property value for given field value. By default, the interface does not require that all (or any) fields be specified. This is why a map is used to pass the dependent variable. To allow for the calculation of the appropriate jacobian matrix (when that is necessary) the interface also provides a jacobian function, which must provide the derivative with respect to the field specified as an argument. </p>
 
-<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00076">76</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00077">77</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
 <a id="ac8bd856fb4edbffd041c471f87693caf" name="ac8bd856fb4edbffd041c471f87693caf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac8bd856fb4edbffd041c471f87693caf">&#9670;&#160;</a></span>ComplexComponent</h2>
@@ -161,13 +162,14 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Part of a complex physical property returned by a model. A <a class="el" href="classPhysicalPropertyModel.html" title="Abstract class that defines the interface for a physical property model Physical property model provi...">PhysicalPropertyModel</a> can only return a single double value, so this flag is used to select which part of the complex property is returned. </p>
+<p>Part of a complex physical property returned by a model. </p>
+<p>A <a class="el" href="classPhysicalPropertyModel.html" title="Abstract class that defines the interface for a physical property model.">PhysicalPropertyModel</a> can only return a single double value, so this flag is used to select which part of the complex property is returned. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ac8bd856fb4edbffd041c471f87693cafa4bca24304861acde5770fdbe3cc2503b" name="ac8bd856fb4edbffd041c471f87693cafa4bca24304861acde5770fdbe3cc2503b"></a>real&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac8bd856fb4edbffd041c471f87693cafabb4b3157abf8fd7d7c14e46c7fa11c82" name="ac8bd856fb4edbffd041c471f87693cafabb4b3157abf8fd7d7c14e46c7fa11c82"></a>imag&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00084">84</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00086">86</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
 
 </div>
 </div>
@@ -197,9 +199,9 @@ Private Attributes</h2></td></tr>
 
 <p>Default constructor. Set the model_depends_on to false for all variables. </p>
 
-<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00093">93</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00095">95</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00047">levelset</a>, <a class="el" href="physical__property__model_8h_source.html#l00249">model_depends_on</a>, <a class="el" href="physical__property__model_8h_source.html#l00045">phase_order_cahn_hilliard</a>, <a class="el" href="physical__property__model_8h_source.html#l00044">pressure</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, <a class="el" href="physical__property__model_8h_source.html#l00042">temperature_p1</a>, <a class="el" href="physical__property__model_8h_source.html#l00043">temperature_p2</a>, <a class="el" href="physical__property__model_8h_source.html#l00048">tracer_concentration</a>, and <a class="el" href="physical__property__model_8h_source.html#l00049">void_fraction</a>.</p>
+<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00047">levelset</a>, <a class="el" href="physical__property__model_8h_source.html#l00253">model_depends_on</a>, <a class="el" href="physical__property__model_8h_source.html#l00045">phase_order_cahn_hilliard</a>, <a class="el" href="physical__property__model_8h_source.html#l00044">pressure</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">shear_rate</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, <a class="el" href="physical__property__model_8h_source.html#l00042">temperature_p1</a>, <a class="el" href="physical__property__model_8h_source.html#l00043">temperature_p2</a>, <a class="el" href="physical__property__model_8h_source.html#l00048">tracer_concentration</a>, and <a class="el" href="physical__property__model_8h_source.html#l00049">void_fraction</a>.</p>
 
 </div>
 </div>
@@ -254,11 +256,11 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns true if the <a class="el" href="classPhysicalPropertyModel.html" title="Abstract class that defines the interface for a physical property model Physical property model provi...">PhysicalPropertyModel</a> depends on a field, false if not. </p>
+<p>Returns true if the <a class="el" href="classPhysicalPropertyModel.html" title="Abstract class that defines the interface for a physical property model.">PhysicalPropertyModel</a> depends on a field, false if not. </p>
 
-<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00116">116</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00118">118</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00249">model_depends_on</a>.</p>
+<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00253">model_depends_on</a>.</p>
 
 </div>
 </div>
@@ -285,9 +287,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00242">242</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00246">246</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00256">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00260">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -318,7 +320,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>jacobian Calcualtes the jacobian (the partial derivative) of the physical property with respect to a field </p>
+<p>jacobian Calcualtes the jacobian (the partial derivative) of the physical property with respect to a field. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">field_values</td><td>Value of the various fields on which the property may depend. </td></tr>
@@ -359,8 +361,8 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>numerical_jacobian Calculates the jacobian through a forward finite difference (Euler) approximation. This approach, although not preferable, is meant as a fall-back when calculating the jacobian manually is too difficult. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>numerical_jacobian Calculates the jacobian through a forward finite difference (Euler) approximation. </p>
+<p>This approach, although not preferable, is meant as a fall-back when calculating the jacobian manually is too difficult. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fields_values</td><td>The values of the various fields </td></tr>
     <tr><td class="paramname">id</td><td>Field id of the field with respect to which the jacobian should be calculated </td></tr>
@@ -369,7 +371,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd></dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00186">186</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00189">189</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
 
 <p class="reference">References <a class="el" href="#a23d2b90f4f05ee9de4be96f6f9989a37">value()</a>.</p>
 
@@ -398,7 +400,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Provides the physical property with the simulation control object ensuring that the <a class="el" href="classPhysicalPropertyModel.html" title="Abstract class that defines the interface for a physical property model Physical property model provi...">PhysicalPropertyModel</a> can calculate physical properties that depend on time or time-history. </p>
+<p>Provides the physical property with the simulation control object ensuring that the <a class="el" href="classPhysicalPropertyModel.html" title="Abstract class that defines the interface for a physical property model.">PhysicalPropertyModel</a> can calculate physical properties that depend on time or time-history. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">p_simulation_control</td><td>shared pointed to a <a class="el" href="classSimulationControl.html" title="Base class for controlling steady-state and transient simulations in Lethe.">SimulationControl</a> object. A copy of this shared pointer is stored in the physical property. </td></tr>
@@ -406,9 +408,9 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00171">171</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00173">173</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00256">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00260">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -480,7 +482,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>vector_jacobian Calculate the derivative of the property with respect to a field </p>
+<p>vector_jacobian Calculate the derivative of the property with respect to a field. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">field_vectors</td><td>Vector for the values of the fields used to evaluate the property </td></tr>
@@ -526,8 +528,8 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>vector_numerical_jacobian Calculates the vector of jacobian through forward finite difference (Euler) approximation. This approach, although not preferable, is meant as a fall-back when calculating the jacobian manually is too difficult. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>vector_numerical_jacobian Calculates the vector of jacobian through forward finite difference (Euler) approximation. </p>
+<p>This approach, although not preferable, is meant as a fall-back when calculating the jacobian manually is too difficult. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">field_vectors</td><td></td></tr>
     <tr><td class="paramname">field_id</td><td></td></tr>
@@ -537,7 +539,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd></dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00207">207</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00211">211</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
 
 <p class="reference">References <a class="el" href="#abd11737cff6dd346fc7bd238e59ceac6">vector_value()</a>.</p>
 
@@ -570,7 +572,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>vector_value Calculates the values of a physical property for multiple points </p>
+<p>vector_value Calculates the values of a physical property for multiple points. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">field_vectors</td><td></td></tr>
@@ -603,7 +605,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00249">249</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00253">253</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
 
 </div>
 </div>
@@ -627,7 +629,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00256">256</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="physical__property__model_8h_source.html#l00260">260</a> of file <a class="el" href="physical__property__model_8h_source.html">physical_property_model.h</a>.</p>
 
 </div>
 </div>

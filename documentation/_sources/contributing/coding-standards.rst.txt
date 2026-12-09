@@ -162,12 +162,17 @@ Memory in Lethe is managed with smart pointers, so that every object has a clear
 Doxygen Documentation
 ---------------------
 
+* Every function is documented in its header with Doxygen: a ``@brief``, a ``@param`` for each argument, a ``@tparam`` for each template parameter and a ``@return`` if it returns a value.
+* The ``@brief`` is one or two short sentences that state what the function does. Details, such as the method, the assumptions, or the references, go in a paragraph after it.
+
 Write the equations and math symbols of the Doxygen documentation in LaTeX: ``\f$ ... \f$`` for an inline formula and ``\f[ ... \f]`` for a displayed equation. Units, such as ``m^3/s``, and the comments inside functions stay in plain text.
 
 .. code-block:: cpp
 
   /**
-   * @brief Moments of the log-normal distribution of the nuclei sizes,
+   * @brief Moments of the log-normal distribution of the nuclei sizes.
+   *
+   * The moment of order \f$k\f$ is
    * \f[
    * E[\xi^k] = \exp\left(k \mu + \frac{k^2 s^2}{2}\right),
    * \f]

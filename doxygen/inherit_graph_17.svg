@@ -23,7 +23,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="classBoundaryConditions_1_1TimeHarmonicMaxwellBoundaryConditions.html" target="_top" xlink:title="This class manages the boundary conditions for Time Harmonic Maxwell solver. It introduces the bounda...">
+<g id="a_Node000001"><a xlink:href="classBoundaryConditions_1_1TimeHarmonicMaxwellBoundaryConditions.html" target="_top" xlink:title="Manage the boundary conditions for the time&#45;harmonic Maxwell solver.">
 <polygon fill="white" stroke="#666666" points="404.75,-52.62 223,-52.62 223,-6.38 404.75,-6.38 404.75,-52.62"/>
 <text xml:space="preserve" text-anchor="start" x="231" y="-39.12" font-family="Helvetica,sans-Serif" font-size="10.00">BoundaryConditions</text>
 <text xml:space="preserve" text-anchor="start" x="231" y="-26.38" font-family="Helvetica,sans-Serif" font-size="10.00">::TimeHarmonicMaxwellBoundary</text>

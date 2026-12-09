@@ -23,7 +23,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="classTracerAssemblerBDF.html" target="_top" xlink:title="Class that assembles the transient time arising from BDF time integration for the Tracer equations....">
+<g id="a_Node000001"><a xlink:href="classTracerAssemblerBDF.html" target="_top" xlink:title="Assemble the transient term arising from BDF time integration for the tracer equations.">
 <polygon fill="white" stroke="#666666" points="334.25,-189.5 217,-189.5 217,-156 334.25,-156 334.25,-189.5"/>
 <text xml:space="preserve" text-anchor="start" x="225" y="-176" font-family="Helvetica,sans-Serif" font-size="10.00">TracerAssemblerBDF</text>
 <text xml:space="preserve" text-anchor="middle" x="275.62" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -42,7 +42,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classTracerAssemblerCore.html" target="_top" xlink:title="Class that assembles the core of the Tracer equation. This class assembles the weak form of: &#160;with an...">
+<g id="a_Node000002"><a xlink:href="classTracerAssemblerCore.html" target="_top" xlink:title="Assemble the core of the tracer equation.">
 <polygon fill="white" stroke="#666666" points="335.38,-137.5 215.88,-137.5 215.88,-104 335.38,-104 335.38,-137.5"/>
 <text xml:space="preserve" text-anchor="start" x="223.88" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">TracerAssemblerCore</text>
 <text xml:space="preserve" text-anchor="middle" x="275.62" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -61,7 +61,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classTracerAssemblerDGCore.html" target="_top" xlink:title="Class that assembles the core (cells) of the Tracer equation for DG elements. This class assembles th...">
+<g id="a_Node000003"><a xlink:href="classTracerAssemblerDGCore.html" target="_top" xlink:title="Assemble the core (cells) of the tracer equation for DG elements.">
 <polygon fill="white" stroke="#666666" points="342.88,-85.5 208.38,-85.5 208.38,-52 342.88,-52 342.88,-85.5"/>
 <text xml:space="preserve" text-anchor="start" x="216.38" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">TracerAssemblerDGCore</text>
 <text xml:space="preserve" text-anchor="middle" x="275.62" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>
@@ -80,7 +80,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classTracerAssemblerReaction.html" target="_top" xlink:title="Class that assembles the reaction source term of the Tracer equation. It assembles the term: &#160;Where C...">
+<g id="a_Node000004"><a xlink:href="classTracerAssemblerReaction.html" target="_top" xlink:title="Assemble the reaction source term of the tracer equation.">
 <polygon fill="white" stroke="#666666" points="345.5,-33.5 205.75,-33.5 205.75,0 345.5,0 345.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="213.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">TracerAssemblerReaction</text>
 <text xml:space="preserve" text-anchor="middle" x="275.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>

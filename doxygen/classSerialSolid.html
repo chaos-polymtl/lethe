@@ -193,9 +193,9 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 <div class="line">    <span class="keyword">typename</span> Triangulation&lt;dim, spacedim&gt;::active_cell_iterator,</div>
 <div class="line">    std::vector&lt;typename Triangulation&lt;dim, spacedim&gt;::active_cell_iterator&gt;,</div>
 <div class="line">    <a class="code hl_struct" href="structcut__cell__hash.html">cut_cell_hash&lt;spacedim&gt;</a>&gt;</div>
-<div class="ttc" id="astructcut__cell__hash_html"><div class="ttname"><a href="structcut__cell__hash.html">cut_cell_hash</a></div><div class="ttdoc">Hash functor to enable using cut-cell (embedded triangulation) active cell iterators as keys of an un...</div><div class="ttdef"><b>Definition</b> <a href="core_2utilities_8h_source.html#l01443">utilities.h:1444</a></div></div>
+<div class="ttc" id="astructcut__cell__hash_html"><div class="ttname"><a href="structcut__cell__hash.html">cut_cell_hash</a></div><div class="ttdoc">Hash functor to enable using cut-cell (embedded triangulation) active cell iterators as keys of an un...</div><div class="ttdef"><b>Definition</b> <a href="core_2utilities_8h_source.html#l01465">utilities.h:1466</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00298">298</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00302">302</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -223,7 +223,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00025">25</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00443">angular_velocity</a>, <a class="el" href="serial__solid_8h_source.html#l00444">center_of_rotation</a>, <a class="el" href="serial__solid_8h_source.html#l00426">id</a>, <a class="el" href="serial__solid_8h_source.html#l00418">mpi_communicator</a>, <a class="el" href="serial__solid_8h_source.html#l00419">n_mpi_processes</a>, <a class="el" href="serial__solid_8h_source.html#l00439">output_bool</a>, <a class="el" href="serial__solid_8h_source.html#l00423">param</a>, <a class="el" href="serial__solid_8h_source.html#l00447">solid_temperature</a>, <a class="el" href="serial__solid_8h_source.html#l00448">thermal_boundary_type</a>, <a class="el" href="serial__solid_8h_source.html#l00420">this_mpi_process</a>, and <a class="el" href="serial__solid_8h_source.html#l00442">translational_velocity</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00452">angular_velocity</a>, <a class="el" href="serial__solid_8h_source.html#l00453">center_of_rotation</a>, <a class="el" href="serial__solid_8h_source.html#l00435">id</a>, <a class="el" href="serial__solid_8h_source.html#l00427">mpi_communicator</a>, <a class="el" href="serial__solid_8h_source.html#l00428">n_mpi_processes</a>, <a class="el" href="serial__solid_8h_source.html#l00448">output_bool</a>, <a class="el" href="serial__solid_8h_source.html#l00432">param</a>, <a class="el" href="serial__solid_8h_source.html#l00456">solid_temperature</a>, <a class="el" href="serial__solid_8h_source.html#l00457">thermal_boundary_type</a>, <a class="el" href="serial__solid_8h_source.html#l00429">this_mpi_process</a>, and <a class="el" href="serial__solid_8h_source.html#l00451">translational_velocity</a>.</p>
 
 </div>
 </div>
@@ -253,11 +253,12 @@ template&lt;int dim, int spacedim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Moves the dofs of the solid_triangulation by using the displacement vector. This is only used to move the solid triangulation at the correct location when the simulation is restarted. </p>
+<p>Moves the dofs of the solid_triangulation by using the displacement vector. </p>
+<p>This is only used to move the solid triangulation at the correct location when the simulation is restarted. </p>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00464">464</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00434">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00432">displacement_dh</a>, and <a class="el" href="serial__solid_8h_source.html#l00433">displacement_fe</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00443">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00441">displacement_dh</a>, and <a class="el" href="serial__solid_8h_source.html#l00442">displacement_fe</a>.</p>
 
 </div>
 </div>
@@ -289,9 +290,9 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 <p>Returns the angular velocity of the center of mass of the solid object. </p>
 <dl class="section return"><dt>Returns</dt><dd>The angular velocity of the solid object </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00243">243</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00246">246</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00446">current_angular_velocity</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00455">current_angular_velocity</a>.</p>
 
 </div>
 </div>
@@ -323,9 +324,9 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 <p>Returns the center of rotation of the center of mass of the solid object. </p>
 <dl class="section return"><dt>Returns</dt><dd>The center of rotation of the solid object </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00254">254</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00257">257</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00444">center_of_rotation</a>, and <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00453">center_of_rotation</a>, and <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>.</p>
 
 </div>
 </div>
@@ -351,7 +352,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00332">332</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00434">displacement</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00443">displacement</a>.</p>
 
 </div>
 </div>
@@ -377,7 +378,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00324">324</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00432">displacement_dh</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00441">displacement_dh</a>.</p>
 
 </div>
 </div>
@@ -398,12 +399,13 @@ template&lt;int dim, int spacedim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Calculates the max displacement of the solid object. The max displacement is defined as the L^\infty norm of the displacement components. This is a measure of the maximal displacement in any direction. </p>
+<p>Calculates the max displacement of the solid object. </p>
+<p>The max displacement is defined as the L^\infty norm of the displacement components. This is a measure of the maximal displacement in any direction.</p>
 <dl class="section return"><dt>Returns</dt><dd>The reference to the vector of the displacement since the mapping </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00339">339</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00435">displacement_since_mapped</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00444">displacement_since_mapped</a>.</p>
 
 </div>
 </div>
@@ -432,12 +434,13 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the neighboring cells maps of the solid object triangulation. These maps store for each cell of the solid object which neighboring cells are sharing a vertex or an edge (two vertex). 1. edge-sharing and 2. vertex-sharing. </p>
+<p>Returns the neighboring cells maps of the solid object triangulation. </p>
+<p>These maps store for each cell of the solid object which neighboring cells are sharing a vertex or an edge (two vertex). 1. edge-sharing and 2. vertex-sharing.</p>
 <dl class="section return"><dt>Returns</dt><dd>A tuple of references to the edge-sharing and vertex-sharing neighboring cells maps. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00314">314</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00319">319</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00454">es_neighbors</a>, and <a class="el" href="serial__solid_8h_source.html#l00454">vs_neighbors</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00463">es_neighbors</a>, and <a class="el" href="serial__solid_8h_source.html#l00463">vs_neighbors</a>.</p>
 
 </div>
 </div>
@@ -466,12 +469,13 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the solid id of the solid object. This ID is an unsigned integer which is given to the solid object at compile time and is mostly used when writing files. </p>
+<p>Returns the solid id of the solid object. </p>
+<p>This ID is an unsigned integer which is given to the solid object at compile time and is mostly used when writing files.</p>
 <dl class="section return"><dt>Returns</dt><dd>id of the solid </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00293">293</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00297">297</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00426">id</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00435">id</a>.</p>
 
 </div>
 </div>
@@ -503,9 +507,9 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 <p>Returns the temperature of the solid object. </p>
 <dl class="section return"><dt>Returns</dt><dd>The temperature of the solid object </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00269">269</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00272">272</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00449">current_solid_temperature</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00458">current_solid_temperature</a>.</p>
 
 </div>
 </div>
@@ -537,9 +541,9 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 <p>Returns the thermal boundary type of the solid object. </p>
 <dl class="section return"><dt>Returns</dt><dd>The thermal boundary type of the solid object </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00280">280</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00283">283</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00448">thermal_boundary_type</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00457">thermal_boundary_type</a>.</p>
 
 </div>
 </div>
@@ -571,9 +575,9 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 <p>Returns translational velocity of the center of mass of the solid object. </p>
 <dl class="section return"><dt>Returns</dt><dd>The translational velocity of the solid object </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00232">232</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00235">235</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00445">current_translational_velocity</a>, and <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00026">tensor_nd_to_3d()</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00454">current_translational_velocity</a>, and <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00026">tensor_nd_to_3d()</a>.</p>
 
 </div>
 </div>
@@ -599,7 +603,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00346">346</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00429">solid_tria</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00438">solid_tria</a>.</p>
 
 </div>
 </div>
@@ -657,7 +661,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00149">149</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="lethe__grid__tools_8cc_source.html#l01514">LetheGridTools::find_point_triangle_distance()</a>, <a class="el" href="serial__solid_8h_source.html#l00077">BackgroundCellsSearchTree&lt; spacedim &gt;::get_cell_centers()</a>, <a class="el" href="serial__solid_8h_source.html#l00089">BackgroundCellsSearchTree&lt; spacedim &gt;::get_cell_diameters()</a>, <a class="el" href="serial__solid_8h_source.html#l00065">BackgroundCellsSearchTree&lt; spacedim &gt;::get_cells()</a>, <a class="el" href="serial__solid_8h_source.html#l00101">BackgroundCellsSearchTree&lt; spacedim &gt;::get_cube_tree()</a>, <a class="el" href="serial__solid_8h_source.html#l00382">reset_displacement_monitoring()</a>, and <a class="el" href="serial__solid_8h_source.html#l00429">solid_tria</a>.</p>
+<p class="reference">References <a class="el" href="lethe__grid__tools_8cc_source.html#l01514">LetheGridTools::find_point_triangle_distance()</a>, <a class="el" href="serial__solid_8h_source.html#l00077">BackgroundCellsSearchTree&lt; spacedim &gt;::get_cell_centers()</a>, <a class="el" href="serial__solid_8h_source.html#l00089">BackgroundCellsSearchTree&lt; spacedim &gt;::get_cell_diameters()</a>, <a class="el" href="serial__solid_8h_source.html#l00065">BackgroundCellsSearchTree&lt; spacedim &gt;::get_cells()</a>, <a class="el" href="serial__solid_8h_source.html#l00101">BackgroundCellsSearchTree&lt; spacedim &gt;::get_cube_tree()</a>, <a class="el" href="serial__solid_8h_source.html#l00389">reset_displacement_monitoring()</a>, and <a class="el" href="serial__solid_8h_source.html#l00438">solid_tria</a>.</p>
 
 </div>
 </div>
@@ -682,7 +686,8 @@ template&lt;int dim, int spacedim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Moves the vertices of the solid triangulation. This function uses explicitEuler scheme time integrator to displace the vertices of the solid triangulation and stores the displacement in an array in order to allow correct checkpointing of the triangulation. </p>
+<p>Moves the vertices of the solid triangulation. </p>
+<p>This function uses explicitEuler scheme time integrator to displace the vertices of the solid triangulation and stores the displacement in an array in order to allow correct checkpointing of the triangulation.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">time_step</td><td>The time_step value for this iteration </td></tr>
@@ -693,7 +698,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00385">385</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00443">angular_velocity</a>, <a class="el" href="serial__solid_8h_source.html#l00444">center_of_rotation</a>, <a class="el" href="serial__solid_8h_source.html#l00446">current_angular_velocity</a>, <a class="el" href="serial__solid_8h_source.html#l00445">current_translational_velocity</a>, <a class="el" href="serial__solid_8h_source.html#l00434">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00432">displacement_dh</a>, <a class="el" href="serial__solid_8h_source.html#l00433">displacement_fe</a>, <a class="el" href="serial__solid_8h_source.html#l00435">displacement_since_mapped</a>, <a class="el" href="serial__solid_8h_source.html#l00429">solid_tria</a>, and <a class="el" href="serial__solid_8h_source.html#l00442">translational_velocity</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00452">angular_velocity</a>, <a class="el" href="serial__solid_8h_source.html#l00453">center_of_rotation</a>, <a class="el" href="serial__solid_8h_source.html#l00455">current_angular_velocity</a>, <a class="el" href="serial__solid_8h_source.html#l00454">current_translational_velocity</a>, <a class="el" href="serial__solid_8h_source.html#l00443">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00441">displacement_dh</a>, <a class="el" href="serial__solid_8h_source.html#l00442">displacement_fe</a>, <a class="el" href="serial__solid_8h_source.html#l00444">displacement_since_mapped</a>, <a class="el" href="serial__solid_8h_source.html#l00438">solid_tria</a>, and <a class="el" href="serial__solid_8h_source.html#l00451">translational_velocity</a>.</p>
 
 </div>
 </div>
@@ -722,11 +727,12 @@ template&lt;int dim, int spacedim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Moves the vertices of the solid triangulation using the displacement vector. This is mostly used when restarting simulations which contain a serial solid in order to replace it at the position it was when the simulation finished. </p>
+<p>Moves the vertices of the solid triangulation using the displacement vector. </p>
+<p>This is mostly used when restarting simulations which contain a serial solid in order to replace it at the position it was when the simulation finished. </p>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00498">498</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00434">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00432">displacement_dh</a>, and <a class="el" href="serial__solid_8h_source.html#l00433">displacement_fe</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00443">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00441">displacement_dh</a>, and <a class="el" href="serial__solid_8h_source.html#l00442">displacement_fe</a>.</p>
 
 </div>
 </div>
@@ -747,7 +753,7 @@ template&lt;int dim, int spacedim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>read solid base triangulation checkpoint and replaces the triangulation at the location where it was when it was checkpointed </p>
+<p>read solid base triangulation checkpoint and replaces the triangulation at the location where it was when it was checkpointed. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">prefix_name</td><td>The prefix of the checkpoint of the simulation </td></tr>
@@ -757,7 +763,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00629">629</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00225">check_file_exists()</a>, <a class="el" href="serial__solid_8h_source.html#l00434">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00432">displacement_dh</a>, <a class="el" href="serial__solid_8cc_source.html#l00498">move_solid_triangulation_with_displacement()</a>, and <a class="el" href="serial__solid_8h_source.html#l00438">pvdhandler</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00225">check_file_exists()</a>, <a class="el" href="serial__solid_8h_source.html#l00443">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00441">displacement_dh</a>, <a class="el" href="serial__solid_8cc_source.html#l00498">move_solid_triangulation_with_displacement()</a>, and <a class="el" href="serial__solid_8h_source.html#l00447">pvdhandler</a>.</p>
 
 </div>
 </div>
@@ -788,9 +794,9 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 
 <p>Reset displacements since intersection for contact detection. </p>
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00382">382</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00389">389</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00435">displacement_since_mapped</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00444">displacement_since_mapped</a>.</p>
 
 </div>
 </div>
@@ -834,7 +840,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00353">353</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00429">solid_tria</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00438">solid_tria</a>.</p>
 
 </div>
 </div>
@@ -855,11 +861,12 @@ template&lt;int dim, int spacedim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Builds the neighboring cells information for each cell of the solid object. These containers store for each of these cells which neighboring cells are sharing a vertex or an edge (two vertex). Also stores which of these neighboring cells are coplanar or non-coplanar. </p>
+<p>Builds the neighboring cells information for each cell of the solid object. </p>
+<p>These containers store for each of these cells which neighboring cells are sharing a vertex or an edge (two vertex). Also stores which of these neighboring cells are coplanar or non-coplanar. </p>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00677">677</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00454">es_neighbors</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00367">LetheGridTools::find_cells_around_cell()</a>, <a class="el" href="serial__solid_8h_source.html#l00429">solid_tria</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00022">LetheGridTools::vertices_cell_mapping()</a>, and <a class="el" href="serial__solid_8h_source.html#l00454">vs_neighbors</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00463">es_neighbors</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00367">LetheGridTools::find_cells_around_cell()</a>, <a class="el" href="serial__solid_8h_source.html#l00438">solid_tria</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l00022">LetheGridTools::vertices_cell_mapping()</a>, and <a class="el" href="serial__solid_8h_source.html#l00463">vs_neighbors</a>.</p>
 
 </div>
 </div>
@@ -884,7 +891,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00665">665</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00434">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00432">displacement_dh</a>, <a class="el" href="serial__solid_8h_source.html#l00433">displacement_fe</a>, and <a class="el" href="serial__solid_8h_source.html#l00435">displacement_since_mapped</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00443">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00441">displacement_dh</a>, <a class="el" href="serial__solid_8h_source.html#l00442">displacement_fe</a>, and <a class="el" href="serial__solid_8h_source.html#l00444">displacement_since_mapped</a>.</p>
 
 </div>
 </div>
@@ -915,7 +922,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00246">246</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00225">check_file_exists()</a>, <a class="el" href="parameters_8h_source.html#l02015">Parameters::Mesh&lt; dim, spacedim &gt;::dealii</a>, <a class="el" href="parameters_8h_source.html#l02014">Parameters::Mesh&lt; dim, spacedim &gt;::gmsh</a>, <a class="el" href="serial__solid_8h_source.html#l00423">param</a>, <a class="el" href="serial__solid_8cc_source.html#l00353">rotate_grid()</a>, <a class="el" href="serial__solid_8h_source.html#l00429">solid_tria</a>, and <a class="el" href="serial__solid_8cc_source.html#l00365">translate_grid()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00225">check_file_exists()</a>, <a class="el" href="parameters_8h_source.html#l02023">Parameters::Mesh&lt; dim, spacedim &gt;::dealii</a>, <a class="el" href="parameters_8h_source.html#l02022">Parameters::Mesh&lt; dim, spacedim &gt;::gmsh</a>, <a class="el" href="serial__solid_8h_source.html#l00432">param</a>, <a class="el" href="serial__solid_8cc_source.html#l00353">rotate_grid()</a>, <a class="el" href="serial__solid_8h_source.html#l00438">solid_tria</a>, and <a class="el" href="serial__solid_8cc_source.html#l00365">translate_grid()</a>.</p>
 
 </div>
 </div>
@@ -954,7 +961,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00365">365</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00429">solid_tria</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00438">solid_tria</a>.</p>
 
 </div>
 </div>
@@ -985,7 +992,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00373">373</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="solid__objects__parameters_8h_source.html#l00038">Parameters::adiabatic</a>, <a class="el" href="serial__solid_8h_source.html#l00449">current_solid_temperature</a>, <a class="el" href="serial__solid_8h_source.html#l00447">solid_temperature</a>, and <a class="el" href="serial__solid_8h_source.html#l00448">thermal_boundary_type</a>.</p>
+<p class="reference">References <a class="el" href="solid__objects__parameters_8h_source.html#l00038">Parameters::adiabatic</a>, <a class="el" href="serial__solid_8h_source.html#l00458">current_solid_temperature</a>, <a class="el" href="serial__solid_8h_source.html#l00456">solid_temperature</a>, and <a class="el" href="serial__solid_8h_source.html#l00457">thermal_boundary_type</a>.</p>
 
 </div>
 </div>
@@ -1006,7 +1013,7 @@ template&lt;int dim, int spacedim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>write solid base triangulation checkpoint </p>
+<p>write solid base triangulation checkpoint. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">prefix_name</td><td>The prefix of the checkpoint of the simulation </td></tr>
@@ -1016,7 +1023,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00603">603</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00434">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00432">displacement_dh</a>, and <a class="el" href="serial__solid_8h_source.html#l00438">pvdhandler</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00443">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00441">displacement_dh</a>, and <a class="el" href="serial__solid_8h_source.html#l00447">pvdhandler</a>.</p>
 
 </div>
 </div>
@@ -1047,7 +1054,7 @@ template&lt;int dim, int spacedim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="serial__solid_8cc_source.html#l00533">533</a> of file <a class="el" href="serial__solid_8cc_source.html">serial_solid.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00434">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00432">displacement_dh</a>, <a class="el" href="serial__solid_8h_source.html#l00435">displacement_since_mapped</a>, <a class="el" href="serial__solid_8h_source.html#l00418">mpi_communicator</a>, <a class="el" href="serial__solid_8h_source.html#l00439">output_bool</a>, <a class="el" href="serial__solid_8h_source.html#l00438">pvdhandler</a>, and <a class="el" href="solutions__output_8cc_source.html#l00017">write_vtu_and_pvd()</a>.</p>
+<p class="reference">References <a class="el" href="serial__solid_8h_source.html#l00443">displacement</a>, <a class="el" href="serial__solid_8h_source.html#l00441">displacement_dh</a>, <a class="el" href="serial__solid_8h_source.html#l00444">displacement_since_mapped</a>, <a class="el" href="serial__solid_8h_source.html#l00427">mpi_communicator</a>, <a class="el" href="serial__solid_8h_source.html#l00448">output_bool</a>, <a class="el" href="serial__solid_8h_source.html#l00447">pvdhandler</a>, and <a class="el" href="solutions__output_8cc_source.html#l00017">write_vtu_and_pvd()</a>.</p>
 
 </div>
 </div>
@@ -1074,7 +1081,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00443">443</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00452">452</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1100,7 +1107,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00444">444</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00453">453</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1126,7 +1133,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00446">446</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00455">455</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1152,7 +1159,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00449">449</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00458">458</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1178,7 +1185,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00445">445</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00454">454</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1204,7 +1211,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00434">434</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00443">443</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1230,7 +1237,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00432">432</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00441">441</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1256,7 +1263,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00433">433</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00442">442</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1282,7 +1289,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00435">435</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00444">444</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1308,7 +1315,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00454">454</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00463">463</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1334,7 +1341,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00430">430</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00439">439</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1360,7 +1367,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00426">426</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00435">435</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1386,7 +1393,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00418">418</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00427">427</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1412,7 +1419,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00419">419</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00428">428</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1438,7 +1445,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00439">439</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00448">448</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1464,7 +1471,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00423">423</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00432">432</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1490,7 +1497,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00438">438</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00447">447</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1516,7 +1523,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00431">431</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00440">440</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1542,7 +1549,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00447">447</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00456">456</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1568,7 +1575,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00429">429</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00438">438</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1594,7 +1601,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00448">448</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00457">457</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1620,7 +1627,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00420">420</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00429">429</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1646,7 +1653,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00442">442</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00451">451</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>
@@ -1672,7 +1679,7 @@ template&lt;int dim, int spacedim = dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00454">454</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="serial__solid_8h_source.html#l00463">463</a> of file <a class="el" href="serial__solid_8h_source.html">serial_solid.h</a>.</p>
 
 </div>
 </div>

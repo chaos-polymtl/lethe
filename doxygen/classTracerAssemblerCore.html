@@ -116,7 +116,8 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class TracerAssemblerCore&lt; dim &gt;</div><p>Class that assembles the core of the <a class="el" href="classTracer.html">Tracer</a> equation. This class assembles the weak form of: \(\mathbf{u} \cdot \nabla T - D \nabla^2T = S \) with an SUPG stabilization. </p>
+class TracerAssemblerCore&lt; dim &gt;</div><p>Assemble the core of the tracer equation. </p>
+<p>This class assembles the weak form of: \(\mathbf{u} \cdot \nabla T - D \nabla^2T = S \) with an SUPG stabilization</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions </td></tr>
@@ -124,7 +125,7 @@ class TracerAssemblerCore&lt; dim &gt;</div><p>Class that assembles the core of 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="tracer__assemblers_8h_source.html#l00052">52</a> of file <a class="el" href="tracer__assemblers_8h_source.html">tracer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tracer__assemblers_8h_source.html#l00054">54</a> of file <a class="el" href="tracer__assemblers_8h_source.html">tracer_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a2c19220c9c343a45bb317192f9fb940b" name="a2c19220c9c343a45bb317192f9fb940b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2c19220c9c343a45bb317192f9fb940b">&#9670;&#160;</a></span>TracerAssemblerCore()</h2>
@@ -151,9 +152,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="tracer__assemblers_8h_source.html#l00055">55</a> of file <a class="el" href="tracer__assemblers_8h_source.html">tracer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tracer__assemblers_8h_source.html#l00057">57</a> of file <a class="el" href="tracer__assemblers_8h_source.html">tracer_assemblers.h</a>.</p>
 
-<p class="reference">References <a class="el" href="tracer__assemblers_8h_source.html#l00078">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="tracer__assemblers_8h_source.html#l00080">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -200,7 +201,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="tracer__assemblers_8cc_source.html#l00013">13</a> of file <a class="el" href="tracer__assemblers_8cc_source.html">tracer_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="tracer__scratch__data_8h_source.html#l00282">TracerScratchData&lt; dim &gt;::cell_size</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00276">TracerScratchData&lt; dim &gt;::fe_values_tracer</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00328">TracerScratchData&lt; dim &gt;::grad_phi</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00015">is_steady()</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00285">TracerScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00327">TracerScratchData&lt; dim &gt;::laplacian_phi</a>, <a class="el" href="copy__data_8h_source.html#l00104">StabilizedMethodsCopyData::local_matrix</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00279">TracerScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00281">TracerScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00325">TracerScratchData&lt; dim &gt;::phi</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00294">TracerScratchData&lt; dim &gt;::previous_tracer_gradients</a>, <a class="el" href="tracer__assemblers_8h_source.html#l00078">simulation_control</a>, <a class="el" href="copy__data_8h_source.html#l00108">StabilizedMethodsCopyData::strong_jacobian</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00264">TracerScratchData&lt; dim &gt;::tracer_diffusivity</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00291">TracerScratchData&lt; dim &gt;::tracer_gradients</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="tracer__scratch__data_8h_source.html#l00343">TracerScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="tracer__scratch__data_8h_source.html#l00290">TracerScratchData&lt; dim &gt;::cell_size</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00284">TracerScratchData&lt; dim &gt;::fe_values_tracer</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00336">TracerScratchData&lt; dim &gt;::grad_phi</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00015">is_steady()</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00293">TracerScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00335">TracerScratchData&lt; dim &gt;::laplacian_phi</a>, <a class="el" href="copy__data_8h_source.html#l00105">StabilizedMethodsCopyData::local_matrix</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00287">TracerScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00289">TracerScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00333">TracerScratchData&lt; dim &gt;::phi</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00302">TracerScratchData&lt; dim &gt;::previous_tracer_gradients</a>, <a class="el" href="tracer__assemblers_8h_source.html#l00080">simulation_control</a>, <a class="el" href="copy__data_8h_source.html#l00109">StabilizedMethodsCopyData::strong_jacobian</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00272">TracerScratchData&lt; dim &gt;::tracer_diffusivity</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00299">TracerScratchData&lt; dim &gt;::tracer_gradients</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="tracer__scratch__data_8h_source.html#l00351">TracerScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -246,7 +247,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="tracer__assemblers_8cc_source.html#l00145">145</a> of file <a class="el" href="tracer__assemblers_8cc_source.html">tracer_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="tracer__scratch__data_8h_source.html#l00282">TracerScratchData&lt; dim &gt;::cell_size</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00276">TracerScratchData&lt; dim &gt;::fe_values_tracer</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00328">TracerScratchData&lt; dim &gt;::grad_phi</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00015">is_steady()</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00285">TracerScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00105">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00279">TracerScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00281">TracerScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00325">TracerScratchData&lt; dim &gt;::phi</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00294">TracerScratchData&lt; dim &gt;::previous_tracer_gradients</a>, <a class="el" href="tracer__assemblers_8h_source.html#l00078">simulation_control</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00322">TracerScratchData&lt; dim &gt;::source</a>, <a class="el" href="copy__data_8h_source.html#l00107">StabilizedMethodsCopyData::strong_residual</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00264">TracerScratchData&lt; dim &gt;::tracer_diffusivity</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00291">TracerScratchData&lt; dim &gt;::tracer_gradients</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00292">TracerScratchData&lt; dim &gt;::tracer_laplacians</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="tracer__scratch__data_8h_source.html#l00343">TracerScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="tracer__scratch__data_8h_source.html#l00290">TracerScratchData&lt; dim &gt;::cell_size</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00284">TracerScratchData&lt; dim &gt;::fe_values_tracer</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00336">TracerScratchData&lt; dim &gt;::grad_phi</a>, <a class="el" href="time__integration__utilities_8h_source.html#l00015">is_steady()</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00293">TracerScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00106">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00287">TracerScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00289">TracerScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00333">TracerScratchData&lt; dim &gt;::phi</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00302">TracerScratchData&lt; dim &gt;::previous_tracer_gradients</a>, <a class="el" href="tracer__assemblers_8h_source.html#l00080">simulation_control</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00330">TracerScratchData&lt; dim &gt;::source</a>, <a class="el" href="copy__data_8h_source.html#l00108">StabilizedMethodsCopyData::strong_residual</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00272">TracerScratchData&lt; dim &gt;::tracer_diffusivity</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00299">TracerScratchData&lt; dim &gt;::tracer_gradients</a>, <a class="el" href="tracer__scratch__data_8h_source.html#l00300">TracerScratchData&lt; dim &gt;::tracer_laplacians</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="tracer__scratch__data_8h_source.html#l00351">TracerScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -265,7 +266,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="tracer__assemblers_8h_source.html#l00078">78</a> of file <a class="el" href="tracer__assemblers_8h_source.html">tracer_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tracer__assemblers_8h_source.html#l00080">80</a> of file <a class="el" href="tracer__assemblers_8h_source.html">tracer_assemblers.h</a>.</p>
 
 </div>
 </div>

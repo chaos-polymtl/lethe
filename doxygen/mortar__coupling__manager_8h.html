@@ -202,7 +202,7 @@ pre_rotation_angle Rotation angle of the initial mesh configuration </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8cc_source.html#l00598">598</a> of file <a class="el" href="mortar__coupling__manager_8cc_source.html">mortar_coupling_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l02631">Parameters::Mortar&lt; dim &gt;::center_of_rotation</a>, <a class="el" href="lethe__grid__tools_8h_source.html#l00446">LetheGridTools::find_point_line_distance()</a>, <a class="el" href="core_2utilities_8h_source.html#l01246">point_to_angle()</a>, <a class="el" href="parameters_8h_source.html#l02643">Parameters::Mortar&lt; dim &gt;::radius_tolerance</a>, <a class="el" href="parameters_8h_source.html#l02633">Parameters::Mortar&lt; dim &gt;::rotation_axis_direction</a>, <a class="el" href="parameters_8h_source.html#l02627">Parameters::Mortar&lt; dim &gt;::rotor_boundary_id</a>, and <a class="el" href="parameters_8h_source.html#l02629">Parameters::Mortar&lt; dim &gt;::stator_boundary_id</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l02641">Parameters::Mortar&lt; dim &gt;::center_of_rotation</a>, <a class="el" href="lethe__grid__tools_8h_source.html#l00443">LetheGridTools::find_point_line_distance()</a>, <a class="el" href="core_2utilities_8h_source.html#l01265">point_to_angle()</a>, <a class="el" href="parameters_8h_source.html#l02653">Parameters::Mortar&lt; dim &gt;::radius_tolerance</a>, <a class="el" href="parameters_8h_source.html#l02643">Parameters::Mortar&lt; dim &gt;::rotation_axis_direction</a>, <a class="el" href="parameters_8h_source.html#l02637">Parameters::Mortar&lt; dim &gt;::rotor_boundary_id</a>, and <a class="el" href="parameters_8h_source.html#l02639">Parameters::Mortar&lt; dim &gt;::stator_boundary_id</a>.</p>
 
 </div>
 </div>
@@ -245,7 +245,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8cc_source.html#l00726">726</a> of file <a class="el" href="mortar__coupling__manager_8cc_source.html">mortar_coupling_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l02627">Parameters::Mortar&lt; dim &gt;::rotor_boundary_id</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l02637">Parameters::Mortar&lt; dim &gt;::rotor_boundary_id</a>.</p>
 
 </div>
 </div>
@@ -282,7 +282,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8cc_source.html#l00503">503</a> of file <a class="el" href="mortar__coupling__manager_8cc_source.html">mortar_coupling_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l02643">Parameters::Mortar&lt; dim &gt;::radius_tolerance</a>, <a class="el" href="parameters_8h_source.html#l02633">Parameters::Mortar&lt; dim &gt;::rotation_axis_direction</a>, and <a class="el" href="parameters_8h_source.html#l02627">Parameters::Mortar&lt; dim &gt;::rotor_boundary_id</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l02653">Parameters::Mortar&lt; dim &gt;::radius_tolerance</a>, <a class="el" href="parameters_8h_source.html#l02643">Parameters::Mortar&lt; dim &gt;::rotation_axis_direction</a>, and <a class="el" href="parameters_8h_source.html#l02637">Parameters::Mortar&lt; dim &gt;::rotor_boundary_id</a>.</p>
 
 </div>
 </div>
@@ -307,8 +307,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Compute the stage heights in the direction of the rotation axis at the mortar interface. Stages are defined as planes perpendicular to the rotation axis containing vertices of the same height. There will always be one more stage than the number of cells in the rotation axis direction. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Compute the stage heights in the direction of the rotation axis at the mortar interface. </p>
+<p>Stages are defined as planes perpendicular to the rotation axis containing vertices of the same height. There will always be one more stage than the number of cells in the rotation axis direction. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">triangulation</td><td>The triangulation object </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">mortar_parameters</td><td>The information about the mortar method control, including the rotor mesh parameters</td></tr>
@@ -319,7 +319,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8cc_source.html#l00793">793</a> of file <a class="el" href="mortar__coupling__manager_8cc_source.html">mortar_coupling_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l02633">Parameters::Mortar&lt; dim &gt;::rotation_axis_direction</a>, and <a class="el" href="parameters_8h_source.html#l02629">Parameters::Mortar&lt; dim &gt;::stator_boundary_id</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l02643">Parameters::Mortar&lt; dim &gt;::rotation_axis_direction</a>, and <a class="el" href="parameters_8h_source.html#l02639">Parameters::Mortar&lt; dim &gt;::stator_boundary_id</a>.</p>
 
 </div>
 </div>
@@ -356,7 +356,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8cc_source.html#l00776">776</a> of file <a class="el" href="mortar__coupling__manager_8cc_source.html">mortar_coupling_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l02641">Parameters::Mortar&lt; dim &gt;::oversampling_factor</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l02651">Parameters::Mortar&lt; dim &gt;::oversampling_factor</a>.</p>
 
 </div>
 </div>
@@ -399,7 +399,7 @@ template&lt;int dim, typename Number&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Rank-0 tensor </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00529">529</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00532">532</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
 
 </div>
 </div>
@@ -442,7 +442,7 @@ template&lt;int n_components, int dim, typename Number&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Rank-0 tensor </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00562">562</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00565">565</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
 
 </div>
 </div>
@@ -485,7 +485,7 @@ template&lt;int dim, typename Number&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Rank-1 tensor </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00545">545</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00548">548</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
 
 </div>
 </div>
@@ -527,7 +527,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8cc_source.html#l00871">871</a> of file <a class="el" href="mortar__coupling__manager_8cc_source.html">mortar_coupling_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l02627">Parameters::Mortar&lt; dim &gt;::rotor_boundary_id</a>, and <a class="el" href="parameters_8h_source.html#l02629">Parameters::Mortar&lt; dim &gt;::stator_boundary_id</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l02637">Parameters::Mortar&lt; dim &gt;::rotor_boundary_id</a>, and <a class="el" href="parameters_8h_source.html#l02639">Parameters::Mortar&lt; dim &gt;::stator_boundary_id</a>.</p>
 
 </div>
 </div>
@@ -570,7 +570,7 @@ template&lt;int dim, typename Number&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Rank-1 tensor </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00583">583</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00586">586</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
 
 </div>
 </div>
@@ -613,7 +613,7 @@ template&lt;int dim, typename Number&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Rank-2 tensor </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00599">599</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00602">602</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
 
 </div>
 </div>
@@ -656,7 +656,7 @@ template&lt;int n_components, int dim, typename Number&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Rank-2 tensor for n_components </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00619">619</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00622">622</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
 
 </div>
 </div>
@@ -704,7 +704,7 @@ template&lt;typename Number&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00690">690</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00693">693</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
 
 </div>
 </div>
@@ -752,7 +752,7 @@ template&lt;int dim, int dim_, typename Number&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00640">640</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00643">643</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
 
 </div>
 </div>
@@ -800,7 +800,7 @@ template&lt;int dim, typename Number&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00665">665</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mortar__coupling__manager_8h_source.html#l00668">668</a> of file <a class="el" href="mortar__coupling__manager_8h_source.html">mortar_coupling_manager.h</a>.</p>
 
 </div>
 </div>

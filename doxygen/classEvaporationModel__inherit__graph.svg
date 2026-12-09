@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="EvaporationModel. Abstract class that allows to calculate the evaporation mass, heat and momentum flu...">
+<g id="a_Node000001"><a xlink:title="Abstract class that allows to calculate the evaporation mass, heat and momentum fluxes.">
 <polygon fill="#999999" stroke="#666666" points="213.25,-77.5 108.75,-77.5 108.75,-56.75 213.25,-56.75 213.25,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="161" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">EvaporationModel</text>
 </a>

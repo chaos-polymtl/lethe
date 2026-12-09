@@ -111,7 +111,8 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class CLSAssemblerSIPG&lt; dim &gt;</div><p>Assembles the symmetric interior penalty Galerkin (SIPG) method (or Nitsche's method) for internal faces. This assembler is only required when solving the CLS equation using a discontinuous Galerkin discretization. </p>
+class CLSAssemblerSIPG&lt; dim &gt;</div><p>Assembles the symmetric interior penalty Galerkin (SIPG) method (or Nitsche's method) for internal faces. </p>
+<p>This assembler is only required when solving the CLS equation using a discontinuous Galerkin discretization.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions </td></tr>
@@ -119,7 +120,7 @@ class CLSAssemblerSIPG&lt; dim &gt;</div><p>Assembles the symmetric interior pen
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="cls__assemblers_8h_source.html#l00257">257</a> of file <a class="el" href="cls__assemblers_8h_source.html">cls_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cls__assemblers_8h_source.html#l00260">260</a> of file <a class="el" href="cls__assemblers_8h_source.html">cls_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ac9832bfc25d72fc001e208a1d1e9d383" name="ac9832bfc25d72fc001e208a1d1e9d383"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac9832bfc25d72fc001e208a1d1e9d383">&#9670;&#160;</a></span>CLSAssemblerSIPG()</h2>
@@ -191,7 +192,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="cls__assemblers_8cc_source.html#l00546">546</a> of file <a class="el" href="cls__assemblers_8cc_source.html">cls_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00149">StabilizedDGMethodsCopyData::face_data</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00240">CLSScratchData&lt; dim &gt;::face_velocity_values</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00195">CLSScratchData&lt; dim &gt;::fe_interface_values_cls</a>.</p>
+<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00150">StabilizedDGMethodsCopyData::face_data</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00245">CLSScratchData&lt; dim &gt;::face_velocity_values</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00200">CLSScratchData&lt; dim &gt;::fe_interface_values_cls</a>.</p>
 
 </div>
 </div>
@@ -237,7 +238,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="cls__assemblers_8cc_source.html#l00580">580</a> of file <a class="el" href="cls__assemblers_8cc_source.html">cls_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00149">StabilizedDGMethodsCopyData::face_data</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00240">CLSScratchData&lt; dim &gt;::face_velocity_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00195">CLSScratchData&lt; dim &gt;::fe_interface_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00215">CLSScratchData&lt; dim &gt;::values_here</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00216">CLSScratchData&lt; dim &gt;::values_there</a>.</p>
+<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00150">StabilizedDGMethodsCopyData::face_data</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00245">CLSScratchData&lt; dim &gt;::face_velocity_values</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00200">CLSScratchData&lt; dim &gt;::fe_interface_values_cls</a>, <a class="el" href="cls__scratch__data_8h_source.html#l00220">CLSScratchData&lt; dim &gt;::values_here</a>, and <a class="el" href="cls__scratch__data_8h_source.html#l00221">CLSScratchData&lt; dim &gt;::values_there</a>.</p>
 
 </div>
 </div>

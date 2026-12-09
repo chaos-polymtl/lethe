@@ -166,7 +166,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="interface__tools_8h_source.html#l01160">1160</a> of file <a class="el" href="interface__tools_8h_source.html">interface_tools.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interface__tools_8h_source.html#l01174">1174</a> of file <a class="el" href="interface__tools_8h_source.html">interface_tools.h</a>.</p>
 
 </div>
 </div>
@@ -207,7 +207,8 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Compute the volume enclosed by the 0 level of a level-set field inside a cell. The inside volume is computed, defined by negative values of the level-set field. </p>
+<p>Compute the volume enclosed by the 0 level of a level-set field inside a cell. </p>
+<p>The inside volume is computed, defined by negative values of the level-set field.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the dimension of the space in which the problem is solved.</td></tr>
@@ -329,7 +330,8 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
       </table>
 </div><div class="memdoc">
 
-<p>Integrate the barycenter position and velocity of the region enclosed by a given level of a level-set field. The region of interest correspond to the sub-domain where the level-set value is greater or equal to the specified level. </p>
+<p>Integrate the barycenter position and velocity of the region enclosed by a given level of a level-set field. </p>
+<p>The region of interest correspond to the sub-domain where the level-set value is greater or equal to the specified level.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the dimension of the space in which the problem is solved. </td></tr>
@@ -404,7 +406,8 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
       </table>
 </div><div class="memdoc">
 
-<p>Integrate the barycenter position and velocity of the volume enclosed by the zero-level of a level set field. The region of interest correspond to the sub-domain where the level-set value is smaller or equal to 0. </p>
+<p>Integrate the barycenter position and velocity of the volume enclosed by the zero-level of a level set field. </p>
+<p>The region of interest correspond to the sub-domain where the level-set value is smaller or equal to 0.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the dimension of the space in which the problem is solved. </td></tr>
@@ -461,7 +464,8 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
       </table>
 </div><div class="memdoc">
 
-<p>Overload of the function above. Here, the zero-contour of the level set field is defined with respect to the <code class="param">iso_level</code> value precised by shifting the values of the level set field. </p>
+<p>Overload of <a class="el" href="#afa69ee1e0a81bcfc1ac07ccdf84e4f41" title="Integrate the surface area of a given level of a level set field and the volume enclosed by it.">integrate_volume_and_surface()</a> for a given <code class="param">iso_level</code>. </p>
+<p>Here, the zero-contour of the level set field is defined with respect to the <code class="param">iso_level</code> value precised by shifting the values of the level set field.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the dimension of the space in which the problem is solved. </td></tr>
@@ -512,7 +516,8 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
       </table>
 </div><div class="memdoc">
 
-<p>Integrate the surface area of a given level of a level set field and the volume enclosed by it. The inside volume is computed, defined by negative values of the level-set field. </p>
+<p>Integrate the surface area of a given level of a level set field and the volume enclosed by it. </p>
+<p>The inside volume is computed, defined by negative values of the level-set field.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the dimension of the space in which the problem is solved. </td></tr>
@@ -609,7 +614,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="interface__tools_8cc_source.html#l01767">1767</a> of file <a class="el" href="interface__tools_8cc_source.html">interface_tools.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="interface__tools_8h_source.html#l01183">InterfaceTools::IsocontourBoundingValues&lt; dim &gt;::bounding_coordinates_names</a>, <a class="el" href="interface__tools_8h_source.html#l01180">InterfaceTools::IsocontourBoundingValues&lt; dim &gt;::bounding_values</a>, <a class="el" href="#a836c237c577aeed1bbe85816f01172c5">compute_isocontour_bounding_values()</a>, <a class="el" href="interface__tools_8h_source.html#l01192">InterfaceTools::IsocontourBoundingValues&lt; dim &gt;::isocontour_exists</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
+<p class="reference">References <a class="el" href="interface__tools_8h_source.html#l01198">InterfaceTools::IsocontourBoundingValues&lt; dim &gt;::bounding_coordinates_names</a>, <a class="el" href="interface__tools_8h_source.html#l01195">InterfaceTools::IsocontourBoundingValues&lt; dim &gt;::bounding_values</a>, <a class="el" href="#a836c237c577aeed1bbe85816f01172c5">compute_isocontour_bounding_values()</a>, <a class="el" href="interface__tools_8h_source.html#l01207">InterfaceTools::IsocontourBoundingValues&lt; dim &gt;::isocontour_exists</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>

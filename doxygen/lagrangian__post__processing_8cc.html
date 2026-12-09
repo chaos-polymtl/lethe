@@ -162,7 +162,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Carries out the calculation of the granular temperature in each local cell. These values are summed up during the post-processing steps (imposed by post-processing frequency), and finally divided by the sampling counter to calculate time-averaged granular temperature distribution. </p>
+<p>Carries out the calculation of the granular temperature in each local cell. </p>
+<p>These values are summed up during the post-processing steps (imposed by post-processing frequency), and finally divided by the sampling counter to calculate time-averaged granular temperature distribution.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">triangulation</td><td>Triangulation. </td></tr>
@@ -219,7 +220,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Carries out the calculation of the average particles velocity in each local cell. These values are summed up during the post-processing steps (imposed by post-processing frequency), and finally divided by the sampling counter to calculate time-averaged particles velocity distribution. </p>
+<p>Carries out the calculation of the average particles velocity in each local cell. </p>
+<p>These values are summed up during the post-processing steps (imposed by post-processing frequency), and finally divided by the sampling counter to calculate time-averaged particles velocity distribution.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">triangulation</td><td>Triangulation. </td></tr>
@@ -259,7 +261,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Carries out the calculation of average particles velocity for a single cell. It is defined as a separate private function since the calculate_average_granular_temperature function also needs to obtain the average velocity in the cell. </p>
+<p>Carries out the calculation of average particles velocity for a single cell. </p>
+<p>It is defined as a separate private function since the calculate_average_granular_temperature function also needs to obtain the average velocity in the cell.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cell</td><td>A single cell in the triangulation </td></tr>
@@ -529,9 +532,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
     <tr><td class="paramname">grid_pvdhandler</td><td>PVD handler for grid. </td></tr>
     <tr><td class="paramname">background_dh</td><td>Background DoF handler. </td></tr>
     <tr><td class="paramname">particle_handler</td><td>Particle handler. </td></tr>
-    <tr><td class="paramname">dem_parameters</td><td><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> parameters. </td></tr>
+    <tr><td class="paramname">dem_parameters</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> parameters. </td></tr>
     <tr><td class="paramname">current_time</td><td>Simulation time. </td></tr>
-    <tr><td class="paramname">step_number</td><td><a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> step number. </td></tr>
+    <tr><td class="paramname">step_number</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> step number. </td></tr>
     <tr><td class="paramname">mpi_communicator</td><td>MPI communicator. </td></tr>
     <tr><td class="paramname">sparse_contacts_object</td><td>Àdaptive sparse contacts object. </td></tr>
   </table>
@@ -540,7 +543,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="lagrangian__post__processing_8cc_source.html#l00171">171</a> of file <a class="el" href="lagrangian__post__processing_8cc_source.html">lagrangian_post_processing.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="lagrangian__post__processing_8cc_source.html#l00058">calculate_average_granular_temperature()</a>, <a class="el" href="lagrangian__post__processing_8cc_source.html#l00016">calculate_average_particles_velocity()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00318">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::get_mobility_status_vector()</a>, <a class="el" href="parameters_8h_source.html#l00234">Parameters::SimulationControl::group_files</a>, <a class="el" href="parameters_8h_source.html#l00175">Parameters::SimulationControl::output_folder</a>, <a class="el" href="parameters_8h_source.html#l00178">Parameters::SimulationControl::output_name</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00026">DEMSolverParameters&lt; dim &gt;::simulation_control</a>, and <a class="el" href="solutions__output_8cc_source.html#l00017">write_vtu_and_pvd()</a>.</p>
+<p class="reference">References <a class="el" href="lagrangian__post__processing_8cc_source.html#l00058">calculate_average_granular_temperature()</a>, <a class="el" href="lagrangian__post__processing_8cc_source.html#l00016">calculate_average_particles_velocity()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00322">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::get_mobility_status_vector()</a>, <a class="el" href="parameters_8h_source.html#l00235">Parameters::SimulationControl::group_files</a>, <a class="el" href="parameters_8h_source.html#l00176">Parameters::SimulationControl::output_folder</a>, <a class="el" href="parameters_8h_source.html#l00179">Parameters::SimulationControl::output_name</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00026">DEMSolverParameters&lt; dim &gt;::simulation_control</a>, and <a class="el" href="solutions__output_8cc_source.html#l00017">write_vtu_and_pvd()</a>.</p>
 
 </div>
 </div>

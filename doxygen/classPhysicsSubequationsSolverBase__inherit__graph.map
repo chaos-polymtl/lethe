@@ -10,7 +10,7 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="538,25,573,27,568,28,539,30"/>
 <area shape="rect" id="Node000005" href="$classCLSLinearSubequationsSolver.html" title="Generalized solver for CLS linear subequations." alt="" coords="598,75,812,119"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="518,94,600,97,595,97,519,100"/>
-<area shape="rect" id="Node000008" href="$classParticleProjector.html" title="Particle information projection. This class manages the calculation of the projection of the particle..." alt="" coords="617,144,792,189"/>
+<area shape="rect" id="Node000008" href="$classParticleProjector.html" title="Manage the calculation of the projection of the particle fields onto a triangulation." alt="" coords="617,144,792,189"/>
 <area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="519,121,619,146,614,146,518,126"/>
 <area shape="rect" id="Node000006" href="$classCLSCurvatureProjection.html" title="CLS curvature L2 projection solver." alt="" coords="902,40,1076,85"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="827,79,904,73,899,73,828,85"/>

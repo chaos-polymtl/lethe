@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Assembles a phase change Darcy forcing term for a CLS two&#45;fluid simulation. The term &#160;is added to the...">
+<g id="a_Node000001"><a xlink:title="Assembles a phase change Darcy forcing term for a CLS two&#45;fluid simulation.">
 <polygon fill="#999999" stroke="#666666" points="181,-33.5 0,-33.5 0,0 181,0 181,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">PhaseChangeDarcyCLSAssembler</text>
 <text xml:space="preserve" text-anchor="middle" x="90.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; dim &gt;</text>

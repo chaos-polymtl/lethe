@@ -185,7 +185,8 @@ Variables</h2></td></tr>
 <tr class="memitem:a719254318a6620e4126ce1c131cf57df template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a719254318a6620e4126ce1c131cf57df">has_fluid_coupling_properties&lt; CFDDEMMPProperties::PropertiesIndex &gt;</a> = true</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>This namespace defines all the data containers and required operations on these containers for the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> solver. At the moment, only overloaded operators are here, but eventually all the data containers of the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> solver will be moved here. </p>
+<div class="textblock"><p>Define all the data containers and required operations on these containers for the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> solver. </p>
+<p>At the moment, only overloaded operators are here, but eventually all the data containers of the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> solver will be moved here </p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
 <a id="a3c1d5f3682234cef804dd752e1475036" name="a3c1d5f3682234cef804dd752e1475036"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3c1d5f3682234cef804dd752e1475036">&#9670;&#160;</a></span>global_face_id</h2>
@@ -201,7 +202,7 @@ Variables</h2></td></tr>
 
 <p>Defined global face id as a type to ensure that we know what the structures use as index. This is more verbose than unsigned int. </p>
 
-<p class="definition">Definition at line <a class="el" href="data__containers_8h_source.html#l00038">38</a> of file <a class="el" href="data__containers_8h_source.html">data_containers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="data__containers_8h_source.html#l00039">39</a> of file <a class="el" href="data__containers_8h_source.html">data_containers.h</a>.</p>
 
 </div>
 </div>
@@ -225,8 +226,8 @@ template&lt;typename PropertiesIndex&gt; </div>
 <div class="ttc" id="anamespaceDEM_1_1DEMMPProperties_html_aca0676848b97f3864735e524aac253f8"><div class="ttname"><a href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a></div><div class="ttdeci">PropertiesIndex</div><div class="ttdoc">Particle property indices for DEM multiphysics simulations.</div><div class="ttdef"><b>Definition</b> <a href="dem__properties_8h_source.html#l00157">dem_properties.h:158</a></div></div>
 <div class="ttc" id="anamespaceDEM_1_1DEMProperties_html_ad4c9c6eeafe6423a5619617d6c8a5987"><div class="ttname"><a href="namespaceDEM_1_1DEMProperties.html#ad4c9c6eeafe6423a5619617d6c8a5987">DEM::DEMProperties::PropertiesIndex</a></div><div class="ttdeci">PropertiesIndex</div><div class="ttdoc">Particle property indices for pure DEM simulations.</div><div class="ttdef"><b>Definition</b> <a href="dem__properties_8h_source.html#l00054">dem_properties.h:55</a></div></div>
 </div><!-- fragment -->
-<p>The pure <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> index set matching a given index set. </p>
-<p>A CFD-DEM simulation is usually started from the checkpoint of a pure <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> simulation, whose particle handler carries fewer properties. This alias gives the index set that checkpoint must have been written with: a multiphysics CFD-DEM simulation is always restarted from a multiphysics <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> simulation, so that the temperature and the specific heat of the particles are carried over rather than reset.</p>
+<p>The pure <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> index set matching a given index set. </p>
+<p>A CFD-DEM simulation is usually started from the checkpoint of a pure <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> simulation, whose particle handler carries fewer properties. This alias gives the index set that checkpoint must have been written with: a multiphysics CFD-DEM simulation is always restarted from a multiphysics <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> simulation, so that the temperature and the specific heat of the particles are carried over rather than reset.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">PropertiesIndex</td><td>Index of the properties used within the ParticleHandler. </td></tr>
@@ -259,7 +260,7 @@ template&lt;typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>enum that is used to identify which variables are calculated in the granular statistics </p>
+<p>enum that is used to identify which variables are calculated in the granular statistics. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="af85feac59e2a3e30010cccde5bda5b2baeb81959bf8f42fe1d4bdaec5fd3fdb41" name="af85feac59e2a3e30010cccde5bda5b2baeb81959bf8f42fe1d4bdaec5fd3fdb41"></a>translational_kinetic_energy&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="af85feac59e2a3e30010cccde5bda5b2ba0c1c97be26e7d13e9c7757f74414040e" name="af85feac59e2a3e30010cccde5bda5b2ba0c1c97be26e7d13e9c7757f74414040e"></a>rotational_kinetic_energy&#160;</td><td class="fielddoc"></td></tr>
@@ -283,10 +284,10 @@ template&lt;typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Identifies which physics is solved for the <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> particles. </p>
+<p>Identifies which physics is solved for the <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> particles. </p>
 <p>Two solver types are currently supported:</p><ul>
 <li>dem: the particles only carry their kinematic properties.</li>
-<li>dem_mp: <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> multiphysics simulation, in which the particles also carry thermal properties.</li>
+<li>dem_mp: <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> multiphysics simulation, in which the particles also carry thermal properties.</li>
 </ul>
 <p>This is independent of the presence of a fluid: it is the application which decides whether the particles are coupled to a CFD solver, and thus whether the CFD-DEM index layout of the ParticleHandler PropertyPool is used. </p>
 <table class="fieldtable">
@@ -320,8 +321,8 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="#af85feac59e2
       </table>
 </div><div class="memdoc">
 
-<p>Calculate statistics on a <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> ParticleHandler. At the moment, the following statistics are supported: </p>
-<ul>
+<p>Calculate statistics on a <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> ParticleHandler. </p>
+<p>At the moment, the following statistics are supported:</p><ul>
 <li>Translational kinetic energy</li>
 <li>Rotational (angular) kinetic energy</li>
 <li>Translational velocity</li>
@@ -337,7 +338,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="#af85feac59e2
 </dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">particle_handler</td><td>A reference to the particle handler being used for <a class="el" href="namespaceDEM.html" title="This namespace defines all the data containers and required operations on these containers for the DE...">DEM</a> </td></tr>
+    <tr><td class="paramname">particle_handler</td><td>A reference to the particle handler being used for <a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> </td></tr>
     <tr><td class="paramname">mpi_communicator</td><td>The MPI communicator </td></tr>
   </table>
   </dd>
@@ -1325,7 +1326,7 @@ template&lt;typename PropertiesIndex&gt; </div>
 </div><div class="memdoc">
 
 <p>The index of the temperature property in a properties index set. </p>
-<p>This is the property start index passed to the <a class="el" href="classParticleFieldQCM.html" title="ParticleFieldQCM calculator. This class stores the required information for the calculation of a fiel...">ParticleFieldQCM</a> used to project the particle temperature; -1 indicates that the projection is not to be done.</p>
+<p>This is the property start index passed to the <a class="el" href="classParticleFieldQCM.html" title="Store the required information for the calculation of a field or a particle-fluid interaction onto a ...">ParticleFieldQCM</a> used to project the particle temperature; -1 indicates that the projection is not to be done.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">PropertiesIndex</td><td>Index of the properties used within the ParticleHandler. </td></tr>

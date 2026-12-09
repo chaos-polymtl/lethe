@@ -116,7 +116,8 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
-class CahnHilliardAssemblerBDF&lt; dim &gt;</div><p>Class that assembles the transient time arising from BDF time integration for the Cahn-Hilliard equations. For example, if a BDF1 scheme is chosen, the following is assembled \(\frac{\mathbf{T}^{t+\Delta t}-\mathbf{T}^{t}}{\Delta t}\). </p>
+class CahnHilliardAssemblerBDF&lt; dim &gt;</div><p>Class that assembles the transient term arising from BDF time integration for the Cahn-Hilliard equations. </p>
+<p>For example, if a BDF1 scheme is chosen, the following is assembled \(\frac{\mathbf{T}^{t+\Delta t}-\mathbf{T}^{t}}{\Delta t}\)</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions </td></tr>
@@ -124,7 +125,7 @@ class CahnHilliardAssemblerBDF&lt; dim &gt;</div><p>Class that assembles the tra
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="cahn__hilliard__assemblers_8h_source.html#l00195">195</a> of file <a class="el" href="cahn__hilliard__assemblers_8h_source.html">cahn_hilliard_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cahn__hilliard__assemblers_8h_source.html#l00196">196</a> of file <a class="el" href="cahn__hilliard__assemblers_8h_source.html">cahn_hilliard_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aa7f4776804276243b8ab245339b706ca" name="aa7f4776804276243b8ab245339b706ca"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa7f4776804276243b8ab245339b706ca">&#9670;&#160;</a></span>CahnHilliardAssemblerBDF()</h2>
@@ -151,9 +152,9 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cahn__hilliard__assemblers_8h_source.html#l00198">198</a> of file <a class="el" href="cahn__hilliard__assemblers_8h_source.html">cahn_hilliard_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cahn__hilliard__assemblers_8h_source.html#l00199">199</a> of file <a class="el" href="cahn__hilliard__assemblers_8h_source.html">cahn_hilliard_assemblers.h</a>.</p>
 
-<p class="reference">References <a class="el" href="cahn__hilliard__assemblers_8h_source.html#l00222">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="cahn__hilliard__assemblers_8h_source.html#l00223">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -187,7 +188,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>assemble_matrix Assembles the matrix </p>
+<p>assemble_matrix Assembles the matrix. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">scratch_data</td><td>(see base class) </td></tr>
@@ -200,7 +201,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="cahn__hilliard__assemblers_8cc_source.html#l00397">397</a> of file <a class="el" href="cahn__hilliard__assemblers_8cc_source.html">cahn_hilliard_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00154">CahnHilliardScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00104">StabilizedMethodsCopyData::local_matrix</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00149">CahnHilliardScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00150">CahnHilliardScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00158">CahnHilliardScratchData&lt; dim &gt;::phase_order_values</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00172">CahnHilliardScratchData&lt; dim &gt;::phi_phase</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00161">CahnHilliardScratchData&lt; dim &gt;::previous_phase_order_values</a>, and <a class="el" href="cahn__hilliard__assemblers_8h_source.html#l00222">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00159">CahnHilliardScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00105">StabilizedMethodsCopyData::local_matrix</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00154">CahnHilliardScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00155">CahnHilliardScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00163">CahnHilliardScratchData&lt; dim &gt;::phase_order_values</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00177">CahnHilliardScratchData&lt; dim &gt;::phi_phase</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00166">CahnHilliardScratchData&lt; dim &gt;::previous_phase_order_values</a>, and <a class="el" href="cahn__hilliard__assemblers_8h_source.html#l00223">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -233,7 +234,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>assemble_rhs Assembles the rhs </p>
+<p>assemble_rhs Assembles the rhs. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">scratch_data</td><td>(see base class) </td></tr>
@@ -246,7 +247,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="cahn__hilliard__assemblers_8cc_source.html#l00439">439</a> of file <a class="el" href="cahn__hilliard__assemblers_8cc_source.html">cahn_hilliard_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00154">CahnHilliardScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00105">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00149">CahnHilliardScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00150">CahnHilliardScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00158">CahnHilliardScratchData&lt; dim &gt;::phase_order_values</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00172">CahnHilliardScratchData&lt; dim &gt;::phi_phase</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00161">CahnHilliardScratchData&lt; dim &gt;::previous_phase_order_values</a>, and <a class="el" href="cahn__hilliard__assemblers_8h_source.html#l00222">simulation_control</a>.</p>
+<p class="reference">References <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00159">CahnHilliardScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00106">StabilizedMethodsCopyData::local_rhs</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00154">CahnHilliardScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00155">CahnHilliardScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00163">CahnHilliardScratchData&lt; dim &gt;::phase_order_values</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00177">CahnHilliardScratchData&lt; dim &gt;::phi_phase</a>, <a class="el" href="cahn__hilliard__scratch__data_8h_source.html#l00166">CahnHilliardScratchData&lt; dim &gt;::previous_phase_order_values</a>, and <a class="el" href="cahn__hilliard__assemblers_8h_source.html#l00223">simulation_control</a>.</p>
 
 </div>
 </div>
@@ -265,7 +266,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cahn__hilliard__assemblers_8h_source.html#l00222">222</a> of file <a class="el" href="cahn__hilliard__assemblers_8h_source.html">cahn_hilliard_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cahn__hilliard__assemblers_8h_source.html#l00223">223</a> of file <a class="el" href="cahn__hilliard__assemblers_8h_source.html">cahn_hilliard_assemblers.h</a>.</p>
 
 </div>
 </div>

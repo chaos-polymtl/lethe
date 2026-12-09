@@ -1,5 +1,5 @@
 <map id="PhysicsSolver&lt; VectorType &gt;" name="PhysicsSolver&lt; VectorType &gt;">
-<area shape="rect" id="Node000001" title="Contain all the common elements of a physics solver. It creates the non&#45;linear solver as specified by..." alt="" coords="5,83,218,111"/>
+<area shape="rect" id="Node000001" title="Contain all the common elements of a physics solver." alt="" coords="5,83,218,111"/>
 <area shape="rect" id="Node000002" href="$classAuxiliaryPhysics.html" title=" " alt="" coords="290,5,462,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,76,292,49,288,52,183,81"/>
 <area shape="rect" id="Node000004" href="$classNavierStokesBase.html" title=" " alt="" coords="285,75,468,119"/>

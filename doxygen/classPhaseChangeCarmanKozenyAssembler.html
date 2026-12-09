@@ -127,7 +127,7 @@ class PhaseChangeCarmanKozenyAssembler&lt; dim &gt;</div><p>Assembler of the non
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00818">818</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00827">827</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="abdb59ad584625c2c66cfaae422f63d3d" name="abdb59ad584625c2c66cfaae422f63d3d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abdb59ad584625c2c66cfaae422f63d3d">&#9670;&#160;</a></span>PhaseChangeCarmanKozenyAssembler()</h2>
@@ -186,9 +186,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00845">845</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00854">854</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__assemblers_8h_source.html#l00903">carman_kozeny_permeability_area_inv</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00906">carman_kozeny_tolerance</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00909">liquidus_temperature</a>, and <a class="el" href="navier__stokes__assemblers_8h_source.html#l00912">solidus_temperature</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__assemblers_8h_source.html#l00912">carman_kozeny_permeability_area_inv</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00915">carman_kozeny_tolerance</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00918">liquidus_temperature</a>, and <a class="el" href="navier__stokes__assemblers_8h_source.html#l00921">solidus_temperature</a>.</p>
 
 </div>
 </div>
@@ -226,7 +226,7 @@ template&lt;int dim&gt; </div>
 <p class="formulaDsp">
 \[\boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\nu}{A_\mathrm{perm}}
 \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
-\delta}\right] \boldsymbol{u} \]
+\delta}\right] \boldsymbol{u}, \]
 </p>
 <p>with \(\nu\) the kinematic viscosity, \(A_\mathrm{perm}\) the permeability area, \(\alpha_\mathrm{l}\) the liquid fraction, \(\delta\) a tolerance to avoid division by zero in the solid, and \(\boldsymbol{u}\) the velocity.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -241,7 +241,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8cc_source.html#l01979">1979</a> of file <a class="el" href="navier__stokes__assemblers_8cc_source.html">navier_stokes_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__assemblers_8h_source.html#l00903">carman_kozeny_permeability_area_inv</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00906">carman_kozeny_tolerance</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00784">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00720">NavierStokesScratchData&lt; dim &gt;::kinematic_viscosity</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00909">liquidus_temperature</a>, <a class="el" href="copy__data_8h_source.html#l00255">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_matrix</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00772">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00773">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00808">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00912">solidus_temperature</a>, <a class="el" href="copy__data_8h_source.html#l00259">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_jacobian</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00908">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00791">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__assemblers_8h_source.html#l00912">carman_kozeny_permeability_area_inv</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00915">carman_kozeny_tolerance</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00800">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00736">NavierStokesScratchData&lt; dim &gt;::kinematic_viscosity</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00918">liquidus_temperature</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_matrix</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00788">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00789">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00824">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00921">solidus_temperature</a>, <a class="el" href="copy__data_8h_source.html#l00262">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_jacobian</a>, <a class="el" href="copy__data_8h_source.html#l00261">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00924">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00807">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -278,7 +278,7 @@ template&lt;int dim&gt; </div>
 <p class="formulaDsp">
 \[\boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\nu}{A_\mathrm{perm}}
 \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
-\delta}\right] \boldsymbol{u} \]
+\delta}\right] \boldsymbol{u}, \]
 </p>
 <p>with \(\nu\) the kinematic viscosity, \(A_\mathrm{perm}\) the permeability area, \(\alpha_\mathrm{l}\) the liquid fraction, \(\delta\) a tolerance to avoid division by zero in the solid, and \(\boldsymbol{u}\) the velocity.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -293,7 +293,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8cc_source.html#l02046">2046</a> of file <a class="el" href="navier__stokes__assemblers_8cc_source.html">navier_stokes_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__assemblers_8h_source.html#l00903">carman_kozeny_permeability_area_inv</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00906">carman_kozeny_tolerance</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00784">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00720">NavierStokesScratchData&lt; dim &gt;::kinematic_viscosity</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00909">liquidus_temperature</a>, <a class="el" href="copy__data_8h_source.html#l00256">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00772">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00773">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00808">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00912">solidus_temperature</a>, <a class="el" href="copy__data_8h_source.html#l00258">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00908">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00791">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__assemblers_8h_source.html#l00912">carman_kozeny_permeability_area_inv</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00915">carman_kozeny_tolerance</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00800">NavierStokesScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00736">NavierStokesScratchData&lt; dim &gt;::kinematic_viscosity</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00918">liquidus_temperature</a>, <a class="el" href="copy__data_8h_source.html#l00259">StabilizedMethodsTensorCopyData&lt; dim &gt;::local_rhs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00788">NavierStokesScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00789">NavierStokesScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00824">NavierStokesScratchData&lt; dim &gt;::phi_u</a>, <a class="el" href="navier__stokes__assemblers_8h_source.html#l00921">solidus_temperature</a>, <a class="el" href="copy__data_8h_source.html#l00261">StabilizedMethodsTensorCopyData&lt; dim &gt;::strong_residual</a>, <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>, <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00924">NavierStokesScratchData&lt; dim &gt;::temperature_values</a>, and <a class="el" href="navier__stokes__scratch__data_8h_source.html#l00807">NavierStokesScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -322,7 +322,7 @@ template&lt;int dim&gt; </div>
 
 <p>One over the permeability area of the pseudo-porous bed (solid phase). </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00903">903</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00912">912</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
 
 </div>
 </div>
@@ -350,7 +350,7 @@ template&lt;int dim&gt; </div>
 
 <p>Tolerance in the Carman-Kozeny source term that avoids division by zero. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00906">906</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00915">915</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
 
 </div>
 </div>
@@ -378,7 +378,7 @@ template&lt;int dim&gt; </div>
 
 <p>Liquidus temperature. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00909">909</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00918">918</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
 
 </div>
 </div>
@@ -406,7 +406,7 @@ template&lt;int dim&gt; </div>
 
 <p>Solidus temperature. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00912">912</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__assemblers_8h_source.html#l00921">921</a> of file <a class="el" href="navier__stokes__assemblers_8h_source.html">navier_stokes_assemblers.h</a>.</p>
 
 </div>
 </div>

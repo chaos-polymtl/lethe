@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Linear subequations solved inside a physics (or auxiliary physics) that are not part of the main set ..." alt="" coords="209,81,408,126"/>
 <area shape="rect" id="Node000003" href="$classCLSLinearSubequationsSolver.html" title="Generalized solver for CLS linear subequations." alt="" coords="92,174,306,218"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="273,134,227,175,224,171,269,137"/>
-<area shape="rect" id="Node000006" href="$classParticleProjector.html" title="Particle information projection. This class manages the calculation of the projection of the particle..." alt="" coords="330,174,506,218"/>
+<area shape="rect" id="Node000006" href="$classParticleProjector.html" title="Manage the calculation of the projection of the particle fields onto a triangulation." alt="" coords="330,174,506,218"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="347,133,394,173,389,173,345,138"/>
 <area shape="rect" id="Node000002" href="$classPhysicsSubequationsSolverBase.html" title="Base class to solve subequations solved inside a physics (or auxiliary physics) that are not part of ..." alt="" coords="193,5,424,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="310,47,311,81,306,79,307,51"/>
