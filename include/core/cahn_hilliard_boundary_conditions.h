@@ -56,7 +56,7 @@ namespace BoundaryConditions
   };
 
   /**
-   * @brief This class manages the boundary conditions for the Cahn-Hilliard solver
+   * @brief Manage the boundary conditions for the Cahn-Hilliard solver
    *
    * It introduces the boundary functions and declares the boundary conditions
    * coherently.

@@ -37,7 +37,7 @@ namespace BoundaryConditions
     TracerBoundaryType::periodic};
 
   /**
-   * @brief This class manages the boundary conditions for Tracer solver
+   * @brief Manage the boundary conditions for the tracer solver.
    *
    * It introduces the boundary functions and declares the boundary conditions
    * coherently.

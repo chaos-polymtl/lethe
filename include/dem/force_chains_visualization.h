@@ -91,7 +91,7 @@ public:
 };
 
 /**
- * @brief Class that carries out the calculation of
+ * @brief Calculate the
  * particle-particle contact force and the visualization of force chains
  * by writing vtu files, pvtu files and a pvd file.
  *

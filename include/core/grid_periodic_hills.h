@@ -15,7 +15,7 @@
 using namespace dealii;
 
 /**
- * @brief Class that creates a hyper_rectangle and transforms it to obtain the hill geometry with
+ * @brief Create a hyper_rectangle and transforms it to obtain the hill geometry with
  * the hill_geometry function.
  *
  * It also attaches a manifold to the geometry.
@@ -38,7 +38,7 @@ public:
   GridPeriodicHills(const std::string &grid_arguments);
 
   /**
-   * @brief The hill_geometry function calculates all the domain of the geometry with 6
+   * @brief Calculate all the domain of the geometry with 6
    * polynomials depending the x position.
    *
    * (See Hill Geometry Definition file :
@@ -59,10 +59,10 @@ public:
                                        double                 alpha);
 
   /**
-   * @brief make_grid. The make_grid function generates a hyper rectangle of the size of the domain
+   * @brief Generate a hyper rectangle of the size of the domain
    * and then transforms it to the hill geometry.
    *
-   * It also constructs the geometry manifold with FunctionManifold and finally
+   * The function also constructs the geometry manifold with FunctionManifold and finally
    * sets the manifold.
    *
    * @param triangulation. The triangulation object on which the grid is generated
@@ -96,7 +96,7 @@ public:
     , alpha(alpha)
   {}
   /**
-   * @brief vector_value. This function is used to construct the geometry manifold.
+   * @brief Construct the geometry manifold.
    *
    * It changes the original point (op) of the transformed hyper_rectangle with
    * hill_geometry to a new point (np) of the hill grid with per_hills_grid
@@ -110,7 +110,7 @@ public:
   vector_value(const Point<spacedim> &p, Vector<double> &values) const override;
 
   /**
-   * @brief value. The value function does the same thing than vector_value for one component.
+   * @brief Construct the geometry manifold for one component.
    *
    * This implementation is needed to use the gradient function inherited by
    * AutoDerivativeFunction.
@@ -139,7 +139,7 @@ public:
   {}
 
   /**
-   * \brief vector_value. This vector_value function is used to construct the
+   * \brief Construct the
    * geometry manifold.
    *
    * It changes the new point (np) of the hill grid to the original point (op)
@@ -157,7 +157,7 @@ public:
                Vector<double>        &values) const override;
 
   /**
-   * @brief value. The value function does the same thing than vector_value for one component.
+   * @brief Construct the geometry manifold for one component.
    *
    * This implementation is needed to use the gradient function inherited by
    * AutoDerivativeFunction.

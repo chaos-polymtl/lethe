@@ -46,7 +46,7 @@ namespace BoundaryConditions
       HeatTransferBoundaryType::periodic};
 
   /**
-   * @brief This class manages the boundary conditions for Heat-Transfer solver
+   * @brief Manage the boundary conditions for the heat transfer solver.
    *
    * It introduces the boundary functions and declares the boundary conditions
    * coherently. The members "value", "h" and "Tinf" contain double used for bc

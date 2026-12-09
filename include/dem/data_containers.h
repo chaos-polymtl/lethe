@@ -24,7 +24,7 @@
 #pragma GCC diagnostic pop
 
 /**
- * @brief This namespace defines all the data containers and required operations on
+ * @brief Define all the data containers and required operations on
  * these containers for the DEM solver.
  *
  * At the moment, only overloaded operators are here, but eventually all the

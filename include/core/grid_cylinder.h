@@ -38,7 +38,7 @@ public:
   GridCylinder(const std::string &grid_type, const std::string &grid_arguments);
 
   /**
-   * @brief make_grid. The make_grid function generates cylindrical meshes with different meshing strategies for the circular part of the geometry, depending on the cylinder type specified in the constructor.
+   * @brief Generate cylindrical meshes with different meshing strategies for the circular part of the geometry, depending on the cylinder type specified in the constructor.
    *
    * It also constructs the geometry manifold with SphericalManifold.
    *

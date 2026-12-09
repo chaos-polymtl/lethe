@@ -437,7 +437,7 @@ fill_table_from_file(TableHandler      &table,
                      const std::string &delimiter = " ");
 
 /**
- * @brief function that read a file that was build from a dealii table and fill 2 vectors.
+ * @brief Read a file that was build from a dealii table and fill 2 vectors.
  *
  * The first vector contains all the columns names and the second one contained
  * all the column data.

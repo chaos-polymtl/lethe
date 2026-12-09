@@ -1319,8 +1319,7 @@ public:
   reverse_align_and_center(const Point<dim> &evaluation_point) const;
 
   /**
-   * @brief
-   * This function returns a point in a string of text.
+   * @brief Rreturns a point in a string of text.
    *
    * This is used in the cache of the shape.
    *
@@ -1718,8 +1717,7 @@ public:
     const unsigned int component = 0) override;
 
   /**
-   * @brief
-   * Sets the closest_point parameter to be the point on the surface of the
+  * @brief Sets the closest_point parameter to be the point on the surface of the
    * shape which has the minimal distance from the given point p.
    *
    * Since this function is at the core of the calculations for superquadrics,

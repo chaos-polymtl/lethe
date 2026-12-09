@@ -588,7 +588,7 @@ namespace Parameters
 
 
   /**
-   * @brief Material - Class that defines the physical property of a material.
+   * @brief Define the physical property of a material.
    *
    * Generally a material will be a fluid, but for conjugated heat transfer,
    * this may also be a solid.
@@ -832,10 +832,10 @@ namespace Parameters
   };
 
   /**
-   * @brief PhysicalProperties - Define the possible physical properties.
+   * @brief Define the possible physical properties.
    *
    * All continuum equations share the same physical properties object but only
-   * take the subset of properties they require Defined as a class with public
+   * take the subset of properties they require. Defined as a class with public
    * attributes in order to use a non-static declare_parameters methods (useful
    * for multiple fluid simulations).
    */
@@ -1039,7 +1039,7 @@ namespace Parameters
   };
 
   /**
-   * @brief Timer - Defines the parameters that control the timing of the simulation.
+   * @brief Define the parameters that control the timing of the simulation.
    *
    * Lethe supports advanced timing features which supports the monitoring of
    * specific subsections of the software to evaluate the relative workload.
@@ -1283,7 +1283,7 @@ namespace Parameters
   };
 
   /**
-   * @brief Postprocessing - Defines the parameters
+   * @brief Define the parameters
    * for the post-processing.
    *
    * In Lethe, post-processing implies the calculation of quantities derived
@@ -1638,7 +1638,7 @@ namespace Parameters
   };
 
   /**
-   * @brief FEM - The finite element section
+   * @brief The finite element section
    * controls the properties of the finite element method.
    *
    * This section controls the interpolation degree of polynomial integration
@@ -2115,7 +2115,7 @@ namespace Parameters
   };
 
   /**
-   * @brief MeshAdaption - Parameters that control dynamic mesh adaptation.
+   * @brief Parameters that control dynamic mesh adaptation.
    *
    * Dynamic mesh adaptation in Lethe is very flexible and can be both local and
    * global.
@@ -2232,8 +2232,7 @@ namespace Parameters
 
 
   /**
-   * @brief Testing - Some solvers have a specific testing
-   * mode that can be enabled to output more variables to the
+  * @brief Solver-specific testing mode that can be enabled to output more variables to the
    * terminal.
    *
    * This is enabled using the Testing parameters.
@@ -2314,7 +2313,7 @@ namespace Parameters
   };
 
   /**
-   * @brief VelocitySource - Adds velocity-dependent
+   * @brief Adds velocity-dependent
    * source term to the Navier-Stokes equations with
    * the appropriate jacobian matrix.
    *

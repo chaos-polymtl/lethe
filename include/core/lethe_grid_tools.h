@@ -87,8 +87,7 @@ namespace LetheGridTools
     const Point<dim>                                     &point);
 
   /**
-   * @brief
-   * Return a vector of DoFHandler cells around a cell.
+   * @brief Return a vector of DoFHandler cells around a cell.
    *
    * The vector of cells includes all the cells that share a vertex with the
    * initial cell, including the initial cell.
@@ -105,8 +104,7 @@ namespace LetheGridTools
     const typename DoFHandler<dim>::active_cell_iterator &cell);
 
   /**
-   * @brief
-   * Return a vector of cells around a flat cell in spacedim.
+   * @brief Return a vector of cells around a flat cell in spacedim.
    *
    * A flat cell has a dim of spacedim-1.
    *
@@ -125,8 +123,7 @@ namespace LetheGridTools
       &vertices_cell_map);
 
   /**
-   * @brief
-   * Return a vector of cells around an edge cell in spacedim.
+   * @brief Return a vector of cells around an edge cell in spacedim.
    *
    * An edge cell as a dim of 1.
    *
@@ -469,8 +466,7 @@ namespace LetheGridTools
   }
 
   /**
-   * @brief
-   * A functor that provides a unique and uniformly distributed hash for a
+  * @brief Provide a unique and uniformly distributed hash for a
    * a cell.
    *
    * Used to store cells in hash sets.
@@ -546,8 +542,7 @@ namespace LetheGridTools
                  const unsigned int     rotation_axis_direction = 2);
 
   /**
-   * @brief
-   * A functor that provides a way to check if two cells are the same cell.
+  * @brief Check whether two cells are the same cell.
    *
    * Used to store cells in hash sets.
    */

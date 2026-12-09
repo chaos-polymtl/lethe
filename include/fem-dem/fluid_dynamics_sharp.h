@@ -198,8 +198,7 @@ private:
   }
 
   /**
-   * @brief
-   * Map the vertex index to the cell that includes that vertex.
+  * @brief Map the vertex index to the cell that includes that vertex.
    *
    * This map is used to find all the cell close to a specific vertex.
    */
@@ -207,8 +206,7 @@ private:
   vertices_cell_mapping();
 
   /**
-   * @brief
-   * Defines the particle structure and value based on the parameter file.
+  * @brief Define the particle structure and value based on the parameter file.
    *
    * This structure gives access to the position, velocity, force and other
    * proprieties of each IB particle. All the variables defined for each of the
@@ -227,8 +225,7 @@ private:
 
 
   /**
-   * @brief
-   * Modify the system matrix to impose IB condition using the sharp_edge
+  * @brief Modify the system matrix to impose IB condition using the sharp_edge.
    * approach.
    *
    * The detail of this approach are presented in : L. Barbeau, S. Étienne, C.

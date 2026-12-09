@@ -463,7 +463,7 @@ namespace Parameters
   };
 
   /**
-   * @brief CLS - Defines the parameters for free surface simulations
+   * @brief Defines the parameters for free surface simulations
    * using the CLS method.
    *
    * Has to be declared before member creation in Multiphysics structure.

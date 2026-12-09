@@ -173,8 +173,7 @@ namespace InterfaceTools
   }
 
   /**
-   * @brief
-   * Compute the volume enclosed by the 0 level of a level-set field
+  * @brief Compute the volume enclosed by the 0 level of a level-set field
    * inside a cell.
    *
    * The inside volume is computed, defined by negative values of the level-set
@@ -823,8 +822,7 @@ namespace InterfaceTools
     };
 
     /**
-     * @brief
-     * Transform a point dim-1 in a reference face to a point dim in the
+    * @brief Transform a point dim-1 in a reference face to a point dim in the
      * reference cell.
      *
      * This is required because the distance minimization problem is resolved in
@@ -943,8 +941,7 @@ namespace InterfaceTools
     };
 
     /**
-     * @brief
-     * Transform the Newton correction in a reference face to a tensor (dim) in
+    * @brief Transform the Newton correction in a reference face to a tensor (dim) in
      * the reference cell.
      *
      * This is required because the distance minimization problem is resolved in

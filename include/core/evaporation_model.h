@@ -12,7 +12,7 @@
 using namespace dealii;
 
 /**
- * @brief EvaporationModel. Abstract class that allows to calculate the
+ * @brief Abstract class that allows to calculate the
  * evaporation mass, heat and momentum fluxes.
  *
  * This model computes all the terms required for the assembly of the governing

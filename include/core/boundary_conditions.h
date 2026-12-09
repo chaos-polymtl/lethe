@@ -16,7 +16,7 @@ using namespace dealii;
 namespace BoundaryConditions
 {
   /**
-   * @brief This class is the base class for all boundary conditions.
+   * @brief Base class for all boundary conditions.
    *
    * It stores the general information that all boundary condition share. In
    * Lethe, boundary conditions are identified with an id, a type and, in the

@@ -40,8 +40,7 @@ namespace Parameters
     }
 
     /**
-     * @brief
-     * Defines all the sub-scales that are relevant to simulations.
+     * @brief Define all the sub-scales that are relevant to simulations.
      *
      * This is used to define scaling laws for kinematic viscosity or other
      * quantities which appear multiple times in the simulation. This prevents
