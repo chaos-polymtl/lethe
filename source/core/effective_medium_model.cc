@@ -91,9 +91,8 @@ EffectiveMediumModel::model_cast(
 double
 EffectiveMediumModel::value(const std::map<field, double> &field_values)
 {
-  const std::complex<double> phase_1_property = fluid_phase_value(field_values);
-  const std::complex<double> phase_2_property =
-    dispersed_phase_value(field_values);
+  const std::complex<double> phase_1_property = phase_1_value(field_values);
+  const std::complex<double> phase_2_property = phase_2_value(field_values);
 
   return get_complex_component(
     this->apply_mixing_law(field_values, phase_1_property, phase_2_property));
@@ -112,8 +111,8 @@ EffectiveMediumModel::vector_value(
   std::vector<std::complex<double>> phase_2_property(n_points);
   std::vector<std::complex<double>> mixture_property(n_points);
 
-  fluid_phase_vector_value(field_vectors, phase_1_property);
-  dispersed_phase_vector_value(field_vectors, phase_2_property);
+  phase_1_vector_value(field_vectors, phase_1_property);
+  phase_2_vector_value(field_vectors, phase_2_property);
 
   this->vector_apply_mixing_law(field_vectors,
                                 phase_1_property,
@@ -242,33 +241,33 @@ EffectiveMediumModel::get_complex_component(
 }
 
 std::complex<double>
-EffectiveMediumModel::fluid_phase_value(
+EffectiveMediumModel::phase_1_value(
   const std::map<field, double> &field_values) const
 {
   return phase_value(phase_1_models, field_values);
 }
 
 void
-EffectiveMediumModel::fluid_phase_vector_value(
+EffectiveMediumModel::phase_1_vector_value(
   const std::map<field, std::vector<double>> &field_vectors,
-  std::vector<std::complex<double>>          &fluid_phase_property) const
+  std::vector<std::complex<double>>          &phase_1_property) const
 {
-  phase_vector_value(phase_1_models, field_vectors, fluid_phase_property);
+  phase_vector_value(phase_1_models, field_vectors, phase_1_property);
 }
 
 std::complex<double>
-EffectiveMediumModel::dispersed_phase_value(
+EffectiveMediumModel::phase_2_value(
   const std::map<field, double> &field_values) const
 {
   return phase_value(phase_2_models, field_values);
 }
 
 void
-EffectiveMediumModel::dispersed_phase_vector_value(
+EffectiveMediumModel::phase_2_vector_value(
   const std::map<field, std::vector<double>> &field_vectors,
-  std::vector<std::complex<double>>          &dispersed_phase_property) const
+  std::vector<std::complex<double>>          &phase_2_property) const
 {
-  phase_vector_value(phase_2_models, field_vectors, dispersed_phase_property);
+  phase_vector_value(phase_2_models, field_vectors, phase_2_property);
 }
 
 Parameters::MaterialInteractions::EffectiveMediumModelType
