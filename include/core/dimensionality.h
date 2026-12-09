@@ -4,6 +4,7 @@
 #ifndef lethe_dimensionality_h
 #define lethe_dimensionality_h
 
+#include <deal.II/base/numbers.h>
 #include <deal.II/base/parameter_handler.h>
 
 using namespace dealii;
@@ -63,6 +64,53 @@ namespace Parameters
      */
     void
     parse_parameters(ParameterHandler &prm);
+
+    /**
+     * @brief
+     * Vacuum permittivity in the units of the simulation. The time-harmonic
+     * Maxwell solver is dimensionless; this dimensional value is used when
+     * its solution is coupled with another physics.
+     *
+     * @return Vacuum permittivity.
+     */
+    double
+    vacuum_permittivity() const
+    {
+      return 8.854187817e-12 * vacuum_permittivity_scaling;
+    }
+
+    /**
+     * @brief
+     * Vacuum permeability in the units of the simulation. The time-harmonic
+     * Maxwell solver is dimensionless; this dimensional value is used when
+     * its solution is coupled with another physics.
+     *
+     * @return Vacuum permeability.
+     */
+    double
+    vacuum_permeability() const
+    {
+      return 4. * numbers::PI * 1e-7 * vacuum_permeability_scaling;
+    }
+
+    /**
+     * @brief
+     * Angular frequency, in the units of the simulation, of the
+     * electromagnetic fields whose frequency is given in the parameter file.
+     * The time-harmonic Maxwell solver is dimensionless; this dimensional
+     * value is used when its solution is coupled with another physics.
+     *
+     * @param[in] frequency Frequency of the electromagnetic fields given in
+     * the parameter file.
+     *
+     * @return Angular frequency of the electromagnetic fields.
+     */
+    double
+    electromagnetic_angular_frequency(const double frequency) const
+    {
+      return 2. * numbers::PI *
+             (frequency / electromagnetic_frequency_scaling * time);
+    }
 
     /*
      * Fundamental dimensions. These are the dimensions that are read from the

@@ -648,14 +648,10 @@ public:
     const Parameters::TimeHarmonicMaxwell<dim> &time_harmonic_maxwell,
     const Parameters::Dimensionality           &dimensionality)
     : simulation_control(simulation_control)
-    , angular_frequency(2. * numbers::PI *
-                        (time_harmonic_maxwell.electromagnetic_frequency /
-                         dimensionality.electromagnetic_frequency_scaling *
-                         dimensionality.time))
-    , vacuum_permittivity(8.854187817e-12 *
-                          dimensionality.vacuum_permittivity_scaling)
-    , vacuum_permeability(4. * numbers::PI * 1e-7 *
-                          dimensionality.vacuum_permeability_scaling)
+    , angular_frequency(dimensionality.electromagnetic_angular_frequency(
+        time_harmonic_maxwell.electromagnetic_frequency))
+    , vacuum_permittivity(dimensionality.vacuum_permittivity())
+    , vacuum_permeability(dimensionality.vacuum_permeability())
   {}
 
   /**
