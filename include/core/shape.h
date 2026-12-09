@@ -54,7 +54,7 @@ class Shape : public AutoDerivativeFunction<dim>
 {
 public:
   /**
-   * @brief enum class that associate an integer index tp each type of shape.
+   * @brief enum class that associates an integer index to each type of shape.
    *
    * The enumerator names are the values of the "type" parameter of the
    * particles.
@@ -1136,7 +1136,7 @@ public:
                     this->effective_radius * 1e2);
   }
   /**
-   * @brief Return the curvature of the level at a given point using the cell guess
+   * @brief Return the curvature of the level set at a given point using the cell guess
    * functions.
    * @param cell The cell that is likely to contain the evaluation point
    * @param p The point where the curvature is evaluated.
@@ -1312,7 +1312,7 @@ public:
   reverse_align_and_center(const Point<dim> &evaluation_point) const;
 
   /**
-   * @brief Rreturns a point in a string of text.
+   * @brief Returns a point in a string of text.
    *
    * This is used in the cache of the shape.
    *
@@ -1349,7 +1349,7 @@ public:
   }
 
   /**
-   * @brief Function that return the XYZ rotation angles from a rotation matrix.
+   * @brief Function that returns the XYZ rotation angles from a rotation matrix.
    *
    * @param rotation_matrix_representation The rotation matrix.
    */
@@ -1463,7 +1463,7 @@ public:
   set_position(const Point<dim> &position) override;
 
   /**
-   * @brief Return the manifold of the sphere as a spherical manifold center at the position of the shape.
+   * @brief Return the manifold of the sphere as a spherical manifold centered at the position of the shape.
    */
   virtual std::shared_ptr<Manifold<dim - 1, dim>>
   get_shape_manifold() override;
@@ -1529,7 +1529,7 @@ public:
   local_curvature_radius(Point<dim> p) override;
 
   /**
-   * @brief Return the curvature of the level set at a given point using the.
+   * @brief Return the curvature of the level set at a given point using the cell guess.
    * @param cell The cell that is likely to contain the evaluation point
    * @param p The point where the curvature is evaluated.
    */
@@ -1549,7 +1549,7 @@ class Plane : public Shape<dim>
 {
 public:
   /**
-   * @brief Constructor for a infinite plane. The plane is normal to the Z axis in 3D and Y axis in 2D in the reference frame of the particle.
+   * @brief Constructor for an infinite plane. The plane is normal to the Z axis in 3D and Y axis in 2D in the reference frame of the particle.
    * @param position The point on the plane.
    * @param orientation The orientation.
    */
