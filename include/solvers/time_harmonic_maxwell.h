@@ -1028,6 +1028,17 @@ private:
    */
   std::shared_ptr<SolutionTransfer<dim, GlobalVectorType>>
     temperature_last_solved_solution_transfer;
+
+
+  /**
+   * Physics that provides the temperature used by the electromagnetic
+   * properties: the heat transfer solution when the heat equation is solved,
+   * otherwise the projected particle temperature of CFD-DEM. It is initialized
+   * to an invalid value and keeps it if the temperature physics is not used in
+   * the simulation.
+   */
+  PhysicsID temperature_physics_id =
+    static_cast<PhysicsID>(numbers::invalid_unsigned_int);
 };
 
 
