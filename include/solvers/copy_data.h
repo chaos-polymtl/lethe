@@ -13,7 +13,7 @@
 using namespace dealii;
 
 /**
- * @brief Class responsible for storing the information calculated using the assembly of regular (meaning
+ * @brief Store the information calculated using the assembly of regular (meaning
  * non-stabilized) equations.
  *
  * It is also used to initialize, zero (reset) and store the cell_matrix, the
@@ -54,7 +54,7 @@ public:
 
 
 /**
- * @brief Class responsible for storing the information calculated using the assembly of stabilized
+ * @brief Store the information calculated using the assembly of stabilized
  * scalar equations.
  *
  * Like the CopyData class, this class is used to initialize, zero (reset) and
@@ -68,7 +68,7 @@ class StabilizedMethodsCopyData
 {
 public:
   /**
-   * @brief Constructor: allocates the memory for the cell_matrix, cell_rhs
+   * @brief Allocates the memory for the cell_matrix, cell_rhs
    * and dof-indices using the number of dofs and the strong_residual using the
    * number of quadrature points, and the strong_jacobian using both.
    *
@@ -117,7 +117,7 @@ public:
 
 
 /**
- * @brief Responsible for storing the information calculated using the discontinuous
+ * @brief Store the information calculated using the discontinuous
  * galerkin (DG) assembly of stabilized scalar equations.
  *
  * Like the StabilizedCopyData class, this class is used to initialize, zero
@@ -203,7 +203,7 @@ public:
 };
 
 /**
- * @brief Class responsible for storing the information calculated using the assembly of stabilized
+ * @brief Store the information calculated using the assembly of stabilized
  * Tensor<1,dim> equations.
  *
  * Like the CopyData class, this class is used to initialize, zero (reset) and
@@ -220,7 +220,7 @@ class StabilizedMethodsTensorCopyData
 {
 public:
   /**
-   * @brief Constructor: allocates the memory for the cell_matrix and cell_rhs
+   * @brief Allocates the memory for the cell_matrix and cell_rhs
    * using the number of dofs and the strong_residual using the number of
    * quadrature points, and the strong_jacobian using both.
    *
@@ -271,7 +271,7 @@ public:
 
 
 /**
- * @brief Class responsible for storing the local system of an ultraweak Discontinuous
+ * @brief Store the local system of an ultraweak Discontinuous
  * Petrov-Galerkin (DPG) discretization.
  *
  * The assemblers fill the uncondensed local system: the Gram matrix of the test
@@ -288,7 +288,7 @@ class DPGCopyData
 {
 public:
   /**
-   * @brief Constructor: allocates the memory of all the local matrices and
+   * @brief Allocates the memory of all the local matrices and
    * vectors from the number of degrees of freedom per cell of each finite
    * element space.
    *

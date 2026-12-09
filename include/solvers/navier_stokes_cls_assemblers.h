@@ -368,7 +368,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Adds the surface tension force to the strong
+   * @brief Adds the surface tension force to the strong
    * residual used by the stabilization terms of the Jacobian.
    *
    * The force does not depend on the velocity or the pressure, so nothing is
@@ -422,7 +422,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Adds the surface tension and Marangoni forces to the
+   * @brief Adds the surface tension and Marangoni forces to the
    * strong residual used by the stabilization terms of the Jacobian.
    *
    * The forces do not depend on the velocity or the pressure, so nothing is
@@ -477,7 +477,7 @@ public:
   }
 
   /**
-   * @brief assemble_matrix Adds the recoil pressure force to the strong
+   * @brief Adds the recoil pressure force to the strong
    * residual used by the stabilization terms of the Jacobian.
    *
    * The force does not depend on the velocity or the pressure, so nothing is
@@ -635,7 +635,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Adds the buoyancy force to the strong residual used
+   * @brief Adds the buoyancy force to the strong residual used
    * by the stabilization terms of the Jacobian.
    *
    * The force does not depend on the velocity or the pressure, so nothing is

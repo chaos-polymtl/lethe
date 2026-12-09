@@ -911,7 +911,7 @@ NavierStokesOperator<dim, number>::compute_inverse_diagonal(
 }
 
 /**
- * @brief This function performs a cell integral, i.e., the jacobian of the discretization
+ * @brief Performs a cell integral, i.e., the jacobian of the discretization
  * of the Navier-Stokes equations with SUPG PSPG stabilization in a cell batch.
  *
  * The equations are given as follows:
@@ -1808,7 +1808,7 @@ MatrixFreeNavierStokes<dim>::evaluate_residual(
 }
 
 /**
- * @brief This function computes the residual of the weak form of the Navier-Stokes
+ * @brief Computes the residual of the weak form of the Navier-Stokes
  * equations with SUPG PSPG discretization performing a cell integral in a cell
  * batch.
  *

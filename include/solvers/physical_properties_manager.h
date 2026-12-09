@@ -54,7 +54,7 @@ enum material_interactions_type
 };
 
 
-/** @brief Class that manages the physical properties
+/** @brief Manages the physical properties
  * model which are required to calculate the various physical properties
  *
  * This centralizes the place where the models are created. The class can be

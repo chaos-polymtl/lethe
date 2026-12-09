@@ -132,7 +132,7 @@ gaussian_filter_kernel(const double r_particle,
 }
 
 /**
- * @brief ParticleFieldQCM calculator: this class stores the required
+ * @brief Store the required
  * information for the calculation of a field or a particle-fluid interaction
  * onto a mesh.
  *
@@ -258,7 +258,7 @@ public:
 };
 
 /**
- * @brief Particle information projection: this class manages the calculation
+ * @brief Manage the calculation
  * of the projection of the particle fields onto a triangulation.
  *
  * Its main use is the calculation of the void fraction which is used as an

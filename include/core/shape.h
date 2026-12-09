@@ -1717,7 +1717,7 @@ public:
     const unsigned int component = 0) override;
 
   /**
-  * @brief Sets the closest_point parameter to be the point on the surface of the
+   * @brief Sets the closest_point parameter to be the point on the surface of the
    * shape which has the minimal distance from the given point p.
    *
    * Since this function is at the core of the calculations for superquadrics,

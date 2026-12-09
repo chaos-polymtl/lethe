@@ -198,7 +198,7 @@ private:
   }
 
   /**
-  * @brief Map the vertex index to the cell that includes that vertex.
+   * @brief Map the vertex index to the cell that includes that vertex.
    *
    * This map is used to find all the cell close to a specific vertex.
    */
@@ -206,7 +206,7 @@ private:
   vertices_cell_mapping();
 
   /**
-  * @brief Define the particle structure and value based on the parameter file.
+   * @brief Define the particle structure and value based on the parameter file.
    *
    * This structure gives access to the position, velocity, force and other
    * proprieties of each IB particle. All the variables defined for each of the
@@ -225,7 +225,7 @@ private:
 
 
   /**
-  * @brief Modify the system matrix to impose IB condition using the sharp_edge.
+   * @brief Modify the system matrix to impose IB condition using the sharp_edge.
    * approach.
    *
    * The detail of this approach are presented in : L. Barbeau, S. Étienne, C.
@@ -274,8 +274,7 @@ private:
                                    const double     dt) const;
 
   /**
-   * @brief
-   * Store the solution of the particles dynamics parameters for integration.
+   * @brief Store the solution of the particles dynamics parameters for integration.
    *
    * Defines the table to store the history of each of the particles.
    */
@@ -341,8 +340,7 @@ private:
                            std::vector<double>   &properties) const;
 
   /**
-   * @brief
-   * Evaluate the L2 error on the computational domain if an analytical solution
+   * @brief Evaluate the L2 error on the computational domain if an analytical solution
    * is given.
    *
    * This function is slightly different from its standard GLS counterpart as
@@ -375,8 +373,7 @@ private:
   gather_output_hook() override;
 
   /**
-   * @brief
-   * Adapt the mesh around each immersed-boundary particle.
+   * @brief Adapt the mesh around each immersed-boundary particle.
    *
    * The refinement zone is defined by a ring in 2D and a shell in 3D. The
    * outside and inside radius of this ring\shell are defined relative to the
@@ -392,8 +389,7 @@ private:
 
 
   /**
-   * @brief
-   *This function checks if all particles are spheres.
+   * @brief Check whether all particles are spheres.
    *
    * If one of them is not, the code will use the regular generate_cut_cells
    * function. If all particles are spheres, it uses the
@@ -410,11 +406,9 @@ private:
   generate_cut_cells_map();
 
   /**
-   * @brief
-   * This function is only applied if all particles are spheres.
+   * @brief Create two maps, cut_cells_map and cells_inside map, to access the cells cut by particles and the cells inside the particles, respectively.
    *
-   * It creates two maps (cut_cells_map and cells_inside_map) to access the
-   * cells cut by particles and inside the particles, respectively. The map keys
+   * This function is only applicable if all particles are spheres. The map keys
    * are the particle's IDs. The algorithm was optimized to reduce the cost of
    * this step.
    */
@@ -422,9 +416,7 @@ private:
   optimized_generate_cut_cells_map();
 
   /**
-   * @brief
-   *This function abstracts the generation of cell candidates that possibly are
-   *cut
+   * @brief Abstract the generation of cell candidates that possibly are cut.
    */
   std::pair<bool, bool>
   generate_cut_cell_candidates(
@@ -432,9 +424,8 @@ private:
     const unsigned int                             p_id);
 
   /**
-   * @brief
-   * Return a bool to define if a cell is cut by an IB particle and the local
-   * DOFs of the cell for later us.
+   * @brief Return a bool to define if a cell is cut by an IB particle and the local
+   * DOFs of the cell for later use.
    *
    * If the cell is cut, the function will return the id of the particle that
    * cut it, else it returns 0.
@@ -452,8 +443,7 @@ private:
            std::map<types::global_dof_index, Point<dim>> &support_points);
 
   /**
-   * @brief
-   * Return a bool to define if a cell is cut by an IB.
+   * @brief Return a bool to define if a cell is cut by an IB.
    *
    * This function is built to handle special cases where the level set is
    * always positive.
@@ -472,8 +462,7 @@ private:
     unsigned int                                          p);
 
   /**
-   * @brief
-   * Return a bool to define if a cell is contains inside an IB particle and the
+   * @brief Return a bool to define if a cell is contains inside an IB particle and the
    * local DOFs of the cell for later us.
    *
    * If the cell is cut, the function will return the id of the particle, else

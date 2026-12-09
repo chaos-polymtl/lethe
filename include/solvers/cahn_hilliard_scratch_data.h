@@ -15,7 +15,7 @@
 
 using namespace dealii;
 /**
- * @brief Class that stores the information required by the assembly procedure
+ * @brief Store the information required by the assembly procedure
  * for the Cahn-Hilliard equations.
  *
  * Consequently, this class calculates the phase field parameter Phi (values,
@@ -43,10 +43,10 @@ class CahnHilliardScratchData : public PhysicsScratchDataBase
 {
 public:
   /**
-   * @brief Constructor: the constructor creates the fe_values that will be used
+   * @brief Constructor that creates the fe_values that will be used
    * to fill the member variables of the scratch.
    *
-   * It also allocated the necessary memory for all member variables. However,
+   * It also allocates the necessary memory for all member variables. However,
    * it does not do any evaluation, since this needs to be done at the cell
    * level.
    *
@@ -65,9 +65,9 @@ public:
                           const Quadrature<dim - 1>       &face_quadrature);
 
   /**
-   * @brief Copy Constructor: same as the main constructor.
+   * @brief Copy constructor (same as main constructor).
    *
-   * This constructor only uses the other scratch to build the FeValues, it does
+   * Only uses the other scratch to build the FeValues; it does
    * not copy the content of the other scratch into itself since, by definition
    * of the WorkStream mechanism it is assumed that the content of the scratch
    * will be reset on a cell basis.

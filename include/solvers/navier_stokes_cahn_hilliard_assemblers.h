@@ -14,7 +14,7 @@
 
 
 /**
- * @brief Class that assembles the core of the Navier-Stokes equation with
+ * @brief Assemble the core of the Navier-Stokes equation with
  * free surface using Cahn-Hilliard modeling and an SUPG and PSPG
  * stabilization.
  *

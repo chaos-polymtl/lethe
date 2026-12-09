@@ -381,9 +381,8 @@ public:
    * @brief Getter method to access the private attribute
    * present_solution_skeleton for the currently solved physics.
    *
-   * NB :
-   * present_solution_skeleton is only defined for the currently solved physics
-   * and is not passed to the multiphysics interface at the end of the
+   * NB : present_solution_skeleton is only defined for the currently solved
+   * physics and is not passed to the multiphysics interface at the end of the
    * setup_dofs method.
    *
    * @return A vector containing all the values of the solution.

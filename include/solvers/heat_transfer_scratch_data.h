@@ -20,7 +20,7 @@
 using namespace dealii;
 
 /**
- * @brief Class that stores the information required by the assembly procedure
+ * @brief Store the information required by the assembly procedure
  * for a heat transfer advection-diffusion equation.
  *
  * Consequently, this class calculates the heat transfer (values, gradients,
@@ -47,7 +47,7 @@ class HeatTransferScratchData : public PhysicsScratchDataBase
 {
 public:
   /**
-   * @brief Constructor: the constructor creates the fe_values that will be used
+   * @brief Create the fe_values that will be used
    * to fill the member variables of the scratch.
    *
    * It also allocated the necessary memory for all member variables. However,
@@ -76,7 +76,7 @@ public:
                           const double                     delta_T_ref);
 
   /**
-   * @brief Copy Constructor: same as the main constructor.
+   * @brief Copy constructor (same as main constructor).
    *
    * This constructor only uses the other scratch to build the FeValues, it does
    * not copy the content of the other scratch into itself since, by definition

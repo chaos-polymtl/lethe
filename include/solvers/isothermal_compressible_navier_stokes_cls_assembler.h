@@ -14,7 +14,7 @@
 
 
 /**
- * @brief Class that assembles the core of the Navier-Stokes equation with
+ * @brief Assemble the core of the Navier-Stokes equation with
  * free surface using CLS modeling and a full GLS stabilization.
  *
  * It assembles the following weak form:

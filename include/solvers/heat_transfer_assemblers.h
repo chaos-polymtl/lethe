@@ -31,7 +31,7 @@ using HeatTransferAssemblerBase =
 
 
 /**
- * @brief Class that assembles the core of the heat transfer equation.
+ * @brief Assemble the core of the heat transfer equation.
  *
  * This class assembles the weak form of:
  * \f$ - k * \nabla^2 T + \rho * cp * \mathbf{u} * \nabla T - f - \tau :
@@ -210,7 +210,7 @@ public:
 
 
 /**
- * @brief Class that assembles the viscous dissipation for the heat transfer
+ * @brief Assemble the viscous dissipation for the heat transfer
  * solver, for the specific case of CLS simulations.
  *
  * The only difference compared to the regular one is that the viscous
@@ -258,7 +258,7 @@ protected:
 
 
 /**
- * @brief Class that assembles the Discontinuity-Capturing Directional
+ * @brief Assemble the Discontinuity-Capturing Directional
  * Dissipation stabilization term for the heat transfer
  * solver.
  *
@@ -303,7 +303,7 @@ public:
 
 
 /**
- * @brief Class that assembles the laser heating as a volumetric source for
+ * @brief Assemble the laser heating as a volumetric source for
  * the heat transfer solver.
  *
  * Exponentially decaying model is used to simulate the laser heat source: "Liu,
@@ -357,7 +357,7 @@ protected:
 
 
 /**
- * @brief Class that assembles the laser heating as a surface flux for the
+ * @brief Assemble the laser heating as a surface flux for the
  * heat transfer solver when CLS is enabled.
  *
  * The laser heat flux is applied at the CLS interface (where the phase gradient
@@ -408,7 +408,7 @@ protected:
 
 
 /**
- * @brief Class that assembles the laser heating as a uniform surface flux for
+ * @brief Assemble the laser heating as a uniform surface flux for
  * the heat transfer solver when CLS is enabled.
  *
  * The laser heat flux is applied at the CLS interface (where the phase gradient
@@ -459,7 +459,7 @@ protected:
 
 
 /**
- * @brief Class that assembles the laser heating as a volumetric source for
+ * @brief Assemble the laser heating as a volumetric source for
  * the heat transfer solver when CLS is enabled.
  *
  * Exponentially decaying model is used to simulate the laser heat source: "Liu,
@@ -515,7 +515,7 @@ protected:
 
 
 /**
- * @brief Class that assembles the radiation sink for the heat
+ * @brief Assemble the radiation sink for the heat
  * transfer solver at the free surface (air/metal interface) when CLS and the
  * laser are active.
  *
@@ -624,7 +624,7 @@ private:
 
 
 /**
- * @brief Class that assembles the time average electromagnetic heating for the heat transfer solver when the time-harmonic Maxwell solver is enabled.
+ * @brief Assemble the time average electromagnetic heating for the heat transfer solver when the time-harmonic Maxwell solver is enabled.
  *
  * The electromagnetic heating is applied as a volumetric source term in the
  * heat equation, and is calculated as \f$ Q = 1/2(\sigma |E|^2 + \omega

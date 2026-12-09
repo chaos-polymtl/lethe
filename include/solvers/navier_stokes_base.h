@@ -293,8 +293,7 @@ protected:
   finish_time_step();
 
   /**
-   * @brief finish_time_step
-   * Finishes the time step of the fluid dynamics
+   * @brief Finishes the time step of the fluid dynamics.
    *
    * Post-processing and time stepping
    */

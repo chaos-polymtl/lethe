@@ -62,8 +62,8 @@ public:
    * @brief Generate a hyper rectangle of the size of the domain
    * and then transforms it to the hill geometry.
    *
-   * The function also constructs the geometry manifold with FunctionManifold and finally
-   * sets the manifold.
+   * The function also constructs the geometry manifold with FunctionManifold
+   * and finally sets the manifold.
    *
    * @param triangulation. The triangulation object on which the grid is generated
    */

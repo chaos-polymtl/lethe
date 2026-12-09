@@ -761,7 +761,7 @@ protected:
   std::shared_ptr<PhysicalPropertiesManager> properties_manager;
 
   /**
-   * @brief  Boundary conditions object to impose the correct boundary conditions.
+   * @brief Boundary conditions object to impose the correct boundary conditions.
    *
    * This object is only used to impose boundary conditions that appear in the
    * weak form as face terms (Weak Dirichlet boundary conditions and,

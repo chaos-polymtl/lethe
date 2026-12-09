@@ -2232,7 +2232,7 @@ namespace Parameters
 
 
   /**
-  * @brief Solver-specific testing mode that can be enabled to output more variables to the
+   * @brief Solver-specific testing mode that can be enabled to output more variables to the
    * terminal.
    *
    * This is enabled using the Testing parameters.

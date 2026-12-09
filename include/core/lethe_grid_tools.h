@@ -466,7 +466,7 @@ namespace LetheGridTools
   }
 
   /**
-  * @brief Provide a unique and uniformly distributed hash for a
+   * @brief Provide a unique and uniformly distributed hash for a
    * a cell.
    *
    * Used to store cells in hash sets.
@@ -542,7 +542,7 @@ namespace LetheGridTools
                  const unsigned int     rotation_axis_direction = 2);
 
   /**
-  * @brief Check whether two cells are the same cell.
+   * @brief Check whether two cells are the same cell.
    *
    * Used to store cells in hash sets.
    */

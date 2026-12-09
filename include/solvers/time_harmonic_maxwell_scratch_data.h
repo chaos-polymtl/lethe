@@ -134,7 +134,7 @@ public:
   static constexpr unsigned int n_electromagnetic_fields = 4;
 
   /**
-   * @brief Constructor: creates the FEValues and FEFaceValues objects of the
+   * @brief Creates the FEValues and FEFaceValues objects of the
    * interior trial, skeleton trial and test spaces and allocates the memory of
    * the scratch.
    *
@@ -167,7 +167,7 @@ public:
     const Mapping<dim>              &mapping);
 
   /**
-   * @brief Copy constructor: same as the main constructor.
+   * @brief Copy constructor (same as main constructor).
    *
    * It only uses the other scratch to build the FEValues objects, it does not
    * copy the content of the other scratch since, by definition of the

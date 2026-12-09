@@ -26,7 +26,7 @@
 using namespace dealii;
 
 /**
- * @brief Class that stores the information required by the assembly procedure
+ * @brief Store the information required by the assembly procedure
  * for a Navier-Stokes equation.
  *
  * Consequently, this class calculates the velocity (values, gradients,
@@ -62,10 +62,10 @@ public:
     typename FEValuesViews::Vector<3>::template solution_curl_type<double>;
 
   /**
-   * @brief Constructor: the constructor creates the fe_values that will be used
+   * @brief Creates the fe_values that will be used
    * to fill the member variables of the scratch.
    *
-   * It also allocated the necessary memory for all member variables. However,
+   * It also allocates the necessary memory for all member variables. However,
    * it does not do any evaluation, since this needs to be done at the cell
    * level.
    *
@@ -93,7 +93,7 @@ public:
     const Quadrature<dim - 1>                &face_quadrature);
 
   /**
-   * @brief Copy Constructor: same as the main constructor.
+   * @brief Copy constructor (same as main constructor).
    *
    * This constructor only uses the other scratch to build the FeValues, it does
    * not copy the content of the other scratch into itself since, by definition

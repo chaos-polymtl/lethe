@@ -267,7 +267,7 @@ calculate_L2_error(const DoFHandler<dim> &dof_handler,
                    const Mapping<dim>    &mapping);
 
 /**
- * @brief calculate_flow_rate. This function calculates the volumetric flow
+ * @brief Calculates the volumetric flow
  * rate at the selected boundary.
  *
  * It actually calculates the flow rate through the summation of the value at

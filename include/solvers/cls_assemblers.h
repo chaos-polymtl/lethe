@@ -52,7 +52,7 @@ using CLSSubequationAssemblerBase =
   PhysicsAssemblerBase<ScratchDataType, StabilizedMethodsCopyData>;
 
 /**
- * @brief Class that assembles the core of the CLS solver
+ * @brief Assembles the core of the CLS solver
  * according to the following weak form:
  * \f$\mathbf{u} \cdot T \cdot \nabla T =0 \f$ with an SUPG
  * stabilization
@@ -103,7 +103,7 @@ public:
 
 
 /**
- * @brief Class that assembles the transient time arising from BDF time
+ * @brief Assembles the transient time arising from BDF time
  * integration for the CLS equation.
  *
  * For example, if a BDF1 scheme is chosen, the following is assembled
@@ -209,7 +209,7 @@ public:
 
 
 /**
- * @brief Class that assembles the core (cells) of the CLS equation for DG elements.
+ * @brief Assembles the core (cells) of the CLS equation for DG elements.
  *
  * This class assembles the weak form of:
  * \f$\mathbf{u} \cdot \nabla \phi = 0 \f$

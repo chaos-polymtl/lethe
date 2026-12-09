@@ -40,7 +40,7 @@ using TracerFaceAssemblerBase =
   PhysicsFaceAssemblerBase<TracerScratchData<dim>, StabilizedDGMethodsCopyData>;
 
 /**
- * @brief Class that assembles the core of the Tracer equation.
+ * @brief Assemble the core of the tracer equation.
  *
  * This class assembles the weak form of:
  * \f$\mathbf{u} \cdot \nabla T - D \nabla^2T = S \f$ with an SUPG
@@ -82,7 +82,7 @@ public:
 
 
 /**
- * @brief Class that assembles the core (cells) of the Tracer equation for DG
+ * @brief Assemble the core (cells) of the Tracer equation for DG
  * elements.
  *
  * This class assembles the weak form of:
@@ -123,7 +123,7 @@ public:
 
 
 /**
- * @brief Class that assembles the transient time arising from BDF time
+ * @brief Assemble the transient time arising from BDF time
  * integration for the Tracer equations.
  *
  * For example, if a BDF1 scheme is chosen, the following is assembled
@@ -258,7 +258,7 @@ public:
 };
 
 /**
- * @brief Class that assembles the reaction source term of the Tracer equation.
+ * @brief Assemble the reaction source term of the Tracer equation.
  *
  * It assembles the term:
  * \f$ S = - R \= - k C \f$

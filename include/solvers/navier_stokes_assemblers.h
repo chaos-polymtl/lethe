@@ -45,7 +45,7 @@ using NavierStokesAssemblerBase =
 
 
 /**
- * @brief Class that assembles the core of the Navier-Stokes equation
+ * @brief Assemble the core of the Navier-Stokes equation
  * according to the following weak form:
  * \f$\mathbf{u} \cdot \nabla \mathbf{u} - \nabla p - \nu \nabla^2 \mathbf{u}
  * =0 \f$ with an SUPG and PSPG stabilization
@@ -86,7 +86,7 @@ public:
 
 
 /**
- * @brief Class that assembles the core of the Navier-Stokes equation with a
+ * @brief Assemble the core of the Navier-Stokes equation with a
  * full GLS stabilization including the laplacian of the test function.
  *
  * It assembles the following weak form:
@@ -273,7 +273,7 @@ public:
 
 
 /**
- * @brief Class that assembles the transient time arising from BDF time
+ * @brief Assemble the transient time arising from BDF time
  * integration for the Navier Stokes equations.
  *
  * For example, if a BDF1 scheme is chosen, the following is assembled
@@ -315,7 +315,7 @@ public:
 };
 
 /**
- * @brief Class that assembles the transient term arising from SDIRK time
+ * @brief Assemble the transient term arising from SDIRK time
  * integration for the Navier Stokes equations.
  *
  * For a given stage \f[ i \f], the following expression is assembled and
@@ -367,7 +367,7 @@ public:
 
 
 /**
- * @brief Class that assembles the core of the Navier-Stokes equation
+ * @brief Assemble the core of the Navier-Stokes equation
  * according to the following weak form:
  * \f$\mathbf{u} \cdot \nabla \mathbf{u} - \nabla p - \nu \nabla^2 \mathbf{u}
  * =0 \f$ with a grad-div stabilization
@@ -446,7 +446,7 @@ public:
 
 
 /**
- * @brief Class that assembles a Poisson problem for all velocity components and pressure variables
+ * @brief Assemble a Poisson problem for all velocity components and pressure variables
  * according to the following weak form: d^2 U/dx^2=0 and  d^2 P/dx^2=0
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -529,7 +529,7 @@ public:
 };
 
 /**
- * @brief Class that assembles a Neumann traction boundary condition
+ * @brief Assemble a Neumann traction boundary condition
  * according to the following weak form: \f$(p-\mu\nabla \mathbf{u})\cdot
  * \mathbf{n}\f$ at the boundary.
  *
@@ -578,7 +578,7 @@ public:
 
 
 /**
- * @brief Class that assembles the weak formulation of a Dirichlet boundary condition using the Nitsche method
+ * @brief Assemble the weak formulation of a Dirichlet boundary condition using the Nitsche method
  * according to the following weak form: (u_ib-u)-(u,grad v)
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -622,7 +622,7 @@ public:
 
 
 /**
- * @brief Class that assembles the special case of partial slip condition using the weak formulation of a Dirichlet boundary condition using the Nitsche method
+ * @brief Assemble the special case of partial slip condition using the weak formulation of a Dirichlet boundary condition using the Nitsche method
  * according to the following weak form: beta n(nu-nv) +
  * mu/boundary_layer_thickness t(tu-tv)
  *
@@ -714,7 +714,7 @@ public:
 
 
 /**
- * @brief Class that assembles a thermal buoyancy forcing term using the Boussinesq
+ * @brief Assemble a thermal buoyancy forcing term using the Boussinesq
  * approximation.
  *
  * For more information, read Chapter 10 of Transport phenomena by Bird et al.,
@@ -736,7 +736,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Adds the buoyancy force to the strong residual used
+   * @brief Adds the buoyancy force to the strong residual used
    * by the stabilization terms of the Jacobian.
    *
    * The force does not depend on the velocity or the pressure, so nothing is
@@ -765,7 +765,7 @@ private:
 
 
 /**
- * @brief Class that assembles a phase change Darcy forcing term.
+ * @brief Assemble a phase change Darcy forcing term.
  *
  * This term adds \f$-\beta_D  \mathbf{u} \f$ to the right hand-side of the
  * Navier-Stokes equations to prohibit the motion of a material. In the phase
