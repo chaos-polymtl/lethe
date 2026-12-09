@@ -2079,14 +2079,14 @@ ParticleProjector<dim, PropertiesIndex>::
                     }
                 }
 
-              // Q_i, written for every locally owned particle, so that no
-              // value of the previous time step remains
+              // Q_i, added to the heat sources of the particle, which are
+              // reset at the beginning of each CFD time step
               const double particle_heat_source =
                 particle_permittivity_imag *
                   electric_power_per_permittivity_imag +
                 particle_permeability_imag *
                   magnetic_power_per_permeability_imag;
-              particle_properties[PropertiesIndex::heat_source_term] =
+              particle_properties[PropertiesIndex::heat_source_term] +=
                 particle_heat_source;
               power_given_to_particles += particle_heat_source;
             }

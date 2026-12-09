@@ -1784,12 +1784,17 @@ CFDDEMSolver<dim, PropertiesIndex>::solve()
       }
       this->iterate();
 
-      // Give the power dissipated by the electromagnetic fields to the
-      // particles as a heat source (thermal CFD-DEM simulations only). It is
-      // calculated at every time step, even when the electromagnetic fields
-      // were not solved again, since the particles have moved and heated.
+      // Heat sources of the particles (thermal CFD-DEM simulations only). They
+      // are calculated once per CFD time step and added to the heat source
+      // term of the particles, which is reset first. The power dissipated by
+      // the electromagnetic fields is given to the particles at every time
+      // step, even when the electromagnetic fields were not solved again, since
+      // the particles have moved and heated.
       if constexpr (DEM::has_thermal_properties<PropertiesIndex>)
         {
+          for (auto &particle : this->particle_handler)
+            particle.get_properties()[PropertiesIndex::heat_source_term] = 0.;
+
           if (this->simulation_parameters.multiphysics.electromagnetics)
             {
               TimerOutput::Scope t(

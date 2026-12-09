@@ -453,8 +453,8 @@ public:
   calculate_particle_temperature_projection();
 
   /**
-   * @brief Calculate the electromagnetic heat source of each particle and store
-   * it in its heat source term property. It is the reverse operation of the QCM
+   * @brief Calculate the electromagnetic heat source of each particle and add
+   * it to its heat source term property. It is the reverse operation of the QCM
    * projection: the power dissipated by the electromagnetic fields at each QCM
    * quadrature point is shared between the particles whose filter covers that
    * point, in proportion to the power their material would dissipate in the
