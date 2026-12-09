@@ -12,6 +12,8 @@
 
 #include <deal.II/grid/grid_tools.h>
 
+#include <algorithm>
+#include <array>
 #include <cmath>
 #include <tuple>
 #include <utility>
@@ -2003,3 +2005,44 @@ template void
 LetheGridTools::flag_cells_in_refinement_box(
   const DoFHandler<3>    &dof_handler,
   const Triangulation<3> &box_triangulation);
+
+unsigned int
+LetheGridTools::compute_n_cells(const double length,
+                                const double target_cell_size)
+{
+  return static_cast<unsigned int>(
+    std::max(1L, std::lround(length / target_cell_size)));
+}
+
+void
+LetheGridTools::add_quadrilateral_block(const std::array<Point<2>, 4> &corners,
+                                        const unsigned int        n_cells_0,
+                                        const unsigned int        n_cells_1,
+                                        std::vector<Point<2>>    &vertices,
+                                        std::vector<CellData<2>> &cells)
+{
+  const unsigned int first_vertex = vertices.size();
+  for (unsigned int i_1 = 0; i_1 <= n_cells_1; ++i_1)
+    for (unsigned int i_0 = 0; i_0 <= n_cells_0; ++i_0)
+      {
+        const double u = static_cast<double>(i_0) / n_cells_0;
+        const double v = static_cast<double>(i_1) / n_cells_1;
+        vertices.emplace_back((1. - u) * (1. - v) * corners[0] +
+                              u * (1. - v) * corners[1] +
+                              (1. - u) * v * corners[2] + u * v * corners[3]);
+      }
+
+  const unsigned int n_vertices_0 = n_cells_0 + 1;
+  for (unsigned int i_1 = 0; i_1 < n_cells_1; ++i_1)
+    for (unsigned int i_0 = 0; i_0 < n_cells_0; ++i_0)
+      {
+        const unsigned int lower_left = first_vertex + i_1 * n_vertices_0 + i_0;
+        CellData<2>        cell;
+        cell.vertices    = {lower_left,
+                            lower_left + 1,
+                            lower_left + n_vertices_0,
+                            lower_left + n_vertices_0 + 1};
+        cell.material_id = 0;
+        cells.emplace_back(cell);
+      }
+}

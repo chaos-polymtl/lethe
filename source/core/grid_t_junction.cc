@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/grid_t_junction.h>
+#include <core/lethe_grid_tools.h>
 #include <core/utilities.h>
 
 #include <deal.II/base/exceptions.h>
@@ -20,22 +21,6 @@
 
 namespace
 {
-  /**
-   * @brief Compute the number of cells that divide a length into cells as
-   * close as possible to the target cell size, with at least one cell.
-   *
-   * @param[in] length Length to divide.
-   * @param[in] target_cell_size Size the cells should have.
-   *
-   * @return Number of cells.
-   */
-  unsigned int
-  compute_n_cells(const double length, const double target_cell_size)
-  {
-    return static_cast<unsigned int>(
-      std::max(1L, std::lround(length / target_cell_size)));
-  }
-
   /**
    * @brief Compute the coordinates of the vertices that divide a face of the
    * mixing zone, centered at the origin, where a branch attaches. The face is
@@ -59,54 +44,6 @@ namespace
         partition.emplace_back(wall);
     partition.emplace_back(0.5 * face_length);
     return partition;
-  }
-
-  /**
-   * @brief Append a structured block of quadrilaterals to the vertices and
-   * cells of a mesh. The vertices of the block are the bilinear interpolation
-   * of its four corners.
-   *
-   * @param[in] corners Corners of the block, in the deal.II order: lower left,
-   * lower right, upper left and upper right.
-   * @param[in] n_cells_0 Number of cells between the first two corners.
-   * @param[in] n_cells_1 Number of cells between the first and third corners.
-   * @param[in,out] vertices Vertices of the mesh, to which those of the block
-   * are appended.
-   * @param[in,out] cells Cells of the mesh, to which those of the block are
-   * appended.
-   */
-  void
-  add_block(const std::array<Point<2>, 4> &corners,
-            const unsigned int             n_cells_0,
-            const unsigned int             n_cells_1,
-            std::vector<Point<2>>         &vertices,
-            std::vector<CellData<2>>      &cells)
-  {
-    const unsigned int first_vertex = vertices.size();
-    for (unsigned int i_1 = 0; i_1 <= n_cells_1; ++i_1)
-      for (unsigned int i_0 = 0; i_0 <= n_cells_0; ++i_0)
-        {
-          const double u = static_cast<double>(i_0) / n_cells_0;
-          const double v = static_cast<double>(i_1) / n_cells_1;
-          vertices.emplace_back((1. - u) * (1. - v) * corners[0] +
-                                u * (1. - v) * corners[1] +
-                                (1. - u) * v * corners[2] + u * v * corners[3]);
-        }
-
-    const unsigned int n_vertices_0 = n_cells_0 + 1;
-    for (unsigned int i_1 = 0; i_1 < n_cells_1; ++i_1)
-      for (unsigned int i_0 = 0; i_0 < n_cells_0; ++i_0)
-        {
-          const unsigned int lower_left =
-            first_vertex + i_1 * n_vertices_0 + i_0;
-          CellData<2> cell;
-          cell.vertices    = {lower_left,
-                              lower_left + 1,
-                              lower_left + n_vertices_0,
-                              lower_left + n_vertices_0 + 1};
-          cell.material_id = 0;
-          cells.emplace_back(cell);
-        }
   }
 } // namespace
 
@@ -209,13 +146,14 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
   std::vector<unsigned int> n_cells_per_column;
   for (unsigned int i_x = 0; i_x + 1 < x_lines.size(); ++i_x)
     n_cells_per_column.emplace_back(
-      compute_n_cells(x_lines[i_x + 1] - x_lines[i_x], smallest_width));
+      LetheGridTools::compute_n_cells(x_lines[i_x + 1] - x_lines[i_x],
+                                      smallest_width));
   std::vector<unsigned int> n_cells_per_row;
   for (unsigned int i_y = 0; i_y + 1 < left_y_lines.size(); ++i_y)
-    n_cells_per_row.emplace_back(
-      compute_n_cells(0.5 * (left_y_lines[i_y + 1] - left_y_lines[i_y] +
-                             right_y_lines[i_y + 1] - right_y_lines[i_y]),
-                      smallest_width));
+    n_cells_per_row.emplace_back(LetheGridTools::compute_n_cells(
+      0.5 * (left_y_lines[i_y + 1] - left_y_lines[i_y] +
+             right_y_lines[i_y + 1] - right_y_lines[i_y]),
+      smallest_width));
 
   std::vector<Point<2>>    vertices;
   std::vector<CellData<2>> cells;
@@ -231,51 +169,55 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
   };
   for (unsigned int i_x = 0; i_x + 1 < x_lines.size(); ++i_x)
     for (unsigned int i_y = 0; i_y + 1 < left_y_lines.size(); ++i_y)
-      add_block({{compute_mixing_zone_point(i_x, i_y),
-                  compute_mixing_zone_point(i_x + 1, i_y),
-                  compute_mixing_zone_point(i_x, i_y + 1),
-                  compute_mixing_zone_point(i_x + 1, i_y + 1)}},
-                n_cells_per_column[i_x],
-                n_cells_per_row[i_y],
-                vertices,
-                cells);
+      LetheGridTools::add_quadrilateral_block(
+        {{compute_mixing_zone_point(i_x, i_y),
+          compute_mixing_zone_point(i_x + 1, i_y),
+          compute_mixing_zone_point(i_x, i_y + 1),
+          compute_mixing_zone_point(i_x + 1, i_y + 1)}},
+        n_cells_per_column[i_x],
+        n_cells_per_row[i_y],
+        vertices,
+        cells);
 
   // Left and right branches, on the rows of their openings
   for (unsigned int i_y = 0; i_y + 1 < left_y_lines.size(); ++i_y)
     {
       if (left_y_lines[i_y] > left_walls[0] - tolerance &&
           left_y_lines[i_y + 1] < left_walls[1] + tolerance)
-        add_block({{Point<2>(x_min, left_y_lines[i_y]),
-                    Point<2>(x_lines.front(), left_y_lines[i_y]),
-                    Point<2>(x_min, left_y_lines[i_y + 1]),
-                    Point<2>(x_lines.front(), left_y_lines[i_y + 1])}},
-                  compute_n_cells(left_length, smallest_width),
-                  n_cells_per_row[i_y],
-                  vertices,
-                  cells);
+        LetheGridTools::add_quadrilateral_block(
+          {{Point<2>(x_min, left_y_lines[i_y]),
+            Point<2>(x_lines.front(), left_y_lines[i_y]),
+            Point<2>(x_min, left_y_lines[i_y + 1]),
+            Point<2>(x_lines.front(), left_y_lines[i_y + 1])}},
+          LetheGridTools::compute_n_cells(left_length, smallest_width),
+          n_cells_per_row[i_y],
+          vertices,
+          cells);
       if (right_y_lines[i_y] > right_walls[0] - tolerance &&
           right_y_lines[i_y + 1] < right_walls[1] + tolerance)
-        add_block({{Point<2>(x_lines.back(), right_y_lines[i_y]),
-                    Point<2>(x_max, right_y_lines[i_y]),
-                    Point<2>(x_lines.back(), right_y_lines[i_y + 1]),
-                    Point<2>(x_max, right_y_lines[i_y + 1])}},
-                  compute_n_cells(right_length, smallest_width),
-                  n_cells_per_row[i_y],
-                  vertices,
-                  cells);
+        LetheGridTools::add_quadrilateral_block(
+          {{Point<2>(x_lines.back(), right_y_lines[i_y]),
+            Point<2>(x_max, right_y_lines[i_y]),
+            Point<2>(x_lines.back(), right_y_lines[i_y + 1]),
+            Point<2>(x_max, right_y_lines[i_y + 1])}},
+          LetheGridTools::compute_n_cells(right_length, smallest_width),
+          n_cells_per_row[i_y],
+          vertices,
+          cells);
     }
 
   // Side branch, on the columns of its opening
   for (unsigned int i_x = 0; i_x + 1 < x_lines.size(); ++i_x)
     if (std::abs(x_lines[i_x] + x_lines[i_x + 1]) < side_width - tolerance)
-      add_block({{Point<2>(x_lines[i_x], 0.5 * mixing_zone_height),
-                  Point<2>(x_lines[i_x + 1], 0.5 * mixing_zone_height),
-                  Point<2>(x_lines[i_x], y_max),
-                  Point<2>(x_lines[i_x + 1], y_max)}},
-                n_cells_per_column[i_x],
-                compute_n_cells(side_length, smallest_width),
-                vertices,
-                cells);
+      LetheGridTools::add_quadrilateral_block(
+        {{Point<2>(x_lines[i_x], 0.5 * mixing_zone_height),
+          Point<2>(x_lines[i_x + 1], 0.5 * mixing_zone_height),
+          Point<2>(x_lines[i_x], y_max),
+          Point<2>(x_lines[i_x + 1], y_max)}},
+        n_cells_per_column[i_x],
+        LetheGridTools::compute_n_cells(side_length, smallest_width),
+        vertices,
+        cells);
 
   // Merge the vertices that the blocks share
   SubCellData               subcell_data;

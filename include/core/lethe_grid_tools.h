@@ -6,13 +6,18 @@
 
 #include <core/serial_solid.h>
 
+#include <deal.II/base/point.h>
 #include <deal.II/base/tensor.h>
 
 #include <deal.II/dofs/dof_handler.h>
 
 #include <deal.II/fe/mapping_q_cache.h>
 
+#include <deal.II/grid/tria_description.h>
+
+#include <array>
 #include <tuple>
+#include <vector>
 
 using namespace dealii;
 namespace LetheGridTools
@@ -584,6 +589,40 @@ namespace LetheGridTools
       std::set<typename Triangulation<dim, spacedim>::active_cell_iterator>>
       &vertices_cell_map,
     const typename Triangulation<dim, spacedim>::active_cell_iterator &cell);
+
+  /**
+   * @brief Compute the number of cells that divide a length into cells as
+   * close as possible to the target cell size, with at least one cell.
+   *
+   * @param[in] length Length to divide.
+   * @param[in] target_cell_size Size the cells should have.
+   *
+   * @return Number of cells.
+   */
+  unsigned int
+  compute_n_cells(const double length, const double target_cell_size);
+
+  /**
+   * @brief Append a structured block of quadrilaterals to the vertices and
+   * cells of a 2D mesh. The vertices of the block are the bilinear
+   * interpolation of its four corners, so the vertices along each side of the
+   * block are equally spaced.
+   *
+   * @param[in] corners Corners of the block, in the deal.II order: lower left,
+   * lower right, upper left and upper right.
+   * @param[in] n_cells_0 Number of cells between the first two corners.
+   * @param[in] n_cells_1 Number of cells between the first and third corners.
+   * @param[in,out] vertices Vertices of the mesh, to which those of the block
+   * are appended.
+   * @param[in,out] cells Cells of the mesh, to which those of the block are
+   * appended.
+   */
+  void
+  add_quadrilateral_block(const std::array<Point<2>, 4> &corners,
+                          const unsigned int             n_cells_0,
+                          const unsigned int             n_cells_1,
+                          std::vector<Point<2>>         &vertices,
+                          std::vector<CellData<2>>      &cells);
 
 } // namespace LetheGridTools
 #endif // lethe_lethegridtools_h
