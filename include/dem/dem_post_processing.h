@@ -13,7 +13,7 @@ using namespace dealii;
 namespace DEM
 {
   /**
-   * @brief enum that is used to identify which variables are calculated in the granular statistics
+   * @brief enum that is used to identify which variables are calculated in the granular statistics.
    *
    */
   enum class dem_statistic_variable

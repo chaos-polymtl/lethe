@@ -99,7 +99,7 @@ enum class Variable : unsigned int
 
 /**
  * @brief Utility function used for parsing physics-based
- * parameters
+ * parameters.
  *
  */
 inline PhysicsID

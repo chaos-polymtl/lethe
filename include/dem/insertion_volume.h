@@ -98,7 +98,7 @@ private:
     unsigned int             &inserted_this_step);
 
   /**
-   * @brief Converts id of particles to volume insertion location
+   * @brief Converts id of particles to volume insertion location.
    *
    * @param[out] insertion_location Insertion location of the particle
    * @param[in] id Particle_id

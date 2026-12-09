@@ -131,7 +131,7 @@ using OutputStruct = std::variant<OutputStructPostprocessor<dim, VectorType>,
 struct OutputStructTableHandler
 {
   /**
-   * @brief Constructor
+   * @brief Constructor.
    *
    * @param[in] table A reference to a TableHandler object that needs to be
    * serialized/ deserialized.

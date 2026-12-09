@@ -622,62 +622,62 @@ namespace InterfaceTools
   private:
     /**
      * @brief Zero the ghost DoFs entries of the solution vectors to gain write
-     * access to the ghost elements
+     * access to the ghost elements.
      */
     void
     zero_out_ghost_values() const;
 
     /**
      * @brief Update the ghost DoFs entries of the solution vectors to gain read
-     * access to the ghost elements
+     * access to the ghost elements.
      */
     void
     update_ghost_values() const;
 
     /**
      * @brief Exchange the distance and set it to the minimum value across the
-     * processors by using the compress(VectorOperation::min) function
+     * processors by using the compress(VectorOperation::min) function.
      */
     void
     exchange_distance();
 
     /**
-     * @brief Initialize the distance solution vectors to the given max_distance
+     * @brief Initialize the distance solution vectors to the given max_distance.
      */
     void
     initialize_distance();
 
     /**
      * @brief Compute the geometric distance (brute force) between the interface
-     * reconstruction and the DoFs of the intersected cells (first neighbors)
+     * reconstruction and the DoFs of the intersected cells (first neighbors).
      */
     void
     compute_first_neighbors_distance();
 
     /**
      * @brief Compute the geometric distance (marching method) between the
-     * interface reconstruction and the rest of the DoFs (second neighbors)
+     * interface reconstruction and the rest of the DoFs (second neighbors).
      */
     void
     compute_second_neighbors_distance();
 
     /**
      * @brief Compute the signed_distance from the distance vector and the sign of the
-     * signed_distance vector entries
+     * signed_distance vector entries.
      */
     void
     compute_signed_distance_from_distance();
 
     /**
      * @brief Compute the cell-wise volume correction to match the volume englobed
-     * by the given level of the level_set field in each element
+     * by the given level of the level_set field in each element.
      */
     void
     compute_cell_wise_volume_correction();
 
     /**
      * @brief Correct the global volume to match the volume englobed by the given level
-     * of the level_set field
+     * of the level_set field.
      */
     void
     conserve_global_volume();
@@ -887,7 +887,7 @@ namespace InterfaceTools
 
     /**
      * @brief Compute the stencil for the numerical jacobian of the distance
-     * minimization problem in the face where the problem is solved
+     * minimization problem in the face where the problem is solved.
      *
      * @param[in] x_ref point in the reference cell space where the jacobian is
      * evaluated
@@ -1065,7 +1065,7 @@ namespace InterfaceTools
 
     /**
      * @brief
-     * Compute the distance according to: d(x_I) = d(x_n) + ||x_I - x_n||
+     * Compute the distance according to: d(x_I) = d(x_n) + ||x_I - x_n||.
      *
      * @param[in] x_n_to_x_I_real vector from x_n to x_I in the real space
      *

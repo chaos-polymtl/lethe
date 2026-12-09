@@ -18,7 +18,7 @@ class ElectricConductivityModel : public PhysicalPropertyModel
 public:
   /**
    * @brief Instantiates and returns a pointer to an ElectricConductivityModel
-   * object by casting it to the proper child class
+   * object by casting it to the proper child class.
    *
    * @param[in] material_properties Parameters for a material
    */
@@ -34,14 +34,14 @@ class ConstantElectricConductivity : public ElectricConductivityModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   ConstantElectricConductivity(const double p_electric_conductivity)
     : electric_conductivity(p_electric_conductivity)
   {}
 
   /**
-   * @brief Calculates the value of the electric conductivity
+   * @brief Calculates the value of the electric conductivity.
    * @param[in] field_values Values of the various fields on which the electric
    * conductivity depends.
    * @return Value of the electric conductivity calculated with the `field_values`.
@@ -53,7 +53,7 @@ public:
   };
 
   /**
-   * @brief Calculates, in a vector, values of of electric conductivities
+   * @brief Calculates, in a vector, values of of electric conductivities.
    * @param[in] field_vectors Vector of fields on which the electric
    * conductivities depend
    * @param[in,out] property_vector Values of the electric conductivities
@@ -67,7 +67,7 @@ public:
   }
 
   /**
-   * @brief Calculates the jacobian (the partial derivative) of the electric conductivity with respect to a field
+   * @brief Calculates the jacobian (the partial derivative) of the electric conductivity with respect to a field.
    * @param[in] field_values Value of the various fields on which the property
    * may depend.
    * @param[in] id Identifier of the field with respect to which the jacobian
@@ -83,7 +83,7 @@ public:
   };
 
   /**
-   * @brief Calculates the derivatives of the electric conductivity with respect to a field
+   * @brief Calculates the derivatives of the electric conductivity with respect to a field.
    * @param[in] field_vectors Vector for the values of the fields used to
    * evaluate the property
    * @param[in] id Identifier of the field with respect to which a derivative
@@ -112,7 +112,7 @@ class PolynomialElectricConductivity : public ElectricConductivityModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   PolynomialElectricConductivity(
     const std::vector<double> &p_electric_conductivity_polynomial_coefficients)
@@ -123,7 +123,7 @@ public:
   }
 
   /**
-   * @brief Calculates the value of the electric conductivity
+   * @brief Calculates the value of the electric conductivity.
    * @param[in] field_values Values of the various fields on which the electric
    * conductivity depends.
    * @return Value of the electric conductivity calculated with the `field_values`.
@@ -150,7 +150,7 @@ public:
   }
 
   /**
-   * @brief Calculates, in a vector, values of of electric conductivities
+   * @brief Calculates, in a vector, values of of electric conductivities.
    * @param[in] field_vectors Vector of fields on which the electric
    * conductivities depend
    * @param[in,out] property_vector Values of the electric conductivities
@@ -182,7 +182,7 @@ public:
   }
 
   /**
-   * @brief Calculates the jacobian (the partial derivative) of the electric conductivity with respect to a field
+   * @brief Calculates the jacobian (the partial derivative) of the electric conductivity with respect to a field.
    * @param[in] field_values Value of the various fields on which the property
    * may depend.
    * @param[in] id Identifier of the field with respect to which the jacobian
@@ -226,7 +226,7 @@ public:
   }
 
   /**
-   * @brief Calculates the derivatives of the electric conductivity with respect to a field
+   * @brief Calculates the derivatives of the electric conductivity with respect to a field.
    * @param[in] field_vectors Vector for the values of the fields used to
    * evaluate the property
    * @param[in] id Identifier of the field with respect to which a derivative

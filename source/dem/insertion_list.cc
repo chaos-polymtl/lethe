@@ -12,7 +12,7 @@ DeclException2(DiameterSizeCoherence,
                << " element(s) and list d has " << arg2 << " element(s).");
 
 /* @brief The constructor checks if the position lists are of a coherent size
- * relative to each-other and creates the insertion_points member
+ * relative to each-other and creates the insertion_points member.
  */
 template <int dim, typename PropertiesIndex>
 InsertionList<dim, PropertiesIndex>::InsertionList(

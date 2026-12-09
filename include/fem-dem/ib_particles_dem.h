@@ -122,7 +122,7 @@ public:
                              const double mu);
 
   /**
-   * @brief Calculates non-linear (Hertzian) particle-particle contact force
+   * @brief Calculates non-linear (Hertzian) particle-particle contact force.
    *
    * @param dt_dem The sub time stepping time step.
    * @param contact_force a vector containing the contact force between particles
@@ -134,14 +134,14 @@ public:
                              std::vector<Tensor<1, 3>> &contact_torque);
 
   /**
-   * @brief Updates the contact candidates of all the particles
+   * @brief Updates the contact candidates of all the particles.
    */
   void
   update_contact_candidates();
 
 
   /**
-   * @brief Calculates non-linear (Hertzian) particle-wall contact force
+   * @brief Calculates non-linear (Hertzian) particle-wall contact force.
    *
    * @param dt_dem The sub time stepping time step.
    * @param contact_force a vector containing the contact force between particles
@@ -217,7 +217,7 @@ public:
 
 
   /**
-   * @brief Calculates particle-wall lubrication force
+   * @brief Calculates particle-wall lubrication force.
    *
    * @param dt_dem The sub time stepping time step.
    * @param h_max The gap between particle and the wall below which we evaluate the force.

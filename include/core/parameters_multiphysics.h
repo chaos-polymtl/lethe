@@ -183,7 +183,7 @@ namespace Parameters
   };
 
   /**
-   * @brief CahnHilliard_PhaseFilter - Defines the parameters for the phase filtration of CahnHilliard physics
+   * @brief CahnHilliard_PhaseFilter - Defines the parameters for the phase filtration of CahnHilliard physics.
    */
   struct CahnHilliard_PhaseFilter
   {
@@ -300,7 +300,7 @@ namespace Parameters
   };
 
   /**
-   * @brief Parameters for the phase filtration
+   * @brief Parameters for the phase filtration.
    */
   struct CLS_PhaseFilter
   {

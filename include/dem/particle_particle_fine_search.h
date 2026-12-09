@@ -13,7 +13,7 @@ using namespace dealii;
 
 /**
  * @brief Selects adjacent_particle_pairs or periodic_adjacent_particle_pairs
- * based on the contact_type
+ * based on the contact_type.
  */
 template <int dim, ContactType contact_type>
 using adjacent_pairs_for_contact_t = std::conditional_t<

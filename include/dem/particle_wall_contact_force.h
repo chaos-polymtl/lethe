@@ -23,7 +23,7 @@
 using namespace dealii;
 
 /**
- * @brief Base class for the particle-wall contact force models
+ * @brief Base class for the particle-wall contact force models.
  *
  * This class does not implement any of the models, but ensures that an
  * interface without template specialization is available. All the actual
@@ -330,7 +330,7 @@ protected:
 
   /**
    * @brief This function is used to find the projection of vector_a on
-   * vector_b
+   * vector_b.
    * @param[in] vector_a A vector which is going to be projected on vector_b
    * @param[in] vector_b The projection vector of vector_a
    * @return The projection of vector_a on vector_b

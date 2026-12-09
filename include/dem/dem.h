@@ -59,7 +59,7 @@ public:
 
 private:
   /**
-   * @brief Set the parameters for the DEM simulation
+   * @brief Set the parameters for the DEM simulation.
    */
   void
   setup_parameters();
@@ -352,13 +352,13 @@ private:
 
   /**
    * @brief The smallest solid object mapping criterion.
-   * The value is \f$2^-0.5 * D_{c,min}\f$
+   * The value is \f$2^-0.5 * D_{c,min}\f$.
    */
   double smallest_solid_object_mapping_criterion;
 
   /**
    * @brief The neighborhood threshold squared.
-   *        \f$(\text{neighborhood_threshold} * D_{p,max})^2\f$
+   *        \f$(\text{neighborhood_threshold} * D_{p,max})^2\f$.
    */
   double neighborhood_threshold_squared;
 
@@ -540,7 +540,7 @@ private:
   PVDHandler grid_pvdhandler;
 
   /**
-   * @brief The storage of statistics about time and contact lists
+   * @brief The storage of statistics about time and contact lists.
    */
   statistics contact_list;
 

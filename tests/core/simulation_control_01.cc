@@ -3,7 +3,7 @@
 
 /**
  * @brief This test checks the read and write capacities of the
- * SimulationFlowControl class
+ * SimulationFlowControl class.
  */
 
 // Lethe

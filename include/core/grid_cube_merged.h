@@ -23,7 +23,7 @@ class GridCubeMerged
 {
 public:
   /**
-   * @brief Constructor for the GridCubeMerged
+   * @brief Constructor for the GridCubeMerged.
    *
    * @param[in] grid_arguments A string with 4 parameters, `R_cylinder :
    * L_plate : H : n_subdivisions`, separated by colons. `R_cylinder` is the

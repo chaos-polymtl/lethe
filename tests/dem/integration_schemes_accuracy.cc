@@ -3,7 +3,7 @@
 
 /**
  * @brief In this test, accuracies of different integration
- * schemes are compared using a pendulum oscillation model
+ * schemes are compared using a pendulum oscillation model.
  */
 
 // Deal.II includes

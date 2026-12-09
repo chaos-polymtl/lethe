@@ -17,14 +17,14 @@
 using namespace dealii;
 
 /**
- * @brief Base class for the mortar manager
+ * @brief Base class for the mortar manager.
  */
 template <int dim>
 class MortarManagerBase
 {
 public:
   /**
-   * @brief Mortar manager base constructor
+   * @brief Mortar manager base constructor.
    *
    * @tparam dim2 Quadrature dimension
    * @param[in] n_subdivisions Number of cells at the interface between inner
@@ -46,18 +46,18 @@ public:
                     const std::vector<double> &stage_heights = {0.0, 1.0});
 
   /**
-   * @brief Default destructor
+   * @brief Default destructor.
    */
   virtual ~MortarManagerBase() = default;
 
   /**
-   * @brief Verify if cells of the inner and outer domains are aligned
+   * @brief Verify if cells of the inner and outer domains are aligned.
    */
   bool
   is_mesh_aligned() const;
 
   /**
-   * @brief Returns the total number of mortars
+   * @brief Returns the total number of mortars.
    */
   unsigned int
   get_n_total_mortars() const;
@@ -74,7 +74,7 @@ public:
   get_n_mortars() const;
 
   /**
-   * @brief Returns the indices of all mortars at both sides of the interface
+   * @brief Returns the indices of all mortars at both sides of the interface.
    *
    * @param[in] face_center Face center
    * @param[in] is_inner Boolean that indicates whether the face is part of the
@@ -84,19 +84,19 @@ public:
   get_mortar_indices(const Point<dim> &face_center, const bool is_inner) const;
 
   /**
-   * @brief Returns the total number of quadrature points at all mortar cells
+   * @brief Returns the total number of quadrature points at all mortar cells.
    */
   unsigned int
   get_n_total_points() const;
 
   /**
-   * @brief Returns the number of quadrature points at the mortar cells connected to a given cell
+   * @brief Returns the number of quadrature points at the mortar cells connected to a given cell.
    */
   unsigned int
   get_n_points() const;
 
   /**
-   * @brief Returns the coordinates of the quadrature points at both sides of the interface in the real space
+   * @brief Returns the coordinates of the quadrature points at both sides of the interface in the real space.
    *
    * @param[in] face_center Face center
    * @param[in] is_inner Boolean that indicates whether the face is part of the
@@ -108,7 +108,7 @@ public:
   get_points(const Point<dim> &face_center, const bool is_inner) const;
 
   /**
-   * @brief Returns the coordinates of the quadrature points at both sides of the interface in the reference space
+   * @brief Returns the coordinates of the quadrature points at both sides of the interface in the reference space.
    *
    * @param[in] face_center Face center
    * @param[in] is_inner Boolean that indicates whether the face is part of the
@@ -120,7 +120,7 @@ public:
   get_points_ref(const Point<dim> &face_center, const bool is_inner) const;
 
   /**
-   * @brief Returns the weights of the quadrature points at both sides of the interface
+   * @brief Returns the weights of the quadrature points at both sides of the interface.
    *
    * @param[in] face_center Face center
    * @param[in] is_inner Boolean that indicates whether the face is part of the
@@ -132,7 +132,7 @@ public:
   get_weights(const Point<dim> &face_center, const bool is_inner) const;
 
   /**
-   * @brief Returns the normal vector for the quadrature points
+   * @brief Returns the normal vector for the quadrature points.
    *
    * @param[in] face_center Face center
    * @param[in] is_inner Boolean that indicates whether the face is part of the
@@ -151,7 +151,7 @@ public:
 
 protected:
   /**
-   * @brief Returns the mesh alignment type and cell index
+   * @brief Returns the mesh alignment type and cell index.
    *
    * @param[in] face_center Face center
    * @param[in] is_inner Boolean that indicates whether the face is part of the
@@ -171,7 +171,7 @@ protected:
   get_config(const Point<dim> &face_center, const bool is_inner) const;
 
   /**
-   * @brief Convert angle (in radians) to quadrature point in real space
+   * @brief Convert angle (in radians) to quadrature point in real space.
    *
    * @param[in] angle_rad Angle (in radians)
    * @return Point in cartesian coordinates
@@ -180,7 +180,7 @@ protected:
   from_1D(const double angle_rad) const = 0;
 
   /**
-   * @brief Convert quadrature point in real space to angle (in radians)
+   * @brief Convert quadrature point in real space to angle (in radians).
    *
    * @param[in] point Point in cartesian coordinates
    * @return Angle (in radians)
@@ -189,7 +189,7 @@ protected:
   to_1D(const Point<dim> &point) const = 0;
 
   /**
-   * @brief Return the normal for a given quadrature point
+   * @brief Return the normal for a given quadrature point.
    *
    * @param[in] point Point in cartesian coordinates
    * @return Corresponding outward normal vector
@@ -212,7 +212,7 @@ protected:
 };
 
 /**
- * @brief Compute the number of cells located at the mortar interface
+ * @brief Compute the number of cells located at the mortar interface.
  *
  * @param[in] triangulation The triangulation object
  * @param[in] mortar_parameters The information about the mortar method
@@ -228,7 +228,7 @@ compute_number_interface_cells(
   const Parameters::Mortar<dim> &mortar_parameters);
 
 /**
- * @brief Compute circular mortar interface dimensions and the rotor mesh pre-rotation angle
+ * @brief Compute circular mortar interface dimensions and the rotor mesh pre-rotation angle.
  * @param[in] triangulation The triangulation object
  * @param[in] mapping Mapping associated to the domain
  * @param[in] mortar_parameters The information about the mortar method control,
@@ -246,7 +246,7 @@ compute_interface_dimensions_circular(
   const Parameters::Mortar<dim> &mortar_parameters);
 
 /**
- * @brief Compute linear mortar interface dimensions
+ * @brief Compute linear mortar interface dimensions.
  * @param[in] triangulation The triangulation object
  * @param[in] mapping Mapping associated to the domain
  * @param[in] mortar_parameters The information about the mortar method control,
@@ -263,7 +263,7 @@ compute_interface_dimensions_linear(
   const Parameters::Mortar<dim> &mortar_parameters);
 
 /**
- * @brief Construct oversampled quadrature
+ * @brief Construct oversampled quadrature.
  *
  * @param[in] quadrature Quadrature for local cell operations
  * @param[in] mortar_parameters The information about the mortar method
@@ -295,7 +295,7 @@ compute_stage_heights(const Triangulation<dim>      &triangulation,
                       const Parameters::Mortar<dim> &mortar_parameters);
 
 /**
- * @brief Compute workload imbalance of mortar cells
+ * @brief Compute workload imbalance of mortar cells.
  *
  * @param[in] triangulation The triangulation object
  * @param[in] mortar_parameters The information about the mortar method
@@ -310,7 +310,7 @@ mortar_workload_imbalance(const Triangulation<dim>      &triangulation,
                           const ConditionalOStream      &pcout);
 
 /**
- * @brief Mortar manager class for circular interface
+ * @brief Mortar manager class for circular interface.
  */
 template <int dim>
 class MortarManagerCircle : public MortarManagerBase<dim>
@@ -349,7 +349,7 @@ public:
 
   /**
    * @brief Class constructor for circular interface used within the Navier-Stokes
-   * base
+   * base.
    *
    * @tparam dim2 Quadrature dimension
    * @param[in] quadrature Quadrature for local cell operations
@@ -383,7 +383,7 @@ protected:
 };
 
 /**
- * @brief Mortar manager class for linear interface
+ * @brief Mortar manager class for linear interface.
  */
 template <int dim>
 class MortarManagerLinear : public MortarManagerBase<dim>
@@ -391,7 +391,7 @@ class MortarManagerLinear : public MortarManagerBase<dim>
 public:
   /**
    * @brief Class constructor for linear interface used within the Navier-Stokes
-   * base
+   * base.
    *
    * @tparam dim2 Quadrature dimension
    * @param[in] quadrature Quadrature for local cell operations
@@ -520,7 +520,7 @@ MortarManagerLinear<dim>::MortarManagerLinear(
 }
 
 /**
- * @brief Compute inner product
+ * @brief Compute inner product.
  *
  * @param[in] grad Rank-1 tensor
  * @param[in] normal Rank-1 tensor
@@ -536,7 +536,7 @@ contract(const Tensor<1, dim, Number> &grad,
 }
 
 /**
- * @brief Compute inner product
+ * @brief Compute inner product.
  *
  * @param[in] grad Rank-2 tensor
  * @param[in] normal Rank-1 tensor
@@ -552,7 +552,7 @@ contract(const Tensor<2, dim, Number> &grad,
 }
 
 /**
- * @brief Compute outer product for the multicomponent case
+ * @brief Compute outer product for the multicomponent case.
  *
  * @param[in] grad Rank-1 tensor
  * @param[in] normal Rank-1 tensor
@@ -574,7 +574,7 @@ contract(const Tensor<1, n_components, Tensor<1, dim, Number>> &grad,
 }
 
 /**
- * @brief Compute outer product
+ * @brief Compute outer product.
  *
  * @param[in] value Rank-0 tensor
  * @param[in] normal Rank-1 tensor
@@ -590,7 +590,7 @@ outer(const Number &value, const Tensor<1, dim, Number> &normal)
 
 
 /**
- * @brief Compute outer product
+ * @brief Compute outer product.
  *
  * @param[in] value Rank-1 tensor
  * @param[in] normal Rank-1 tensor
@@ -610,7 +610,7 @@ outer(const Tensor<1, dim, Number> &value, const Tensor<1, dim, Number> &normal)
 }
 
 /**
- * @brief Compute outer product
+ * @brief Compute outer product.
  *
  * @param[in] value Rank-1 tensor for n_components
  * @param[in] normal Rank-1 tensor
@@ -631,7 +631,7 @@ outer(const Tensor<1, n_components, Number> &value,
 }
 
 /**
- * @brief Compute scalar product
+ * @brief Compute scalar product.
  *
  * @param[in, out] v_gradient Rank-1 tensor within rank-1 tensor where result is
  * stored
@@ -657,7 +657,7 @@ symm_scalar_product_add(Tensor<1, dim_, Tensor<1, dim, Number>> &v_gradient,
 }
 
 /**
- * @brief Compute scalar product
+ * @brief Compute scalar product.
  *
  * @param[in, out] v_gradient Rank-2 tensor where result is stored
  * @param[in] u_gradient Rank-2 tensor
@@ -682,7 +682,7 @@ symm_scalar_product_add(Tensor<2, dim, Number>       &v_gradient,
 }
 
 /**
- * @brief Compute scalar product
+ * @brief Compute scalar product.
  *
  * @param[in, out] v_gradient Rank-2 tensor where result is stored
  * @param[in] u_gradient Rank-2 tensor
@@ -735,7 +735,7 @@ public:
   get_relevant_dof_indices() const = 0;
 
   /**
-   * @brief Set up mapping information
+   * @brief Set up mapping information.
    *
    * @param[in] cell Cell iterator
    * @param[in] points List of points where FEPointIntegrator should be
@@ -746,7 +746,7 @@ public:
                const ArrayView<const Point<dim, Number>> &points) const = 0;
 
   /**
-   * @brief Evaluate values and gradients at the coupling entries
+   * @brief Evaluate values and gradients at the coupling entries.
    *
    * @param[in] data Coupling evaluation data containing values of normals,
    * weights, and penalty parameters at each integration point
@@ -767,7 +767,7 @@ public:
                  Number *all_value_m) const = 0;
 
   /**
-   * @brief Perform integral of mortar elements at the rotor-stator interface
+   * @brief Perform integral of mortar elements at the rotor-stator interface.
    *
    * @param[in] data Coupling evaluation data containing values of normals,
    * weights, and penalty parameters at each integration point
@@ -797,14 +797,14 @@ public:
 
 
 /**
- * @brief Base class for the Coupling Operator Base
+ * @brief Base class for the Coupling Operator Base.
  */
 template <int dim, typename Number>
 class CouplingOperator
 {
 public:
   /**
-   * @brief Mortar coupling operator constructor
+   * @brief Mortar coupling operator constructor.
    *
    * @param[in] mapping Mapping associated to the domain
    * @param[in] dof_handler DoFHandler associated to the triangulation
@@ -830,7 +830,7 @@ public:
     const double                                                sip_factor);
 
   /**
-   * @brief Return object containing problem constraints
+   * @brief Return object containing problem constraints.
    *
    * @return AffineConstraints
    */
@@ -838,7 +838,7 @@ public:
   get_affine_constraints() const;
 
   /**
-   * @brief Add matrix-vector multiplication
+   * @brief Add matrix-vector multiplication.
    *
    * @param[in, out] dst Destination vector holding the result
    * @param[in] src Input source vector
@@ -848,7 +848,7 @@ public:
   vmult_add(VectorType &dst, const VectorType &src) const;
 
   /**
-   * @brief Add mortar coupling terms in diagonal entries
+   * @brief Add mortar coupling terms in diagonal entries.
    *
    * @param[in, out] diagonal Matrix diagonal
    */
@@ -857,7 +857,7 @@ public:
   add_diagonal_entries(VectorType &diagonal) const;
 
   /**
-   * @brief Add mortar coupling terms in the sparsity pattern
+   * @brief Add mortar coupling terms in the sparsity pattern.
    *
    * @param[in, out] dsp Dynamic Sparsity Pattern object
    */
@@ -865,7 +865,7 @@ public:
   add_sparsity_pattern_entries(SparsityPatternBase &dsp) const;
 
   /**
-   * @brief Add mortar coupling terms in the system matrix
+   * @brief Add mortar coupling terms in the system matrix.
    *
    * @param[in, out] system_matrix System matrix
    */
@@ -875,7 +875,7 @@ public:
 
 private:
   /**
-   * @brief Compute penalty factor used in weak imposition of coupling at the rotor-stator interface
+   * @brief Compute penalty factor used in weak imposition of coupling at the rotor-stator interface.
    *
    * @param[in] degree Polynomial degree of the FE approximation
    * @param[in] factor Penalty factor (akin to penalty factor in SIPG)
@@ -887,7 +887,7 @@ private:
   compute_penalty_factor(const unsigned int degree, const Number factor);
 
   /**
-   * @brief Compute penalty parameter in a cell
+   * @brief Compute penalty parameter in a cell.
    *
    * @param[in] cell Cell iterator
    * @return Penalty parameter
@@ -900,7 +900,7 @@ private:
     const typename Triangulation<dim>::cell_iterator &cell) const;
 
   /**
-   * @brief Returns the point corresponding to the cell center
+   * @brief Returns the point corresponding to the cell center.
    *
    * @param[in] cell Cell iterator
    * @param[in] face Face iterator
@@ -912,7 +912,7 @@ private:
                   const typename Triangulation<dim>::face_iterator &face) const;
 
   /**
-   * @brief Returns dof indices
+   * @brief Returns dof indices.
    *
    * @param[in] cell Cell iterator
    *
@@ -973,14 +973,14 @@ protected:
 
 /**
  * @brief Create a temporary vector where mortar evaluation data is stored
- * before being passed to the system matrix
+ * before being passed to the system matrix.
  */
 template <typename T>
 class BufferRW
 {
 public:
   /**
-   * @brief Class constructor
+   * @brief Class constructor.
    *
    * @param[in] ptr Vector of values on one of the mortar sides
    * @param[in] offset Number of components to offset the ptr vector
@@ -1100,7 +1100,7 @@ public:
   using u_value_type = typename FEPointIntegratorU::value_type;
 
   /**
-   * @brief Class constructor
+   * @brief Class constructor.
    * @param[in] mapping Mapping associated to the domain
    * @param[in] dof_handler DoFHandler associated to the triangulation
    * @param[in] kinematic_vicosity Kinematic viscosity
@@ -1110,7 +1110,7 @@ public:
                                      const double kinematic_viscosity);
 
   /**
-   * @brief Default destructor
+   * @brief Default destructor.
    */
   virtual ~NavierStokesCouplingEvaluationSIPG() = default;
 

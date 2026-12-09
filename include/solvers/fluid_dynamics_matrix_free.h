@@ -149,7 +149,7 @@ public:
   vmult(VectorType &dst, const VectorType &src) const;
 
   /**
-   * @brief Prints relevant multigrid information
+   * @brief Prints relevant multigrid information.
    *
    */
   void
@@ -359,7 +359,7 @@ public:
     const DoFHandler<dim>           &dof_handler_fe_q_iso_q1);
 
   /*
-   * @brief Creates the operator for one level
+   * @brief Creates the operator for one level.
    *
    * @param[in] level Level to be created.
    */
@@ -484,7 +484,7 @@ protected:
     double                                            time_step) override;
 
   /**
-   * @brief \f$ u_{n+1} = u_n + time_step * \sum_{i=1}^{N_{stages}} b_i * k_i \f$
+   * @brief \f$ u_{n+1} = u_n + time_step * \sum_{i=1}^{N_{stages}} b_i * k_i \f$.
    *
    * @param time_step The current time step to build the solution at the next time step
    */
@@ -628,7 +628,7 @@ private:
                         const double relative_residual);
 
   /**
-   * @brief Direct solver using TrilinosWrappers::SolverDirect
+   * @brief Direct solver using TrilinosWrappers::SolverDirect.
    *
    * @param[in] absolute_residual Used to define the linear solver tolerance.
    *
@@ -734,7 +734,7 @@ protected:
   VectorType temperature_present_solution;
 
   /**
-   * @brief Pointer to the physical properties object
+   * @brief Pointer to the physical properties object.
    *
    */
   std::shared_ptr<PhysicalPropertiesManager> physical_properties_manager;

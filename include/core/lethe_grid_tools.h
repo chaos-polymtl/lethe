@@ -68,7 +68,7 @@ namespace LetheGridTools
 
   /**
    * @brief
-   * Return the cell around a point based on an initial guess of a nearby cell
+   * Return the cell around a point based on an initial guess of a nearby cell.
    *
    * @param cell The initial cell. We suspect that the point is in one of the neighbours of this cell.
    *
@@ -146,7 +146,7 @@ namespace LetheGridTools
 
   /**
    * @brief Flag for refinement of all the cells of a triangulation which lie within
-   * a refinement box
+   * a refinement box.
    *
    * @param[in] dof_handler The DoFHandler of the triangulation whose cells must
    * be flagged. No dofs need to be distributed on it, since the search is
@@ -179,7 +179,7 @@ namespace LetheGridTools
 
   /**
    * @brief
-   * Return a bool that indicates if a cell is cut by a flat cell
+   * Return a bool that indicates if a cell is cut by a flat cell.
    *
    * @param cell The cell that we want to check.
    *
@@ -193,7 +193,7 @@ namespace LetheGridTools
 
   /**
    * @brief
-   * Return a bool that say if a cell is cut by a edge cell
+   * Return a bool that say if a cell is cut by a edge cell.
    *
    * @param cell The cell that we want to check.
    *
@@ -207,7 +207,7 @@ namespace LetheGridTools
 
   /**
    * @brief
-   * Return a bool that say if a cell is cut by a edge cell
+   * Return a bool that say if a cell is cut by a edge cell.
    *
    * @param cell The cell that we want to check.
    *
@@ -226,7 +226,7 @@ namespace LetheGridTools
   /**
    * @brief
    * A copy of the project_to_d_linear from dealii that also outputs the normal
-   * of the flat
+   * of the flat.
    *
    * @param object The flat or the edge.
    *
@@ -261,7 +261,7 @@ namespace LetheGridTools
 
   /**
    * @brief
-   * Function returns all the cells cut by a list of object defined by a mesh
+   * Function returns all the cells cut by a list of object defined by a mesh.
    *
    * @param dof_handler the dof handler containing all the elements.
    * @param vertices_cell_map An objects that maps the vertices to cells.
@@ -522,7 +522,7 @@ namespace LetheGridTools
   }
 
   /**
-   * @brief Rotate the mapping according to the rotation angle in a rotor-stator configuration
+   * @brief Rotate the mapping according to the rotation angle in a rotor-stator configuration.
    *
    * @param[in] dof_handler DofHandler of the triangulation
    * @param[in,out] mapping_cache Rotated mapping

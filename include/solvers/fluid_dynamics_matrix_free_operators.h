@@ -51,7 +51,7 @@ struct TimeSteppingData
 
 
 /**
- * @brief Evaluate the value of a function at a batch of points to obtain a vectorized array of numbers
+ * @brief Evaluate the value of a function at a batch of points to obtain a vectorized array of numbers.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam Number Abstract type for number across the class (i.e., double).
@@ -78,7 +78,7 @@ evaluate_function(const Function<dim>                       &function,
 }
 
 /**
- * @brief Evaluate the gradient of a function at a batch of points to obtain a tensor of vectorized arrays
+ * @brief Evaluate the gradient of a function at a batch of points to obtain a tensor of vectorized arrays.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam Number Abstract type for number across the class (i.e., double).
@@ -107,7 +107,7 @@ evaluate_function_gradient(
 }
 
 /**
- * @brief Evaluate the value of a function at a batch of points to obtain a tensor of vectorized arrays
+ * @brief Evaluate the value of a function at a batch of points to obtain a tensor of vectorized arrays.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam Number Abstract type for number across the class (i.e., double).
@@ -937,7 +937,7 @@ protected:
 
   /**
    * @brief Table with correct alignment for vectorization to store the values
-   * of the face penalization term effective_beta_face
+   * of the face penalization term effective_beta_face.
    *
    */
   Table<1, VectorizedArray<number>> effective_beta_face;

@@ -87,7 +87,7 @@ public:
    */
   HeatTransferScratchData(const HeatTransferScratchData<dim> &sd);
 
-  /** @brief Allocates the memory for the scratch
+  /** @brief Allocates the memory for the scratch.
    *
    * This method allocates the necessary memory for all members of the scratch
    *
@@ -148,7 +148,7 @@ public:
     const VectorType                                     &current_solution,
     const Parameters::ALE<dim>                           &ale);
 
-  /** @brief Reinitialize the velocity gradient, calculated by the Fluid Dynamics
+  /** @brief Reinitialize the velocity gradient, calculated by the Fluid Dynamics.
    *
    * @tparam VectorType The Vector type used for the solvers
    *
@@ -183,7 +183,7 @@ public:
              const Parameters::CLS_PhaseFilter &phase_filter_parameters);
 
   /**
-   * @brief enable_cls Enables the collection of the CLS data by the scratch - function overload used in the copy constructor of HeatTransferScratchData
+   * @brief enable_cls Enables the collection of the CLS data by the scratch - function overload used in the copy constructor of HeatTransferScratchData.
    *
    * @param fe FiniteElement associated with the CLS.
    *
@@ -223,7 +223,7 @@ public:
   /**
    * @brief enable_time_harmonic_maxwell Enables the collection of the
    * time-harmonic Maxwell data by the scratch - function overload used in the
-   * copy constructor of HeatTransferScratchData
+   * copy constructor of HeatTransferScratchData.
    *
    * @param fe FiniteElement associated with the time-harmonic Maxwell problem.
    *

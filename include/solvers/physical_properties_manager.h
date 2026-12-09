@@ -55,7 +55,7 @@ enum material_interactions_type
 
 
 /** @brief Manages the physical properties
- * model which are required to calculate the various physical properties
+ * model which are required to calculate the various physical properties.
  *
  * This centralizes the place where the models are created. The class can be
  * constructed empty and initialized from parameters or it can be constructed
@@ -72,7 +72,7 @@ class PhysicalPropertiesManager
 {
 public:
   /**
-   * @brief Default constructor that initialized none of the physical properties
+   * @brief Default constructor that initialized none of the physical properties.
    */
   PhysicalPropertiesManager()
     : is_initialized(false)
@@ -80,14 +80,14 @@ public:
   {}
 
   /**
-   * @brief PhysicalPropertiesManager Constructor that initializes the class
+   * @brief PhysicalPropertiesManager Constructor that initializes the class.
    * @param physical_properties Parameters for the physical properties
    */
 
   PhysicalPropertiesManager(Parameters::PhysicalProperties physical_properties);
 
   /**
-   * @brief initialize Initializes the physical properties using the parameters
+   * @brief initialize Initializes the physical properties using the parameters.
    * @param physical_properties Parameters for the physical properties
    */
 
@@ -185,7 +185,7 @@ public:
 
   /**
    * @brief Returns the mobility model for a given material_interaction_id
-   * (integer)
+   * (integer).
    * @param material_interaction_id
    * @return A shared pointer to a MobilityCahnHilliardModel which inherits from
    * the InterfacePropertyModel class.
@@ -198,7 +198,7 @@ public:
   }
 
   /**
-   * @brief Returns the electric conductivity model for a given fluid_id and material_id
+   * @brief Returns the electric conductivity model for a given fluid_id and material_id.
    * @param fluid_id
    * @param material_id
    * @return A shared pointer to a ElectricConductivityModel which inherits from
@@ -212,7 +212,7 @@ public:
   }
 
   /**
-   * @brief Returns the electric permittivity model of the real part for a given fluid_id and material_id
+   * @brief Returns the electric permittivity model of the real part for a given fluid_id and material_id.
    * @param fluid_id
    * @param material_id
    * @return A shared pointer to a ElectricPermittivityModel which inherits from
@@ -227,7 +227,7 @@ public:
   }
 
   /**
-   * @brief Returns the electric permittivity model of the imaginary part for a given fluid_id and material_id
+   * @brief Returns the electric permittivity model of the imaginary part for a given fluid_id and material_id.
    * @param fluid_id
    * @param material_id
    * @return A shared pointer to a ElectricPermittivityModel which inherits from
@@ -242,7 +242,7 @@ public:
   }
 
   /**
-   * @brief Returns the magnetic permeability model of the real part for a given fluid_id and material_id
+   * @brief Returns the magnetic permeability model of the real part for a given fluid_id and material_id.
    * @param fluid_id
    * @param material_id
    * @return A shared pointer to a MagneticPermeabilityModel which inherits from
@@ -257,7 +257,7 @@ public:
   }
 
   /**
-   * @brief Returns the magnetic permeability model of the imaginary part for a given fluid_id and material_id
+   * @brief Returns the magnetic permeability model of the imaginary part for a given fluid_id and material_id.
    * @param fluid_id
    * @param material_id
    * @return A shared pointer to a MagneticPermeabilityModel which inherits from

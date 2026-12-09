@@ -13,7 +13,7 @@
 
 /**
  * @brief A pure virtual class that serves as an interface for all
- * of the assemblers for the tracer equation
+ * of the assemblers for the tracer equation.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -60,7 +60,7 @@ public:
   {}
 
   /**
-   * @brief Assembles the matrix
+   * @brief Assembles the matrix.
    * @param[in] scratch_data (see base class)
    * @param[in,out] copy_data (see base class)
    */
@@ -69,7 +69,7 @@ public:
                   StabilizedMethodsCopyData    &copy_data) override;
 
   /**
-   * @brief Assembles the rhs
+   * @brief Assembles the rhs.
    * @param[in] scratch_data (see base class)
    * @param[in,out] copy_data (see base class)
    */
@@ -102,7 +102,7 @@ public:
   virtual ~TracerAssemblerDGCore() = default;
 
   /**
-   * @brief Assembles the matrix
+   * @brief Assembles the matrix.
    * @param[in] scratch_data (see base class)
    * @param[in,out] copy_data (see base class)
    */
@@ -112,7 +112,7 @@ public:
 
 
   /**
-   * @brief Assembles the rhs
+   * @brief Assembles the rhs.
    * @param[in] scratch_data (see base class)
    * @param[in,out] copy_data (see base class)
    */
@@ -143,7 +143,7 @@ public:
   {}
 
   /**
-   * @brief Assembles the matrix
+   * @brief Assembles the matrix.
    * @param[in] scratch_data (see base class)
    * @param[in,out] copy_data (see base class)
    */
@@ -153,7 +153,7 @@ public:
                   StabilizedMethodsCopyData    &copy_data) override;
 
   /**
-   * @brief Assembles the rhs
+   * @brief Assembles the rhs.
    * @param[in] scratch_data (see base class)
    * @param[in,out] copy_data (see base class)
    */
@@ -183,7 +183,7 @@ public:
   TracerAssemblerSIPG() = default;
 
   /**
-   * @brief Interface for the call to matrix assembly
+   * @brief Interface for the call to matrix assembly.
    * @param[in]  scratch_data Scratch data containing the Tracer
    * information. It is important to note that the scratch data has to have been
    * re-inited before calling for matrix assembly.
@@ -196,7 +196,7 @@ public:
 
 
   /**
-   * @brief Interface for the call to rhs
+   * @brief Interface for the call to rhs.
    * @param[in]  scratch_data Scratch data containing the Tracer
    * information. It is important to note that the scratch data has to have been
    * re-inited before calling for matrix assembly.
@@ -230,7 +230,7 @@ public:
   {}
 
   /**
-   * @brief Interface for the call to matrix assembly
+   * @brief Interface for the call to matrix assembly.
    * @param[in]  scratch_data Scratch data containing the Tracer
    * information. It is important to note that the scratch data has to have been
    * re-inited before calling for matrix assembly.
@@ -243,7 +243,7 @@ public:
 
 
   /**
-   * @brief  Interface for the call to rhs
+   * @brief  Interface for the call to rhs.
    * @param[in]  scratch_data Scratch data containing the Tracer
    * information. It is important to note that the scratch data has to have been
    * re-inited before calling for matrix assembly.
@@ -280,7 +280,7 @@ public:
   {}
 
   /**
-   * @brief Assembles the matrix
+   * @brief Assembles the matrix.
    * @param[in] scratch_data (see base class)
    * @param[in,out] copy_data (see base class)
    */
@@ -289,7 +289,7 @@ public:
                   StabilizedMethodsCopyData    &copy_data) override;
 
   /**
-   * @brief Assembles the rhs
+   * @brief Assembles the rhs.
    * @param[in] scratch_data (see base class)
    * @param[in,out] copy_data (see base class)
    */

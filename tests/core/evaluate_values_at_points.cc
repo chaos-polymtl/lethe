@@ -38,7 +38,7 @@ using namespace dealii;
 
 /**
  * @brief Generates a simple linear scalar field function:
- * \f$ f = 1 + x + 2 * y + 3 * z \f$
+ * \f$ f = 1 + x + 2 * y + 3 * z \f$.
  *
  * @remark If dim = 2, \f$ z = 0\f$.
  *

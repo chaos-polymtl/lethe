@@ -3,7 +3,7 @@
 
 /**
  * @brief This test checks that the time step round-off errors
- * do not affect the end of the simulation
+ * do not affect the end of the simulation.
  */
 
 // Lethe

@@ -13,7 +13,7 @@
 using namespace dealii;
 
 /**
- * @brief Generates a 3D mesh of a waveguide embedded in a cylindrical cavity in which a liquid flows
+ * @brief Generates a 3D mesh of a waveguide embedded in a cylindrical cavity in which a liquid flows.
  *
  * The geometry consists of three sections joined along the z-axis:
  * - A bottom cylinder
@@ -87,7 +87,7 @@ public:
 
 private:
   /**
-   * @brief The function detailed_circle is a tool used in the core of the file
+   * @brief The function detailed_circle is a tool used in the core of the file.
    *
    * This function is an extension of the 2D part of the hyper_ball in-built
    * deal.ii function.

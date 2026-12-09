@@ -95,7 +95,7 @@ public:
 
   /**
    * @brief Carry out the operations required to rearrange the values of the
-   * previous solution at the end of a time step
+   * previous solution at the end of a time step.
    */
   virtual void
   percolate_time_vectors() = 0;
@@ -109,7 +109,7 @@ public:
   modify_solution(){};
 
   /**
-   * @brief Update non zero constraints if the boundary is time-dependent
+   * @brief Update non zero constraints if the boundary is time-dependent.
    */
   virtual void
   update_boundary_conditions(){};
@@ -142,19 +142,19 @@ public:
 
   /**
    * @brief pre_mesh_adaption Prepares the auxiliary physics variables for a
-   * mesh refinement/coarsening
+   * mesh refinement/coarsening.
    */
   virtual void
   pre_mesh_adaptation() = 0;
 
   /**
-   * @brief post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh
+   * @brief post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh.
    */
   virtual void
   post_mesh_adaptation() = 0;
 
   /**
-   * @brief Prepares auxiliary physics to write checkpoint
+   * @brief Prepares auxiliary physics to write checkpoint.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -162,7 +162,7 @@ public:
   write_checkpoint(const std::string &checkpoint_slot_label) = 0;
 
   /**
-   * @brief Set solution vector of Auxiliary Physics using checkpoint
+   * @brief Set solution vector of Auxiliary Physics using checkpoint.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */

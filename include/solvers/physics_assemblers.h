@@ -46,7 +46,7 @@ public:
                CopyDataType          &copy_data) = 0;
 
   /**
-   * @brief Default destructor
+   * @brief Default destructor.
    */
 
   virtual ~PhysicsAssemblerBase() = default;
@@ -69,7 +69,7 @@ class PhysicsFaceAssemblerBase
 {
 public:
   /**
-   * @brief Interface for the call to matrix assembly
+   * @brief Interface for the call to matrix assembly.
    * @param[in]  scratch_data Scratch data containing the physical solver
    * information. It is important to note that the scratch data has to have been
    * re-inited before calling for matrix assembly.
@@ -83,7 +83,7 @@ public:
 
 
   /**
-   * @brief Interface for the call to rhs
+   * @brief Interface for the call to rhs.
    * @param[in]  scratch_data Scratch data containing the physical solver
    * information. It is important to note that the scratch data has to have been
    * re-inited before calling for matrix assembly.
@@ -96,7 +96,7 @@ public:
                CopyDataType          &copy_data) = 0;
 
   /**
-   * @brief Default destructor
+   * @brief Default destructor.
    */
 
   virtual ~PhysicsFaceAssemblerBase() = default;

@@ -36,7 +36,7 @@ public:
 
   /**
    * @brief Calculate of the particle-point contact force using
-   * non-linear (Hertzian) model
+   * non-linear (Hertzian) model.
    *
    * @param particle_point_pairs_in_contact Required information for
    * calculation of the particle-point contact force
@@ -54,7 +54,7 @@ public:
 
   /**
    * @brief Calculate of the particle-line contact force using
-   * non-linear (Hertzian) model
+   * non-linear (Hertzian) model.
    *
    * @param particle_line_pairs_in_contact Required information for
    * calculation of the particle-line contact force
@@ -161,7 +161,7 @@ private:
   /**
    * @brief This private function is used to find the projection of point_p on
    * a line with beginning and ending vertices of point_a and point_b,
-   * respectively
+   * respectively.
    * @param point_p A point which is going to be projected on the line
    * @param point_a Beginning point of the line
    * @param point_b Ending point of the line

@@ -154,7 +154,7 @@ class ParticleFieldQCM
 {
 public:
   /**
-   * @brief Constructor
+   * @brief Constructor.
    *
    * @param triangulation The triangulation on which the particles reside
    * @param fe_degree The finite element degree used to interpolate the field
@@ -614,7 +614,7 @@ public:
 private:
   /**
    * @brief Calculate the characteristic radius of a sphere with a given volume (area in 2D):
-   * R = (2*dim*V/pi)^(1/dim) / 2
+   * R = (2*dim*V/pi)^(1/dim) / 2.
    *
    * @param volume value for which the equivalent radius of a sphere is calculated.
    *

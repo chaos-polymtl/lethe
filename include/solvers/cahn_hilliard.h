@@ -165,7 +165,7 @@ public:
   gather_output_hook() override;
 
   /**
-   * @brief Calculates the L2 error of the solution
+   * @brief Calculates the L2 error of the solution.
    */
   std::pair<double, double>
   calculate_L2_error();
@@ -177,7 +177,7 @@ public:
   finish_simulation() override;
 
   /**
-   * @brief Rearrange vector solution correctly for transient simulations
+   * @brief Rearrange vector solution correctly for transient simulations.
    */
   void
   percolate_time_vectors() override;
@@ -207,13 +207,13 @@ public:
 
   /**
    * @brief pre_mesh_adaption Prepares the auxiliary physics variables for a
-   * mesh refinement/coarsening
+   * mesh refinement/coarsening.
    */
   void
   pre_mesh_adaptation() override;
 
   /**
-   * @brief post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh
+   * @brief post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh.
    */
   void
   post_mesh_adaptation() override;
@@ -251,7 +251,7 @@ public:
 
 
   /**
-   * @brief Prepares Cahn-Hilliard to write checkpoint
+   * @brief Prepares Cahn-Hilliard to write checkpoint.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -259,7 +259,7 @@ public:
   write_checkpoint(const std::string &checkpoint_slot_label) override;
 
   /**
-   * @brief Allows Cahn-Hilliard physics to set-up solution vector from checkpoint file;
+   * @brief Allows Cahn-Hilliard physics to set-up solution vector from checkpoint file.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -276,7 +276,7 @@ public:
   gather_tables() override;
 
   /**
-   * @brief Returns the dof_handler of the Cahn-Hilliard physics
+   * @brief Returns the dof_handler of the Cahn-Hilliard physics.
    */
   const DoFHandler<dim> &
   get_dof_handler() override
@@ -300,14 +300,14 @@ public:
   set_initial_conditions() override;
 
   /**
-   * @brief Update non zero constraints if the boundary is time-dependent
+   * @brief Update non zero constraints if the boundary is time-dependent.
    */
   void
   update_boundary_conditions() override;
 
   /**
    * @brief Call for the solution of the linear system of equation using a strategy appropriate
-   * to the auxiliary physics
+   * to the auxiliary physics.
    *
    */
   void
@@ -412,13 +412,13 @@ private:
   }
 
   /**
-   *  @brief Assembles the matrix associated with the solver
+   *  @brief Assembles the matrix associated with the solver.
    */
   void
   assemble_system_matrix() override;
 
   /**
-   * @brief Assemble the rhs associated with the solver
+   * @brief Assemble the rhs associated with the solver.
    */
   void
   assemble_system_rhs() override;
@@ -447,7 +447,7 @@ private:
     StabilizedMethodsCopyData                            &copy_data);
 
   /**
-   * @brief Assemble the local rhs for a given cell
+   * @brief Assemble the local rhs for a given cell.
    *
    * @param cell The cell for which the local matrix is assembled.
    *
@@ -466,14 +466,14 @@ private:
     StabilizedMethodsCopyData                            &copy_data);
 
   /**
-   * @brief sets up the vector of assembler functions
+   * @brief sets up the vector of assembler functions.
    */
   virtual void
   setup_assemblers();
 
 
   /**
-   * @brief Copy local cell information to global matrix
+   * @brief Copy local cell information to global matrix.
    */
 
   virtual void
@@ -481,20 +481,20 @@ private:
     const StabilizedMethodsCopyData &copy_data);
 
   /**
-   * @brief Copy local cell rhs information to global rhs
+   * @brief Copy local cell rhs information to global rhs.
    */
 
   virtual void
   copy_local_rhs_to_global_rhs(const StabilizedMethodsCopyData &copy_data);
 
   /**
-   * @brief Calculate phase statistics for monitoring purposes
+   * @brief Calculate phase statistics for monitoring purposes.
    */
   void
   calculate_phase_statistics();
 
   /**
-   * @brief Writes the phase statistics to an output file
+   * @brief Writes the phase statistics to an output file.
    */
   void
   write_phase_statistics();
@@ -507,13 +507,13 @@ private:
   calculate_phase_energy();
 
   /*
-   * @brief Write the energy to an output file
+   * @brief Write the energy to an output file.
    */
   void
   write_phase_energy();
 
   /**
-   * @brief Calculates the barycenter of fluid 1 and its velocity
+   * @brief Calculates the barycenter of fluid 1 and its velocity.
    *
    * @param solution Cahn-Hilliard solution
    *

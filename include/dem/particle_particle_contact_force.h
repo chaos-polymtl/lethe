@@ -25,7 +25,7 @@
 using namespace dealii;
 
 /**
- * @brief Base class for the particle-particle contact force models
+ * @brief Base class for the particle-particle contact force models.
  *
  * This class does not implement any of the models but ensures that an interface
  * without template specialization is available. All the actual implementations
@@ -553,7 +553,7 @@ private:
 
   /**
    * @brief Apply the calculated force and torque on the local-ghost particle
-   * pair in contact. The contact force is only applied on the local particles
+   * pair in contact. The contact force is only applied on the local particles.
    *
    * @param[in] normal_force Contact normal force.
    * @param[in] tangential_force Contact tangential force.
@@ -1788,7 +1788,7 @@ private:
 
   /**
    * @brief Execute the contact calculation step for the particle-particle
-   * contact according to the contact type
+   * contact according to the contact type.
    *
    * @param[in] adjacent_particles_list Container of the adjacent particles of a
    * particle.

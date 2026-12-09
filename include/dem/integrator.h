@@ -10,7 +10,7 @@ using namespace dealii;
 
 /**
  * @brief Base interface for classes that carry out the integration of the velocity and
- * position of particles with inertia
+ * position of particles with inertia.
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
  */
@@ -19,7 +19,7 @@ class Integrator
 {
 public:
   /**
-   * @brief The constructor to the integrator class is currently blank
+   * @brief The constructor to the integrator class is currently blank.
    *
    * Eventually it might be a good idea to have the integration class contain
    * the index to the velocity property, the force property and the acceleration

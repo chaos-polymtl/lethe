@@ -312,12 +312,12 @@ public:
   double mass;
 
   /**
-   * @brief Particle's volume
+   * @brief Particle's volume.
    */
   double volume;
 
   /**
-   * @brief Surface energy
+   * @brief Surface energy.
    */
   double surface_energy;
 

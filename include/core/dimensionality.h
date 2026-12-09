@@ -51,7 +51,7 @@ namespace Parameters
 
     /**
      * @brief
-     * Declare the fundamental dimensions of the parameter file
+     * Declare the fundamental dimensions of the parameter file.
      *
      * @param[in,out] prm The parameter handler object
      */
@@ -60,7 +60,7 @@ namespace Parameters
 
     /**
      * @brief
-     * Parses the fundamental dimensions from the parameter file
+     * Parses the fundamental dimensions from the parameter file.
      *
      * @param[in] prm The parameter handler object
      */

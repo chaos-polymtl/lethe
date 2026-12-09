@@ -39,7 +39,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -48,7 +48,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -72,7 +72,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -81,7 +81,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */

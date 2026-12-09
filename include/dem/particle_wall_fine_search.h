@@ -10,7 +10,7 @@
 /**
  * @brief Iterate over the contact candidates from particle-wall broad search
  * (particle_wall_contact_pair_candidates) to add new contact pairs to the
- * particle_wall_pairs_in_contact container
+ * particle_wall_pairs_in_contact container.
  *
  * @param particle_wall_contact_pair_candidates The output of particle-wall broad search
  * which shows contact pair candidates
@@ -30,7 +30,7 @@ particle_wall_fine_search(
 /**
  * @brief Iterate over the contact candidates from particle-floating wall broad
  * search (particle_floating_wall_candidates) to add new contact pairs to the
- * particle_floating_wall_pairs_in_contact container
+ * particle_floating_wall_pairs_in_contact container.
  *
  * @param particle_floating_wall_contact_candidates The output of particle-floating wall
  * broad search which shows contact pair candidates
@@ -56,7 +56,7 @@ particle_floating_wall_fine_search(
 /**
  * @brief Iterate over the contact candidates from particle-floating mesh broad
  * search (particle_floating_mesh_contact_candidates) to add new contact pairs
- * to the particle_floating_mesh_potentially_in_contact container
+ * to the particle_floating_mesh_potentially_in_contact container.
  *
  * @param particle_floating_mesh_contact_candidates The output of particle-floating mesh
  * broad search which shows contact pair candidates

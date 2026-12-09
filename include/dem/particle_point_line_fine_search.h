@@ -65,7 +65,7 @@ particle_line_fine_search(
 /**
  * @brief This private function is used to find the projection of point_p on
  * a line with beginning and ending vertices of point_a and point_b,
- * respectively
+ * respectively.
  *
  * @param point_p A point which is going to be projected on the line
  * @param point_a Beginning point of the line

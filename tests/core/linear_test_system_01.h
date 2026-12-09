@@ -64,7 +64,7 @@ public:
   }
 
   /**
-   * @brief solve_linear_system
+   * @brief solve_linear_system.
    *
    * Solve the linear system of equation using LAPACK
    */

@@ -38,7 +38,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -47,7 +47,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -84,7 +84,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -93,7 +93,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -144,7 +144,7 @@ public:
 
 
   /**
-   * @brief assemble_rhs Assembles the weak form of: \f$-\beta_D  \mathbf{u} \f$
+   * @brief assemble_rhs Assembles the weak form of: \f$-\beta_D  \mathbf{u} \f$.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -229,7 +229,7 @@ public:
    * \f[
    * \boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\mu}{A_\mathrm{perm}}
    * \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
-   * \delta}\right] \boldsymbol{u} \f]
+   * \delta}\right] \boldsymbol{u}, \f]
    *
    * with \f$\mu\f$ the dynamic viscosity, \f$A_\mathrm{perm}\f$ the
    * permeability area, \f$\alpha_\mathrm{l}\f$ the liquid fraction,
@@ -251,7 +251,7 @@ public:
    * \f[
    * \boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\mu}{A_\mathrm{perm}}
    * \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
-   * \delta}\right] \boldsymbol{u} \f]
+   * \delta}\right] \boldsymbol{u}, \f]
    *
    * with \f$\mu\f$ the dynamic viscosity, \f$A_\mathrm{perm}\f$ the
    * permeability area, \f$\alpha_\mathrm{l}\f$ the liquid fraction,
@@ -381,7 +381,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -435,7 +435,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -490,7 +490,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -507,7 +507,7 @@ private:
 
 /**
  * @brief Assembles the core of the Navier-Stokes equation
- * using a Rheological model to predict non-Newtonian behaviors
+ * using a Rheological model to predict non-Newtonian behaviors.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -526,7 +526,7 @@ public:
   {}
 
   /**
-   * @brief Calculates an approximation of the gradient of the viscosity
+   * @brief Calculates an approximation of the gradient of the viscosity.
    * @param velocity_gradient The velocity gradient tensor on the quadrature point
      @param velocity_hessians The velocity hessian tensor on the quadrature point
      @param non_newtonian_viscosity The viscosity at which the gradient is calculated
@@ -577,7 +577,7 @@ public:
   };
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -586,7 +586,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -649,7 +649,7 @@ public:
 
   /**
    * @brief assemble_rhs Assembles the weak form of:
-   * \f$-\rho \mathbf{g} \beta (T - T_0)\f$
+   * \f$-\rho \mathbf{g} \beta (T - T_0)\f$.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */

@@ -43,14 +43,14 @@ class ConstantElectricPermittivity : public ElectricPermittivityModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   ConstantElectricPermittivity(const double p_electric_permittivity)
     : electric_permittivity(p_electric_permittivity)
   {}
 
   /**
-   * @brief Calculates the value of the electric permittivity
+   * @brief Calculates the value of the electric permittivity.
    * @param[in] field_values Value of the various fields on which the electric
    * permittivity depends.
    * @return Value of the electric permittivity calculated with the `field_values`.
@@ -62,7 +62,7 @@ public:
   };
 
   /**
-   * @brief Calculates, in a vector, values of electric permittivities
+   * @brief Calculates, in a vector, values of electric permittivities.
    * @param[in] field_vectors Vector of properties on which the electric
    * permittivities depend
    * @param[in,out] property_vector Values of the electric permittivities
@@ -76,7 +76,7 @@ public:
   }
 
   /**
-   * @brief Calculates the jacobian (the partial derivative) of the electric permittivity with respect to a field
+   * @brief Calculates the jacobian (the partial derivative) of the electric permittivity with respect to a field.
    * @param[in] field_values Value of the various fields on which the property
    * may depend.
    * @param[in] id Identifier of the field with respect to which the jacobian
@@ -92,7 +92,7 @@ public:
   };
 
   /**
-   * @brief Calculates, in a vector, the derivatives of the electric permittivity with respect to a field
+   * @brief Calculates, in a vector, the derivatives of the electric permittivity with respect to a field.
    * @param[in] field_vectors Vector for the values of the fields used to
    * evaluate the property
    * @param[in] id Identifier of the field with respect to which a derivative
@@ -121,7 +121,7 @@ class PolynomialElectricPermittivity : public ElectricPermittivityModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   PolynomialElectricPermittivity(
     const std::vector<double> &p_electric_permittivity_polynomial_coefficients)
@@ -132,7 +132,7 @@ public:
   }
 
   /**
-   * @brief Calculates the value of the electric permittivity
+   * @brief Calculates the value of the electric permittivity.
    * @param[in] field_values Value of the various fields on which the electric
    * permittivity depends.
    * @return Value of the electric permittivity calculated with the `field_values`.
@@ -159,7 +159,7 @@ public:
   }
 
   /**
-   * @brief Calculates, in a vector, values of electric permittivities
+   * @brief Calculates, in a vector, values of electric permittivities.
    * @param[in] field_vectors Vector of properties on which the electric
    * permittivities depend
    * @param[in,out] property_vector Values of the electric permittivities
@@ -191,7 +191,7 @@ public:
   }
 
   /**
-   * @brief Calculates the jacobian (the partial derivative) of the electric permittivity with respect to a field
+   * @brief Calculates the jacobian (the partial derivative) of the electric permittivity with respect to a field.
    * @param[in] field_values Value of the various fields on which the property
    * may depend.
    * @param[in] id Identifier of the field with respect to which the jacobian
@@ -235,7 +235,7 @@ public:
   }
 
   /**
-   * @brief Calculates, in a vector, the derivatives of the electric permittivity with respect to a field
+   * @brief Calculates, in a vector, the derivatives of the electric permittivity with respect to a field.
    * @param[in] field_vectors Vector for the values of the fields used to
    * evaluate the property
    * @param[in] id Identifier of the field with respect to which a derivative

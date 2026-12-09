@@ -51,7 +51,7 @@ namespace Parameters
 
 
     /**
-     * @brief ALE velocity function
+     * @brief ALE velocity function.
      */
     std::shared_ptr<Functions::ParsedFunction<dim>> velocity;
 

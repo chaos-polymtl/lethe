@@ -20,7 +20,7 @@
 using namespace dealii;
 
 /**
- * @brief A solver class for the Navier-Stokes equation using GLS stabilization
+ * @brief A solver class for the Navier-Stokes equation using GLS stabilization.
  *
  * @tparam dim An integer that denotes the dimension of the space in which
  * the flow is solved
@@ -47,7 +47,7 @@ public:
   ~FluidDynamicsMatrixBased();
 
   /**
-   * @brief solve Solves the Navier-Stokes problem
+   * @brief solve Solves the Navier-Stokes problem.
    *
    * This functions solves the problem defined by the Navier-Stokes parameter
    * by iterating through time or through the mesh refinements.
@@ -58,7 +58,7 @@ public:
 protected:
   /**
    * @brief setup_dofs_fd Setup the degree of freedom, system matrix and solution vectors
-   * Navier-Stokes problem
+   * Navier-Stokes problem.
    */
   virtual void
   setup_dofs_fd() override;
@@ -89,7 +89,7 @@ protected:
     double                                            time_step) override;
 
   /**
-   * @brief \f$ u_{n+1} = u_n + time_step * \sum_{i=1}^{N_{stages}} b_i * k_i \f$
+   * @brief \f$ u_{n+1} = u_n + time_step * \sum_{i=1}^{N_{stages}} b_i * k_i \f$.
    *
    * @param time_step The current time step to build the solution at the next time step
    */
@@ -97,7 +97,7 @@ protected:
   update_multi_stage_solution(double time_step) override;
 
   /**
-   * @brief Sets the initial condition for the solver
+   * @brief Sets the initial condition for the solver.
    *
    * If the simulation is restarted from a checkpoint, the initial solution
    * setting is bypassed and the checkpoint is instead read.
@@ -116,25 +116,25 @@ protected:
 
 protected:
   /**
-   *  @brief Assembles the matrix associated with the solver
+   *  @brief Assembles the matrix associated with the solver.
    */
   virtual void
   assemble_system_matrix() override;
 
   /**
-   * @brief Assemble the rhs associated with the solver
+   * @brief Assemble the rhs associated with the solver.
    */
   virtual void
   assemble_system_rhs() override;
 
   /**
-   * @brief  Updates the average velocity field solution in the multiphyscics interface
+   * @brief  Updates the average velocity field solution in the multiphyscics interface.
    */
   virtual void
   update_multiphysics_time_average_solution() override;
 
   /**
-   * @brief  Set-up the appropriate preconditioner
+   * @brief  Set-up the appropriate preconditioner.
    */
   void
   setup_preconditioner() override;
@@ -189,7 +189,7 @@ protected:
     StabilizedMethodsTensorCopyData<dim>                 &copy_data);
 
   /**
-   * @brief Assemble the local rhs for a given cell
+   * @brief Assemble the local rhs for a given cell.
    *
    * @param cell The cell for which the local matrix is assembled.
    *
@@ -208,14 +208,14 @@ protected:
     StabilizedMethodsTensorCopyData<dim>                 &copy_data);
 
   /**
-   * @brief sets up the vector of assembler functions
+   * @brief sets up the vector of assembler functions.
    */
   virtual void
   setup_assemblers();
 
 
   /**
-   * @brief Copy local cell information to global matrix
+   * @brief Copy local cell information to global matrix.
    */
 
   virtual void
@@ -223,7 +223,7 @@ protected:
     const StabilizedMethodsTensorCopyData<dim> &copy_data);
 
   /**
-   * @brief Copy local cell rhs information to global rhs
+   * @brief Copy local cell rhs information to global rhs.
    */
 
   virtual void
@@ -231,7 +231,7 @@ protected:
     const StabilizedMethodsTensorCopyData<dim> &copy_data);
 
   /**
-   * @brief Call for the assembly of the linear system of equation
+   * @brief Call for the assembly of the linear system of equation.
    *
    * @param initial_step Indicates if this is the first solution of the linear system.
    * If this is the case, the non_zero version of the constraints are used for
@@ -268,7 +268,7 @@ private:
 
 
   /**
-   * @brief GMRES solver with ILU(N) preconditioning or AMG preconditioning
+   * @brief GMRES solver with ILU(N) preconditioning or AMG preconditioning.
    * @param[in] absolute_residual Absolute residual for the solver stopping
    * criterion.
    * @param[in] relative_residual Relative residual for the solver stopping
@@ -279,7 +279,7 @@ private:
                      const double relative_residual);
 
   /**
-   * @brief BiCGStab solver with ILU(N) preconditioning
+   * @brief BiCGStab solver with ILU(N) preconditioning.
    * @param[in] absolute_residual Absolute residual for the solver stopping
    * criterion.
    * @param[in] relative_residual Relative residual for the solver stopping
@@ -290,20 +290,20 @@ private:
                         const double relative_residual);
   /**
    * @brief Direct solver using TrilinosWrappers::SolverDirect
-   * The use of this solver should be avoided for 3D problems
+   * The use of this solver should be avoided for 3D problems.
    */
   void
   solve_system_direct(const double absolute_residual,
                       const double relative_residual);
 
   /**
-   * @brief  Set-up AMG preconditioner
+   * @brief  Set-up AMG preconditioner.
    */
   void
   setup_AMG();
 
   /**
-   * @brief Set-up ILU preconditioner
+   * @brief Set-up ILU preconditioner.
    */
   void
   setup_ILU();

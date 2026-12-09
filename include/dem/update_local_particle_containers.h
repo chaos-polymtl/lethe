@@ -13,7 +13,7 @@ using namespace dealii;
 
 /**
  * @brief Update the iterators to local particles in a map of particles
- * (particle_container)
+ * (particle_container).
  *
  * @tparam dim Dimensionality of the geometry which contains the particles
  *
@@ -32,7 +32,7 @@ update_particle_container(
 
 /**
  * @brief Update the iterators to particles in pairs_in_contact
- * (output of particle-object fine search)
+ * (output of particle-object fine search).
  *
  * @tparam dim Dimensionality of the geometry which contains the particles
  * @tparam pairs_structure Adjacent particle-object pairs container type.

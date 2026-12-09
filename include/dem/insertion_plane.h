@@ -92,7 +92,7 @@ private:
     const Tensor<1, 3>                              &plane_normal_vector);
 
   /**
-   * @brief Store the location of the centers of all the cells that are in the plane
+   * @brief Store the location of the centers of all the cells that are in the plane.
    */
   void
   find_centers_of_inplane_cells();

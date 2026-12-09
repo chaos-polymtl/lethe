@@ -357,7 +357,7 @@ public:
 
   /**
    * @brief momentum_flux_jacobian Calculates the derivative of the
-   * evaporation momentum flux with respect to a field
+   * evaporation momentum flux with respect to a field.
    * @param field_vectors Map storing the vectors of the values for each field
    * on which the momentum flux may depend. Each vector contains the field
    * values at the points of interest.

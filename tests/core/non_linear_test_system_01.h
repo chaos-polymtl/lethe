@@ -8,7 +8,7 @@
 #include <core/physics_solver.h>
 
 /**
- * @brief The NonLinearProblemTestClass houses a very simple non-linear system that is used to test the various non-linear solvers
+ * @brief The NonLinearProblemTestClass houses a very simple non-linear system that is used to test the various non-linear solvers.
  *
  * The linear solution is obtained using LAPACK it uses a LAPACKMatrix and a
  * Vector to store the analytical jacobian and the right-hand side respectively
@@ -83,7 +83,7 @@ public:
   }
 
   /**
-   * @brief solve_linear_system
+   * @brief solve_linear_system.
    *
    * Solve the linear system of equation using LAPACK
    */

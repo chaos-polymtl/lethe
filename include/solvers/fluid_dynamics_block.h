@@ -69,13 +69,13 @@ public:
 
 private:
   /**
-   *  @brief Assembles the matrix associated with the solver
+   *  @brief Assembles the matrix associated with the solver.
    */
   void
   assemble_system_matrix() override;
 
   /**
-   * @brief Assemble the rhs associated with the solver
+   * @brief Assemble the rhs associated with the solver.
    */
   void
   assemble_system_rhs() override;
@@ -88,7 +88,7 @@ private:
   setup_preconditioner() override;
 
   /**
-   * @brief  Update the average velocity field solution in the multiphysics interface
+   * @brief  Update the average velocity field solution in the multiphysics interface.
    */
   virtual void
   update_multiphysics_time_average_solution() override;
@@ -116,7 +116,7 @@ private:
     StabilizedMethodsTensorCopyData<dim>                 &copy_data);
 
   /**
-   * @brief Assemble the local rhs for a given cell
+   * @brief Assemble the local rhs for a given cell.
    *
    * @param cell The cell for which the local matrix is assembled.
    *
@@ -135,14 +135,14 @@ private:
     StabilizedMethodsTensorCopyData<dim>                 &copy_data);
 
   /**
-   * @brief sets up the vector of assembler functions
+   * @brief sets up the vector of assembler functions.
    */
   void
   setup_assemblers();
 
 
   /**
-   * @brief Copy local cell information to global matrix
+   * @brief Copy local cell information to global matrix.
    */
 
   void
@@ -150,7 +150,7 @@ private:
     const StabilizedMethodsTensorCopyData<dim> &copy_data);
 
   /**
-   * @brief Copy local cell rhs information to global rhs
+   * @brief Copy local cell rhs information to global rhs.
    */
 
   void
@@ -190,7 +190,7 @@ private:
     double                                            time_step) override;
 
   /**
-   * @brief \f$ u_{n+1} = u_n + time_step * \sum_{i=1}^{N_{stages}} b_i * k_i \f$
+   * @brief \f$ u_{n+1} = u_n + time_step * \sum_{i=1}^{N_{stages}} b_i * k_i \f$.
    *
    * @param time_step The current time step to build the solution at the next time step
    */
@@ -198,7 +198,7 @@ private:
   update_multi_stage_solution(double time_step) override;
 
   /**
-   * @brief Sets the initial condition for the solver
+   * @brief Sets the initial condition for the solver.
    *
    * If the simulation is restarted from a checkpoint, the initial solution
    * setting is bypassed and the checkpoint is instead read.

@@ -86,7 +86,7 @@ public:
   TracerScratchData(const TracerScratchData<dim> &sd);
 
 
-  /** @brief Allocates the memory for the scratch
+  /** @brief Allocates the memory for the scratch.
    *
    * This function allocates the necessary memory for all members of the scratch
    *
@@ -142,7 +142,7 @@ public:
     const std::shared_ptr<Shape<dim>>                    &immersed_solid_shape);
 
 
-  /** @brief Reinitialize the velocity, calculated by the fluid dynamics while also taking into account ALE
+  /** @brief Reinitialize the velocity, calculated by the fluid dynamics while also taking into account ALE.
    *
    * @tparam VectorType The Vector type used for the solvers
    *
@@ -233,7 +233,7 @@ public:
     const std::shared_ptr<Functions::ParsedFunction<dim>> &drift_velocity);
 
   /**
-   * @brief Renitialize the content of the scratch data for mortar
+   * @brief Renitialize the content of the scratch data for mortar.
    *
    * @param[in] cell The cell over which the assembly is being carried.
    * This cell must be compatible with the FE which is used to fill the
@@ -248,7 +248,7 @@ public:
                 const Parameters::Mortar<dim> &mortar_parameters,
                 const double                  &time);
 
-  /** @brief Calculates the physical properties at a face
+  /** @brief Calculates the physical properties at a face.
    */
   void
   calculate_face_physical_properties();

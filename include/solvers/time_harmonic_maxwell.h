@@ -75,7 +75,7 @@ class TimeHarmonicMaxwell : public AuxiliaryPhysics<dim, VectorType>
 {
 public:
   /**
-   * @brief Constructor
+   * @brief Constructor.
    *
    * @param multiphysics_interface Interface to the auxiliary physics that will be
    * solved on top of a computational fluid dynamic simulation.
@@ -128,7 +128,7 @@ public:
 
   /**
    * @brief Carry out the operations required to rearrange the values of the
-   * previous solution at the end of a time step
+   * previous solution at the end of a time step.
    */
   virtual void
   percolate_time_vectors() override;
@@ -142,7 +142,7 @@ public:
   modify_solution() override;
 
   /**
-   * @brief Updates non zero constraints if the boundary is time-dependent
+   * @brief Updates non zero constraints if the boundary is time-dependent.
    */
   virtual void
   update_boundary_conditions() override;
@@ -166,19 +166,19 @@ public:
 
   /**
    * @brief pre_mesh_adaption Prepares the auxiliary physics variables for a
-   * mesh refinement/coarsening
+   * mesh refinement/coarsening.
    */
   virtual void
   pre_mesh_adaptation() override;
 
   /**
-   * @brief post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh
+   * @brief post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh.
    */
   virtual void
   post_mesh_adaptation() override;
 
   /**
-   * @brief Prepares auxiliary physics to write checkpoint
+   * @brief Prepares auxiliary physics to write checkpoint.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -186,7 +186,7 @@ public:
   write_checkpoint(const std::string &checkpoint_slot_label) override;
 
   /**
-   * @brief Set solution vector of Auxiliary Physics using checkpoint
+   * @brief Set solution vector of Auxiliary Physics using checkpoint.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -488,13 +488,13 @@ private:
   }
 
   /**
-   *  @brief Assemble the matrix associated with the solver
+   *  @brief Assemble the matrix associated with the solver.
    */
   void
   assemble_system_matrix() override;
 
   /**
-   * @brief Assemble the rhs associated with the solver
+   * @brief Assemble the rhs associated with the solver.
    */
   void
   assemble_system_rhs() override;

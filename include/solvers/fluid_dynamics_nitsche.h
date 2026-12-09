@@ -33,21 +33,21 @@ public:
 private:
   /**
    * @brief Adds the nitsche restriction to the global matrix and global rhs on
-   * the cells surrounding the immersed solid
+   * the cells surrounding the immersed solid.
    */
   template <bool assemble_matrix>
   void
   assemble_nitsche_restriction();
 
   /**
-   * @brief Calculates the force due to the fluid motion on the solid
+   * @brief Calculates the force due to the fluid motion on the solid.
    * @return Tensor of forces on the solid
    */
   Tensor<1, spacedim>
   calculate_forces_on_solid(const unsigned int i_solid);
 
   /**
-   * @brief Calculates the torque due to the fluid motion on the solid
+   * @brief Calculates the torque due to the fluid motion on the solid.
    * @return Tensor of torque on the solid. This is always a 3D tensor even in
    * 2D
    */
@@ -55,7 +55,7 @@ private:
   calculate_torque_on_solid(const unsigned int i_solid);
 
   /**
-   * @brief Calculates the torque due to the fluid motion on the solid
+   * @brief Calculates the torque due to the fluid motion on the solid.
    * @return Tensor of torque on the solid. This is always a 3D tensor even in
    * 2D
    */
@@ -63,7 +63,7 @@ private:
   calculate_torque_on_solid();
 
   /**
-   * @brief Post-process for forces on solid after an iteration
+   * @brief Post-process for forces on solid after an iteration.
    * @param i_solid is the solid index
    * @param first_solid_forces is a boolean set to true for the first call of
    * this method, used for table output formatting
@@ -73,7 +73,7 @@ private:
 
 
   /**
-   * @brief Post-process for torques on solid after an iteration
+   * @brief Post-process for torques on solid after an iteration.
    * @param i_solid is the solid index
    * @param first_solid_torques is a boolean set to true for the first call of
    * this method, used for table output formatting
@@ -83,7 +83,7 @@ private:
                             bool               first_solid_torques);
 
   /**
-   * @brief Call for the assembly of the matrix
+   * @brief Call for the assembly of the matrix.
    */
   virtual void
   assemble_system_matrix() override
@@ -92,7 +92,7 @@ private:
   }
 
   /**
-   * @brief Call for the assembly of the right-hand side
+   * @brief Call for the assembly of the right-hand side.
    */
   virtual void
   assemble_system_rhs() override
@@ -102,7 +102,7 @@ private:
 
   /**
    * @brief Same as in fluid_dynamics_matrix_based, but calls
-   * assemble_nitsche_restriction() when global matrix and rhs are assembled
+   * assemble_nitsche_restriction() when global matrix and rhs are assembled.
    *
    * @deprecated This function is to be deprecated when the new assembly
    * mechanism is integrated to this solver
@@ -112,7 +112,7 @@ private:
 
   /**
    * @brief Same as in fluid_dynamics_matrix_based, but calls
-   * assemble_nitsche_restriction() when rhs is assembled
+   * assemble_nitsche_restriction() when rhs is assembled.
    *
    * @deprecated This function is to be deprecated when the new assembly
    * mechanism is integrated to this solver
@@ -121,13 +121,13 @@ private:
   assemble_rhs();
 
   /**
-   * @brief Outputs a vtu file for each output frequency of the particles
+   * @brief Outputs a vtu file for each output frequency of the particles.
    */
   void
   output_solid_particles(const unsigned int i_solid);
   /**
    * @brief Outputs a vtu file for each output frequency of the solid
-   * triangulation
+   * triangulation.
    */
   void
   output_solid_triangulation(const unsigned int i_solid);
@@ -155,14 +155,14 @@ private:
 
   /**
    * @brief Write a gls_nitsche simulation checkpointing to allow for
-   * gls_nitsche simulation restart
+   * gls_nitsche simulation restart.
    */
   virtual void
   write_checkpoint() override;
 
   /**
    * @brief Read a gls_nitsche simulation checkpoint and initiate simulation
-   * restart
+   * restart.
    */
   virtual void
   read_checkpoint() override;

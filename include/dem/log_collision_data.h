@@ -147,7 +147,7 @@ get_location(const Particles::ParticleIterator<dim> &particle)
 
 /**
  * @brief This function is used to find the projection of vector_a on
- * vector_b
+ * vector_b.
  * @param[in] vector_a A vector which is going to be projected on vector_b
  * @param[in] vector_b The projection vector of vector_a
  * @return The projection of vector_a on vector_b

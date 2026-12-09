@@ -22,7 +22,7 @@ write_forces_torques_output_locally(
 /**
  * @brief write_forces_torques_output_results
  * Writes the results of force and torque calculations in a file, and it depends
- * on the verbosity, in the terminal
+ * on the verbosity, in the terminal.
  */
 void
 write_forces_torques_output_results(

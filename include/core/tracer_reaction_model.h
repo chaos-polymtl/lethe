@@ -11,7 +11,7 @@
 
 /**
  * @brief Computes the effective concentration above the threshold and with a
- * smooth transition
+ * smooth transition.
  *
  * This function prevents NaN in the reaction rate computations when the
  * reaction order is lower than 1 by introducing a small threshold value, to be
@@ -29,7 +29,7 @@ calculate_effective_concentration(const double C, const double threshold)
 
 /**
  * @brief Computes the derivative of effective concentration in regards to the
- * input concentration
+ * input concentration.
  *
  * @param[in] C Concentration value
  * @param[in] threshold Threshold value above which effective concentration will
@@ -490,7 +490,7 @@ private:
 };
 
 /**
- * @brief Reaction prefactor that depends on the Gaussian of the level set
+ * @brief Reaction prefactor that depends on the Gaussian of the level set.
  */
 class GaussianLevelsetTracerReactionPrefactor
   : public TracerReactionPrefactorModel

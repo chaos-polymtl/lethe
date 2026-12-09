@@ -40,7 +40,7 @@ public:
   using LSTransferType = MGTransferMatrixFree<dim, MGNumber>;
 
   /**
-   * @brief Constructor
+   * @brief Constructor.
    * @param[in] param Complete set of parameters for the CFD-DEM or VANS
    * simulations.
    * @param[in] dof_handler DoFHandler used to solve the VANS equation.
@@ -53,14 +53,14 @@ public:
     const DoFHandler<dim>                 &dof_handler_fe_q_iso_q1);
 
   /**
-   * @brief Creates the operator on a given level
+   * @brief Creates the operator on a given level.
    * @param[in] level Level on which the operator is created..
    */
   void
   create_level_operator(const unsigned int level) override;
 
   /**
-   * @brief Initializes the preconditioner
+   * @brief Initializes the preconditioner.
    * @param[in] simulation_control Simulation control object which is used to
    * obtain information on the time step.
    * @param[in] flow_control Flow controller which is used to provide volume
@@ -199,7 +199,7 @@ public:
 
 protected:
   /**
-   * @brief Read particles arising from a DEM simulation
+   * @brief Read particles arising from a DEM simulation.
    */
   virtual void
   read_dem();

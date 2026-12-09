@@ -341,7 +341,7 @@ protected:
   synchronize_particle_velocities();
 
   /**
-   * @brief Reports the ratio between the DEM time step and the Rayleigh time
+   * @brief Reports the ratio between the DEM time step and the Rayleigh time.
    *
    */
   void

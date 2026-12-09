@@ -11,7 +11,7 @@
 using namespace dealii;
 
 /**
- * @brief Implements the matrix-free operator for the VANS equations
+ * @brief Implements the matrix-free operator for the VANS equations.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam number Abstract type for number across the class (i.e., double).
@@ -26,7 +26,7 @@ public:
 
 
   /**
-   * @brief Constructor for the VANS operator
+   * @brief Constructor for the VANS operator.
    *
    * @param[in] cfd_dem_parameters The CFD-DEM parameters used for the
    * simulation. These parameters are notably used to distinguish between

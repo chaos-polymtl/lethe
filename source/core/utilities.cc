@@ -787,7 +787,7 @@ print_version_info(const ConditionalOStream &pcout)
 }
 
 /**
- * @brief Parse the arguments given to the application
+ * @brief Parse the arguments given to the application.
  *
  * @param[in] argc Number of arguments
  * @param[in] argv Array of strings representing the arguments
@@ -855,7 +855,7 @@ warn_deprecated_parameter_value(const std::string &parameter_name,
 }
 
 /**
- * @brief Print the parameters given by the parameter file of the application
+ * @brief Print the parameters given by the parameter file of the application.
  *
  * @param[in] pcout Parallel output stream
  * @param[in] prm Object containing the parameters parsed from the parameter

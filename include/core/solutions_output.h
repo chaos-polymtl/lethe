@@ -12,7 +12,7 @@
 using namespace dealii;
 
 /**
- * @brief Output the data out to "group_files" vtu files, with a pvtu file and a pvd to store the timing
+ * @brief Output the data out to "group_files" vtu files, with a pvtu file and a pvd to store the timing.
  *
  * This function outputs the data out to "group_files" vtu file that are
  * orchestrated by a .pvtu file. An additional pvd file takes care of storing
@@ -71,7 +71,7 @@ write_boundaries_vtu(const DataOutFaces<dim> &data_out,
                      const unsigned int digits      = 5);
 
 /**
- * @brief Output the Data Out Faces as vtu files, with a pvtu file and a pvd to store the timing
+ * @brief Output the Data Out Faces as vtu files, with a pvtu file and a pvd to store the timing.
  *
  * This function is used only when the mortar feature is enabled, since the
  * rotating domain changes its boundary position over time.

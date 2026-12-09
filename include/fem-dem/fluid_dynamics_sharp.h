@@ -43,7 +43,7 @@ public:
   solve() override;
 
   /**
-   * @brief Call for the assembly of the matrix
+   * @brief Call for the assembly of the matrix.
    */
   void
   assemble_system_matrix() override
@@ -52,7 +52,7 @@ public:
   }
 
   /**
-   * @brief Call for the assembly of the right-hand side
+   * @brief Call for the assembly of the right-hand side.
    */
   void
   assemble_system_rhs() override
@@ -88,7 +88,7 @@ private:
     StabilizedMethodsTensorCopyData<dim>                 &copy_data) override;
 
   /**
-   * @brief Assemble the local rhs for a given cell
+   * @brief Assemble the local rhs for a given cell.
    *
    * @param cell The cell for which the local matrix is assembled.
    *
@@ -107,7 +107,7 @@ private:
     StabilizedMethodsTensorCopyData<dim>                 &copy_data) override;
 
   /**
-   * @brief sets up the vector of assembler functions
+   * @brief sets up the vector of assembler functions.
    *
    * This function is modified compared to the GLS function to take into account
    * the cells that are cut or inside a particle. Refer to 2 different assembler
@@ -118,7 +118,7 @@ private:
 
 
   /**
-   * @brief Copy local cell information to global matrix
+   * @brief Copy local cell information to global matrix.
    *
    * This function is modified compared to the GLS function to take into account
    * the cells that are cut or inside a particle
@@ -129,7 +129,7 @@ private:
     const StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief Copy local cell rhs information to global rhs
+   * @brief Copy local cell rhs information to global rhs.
    *
    * This function is modified compared to the GLS function to take into account
    * the cells that are cut or inside a particle
@@ -140,7 +140,7 @@ private:
     const StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief Call for the assembly of the matrix and the right hand side
+   * @brief Call for the assembly of the matrix and the right hand side.
    *
    * @deprecated This function is to be deprecated when the non-linear solvers
    * have been refactored to call for rhs and matrix assembly seperately.
@@ -182,7 +182,7 @@ private:
 
 
   /**
-   * @brief Call for the assembly of the right hand side
+   * @brief Call for the assembly of the right hand side.
    *
    * @deprecated This function is to be deprecated when the non-linear solvers
    * have been refactored to call for rhs and matrix assembly seperately.
@@ -483,7 +483,7 @@ private:
 
 
   /**
-   * @brief Write a gls_sharp simulation checkpointing to allow for gls_sharp simulation restart
+   * @brief Write a gls_sharp simulation checkpointing to allow for gls_sharp simulation restart.
    *
    * This function stores all the previous' particles states in one file. Each
    * row corresponds to one particle state. The file is structured as follows:
@@ -541,7 +541,7 @@ private:
 
   /**
 * @brief
-Return a bool that describes  if a cell contains a specific point
+Return a bool that describes  if a cell contains a specific point.
 *
 * @param cell , The initial cell for which we want to check if the point is inside.
 *
@@ -588,7 +588,7 @@ Return a bool that describes  if a cell contains a specific point
 
   /**
    * @brief
-   *This function updates the precalculations for every immersed particle
+   *This function updates the precalculations for every immersed particle.
    */
   void
   update_precalculations_for_ib();

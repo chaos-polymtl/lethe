@@ -10,7 +10,7 @@ using namespace dealii;
 
 /**
  * @brief calculate_liquid_fraction Calculates the liquid fraction of a phase change material at
- * a temperature T
+ * a temperature T.
  *
  * @param T temperature at which to calculate the liquid fraction
  * @param phase_change_parameters
@@ -31,7 +31,7 @@ calculate_liquid_fraction(
 
 /**
  * @brief calculate_liquid_fraction Calculates the liquid fraction of a phase change material at
- * a temperature T
+ * a temperature T.
  *
  * @param T temperature at which to calculate the liquid fraction
  * @param T_solidus temperature

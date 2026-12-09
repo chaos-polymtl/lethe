@@ -348,7 +348,7 @@ sgn(const T val) noexcept
 
 
 /**
- * @brief Clip a property between a lower and a higher value
+ * @brief Clip a property between a lower and a higher value.
  * @tparam T argument's type
  * @param[in,out] lower Lower admissible value
  * @param[in,out] upper Upper admissible value
@@ -467,7 +467,7 @@ fill_string_vectors_from_file(
   const std::string                               &delimiter = " ");
 
 /**
- * @brief Creates the simulation output folder
+ * @brief Creates the simulation output folder.
  *
  * @param[in] dirname Output directory name
  */
@@ -483,7 +483,7 @@ void
 delete_output_folder(const std::string &dirname);
 
 /**
- * @brief Prints a string and then adds a line above and below made with dashes containing as many dashes as the string has characters+1
+ * @brief Prints a string and then adds a line above and below made with dashes containing as many dashes as the string has characters+1.
  *
  * For example, if the string to be printed is "Tracer" the result will be:
  * @code
@@ -1135,7 +1135,7 @@ get_penalty_factor(const unsigned int fe_degree,
 }
 
 /**
- * @brief Extract the keys from map object
+ * @brief Extract the keys from map object.
  *
  * @tparam key Key of the map
  * @tparam val Value of the map. This template parameter is not used.
@@ -1155,7 +1155,7 @@ extract_keys_from_map(const std::map<key, val> &map)
 }
 
 /**
- * @brief Extract the values from map object
+ * @brief Extract the values from map object.
  *
  * @tparam key Key of the map. This template parameter is not used.
  * @tparam val Value of the map.
@@ -1195,7 +1195,7 @@ void
 print_version_info(const ConditionalOStream &pcout);
 
 /**
- * @brief Parse the arguments given to the application
+ * @brief Parse the arguments given to the application.
  *
  * @param[in] argc Number of arguments
  * @param[in] argv Array of strings representing the arguments
@@ -1208,7 +1208,7 @@ std::tuple<std::map<std::string, bool>, std::vector<std::string>>
 parse_args(int argc, char **argv);
 
 /**
- * @brief Print the parameters given by the parameter file of the application
+ * @brief Print the parameters given by the parameter file of the application.
  *
  * @param[in] pcout Parallel output stream
  * @param[in] prm Object containing the parameters parsed from the parameter
@@ -1247,13 +1247,13 @@ print_comment_to_output_file(const ConditionalOStream &pcout,
                              ParameterHandler         &prm);
 
 /**
- * @brief Delete vtu and pvd files
+ * @brief Delete vtu and pvd files.
  */
 void
 delete_vtu_and_pvd_files(const std::string &output_path);
 
 /**
- * @brief Converts point to angle (in radians) based on rotation axis
+ * @brief Converts point to angle (in radians) based on rotation axis.
  * @param[in] point Point in cartesian coordinates
  * @param[in] center_of_rotation Center of rotation
  * @param[in] rotation_axis_direction Direction of rotation axis (x=0, y=1, z=2)
@@ -1284,7 +1284,7 @@ point_to_angle(const Point<dim>  &point,
 }
 
 /**
- * @brief Converts radius to point in cartesian coordinates based on rotation axis
+ * @brief Converts radius to point in cartesian coordinates based on rotation axis.
  * @param[in] radius Radial distance
  * @param[in] angle_rad Angle (in radians)
  * @param[in] center_of_rotation Center of rotation

@@ -29,7 +29,7 @@ using CahnHilliardAssemblerBase =
  * @brief Class that assembles the core of the Cahn-Hilliard equation :
  * \f$ \frac{d \phi}{dt} +  (u \cdot \nabla) \phi - \nabla \cdot (M(\phi)\nabla
  * \eta) = 0 \\ \eta -  \frac{\lambda}{\epsilon^2}(\phi^3 - \phi) + \lambda
- * \nabla^2 \phi + \xi \nabla^2 \eta  = 0 \f$
+ * \nabla^2 \phi + \xi \nabla^2 \eta  = 0 \f$.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -49,7 +49,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -58,7 +58,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -100,7 +100,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -109,7 +109,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -130,7 +130,7 @@ public:
 
 /**
  * @brief Class that assembles the boundary condition that allows a free angle of
- * contact, thus adding a degree of freedom to the problem
+ * contact, thus adding a degree of freedom to the problem.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -153,7 +153,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -162,7 +162,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -202,7 +202,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -212,7 +212,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */

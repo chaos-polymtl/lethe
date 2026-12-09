@@ -14,7 +14,7 @@ using namespace dealii;
 
 /**
  * @brief Calculate the stabilization parameter for the Navier-Stokes equations
- * in steady-state
+ * in steady-state.
  * @return Value of the stabilization parameter - tau
  *
  * @param u_mag Magnitude of the velocity
@@ -34,7 +34,7 @@ calculate_navier_stokes_gls_tau_steady(const double u_mag,
 
 /**
  * @brief Calculate the stabilization parameter for the transient Navier-Stokes
- * equations
+ * equations.
  *
  * @param u_mag Magnitude of the velocity
  * @param kinematic_viscosity Kinematic viscosity

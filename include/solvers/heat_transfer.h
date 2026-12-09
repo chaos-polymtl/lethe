@@ -494,13 +494,13 @@ private:
   }
 
   /**
-   *  @brief Assemble the matrix associated with the solver
+   *  @brief Assemble the matrix associated with the solver.
    */
   void
   assemble_system_matrix() override;
 
   /**
-   * @brief Assemble the rhs associated with the solver
+   * @brief Assemble the rhs associated with the solver.
    */
   void
   assemble_system_rhs() override;
@@ -529,7 +529,7 @@ private:
     StabilizedMethodsCopyData                            &copy_data);
 
   /**
-   * @brief Assemble the local rhs for a given cell
+   * @brief Assemble the local rhs for a given cell.
    *
    * @param cell The cell for which the local matrix is assembled.
    *
@@ -548,14 +548,14 @@ private:
     StabilizedMethodsCopyData                            &copy_data);
 
   /**
-   * @brief Set up the vector of assembler functions
+   * @brief Set up the vector of assembler functions.
    */
   virtual void
   setup_assemblers();
 
 
   /**
-   * @brief Copy local cell information to global matrix
+   * @brief Copy local cell information to global matrix.
    */
 
   virtual void
@@ -563,7 +563,7 @@ private:
     const StabilizedMethodsCopyData &copy_data);
 
   /**
-   * @brief Copy local cell rhs information to global rhs
+   * @brief Copy local cell rhs information to global rhs.
    */
 
   virtual void

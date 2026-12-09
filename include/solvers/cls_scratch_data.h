@@ -85,14 +85,14 @@ public:
   CLSScratchData(const CLSScratchData<dim> &sd);
 
 
-  /** @brief Allocates the memory for the scratch
+  /** @brief Allocates the memory for the scratch.
    *
    * This method allocates the necessary memory for all members of the scratch
    */
   void
   allocate() override;
 
-  /** @brief Reinitialize the content of the scratch
+  /** @brief Reinitialize the content of the scratch.
    *
    * Using the FeValues and the content of the solutions and previous solutions,
    * fills all of the class member of the scratch
@@ -145,7 +145,7 @@ public:
     const unsigned int                                   &neighbor_sub_face_no,
     const VectorType                                     &current_solution);
 
-  /** @brief Reinitialize the velocity, calculated by the Fluid Dynamics
+  /** @brief Reinitialize the velocity, calculated by the Fluid Dynamics.
    *
    * @tparam VectorType The Vector type used for the solvers
    *

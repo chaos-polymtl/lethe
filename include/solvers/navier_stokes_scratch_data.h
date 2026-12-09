@@ -105,7 +105,7 @@ public:
   NavierStokesScratchData(const NavierStokesScratchData<dim> &sd);
 
   /**
-   * @brief Allocates the memory for the scratch
+   * @brief Allocates the memory for the scratch.
    *
    * This function allocates the necessary memory for all members of the scratch
    */
@@ -145,7 +145,7 @@ public:
          const double                          pressure_scaling_factor);
 
   /**
-   * @brief enable_cls Enables the collection of the CLS data by the scratch
+   * @brief enable_cls Enables the collection of the CLS data by the scratch.
    *
    * @param fe FiniteElement associated with the CLS.
    *
@@ -163,7 +163,7 @@ public:
              const Parameters::CLS_PhaseFilter &phase_filter_parameters);
 
   /**
-   * @brief enable_cls Enables the collection of the CLS data by the scratch - function overload used in the copy constructor of NavierStokesScratchData
+   * @brief enable_cls Enables the collection of the CLS data by the scratch - function overload used in the copy constructor of NavierStokesScratchData.
    *
    * @param fe FiniteElement associated with the CLS.
    *
@@ -192,7 +192,7 @@ public:
                    const Mapping<dim>       &mapping);
 
   /**
-   * @brief Reinitialize the content of the scratch for the cls
+   * @brief Reinitialize the content of the scratch for the cls.
    *
    * @param cell The cell over which the assembly is being carried.
    * This cell must be compatible with the CLS FE and not the
@@ -227,7 +227,7 @@ public:
 
   /**
    * @brief enable_void_fraction Enables the collection of the void fraction
-   * data by the scratch
+   * data by the scratch.
    *
    * @param fe FiniteElement associated with the void fraction
    *
@@ -243,7 +243,7 @@ public:
 
   /**
    * @brief enable_particle_field_projection Enables the collection of the particle
-   * fields projection data by the scratch
+   * fields projection data by the scratch.
    *
    * @param[in] quadrature Quadrature rule of the Navier-Stokes problem assembly
    *
@@ -271,7 +271,7 @@ public:
     const FiniteElement<dim> &fe_particle_momentum_transfer_coefficient);
 
   /**
-   *  @brief Reinitialize the content of the scratch for the void fraction
+   *  @brief Reinitialize the content of the scratch for the void fraction.
    *
    * @param cell The cell over which the assembly is being carried.
    * This cell must be compatible with the void fraction FE and not the
@@ -305,7 +305,7 @@ public:
     const bool         enable_void_fraction_interpolation);
 
   /**
-   * @brief Reinitializes the fluid forces and torques on the particles in the cell to zero
+   * @brief Reinitializes the fluid forces and torques on the particles in the cell to zero.
    *
    * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
    */
@@ -326,7 +326,7 @@ public:
   extract_particle_properties();
 
   /**
-   * @brief Computes the cell void fraction
+   * @brief Computes the cell void fraction.
    *
    * @param[in] total_particle_volume The total volume of the particles in the
    * cell
@@ -541,7 +541,7 @@ public:
 
   /**
    * @brief enable_heat_transfer Enables the collection of the heat transfer
-   * data (Temperature field) by the scratch
+   * data (Temperature field) by the scratch.
    *
    * @param fe FiniteElement associated with the heat transfer.
    *
@@ -557,7 +557,7 @@ public:
 
   /**
    * @brief Reinitialize the content of the scratch for the heat transfer
-   * auxiliary physic
+   * auxiliary physic.
    *
    * @param cell The cell over which the assembly is being carried.
    * This cell must be compatible with the heat transfer FE and not the
@@ -579,7 +579,7 @@ public:
 
   /**
    * @brief enable_cahn_hilliard Enables the collection of the CahnHilliard data
-   * by the scratch
+   * by the scratch.
    *
    * @param fe FiniteElement associated with the CahnHilliard physics
    *
@@ -595,7 +595,7 @@ public:
     const Parameters::CahnHilliard &cahn_hilliard_parameters);
 
   /**
-   * @brief Enables the collection of the CahnHilliard data by the scratch
+   * @brief Enables the collection of the CahnHilliard data by the scratch.
    *
    * @param fe FiniteElement associated with the CahnHilliard physics
    *
@@ -611,7 +611,7 @@ public:
     const std::shared_ptr<CahnHilliardFilterBase> &cahn_hilliard_filter);
 
   /**
-   * @brief Reinitialize the content of the scratch for CH
+   * @brief Reinitialize the content of the scratch for CH.
    *
    * @param cell The cell over which the assembly is being carried.
    * This cell must be compatible with the CH FE and not the
@@ -627,13 +627,13 @@ public:
     const VectorType &current_filtered_solution);
 
   /**
-   * @brief enable_ale Enables the calculation of the ALE velocity
+   * @brief enable_ale Enables the calculation of the ALE velocity.
    */
   void
   enable_ale();
 
   /**
-   * @brief Renitialize the content of the scratch data for ALE
+   * @brief Renitialize the content of the scratch data for ALE.
    *
    * @param[in] ale ALE parameters
    */
@@ -641,14 +641,14 @@ public:
   reinit_ale(const Parameters::ALE<dim> &ale);
 
   /**
-   * @brief enable_mortar Enables the calculation of ALE velocity within the mortar feature
+   * @brief enable_mortar Enables the calculation of ALE velocity within the mortar feature.
    */
   void
   enable_mortar();
 
 
   /**
-   * @brief Renitialize the content of the scratch data for mortar
+   * @brief Renitialize the content of the scratch data for mortar.
    *
    * @param[in] cell The cell over which the assembly is being carried.
    * This cell must be compatible with the FE which is used to fill the

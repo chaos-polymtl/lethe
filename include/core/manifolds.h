@@ -17,7 +17,7 @@ namespace Parameters
   /**
    * @brief Manifolds - This class manages attaching manifolds to
    * faces when a manual attachment is required (for example if the mesh
-   * is coming from a GMSH file)
+   * is coming from a GMSH file).
    */
   class Manifolds
   {
@@ -170,7 +170,7 @@ public:
 
 
 /**
- * @brief Attaches manifold to boundaries of the triangulation
+ * @brief Attaches manifold to boundaries of the triangulation.
  *
  * @param triangulation The triangulation to manifolds are attached
  *

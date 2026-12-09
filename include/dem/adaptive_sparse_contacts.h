@@ -439,7 +439,7 @@ private:
   }
 
   /**
-   * @brief Set of locally owned and ghost cells: <local/ghost cells>
+   * @brief Set of locally owned and ghost cells: <local/ghost cells>.
    *
    * Used to loop over only the locally owned and ghost cells without looping
    * over all the cells in the triangulation numerous times.
@@ -448,13 +448,13 @@ private:
     local_and_ghost_cells;
 
   /**
-   * @brief Map of cell mobility status: <cell index: mobility status>
+   * @brief Map of cell mobility status: <cell index: mobility status>.
    */
   typename DEM::dem_data_structures<dim>::cell_index_int_map
     cell_mobility_status;
 
   /**
-   * @brief Vector of mobility status at nodes: [mobility status]
+   * @brief Vector of mobility status at nodes: [mobility status].
    *
    * Used to check the value at node to determine the mobility status of the
    * cell, this type of vector is used to allow update values in parallel.
@@ -462,13 +462,13 @@ private:
   LinearAlgebra::distributed::Vector<int> mobility_at_nodes;
 
   /**
-   * @brief Map of periodic nodes: <periodic node index: coinciding node index>
+   * @brief Map of periodic nodes: <periodic node index: coinciding node index>.
    */
   std::unordered_map<unsigned int, unsigned int> periodic_node_ids;
 
   /**
    * @brief Map of cell velocities and accelerations * dt:
-   * <cell iterator: <velocity, acceleration * dt>>
+   * <cell iterator: <velocity, acceleration * dt>>.
    */
   std::map<typename Triangulation<dim>::active_cell_iterator,
            std::pair<Tensor<1, 3>, Tensor<1, 3>>>

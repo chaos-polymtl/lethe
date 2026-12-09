@@ -11,7 +11,7 @@ class PhysicsScratchDataBase
 {
 public:
   /**
-   * @brief Default virtual destructor
+   * @brief Default virtual destructor.
    */
   virtual ~PhysicsScratchDataBase() = default;
 

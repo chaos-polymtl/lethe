@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief Tests the isothermal ideal gas density model. This model should always return rho_ref + 1/(RT)*p
+ * @brief Tests the isothermal ideal gas density model. This model should always return rho_ref + 1/(RT)*p.
  */
 
 // Lethe

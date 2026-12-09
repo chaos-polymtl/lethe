@@ -44,7 +44,7 @@ namespace BoundaryConditions
 
   /**
    * @brief This class manages the functions associated with function-type boundary conditions
-   * of the Cahn-Hilliard equations
+   * of the Cahn-Hilliard equations.
    */
   template <int dim>
   class CahnHilliardBoundaryFunctions
@@ -56,7 +56,7 @@ namespace BoundaryConditions
   };
 
   /**
-   * @brief Manage the boundary conditions for the Cahn-Hilliard solver
+   * @brief Manage the boundary conditions for the Cahn-Hilliard solver.
    *
    * It introduces the boundary functions and declares the boundary conditions
    * coherently.
@@ -114,7 +114,8 @@ namespace BoundaryConditions
 
 /**
  * @brief Class that implements a boundary conditions for the Cahn-Hilliard equation
- * where the phase and chemical potential are defined using individual functions
+ * where the phase and chemical potential are defined using individual
+ * functions.
  */
 template <int dim>
 class CahnHilliardFunctionDefined : public Function<dim>
@@ -134,7 +135,7 @@ public:
   {}
 
   /**
-   * @brief Calculates the value of a Function-type for the Cahn-Hilliard equations
+   * @brief Calculates the value of a Function-type for the Cahn-Hilliard equations.
    *
    * @param[in] p A point (generally a gauss point)
    * @param[in] component The vector component of the boundary condition (0-x,

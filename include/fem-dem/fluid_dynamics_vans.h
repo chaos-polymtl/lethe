@@ -264,7 +264,7 @@ protected:
 
 
   /**
-   * @brief Member Variables
+   * @brief Member Variables.
    */
 
   /// CFD-DEM simulation parameters containing all configuration options

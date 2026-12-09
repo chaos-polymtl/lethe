@@ -18,7 +18,7 @@ class PVDHandler
 {
 public:
   /**
-   * @brief save Saves the content of the pvd times_and_names to a file
+   * @brief save Saves the content of the pvd times_and_names to a file.
    *
    * @param filename Name of the file to which the PVDHandler content is save
    */
@@ -26,7 +26,7 @@ public:
   save(const std::string &filename) const;
 
   /**
-   * @brief read Reads the content of a pvd times_and_names checpoint
+   * @brief read Reads the content of a pvd times_and_names checpoint.
    *
    * @param filename Name of the file frin which the PVDHandler content is read
    */

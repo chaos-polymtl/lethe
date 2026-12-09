@@ -78,7 +78,7 @@ public:
   ~ConservativeLevelSet() = default;
 
   /**
-   * @brief Call for the assembly of the right-hand side
+   * @brief Call for the assembly of the right-hand side.
    *
    * @deprecated This function is to be deprecated when the new assembly mechanism
    * is integrated to this solver
@@ -95,7 +95,7 @@ public:
   gather_output_hook() override;
 
   /**
-   * @brief Calculates the L2 error of the solution
+   * @brief Calculates the L2 error of the solution.
    */
   double
   calculate_L2_error();
@@ -137,7 +137,7 @@ public:
                      const Parameters::FluidIndicator monitored_fluid);
 
   /**
-   * @brief Calculates the barycenter of the fluid and its velocity
+   * @brief Calculates the barycenter of the fluid and its velocity.
    *
    * @param[in] solution CLS solution
    *
@@ -150,7 +150,7 @@ public:
                        const VectorType       &current_solution_fd);
 
   /**
-   * @brief Computes the capillary time-step constraint
+   * @brief Computes the capillary time-step constraint.
    *
    * The time-step constraint for capillary-driven multiphase flows
    * is computed according to [1]:
@@ -187,7 +187,7 @@ public:
 
   /**
    * @brief Carry out the operations required to rearrange the values of the
-   * previous solution at the end of a time step
+   * previous solution at the end of a time step.
    */
   void
   percolate_time_vectors() override;
@@ -217,13 +217,13 @@ public:
 
   /**
    * @brief pre_mesh_adaption Prepares the auxiliary physics variables for a
-   * mesh refinement/coarsening
+   * mesh refinement/coarsening.
    */
   void
   pre_mesh_adaptation() override;
 
   /**
-   * @brief post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh
+   * @brief post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh.
    */
   void
   post_mesh_adaptation() override;
@@ -261,7 +261,7 @@ public:
                 const ComponentMask   &component_mask);
 
   /**
-   * @brief Prepares auxiliary physics to write checkpoint
+   * @brief Prepares auxiliary physics to write checkpoint.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -270,7 +270,7 @@ public:
 
 
   /**
-   * @brief Set solution vector of Auxiliary Physics using checkpoint
+   * @brief Set solution vector of Auxiliary Physics using checkpoint.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -316,14 +316,14 @@ public:
   set_initial_conditions() override;
 
   /**
-   * @brief Update non zero constraints if the boundary is time dependent
+   * @brief Update non zero constraints if the boundary is time dependent.
    */
   void
   update_boundary_conditions() override;
 
   /**
    * @brief Call for the solution of the linear system of equation using a strategy appropriate
-   * to the auxiliary physics
+   * to the auxiliary physics.
    */
   void
   solve_linear_system() override;
@@ -488,7 +488,7 @@ private:
   assemble_system_matrix_dg();
 
   /**
-   * @brief Assemble the rhs associated with the solver
+   * @brief Assemble the rhs associated with the solver.
    */
   void
   assemble_system_rhs() override;
@@ -528,7 +528,7 @@ private:
     StabilizedMethodsCopyData                            &copy_data);
 
   /**
-   * @brief Assemble the local rhs for a given cell
+   * @brief Assemble the local rhs for a given cell.
    *
    * @param cell The cell for which the local matrix is assembled.
    *
@@ -547,14 +547,14 @@ private:
     StabilizedMethodsCopyData                            &copy_data);
 
   /**
-   * @brief sets up the vector of assembler functions
+   * @brief sets up the vector of assembler functions.
    */
   virtual void
   setup_assemblers();
 
 
   /**
-   * @brief Copy local cell information to global matrix
+   * @brief Copy local cell information to global matrix.
    */
 
   virtual void
@@ -562,7 +562,7 @@ private:
     const StabilizedMethodsCopyData &copy_data);
 
   /**
-   * @brief Copy local cell rhs information to global rhs
+   * @brief Copy local cell rhs information to global rhs.
    */
 
   virtual void

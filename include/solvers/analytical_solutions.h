@@ -23,7 +23,7 @@ namespace AnalyticalSolutions
 
   /**
   * @brief Implements analytical solutions for the Navier-Stokes equations
-  * and the other physics supported by lethe
+  * and the other physics supported by lethe.
   *
   * @tparam dim An integer that denotes the dimension of the space in which
   * the flow is solved.
@@ -67,7 +67,7 @@ namespace AnalyticalSolutions
 
     /**
      * @brief Declare the parameters required by the analytical solution
-     * within a parameter file
+     * within a parameter file.
      *
      * @param[in,out] prm The parameter handler object.
      *
@@ -77,7 +77,7 @@ namespace AnalyticalSolutions
 
     /**
      * @brief Parse the parameters required by the analytical solution
-     * within a parameter file
+     * within a parameter file.
      *
      * @param[in] prm The parameter handler object.
      *
@@ -100,7 +100,7 @@ namespace AnalyticalSolutions
 
 
     /**
-     * @brief Enables the usage of the analytical solution
+     * @brief Enables the usage of the analytical solution.
      */
     void
     set_enable(bool is_enable)

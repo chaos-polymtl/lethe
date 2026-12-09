@@ -37,7 +37,7 @@ namespace Parameters
 
 
   /**
-   * @brief Extract the maximum number of all variable size sections within the parameter file
+   * @brief Extract the maximum number of all variable size sections within the parameter file.
    *
    * @param[in] file_name Name of the parameter file from which the sizes are
    * parsed
@@ -254,7 +254,7 @@ namespace Parameters
 
 
   /**
-   * @brief Phase change model for melting/freezing liquids
+   * @brief Phase change model for melting/freezing liquids.
    *
    * The model assumes that the phase change occurs between a solidus and
    * liquidus temperature. This defines a solidification interval which is used
@@ -421,7 +421,7 @@ namespace Parameters
   };
 
   /**
-   * @brief Tanh-based physical properties model to handle properties in/out of immersed solids
+   * @brief Tanh-based physical properties model to handle properties in/out of immersed solids.
    */
   struct ImmersedSolidTanhParameters
   {
@@ -453,7 +453,7 @@ namespace Parameters
 
   /**
    * @brief Gaussian-based physical properties model to handle properties at the
-   * interface of immersed solids and in the bulk of each phase
+   * interface of immersed solids and in the bulk of each phase.
    */
   struct ImmersedSolidGaussianParameters
   {
@@ -517,7 +517,7 @@ namespace Parameters
 
   /**
    * @brief SurfaceTensionParameters - Defines parameters for surface tension
-   * models
+   * models.
    */
   struct SurfaceTensionParameters
   {
@@ -1799,7 +1799,7 @@ namespace Parameters
   /**
    * @brief LinearSolver - Parameters that control the solution of the
    * linear system of equations that arise from the finite element problem for
-   * each of the physics available in Lethe
+   * each of the physics available in Lethe.
    */
   struct LinearSolver
   {
@@ -2096,7 +2096,7 @@ namespace Parameters
   };
 
   /**
-   * @brief Mesh Adaptation Parameters that can differ for each refinement variable
+   * @brief Mesh Adaptation Parameters that can differ for each refinement variable.
    */
   struct MultipleAdaptationParameters
   {

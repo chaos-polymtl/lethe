@@ -77,7 +77,7 @@ public:
   CahnHilliardScratchData(const CahnHilliardScratchData<dim> &sd);
 
 
-  /** @brief Allocates the necessary memory for all members of the scratch
+  /** @brief Allocates the necessary memory for all members of the scratch.
    */
   void
   allocate() override;
@@ -108,7 +108,7 @@ public:
          Function<dim>                 *source_function);
 
   /**
-   * @brief Reinitialize the content of the scratch data for the velocity
+   * @brief Reinitialize the content of the scratch data for the velocity.
    *
    * @param[in] cell The cell over which the assembly is being carried.
    * This cell must be compatible with the void fraction FE and not the

@@ -32,7 +32,7 @@ DeclExceptionMsg(
 
 /**
  * @brief A pure virtual class that serves as an interface for all
- * of the assemblers for the Navier-Stokes Equations
+ * of the assemblers for the Navier-Stokes Equations.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -48,7 +48,7 @@ using NavierStokesAssemblerBase =
  * @brief Assemble the core of the Navier-Stokes equation
  * according to the following weak form:
  * \f$\mathbf{u} \cdot \nabla \mathbf{u} - \nabla p - \nu \nabla^2 \mathbf{u}
- * =0 \f$ with an SUPG and PSPG stabilization
+ * =0 \f$ with an SUPG and PSPG stabilization.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -64,7 +64,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -73,7 +73,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -107,7 +107,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -116,7 +116,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -137,7 +137,7 @@ public:
  * rotation vector of the frame of reference and $\mathbf{r}$ is the position
  * vector (e.g. a vector between a point on the rotation axis and the gauss
  * point) By default, it is assumed that the rotation vector passes through the
- * point (0,0) in 2D or (0,0,0) in 3D
+ * point (0,0) in 2D or (0,0,0) in 3D.
  *
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -153,7 +153,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -162,7 +162,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -176,7 +176,7 @@ public:
 
 /**
  * @brief Class that assembles the core of the Navier-Stokes equation
- * using a Rheological model to predict non-Newtonian behaviors
+ * using a Rheological model to predict non-Newtonian behaviors.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -193,7 +193,7 @@ public:
   {}
 
   /**
-   * @brief Calculates an approximation of the gradient of the kinematic viscosity
+   * @brief Calculates an approximation of the gradient of the kinematic viscosity.
    * @param velocity_gradient The velocity gradient tensor on the quadrature point
      @param velocity_hessians The velocity hessian tensor on the quadrature point
      @param non_newtonian_viscosity The viscosity at which the gradient is calculated
@@ -244,7 +244,7 @@ public:
   };
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -253,7 +253,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -293,7 +293,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -303,7 +303,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -344,7 +344,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -354,7 +354,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -370,7 +370,7 @@ public:
  * @brief Assemble the core of the Navier-Stokes equation
  * according to the following weak form:
  * \f$\mathbf{u} \cdot \nabla \mathbf{u} - \nabla p - \nu \nabla^2 \mathbf{u}
- * =0 \f$ with a grad-div stabilization
+ * =0 \f$ with a grad-div stabilization.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -388,7 +388,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -397,7 +397,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -423,7 +423,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -432,7 +432,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -447,7 +447,7 @@ public:
 
 /**
  * @brief Assemble a Poisson problem for all velocity components and pressure variables
- * according to the following weak form: d^2 U/dx^2=0 and  d^2 P/dx^2=0
+ * according to the following weak form: d^2 U/dx^2=0 and  d^2 P/dx^2=0.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -462,7 +462,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -471,7 +471,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -506,7 +506,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -515,7 +515,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -551,7 +551,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    * @note This method is just for consistency and Neumann boundary traction doesn't
@@ -562,7 +562,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -579,7 +579,7 @@ public:
 
 /**
  * @brief Assemble the weak formulation of a Dirichlet boundary condition using the Nitsche method
- * according to the following weak form: (u_ib-u)-(u,grad v)
+ * according to the following weak form: (u_ib-u)-(u,grad v).
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  * @param boundary_condition The boundary condition objects us to store the function.
@@ -598,7 +598,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -607,7 +607,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -624,7 +624,7 @@ public:
 /**
  * @brief Assemble the special case of partial slip condition using the weak formulation of a Dirichlet boundary condition using the Nitsche method
  * according to the following weak form: beta n(nu-nv) +
- * mu/boundary_layer_thickness t(tu-tv)
+ * mu/boundary_layer_thickness t(tu-tv).
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  * @param boundary_condition The boundary condition objects us to store the function.
@@ -644,7 +644,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -653,7 +653,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -690,7 +690,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -699,7 +699,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -749,7 +749,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the weak form of: \f$-\mathbf{g} \times \alpha \times (T - T_0)\f$
+   * @brief assemble_rhs Assembles the weak form of: \f$-\mathbf{g} \times \alpha \times (T - T_0)\f$.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -790,7 +790,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix of: \f$-\beta_D  \mathbf{u} \f$
+   * @brief assemble_matrix Assembles the matrix of: \f$-\beta_D  \mathbf{u} \f$.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -800,7 +800,7 @@ public:
 
 
   /**
-   * @brief assemble_rhs Assembles the weak form of: \f$-\beta_D  \mathbf{u} \f$
+   * @brief assemble_rhs Assembles the weak form of: \f$-\beta_D  \mathbf{u} \f$.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -866,7 +866,7 @@ public:
    * \f[
    * \boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\nu}{A_\mathrm{perm}}
    * \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
-   * \delta}\right] \boldsymbol{u} \f]
+   * \delta}\right] \boldsymbol{u}, \f]
    *
    * with \f$\nu\f$ the kinematic viscosity, \f$A_\mathrm{perm}\f$ the
    * permeability area, \f$\alpha_\mathrm{l}\f$ the liquid fraction,
@@ -889,7 +889,7 @@ public:
    * \f[
    * \boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\nu}{A_\mathrm{perm}}
    * \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
-   * \delta}\right] \boldsymbol{u} \f]
+   * \delta}\right] \boldsymbol{u}, \f]
    *
    * with \f$\nu\f$ the kinematic viscosity, \f$A_\mathrm{perm}\f$ the
    * permeability area, \f$\alpha_\mathrm{l}\f$ the liquid fraction,

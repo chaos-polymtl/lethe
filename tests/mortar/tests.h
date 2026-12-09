@@ -23,7 +23,7 @@ using namespace dealii;
 
 /**
  * @brief Create grid with hyper_shell and hyper_shell geometries
- * Only the merged triangulation (and resulting grid) are stored
+ * Only the merged triangulation (and resulting grid) are stored.
  */
 template <int dim>
 void
@@ -121,7 +121,7 @@ hyper_cube_with_cylindrical_hole(const double        radius,
 }
 
 /**
- * @brief Create grid with hyper_ball_balanced and hyper_cube_with_cylindrical_hole geometries
+ * @brief Create grid with hyper_ball_balanced and hyper_cube_with_cylindrical_hole geometries.
  *
  * Only the merged triangulation (and resulting grid) are stored Consider a
  * tolerance of 1e-9 when merging boundary points
@@ -160,7 +160,7 @@ hyper_cube_with_cylindrical_hole_with_tolerance(const double radius,
 }
 
 /**
- * @brief TODO
+ * @brief TODO.
  */
 void
 split_hyper_cube(Triangulation<2> &tria,
@@ -196,7 +196,7 @@ split_hyper_cube(Triangulation<2> &tria,
 }
 
 /**
- * @brief TODO
+ * @brief TODO.
  */
 void
 split_hyper_cube(Triangulation<1> &tria,
@@ -227,7 +227,7 @@ split_hyper_cube(Triangulation<1> &tria,
 }
 
 /**
- * @brief TODO
+ * @brief TODO.
  */
 template <int dim>
 void
@@ -458,7 +458,7 @@ public:
 };
 
 /**
- * @brief Base class for the operator base
+ * @brief Base class for the operator base.
  */
 template <int dim,
           int n_components,
@@ -498,7 +498,7 @@ public:
   }
 
   /**
-   * @brief Create coupling operator
+   * @brief Create coupling operator.
    */
   void
   add_coupling(const std::shared_ptr<MortarManagerBase<dim>> mortar_manager,
@@ -813,7 +813,7 @@ private:
 
 
 /**
- * @brief Base class for the operator base
+ * @brief Base class for the operator base.
  */
 template <int dim,
           typename Number,
@@ -858,7 +858,7 @@ public:
 
 
   /**
-   * @brief Create coupling operator
+   * @brief Create coupling operator.
    *
    * @param[in] n_subdivisions Number of cells at the interface between inner
    * and outer domains
@@ -1222,7 +1222,7 @@ private:
 
 
 /**
- * @brief Base class for the operator base
+ * @brief Base class for the operator base.
  */
 template <int dim,
           int n_components,
@@ -1272,7 +1272,7 @@ public:
   }
 
   /**
-   * @brief Create coupling operator
+   * @brief Create coupling operator.
    */
   void
   add_coupling(const unsigned int n_subdivisions,
@@ -1643,7 +1643,7 @@ protected:
 
 
 /**
- * @brief Base class for the operator base
+ * @brief Base class for the operator base.
  */
 template <int dim,
           typename Number,
@@ -1706,7 +1706,7 @@ public:
   }
 
   /**
-   * @brief Create coupling operator
+   * @brief Create coupling operator.
    */
   void
   add_coupling(const std::shared_ptr<MortarManagerBase<dim>> mortar_manager,

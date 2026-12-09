@@ -23,7 +23,7 @@ class CopyData
 {
 public:
   /**
-   * @brief Constructor. Allocates the memory for the cell_matrix, cell_rhs and the local_dof_indices
+   * @brief Constructor. Allocates the memory for the cell_matrix, cell_rhs and the local_dof_indices.
    *
    * @param n_dofs Number of degrees of freedom per cell in the problem
    */
@@ -33,7 +33,7 @@ public:
     , local_dof_indices(n_dofs){};
 
   /**
-   * @brief Resets the cell_matrix and the cell_rhs to zero
+   * @brief Resets the cell_matrix and the cell_rhs to zero.
    */
   void
   reset()
@@ -87,7 +87,7 @@ public:
 
   /**
    * @brief Resets the cell_matrix, cell_rhs, strong_residual
-   * and strong_jacobian to zero
+   * and strong_jacobian to zero.
    */
   void
   reset()
@@ -238,7 +238,7 @@ public:
 
   /**
    * @brief Resets the cell_matrix, cell_rhs, strong_residual
-   * and strong_jacobian to zero
+   * and strong_jacobian to zero.
    */
   void
   reset()

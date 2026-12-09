@@ -130,7 +130,7 @@ public:
   value(const std::map<field, double> &fields_value) = 0;
 
   /**
-   * @brief vector_value Calculates the values of a physical property for multiple points
+   * @brief vector_value Calculates the values of a physical property for multiple points.
    * @param field_vectors
    */
   virtual void
@@ -139,7 +139,7 @@ public:
 
   /**
    * @brief jacobian Calcualtes the jacobian (the partial derivative) of the physical
-   * property with respect to a field
+   * property with respect to a field.
    * @param field_values Value of the various fields on which the property may depend.
    * @param id Indicator of the field with respect to which the jacobian
    * should be calculated
@@ -150,7 +150,7 @@ public:
   jacobian(const std::map<field, double> &field_values, const field id) = 0;
 
   /**
-   * @brief vector_jacobian Calculate the derivative of the property with respect to a field
+   * @brief vector_jacobian Calculate the derivative of the property with respect to a field.
    * @param field_vectors Vector for the values of the fields used to evaluate the property
    * @param id Identifier of the field with respect to which a derivative should be calculated
    * @param jacobian Vector of the value of the derivative of the property with respect to the field id
@@ -164,7 +164,7 @@ public:
   /**
    * @brief Provides the physical property with the simulation control object ensuring
    * that the PhysicalPropertyModel can calculate physical properties that
-   * depend on time or time-history
+   * depend on time or time-history.
    *
    * @param p_simulation_control shared pointed to a SimulationControl object. A copy of this shared pointer is stored in the physical property.
    */
