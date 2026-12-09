@@ -56,17 +56,19 @@ particle_floating_wall_fine_search(
     &particle_floating_wall_in_contact);
 
 /**
- * @brief Find the particle-triangle pairs of a solid surface and store them in
- * particle_triangle_pairs. A pair represent a particle that is potentially in
- * contact with a triangle.
+ * @brief Find the triangle-particles pairs of a solid surface and store them in
+ * triangle_particles_potentially_in_contact_map. A pair represent a particle
+ * that is potentially in contact with a triangle.
  *
- * The candidates of a triangle are the particles of the background cells
- * given by the broad search. Every candidate becomes a particle-triangle pair.
+ * The contact candidates of a triangle are the particles that are owned by the
+ * candidate background cells of that same triangle. Those candidate background
+ * cells are given by the broad search. Every contact candidate is stored inside
+ * a map specific to the triangle.
  *
- * A pair found by the previous fine search of the solid surface keeps its
- * contact information, which holds the history of the contact (tangential
- * displacement and rolling resistance spring torque). The pairs that are not
- * found again are removed.
+ * A contact candidate found by the previous fine search of the solid surface
+ * keeps its contact information, which holds the history of the contact
+ * (tangential displacement and rolling resistance spring torque). The contact
+ * candidate that are not found again are removed.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  *

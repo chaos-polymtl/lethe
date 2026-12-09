@@ -17,17 +17,16 @@ find_triangle_background_cell_pairs(
   typename DEM::dem_data_structures<dim>::triangle_background_cell_candidates
     &triangle_background_cell_pairs)
 {
-  triangle_background_cell_pairs.clear();
-
   // One pair per mapped triangle
+  triangle_background_cell_pairs.clear();
   triangle_background_cell_pairs.reserve(mapped_triangles.size());
 
   // The background cells already paired with the current triangle. A triangle
   // is mapped to several background cells that are next to each other, so
   // their neighbor lists overlap: on a structured 3D mesh, two background cells
   // that share a face have 18 of their 27 neighbors in common. Without this
-  // set, the same background cell would be stored several times for the
-  // triangle. It is declared outside of the loop to reuse its memory.
+  // set, the same background cell would be stored several times for the same
+  // triangle.
   ankerl::unordered_dense::set<types::global_cell_index>
     paired_background_cells;
 

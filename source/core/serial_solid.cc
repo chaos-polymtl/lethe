@@ -149,8 +149,8 @@ std::vector<std::pair<
 SerialSolid<dim, spacedim>::map_solid_in_background_triangulation(
   const BackgroundCellsSearchTree<spacedim> &background_cells_search_tree)
 {
-  // One entry per triangle (solid cell) mapped to at least one background
-  // cell: the triangle and the background cells to which it is mapped
+  // Each pair contained in this vector stores the mapped background cells for
+  // a given triangle (solid cell).
   std::vector<std::pair<
     typename Triangulation<dim, spacedim>::active_cell_iterator,
     std::vector<typename Triangulation<spacedim>::active_cell_iterator>>>
@@ -175,8 +175,8 @@ SerialSolid<dim, spacedim>::map_solid_in_background_triangulation(
       std::vector<typename BackgroundCellsSearchTree<spacedim>::CubeAndIndex>
         intersected_cubes;
 
-      // Vector that will contain the background cells to which this triangle
-      // is mapped. It is declared outside of the loop to reuse its memory.
+      // Vector that will contain the background cells that will be mapped to
+      // this triangle. It is declared outside of the loop to reuse its memory.
       std::vector<typename Triangulation<spacedim>::active_cell_iterator>
         mapped_background_cells;
 
@@ -184,8 +184,7 @@ SerialSolid<dim, spacedim>::map_solid_in_background_triangulation(
       // active cell index
       for (const auto &this_triangle : solid_tria->active_cell_iterators())
         {
-          // Loop on the vertex of the triangle and store the location of its
-          // vertex
+          // Loop on the vertex of this_triangle and store their location
           for (unsigned int v = 0; v < this_triangle->n_vertices(); ++v)
             triangles[v] = this_triangle->vertex(v);
 
@@ -197,30 +196,34 @@ SerialSolid<dim, spacedim>::map_solid_in_background_triangulation(
                             this_triangle->bounding_box()),
                           std::back_inserter(intersected_cubes));
 
-          // For each intersected_cubes, we check the distance of its center to
-          // the triangle. If the distance is smaller than the diameter of
-          // the background cell, we map the background cell to the triangle.
+          // For each intersected_cubes, we check the distance of its center,
+          // which is also the center of the linked background cell, to the
+          // triangle. If this distance is smaller than the diameter of linked
+          // the background cell, we map that same background cell to the
+          // triangle.
           mapped_background_cells.clear();
+
+          // Loop on the cubes
           for (const auto &intersected_cube : intersected_cubes)
             {
               // Get the index of the cell associated with the cube.
               const unsigned int local_index = intersected_cube.second;
 
-              // Distance between the triangle and the cell center.
+              // Distance between the triangle and the cube/cell center.
               const double distance =
                 LetheGridTools::find_point_triangle_distance(
                   triangles, local_background_cell_centers[local_index]);
 
               // If the distance between the background cell center and the
               // triangle is smaller than the diameter of the cell,
-              // the triangle is mapped to the cell.
+              // the background cell is mapped to the triangle.
               if (distance < local_background_cell_diameters[local_index])
                 mapped_background_cells.emplace_back(
                   local_background_cells[local_index]);
             }
 
-          // Only the triangles mapped to a background cell of this processor
-          // are stored
+          // Only the triangles with at least one mapped background cell (that
+          // is locally owned) are stored
           if (!mapped_background_cells.empty())
             mapped_solid.emplace_back(this_triangle, mapped_background_cells);
         }
