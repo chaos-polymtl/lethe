@@ -4,9 +4,11 @@
 /**
  * @brief Tests the effective medium models of the electromagnetic properties
  * of a mixture of a fluid (phase 1) and an unresolved dispersed phase
- * (phase 2). The Bruggeman model is checked against reference values. The none
- * model and the field dependencies of the models are also tested. For each
- * check, the computed and the expected values are printed.
+ * (phase 2).
+ *
+ * The Bruggeman model is checked against reference values. The none model and
+ * the field dependencies of the models are also tested. For each check, the
+ * computed and the expected values are printed.
  */
 
 // C++
@@ -210,8 +212,10 @@ namespace
 
   /**
    * @brief Prints a computed complex value and its expected value, and checks
-   * that they agree. The tolerance is relative to the magnitude of the
-   * expected value, or absolute if this magnitude is smaller than one.
+   * that they agree.
+   *
+   * The tolerance is relative to the magnitude of the expected value, or
+   * absolute if this magnitude is smaller than one.
    *
    * @param[in] computed Computed value.
    * @param[in] expected Expected value.
@@ -248,9 +252,11 @@ namespace
   }
 
   /**
-   * @brief Tests the Bruggeman model against reference values. Each case is a
-   * mixture at a given void fraction and temperature, for which the effective
-   * permittivity and permeability are compared with their expected values.
+   * @brief Tests the Bruggeman model against reference values.
+   *
+   * Each case is a mixture at a given void fraction and temperature, for which
+   * the effective permittivity and permeability are compared with their
+   * expected values.
    */
   void
   test_bruggeman_values()
@@ -507,10 +513,11 @@ namespace
   }
 
   /**
-   * @brief Tests the field dependencies of the effective medium models. The
-   * Bruggeman model depends on a field if one of the models of its two phases
-   * depends on it, and it also depends on the void fraction. The none model
-   * only depends on the fields on which the models of the fluid depend.
+   * @brief Tests the field dependencies of the effective medium models.
+   *
+   * The Bruggeman model depends on a field if one of the models of its two
+   * phases depends on it, and it also depends on the void fraction. The none
+   * model only depends on the fields on which the models of the fluid depend.
    */
   void
   test_dependencies()

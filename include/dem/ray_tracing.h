@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2025-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_ray_tracing_h
@@ -179,6 +179,7 @@ private:
 
   /**
    * @brief The timer that keeps track of the time spent in some functions.
+   *
    * Currently, the only function for which timing is monitored is load
    * balancing.
    */

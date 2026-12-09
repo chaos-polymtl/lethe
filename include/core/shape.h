@@ -40,8 +40,9 @@
 using namespace dealii;
 
 /**
- * @brief A base class used to represent geometrical entities. Its main uses
- * are to return signed distance and its gradient. It inherits
+ * @brief A base class used to represent geometrical entities.
+ *
+ * Its main uses are to return signed distance and its gradient. It inherits
  * AutoDerivativeFunction so that it can evaluate gradients even when they are
  * not implemented analytically.
  *
@@ -53,7 +54,8 @@ class Shape : public AutoDerivativeFunction<dim>
 {
 public:
   /**
-   * @brief enum class that associate an integer index tp each type of shape.
+   * @brief enum class that associates an integer index to each type of shape.
+   *
    * The enumerator names are the values of the "type" parameter of the
    * particles.
    */
@@ -77,7 +79,7 @@ public:
   } type;
 
   /**
-   * @brief A general constructor for the Shapes
+   * @brief A general constructor for the Shapes.
    *
    * @param radius The effective radius to be set for the shape. It's necessary for some calculations since not all shapes are spheres.
    * @param position The position to set the shape at
@@ -97,7 +99,8 @@ public:
 
   /**
    * @brief Return the evaluation of the signed distance function of this solid
-   * at the given point evaluation point
+   * at the given point evaluation point.
+   *
    * Most level set functions implemented come from Inigo Quilez:
    * iquilezles.org/articles/distfunctions
    *
@@ -111,7 +114,7 @@ public:
   /**
    * @brief Return the evaluation of the signed distance function of this solid
    * at the given point evaluation point with a guess for the cell containing
-   * the evaluation point
+   * the evaluation point.
    * @param evaluation_point The point at which the function will be evaluated
    * @param cell The cell that is likely to contain the evaluation point
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
@@ -772,6 +775,7 @@ public:
 
   /**
    * @brief Check if the bounding box of this shape and another one are overlapping.
+   *
    * This function uses the Separating Axis Theorem (SAT) to perform the
    * bounding box check.
    * @param shape The shape with which the distance is evaluated
@@ -1060,7 +1064,7 @@ public:
   }
 
   /**
-   * @brief Return the analytical gradient of the distance
+   * @brief Return the analytical gradient of the distance.
    * @param evaluation_point The point at which the function will be evaluated
    * @param cell The cell that is likely to contain the evaluation point
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
@@ -1073,16 +1077,15 @@ public:
 
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   virtual std::shared_ptr<Shape<dim>>
   static_copy() const = 0;
 
 
   /**
-   * @brief
-   * Sets the closest_point parameter to be the point on the surface of the
-   * shape which has the minimal distance from the given point p
+   * @brief Sets the closest_point parameter to be the point on the surface of the
+   * shape which has the minimal distance from the given point p.
    *
    * @param p The point at which the evaluation is performed
    * @param closest_point The reference to the closest point. This point will be modified by the function.
@@ -1098,8 +1101,7 @@ public:
   closest_surface_point(const Point<dim> &p, Point<dim> &closest_point) const;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    *
    * @return The displaced volume, or 0 for shapes whose volume is not
    * computed. The caller is responsible to handle this second case (0)
@@ -1110,8 +1112,7 @@ public:
 
 
   /**
-   * @brief
-   * Return the curvature of the level set at a given point.
+   * @brief Return the curvature of the level set at a given point.
    */
   virtual double
   local_curvature_radius(Point<dim> p)
@@ -1135,8 +1136,7 @@ public:
                     this->effective_radius * 1e2);
   }
   /**
-   * @brief
-   * Return the curvature of the level at a given point using the cell guess
+   * @brief Return the curvature of the level set at a given point using the cell guess
    * functions.
    * @param cell The cell that is likely to contain the evaluation point
    * @param p The point where the curvature is evaluated.
@@ -1171,8 +1171,7 @@ public:
   }
 
   /**
-   * @brief
-   * Sets a new position for the shape
+   * @brief Sets a new position for the shape.
    *
    * @param new_position The new position the shape will be placed at
    */
@@ -1184,8 +1183,7 @@ public:
   }
 
   /**
-   * @brief
-   * Sets a new orientation for the shape
+   * @brief Sets a new orientation for the shape.
    *
    * @param new_orientation The new orientation the shape will be set at
    */
@@ -1230,7 +1228,7 @@ public:
   }
 
   /**
-   * @brief Returns the orientation of the shape
+   * @brief Returns the orientation of the shape.
    *
    */
   inline virtual Tensor<1, 3>
@@ -1240,7 +1238,7 @@ public:
   }
 
   /**
-   * @brief Returns the orientation of the shape
+   * @brief Returns the orientation of the shape.
    *
    */
   inline virtual Tensor<2, 3>
@@ -1250,7 +1248,7 @@ public:
   }
 
   /**
-   * @brief Returns the bounding box half length
+   * @brief Returns the bounding box half length.
    *
    */
   inline virtual Tensor<1, dim>
@@ -1260,7 +1258,7 @@ public:
   }
 
   /**
-   * @brief Returns the bounding box position
+   * @brief Returns the bounding box position.
    *
    */
   inline virtual Point<dim>
@@ -1278,22 +1276,22 @@ public:
 
 
   /**
-   * @brief Clear the cache of the shape
+   * @brief Clear the cache of the shape.
    *
    */
   virtual void
   clear_cache();
 
   /**
-   * @brief
+   * @brief Returns the centered and aligned point used on the level set
+   * evaluation.
+   *
    * Most value functions assume that the particle's position is at the origin
    * and that the shape is aligned with one of the main axes. This function
    * returns a point that is rotated and translated, in accordance with the
    * current shape position and orientation, so that subsequent calculations
    * for the value function are made more easily; it abstracts a step that is
    * required in the value function for most shapes.
-   *
-   * Returns the centered and aligned point used on the level set evaluation.
    *
    * @param evaluation_point The point that will be recentered and realigned
    * @return The aligned and centered point
@@ -1302,8 +1300,7 @@ public:
   align_and_center(const Point<dim> &evaluation_point) const;
 
   /**
-   * @brief
-   * This function applies the inverse operation of align_and_center
+   * @brief This function applies the inverse operation of align_and_center.
    *
    * Returns the centered and aligned point used on the level set evaluation in
    * the global reference frame.
@@ -1315,9 +1312,9 @@ public:
   reverse_align_and_center(const Point<dim> &evaluation_point) const;
 
   /**
-   * @brief
-   * This function returns a point in a string of text. This is used in the
-   * cache of the shape.
+   * @brief Returns a point in a string of text.
+   *
+   * This is used in the cache of the shape.
    *
    * @param evaluation_point is the point that is transformed to its text form.
    */
@@ -1326,6 +1323,7 @@ public:
 
   /**
    * @brief Defines if this shape is part of a composite.
+   *
    * If true, cache management is deactivated and delegated to the upper level
    * shape, to avoid cache duplication.
    * @param is_part_of_a_composite is true if this shape is a constituent of a composite shape
@@ -1337,9 +1335,8 @@ public:
   }
 
   /**
-   * @brief
-   * Sets the layer thickening value (positive or negative) of the particle's
-   * shape
+   * @brief Sets the layer thickening value (positive or negative) of the particle's
+   * shape.
    *
    * @param the_layer_thickening Thickness to be artificially added to the particle.
    * A negative value will decrease the particle's thickness by subtracting a
@@ -1352,8 +1349,7 @@ public:
   }
 
   /**
-   * @brief
-   * Function that return the XYZ rotation angles from a rotation matrix
+   * @brief Function that returns the XYZ rotation angles from a rotation matrix.
    *
    * @param rotation_matrix_representation The rotation matrix.
    */
@@ -1410,7 +1406,7 @@ class Sphere : public Shape<dim>
 {
 public:
   /**
-   * @brief Constructor for a sphere
+   * @brief Constructor for a sphere.
    * @param radius The sphere radius
    * @param position The sphere center
    * @param orientation The sphere orientation
@@ -1443,13 +1439,13 @@ public:
 
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief Return the analytical gradient of the distance
+   * @brief Return the analytical gradient of the distance.
    * @param evaluation_point The point at which the function will be evaluated
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
    */
@@ -1458,8 +1454,7 @@ public:
            const unsigned int component = 0) const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -1468,7 +1463,7 @@ public:
   set_position(const Point<dim> &position) override;
 
   /**
-   * @brief Return the manifold of the sphere as a spherical manifold center at the position of the shape.
+   * @brief Return the manifold of the sphere as a spherical manifold centered at the position of the shape.
    */
   virtual std::shared_ptr<Manifold<dim - 1, dim>>
   get_shape_manifold() override;
@@ -1526,8 +1521,7 @@ public:
                     bool exact_distance_outside_of_contact = false) override;
 
   /**
-   * @brief
-   * Return the curvature of the level set at a given point
+   * @brief Return the curvature of the level set at a given point.
    *
    * @param p The point where the curvature is evaluated.
    */
@@ -1535,8 +1529,7 @@ public:
   local_curvature_radius(Point<dim> p) override;
 
   /**
-   * @brief
-   * Return the curvature of the level set at a given point using the
+   * @brief Return the curvature of the level set at a given point using the cell guess.
    * @param cell The cell that is likely to contain the evaluation point
    * @param p The point where the curvature is evaluated.
    */
@@ -1556,7 +1549,7 @@ class Plane : public Shape<dim>
 {
 public:
   /**
-   * @brief Constructor for a infinite plane. The plane is normal to the Z axis in 3D and Y axis in 2D in the reference frame of the particle.
+   * @brief Constructor for an infinite plane. The plane is normal to the Z axis in 3D and Y axis in 2D in the reference frame of the particle.
    * @param position The point on the plane.
    * @param orientation The orientation.
    */
@@ -1594,13 +1587,13 @@ public:
 
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief Return the analytical gradient of the distance
+   * @brief Return the analytical gradient of the distance.
    * @param evaluation_point The point at which the function will be evaluated
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
    */
@@ -1609,8 +1602,7 @@ public:
            const unsigned int component = 0) const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -1622,8 +1614,10 @@ private:
 
 
 /**
- * @brief This class defines superquadric shapes. Their signed distance
- * function is: \f$\left|\frac{x}{a}\right|^r + \left|\frac{y}{b}\right|^s +
+ * @brief This class defines superquadric shapes.
+ *
+ * Their signed distance function is: \f$\left|\frac{x}{a}\right|^r +
+ * \left|\frac{y}{b}\right|^s +
  * \left|\frac{z}{c}\right|^t - 1 = 0\f$
  * @tparam dim Dimension of the shape
  */
@@ -1632,7 +1626,7 @@ class Superquadric : public Shape<dim>
 {
 public:
   /**
-   * @brief Constructor for a superquadric shape
+   * @brief Constructor for a superquadric shape.
    * @param half_lengths The half-lengths of each direction
    * @param exponents The blockiness in each direction
    * @param epsilon The tolerance for surface representation
@@ -1671,7 +1665,7 @@ public:
   /**
    * @brief Return the evaluation of the signed distance function of this solid
    * at the given point evaluation point with a guess for the cell containing
-   * the evaluation point
+   * the evaluation point.
    * @param evaluation_point The point at which the function will be evaluated
    * @param cell The cell that is likely to contain the evaluation point
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
@@ -1683,13 +1677,13 @@ public:
     [[maybe_unused]] const unsigned int component = 0) override;
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief Return the analytical gradient of the distance
+   * @brief Return the analytical gradient of the distance.
    * @param evaluation_point The point at which the function will be evaluated
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
    */
@@ -1698,7 +1692,7 @@ public:
            const unsigned int component = 0) const override;
 
   /**
-   * @brief Return the gradient of the distance function
+   * @brief Return the gradient of the distance function.
    * @param evaluation_point The point at which the function will be evaluated
    * @param cell The cell that is likely to contain the evaluation point
    * @param component Not applicable
@@ -1710,11 +1704,11 @@ public:
     const unsigned int component = 0) override;
 
   /**
-   * @brief
-   * Sets the closest_point parameter to be the point on the surface of the
-   * shape which has the minimal distance from the given point p. Since this
-   * function is at the core of the calculations for superquadrics, it is
-   * redefined here.
+   * @brief Sets the closest_point parameter to be the point on the surface of the
+   * shape which has the minimal distance from the given point p.
+   *
+   * Since this function is at the core of the calculations for superquadrics,
+   * it is redefined here.
    *
    * @param p The point at which the evaluation is performed
    * @param closest_point The reference to the closest point. This point will be modified by the function.
@@ -1746,7 +1740,7 @@ public:
   }
 
   /**
-   * @brief Computes the value of the superquadric from its equation
+   * @brief Computes the value of the superquadric from its equation.
    * @param centered_point point at which we make the evaluation, in the shape referential
    */
   inline double
@@ -1758,7 +1752,7 @@ public:
   }
 
   /**
-   * @brief Computes the gradient of the superquadric from its equation
+   * @brief Computes the gradient of the superquadric from its equation.
    * @param centered_point point at which we make the evaluation, in the shape referential
    */
   inline Point<dim>
@@ -1794,7 +1788,7 @@ class HyperRectangle : public Shape<dim>
 {
 public:
   /**
-   * @brief Constructs a box with the given parameters
+   * @brief Constructs a box with the given parameters.
    * @param half_lengths The half lengths of each direction
    * @param position The hyper rectangle center
    * @param orientation The hyper rectangle orientation
@@ -1825,14 +1819,13 @@ public:
         const unsigned int component = 0) const override;
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -1846,7 +1839,7 @@ class Ellipsoid : public Shape<dim>
 {
 public:
   /**
-   * @brief Constructs an ellipsoid with the given arguments
+   * @brief Constructs an ellipsoid with the given arguments.
    * @param radii The radii of each direction
    * @param position The ellipsoid center
    * @param orientation The ellipsoid orientation
@@ -1876,14 +1869,13 @@ public:
         const unsigned int component = 0) const override;
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -1898,7 +1890,7 @@ class Torus : public Shape<dim>
 {
 public:
   /**
-   * @brief Constructs a torus with a given thickness and radius
+   * @brief Constructs a torus with a given thickness and radius.
    * @param ring_radius The ring radius
    * @param ring_thickness The ring thickness radius/half-thickness
    * @param position The torus center
@@ -1936,14 +1928,13 @@ public:
         const unsigned int component = 0) const override;
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -1958,7 +1949,7 @@ class Cone : public Shape<dim>
 {
 public:
   /**
-   * @brief Constructs a cone
+   * @brief Constructs a cone.
    * @param tan_base_angle The tangent of the angle between the base of the cone and its curve side
    * @param height The height of the cone
    * @param position The position of the center of cone's base
@@ -1997,14 +1988,13 @@ public:
         const unsigned int component = 0) const override;
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -2023,7 +2013,7 @@ class CutHollowSphere : public Shape<dim>
 public:
   /**
    * @brief Constructs a hollow sphere that has a wall thickness and that is cut
-   * by a given depth
+   * by a given depth.
    * @param radius The radius of the smallest sphere containing the cut hollow sphere
    * @param cut_depth The height of the slice removed from the sphere
    * @param shell_thickness The thickness of the hollow sphere shell
@@ -2064,14 +2054,13 @@ public:
         const unsigned int component = 0) const override;
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -2090,7 +2079,7 @@ class DeathStar : public Shape<dim>
 public:
   /**
    * @brief The Death Star is the result of a boolean subtraction of one sphere from
-   * another
+   * another.
    * @param radius The main sphere radius
    * @param hole_radius The removed sphere radius
    * @param spheres_distance The distance between the centers of the sphere
@@ -2135,14 +2124,13 @@ public:
         const unsigned int component = 0) const override;
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -2158,8 +2146,9 @@ private:
 
 /**
  * @brief This class was designed so that specific composite shapes could be
- * defined through the parameter file. Boolean operations such as union,
- * difference, and intersection are allowed.
+ * defined through the parameter file.
+ *
+ * Boolean operations such as union, difference, and intersection are allowed.
  * @tparam dim Dimension of the shape
  */
 template <int dim>
@@ -2174,7 +2163,7 @@ public:
   };
 
   /**
-   * @brief Constructs an assembly of shapes into a composite shape
+   * @brief Constructs an assembly of shapes into a composite shape.
    * @param constituents The shapes from which this composite shape will be composed
    * @param operations The list of operations to perform to construct the composite
    * @param position
@@ -2307,6 +2296,7 @@ public:
 
   /**
    * @brief Constructs an assembly of shapes into a composite shape from a vector of shapes.
+   *
    * This constructor is mainly used for outputting multiple shapes with a
    * global level set function defined as a union.
    * @param constituents_vector The shapes from which this composite sphere will be composed
@@ -2359,7 +2349,7 @@ public:
   /**
    * @brief Return the evaluation of the signed distance function of this solid
    * at the given point evaluation point with a guess for the cell containing
-   * the evaluation point
+   * the evaluation point.
    * @param evaluation_point The point at which the function will be evaluated
    * @param cell The cell that is likely to contain the evaluation point
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
@@ -2371,7 +2361,7 @@ public:
     [[maybe_unused]] const unsigned int component = 0) override;
 
   /**
-   * @brief Return the gradient of the distance function
+   * @brief Return the gradient of the distance function.
    * @param evaluation_point The point at which the function will be evaluated
    * @param component Not applicable
    */
@@ -2380,7 +2370,7 @@ public:
            const unsigned int component = 0) const override;
 
   /**
-   * @brief Return the gradient of the distance function
+   * @brief Return the gradient of the distance function.
    * @param evaluation_point The point at which the function will be evaluated
    * @param cell The cell that is likely to contain the evaluation point
    * @param component Not applicable
@@ -2392,14 +2382,14 @@ public:
     const unsigned int component = 0) override;
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
    * @brief Sets the proper dof handler, then computes/updates the map of cells
-   * and their likely non-null nodes
+   * and their likely non-null nodes.
    * @param updated_dof_handler the reference to the new dof_handler
    * @param mesh_based_precalculations mesh-based precalculations that can lead to slight shape misrepresentation (if RBF typed)
    */
@@ -2408,8 +2398,10 @@ public:
                          const bool       mesh_based_precalculations);
 
   /**
-   * @brief Load data from file. To be called at initialization, after repartitioning or when shape has moved.
-   * This function is used only for RBF shapes and its composites at the
+   * @brief Load data from file.
+   *
+   * To be called at initialization, after repartitioning or when shape has
+   * moved. This function is used only for RBF shapes and its composites at the
    * moment.
    */
   void
@@ -2417,6 +2409,7 @@ public:
 
   /**
    * @brief Remove data that affects only artificial cells (not locally owned and not ghost).
+   *
    * The data is removed if it would never be accessed by the local process.
    * @param updated_dof_handler the reference to the new dof_handler
    * @param mesh_based_precalculations mesh-based precalculations that can lead to slight shape misrepresentation (if RBF typed)
@@ -2426,7 +2419,7 @@ public:
                           const bool       mesh_based_precalculations);
 
   /**
-   * @brief Computes the assigned boolean operations
+   * @brief Computes the assigned boolean operations.
    * @param constituent_shapes_values map containing the computed values for the component shapes
    * @param constituent_shapes_gradients map containing the computed gradients for the component shapes
    */
@@ -2436,15 +2429,13 @@ public:
     std::map<unsigned int, Tensor<1, dim>> constituent_shapes_gradients) const;
 
   /**
-   * @brief
-   * Clear the cache of the shape
+   * @brief Clear the cache of the shape.
    */
   virtual void
   clear_cache() override;
 
   /**
-   * @brief
-   * See base
+   * @brief See base.
    */
   void
   set_layer_thickening(const double layer_thickening) override;
@@ -2468,7 +2459,7 @@ class OpenCascadeShape : public Shape<dim>
 {
 public:
   /**
-   * @brief Constructor for an OpenCascade shape
+   * @brief Constructor for an OpenCascade shape.
    * @param file_name The name of the file describing the shape
    * @param position The shape center
    * @param orientation The shape orientation
@@ -2602,13 +2593,13 @@ public:
     const unsigned int component = 0) override;
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief Return the gradient of the distance function
+   * @brief Return the gradient of the distance function.
    * @param evaluation_point The point at which the function will be evaluated
    * @param component Not applicable
    */
@@ -2617,7 +2608,7 @@ public:
            const unsigned int component = 0) const override;
 
   /**
-   * @brief Return the gradient of the distance function
+   * @brief Return the gradient of the distance function.
    * @param evaluation_point The point at which the function will be evaluated
    * @param cell The cell that is likely to contain the evaluation point
    * @param component Not applicable
@@ -2629,15 +2620,13 @@ public:
     const unsigned int component = 0) override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
 
   /**
-   * @brief
-   * Sets a new position for the shape
+   * @brief Sets a new position for the shape.
    *
    * @param position The new position the shape will be placed at
    */
@@ -2677,9 +2666,11 @@ private:
  * @tparam dim Dimension of the shape
  * @brief RBF Shapes express the signed distance function as a linear
  * combination of Radial Basis Functions (RBF), which have a defined support
- * radius and basis function. A collection of nodes and weights compose the
- * object. Outside of the domain covered by the nodes, the distance is
- * computed by using the distance to a bounding box instead.
+ * radius and basis function.
+ *
+ * A collection of nodes and weights compose the object. Outside of the domain
+ * covered by the nodes, the distance is computed by using the distance to a
+ * bounding box instead.
  */
 template <int dim>
 class RBFShape : public Shape<dim>
@@ -2689,7 +2680,7 @@ public:
    * Class taken from Optimad Bitpit. https://github.com/optimad/bitpit
    * @enum RBFBasisFunction
    * @brief Enum class defining types of RBF kernel functions that could be used
-   * in the class
+   * in the class.
    */
   enum class RBFBasisFunction : int
   {
@@ -2712,9 +2703,10 @@ public:
 
   /**
    * @brief An RBFShape represents a physical object by describing its signed
-   * distance field with a linear combination of radial basis functions. Each
-   * radial basis function has a location and properties that are used in the
-   * sum.
+   * distance field with a linear combination of radial basis functions.
+   *
+   * Each radial basis function has a location and properties that are used in
+   * the sum.
    * @param shape_arguments_str the name of the file used to load the data
    * @param position the location of the RBF shape
    * @param orientation the orientation of the shape with respect to each main
@@ -2725,8 +2717,10 @@ public:
            const Tensor<1, 3> &orientation);
 
   /**
-   * @brief Load RBF data from file. To be called at initialization, after repartitioning or when shape has moved.
-   * This function is used only for RBF shapes and its composites at the
+   * @brief Load RBF data from file.
+   *
+   * To be called at initialization, after repartitioning or when shape has
+   * moved. This function is used only for RBF shapes and its composites at the
    * moment.
    */
   void
@@ -2734,6 +2728,7 @@ public:
 
   /**
    * @brief Remove data that affects only artificial cells (not locally owned and not ghost).
+   *
    * The data is removed if it would never be accessed by the local process.
    * @param dof_handler the reference to the new dof_handler
    * @param mesh_based_precalculations mesh-based precalculations that can lead to slight shape misrepresentation (if RBF typed)
@@ -2744,11 +2739,12 @@ public:
 
   /**
    * @brief Return the evaluation of the signed distance function of this solid
-   * at the given point evaluation point. The computation and addition of the
-   * bounding box distance are necessary since the RBF nodes may not cover the
-   * whole simulation domain. In that case, it is assumed that the distance
-   * from the RBF object is approximately the same as the distance from the
-   * corresponding bounding box.
+   * at the given point evaluation point.
+   *
+   * The computation and addition of the bounding box distance are necessary
+   * since the RBF nodes may not cover the whole simulation domain. In that
+   * case, it is assumed that the distance from the RBF object is approximately
+   * the same as the distance from the corresponding bounding box.
    *
    * @param evaluation_point The point at which the function will be evaluated
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
@@ -2760,7 +2756,7 @@ public:
   /**
    * @brief Return the evaluation of the signed distance function of this solid
    * at the given point evaluation point with a guess for the cell containing
-   * the evaluation point
+   * the evaluation point.
    * @param evaluation_point The point at which the function will be evaluated
    * @param cell The cell that is likely to contain the evaluation point
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
@@ -2772,7 +2768,7 @@ public:
     [[maybe_unused]] const unsigned int component = 0) override;
 
   /**
-   * @brief Return the analytical gradient of the distance
+   * @brief Return the analytical gradient of the distance.
    * @param evaluation_point The point at which the function will be evaluated
    * @param cell The cell that is likely to contain the evaluation point
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
@@ -2784,7 +2780,7 @@ public:
     const unsigned int component = 0) override;
 
   /**
-   * @brief Return the analytical gradient of the distance for the current RBF
+   * @brief Return the analytical gradient of the distance for the current RBF.
    * @param evaluation_point The point at which the function will be evaluated
    * @param component This parameter is not used, but it is necessary because Shapes inherit from the Function class of deal.II.
    */
@@ -2793,14 +2789,13 @@ public:
            const unsigned int component = 0) const override;
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -2815,13 +2810,14 @@ public:
    * use an approximated distance when the evaluation point is too far.
    *
    * @brief Initializes the bounding box around the nodes which enables distance
-   * calculation even if the RBF nodes don't cover the whole domain
+   * calculation even if the RBF nodes don't cover the whole domain.
    */
   void
   initialize_bounding_box();
 
   /**
    * @brief Returns the value of the basis function for a given distance.
+   *
    * Inspired by Optimad Bitpit. https://github.com/optimad/bitpit
    * @param basis_function basis function to be used for calculation
    * @param distance distance to the node normalized by the support radius
@@ -2832,6 +2828,7 @@ public:
 
   /**
    * @brief Returns the derivative of the basis function for a given distance.
+   *
    * Inspired by Optimad Bitpit. https://github.com/optimad/bitpit
    * @param basis_function basis function to be used for calculation
    * @param distance distance to the node normalized by the support radius
@@ -2841,7 +2838,7 @@ public:
                                      const double           distance) const;
 
   /**
-   * @brief Establishes which nodes bring a non null contribution to the RBF
+   * @brief Establishes which nodes bring a non null contribution to the RBF.
    * @param cell the cell for which the likely nodes are to be found
    * @param support_point one point that is located inside the cell
    */
@@ -2852,7 +2849,7 @@ public:
 
   /**
    * @brief Sets the proper dof handler, then computes/updates the map of cells
-   * and their likely non-null nodes
+   * and their likely non-null nodes.
    * @param updated_dof_handler the reference to the new dof_handler
    * @param mesh_based_precalculations mesh-based precalculations that can lead to slight shape misrepresentation (if RBF typed)
    * */
@@ -2922,9 +2919,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C1 continuity at distance=0, and C0 continuity at
-   * distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C1
+   * continuity at distance=0, and C0 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2934,9 +2930,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C2 continuity at distance=0, and C0 continuity at
-   * distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C2
+   * continuity at distance=0, and C0 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2946,9 +2941,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C0 continuity at distance=0, and C1 continuity at
-   * distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C0
+   * continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2959,9 +2953,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C1 continuity at distance=0, and C1 continuity at
-   * distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C1
+   * continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2973,9 +2966,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C2 continuity at distance=0, and C1 continuity at
-   * distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C2
+   * continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -2987,9 +2979,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C0 continuity at distance=0, and C2 continuity at
-   * distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C0
+   * continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3002,9 +2993,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C1 continuity at distance=0, and C2 continuity at
-   * distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C1
+   * continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3017,9 +3007,8 @@ public:
   }
 
   /**
-   * @brief Compact polynomial function defined from 0 to 1.
-   * It preserves C2 continuity at distance=0, and C2 continuity at
-   * distance=1.
+   * @brief Compact polynomial function defined from 0 to 1 that preserves C2
+   * continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3032,7 +3021,7 @@ public:
   }
 
   /**
-   * @brief Compact cosinusoidal basis function. It is null when r>1
+   * @brief Compact cosinusoidal basis function. It is null when r>1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3100,9 +3089,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C1 continuity at distance=0, and C0 continuity at
-   * distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C1 continuity at distance=0, and C0 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3112,9 +3100,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C2 continuity at distance=0, and C0 continuity at
-   * distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C2 continuity at distance=0, and C0 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3124,9 +3111,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C0 continuity at distance=0, and C1 continuity at
-   * distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C0 continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3136,9 +3122,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C1 continuity at distance=0, and C1 continuity at
-   * distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C1 continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3148,9 +3133,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C2 continuity at distance=0, and C1 continuity at
-   * distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C2 continuity at distance=0, and C1 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3161,9 +3145,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C0 continuity at distance=0, and C2 continuity at
-   * distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C0 continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3173,9 +3156,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C1 continuity at distance=0, and C2 continuity at
-   * distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C1 continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3188,9 +3170,8 @@ public:
   }
 
   /**
-   * @brief Derivative of a compact polynomial function defined from 0 to 1.
-   * It preserves C2 continuity at distance=0, and C2 continuity at
-   * distance=1.
+   * @brief Derivative of a compact polynomial function defined from 0 to 1 that
+   * preserves C2 continuity at distance=0, and C2 continuity at distance=1.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3203,7 +3184,7 @@ public:
 
   /**
    * @brief Derivative of a compact cosinusoidal basis function.
-   * It preserves continuity at every point
+   * It preserves continuity at every point.
    * @param distance distance to the node normalized by the support radius
    */
   static inline double
@@ -3213,7 +3194,7 @@ public:
   }
 
   /**
-   * @brief Swap the vector of all nodes with a likely node vector
+   * @brief Swap the vector of all nodes with a likely node vector.
    * @param cell A likely one where the evaluation point is located
    */
   void
@@ -3265,7 +3246,7 @@ class Cylinder : public Shape<dim>
 {
 public:
   /**
-   * @brief Constructs a cylinder aligned with the z axis
+   * @brief Constructs a cylinder aligned with the z axis.
    * @param radius the radius of the cylinder
    * @param half_length the half-length of the cylinder
    * @param position position of the barycenter of the cylinder
@@ -3299,14 +3280,13 @@ public:
         const unsigned int component = 0) const override;
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -3322,7 +3302,7 @@ class CylindricalTube : public Shape<dim>
 public:
   /**
    * @brief Constructs a tube by boolean difference of two tubes aligned with
-   * the z axis when orientation is set to 0;0;0
+   * the z axis when orientation is set to 0;0;0.
    * @param radius_inside the radius of the negative (inside) cylinder
    * @param radius_outside the radius of the positive (outside) cylinder
    * @param half_length the half-length of the cylinders
@@ -3362,14 +3342,13 @@ public:
         const unsigned int component = 0) const override;
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -3386,7 +3365,7 @@ class CylindricalHelix : public Shape<dim>
 public:
   /**
    * @brief Constructs a cylindrical helix by extruding a disk through a helicoidal path
-   * aligned with the z axis when orientation is set to 0;0;0
+   * aligned with the z axis when orientation is set to 0;0;0.
    * @param radius_helix the radius of the helicoidal path
    * @param radius_disk the radius of the disk that is extruded along the helicoidal
    * path
@@ -3430,14 +3409,13 @@ public:
         const unsigned int component = 0) const override;
 
   /**
-   * @brief Return a pointer to a copy of the Shape
+   * @brief Return a pointer to a copy of the Shape.
    */
   std::shared_ptr<Shape<dim>>
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;

@@ -104,6 +104,7 @@ point_nd_to_2d(const Point<dim> &point)
 /**
  * @brief Compute the tangential component of a vector on a surface defined by
  * its unit normal vector, which removes the normal component of the vector.
+ *
  * In 3D, it computes:
  * \f[
  * \mathbf{t} = \mathbf{n} \times (\mathbf{v} \times \mathbf{n})
@@ -149,7 +150,7 @@ tangential_component(const Tensor<1, dim, Number> &tensor,
  * @brief Compute the Hermitian product of two complex vectors, i.e. the dot
  * product of the first vector with the complex conjugate of the second one:
  * \f[
- * \mathbf{a} \cdot \mathbf{b}^* = \sum_i a_i b_i^*
+ * \mathbf{a} \cdot \mathbf{b}^* = \sum_i a_i b_i^*.
  * \f]
  *
  * @tparam dim Number of spatial dimensions

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2024-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2024-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_adaptive_sparse_contacts_h
@@ -193,10 +193,11 @@ public:
    * @brief Create or update a set of the active and ghost cells so that
    * there is no loop over all the cells of the triangulation for the granular
    * temperature and solid fraction calculation, and during the identification
-   * of the mobility status. This set prevents 4 iteration steps over all the
-   * cells and the verification if the cell is locally owned, ghost or not.
-   * This set is updated at every load balance step since cells are
-   * redistributed among processors.
+   * of the mobility status.
+   *
+   * This set prevents 4 iteration steps over all the cells and the verification
+   * if the cell is locally owned, ghost or not. This set is updated at every
+   * load balance step since cells are redistributed among processors.
    *
    * @param[in] background_dh The DoFHandler of the background grid.
    */
@@ -205,15 +206,16 @@ public:
 
   /**
    * @brief Calculate or update the cell-averaged velocities and accelerations
-   * of the cells. This is used for the advection of particles during
-   * integration and the velocities and accelerations map is fully updated at
-   * least at each CFD time step since the first DEM iteration computes every
-   * contact. This map is also partially updated when cell is mobile in the
-   * Verlet integration (not implemented for other scheme).
-   * Since this step loops over all the particles of mobile cells and new values
-   * of velocities are computed, this helps to have a more accurate value of the
-   * average velocities and accelerations when applied to the particles in
-   * next DEM time steps.
+   * of the cells.
+   *
+   * This is used for the advection of particles during integration and the
+   * velocities and accelerations map is fully updated at least at each CFD time
+   * step since the first DEM iteration computes every contact. This map is also
+   * partially updated when cell is mobile in the Verlet integration (not
+   * implemented for other scheme). Since this step loops over all the particles
+   * of mobile cells and new values of velocities are computed, this helps to
+   * have a more accurate value of the average velocities and accelerations when
+   * applied to the particles in next DEM time steps.
    *
    * @param[in] particle_handler The particle handler that contains all the
    * particles.
@@ -268,8 +270,10 @@ public:
 
   /**
    * @brief Map the periodic nodes pairs of the triangulation using the
-   * constraints. It allows to compare the mobility status of the nodes with the
-   * status of the periodic node.
+   * constraints.
+   *
+   * It allows to compare the mobility status of the nodes with the status of
+   * the periodic node.
    *
    * Note: this might not be the efficient way to pair the periodic nodes.
    *
@@ -373,17 +377,21 @@ private:
     Vector<double> &cell_solid_fraction);
 
   /**
-   * @brief Assign the mobility status to the cell, its nodes, and its periodic
-   * coinciding nodes from the periodic nodes map. If required, this will
-   * prevent overwriting a node status prevailing over the initial one.
-   * For instance, empty status must not be overwritten by mobile status because
-   * all cells with this node will be part of the additional mobile layer and
-   * will wrongly propagate mobility status to the next cells.
+   * @brief Set the mobility status of the cell, if it has none yet, and of its
+   * nodes and their periodic nodes.
+   *
+   * A node takes @p node_status only if it comes later than its current status
+   * in the order inactive < static_active < advected < advected_active <
+   * mobile < empty of mobility_status, and its periodic node takes the
+   * resulting status of the node under the same condition. For instance, an
+   * empty node must not become mobile: the next cells sharing this node would
+   * no longer be detected as next to an empty cell, and the mobile region
+   * would miss a layer.
    *
    * @param[in] cell_id The current cell index.
    * @param[in] dof_indices The vector of the DoF indices of the cell.
-   * @param[in] cell_status The mobility status of cell to assign.
-   * @param[in] node_status The current mobility status of the node.
+   * @param[in] cell_status The mobility status to assign to the cell.
+   * @param[in] node_status The mobility status to assign to the nodes.
    */
   inline void
   assign_mobility_status(
@@ -414,12 +422,15 @@ private:
   }
 
   /**
-   * @brief Assign the mobility status to the cell. No need to update the node
-   * status. Only use for active status assignment since nodes are not evaluated
-   * after this step.
+   * @brief Set the mobility status of the cell, without its nodes, if the cell
+   * has no status yet.
+   *
+   * Used when the nodes are not evaluated afterwards: for the active and
+   * inactive cells, and for all the cells when the mobility statuses are
+   * reset.
    *
    * @param[in] cell_id The current cell index.
-   * @param[in] cell_status The mobility status of cell to assign.
+   * @param[in] cell_status The mobility status to assign to the cell.
    */
   inline void
   assign_mobility_status(unsigned int cell_id, const int cell_status)
@@ -428,7 +439,8 @@ private:
   }
 
   /**
-   * @brief Set of locally owned and ghost cells: <local/ghost cells>
+   * @brief Set of locally owned and ghost cells: <local/ghost cells>.
+   *
    * Used to loop over only the locally owned and ghost cells without looping
    * over all the cells in the triangulation numerous times.
    */
@@ -436,26 +448,27 @@ private:
     local_and_ghost_cells;
 
   /**
-   * @brief Map of cell mobility status: <cell index: mobility status>
+   * @brief Map of cell mobility status: <cell index: mobility status>.
    */
   typename DEM::dem_data_structures<dim>::cell_index_int_map
     cell_mobility_status;
 
   /**
-   * @brief Vector of mobility status at nodes: [mobility status]
+   * @brief Vector of mobility status at nodes: [mobility status].
+   *
    * Used to check the value at node to determine the mobility status of the
    * cell, this type of vector is used to allow update values in parallel.
    */
   LinearAlgebra::distributed::Vector<int> mobility_at_nodes;
 
   /**
-   * @brief Map of periodic nodes: <periodic node index: coinciding node index>
+   * @brief Map of periodic nodes: <periodic node index: coinciding node index>.
    */
   std::unordered_map<unsigned int, unsigned int> periodic_node_ids;
 
   /**
    * @brief Map of cell velocities and accelerations * dt:
-   * <cell iterator: <velocity, acceleration * dt>>
+   * <cell iterator: <velocity, acceleration * dt>>.
    */
   std::map<typename Triangulation<dim>::active_cell_iterator,
            std::pair<Tensor<1, 3>, Tensor<1, 3>>>

@@ -38,7 +38,7 @@ using namespace dealii;
 
 /**
  * @brief Generates a simple linear scalar field function:
- * \f$ f = 1 + x + 2 * y + 3 * z \f$
+ * \f$ f = 1 + x + 2 * y + 3 * z \f$.
  *
  * @remark If dim = 2, \f$ z = 0\f$.
  *
@@ -64,7 +64,8 @@ public:
 };
 
 /**
- * @brief Generates a simple linear vector field function:
+ * @brief Generates a simple linear vector field function.
+ *
  * - component 0: \f$ f_x = 1+x+y+z \f$
  * - component 1: \f$ f_y = 2*(1+x+y+z) \f$
  * - component 2: \f$ f_z = 3*(1+x+y+z) \f$

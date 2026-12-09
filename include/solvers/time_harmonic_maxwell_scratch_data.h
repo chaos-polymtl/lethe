@@ -30,13 +30,15 @@
 
 /**
  * @brief Compute the effective electromagnetic properties of a material at a
- * set of points. The effective electric permittivity is
- * \f$\varepsilon' + i(\varepsilon'' + \sigma)\f$ and the effective magnetic
- * permeability is \f$\mu' + i\mu''\f$, where each property is evaluated with
- * the physical property models of the material. If the material is an
- * effective medium, the properties are given by the effective medium models of
- * its fluid-dispersed phase interaction. The conductivity of both phases is
- * then already included in the imaginary part of the effective permittivity.
+ * set of points.
+ *
+ * The effective electric permittivity is \f$\varepsilon' + i(\varepsilon'' +
+ * \sigma)\f$ and the effective magnetic permeability is \f$\mu' + i\mu''\f$,
+ * where each property is evaluated with the physical property models of the
+ * material. If the material is an effective medium, the properties are given by
+ * the effective medium models of its fluid-dispersed phase interaction. The
+ * conductivity of both phases is then already included in the imaginary part of
+ * the effective permittivity.
  *
  * @note The time-harmonic Maxwell equations do not support multiple
  * fluids so the fluid_id is not necessary to determine the material
@@ -69,10 +71,12 @@ compute_effective_electromagnetic_properties(
 
 /**
  * @brief Check if at least one electromagnetic property of a material depends
- * on a field. If the material is an effective medium, the dependencies are
- * those of the effective medium models of its fluid-dispersed phase
- * interaction. Otherwise, they are those of the electric permittivity, electric
- * conductivity and magnetic permeability models of the material.
+ * on a field.
+ *
+ * If the material is an effective medium, the dependencies are those of the
+ * effective medium models of its fluid-dispersed phase interaction. Otherwise,
+ * they are those of the electric permittivity, electric conductivity and
+ * magnetic permeability models of the material.
  *
  * @param[in] physical_properties_manager The object that manages the
  * physical properties of the problem.
@@ -91,17 +95,18 @@ electromagnetic_properties_depend_on(
 /**
  * @brief Class that stores the information required by the assembly of the
  * Discontinuous Petrov-Galerkin (DPG) ultraweak formulation of the
- * time-harmonic Maxwell equations. For each cell, it evaluates the base
- * functions of the test space (\f$\mathbf{F}\f$ and \f$\mathbf{I}\f$) with
- * their curls, the base functions of the interior trial space (\f$\mathbf{E}\f$
- * and \f$\mathbf{H}\f$) and the effective material properties at the quadrature
- * points. Additionally, for each face of the cell, it evaluates the base
- * functions of the tangential traces of the test space and the base functions
- * of the skeleton trial space (\f$\hat{\mathbf{E}}\f$ and
- * \f$\hat{\mathbf{H}}\f$), with their cross products with the normal. Since the
- * Nedelec base functions whose degrees of freedom are not located on a face
- * have a zero tangential trace on this face, only the base functions associated
- * with the face are evaluated.
+ * time-harmonic Maxwell equations.
+ *
+ * For each cell, it evaluates the base functions of the test space
+ * (\f$\mathbf{F}\f$ and \f$\mathbf{I}\f$) with their curls, the base functions
+ * of the interior trial space (\f$\mathbf{E}\f$ and \f$\mathbf{H}\f$) and the
+ * effective material properties at the quadrature points. Additionally, for
+ * each face of the cell, it evaluates the base functions of the tangential
+ * traces of the test space and the base functions of the skeleton trial space
+ * (\f$\hat{\mathbf{E}}\f$ and \f$\hat{\mathbf{H}}\f$), with their cross
+ * products with the normal. Since the Nedelec base functions whose degrees of
+ * freedom are not located on a face have a zero tangential trace on this face,
+ * only the base functions associated with the face are evaluated.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions. Only
  * dim = 3 is supported.
@@ -129,10 +134,11 @@ public:
   static constexpr unsigned int n_electromagnetic_fields = 4;
 
   /**
-   * @brief Constructor. Creates the FEValues and FEFaceValues objects of the
+   * @brief Creates the FEValues and FEFaceValues objects of the
    * interior trial, skeleton trial and test spaces and allocates the memory of
-   * the scratch. It does not do any evaluation, since this is done at the cell
-   * level.
+   * the scratch.
+   *
+   * It does not do any evaluation, since this is done at the cell level.
    *
    * @param[in] properties_manager Manager of the physical property models.
    *
@@ -161,22 +167,24 @@ public:
     const Mapping<dim>              &mapping);
 
   /**
-   * @brief Copy constructor. Same as the main constructor. It only uses the
-   * other scratch to build the FEValues objects, it does not copy the content
-   * of the other scratch since, by definition of the WorkStream mechanism, the
-   * content of the scratch is reset on a cell basis.
+   * @brief Copy constructor (same as main constructor).
+   *
+   * It only uses the other scratch to build the FEValues objects, it does not
+   * copy the content of the other scratch since, by definition of the
+   * WorkStream mechanism, the content of the scratch is reset on a cell basis.
    *
    * @param[in] sd The scratch data to be copied.
    */
   TimeHarmonicMaxwellScratchData(const TimeHarmonicMaxwellScratchData<dim> &sd);
 
   /**
-   * @brief Allocate the memory of all the members of the scratch. It builds the lists
-   * of the local dof index of each base function for each of the four
-   * fields of the three finite element spaces for the reference cell. It also
-   * builds the lists of the base functions of the test and skeleton trial
-   * spaces whose tangential trace does not vanish on each face of the
-   * reference cell.
+   * @brief Allocate the memory of all the members of the scratch.
+   *
+   * It builds the lists of the local dof index of each base function for each
+   * of the four fields of the three finite element spaces for the reference
+   * cell. It also builds the lists of the base functions of the test and
+   * skeleton trial spaces whose tangential trace does not vanish on each face
+   * of the reference cell.
    */
   void
   allocate() override;
@@ -202,9 +210,10 @@ public:
    * @brief Identify, for each face of the reference cell, the base functions of
    * a finite element space whose tangential trace does not vanish on the face
    * (the relevant ones for the face integrals, this would not be needed if the
-   * FE_FaceNedelec existed). For Nedelec elements, these are the base functions
-   * whose degrees of freedom are located on the edges or the interior of the
-   * face.
+   * FE_FaceNedelec existed).
+   *
+   * For Nedelec elements, these are the base functions whose degrees of freedom
+   * are located on the edges or the interior of the face.
    *
    * @param[in] fe Finite element system of the [E_real, E_imag, H_real,
    * H_imag] fields.
@@ -259,9 +268,10 @@ public:
                        const Mapping<dim>        &mapping);
 
   /**
-   * @brief Reinitialize the content of the scratch for a cell. It evaluates
-   * the shape functions of the test and interior trial spaces at the
-   * quadrature points. The temperature values are set to zero and are only
+   * @brief Reinitialize the content of the scratch for a cell.
+   *
+   * It evaluates the shape functions of the test and interior trial spaces at
+   * the quadrature points. The temperature values are set to zero and are only
    * overwritten by reinit_temperature when the material of the cell depends on
    * the temperature. Likewise, the void fraction values are set to one (pure
    * fluid) and are only overwritten by reinit_void_fraction when the material
@@ -278,13 +288,15 @@ public:
 
   /**
    * @brief Reinitialize the content of the scratch for a face of the current
-   * cell. It evaluates the test functions and the tangential traces of the
-   * skeleton trial space at the face quadrature points. The face temperature
-   * values are set to zero and are only overwritten by reinit_face_temperature
-   * when the material of the cell depends on the temperature. Likewise, the
-   * face void fraction values are set to one (pure fluid) and are only
-   * overwritten by reinit_face_void_fraction when the material of the cell
-   * depends on the void fraction.
+   * cell.
+   *
+   * It evaluates the test functions and the tangential traces of the skeleton
+   * trial space at the face quadrature points. The face temperature values are
+   * set to zero and are only overwritten by reinit_face_temperature when the
+   * material of the cell depends on the temperature. Likewise, the face void
+   * fraction values are set to one (pure fluid) and are only overwritten by
+   * reinit_face_void_fraction when the material of the cell depends on the void
+   * fraction.
    *
    * @param[in] cell_skeleton The current cell, for the skeleton trial space
    * DoFHandler.

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020, 2022, 2024 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_particle_point_line_fine_search_h
@@ -10,9 +10,11 @@ using namespace dealii;
 
 /**
  * @brief Iterate over a map of pairs (particle_point_contact_candidates)
- * to see if the particle-point pairs are in contact or not. If they are in
- * contact, the normal overlap, normal vector of contact and contact normal
- * relative velocity are stored in a map which is the output of this function.
+ * to see if the particle-point pairs are in contact or not.
+ *
+ * If they are in contact, the normal overlap, normal vector of contact and
+ * contact normal relative velocity are stored in a map which is the output of
+ * this function.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
@@ -35,9 +37,11 @@ particle_point_fine_search(
 
 /**
  * @brief Iterate over a map of tuples (particle_line_contact_candidates) to
- * see if the particle-line pairs are in contact or not. If they are in
- * contact, the normal overlap, normal vector of contact and contact normal
- * relative velocity are stored in a map which is the output of this function.
+ * see if the particle-line pairs are in contact or not.
+ *
+ * If they are in contact, the normal overlap, normal vector of contact and
+ * contact normal relative velocity are stored in a map which is the output of
+ * this function.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
@@ -61,7 +65,7 @@ particle_line_fine_search(
 /**
  * @brief This private function is used to find the projection of point_p on
  * a line with beginning and ending vertices of point_a and point_b,
- * respectively
+ * respectively.
  *
  * @param point_p A point which is going to be projected on the line
  * @param point_a Beginning point of the line

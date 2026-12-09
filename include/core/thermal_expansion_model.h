@@ -10,14 +10,14 @@
 
 /**
  * @brief Abstract class that allows to calculate the
- * thermal expansion coefficient (with unit of inverse temperature)
+ * thermal expansion coefficient (with unit of inverse temperature).
  */
 class ThermalExpansionModel : public PhysicalPropertyModel
 {
 public:
   /**
    * @brief Instantiates and returns a pointer to a ThermalExpansionModel object by casting it to
-   * the proper child class
+   * the proper child class.
    *
    * @param material_properties Parameters for a material
    */
@@ -33,14 +33,14 @@ class ConstantThermalExpansion : public ThermalExpansionModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   ConstantThermalExpansion(const double p_thermal_expansion)
     : thermal_expansion(p_thermal_expansion)
   {}
 
   /**
-   * @brief value Calculates the thermale expansion
+   * @brief value Calculates the thermale expansion.
    * @param fields_value Value of the various field on which the property may depend.
    * @return value of the physical property calculated with the fields_value
    */
@@ -63,7 +63,7 @@ public:
   }
 
   /**
-   * @brief jacobian Calculates the jacobian (the partial derivative) of the thermal expansion with respect to a field
+   * @brief jacobian Calculates the jacobian (the partial derivative) of the thermal expansion with respect to a field.
    * @param field_values Value of the various fields on which the property may depend.
    * @param id Indicator of the field with respect to which the jacobian
    * should be calculated.
@@ -98,13 +98,13 @@ private:
 };
 
 /**
- * @brief Implements a phase-dependent thermal expansion coefficient
+ * @brief Implements a phase-dependent thermal expansion coefficient.
  */
 class ThermalExpansionPhaseChange : public ThermalExpansionModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   ThermalExpansionPhaseChange(const Parameters::PhaseChange phase_change_params)
     : p_phase_change_params(phase_change_params)
@@ -113,7 +113,7 @@ public:
   }
 
   /**
-   * @brief value Calculates the value of the thermal expansion coefficient
+   * @brief value Calculates the value of the thermal expansion coefficient.
    * @param fields_value Value of the various field on which the thermal expansion coefficient depends.
    * @return value of the thermal expansion coefficient calculated with the fields_value.
    */
@@ -130,7 +130,7 @@ public:
   };
 
   /**
-   * @brief vector_value Calculates the vector value of thermal expansion coefficients
+   * @brief vector_value Calculates the vector value of thermal expansion coefficients.
    * @param field_vectors Vector of properties on which the thermal expansion coefficients depend
    * @param property_vector Values of the thermal expansion coefficients
    */
@@ -154,7 +154,7 @@ public:
   };
 
   /**
-   * @brief jacobian Calculates the jacobian (the partial derivative) of the thermal expansion with respect to a field
+   * @brief jacobian Calculates the jacobian (the partial derivative) of the thermal expansion with respect to a field.
    * @param field_values Value of the various fields on which the property may depend.
    * @param id Indicator of the field with respect to which the jacobian
    * should be calculated
@@ -176,7 +176,7 @@ public:
   };
 
   /**
-   * @brief vector_jacobian Calculate the derivative of the thermal expansion with respect to a field
+   * @brief vector_jacobian Calculate the derivative of the thermal expansion with respect to a field.
    * @param field_vectors Vector for the values of the fields used to evaluate the property
    * @param id Identifier of the field with respect to which a derivative should be calculated
    * @param jacobian Vector of the value of the derivative of the thermal expansion with respect to the field id

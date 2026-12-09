@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2021-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2021-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_lagrangian_post_processing_h
@@ -53,9 +53,11 @@ write_post_processing_results(
 
 /**
  * @brief Carries out the calculation of the average particles velocity in each local
- * cell. These values are summed up during the post-processing steps (imposed
- * by post-processing frequency), and finally divided by the sampling counter
- * to calculate time-averaged particles velocity distribution.
+ * cell.
+ *
+ * These values are summed up during the post-processing steps (imposed by
+ * post-processing frequency), and finally divided by the sampling counter to
+ * calculate time-averaged particles velocity distribution.
  *
  * @param triangulation Triangulation.
  * @param particle_handler Particle handler.
@@ -76,6 +78,7 @@ calculate_average_particles_velocity(
 
 /**
  * @brief Carries out the calculation of the granular temperature in each local cell.
+ *
  * These values are summed up during the post-processing steps (imposed by
  * post-processing frequency), and finally divided by the sampling counter to
  * calculate time-averaged granular temperature distribution.
@@ -93,7 +96,9 @@ calculate_average_granular_temperature(
 
 /**
  * @brief Carries out the calculation of average particles velocity for a single
- * cell. It is defined as a separate private function since the
+ * cell.
+ *
+ * It is defined as a separate private function since the
  * calculate_average_granular_temperature function also needs to obtain the
  * average velocity in the cell.
  *

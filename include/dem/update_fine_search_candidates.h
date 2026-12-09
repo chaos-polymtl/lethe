@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_update_fine_search_candidates_h
@@ -8,9 +8,11 @@
 
 /**
  * @brief Manage removing repetitions and adding new contact pairs to the
- * contact containers when particles are exchanged between processors. If the
- * contact pair (in adjacent particles containers) does not exist in the output
- * of the new (current step) broad search, it is removed from the contact pair
+ * contact containers when particles are exchanged between processors.
+ *
+ * If the contact pair (in adjacent particles containers) does not exist in the
+ * output of the new (current step) broad search, it is removed from the contact
+ * pair
  * (adjacent containers), since it means that the contact is being handled by
  * another processor. If the pair exists in the output of the new broad search,
  * it is removed from the output of the broad search, as the contact is already

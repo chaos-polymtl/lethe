@@ -14,12 +14,13 @@
 
 
 /**
- * @brief Class that assembles the core of the Navier-Stokes equation with
- * free surface using CLS modeling.
- * According to the following weak form:
+ * @brief Assemble the core of the Navier-Stokes equation with
+ * free surface using CLS modeling and a full GLS stabilization.
+ *
+ * It assembles the following weak form:
  * \f$\nabla \cdot (\rho \mathbf{u}) + \rho \mathbf{u} \cdot \nabla
  * \mathbf{u} - \nabla p - \mu \nabla\cdot (\nabla \mathbf{u} +
- * (\nabla \mathbf{u})^T) = 0 \f$ with a full GLS stabilization
+ * (\nabla \mathbf{u})^T) = 0 \f$.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -38,7 +39,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -47,7 +48,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -71,7 +72,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -80,7 +81,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */

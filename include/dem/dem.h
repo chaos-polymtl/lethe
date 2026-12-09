@@ -59,7 +59,7 @@ public:
 
 private:
   /**
-   * @brief Set the parameters for the DEM simulation
+   * @brief Set the parameters for the DEM simulation.
    */
   void
   setup_parameters();
@@ -140,6 +140,7 @@ private:
   /**
    * @brief Establish if this is a contact detection iteration using the
    * constant contact detection frequency.
+   *
    * If the iteration number is a multiple of the frequency, this iteration is
    * considered to be a contact detection iteration.
    */
@@ -148,8 +149,10 @@ private:
 
   /**
    * @brief Establish if this is a contact detection iteration using the
-   * maximal displacement of the particles. If this particle displacement
-   * surpasses a threshold, this iteration is a contact detection iteration.
+   * maximal displacement of the particles.
+   *
+   * If this particle displacement surpasses a threshold, this iteration is a
+   * contact detection iteration.
    */
   inline void
   check_contact_search_iteration_dynamic();
@@ -189,8 +192,9 @@ private:
    * @brief Check if a contact detection is required at the current iteration and,
    * if it is, map the solid objects in the background triangulation, sort the
    * particles into subdomains and cells and execute the particle-particle and
-   * particle-wall broad and fine searches. Otherwise, only update the ghost
-   * particles.
+   * particle-wall broad and fine searches.
+   *
+   * Otherwise, only update the ghost particles.
    */
   void
   execute_contact_detection_and_search();
@@ -205,9 +209,11 @@ private:
   /**
    * @brief Carry out the closing half velocity step of a staggered integration
    * scheme, which synchronizes the velocities of the particles with their
-   * positions at the final time. The contact forces are re-evaluated at the
-   * final position of the particles, hence n + 1 integration operations are
-   * carried out to complete n time steps.
+   * positions at the final time.
+   *
+   * The contact forces are re-evaluated at the final position of the particles,
+   * hence n + 1 integration operations are carried out to complete n time
+   * steps.
    */
   void
   synchronize_velocities();
@@ -234,10 +240,12 @@ private:
 
   /**
    * @brief Calculate statistics on the particles and report them to the
-   * terminal. This function is notably used to monitor the time min, max and
-   * total performed contact searches, and the instant min, max, avg and total
-   * values of the linear velocity, angular velocity, linear kinetic energy and
-   * angular kinetic.
+   * terminal.
+   *
+   * This function is notably used to monitor the time min, max and total
+   * performed contact searches, and the instant min, max, avg and total values
+   * of the linear velocity, angular velocity, linear kinetic energy and angular
+   * kinetic.
    */
   void
   report_statistics();
@@ -331,6 +339,7 @@ private:
   /**
    * @brief The contact search frequency criterion for the dynamic contact
    * detection method.
+   *
    * The value is the smallest value between those two quantities:
    * - The diameter of the smallest active cell of a triangulation minus the
    *   largest particle radius.
@@ -343,13 +352,13 @@ private:
 
   /**
    * @brief The smallest solid object mapping criterion.
-   * The value is \f$2^-0.5 * D_{c,min}\f$
+   * The value is \f$2^-0.5 * D_{c,min}\f$.
    */
   double smallest_solid_object_mapping_criterion;
 
   /**
    * @brief The neighborhood threshold squared.
-   *        \f$(\text{neighborhood_threshold} * D_{p,max})^2\f$
+   *        \f$(\text{neighborhood_threshold} * D_{p,max})^2\f$.
    */
   double neighborhood_threshold_squared;
 
@@ -531,7 +540,7 @@ private:
   PVDHandler grid_pvdhandler;
 
   /**
-   * @brief The storage of statistics about time and contact lists
+   * @brief The storage of statistics about time and contact lists.
    */
   statistics contact_list;
 

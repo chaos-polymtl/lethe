@@ -3,8 +3,10 @@
 
 /**
  * @brief This code tests the moments of the QMOM field functions computed by
- * QMOMKit from a particle size distribution. The moments are M_k = n E[L^k],
- * where n is the number density. With n = 1 + x evaluated at x = 1:
+ * QMOMKit from a particle size distribution.
+ *
+ * The moments are M_k = n E[L^k], where n is the number density. With n = 1 + x
+ * evaluated at x = 1:
  * - lognormal (0, 0.5): M_k = 2 exp(k^2 / 8);
  * - gamma (shape 2, scale 3): M_k = 2 3^k (k + 1)!;
  * - weibull (shape 2, scale 1): M_k = 2 Gamma(1 + k / 2);

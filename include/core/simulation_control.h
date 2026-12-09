@@ -3,7 +3,7 @@
 
 /**
  * @file simulation_control.h
- * @brief Simulation control classes for managing time-stepping and iteration control in Lethe
+ * @brief Simulation control classes for managing time-stepping and iteration control in Lethe.
  *
  * This file defines the simulation control hierarchy used in Lethe to manage
  * steady-state and transient simulations. The SimulationControl base class and
@@ -20,7 +20,7 @@
 #include <deal.II/particles/particle_handler.h>
 
 /**
- * @brief Base class for controlling steady-state and transient simulations in Lethe
+ * @brief Base class for controlling steady-state and transient simulations in Lethe.
  *
  * The SimulationControl class is responsible for managing the progression of
  * simulations carried out with Lethe. This is a pure virtual base class that
@@ -46,7 +46,7 @@ protected:
   Parameters::SimulationControl::TimeSteppingMethod method;
 
   /**
-   * @brief Current method used for the present assembly
+   * @brief Current method used for the present assembly.
    *
    * This is used to differentiate the substeps of SDIRK methods or
    * to start-up BDF simulations. For example, BDF2 and BDF3 schemes
@@ -71,7 +71,7 @@ protected:
   double end_time;
 
   /**
-   * @brief Boolean to keep the time step for the last iteration regardless of the end time
+   * @brief Boolean to keep the time step for the last iteration regardless of the end time.
    *
    * When true, the last time step is not adjusted to match the end time
    * exactly. Applies to both fixed time step and adaptive time step
@@ -80,7 +80,7 @@ protected:
   bool time_step_independent_of_end_time;
 
   /**
-   * @brief Time step vector storing previous time steps
+   * @brief Time step vector storing previous time steps.
    *
    * This vector accumulates the time steps of the previous iterations.
    * This is required for multiple-step methods such as BDF schemes.
@@ -90,7 +90,7 @@ protected:
   std::vector<double> time_step_vector;
 
   /**
-   * @brief Iteration number
+   * @brief Iteration number.
    *
    * Iterations start at 0, but the first actual iteration is iteration 1.
    */
@@ -103,7 +103,7 @@ protected:
   unsigned int number_mesh_adapt;
 
   /**
-   * @brief Courant-Friedrich-Levy (CFL) condition value
+   * @brief Courant-Friedrich-Levy (CFL) condition value.
    *
    * @remark Since the SimulationControl is unaware of the information
    * propagation mechanism (for instance the velocity), the current CFL must be
@@ -112,7 +112,7 @@ protected:
   double CFL;
 
   /**
-   * @brief Maximal CFL condition for adaptive time stepping
+   * @brief Maximal CFL condition for adaptive time stepping.
    *
    * This is used to control adaptive time stepping. In the case of constant
    * time stepping or steady-state simulations, this parameter remains unused.
@@ -120,7 +120,7 @@ protected:
   double max_CFL;
 
   /**
-   * @brief Capillary time-step constraint for simulation time-stepping
+   * @brief Capillary time-step constraint for simulation time-stepping.
    *
    * Time-step constraint for capillary-driven multiphase flows. The constraint
    * is computed according to [1]:
@@ -190,14 +190,14 @@ protected:
   double residual;
 
   /**
-   * @brief Residual tolerance at which the simulation stops
+   * @brief Residual tolerance at which the simulation stops.
    *
    * This is used when adjoint time-stepping is employed.
    */
   double stop_tolerance;
 
   /**
-   * @brief Number of time steps stored
+   * @brief Number of time steps stored.
    *
    * BDF methods require a number of previous time steps. This number is known a
    * priori and depends on the method used. We do not keep all the time steps to
@@ -208,7 +208,7 @@ protected:
   static constexpr unsigned int n_previous_time_steps = 4;
 
   /**
-   * @brief Output iteration frequency
+   * @brief Output iteration frequency.
    *
    * Controls the output of the simulation results when the output is controlled
    * by the iteration number. A value of 0 disables output.
@@ -216,7 +216,7 @@ protected:
   unsigned int output_iteration_frequency;
 
   /**
-   * @brief Log iteration frequency
+   * @brief Log iteration frequency.
    *
    * Controls the frequency at which the status of the simulation is written to
    * the terminal.
@@ -224,7 +224,7 @@ protected:
   unsigned int log_frequency;
 
   /**
-   * @brief Log precision
+   * @brief Log precision.
    *
    * Controls the number of significant digits displayed on the standard
    * outputs.
@@ -244,7 +244,7 @@ protected:
   std::string output_path;
 
   /**
-   * @brief Output boundaries flag
+   * @brief Output boundaries flag.
    *
    * Controls if the boundaries of the domain are outputted when writing
    * results.
@@ -258,7 +258,7 @@ protected:
   Parameters::SimulationControl::BDFStartupMethods bdf_start_method;
 
   /**
-   * @brief The time scaling used for small time steps at the startup of the simulation
+   * @brief The time scaling used for small time steps at the startup of the simulation.
    *
    * This scaling factor is applied during the startup phase when using
    * high-order BDF methods to gradually transition to the full-order scheme.
@@ -269,7 +269,7 @@ protected:
   Vector<double> bdf_coefs;
 
   /**
-   * @brief Update the BDF coefficients
+   * @brief Update the BDF coefficients.
    *
    * It is necessary to update the coefficients when there is a change in the
    * time step values or the time stepping scheme. This method recalculates
@@ -286,7 +286,7 @@ protected:
 
 public:
   /**
-   * @brief Construct a SimulationControl object from parameter structure
+   * @brief Construct a SimulationControl object from parameter structure.
    *
    * The simulation control class is constructed from a parameter structure
    * from which it draws its arguments. This structure is not kept internally.
@@ -305,6 +305,7 @@ public:
 
   /**
    * @brief Return the number of stages associated with the time-stepping method.
+   *
    * For SDIRK methods, the number of stages is given by the last digit of the
    * method name. For other methods, the number of stages is 1.
    *
@@ -319,7 +320,7 @@ public:
 
 
   /**
-   * @brief Pure virtual function to control the progression of the simulation
+   * @brief Pure virtual function to control the progression of the simulation.
    *
    * As long as integrate returns true, a simulation should proceed. The
    * criteria used to stop/continue the simulation in integrate is a property of
@@ -333,7 +334,7 @@ public:
   integrate() = 0;
 
   /**
-   * @brief Establishes if a simulation has reached its end
+   * @brief Establishes if a simulation has reached its end.
    *
    * The concrete implementation of the class decides what is the stopping
    * criteria (iteration number, time_end reached, residual tolerance, etc.)
@@ -344,7 +345,7 @@ public:
   is_at_end() = 0;
 
   /**
-   * @brief Add a time step and store the previous one in the history
+   * @brief Add a time step and store the previous one in the history.
    *
    * This method updates the time step history by adding the new time step
    * to the time_step_vector. The history is maintained for BDF methods that
@@ -358,7 +359,7 @@ public:
 
 
   /**
-   * @brief Establish if the iteration is the first iteration or if the simulation has not begun
+   * @brief Establish if the iteration is the first iteration or if the simulation has not begun.
    *
    * @return true if iteration_number <= 1, false otherwise
    */
@@ -369,7 +370,7 @@ public:
   }
 
   /**
-   * @brief Establish if the simulation is a steady-state simulation
+   * @brief Establish if the simulation is a steady-state simulation.
    *
    * @return true if the method is steady or steady_bdf, false otherwise
    */
@@ -383,7 +384,7 @@ public:
   }
 
   /**
-   * @brief Establish if the method is a BDF method
+   * @brief Establish if the method is a BDF method.
    *
    * @return true if the method is BDF1, BDF2, BDF3, or steady BDF, false otherwise
    */
@@ -398,7 +399,7 @@ public:
   }
 
   /**
-   * @brief Establish if the method is an SDIRK method
+   * @brief Establish if the method is an SDIRK method.
    *
    * @return true if the method is sdirk22, sdirk33, or sdirk45, false otherwise
    */
@@ -414,7 +415,7 @@ public:
 
 
   /**
-   * @brief Calculate the next value of the time step
+   * @brief Calculate the next value of the time step.
    *
    * The base function returns the value of the current time step, but derived
    * classes may implement adaptive time stepping based on CFL conditions or
@@ -429,7 +430,7 @@ public:
   }
 
   /**
-   * @brief Check if the current step is a refinement step
+   * @brief Check if the current step is a refinement step.
    *
    * @param[in] MeshAdaptation Parameters that control dynamic mesh adaptation
    */
@@ -437,7 +438,7 @@ public:
   is_refinement_step(const Parameters::MeshAdaptation &mesh_adaptation);
 
   /**
-   * @brief Print the current progress status of the simulation
+   * @brief Print the current progress status of the simulation.
    *
    * Pure virtual function that prints simulation progress information to the
    * terminal. The specific format and content depend on the derived class
@@ -450,7 +451,7 @@ public:
   print_progression(const ConditionalOStream &pcout) = 0;
 
   /**
-   * @brief Check if VTU/PVTU/PVD outputs are disabled
+   * @brief Check if VTU/PVTU/PVD outputs are disabled.
    */
   bool
   output_enabled() const
@@ -459,7 +460,7 @@ public:
   }
 
   /**
-   * @brief Check if the present iteration is an output iteration
+   * @brief Check if the present iteration is an output iteration.
    *
    * Determines whether output should be written at the current iteration
    * based on the output control chosen (iteration-based or time-based).
@@ -470,7 +471,7 @@ public:
   is_output_iteration();
 
   /**
-   * @brief Check if the boundaries of the domain should be outputted when writing results
+   * @brief Check if the boundaries of the domain should be outputted when writing results.
    *
    * @return true if boundaries should be included in output, false otherwise
    */
@@ -481,7 +482,7 @@ public:
   }
 
   /**
-   * @brief Check if the present iteration is a verbose iteration
+   * @brief Check if the present iteration is a verbose iteration.
    *
    * Determines if output should be written to the terminal at the current
    * iteration based on the log_frequency setting.
@@ -492,7 +493,7 @@ public:
   is_verbose_iteration();
 
   /**
-   * @brief Check if this is the first assembly of the present iteration
+   * @brief Check if this is the first assembly of the present iteration.
    *
    * If it indeed is the first assembly, then the first_assembly flag is set to
    * false. This function is used when providing the residual to the simulation
@@ -514,7 +515,7 @@ public:
   }
 
   /**
-   * @brief Define the assembly method to use while integrating
+   * @brief Define the assembly method to use while integrating.
    *
    * Used to start BDF2 and BDF3 schemes with lower-order methods before
    * transitioning to the full-order scheme. This ensures stability during
@@ -524,7 +525,7 @@ public:
   update_assembly_method();
 
   /**
-   * @brief Set the value of the CFL condition
+   * @brief Set the value of the CFL condition.
    *
    * The solver calculates and provides the CFL number to the simulation control
    * for use in adaptive time stepping.
@@ -538,7 +539,7 @@ public:
   }
 
   /**
-   * @brief Set the value of the current capillary time-step constraint
+   * @brief Set the value of the current capillary time-step constraint.
    *
    * The solver computes and provides the current capillary time-step
    * constraint to the SimulationControl for use in adaptive time-stepping.
@@ -554,7 +555,7 @@ public:
   }
 
   /**
-   * @brief Manually force the value of the time step for the present iteration
+   * @brief Manually force the value of the time step for the present iteration.
    *
    * Sets the time step to a specific value. This time step is appended to the
    * time step history.
@@ -575,8 +576,10 @@ public:
 
   /**
    * @brief Update initial time step to respect the capillary time-step
-   * constraint. If the initial time step is already below the capillary
-   * time step, then we do not change it.
+   * constraint.
+   *
+   * If the initial time step is already below the capillary time step, then we
+   * do not change it.
    */
   void
   limit_initial_time_step_with_capillary_time_step_constraint()
@@ -588,7 +591,7 @@ public:
   }
 
   /**
-   * @brief Set the current capillary time-step ratio (Δt/Δt_σ)
+   * @brief Set the current capillary time-step ratio (Δt/Δt_σ).
    */
   void
   set_current_capillary_time_step_ratio()
@@ -605,7 +608,7 @@ public:
   }
 
   /**
-   * @brief Provide the value of the residual at the beginning of the iteration to the simulation controller
+   * @brief Provide the value of the residual at the beginning of the iteration to the simulation controller.
    *
    * Used primarily in adjoint time-stepping to track convergence.
    *
@@ -619,7 +622,7 @@ public:
   }
 
   /**
-   * @brief Get current time step
+   * @brief Get current time step.
    *
    * @return Current time step value
    */
@@ -630,7 +633,7 @@ public:
   }
 
   /**
-   * @brief Get current iteration number
+   * @brief Get current iteration number.
    *
    * @return Current iteration number
    */
@@ -641,7 +644,7 @@ public:
   }
 
   /**
-   * @brief Get output file name prefix
+   * @brief Get output file name prefix.
    *
    * @return Output file name prefix
    */
@@ -652,7 +655,7 @@ public:
   }
 
   /**
-   * @brief Get output directory path
+   * @brief Get output directory path.
    *
    * @return Output directory path
    */
@@ -663,7 +666,7 @@ public:
   }
 
   /**
-   * @brief Get number of parallel files to generate for output
+   * @brief Get number of parallel files to generate for output.
    *
    * @return Number of parallel output files
    */
@@ -674,7 +677,7 @@ public:
   }
 
   /**
-   * @brief Get log precision
+   * @brief Get log precision.
    *
    * @return Number of significant digits displayed on the standard outputs
    */
@@ -685,7 +688,7 @@ public:
   }
 
   /**
-   * @brief Get current simulation time
+   * @brief Get current simulation time.
    *
    * @return Current simulation time
    */
@@ -696,7 +699,7 @@ public:
   }
 
   /**
-   * @brief Get previous simulation time
+   * @brief Get previous simulation time.
    *
    * @return Previous simulation time
    */
@@ -710,8 +713,9 @@ public:
    * @brief Move the current time to an intermediate stage of a multi-stage
    * (SDIRK) method, \f$t_{stage} = t_n + c_i \Delta t\f$, so that
    * time-dependent functions (forcing, boundary conditions) are evaluated at
-   * the time of the stage being solved. end_stages() must be called once all
-   * the stages have been solved.
+   * the time of the stage being solved.
+   *
+   * end_stages() must be called once all the stages have been solved.
    *
    * @param[in] c_i Time fraction of the stage within the time step (c
    * coefficient of the Butcher tableau).
@@ -724,8 +728,10 @@ public:
 
   /**
    * @brief Restore the current time to \f$t_{n+1}\f$ after all the stages of a
-   * multi-stage method have been solved. This reproduces exactly the value
-   * computed in integrate(), where current_time = previous_time + time_step.
+   * multi-stage method have been solved.
+   *
+   * This reproduces exactly the value computed in integrate(), where
+   * current_time = previous_time + time_step.
    */
   void
   end_stages()
@@ -734,7 +740,7 @@ public:
   }
 
   /**
-   * @brief Get time step history vector
+   * @brief Get time step history vector.
    *
    * @return Vector containing previous time steps
    */
@@ -745,7 +751,7 @@ public:
   }
 
   /**
-   * @brief Get current CFL number
+   * @brief Get current CFL number.
    *
    * @return Current CFL condition value
    */
@@ -756,7 +762,7 @@ public:
   }
 
   /**
-   * @brief Get current capillary time-step ratio (Δt/Δt_σ)
+   * @brief Get current capillary time-step ratio (Δt/Δt_σ).
    *
    * @return Current capillary time-step ratio (Δt/Δt_σ) value
    */
@@ -767,7 +773,7 @@ public:
   }
 
   /**
-   * @brief Get number of mesh subdivisions for output
+   * @brief Get number of mesh subdivisions for output.
    *
    * @return Number of mesh subdivisions to be used when outputting the results
    */
@@ -778,7 +784,7 @@ public:
   }
 
   /**
-   * @brief Get log frequency
+   * @brief Get log frequency.
    *
    * @return Frequency at which the status of the simulation is written to the terminal
    */
@@ -789,7 +795,7 @@ public:
   }
 
   /**
-   * @brief Get current assembly method
+   * @brief Get current assembly method.
    *
    * @return Current time stepping method used for assembly
    */
@@ -800,7 +806,7 @@ public:
   }
 
   /**
-   * @brief Set the assembly method
+   * @brief Set the assembly method.
    *
    * @param[in] a_method The time stepping method to use for assembly
    */
@@ -812,7 +818,7 @@ public:
   }
 
   /**
-   * @brief Get number of previous solutions required in assembly
+   * @brief Get number of previous solutions required in assembly.
    *
    * Returns the number of previous solution vectors required for the current
    * time stepping method (e.g., 1 for BDF1, 2 for BDF2, etc.).
@@ -826,7 +832,7 @@ public:
   }
 
   /**
-   * @brief Get simulation times for current and previous time steps
+   * @brief Get simulation times for current and previous time steps.
    *
    * Creates a vector containing the current time and previous times based on
    * the time step history. The times are calculated by subtracting the
@@ -849,7 +855,7 @@ public:
   }
 
   /**
-   * @brief Get BDF coefficients
+   * @brief Get BDF coefficients.
    *
    * Returns the BDF coefficients used for time integration. These coefficients
    * are updated by update_bdf_coefficients() when the time step or assembly
@@ -864,7 +870,7 @@ public:
   }
 
   /**
-   * @brief Indicate if the simulation uses adaptive time stepping or not
+   * @brief Indicate if the simulation uses adaptive time stepping or not.
    *
    * Pure virtual function to be implemented by derived classes based on their
    * specific time stepping strategy.
@@ -875,7 +881,7 @@ public:
   is_adaptive_time_stepping() const = 0;
 
   /**
-   * @brief Save the simulation control information to a checkpoint file
+   * @brief Save the simulation control information to a checkpoint file.
    *
    * Saves the time step vector, the CFL value, the time and the iteration
    * number to enable restart capabilities.
@@ -886,7 +892,7 @@ public:
   save(const std::string &prefix);
 
   /**
-   * @brief Read the simulation control information from a checkpoint file
+   * @brief Read the simulation control information from a checkpoint file.
    *
    * Reads and updates the time step vector, the CFL value, the time and the
    * iteration number from a checkpoint file to restart the simulation.
@@ -897,7 +903,7 @@ public:
   read(const std::string &prefix);
 
   /**
-   * @brief Read and return simulation control information from checkpoint without updating
+   * @brief Read and return simulation control information from checkpoint without updating.
    *
    * Reads and returns the simulation control information from the checkpoint
    * file without updating the internal simulation control state. Useful for
@@ -914,7 +920,7 @@ public:
 
 
 /**
- * @brief Simulation control for transient simulations
+ * @brief Simulation control for transient simulations.
  *
  * This class extends SimulationControl to handle transient (time-dependent)
  * simulations. It implements adaptive time stepping based on CFL conditions,
@@ -944,7 +950,7 @@ protected:
   bool adapt_with_cfl;
 
   /**
-   * @brief Time step scaling factor for adaptive time stepping
+   * @brief Time step scaling factor for adaptive time stepping.
    *
    * Used to scale the time step based on the ratio of max_CFL to current CFL
    * when adaptive time stepping is enabled.
@@ -956,7 +962,7 @@ protected:
 
   /**
    * @brief Relative tolerance used to decide whether an output time has been
-   * reached
+   * reached.
    *
    * An output time that lies within this tolerance after the current time is
    * considered as reached. This prevents round-off errors accumulated in the
@@ -973,19 +979,19 @@ protected:
   double output_time_frequency;
 
   /**
-   * @brief Specific output times for time output control
+   * @brief Specific output times for time output control.
    *
    * Vector containing specific times at which output should be generated.
    */
   std::vector<double> output_times_vector;
 
   /**
-   * @brief Flag to override the time step with the set value upon restart
+   * @brief Flag to override the time step with the set value upon restart.
    */
   bool override_time_step_on_restart;
 
   /**
-   * @brief Time interval for output of transient iterations
+   * @brief Time interval for output of transient iterations.
    *
    * Used with either time output control or iteration control to define
    * intervals for output generation.
@@ -999,7 +1005,7 @@ protected:
   Parameters::SimulationControl::OutputControl output_control;
 
   /**
-   * @brief Calculate the next value of the time step
+   * @brief Calculate the next value of the time step.
    *
    * If SimulationControlTransient::adapt_with_cfl is enabled, the time step is
    * calculated to ensure that the CFL condition is bounded by the maximal CFL
@@ -1018,14 +1024,14 @@ protected:
 
 public:
   /**
-   * @brief Construct a transient simulation control object
+   * @brief Construct a transient simulation control object.
    *
    * @param[in] param Structure of the parameters for the simulation control
    */
   SimulationControlTransient(const Parameters::SimulationControl &param);
 
   /**
-   * @brief Print the current progress status of the simulation
+   * @brief Print the current progress status of the simulation.
    *
    * @param[in] pcout Parallel conditional output stream used to print the
    * information
@@ -1034,7 +1040,7 @@ public:
   print_progression(const ConditionalOStream &pcout) override;
 
   /**
-   * @brief Indicate if the simulation uses adaptive time stepping or not
+   * @brief Indicate if the simulation uses adaptive time stepping or not.
    *
    * @return true if the simulation has adaptive time stepping, false otherwise
    */
@@ -1045,7 +1051,7 @@ public:
   }
 
   /**
-   * @brief Proceed with the simulation until the end condition is reached
+   * @brief Proceed with the simulation until the end condition is reached.
    *
    * Advances the simulation by incrementing time and iteration number.
    *
@@ -1055,7 +1061,7 @@ public:
   integrate() override;
 
   /**
-   * @brief End the simulation when the end condition is reached
+   * @brief End the simulation when the end condition is reached.
    *
    * @return true if the current time or transient iteration has reached or exceeded the end time or transient iteration, false otherwise
    */
@@ -1063,7 +1069,7 @@ public:
   is_at_end() override;
 
   /**
-   * @brief Check if the current iteration is an output iteration
+   * @brief Check if the current iteration is an output iteration.
    *
    * Output iterations are determined based on the value of the output time,
    * the output interval, and the output frequency within the interval.
@@ -1098,7 +1104,7 @@ public:
   is_output_iteration() override;
 
   /**
-   * @brief Read the simulation control information from a checkpoint file
+   * @brief Read the simulation control information from a checkpoint file.
    *
    * Reads and updates the time step vector, the CFL value, the time and the
    * iteration number. Allows changing the time step if adaptive time stepping
@@ -1111,7 +1117,7 @@ public:
 };
 
 /**
- * @brief Transient simulation control tailored for the Discrete Element Method (DEM)
+ * @brief Transient simulation control tailored for the Discrete Element Method (DEM).
  *
  * This class specializes SimulationControlTransient for DEM simulations.
  * It provides DEM-specific progress reporting and output formatting.
@@ -1120,14 +1126,14 @@ class SimulationControlTransientDEM : public SimulationControlTransient
 {
 public:
   /**
-   * @brief Construct a DEM transient simulation control object
+   * @brief Construct a DEM transient simulation control object.
    *
    * @param[in] param Structure of the parameters for the simulation control
    */
   SimulationControlTransientDEM(const Parameters::SimulationControl &param);
 
   /**
-   * @brief Print the current progress status of the DEM simulation
+   * @brief Print the current progress status of the DEM simulation.
    *
    * Provides DEM-specific formatting and information in the progress output.
    *
@@ -1139,7 +1145,7 @@ public:
 };
 
 /**
- * @brief Simulation control for steady-state simulations
+ * @brief Simulation control for steady-state simulations.
  *
  * This class handles steady-state simulations where time integration is not
  * required. The simulation progresses through iterations until the specified
@@ -1152,14 +1158,14 @@ class SimulationControlSteady : public SimulationControl
 {
 public:
   /**
-   * @brief Construct a steady-state simulation control object
+   * @brief Construct a steady-state simulation control object.
    *
    * @param[in] param Structure of the parameters for the simulation control
    */
   SimulationControlSteady(const Parameters::SimulationControl &param);
 
   /**
-   * @brief Print the current progress status of the steady-state simulation
+   * @brief Print the current progress status of the steady-state simulation.
    *
    * @param[in] pcout Parallel conditional output stream used to print the
    * information
@@ -1168,7 +1174,7 @@ public:
   print_progression(const ConditionalOStream &pcout) override;
 
   /**
-   * @brief Indicate if the simulation uses adaptive time stepping
+   * @brief Indicate if the simulation uses adaptive time stepping.
    *
    * @return false (steady-state simulations do not use adaptive time stepping)
    */
@@ -1179,7 +1185,7 @@ public:
   }
 
   /**
-   * @brief Proceed with the simulation until the end condition is reached
+   * @brief Proceed with the simulation until the end condition is reached.
    *
    * Advances the simulation by incrementing the iteration number.
    *
@@ -1189,7 +1195,7 @@ public:
   integrate() override;
 
   /**
-   * @brief End the simulation when the number of mesh adaptations is reached
+   * @brief End the simulation when the number of mesh adaptations is reached.
    *
    * @return true if the required number of mesh adaptations has been completed, false otherwise
    */
@@ -1198,7 +1204,7 @@ public:
 };
 
 /**
- * @brief Simulation control for adjoint steady-state simulations
+ * @brief Simulation control for adjoint steady-state simulations.
  *
  * This class manages adjoint simulations that use a pseudo-transient approach
  * to converge to a steady state. The simulation terminates when the residual
@@ -1212,14 +1218,14 @@ class SimulationControlAdjointSteady : public SimulationControlTransient
 {
 public:
   /**
-   * @brief Construct an adjoint steady-state simulation control object
+   * @brief Construct an adjoint steady-state simulation control object.
    *
    * @param[in] param Structure of the parameters for the simulation control
    */
   SimulationControlAdjointSteady(const Parameters::SimulationControl &param);
 
   /**
-   * @brief Print the current progress status of the adjoint simulation
+   * @brief Print the current progress status of the adjoint simulation.
    *
    * @param[in] pcout Parallel conditional output stream used to print the
    * information
@@ -1228,7 +1234,7 @@ public:
   print_progression(const ConditionalOStream &pcout) override;
 
   /**
-   * @brief End the simulation when the desired residual tolerance is reached
+   * @brief End the simulation when the desired residual tolerance is reached.
    *
    * @return true if the residual has reached the stop_tolerance, false otherwise
    */
@@ -1238,7 +1244,7 @@ public:
 
 
 /**
- * @brief Simulation control for ray tracing simulations
+ * @brief Simulation control for ray tracing simulations.
  *
  * This class manages ray tracing simulations where photons are traced through
  * a computational domain. The simulation terminates when all photons have
@@ -1252,7 +1258,7 @@ class SimulationControlRayTracing : public SimulationControl
 {
 public:
   /**
-   * @brief Construct a ray tracing simulation control object
+   * @brief Construct a ray tracing simulation control object.
    *
    * @param[in] param Structure of the parameters for the simulation control
    * @param[in] input_photon_handler The particle handler containing the photons
@@ -1263,7 +1269,7 @@ public:
     Particles::ParticleHandler<3>       &input_photon_handler);
 
   /**
-   * @brief Proceed with the simulation until the end condition is reached
+   * @brief Proceed with the simulation until the end condition is reached.
    *
    * Advances the ray tracing simulation by incrementing the iteration number.
    *
@@ -1273,7 +1279,7 @@ public:
   integrate() override;
 
   /**
-   * @brief End the simulation when there are no longer any photons in the triangulation
+   * @brief End the simulation when there are no longer any photons in the triangulation.
    *
    * @return true if all photons have exited or been absorbed, false otherwise
    */
@@ -1281,7 +1287,7 @@ public:
   is_at_end() override;
 
   /**
-   * @brief Indicate if the simulation uses adaptive time stepping
+   * @brief Indicate if the simulation uses adaptive time stepping.
    *
    * @return false (ray tracing simulations do not use adaptive time stepping)
    */
@@ -1292,7 +1298,7 @@ public:
   }
 
   /**
-   * @brief Print the current progress status of the ray tracing simulation
+   * @brief Print the current progress status of the ray tracing simulation.
    *
    * @param[in] pcout Parallel conditional output stream used to print the
    * information
@@ -1301,7 +1307,7 @@ public:
   print_progression(const ConditionalOStream &pcout) override;
 
   /**
-   * @brief Reference to the photon handler used during the ray-tracing simulation
+   * @brief Reference to the photon handler used during the ray-tracing simulation.
    *
    * This handler manages the photons being traced through the domain.
    */

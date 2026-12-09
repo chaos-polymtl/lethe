@@ -110,9 +110,10 @@ namespace Parameters
          Parameters::ElectromagneticScalingType::magnetic_field}};
 
     /**
-     * @brief Check whether a QMOM scalar name is valid. The names are used as
-     * field names in the output files, so they may only contain letters,
-     * digits and underscores.
+     * @brief Check whether a QMOM scalar name is valid.
+     *
+     * The names are used as field names in the output files, so they may only
+     * contain letters, digits and underscores.
      *
      * @param[in] scalar_name Name of the scalar.
      *

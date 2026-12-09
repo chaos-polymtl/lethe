@@ -173,10 +173,11 @@ namespace InterfaceTools
   }
 
   /**
-   * @brief
-   * Compute the volume enclosed by the 0 level of a level-set field
-   * inside a cell. The inside volume is computed, defined by negative values of
-   * the level-set field.
+   * @brief Compute the volume enclosed by the 0 level of a level-set field
+   * inside a cell.
+   *
+   * The inside volume is computed, defined by negative values of the level-set
+   * field.
    *
    * @tparam dim An integer that denotes the dimension of the space in which
    * the problem is solved.
@@ -207,8 +208,10 @@ namespace InterfaceTools
 
   /**
    * @brief Integrate the surface area of a given level of a level set field and the
-   * volume enclosed by it. The inside volume is computed, defined by negative
-   * values of the level-set field.
+   * volume enclosed by it.
+   *
+   * The inside volume is computed, defined by negative values of the level-set
+   * field.
    *
    * @tparam dim An integer that denotes the dimension of the space in which
    * the problem is solved.
@@ -230,9 +233,11 @@ namespace InterfaceTools
     const VectorType         &level_set_vector_relevant_copy);
 
   /**
-   * @brief Overload of the function above. Here, the zero-contour of the level
-   * set field is defined with respect to the @p iso_level value precised by
-   * shifting the values of the level set field.
+   * @brief Overload of integrate_volume_and_surface() for a given @p iso_level.
+   *
+   * Here, the zero-contour of the level set field is defined with respect to
+   * the @p iso_level value precised by shifting the values of the level set
+   * field.
    *
    * @tparam dim An integer that denotes the dimension of the space in which
    * the problem is solved.
@@ -257,9 +262,10 @@ namespace InterfaceTools
 
   /**
    * @brief Integrate the barycenter position and velocity of the volume
-   * enclosed by the zero-level of a level set field. The region of interest
-   * correspond to the sub-domain where the level-set value is smaller or
-   * equal to 0.
+   * enclosed by the zero-level of a level set field.
+   *
+   * The region of interest correspond to the sub-domain where the level-set
+   * value is smaller or equal to 0.
    *
    * @tparam dim An integer that denotes the dimension of the space in which
    * the problem is solved.
@@ -292,9 +298,10 @@ namespace InterfaceTools
 
   /**
  * @brief Integrate the barycenter position and velocity of the region
- * enclosed by a given level of a level-set field. The region of interest
- * correspond to the sub-domain where the level-set value is greater or
- * equal to the specified level.
+ * enclosed by a given level of a level-set field.
+ *
+ * The region of interest correspond to the sub-domain where the level-set value
+ * is greater or equal to the specified level.
  *
  * @tparam dim An integer that denotes the dimension of the space in which
  * the problem is solved.
@@ -329,8 +336,7 @@ namespace InterfaceTools
                        const double              iso_level);
 
   /**
-   * @brief
-   * Reconstruct the interface defined by a given level of a level set field
+   * @brief Reconstruct the interface defined by a given level of a level set field
    * in the domain.
    *
    * @tparam dim An integer that denotes the dimension of the space in which
@@ -381,8 +387,9 @@ namespace InterfaceTools
 
   /**
    * @brief Interface to build the patches of the interface reconstruction
-   * vertices for visualization. It reproduce the same structure as particle
-   * visualization.
+   * vertices for visualization.
+   *
+   * It reproduce the same structure as particle visualization.
    *
    * @tparam dim An integer that denotes the number of spatial dimensions.
    *
@@ -456,7 +463,12 @@ namespace InterfaceTools
   }
 
   /**
-   * @brief Solver to compute the signed distance from a given level of a level-set field. It is based on the method proposed in the following article: Ausas, R.F., Dari, E.A. and Buscaglia, G.C. (2011), A geometric mass-preserving redistancing scheme for the level set function. Int. J. Numer. Meth. Fluids, 65: 989-1010. https://doi.org/10.1002/fld.2227.
+   * @brief Solver to compute the signed distance from a given level of a level-set field.
+   *
+   * It is based on the method proposed in the following article: Ausas, R.F.,
+   * Dari, E.A. and Buscaglia, G.C. (2011), A geometric mass-preserving
+   * redistancing scheme for the level set function. Int. J. Numer. Meth.
+   * Fluids, 65: 989-1010. https://doi.org/10.1002/fld.2227.
    *
    * @tparam dim An integer that denotes the dimension of the space in which
    * the problem is solved.
@@ -609,62 +621,62 @@ namespace InterfaceTools
   private:
     /**
      * @brief Zero the ghost DoFs entries of the solution vectors to gain write
-     * access to the ghost elements
+     * access to the ghost elements.
      */
     void
     zero_out_ghost_values() const;
 
     /**
      * @brief Update the ghost DoFs entries of the solution vectors to gain read
-     * access to the ghost elements
+     * access to the ghost elements.
      */
     void
     update_ghost_values() const;
 
     /**
      * @brief Exchange the distance and set it to the minimum value across the
-     * processors by using the compress(VectorOperation::min) function
+     * processors by using the compress(VectorOperation::min) function.
      */
     void
     exchange_distance();
 
     /**
-     * @brief Initialize the distance solution vectors to the given max_distance
+     * @brief Initialize the distance solution vectors to the given max_distance.
      */
     void
     initialize_distance();
 
     /**
      * @brief Compute the geometric distance (brute force) between the interface
-     * reconstruction and the DoFs of the intersected cells (first neighbors)
+     * reconstruction and the DoFs of the intersected cells (first neighbors).
      */
     void
     compute_first_neighbors_distance();
 
     /**
      * @brief Compute the geometric distance (marching method) between the
-     * interface reconstruction and the rest of the DoFs (second neighbors)
+     * interface reconstruction and the rest of the DoFs (second neighbors).
      */
     void
     compute_second_neighbors_distance();
 
     /**
      * @brief Compute the signed_distance from the distance vector and the sign of the
-     * signed_distance vector entries
+     * signed_distance vector entries.
      */
     void
     compute_signed_distance_from_distance();
 
     /**
      * @brief Compute the cell-wise volume correction to match the volume englobed
-     * by the given level of the level_set field in each element
+     * by the given level of the level_set field in each element.
      */
     void
     compute_cell_wise_volume_correction();
 
     /**
      * @brief Correct the global volume to match the volume englobed by the given level
-     * of the level_set field
+     * of the level_set field.
      */
     void
     conserve_global_volume();
@@ -774,9 +786,10 @@ namespace InterfaceTools
     };
 
     /**
-     * @brief Return the face transformation jacobian (dim-1 x dim-1). This is
-     * required because the distance minimization problem is resolved in the
-     * reference face space (dim-1).
+     * @brief Return the face transformation jacobian (dim-1 x dim-1).
+     *
+     * This is required because the distance minimization problem is resolved in
+     * the reference face space (dim-1).
      *
      * @param[in] cell_transformation_jac transformation jacobian of the cell
      * (dim x dim)
@@ -808,10 +821,11 @@ namespace InterfaceTools
     };
 
     /**
-     * @brief
-     * Transform a point dim-1 in a reference face to a point dim in the
-     * reference cell. This is required because the distance minimization
-     * problem is resolved in the reference face space (dim-1).
+     * @brief Transform a point dim-1 in a reference face to a point dim in the
+     * reference cell.
+     *
+     * This is required because the distance minimization problem is resolved in
+     * the reference face space (dim-1).
      *
      * @param[in] x_ref_face point dim-1 in the reference face
      *
@@ -842,9 +856,10 @@ namespace InterfaceTools
 
     /**
      * @brief Compute the residual at the point x_n of the distance minimization
-     * problem for the DoF x_I in the reference face space (dim - 1). In the
-     * real space the residual correspond to: R = grad(d) - (x_I - x_n)/||x_I -
-     * x_n||
+     * problem for the DoF x_I in the reference face space (dim - 1).
+     *
+     * In the real space the residual correspond to: R = grad(d) - (x_I -
+     * x_n)/||x_I - x_n||
      *
      *
      * @param[in] x_n_to_x_I_real vector from x_n to x_I in the real space
@@ -871,7 +886,7 @@ namespace InterfaceTools
 
     /**
      * @brief Compute the stencil for the numerical jacobian of the distance
-     * minimization problem in the face where the problem is solved
+     * minimization problem in the face where the problem is solved.
      *
      * @param[in] x_ref point in the reference cell space where the jacobian is
      * evaluated
@@ -925,10 +940,11 @@ namespace InterfaceTools
     };
 
     /**
-     * @brief
-     * Transform the Newton correction in a reference face to a tensor (dim) in
-     * the reference cell. This is required because the distance minimization
-     * problem is resolved in the reference face space (dim-1).
+     * @brief Transform the Newton correction in a reference face to a tensor (dim) in
+     * the reference cell.
+     *
+     * This is required because the distance minimization problem is resolved in
+     * the reference face space (dim-1).
      *
      * @param[in] correction_ref_face Newton correction in the reference face
      *
@@ -959,8 +975,7 @@ namespace InterfaceTools
     };
 
     /**
-     * @brief
-     * Compute the analytical jacobian at the point x_n of the distance
+     * @brief Compute the analytical jacobian at the point x_n of the distance
      * minimization problem for the DoF x_I in the reference face space (dim -
      * 1): J_R = J^T*H*J, where J is the face transformation jacobian, and
      * H is the Hessian matrix in the real space (H = H(d) + H(||x_I - x_n||)).
@@ -1047,8 +1062,7 @@ namespace InterfaceTools
     };
 
     /**
-     * @brief
-     * Compute the distance according to: d(x_I) = d(x_n) + ||x_I - x_n||
+     * @brief Compute the distance according to: d(x_I) = d(x_n) + ||x_I - x_n||.
      *
      * @param[in] x_n_to_x_I_real vector from x_n to x_I in the real space
      *
@@ -1169,9 +1183,10 @@ namespace InterfaceTools
 
   /**
    * @brief Bounding values of an isocontour along each coordinate direction
-   * (\f$x\f$ and \f$y\f$ in 2D; \f$x\f$, \f$y\f$, and \f$z\f$ in 3D). A boolean
-   * flag also indicates whether the isocontour is present in the simulated
-   * domain or not.
+   * (\f$x\f$ and \f$y\f$ in 2D; \f$x\f$, \f$y\f$, and \f$z\f$ in 3D).
+   *
+   * A boolean flag also indicates whether the isocontour is present in the
+   * simulated domain or not.
    */
   template <int dim>
   struct IsocontourBoundingValues

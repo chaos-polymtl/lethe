@@ -44,7 +44,7 @@ namespace BoundaryConditions
   /**
    * @brief This class manages the functions associated with both imposed electric
    * and magnetic fields boundary conditions of the Time Harmonic Maxwell
-   * equations
+   * equations.
    */
   template <int dim>
   class TimeHarmonicMaxwellBoundaryFunctions
@@ -68,7 +68,8 @@ namespace BoundaryConditions
   };
 
   /**
-   * @brief This class manages the boundary conditions for Time Harmonic Maxwell solver.
+   * @brief Manage the boundary conditions for the time-harmonic Maxwell solver.
+   *
    * It introduces the boundary functions and declares the boundary conditions
    * coherently.
    */
@@ -128,7 +129,7 @@ namespace BoundaryConditions
                           types::boundary_id default_boundary_id);
 
     /**
-     * @brief Declare the Time Harmonic Maxwell boundary conditions
+     * @brief Declare the Time Harmonic Maxwell boundary conditions.
      *
      * @param[in, out] prm The parameter handler object.
      * @param[in] number_of_boundary_conditions The number of boundary
@@ -147,7 +148,7 @@ namespace BoundaryConditions
     parse_boundary(ParameterHandler &prm);
 
     /**
-     * @brief Parse the Time Harmonic Maxwell boundary conditions
+     * @brief Parse the Time Harmonic Maxwell boundary conditions.
      *
      * @param[in] prm The parameter handler containing the boundary
      * conditions.
@@ -160,7 +161,7 @@ namespace BoundaryConditions
 
 /**
  * @brief This class implements a boundary condition type for the Time Harmonic Maxwell equation
- * where the electric field components are defined using individual functions
+ * where the electric field components are defined using individual functions.
  */
 template <int dim>
 class TimeHarmonicMaxwellElectricFieldDefined : public Function<dim>
@@ -214,7 +215,7 @@ public:
 
 /**
  * @brief This class implements a boundary condition type for the Time Harmonic Maxwell equation
- * where the magnetic field components are defined using individual functions
+ * where the magnetic field components are defined using individual functions.
  */
 template <int dim>
 class TimeHarmonicMaxwellMagneticFieldDefined : public Function<dim>

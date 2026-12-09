@@ -11,7 +11,7 @@
 using namespace dealii;
 
 /**
- * @brief Implements the matrix-free operator for the VANS equations
+ * @brief Implements the matrix-free operator for the VANS equations.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam number Abstract type for number across the class (i.e., double).
@@ -26,7 +26,7 @@ public:
 
 
   /**
-   * @brief Constructor for the VANS operator
+   * @brief Constructor for the VANS operator.
    *
    * @param[in] cfd_dem_parameters The CFD-DEM parameters used for the
    * simulation. These parameters are notably used to distinguish between
@@ -48,8 +48,9 @@ public:
 
   /**
    * @brief Compute the void fraction at the fluid quadrature point.
-   * This essentially calculates the void fraction, the void fraction
-   * gradient and the time derivative of the void fraction.
+   *
+   * This essentially calculates the void fraction, the void fraction gradient
+   * and the time derivative of the void fraction.
    *
    * @param[in] void_fraction_dof_handler The dof handler associated with the
    * void fraction
@@ -69,11 +70,13 @@ public:
 
   /**
    * @brief Compute the terms required to assemble the particle-fluid forces at
-   * the gauss points. The function gathers the particle-fluid force (without
-   * drag), the particle-fluid drag and the particle velocity. The function
-   * assumes that the all of the fields gathered from the projectors are the
-   * forces acting on the particles due to the fluid. Consequently, since this
-   * aims to gather the forces that apply on the fluid due to the particles, a
+   * the gauss points.
+   *
+   * The function gathers the particle-fluid force (without drag), the
+   * particle-fluid drag and the particle velocity. The function assumes that
+   * the all of the fields gathered from the projectors are the forces acting on
+   * the particles due to the fluid. Consequently, since this aims to gather the
+   * forces that apply on the fluid due to the particles, a
    * (-) multiplicator is applied during the gathering stage. With these three
    * elements, the full particle-fluid coupling and its jacobian can be
    * established within the matrix-free operator.
@@ -108,9 +111,10 @@ public:
       &momentum_transfer_coefficient_solution);
 
   /**
-   * @brief Precompute the forcing term at the quadrature points. In addition to
-   * the momentum forcing term, this also precomputes the mass source term,
-   * which is the last component of the forcing function. As in the
+   * @brief Precompute the forcing term at the quadrature points.
+   *
+   * In addition to the momentum forcing term, this also precomputes the mass
+   * source term, which is the last component of the forcing function. As in the
    * matrix-based solvers, the mass source term is added to the continuity
    * equation and its momentum (mass source times velocity) is added to the
    * momentum equation.

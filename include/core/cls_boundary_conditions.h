@@ -35,7 +35,8 @@ namespace BoundaryConditions
     CLSBoundaryType::periodic};
 
   /**
-   * @brief This class manages the boundary conditions for CLS solver
+   * @brief Manage the boundary conditions for CLS solver.
+   *
    * It introduces the boundary functions and declares the boundary conditions
    * coherently.
    */

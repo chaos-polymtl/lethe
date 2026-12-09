@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief This code tests the PhysicalPropertiesManager class and its capacity to instantiate the various models for physical properties
+ * @brief This code tests the PhysicalPropertiesManager class and its capacity to instantiate the various models for physical properties.
  */
 
 // Lethe

@@ -3,10 +3,12 @@
 
 /**
  * @brief Test the tangential force of the contact model of the sharp immersed
- * boundary DEM between two bodies made of different materials. Without normal
- * relative velocity and without contact history, the tangential force must be
- * 8 G* sqrt(R* delta) v_t dt, where G* is the effective shear modulus used by
- * the DEM, and it must not depend on the order of the two bodies.
+ * boundary DEM between two bodies made of different materials.
+ *
+ * Without normal relative velocity and without contact history, the tangential
+ * force must be 8 G* sqrt(R* delta) v_t dt, where G* is the effective shear
+ * modulus used by the DEM, and it must not depend on the order of the two
+ * bodies.
  */
 
 // Deal.II includes

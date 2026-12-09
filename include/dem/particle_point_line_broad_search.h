@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_particle_point_line_broad_search_h
@@ -14,9 +14,10 @@ using namespace dealii;
 
 /**
  * @brief Find a map of pairs (pair of particle and the boundary vertex
- * location) which shows the candidate particle-point collision pairs. These
- * collision pairs will be investigated in the fine search to check if they
- * are in contact or not.
+ * location) which shows the candidate particle-point collision pairs.
+ *
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not.
  *
  * @param particle_handler Particle handler of particles located in boundary
  * cells.
@@ -37,9 +38,10 @@ find_particle_point_contact_pairs(
 
 /**
  * @brief Find a map of pairs (pair of particle and the boundary vertex
- * location) which shows the candidate particle-point collision pairs. These
- * collision pairs will be investigated in the fine search to check if they
- * are in contact or not.
+ * location) which shows the candidate particle-point collision pairs.
+ *
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
@@ -67,8 +69,10 @@ find_particle_point_contact_pairs(
 /**
  * @brief Find a map of tuples (tuple of particle and the locations of
  * beginning and ending vertices of the boundary lines) which shows the
- * candidate particle-line collision pairs. These collision pairs will be
- * investigated in the fine search to check if they are in contact or not.
+ * candidate particle-line collision pairs.
+ *
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not.
  *
  * @param particle_handler Particle handler of particles located in boundary
  * cells.
@@ -90,8 +94,10 @@ find_particle_line_contact_pairs(
 /**
  * @brief Find a map of tuples (tuple of particle and the locations of
  * beginning and ending vertices of the boundary lines) which shows the
- * candidate particle-line collision pairs. These collision pairs will be
- * investigated in the fine search to check if they are in contact or not.
+ * candidate particle-line collision pairs.
+ *
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.

@@ -24,9 +24,10 @@ namespace BoundaryConditions
   };
 
   /**
-   * @brief Boundary conditions of the QMOM physics. They apply to the advective
-   * flux of all the QMOM fields (scalars and moments), which is meant to be
-   * computed with an upwind numerical flux:
+   * @brief Boundary conditions of the QMOM physics.
+   *
+   * They apply to the advective flux of all the QMOM fields (scalars and
+   * moments), which is meant to be computed with an upwind numerical flux:
    *  - dirichlet: the prescribed values enter the domain where the flow enters
    *    (u.n < 0) and the interior values leave it where the flow leaves;
    *  - outlet: the interior values leave the domain where the flow leaves and

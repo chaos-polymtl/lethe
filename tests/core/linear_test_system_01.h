@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2019-2021, 2024-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2019-2021, 2024-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 // Deal.II includes
@@ -9,6 +9,7 @@
 
 /**
  * @brief The LinearProblemTestClass houses a very simple linear system that is used to test the linear solver strategy.
+ *
  * The linear solution is obtained using LAPACK solve direct solver
  *
  * We use the base deal.II types (Vector<double>) to store the information as
@@ -63,7 +64,7 @@ public:
   }
 
   /**
-   * @brief solve_linear_system
+   * @brief solve_linear_system.
    *
    * Solve the linear system of equation using LAPACK
    */

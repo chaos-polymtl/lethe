@@ -16,6 +16,7 @@ using namespace dealii;
 /**
  * @brief Manages the load balancing (repartitioning), of the domain according
  * to the computational load of the cells and the particles.
+ *
  * It is used by the DEM and the coupling CFD-DEM solvers.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
@@ -60,6 +61,7 @@ public:
   /**
    * @brief Copies the references to the simulation control, triangulation,
    * particle handler and adaptive sparse contacts (enabled or disabled).
+   *
    * This is necessary to access the data structures and functions of these
    * during the load balancing check
    *
@@ -98,9 +100,10 @@ public:
 
   /**
    * @brief Sets the load balancing iteration check function according
-   * to the chosen load balancing method. During the setup of the parameters,
-   * the validation of the method is already checked, so the default value is
-   * when the method is `none`.
+   * to the chosen load balancing method.
+   *
+   * During the setup of the parameters, the validation of the method is already
+   * checked, so the default value is when the method is `none`.
    *
    * @return Return a function that returns a bool indicating if the current
    * time step is a load balance iteration.
@@ -159,9 +162,10 @@ public:
 
   /**
    * @brief Determines whether the present is the load balance step when
-   * load balance method is `dynamic_with_sparse_contacts`. It used the same
-   * method as `dynamic` but with the addition of factors according to the cell
-   * mobility status of the sparse contacts mechanism.
+   * load balance method is `dynamic_with_sparse_contacts`.
+   *
+   * It used the same method as `dynamic` but with the addition of factors
+   * according to the cell mobility status of the sparse contacts mechanism.
    *
    * @return bool indicating if the current time step is a load balance
    * iteration according to the load balancing `dynamic check frequency`,
@@ -202,8 +206,10 @@ public:
 
   /**
    * @brief Connects the weight signals of the cells to the triangulation with
-   * the mobility status. Cells are reconnected when load balancing is checked
-   * with the new mobility status.
+   * the mobility status.
+   *
+   * Cells are reconnected when load balancing is checked with the new mobility
+   * status.
    */
   inline void
   connect_mobility_status_weight_signals()
@@ -260,7 +266,9 @@ private:
   /**
    * @brief Indicates to the triangulation how much computational work is
    * expected to happen on this cell, and consequently how the domain needs to
-   * be partitioned. Only used with the Adaptive Sparse Contacts mechanism.
+   * be partitioned.
+   *
+   * Only used with the Adaptive Sparse Contacts mechanism.
    *
    * Similar to the calculate_total_cell_weight(), this function is used when
    * the cell weight is adapted to the mobility status. For instance, if the

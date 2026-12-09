@@ -59,6 +59,7 @@ public:
 
 /**
  * @brief Calculate a filtered phase fraction for Cahn-Hilliard simulations.
+ *
  * In this case, a simple clamping is performed on the phase fraction parameter
  * for it to remain in the [-1,1] interval.
  */

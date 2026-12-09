@@ -15,8 +15,10 @@
 using namespace dealii;
 
 /**
- * @brief Class that creates a hyper_rectangle and transforms it to obtain the hill geometry with
- * the hill_geometry function. It also attaches a manifold to the geometry.
+ * @brief Create a hyper_rectangle and transforms it to obtain the hill geometry with
+ * the hill_geometry function.
+ *
+ * It also attaches a manifold to the geometry.
  */
 
 template <int dim, int spacedim>
@@ -36,8 +38,10 @@ public:
   GridPeriodicHills(const std::string &grid_arguments);
 
   /**
-   * @brief The hill_geometry function calculates all the domain of the geometry with 6
-   * polynomials depending the x position. (See Hill Geometry Definition file :
+   * @brief Calculate all the domain of the geometry with 6
+   * polynomials depending the x position.
+   *
+   * (See Hill Geometry Definition file :
    * https://turbmodels.larc.nasa.gov/Other_LES_Data/2dhill_periodic.html)
    * This code has nondimensionalized geometry, but the coefficients provided
    * need a hill height of 28.
@@ -55,9 +59,11 @@ public:
                                        double                 alpha);
 
   /**
-   * @brief make_grid. The make_grid function generates a hyper rectangle of the size of the domain
-   * and then transforms it to the hill geometry. It also constructs the
-   * geometry manifold with FunctionManifold and finally sets the manifold.
+   * @brief Generate a hyper rectangle of the size of the domain
+   * and then transforms it to the hill geometry.
+   *
+   * The function also constructs the geometry manifold with FunctionManifold
+   * and finally sets the manifold.
    *
    * @param triangulation. The triangulation object on which the grid is generated
    */
@@ -75,8 +81,9 @@ private:
 
 /**
  * @brief The push_forward & the pull_back classes create the vector_value functions
- * gradient function and because it inherits from Function<spacedim>. (formula
- * is currently Euler and can be changed. See AutoDerivativeFunction
+ * gradient function and because it inherits from Function<spacedim>.
+ *
+ * (formula is currently Euler and can be changed. See AutoDerivativeFunction
  * documentation)
  */
 template <int dim, int spacedim>
@@ -89,9 +96,10 @@ public:
     , alpha(alpha)
   {}
   /**
-   * @brief vector_value. This function is used to construct the geometry manifold.
-   * It changes the original point (op) of the transformed hyper_rectangle
-   * with hill_geometry to a new point (np) of the hill grid with per_hills_grid
+   * @brief Construct the geometry manifold.
+   *
+   * It changes the original point (op) of the transformed hyper_rectangle with
+   * hill_geometry to a new point (np) of the hill grid with per_hills_grid
    * function.
    *
    * @param p. A point in space
@@ -102,7 +110,8 @@ public:
   vector_value(const Point<spacedim> &p, Vector<double> &values) const override;
 
   /**
-   * @brief value. The value function does the same thing than vector_value for one component.
+   * @brief Construct the geometry manifold for one component.
+   *
    * This implementation is needed to use the gradient function inherited by
    * AutoDerivativeFunction.
    *
@@ -130,12 +139,14 @@ public:
   {}
 
   /**
-   * \brief vector_value. This vector_value function is used to construct the
-   * geometry manifold. It changes the new point (np) of the hill grid to the
-   * original point (op) of the transformed hyper_rectangle grid. This function
-   * is mandatory to use FunctionManifold. First, it finds the minimum value of
-   * y depending the x position and then calculates the op with the inverse of
-   * the transformation done by hill_geometry function.
+   * \brief Construct the
+   * geometry manifold.
+   *
+   * It changes the new point (np) of the hill grid to the original point (op)
+   * of the transformed hyper_rectangle grid. This function is mandatory to use
+   * FunctionManifold. First, it finds the minimum value of y depending the x
+   * position and then calculates the op with the inverse of the transformation
+   * done by hill_geometry function.
    *
    * \param np. A point in space.
    *
@@ -146,7 +157,8 @@ public:
                Vector<double>        &values) const override;
 
   /**
-   * @brief value. The value function does the same thing than vector_value for one component.
+   * @brief Construct the geometry manifold for one component.
+   *
    * This implementation is needed to use the gradient function inherited by
    * AutoDerivativeFunction.
    *

@@ -149,7 +149,7 @@ public:
   vmult(VectorType &dst, const VectorType &src) const;
 
   /**
-   * @brief Prints relevant multigrid information
+   * @brief Prints relevant multigrid information.
    *
    */
   void
@@ -359,7 +359,7 @@ public:
     const DoFHandler<dim>           &dof_handler_fe_q_iso_q1);
 
   /*
-   * @brief Creates the operator for one level
+   * @brief Creates the operator for one level.
    *
    * @param[in] level Level to be created.
    */
@@ -469,7 +469,8 @@ protected:
     Parameters::SimulationControl::TimeSteppingMethod method) override;
 
   /**
-   * @brief Calculate \f$ k_i \f$ from \f$ u*_i : k_i = \frac{u*_i - u_n}{time_step*a_ii} - \sum{j=1}^{i-1} a_ij * k_j \f$
+   * @brief Calculate \f$ k_i \f$ from \f$ u*_i : k_i = \frac{u*_i - u_n}{time_step*a_ii} - \sum{j=1}^{i-1} a_ij * k_j \f$.
+   *
    * Update \f$ \sum_{i=1}^{N_{stages}} b_i * k_i \f$
    *
    * @param stage An unsigned integer which gives the index of the current stage
@@ -483,7 +484,7 @@ protected:
     double                                            time_step) override;
 
   /**
-   * @brief \f$ u_{n+1} = u_n + time_step * \sum_{i=1}^{N_{stages}} b_i * k_i \f$
+   * @brief \f$ u_{n+1} = u_n + time_step * \sum_{i=1}^{N_{stages}} b_i * k_i \f$.
    *
    * @param time_step The current time step to build the solution at the next time step
    */
@@ -493,9 +494,10 @@ protected:
   /**
    * @brief Set the time of the forcing function and of the time-dependent
    * boundary conditions to the current time and re-impose the non-zero
-   * constraints. The forcing term is precomputed by the matrix-free operator,
-   * so it is also recomputed here for a time-dependent forcing function to be
-   * accounted for.
+   * constraints.
+   *
+   * The forcing term is precomputed by the matrix-free operator, so it is also
+   * recomputed here for a time-dependent forcing function to be accounted for.
    */
   void
   update_forcing_and_boundary_conditions() override;
@@ -555,8 +557,10 @@ protected:
 
   /**
    * @brief  Provide present and previous flow solutions to the multiphysics
-   * interface. These solutions can be accessed through the multiphysics
-   * interface by the different physics.
+   * interface.
+   *
+   * These solutions can be accessed through the multiphysics interface by the
+   * different physics.
    */
   virtual void
   update_solutions_for_multiphysics() override;
@@ -594,7 +598,9 @@ private:
   /**
    * @brief Assemble a L2 projection matrix for the velocity and the pressure,
    * which can be used to set the initial condition for the Navier-Stokes
-   * problem. Currently not implemented for this solver.
+   * problem.
+   *
+   * Currently not implemented for this solver.
    */
   void
   assemble_L2_projection();
@@ -622,7 +628,7 @@ private:
                         const double relative_residual);
 
   /**
-   * @brief Direct solver using TrilinosWrappers::SolverDirect
+   * @brief Direct solver using TrilinosWrappers::SolverDirect.
    *
    * @param[in] absolute_residual Used to define the linear solver tolerance.
    *
@@ -651,8 +657,10 @@ private:
 
   /**
    * @brief Setup the implicit LU preconditioner and call the solve function of the
-   * linear solver. Attention: an actual matrix needs to be constructed using
-   * the matrix-free operator.
+   * linear solver.
+   *
+   * Attention: an actual matrix needs to be constructed using the matrix-free
+   * operator.
    */
   void
   setup_ILU();
@@ -726,7 +734,7 @@ protected:
   VectorType temperature_present_solution;
 
   /**
-   * @brief Pointer to the physical properties object
+   * @brief Pointer to the physical properties object.
    *
    */
   std::shared_ptr<PhysicalPropertiesManager> physical_properties_manager;

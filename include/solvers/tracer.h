@@ -143,7 +143,7 @@ public:
   gather_output_hook() override;
 
   /**
-   * @brief Calculates the L2 error of the solution
+   * @brief Calculates the L2 error of the solution.
    */
   double
   calculate_L2_error();
@@ -155,17 +155,18 @@ public:
   finish_simulation() override;
 
   /**
-   * @brief Rearrange vector solution correctly for transient simulations
+   * @brief Rearrange vector solution correctly for transient simulations.
    */
   void
   percolate_time_vectors() override;
 
   /**
-   * @brief Postprocess the auxiliary physics results. Post-processing this case implies
-   * the calculation of all derived quantities using the solution vector of the
-   * physics. It does not concern the output of the solution using the
-   * DataOutObject, which is accomplished through the attach_solution_to_output
-   * function
+   * @brief Postprocess the auxiliary physics results.
+   *
+   * Post-processing this case implies the calculation of all derived quantities
+   * using the solution vector of the physics. It does not concern the output of
+   * the solution using the DataOutObject, which is accomplished through the
+   * attach_solution_to_output function
    */
   void
   postprocess(bool first_iteration) override;
@@ -178,13 +179,13 @@ public:
 
   /**
    * @brief pre_mesh_adaption Prepares the auxiliary physics variables for a
-   * mesh refinement/coarsening
+   * mesh refinement/coarsening.
    */
   void
   pre_mesh_adaptation() override;
 
   /**
-   * @brief post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh
+   * @brief post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh.
    */
   void
   post_mesh_adaptation() override;
@@ -206,6 +207,7 @@ public:
 
   /**
    * @brief Compute the Kelly error estimator on the tracer variable for mesh refinement.
+   *
    * See :
    * https://www.dealii.org/current/doxygen/deal.II/classKellyErrorEstimator.html
    * for more information on the Kelly error estimator.
@@ -221,7 +223,7 @@ public:
 
 
   /**
-   * @brief Prepares Tracer physics to write checkpoint
+   * @brief Prepares Tracer physics to write checkpoint.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -229,7 +231,7 @@ public:
   write_checkpoint(const std::string &checkpoint_slot_label) override;
 
   /**
-   * @brief Allows tracer physics to set up solution vector from checkpoint file;
+   * @brief Allows tracer physics to set up solution vector from checkpoint file.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -248,7 +250,7 @@ public:
   gather_tables() override;
 
   /**
-   * @brief Returns the dof_handler of the tracer physics
+   * @brief Returns the dof_handler of the tracer physics.
    */
   const DoFHandler<dim> &
   get_dof_handler() override
@@ -275,22 +277,23 @@ public:
   define_non_zero_constraints();
 
   /**
-   * @brief Sets-up the initial conditions associated with the physics. Generally, physics
-   * only support imposing nodal values, but some physics additionnaly support
-   * the use of L2 projection or steady-state solutions.
+   * @brief Sets-up the initial conditions associated with the physics.
+   *
+   * Generally, physics only support imposing nodal values, but some physics
+   * additionnaly support the use of L2 projection or steady-state solutions.
    */
   void
   set_initial_conditions() override;
 
   /**
-   * @brief Update non zero constraints if the boundary is time-dependent
+   * @brief Update non zero constraints if the boundary is time-dependent.
    */
   void
   update_boundary_conditions() override;
 
   /**
    * @brief Call for the solution of the linear system of equation using a strategy appropriate
-   * to the auxiliary physics
+   * to the auxiliary physics.
    */
   void
   solve_linear_system() override;
@@ -308,7 +311,8 @@ public:
   setup_amg();
 
   /**
-   * @brief Getter methods to get the private attributes for the physic currently solved
+   * @brief Getter methods to get the private attributes for the physic currently solved.
+   *
    * NB : dof_handler and present_solution are passed to the multiphysics
    * interface at the end of the setup_dofs method
    */
@@ -357,9 +361,11 @@ public:
   }
 
   /**
-   * @brief Return the metric for residual rescaling. By default, should return 1.
-   * If the rescale_residual_by_volume is set to true, the method
-   * returns the square root of the global volume of the triangulation.
+   * @brief Return the metric for residual rescaling.
+   *
+   * By default, should return 1. If the rescale_residual_by_volume is set to
+   * true, the method returns the square root of the global volume of the
+   * triangulation.
    *
    * @return Rescale metric.
    */
@@ -397,7 +403,7 @@ private:
   }
 
   /**
-   *  @brief Assembles the matrix associated with the solver
+   *  @brief Assembles the matrix associated with the solver.
    */
   void
   assemble_system_matrix() override;
@@ -410,15 +416,16 @@ private:
 
   /**
    *  @brief Assembles the matrix associated with the solver when DG elements are used.
-   * This uses the MeshWorker paradigm instead of the WorkStream paradigm.
-   * This is because the DG system matrix is assembled in a different way and
+   *
+   * This uses the MeshWorker paradigm instead of the WorkStream paradigm. This
+   * is because the DG system matrix is assembled in a different way and
    * requires face and boundary integrals.
    */
   void
   assemble_system_matrix_dg();
 
   /**
-   * @brief Assemble the rhs associated with the solver
+   * @brief Assemble the rhs associated with the solver.
    */
   void
   assemble_system_rhs() override;
@@ -432,8 +439,9 @@ private:
 
   /**
    *  @brief Assembles the rhs associated with the solver when DG elements are used.
-   * This uses the MeshWorker paradigm instead of the WorkStream paradigm
-   * This is because the DG system matrix is assembled in a different way and
+   *
+   * This uses the MeshWorker paradigm instead of the WorkStream paradigm This
+   * is because the DG system matrix is assembled in a different way and
    * requires face and boundary integrals.
    */
   void
@@ -463,7 +471,7 @@ private:
     StabilizedMethodsCopyData                            &copy_data);
 
   /**
-   * @brief Assemble the local rhs for a given cell
+   * @brief Assemble the local rhs for a given cell.
    *
    * @param cell The cell for which the local matrix is assembled.
    *
@@ -482,14 +490,14 @@ private:
     StabilizedMethodsCopyData                            &copy_data);
 
   /**
-   * @brief sets up the vector of assembler functions
+   * @brief sets up the vector of assembler functions.
    */
   virtual void
   setup_assemblers();
 
 
   /**
-   * @brief Copy local cell information to global matrix
+   * @brief Copy local cell information to global matrix.
    */
 
   virtual void
@@ -497,14 +505,14 @@ private:
     const StabilizedMethodsCopyData &copy_data);
 
   /**
-   * @brief Copy local cell rhs information to global rhs
+   * @brief Copy local cell rhs information to global rhs.
    */
 
   virtual void
   copy_local_rhs_to_global_rhs(const StabilizedMethodsCopyData &copy_data);
 
   /**
-   * @brief Calculate tracer statistics : Max, min, average and standard-deviation
+   * @brief Calculate tracer statistics : Max, min, average and standard-deviation.
    */
   void
   calculate_tracer_statistics();
@@ -525,20 +533,20 @@ private:
   postprocess_tracer_flow_rate(const GlobalVectorType &current_solution_fd);
 
   /**
-   * @brief Writes the tracer flow rates to an output file
+   * @brief Writes the tracer flow rates to an output file.
    */
   void
   write_tracer_flow_rates(
     const std::map<types::boundary_id, double> &tracer_flow_rate_vector);
 
   /**
-   * @brief Writes the tracer statistics to an output file
+   * @brief Writes the tracer statistics to an output file.
    */
   void
   write_tracer_statistics();
 
   /**
-   * @brief Modify the tracer solution by applying a limiter;
+   * @brief Modify the tracer solution by applying a limiter.
    */
   virtual void
   modify_solution() override
@@ -560,6 +568,7 @@ private:
 
   /**
    * @brief Helper function to reinit the face velocity with the adequate solution.
+   *
    * This prevents code duplication throughout the tracer. The function looks at
    * the multiphysics interface to decide if the velocity is a block velocity or
    * a regular velocity. Furthermore, it also checks if a time-averaged solution
@@ -644,7 +653,7 @@ private:
 
   /**
    * @brief Returns the mapping shared pointer. A MappingQCache is
-   * necessary for prescribed rotation in rotor-stator configurations
+   * necessary for prescribed rotation in rotor-stator configurations.
    */
   inline std::shared_ptr<Mapping<dim>>
   get_mapping()
@@ -656,13 +665,13 @@ private:
   }
 
   /**
-   * @brief Initialize mortar coupling manager, operator, and evaluator
+   * @brief Initialize mortar coupling manager, operator, and evaluator.
    */
   void
   reinit_mortar_operators();
 
   /**
-   * @brief Rotate rotor mapping in mortar method
+   * @brief Rotate rotor mapping in mortar method.
    */
   void
   rotate_rotor_mapping();

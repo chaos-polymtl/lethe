@@ -3,7 +3,7 @@
 
 /**
  * @brief In this test, the performance of linear (Hookean) particle-wall
- * contact force  is checked,
+ * contact force  is checked.
  */
 
 // Deal.II

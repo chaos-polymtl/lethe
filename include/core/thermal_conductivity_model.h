@@ -20,7 +20,7 @@ class ThermalConductivityModel : public PhysicalPropertyModel
 public:
   /**
    * @brief Instantiates and returns a pointer to a ThermalConductivityModel object by casting it to
-   * the proper child class
+   * the proper child class.
    *
    * @param material_properties Parameters for a material
    */
@@ -36,14 +36,14 @@ class ConstantThermalConductivity : public ThermalConductivityModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   ConstantThermalConductivity(const double p_thermal_conductivity)
     : thermal_conductivity(p_thermal_conductivity)
   {}
 
   /**
-   * @brief value Calculates the value the thermal conductivity
+   * @brief value Calculates the value the thermal conductivity.
    * @param fields_value Value of the various field on which the thermal conductivity depends.
    * @return value of the thermal conductivity calculated with the fields_value.
    */
@@ -54,7 +54,7 @@ public:
   };
 
   /**
-   * @brief vector_value Calculates the vector value of thermal conductivities
+   * @brief vector_value Calculates the vector value of thermal conductivities.
    * @param field_vectors Vector of properties on which the thermal conductivities depend
    * @param property_vector Values of the thermal conductivities
    */
@@ -66,7 +66,7 @@ public:
   }
 
   /**
-   * @brief jacobian Calculates the jacobian (the partial derivative) of the thermal conductivity with respect to a field
+   * @brief jacobian Calculates the jacobian (the partial derivative) of the thermal conductivity with respect to a field.
    * @param field_values Value of the various fields on which the property may depend.
    * @param id Indicator of the field with respect to which the jacobian
    * should be calculated
@@ -81,7 +81,7 @@ public:
   };
 
   /**
-   * @brief vector_jacobian Calculate the derivative of the thermal conductivity with respect to a field
+   * @brief vector_jacobian Calculate the derivative of the thermal conductivity with respect to a field.
    * @param field_vectors Vector for the values of the fields used to evaluate the property
    * @param id Identifier of the field with respect to which a derivative should be calculated
    * @param jacobian Vector of the value of the derivative of the thermal conductivity with respect to the field id
@@ -102,13 +102,13 @@ private:
 
 
 /**
- * @brief Implements a linear temperature-dependent thermal conductivity of the form k = A + BT
+ * @brief Implements a linear temperature-dependent thermal conductivity of the form k = A + BT.
  */
 class ThermalConductivityLinear : public ThermalConductivityModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   ThermalConductivityLinear(const double A, const double B)
     : A(A)
@@ -118,7 +118,7 @@ public:
   }
 
   /**
-   * @brief value Calculates the value the thermal conductivity
+   * @brief value Calculates the value the thermal conductivity.
    * @param fields_value Value of the various field on which the thermal conductivity depends.
    * @return value of the thermal conductivity calculated with the fields_value.
    */
@@ -132,7 +132,7 @@ public:
   };
 
   /**
-   * @brief vector_value Calculates the vector value of thermal conductivities
+   * @brief vector_value Calculates the vector value of thermal conductivities.
    * @param field_vectors Vector of properties on which the thermal conductivities depend
    * @param property_vector Values of the thermal conductivities
    */
@@ -149,7 +149,7 @@ public:
   }
 
   /**
-   * @brief jacobian Calculates the jacobian (the partial derivative) of the thermal conductivity with respect to a field
+   * @brief jacobian Calculates the jacobian (the partial derivative) of the thermal conductivity with respect to a field.
    * @param field_values Value of the various fields on which the property may depend.
    * @param id Indicator of the field with respect to which the jacobian
    * should be calculated
@@ -164,7 +164,7 @@ public:
   };
 
   /**
-   * @brief vector_jacobian Calculate the derivative of the thermal conductivity with respect to a field
+   * @brief vector_jacobian Calculate the derivative of the thermal conductivity with respect to a field.
    * @param field_vectors Vector for the values of the fields used to evaluate the property
    * @param id Identifier of the field with respect to which a derivative should be calculated
    * @param jacobian Vector of the value of the derivative of the thermal conductivity with respect to the field id
@@ -185,13 +185,13 @@ private:
 };
 
 /**
- * @brief Implements a phase-dependent thermal conductivity
+ * @brief Implements a phase-dependent thermal conductivity.
  */
 class ThermalConductivityPhaseChange : public ThermalConductivityModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   ThermalConductivityPhaseChange(
     const Parameters::PhaseChange phase_change_params)
@@ -205,7 +205,7 @@ public:
   }
 
   /**
-   * @brief value Calculates the value of the thermal conductivity
+   * @brief value Calculates the value of the thermal conductivity.
    * @param fields_value Value of the various field on which the thermal conductivity depends.
    * @return value of the thermal conductivity calculated with the fields_value.
    */
@@ -237,7 +237,7 @@ public:
   };
 
   /**
-   * @brief vector_value Calculates the vector value of thermal conductivities
+   * @brief vector_value Calculates the vector value of thermal conductivities.
    * @param field_vectors Vector of properties on which the thermal conductivities depend
    * @param property_vector Values of the thermal conductivities
    */
@@ -269,7 +269,7 @@ public:
   };
 
   /**
-   * @brief jacobian Calculates the jacobian (the partial derivative) of the thermal conductivity with respect to a field
+   * @brief jacobian Calculates the jacobian (the partial derivative) of the thermal conductivity with respect to a field.
    * @param field_values Value of the various fields on which the property may depend.
    * @param id Indicator of the field with respect to which the jacobian
    * should be calculated
@@ -291,7 +291,7 @@ public:
   };
 
   /**
-   * @brief vector_jacobian Calculate the derivative of the thermal conductivity with respect to a field
+   * @brief vector_jacobian Calculate the derivative of the thermal conductivity with respect to a field.
    * @param field_vectors Vector for the values of the fields used to evaluate the property
    * @param id Identifier of the field with respect to which a derivative should be calculated
    * @param jacobian Vector of the value of the derivative of the thermal conductivity with respect to the field id

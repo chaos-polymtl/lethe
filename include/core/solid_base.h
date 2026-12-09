@@ -44,46 +44,46 @@ public:
     const std::shared_ptr<Mapping<spacedim>> &fluid_mapping);
 
   /**
-   * @brief Manages solid triangulation and particles setup
+   * @brief Manages solid triangulation and particles setup.
    */
   void
   initial_setup();
 
   /**
-   * @brief Generates a solid triangulation from a dealii or gmsh mesh
+   * @brief Generates a solid triangulation from a dealii or gmsh mesh.
    */
   void
   setup_triangulation(const bool restart);
 
   /**
    * @brief Sets-up particles with particle handler, in the fluid triangulation domain that holds the particles of the solid
-   * according to a specific quadrature
+   * according to a specific quadrature.
    */
   void
   setup_displacement();
 
   /**
-   * @brief Creates a particle handler in the fluid triangulation domain
+   * @brief Creates a particle handler in the fluid triangulation domain.
    */
   void
   setup_particles_handler();
 
   /**
    * @brief Sets-up particles with particle handler, in the fluid triangulation domain that holds the particles of the solid
-   * according to a specific quadrature
+   * according to a specific quadrature.
    */
   void
   setup_particles();
 
   /**
-   * @brief Loads a solid triangulation from a restart file
+   * @brief Loads a solid triangulation from a restart file.
    */
   void
   load_triangulation(const std::string &filename_tria);
 
   /**
    * @brief Loads a particle handler in the fluid triangulation domain that holds the particles of the solid
-   * according to a specific quadrature, and sets up dofs
+   * according to a specific quadrature, and sets up dofs.
    */
   void
   load_particles(const std::string &filename_part);
@@ -139,10 +139,11 @@ public:
   integrate_velocity(double time_step, double initial_time);
 
   /**
-   * @brief Moves the vertices of the solid triangulation. This function
-   * uses an Runge-Kutta 4 explicit time integrator to displace the vertices
-   * of the solid triangulation and stores the displacement in an array
-   * in order to allow correct checkpointing of the triangulation.
+   * @brief Moves the vertices of the solid triangulation.
+   *
+   * This function uses an Runge-Kutta 4 explicit time integrator to displace
+   * the vertices of the solid triangulation and stores the displacement in an
+   * array in order to allow correct checkpointing of the triangulation.
    *               See
    https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods
                for more details
@@ -157,6 +158,7 @@ public:
 
   /**
    * @brief Moves the dofs of the solid_triangulation by using the displacement vector.
+   *
    * This is only use to move the solid triangulation at the correct location
    * when the simulation is restarted.
    */
@@ -164,13 +166,13 @@ public:
   move_solid_triangulation_with_displacement();
 
   /**
-   * @brief prints the positions of the particles
+   * @brief prints the positions of the particles.
    */
   void
   print_particle_positions();
 
   /**
-   * @brief Rotates the grid by a given angle around an axis
+   * @brief Rotates the grid by a given angle around an axis.
    *
    * @param angle The angle (in rad) with which the grid is rotated
    *
@@ -181,7 +183,7 @@ public:
   rotate_grid(const double angle, const Tensor<1, spacedim> &axis);
 
   /**
-   * @brief Translate the grid. In spacedim=2, the third component is ignore
+   * @brief Translate the grid. In spacedim=2, the third component is ignore.
    *
    * @param translate The vector with which the solid is translated.
    */
@@ -189,19 +191,19 @@ public:
   translate_grid(const Tensor<1, spacedim> &translate);
 
   /**
-   * @brief Updates the time in the function used to describe the solid temperature
+   * @brief Updates the time in the function used to describe the solid temperature.
    */
   void
   update_temperature_time(double time);
 
   /**
-   * @brief read solid base triangulation checkpoint
+   * @brief read solid base triangulation checkpoint.
    */
   void
   read_checkpoint(const std::string &prefix_name);
 
   /**
-   * @brief write solid base triangulation checkpoint
+   * @brief write solid base triangulation checkpoint.
    */
   void
   write_checkpoint(const std::string &prefix_name);

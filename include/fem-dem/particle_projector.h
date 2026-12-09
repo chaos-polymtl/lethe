@@ -132,15 +132,16 @@ gaussian_filter_kernel(const double r_particle,
 }
 
 /**
- * @brief ParticleFieldQCM calculator.
- * This class stores the required information for the calculation of a
- * field or a particle-fluid interaction onto a mesh. This class does not solve
- * any equation, but compartmentalize the necessary information for the
- * projection of the particle field or interaction onto a mesh. Multiple
- * instances of this function can be called to establish new projections.In the
- * case of a particle-fluid interaction, there is no particle field to project
- * and, consequently, the property_start_index parameter is given an invalid
- * default value (-1).
+ * @brief Store the required
+ * information for the calculation of a field or a particle-fluid interaction
+ * onto a mesh.
+ *
+ * This class does not solve any equation, but compartmentalize the necessary
+ * information for the projection of the particle field or interaction onto a
+ * mesh. Multiple instances of this function can be called to establish new
+ * projections.In the case of a particle-fluid interaction, there is no particle
+ * field to project and, consequently, the property_start_index parameter is
+ * given an invalid default value (-1).
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam n_components The number of components in the field. This number should be either 1 (a scalar) or dim (a Tensor<1,dim>)
@@ -153,7 +154,7 @@ class ParticleFieldQCM
 {
 public:
   /**
-   * @brief Constructor
+   * @brief Constructor.
    *
    * @param triangulation The triangulation on which the particles reside
    * @param fe_degree The finite element degree used to interpolate the field
@@ -257,14 +258,15 @@ public:
 };
 
 /**
- * @brief Particle information projection.
- * This class manages the calculation of the projection of the particle
- * fields onto a triangulation. Its main use is the calculation of the
- * void fraction which is used as an auxiliary field for the solvers that solve
- * the Volume-Averaged Navier-Stokes equations. The present architecture
- * of the class support all of the different void fraction calculation methods
- * within a single class instead of building a class hierarchy. This is
- * because there are only a few void fraction calculation strategies.
+ * @brief Manage the calculation
+ * of the projection of the particle fields onto a triangulation.
+ *
+ * Its main use is the calculation of the void fraction which is used as an
+ * auxiliary field for the solvers that solve the Volume-Averaged Navier-Stokes
+ * equations. The present architecture of the class support all of the different
+ * void fraction calculation methods within a single class instead of building a
+ * class hierarchy. This is because there are only a few void fraction
+ * calculation strategies.
  *
  * Using QCM, this class is also capable of projecting arbitrary fields
  * belonging to the particle back onto the mesh by instantiating
@@ -400,9 +402,10 @@ public:
   /**
    * @brief Request that all DoFHandlers managed by this projector also
    * distribute multigrid level DoFs the next time setup_dofs() is called.
-   * This is required by the local-smoothing multigrid (LSMG) preconditioner
-   * of the VANS matrix-free solver, which needs the auxiliary fields on
-   * every triangulation level. Must be called before setup_dofs().
+   *
+   * This is required by the local-smoothing multigrid (LSMG) preconditioner of
+   * the VANS matrix-free solver, which needs the auxiliary fields on every
+   * triangulation level. Must be called before setup_dofs().
    *
    * @param[in] enabled If true, distribute_mg_dofs() will be called on the
    * void-fraction DoFHandler and on every ParticleFieldQCM DoFHandler.
@@ -451,6 +454,7 @@ public:
 
   /**
    * @brief Calculate all the necessary information for the particle-fluid coupling.
+   *
    * This means calculating the projection of the particle-fluid interaction
    * forces as well as the solid velocity onto the CFD mesh.
    *
@@ -473,7 +477,10 @@ public:
   {}
 
   /**
-   * @brief Percolate the time vector for the void fraction. This operation is called at the end of a time step. It percolates both the deal.II and the Trilinos vectors.
+   * @brief Percolate the time vector for the void fraction.
+   *
+   * This operation is called at the end of a time step. It percolates both the
+   * deal.II and the Trilinos vectors.
    *
    * TODO - Refactor the ParticleProjector class to use deal.II vectors for
    * everything instead of a blend of Trilinos and deal.II vector.
@@ -529,6 +536,7 @@ public:
 
   /**
    * @brief Zeros out and update the ghost values of the auxiliary fields.
+   *
    * This is necessary when the void fraction calculation mode does not rely on
    * particles.
    */
@@ -606,7 +614,7 @@ public:
 private:
   /**
    * @brief Calculate the characteristic radius of a sphere with a given volume (area in 2D):
-   * R = (2*dim*V/pi)^(1/dim) / 2
+   * R = (2*dim*V/pi)^(1/dim) / 2.
    *
    * @param volume value for which the equivalent radius of a sphere is calculated.
    *
@@ -650,6 +658,7 @@ private:
 
   /**
    * @brief Calculate the intersection measure (volume in 3D and area in 2D) between a particle and an hypersphere.
+   *
    * This is used when calculating the intersection volume between the averaging
    * sphere and a particle in QCM. The calculation inherently assumes that the
    * radius of the averaging sphere is larger than that of the particle.
@@ -799,9 +808,11 @@ private:
   /**
    * @brief Calculate and return the periodic offset distance vector of the domain which is needed
    * for the periodic boundary conditions using the QCM or SPM for void fraction
-   * with the GLS VANS/CFD-DEM solver. The distance is based on one of the
-   * periodic boundaries. This periodic boundary is then used as the reference
-   * for all particle locations shifted by this offset vector.
+   * with the GLS VANS/CFD-DEM solver.
+   *
+   * The distance is based on one of the periodic boundaries. This periodic
+   * boundary is then used as the reference for all particle locations shifted
+   * by this offset vector.
    *
    * @param[in] boundary_id The ID of one of the periodic boundaries
    *

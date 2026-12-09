@@ -43,7 +43,7 @@ public:
   solve() override;
 
   /**
-   * @brief Call for the assembly of the matrix
+   * @brief Call for the assembly of the matrix.
    */
   void
   assemble_system_matrix() override
@@ -52,7 +52,7 @@ public:
   }
 
   /**
-   * @brief Call for the assembly of the right-hand side
+   * @brief Call for the assembly of the right-hand side.
    */
   void
   assemble_system_rhs() override
@@ -88,7 +88,7 @@ private:
     StabilizedMethodsTensorCopyData<dim>                 &copy_data) override;
 
   /**
-   * @brief Assemble the local rhs for a given cell
+   * @brief Assemble the local rhs for a given cell.
    *
    * @param cell The cell for which the local matrix is assembled.
    *
@@ -107,7 +107,8 @@ private:
     StabilizedMethodsTensorCopyData<dim>                 &copy_data) override;
 
   /**
-   * @brief sets up the vector of assembler functions
+   * @brief sets up the vector of assembler functions.
+   *
    * This function is modified compared to the GLS function to take into account
    * the cells that are cut or inside a particle. Refer to 2 different assembler
    * depending on what type of equations is assembled inside the particles.
@@ -117,7 +118,8 @@ private:
 
 
   /**
-   * @brief Copy local cell information to global matrix
+   * @brief Copy local cell information to global matrix.
+   *
    * This function is modified compared to the GLS function to take into account
    * the cells that are cut or inside a particle
    */
@@ -127,7 +129,8 @@ private:
     const StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief Copy local cell rhs information to global rhs
+   * @brief Copy local cell rhs information to global rhs.
+   *
    * This function is modified compared to the GLS function to take into account
    * the cells that are cut or inside a particle
    */
@@ -137,7 +140,7 @@ private:
     const StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief Call for the assembly of the matrix and the right hand side
+   * @brief Call for the assembly of the matrix and the right hand side.
    *
    * @deprecated This function is to be deprecated when the non-linear solvers
    * have been refactored to call for rhs and matrix assembly seperately.
@@ -179,7 +182,7 @@ private:
 
 
   /**
-   * @brief Call for the assembly of the right hand side
+   * @brief Call for the assembly of the right hand side.
    *
    * @deprecated This function is to be deprecated when the non-linear solvers
    * have been refactored to call for rhs and matrix assembly seperately.
@@ -195,16 +198,16 @@ private:
   }
 
   /**
-   * @brief
-   * Map the vertex index to the cell that includes that vertex.
+   * @brief Map the vertex index to the cell that includes that vertex.
+   *
    * This map is used to find all the cell close to a specific vertex.
    */
   void
   vertices_cell_mapping();
 
   /**
-   * @brief
-   * Defines the particle structure and value based on the parameter file.
+   * @brief Define the particle structure and value based on the parameter file.
+   *
    * This structure gives access to the position, velocity, force and other
    * proprieties of each IB particle. All the variables defined for each of the
    * particle are described in the class: IBparticle. see:
@@ -214,19 +217,19 @@ private:
   define_particles();
 
   /**
-   * @brief
-   * Evaluate the forces applied on each of the IB particle.
+   * @brief Evaluate the forces applied on each of the IB particle.
    */
   void
   force_on_ib();
 
 
   /**
-   * @brief
-   * Modify the system matrix to impose IB condition using the sharp_edge
-   * approach. The detail of this approach are presented in : L. Barbeau, S.
-   * Étienne, C. Béguin & B. Blais, «Development of a high-order continuous
-   * Galerkin sharp-interface immersed boundary method and its application to
+   * @brief Modify the system matrix to impose IB condition using the sharp_edge.
+   * approach.
+   *
+   * The detail of this approach are presented in : L. Barbeau, S. Étienne, C.
+   * Béguin & B. Blais, «Development of a high-order continuous Galerkin
+   * sharp-interface immersed boundary method and its application to
    * incompressible flow problems,» Computers & Fluids, 2020, in press, ref.
    * CAF-D-20-00773
    */
@@ -234,16 +237,14 @@ private:
   sharp_edge();
 
   /**
-   * @brief
-   * Write in a specifique file for each of the paticles its forces, velocity,
+   * @brief Write in a specifique file for each of the paticles its forces, velocity,
    * position at each time step.
    */
   void
   write_force_ib();
 
   /**
-   * @brief
-   * Integrate the particle velocity and position based on the forces and
+   * @brief Integrate the particle velocity and position based on the forces and
    * torques and applies the next value to the particle.
    */
   void
@@ -251,10 +252,11 @@ private:
 
   /**
    * @brief Apply the prescribed motion of a particle whose dynamics is not
-   * integrated, at the end of the current time step. The motion is given by
-   * the functions of the particle subsection or, if the particles are loaded
-   * from a file, by the constant velocity and angular velocity of the
-   * particle.
+   * integrated, at the end of the current time step.
+   *
+   * The motion is given by the functions of the particle subsection or, if the
+   * particles are loaded from a file, by the constant velocity and angular
+   * velocity of the particle.
    *
    * @param[in,out] particle Particle whose position, orientation, velocity and
    * angular velocity are updated.
@@ -269,8 +271,8 @@ private:
                                    const double     dt) const;
 
   /**
-   * @brief
-   * Store the solution of the particles dynamics parameters for integration.
+   * @brief Store the solution of the particles dynamics parameters for integration.
+   *
    * Defines the table to store the history of each of the particles.
    */
   void
@@ -335,23 +337,23 @@ private:
                            std::vector<double>   &properties) const;
 
   /**
-   * @brief
-   * Evaluate the L2 error on the computational domain if an analytical solution
-   * is given. This function is slightly different from its standard GLS
-   * counterpart as the cells that are cut by an immersed boundary should not be
-   * taken into account in the error evaluation. See "computation domain"
-   * definition in: L. Barbeau, S. Étienne, C. Béguin & B. Blais, «Development
-   * of a high-order continuous Galerkin sharp-interface immersed boundary
-   * method and its application to incompressible flow problems,» Computers &
-   * Fluids, 2020, in press, ref. CAF-D-20-0077
+   * @brief Evaluate the L2 error on the computational domain if an analytical solution
+   * is given.
+   *
+   * This function is slightly different from its standard GLS counterpart as
+   * the cells that are cut by an immersed boundary should not be taken into
+   * account in the error evaluation. See "computation domain" definition in: L.
+   * Barbeau, S. Étienne, C. Béguin & B. Blais, «Development of a high-order
+   * continuous Galerkin sharp-interface immersed boundary method and its
+   * application to incompressible flow problems,» Computers & Fluids, 2020, in
+   * press, ref. CAF-D-20-0077
    */
   std::pair<double, double>
   calculate_L2_error_particles();
 
 
   /**
-   * @brief
-   * Same function as its standard GLS counterpart but it used the error
+   * @brief Same function as its standard GLS counterpart but it used the error
    * evaluation that takes into account the particle’s position.
    */
   virtual void
@@ -367,14 +369,14 @@ private:
   gather_output_hook() override;
 
   /**
-   * @brief
-   * Adapt the mesh around each immersed-boundary particle.
+   * @brief Adapt the mesh around each immersed-boundary particle.
+   *
    * The refinement zone is defined by a ring in 2D and a shell in 3D. The
    * outside and inside radius of this ring\shell are defined relative to the
-   * particle radius by the immersed-boundary parameters
-   * "refine mesh inside radius factor" and
-   * "refine mesh outside radius factor". When enabled, distance-based
-   * coarsening is also applied outside the corresponding coarsening threshold.
+   * particle radius by the immersed-boundary parameters "refine mesh inside
+   * radius factor" and "refine mesh outside radius factor". When enabled,
+   * distance-based coarsening is also applied outside the corresponding
+   * coarsening threshold.
    * @param initial_refinement A bool that indicates if this is the initial
    * refinement cycle.
    */
@@ -383,26 +385,25 @@ private:
 
 
   /**
-   * @brief
-   *This function checks if all particles are spheres. If one of them is not,
-   *the code will use the regular generate_cut_cells function. If all particles
-   *are spheres, it uses the optimized_generate_cut_cells.
+   * @brief Check whether all particles are spheres.
+   *
+   * If one of them is not, the code will use the regular generate_cut_cells
+   * function. If all particles are spheres, it uses the
+   * optimized_generate_cut_cells.
    */
   void
   check_whether_all_particles_are_sphere();
   /**
-   * @brief
-   *This function creates a map (cut_cells_map) that indicates if a cell is
+   * @brief This function creates a map (cut_cells_map) that indicates if a cell is
    *cut, and the particle id of the particle that cut it.
    */
   void
   generate_cut_cells_map();
 
   /**
-   * @brief
-   * This function is only applied if all particles are spheres.
-   * It creates two maps (cut_cells_map and cells_inside_map) to access the
-   * cells cut by particles and inside the particles, respectively. The map keys
+   * @brief Create two maps, cut_cells_map and cells_inside_map, to access the cells cut by particles and the cells inside the particles, respectively.
+   *
+   * This function is only applicable if all particles are spheres. The map keys
    * are the particle's IDs. The algorithm was optimized to reduce the cost of
    * this step.
    */
@@ -410,9 +411,7 @@ private:
   optimized_generate_cut_cells_map();
 
   /**
-   * @brief
-   *This function abstracts the generation of cell candidates that possibly are
-   *cut
+   * @brief Abstract the generation of cell candidates that possibly are cut.
    */
   std::pair<bool, bool>
   generate_cut_cell_candidates(
@@ -420,10 +419,11 @@ private:
     const unsigned int                             p_id);
 
   /**
-   * @brief
-   * Return a bool to define if a cell is cut by an IB particle and the local
-   * DOFs of the cell for later us. If the cell is cut, the function will return
-   * the id of the particle that cut it, else it returns 0.
+   * @brief Return a bool to define if a cell is cut by an IB particle and the local
+   * DOFs of the cell for later use.
+   *
+   * If the cell is cut, the function will return the id of the particle that
+   * cut it, else it returns 0.
    *
    * @param cell , the cell that we verify whether it is cut or not.
    *
@@ -438,8 +438,8 @@ private:
            std::map<types::global_dof_index, Point<dim>> &support_points);
 
   /**
-   * @brief
-   * Return a bool to define if a cell is cut by an IB.
+   * @brief Return a bool to define if a cell is cut by an IB.
+   *
    * This function is built to handle special cases where the level set is
    * always positive.
    *
@@ -457,10 +457,11 @@ private:
     unsigned int                                          p);
 
   /**
-   * @brief
-   * Return a bool to define if a cell is contains inside an IB particle and the
-   * local DOFs of the cell for later us. If the cell is cut, the function will
-   * return the id of the particle, else it returns 0.
+   * @brief Return a bool to define if a cell is contained inside an IB particle and the
+   * local DOFs of the cell for later use.
+   *
+   * If the cell is cut, the function will return the id of the particle, else
+   * it returns 0.
    *
    * @param cell , the cell that we verify whether it is cut or not.
    *
@@ -477,7 +478,8 @@ private:
 
 
   /**
-   * @brief Write a gls_sharp simulation checkpointing to allow for gls_sharp simulation restart
+   * @brief Write a gls_sharp simulation checkpointing to allow for gls_sharp simulation restart.
+   *
    * This function stores all the previous' particles states in one file. Each
    * row corresponds to one particle state. The file is structured as follows:
    *
@@ -502,15 +504,18 @@ private:
   write_checkpoint() override;
   /*
    * @brief Read a gls_sharp simulation checkpoint and initiate simulation restart.
+   *
    * See the description of the function write_checkpoint for more details about
-   * the file structure.
-   * */
+   * the file structure. */
   virtual void
   read_checkpoint() override;
 
 
   /*
-   * @brief Read file to load particles. The file must contain the following information for each particle (the header must be defined accordingly):
+   * @brief Read file to load particles.
+   *
+   * The file must contain the following information for each particle (the
+   * header must be defined accordingly):
    * type shape_argument_0 shape_argument_1 shape_argument_2 p_x p_y p_z v_x v_y
    * v_z omega_x omega_y omega_z orientation_x orientation_y orientation_z
    * density inertia pressure_x pressure_y pressure_z youngs_modulus
@@ -530,13 +535,12 @@ private:
 
 
   /**
-* @brief
-Return a bool that describes  if a cell contains a specific point
-*
-* @param cell , The initial cell for which we want to check if the point is inside.
-*
-* @param point, The point that we wish to check
-*/
+   * @brief Return a bool that describes  if a cell contains a specific point.
+   *
+   * @param cell , The initial cell for which we want to check if the point is inside.
+   *
+   * @param point, The point that we wish to check
+   */
   bool
   point_inside_cell(const typename DoFHandler<dim>::active_cell_iterator &cell,
                     Point<dim> point);
@@ -577,14 +581,15 @@ Return a bool that describes  if a cell contains a specific point
   }
 
   /**
-   * @brief
-   *This function updates the precalculations for every immersed particle
+   * @brief This function updates the precalculations for every immersed particle.
    */
   void
   update_precalculations_for_ib();
 
   /**
-   * @brief Defines a struct with methods that allow the generation of a visualisation of the IB_particles. This is equivalent to the corresponding class in the DEM solver.
+   * @brief Defines a struct with methods that allow the generation of a visualisation of the IB_particles.
+   *
+   * This is equivalent to the corresponding class in the DEM solver.
    */
   struct Visualization_IB : public dealii::DataOutInterface<0, dim>
   {

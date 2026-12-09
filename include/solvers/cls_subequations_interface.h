@@ -227,7 +227,7 @@ public:
    * @brief Check and return a boolean indicating if the solution of the
    * subequation has been solved for the corresponding @p dof_handler_cls
    * and/or @p cls_solution_vector previously set with
-   * CLSSubequationsInterface<dim>::set_cls_solution_and_dof_handler
+   * CLSSubequationsInterface<dim>::set_cls_solution_and_dof_handler.
    *
    * @param[in] subequation_id Identifier associated with a specific
    * subequation.

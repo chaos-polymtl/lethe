@@ -56,6 +56,7 @@ class MultiphysicsInterface
 {
 public:
   /** @brief Construct the Multiphysics interface from the simulation parameters.
+   *
    * Depending on which multiphysics element is enabled, the appropriate
    * auxiliary physics is instantiated. Auxiliary physics that have no
    * volume-averaged (VANS) form yet throw at construction time when
@@ -103,9 +104,11 @@ public:
 
   /**
    * @brief Make a field projected by the particle projector of the VANS
-   * solvers available in the interface. The VANS solvers call it in their
-   * constructor: always for the void fraction, and for the particle
-   * temperature in thermal CFD-DEM simulations (solver type = dem_mp).
+   * solvers available in the interface.
+   *
+   * The VANS solvers call it in their constructor: always for the void
+   * fraction, and for the particle temperature in thermal CFD-DEM simulations
+   * (solver type = dem_mp).
    *
    * @param[in] physics_id The ID of the projected field to enable.
    */
@@ -130,7 +133,7 @@ public:
   }
 
   /**
-   * @brief Write physic solved in the terminal
+   * @brief Write physic solved in the terminal.
    *
    * @param physics_id number associated with auxiliary physics in multiphysics.h
    */
@@ -175,7 +178,7 @@ public:
   }
 
   /**
-   * @brief Call for the solution of the physics that should be solved
+   * @brief Call for the solution of the physics that should be solved.
    *
    * @param fluid_dynamics_has_been_solved Boolean that states if the fluid dynamics has been
    * already solved or not. See the map `solve_pre_fluid` to know which
@@ -230,7 +233,7 @@ public:
   }
 
   /**
-   * @brief Call for the solution of a single physic
+   * @brief Call for the solution of a single physic.
    *
    * @param time_stepping_method Time-Stepping method with which the assembly is called
    */
@@ -253,7 +256,7 @@ public:
   }
 
   /**
-   * @brief Call for the solution of a single block physic
+   * @brief Call for the solution of a single block physic.
    *
    * @param time_stepping_method Time-Stepping method with which the assembly is called
    */
@@ -404,10 +407,11 @@ public:
   }
 
   /**
-   * @brief Postprocess the auxiliary physics results. Post-processing this case implies
-   * the calculation of all derived quantities using the solution vector
-   * of the physics. It does not concern the output of the solution using
-   * the DataOutObject, which is accomplished through the
+   * @brief Postprocess the auxiliary physics results.
+   *
+   * Post-processing this case implies the calculation of all derived quantities
+   * using the solution vector of the physics. It does not concern the output of
+   * the solution using the DataOutObject, which is accomplished through the
    * attach_solution_to_output function
    */
   void
@@ -443,7 +447,7 @@ public:
 
 
   /**
-   * @brief Prepare the auxiliary physics for mesh adaptation
+   * @brief Prepare the auxiliary physics for mesh adaptation.
    */
   void
   prepare_for_mesh_adaptation()
@@ -459,7 +463,7 @@ public:
   }
 
   /**
-   * @brief Interpolate solution onto new mesh
+   * @brief Interpolate solution onto new mesh.
    */
   void
   post_mesh_adaptation()
@@ -495,9 +499,10 @@ public:
 
 
   /**
-   * @brief Sets-up the initial conditions associated with the physics. Generally, physics
-   * only support imposing nodal values, but some physics additionally
-   * support the use of L2 projection or steady-state solutions.
+   * @brief Sets-up the initial conditions associated with the physics.
+   *
+   * Generally, physics only support imposing nodal values, but some physics
+   * additionally support the use of L2 projection or steady-state solutions.
    */
   void
   set_initial_conditions()
@@ -561,7 +566,7 @@ public:
   }
 
   /**
-   * @brief Request a mapping for a given physics ID
+   * @brief Request a mapping for a given physics ID.
    *
    * @param physics_id The physics of the mapping being requested
    *
@@ -579,7 +584,7 @@ public:
   }
 
   /**
-   * @brief Request the reference to the present solution of a given physics
+   * @brief Request the reference to the present solution of a given physics.
    *
    * @param physics_id The physics ID of the solution being requested
    *
@@ -599,7 +604,7 @@ public:
   /**
    * @brief Request the reference to the present filtered solution of a given
    * physics (used in CLS or CahnHilliard physics for STF calculation in the
-   * momentum balance)
+   * momentum balance).
    *
    * @param[in] physics_id ID of the physics for which the filtered solution is
    * being requested
@@ -617,7 +622,7 @@ public:
 
   /**
    * @brief Request the reference to the present block solution of a given
-   * physics
+   * physics.
    *
    * @param[in] physics_id The physics ID of the solution being requested
    */
@@ -632,7 +637,7 @@ public:
 
 
   /**
-   * @brief Request the reference to the time-average solution of a given physics
+   * @brief Request the reference to the time-average solution of a given physics.
    *
    * @param[in] physics_id The physics ID of the solution being requested
    */
@@ -647,7 +652,7 @@ public:
 
   /**
    * @brief Request the reference to the present block average solution of a
-   * given physics
+   * given physics.
    *
    * @param[in] physics_id The physics ID of the solution being requested
    */
@@ -661,9 +666,10 @@ public:
   }
 
   /**
-   * @brief Request the solid objects. Used an auxiliary physics
-   * needs to apply a boundary condition on a solid through
-   * Nitsche immersed boundary method.
+   * @brief Request the solid objects.
+   *
+   * Used when an auxiliary physics needs to apply a boundary condition on a
+   * solid through Nitsche immersed boundary method.
    *
    * @param[in] number_solids The number of solids declared in the parameter
    * file. The value is used to ensure that at least one solid has been
@@ -684,38 +690,38 @@ public:
 
   /**
    * @brief Request the reference to the present solution vector of the
-   * projected phase indicator gradient (PIG)
+   * projected phase indicator gradient (PIG).
    */
   const GlobalVectorType &
   get_projected_phase_indicator_gradient_solution();
 
   /**
-   * @brief Request the reference to the present solution of the curvature
+   * @brief Request the reference to the present solution of the curvature.
    */
   const GlobalVectorType &
   get_curvature_solution();
 
   /**
-   * @brief Request the reference to the projected curvature DOF handler
+   * @brief Request the reference to the projected curvature DOF handler.
    */
   const DoFHandler<dim> &
   get_curvature_dof_handler();
 
   /**
    * @brief Request the reference to the projected phase indicator gradient (PIG)
-   * DOF handler
+   * DOF handler.
    */
   const DoFHandler<dim> &
   get_projected_phase_indicator_gradient_dof_handler();
 
   /**
-   * @brief Request shared pointer to immersed solid shape
+   * @brief Request shared pointer to immersed solid shape.
    */
   std::shared_ptr<Shape<dim>>
   get_immersed_solid_shape();
 
   /**
-   * @brief Share immersed solid shape
+   * @brief Share immersed solid shape.
    *
    * @param[in] shape The reference to the shared pointer pointing to the
    * immersed solid shape
@@ -743,7 +749,7 @@ public:
 
   /**
    * @brief Request the reference to the vector of previous solutions of a given
-   * block physics
+   * block physics.
    *
    * @param[in] physics_id The physics ID of the solution being requested
    */
@@ -758,7 +764,7 @@ public:
 
   /**
    * @brief Sets the shared pointer to the DOFHandler of the physics in the
-   * multiphysics interface
+   * multiphysics interface.
    *
    * @param[in] physics_id The physics of the DOF handler being requested
    *
@@ -776,7 +782,7 @@ public:
 
   /**
    * @brief Sets the shared pointer to the Mapping of the physics in the
-   * multiphysics interface
+   * multiphysics interface.
    *
    * @param[in] physics_id The physics of the mapping being requested
    *
@@ -793,9 +799,10 @@ public:
 
 
   /**
-   * @brief Sets the shared pointer to the vector of the SolidBase object. This
-   * allows the use of the solid base object in multiple physics at the same
-   * time.
+   * @brief Sets the shared pointer to the vector of the SolidBase object.
+   *
+   * This allows the use of the solid base object in multiple physics at the
+   * same time.
    *
    * @param[in] solids_input Shared pointer to the vector of solidBase object
    */
@@ -808,7 +815,7 @@ public:
 
   /**
    * @brief Sets the shared pointer to the solution of the physics in the
-   * multiphysics interface
+   * multiphysics interface.
    *
    * @param[in] physics_id The physics ID the present solution being set
    *
@@ -827,7 +834,7 @@ public:
   /**
    * @brief Sets the shared pointer to the filtered solution of the physics in
    * the multiphysics interface (used in CLS or CahnHilliard physics for STF
-   * calculation in the momentum balance)
+   * calculation in the momentum balance).
    *
    * @param[in] physics_id ID of the physics for which the filtered solution is
    * being set
@@ -850,7 +857,7 @@ public:
 
 
   /**
-   * @brief Sets the shared pointer to the time-average solution of the physics in the multiphysics interface
+   * @brief Sets the shared pointer to the time-average solution of the physics in the multiphysics interface.
    *
    * @param[in] physics_id The physics ID of the time averaged solution being
    * set
@@ -869,7 +876,7 @@ public:
   }
 
   /**
-   * @brief Sets the reference to the solution of the physics in the multiphysics interface
+   * @brief Sets the reference to the solution of the physics in the multiphysics interface.
    *
    * @param[in] physics_id The physics ID of the DOF handler being requested
    *
@@ -888,7 +895,7 @@ public:
 
   /**
    * @brief Sets the shared pointer to the time-average solution of the block
-   * physics in the multiphysics interface
+   * physics in the multiphysics interface.
    *
    * @param[in] physics_id The physics ID of the time averaged block vector
    * solution being set
@@ -909,7 +916,7 @@ public:
   }
 
   /**
-   * @brief Sets the pointer to the vector of previous solutions of the physics in the multiphysics interface
+   * @brief Sets the pointer to the vector of previous solutions of the physics in the multiphysics interface.
    *
    * @param[in] physics_id The physics of the DOF handler
    *
@@ -929,7 +936,7 @@ public:
 
   /**
    * @brief Sets the pointer to the vector of previous solutions of the block
-   * physics in the multiphysics interface
+   * physics in the multiphysics interface.
    *
    * @param[in] physics_id The physics of the DOF handler
    *
@@ -950,7 +957,7 @@ public:
   }
 
   /**
-   * @brief  Compute error estimator for mesh refinement according to the auxiliary physic parameters
+   * @brief  Compute error estimator for mesh refinement according to the auxiliary physic parameters.
    *
    * @param[in] ivar The current element of the map
    * simulation_parameters.mesh_adaptation.variables
@@ -975,7 +982,7 @@ public:
   };
 
   /**
-   * @brief Prepares auxiliary physics to write simulation checkpoint
+   * @brief Prepares auxiliary physics to write simulation checkpoint.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -994,7 +1001,7 @@ public:
   };
 
   /**
-   * @brief Read solution from checkpoint from auxiliary physics
+   * @brief Read solution from checkpoint from auxiliary physics.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */

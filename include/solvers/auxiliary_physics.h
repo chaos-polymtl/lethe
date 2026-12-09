@@ -43,7 +43,8 @@ class AuxiliaryPhysics : public PhysicsSolver<VectorType>
 {
 public:
   /**
-   * @brief AuxiliaryPhysics - Base constructor for Auxiliary physics.
+   * @brief Base constructor for non-linear auxiliary physics.
+   *
    * This constructor builds an auxiliary physics which solves a non-linear
    * problem. Consequently, the auxiliary physics must assemble its
    * right-hand-side and matrix in the residual form. This means that the
@@ -59,10 +60,11 @@ public:
   {}
 
   /**
-   * @brief AuxiliaryPhysics - Base constructor for Auxiliary physics.
-   * This constructor builds an auxiliary physics which solves a linear
-   * problem. Consequently, the auxiliary physics must assemble its
-   * right-hand-side and matrix in the form Au=b.
+   * @brief Base constructor for linear auxiliary physics.
+   *
+   * This constructor builds an auxiliary physics which solves a linear problem.
+   * Consequently, the auxiliary physics must assemble its right-hand-side and
+   * matrix in the form Au=b.
    */
   AuxiliaryPhysics()
     : PhysicsSolver<VectorType>()
@@ -93,26 +95,28 @@ public:
 
   /**
    * @brief Carry out the operations required to rearrange the values of the
-   * previous solution at the end of a time step
+   * previous solution at the end of a time step.
    */
   virtual void
   percolate_time_vectors() = 0;
 
   /**
    * @brief Carry out modifications on the auxiliary physic solution.
+   *
    * To be defined for some physics only (eg. free surface, see cls.h).
    */
   virtual void
   modify_solution(){};
 
   /**
-   * @brief Update non zero constraints if the boundary is time-dependent
+   * @brief Update non zero constraints if the boundary is time-dependent.
    */
   virtual void
   update_boundary_conditions(){};
 
   /**
-   * @brief Provide the dof handler associated with an auxiliary physics
+   * @brief Provide the dof handler associated with an auxiliary physics.
+   *
    * TODO : delete as the auxiliary physics are supposed to pass their
    * dof_handler to the multiphysics_interface directly
    */
@@ -120,11 +124,12 @@ public:
   get_dof_handler() = 0;
 
   /**
-   * @brief Postprocess the auxiliary physics results. Post-processing this case implies
-   * the calculation of all derived quantities using the solution vector of the
-   * physics. It does not concern the output of the solution using the
-   * DataOutObject, which is accomplished through the attach_solution_to_output
-   * function
+   * @brief Postprocess the auxiliary physics results.
+   *
+   * Post-processing this case implies the calculation of all derived quantities
+   * using the solution vector of the physics. It does not concern the output of
+   * the solution using the DataOutObject, which is accomplished through the
+   * attach_solution_to_output function
    */
   virtual void
   postprocess(bool first_iteration) = 0;
@@ -137,19 +142,19 @@ public:
 
   /**
    * @brief pre_mesh_adaption Prepares the auxiliary physics variables for a
-   * mesh refinement/coarsening
+   * mesh refinement/coarsening.
    */
   virtual void
   pre_mesh_adaptation() = 0;
 
   /**
-   * @brief post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh
+   * @brief post_mesh_adaption Interpolates the auxiliary physics variables to the new mesh.
    */
   virtual void
   post_mesh_adaptation() = 0;
 
   /**
-   * @brief Prepares auxiliary physics to write checkpoint
+   * @brief Prepares auxiliary physics to write checkpoint.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -157,7 +162,7 @@ public:
   write_checkpoint(const std::string &checkpoint_slot_label) = 0;
 
   /**
-   * @brief Set solution vector of Auxiliary Physics using checkpoint
+   * @brief Set solution vector of Auxiliary Physics using checkpoint.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -196,9 +201,10 @@ public:
   setup_dofs() = 0;
 
   /**
-   * @brief Sets-up the initial conditions associated with the physics. Generally, physics
-   * only support imposing nodal values, but some physics additionally support
-   * the use of L2 projection or steady-state solutions.
+   * @brief Sets-up the initial conditions associated with the physics.
+   *
+   * Generally, physics only support imposing nodal values, but some physics
+   * additionally support the use of L2 projection or steady-state solutions.
    */
   virtual void
   set_initial_conditions() = 0;

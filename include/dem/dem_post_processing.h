@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2021-2024 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2021-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_dem_post_processing_h
@@ -13,7 +13,7 @@ using namespace dealii;
 namespace DEM
 {
   /**
-   * @brief enum that is used to identify which variables are calculated in the granular statistics
+   * @brief enum that is used to identify which variables are calculated in the granular statistics.
    *
    */
   enum class dem_statistic_variable
@@ -25,8 +25,9 @@ namespace DEM
   };
 
   /**
-   * @brief Calculate statistics on a DEM ParticleHandler. At the moment, the
-   * following statistics are supported:
+   * @brief Calculate statistics on a DEM ParticleHandler.
+   *
+   * At the moment, the following statistics are supported:
    * - Translational kinetic energy
    * - Rotational (angular) kinetic energy
    * - Translational velocity

@@ -13,7 +13,7 @@
 using namespace dealii;
 
 /**
- * @brief Attaches a grid to a triangulation using mesh parameters
+ * @brief Attaches a grid to a triangulation using mesh parameters.
  *
  * @param[in,out] triangulation The triangulation to which a grid is attached
  *
@@ -27,7 +27,7 @@ attach_grid_to_triangulation(
   const Parameters::Mesh<dim, spacedim> &mesh_parameters);
 
 /**
- * @brief Modifies the triangulation to set up its periodic boundary conditions
+ * @brief Modifies the triangulation to set up its periodic boundary conditions.
  *
  * The periodic boundary information is the part of the boundary conditions that
  * is shared by the CFD and the DEM solvers, so this function is used by both.
@@ -106,7 +106,7 @@ read_mesh_and_manifolds_for_stator_and_rotor(
   const Parameters::Mortar<dim>                         &mortar_parameters);
 
 /**
- * @brief Refine a mesh around specific boundary ids
+ * @brief Refine a mesh around specific boundary ids.
  *
  * @param[in] n_refinement The number of times the boundary should be refined
  *
@@ -154,7 +154,7 @@ refine_triangulation_at_boundaries(
 }
 
 /**
- * @brief Build the triangulation which delimits a mesh refinement box
+ * @brief Build the triangulation which delimits a mesh refinement box.
  *
  * The box is described by a full set of mesh parameters, so any mesh type
  * supported by attach_grid_to_triangulation() can be used to delimit a

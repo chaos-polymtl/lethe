@@ -1,8 +1,9 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
  * @brief Three particles are inserted manually in the x direction.
+ *
  * We check if these particles appear correctly to each other as potential
  * neighbors.
  */

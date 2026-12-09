@@ -18,8 +18,7 @@ using namespace dealii;
 namespace LetheGridTools
 {
   /**
-   * @brief
-   * Map the vertex index to the cells that includes that vertex.
+   * @brief Map the vertex index to the cells that includes that vertex.
    *
    * @param dof_handler DofHandler of the triangulation on which to create the map
    *
@@ -35,8 +34,7 @@ namespace LetheGridTools
       &vertices_cell_map);
 
   /**
-   * @brief
-   * Map the vertex index to the cells on periodic boundaries that includes the
+   * @brief Map the vertex index to the cells on periodic boundaries that includes the
    * periodic coinciding vertex.
    *
    * @param dof_handler DofHandler of the triangulation on which to create the map
@@ -54,8 +52,7 @@ namespace LetheGridTools
       &vertices_cell_map);
 
   /**
-   * @brief
-   * Return the cell around a point by starting from the least refined level and
+   * @brief Return the cell around a point by starting from the least refined level and
    * iterating over children.
    *
    * @param point The point around which we want to find the cell.
@@ -67,8 +64,7 @@ namespace LetheGridTools
                                    const Point<dim>      &point);
 
   /**
-   * @brief
-   * Return the cell around a point based on an initial guess of a nearby cell
+   * @brief Return the cell around a point based on an initial guess of a nearby cell.
    *
    * @param cell The initial cell. We suspect that the point is in one of the neighbours of this cell.
    *
@@ -87,10 +83,10 @@ namespace LetheGridTools
     const Point<dim>                                     &point);
 
   /**
-   * @brief
-   * Return a vector of cells around a cell. The vector of cells includes all
-   * the cells that share a vertex with the initial cell, including the initial
-   * cell.
+   * @brief Return a vector of DoFHandler cells around a cell.
+   *
+   * The vector of cells includes all the cells that share a vertex with the
+   * initial cell, including the initial cell.
    *
    * @param cell The initial cell. We want to know all the cells that share a vertex with this cell.
    * @param vertices_cell_map see vertices_cell_mapping function description.
@@ -104,9 +100,9 @@ namespace LetheGridTools
     const typename DoFHandler<dim>::active_cell_iterator &cell);
 
   /**
-   * @brief
-   * Return a vector of cells around a flat cell in spacedim. A flat cell has a
-   * dim of spacedim-1.
+   * @brief Return a vector of cells around a flat cell in spacedim.
+   *
+   * A flat cell has a dim of spacedim-1.
    *
    * @param cell The cell that describes the flat. We want to know all the cells that are cut by the flat.
    *
@@ -123,9 +119,9 @@ namespace LetheGridTools
       &vertices_cell_map);
 
   /**
-   * @brief
-   * Return a vector of cells around an edge cell in spacedim. An edge cell as a
-   * dim of 1.
+   * @brief Return a vector of cells around an edge cell in spacedim.
+   *
+   * An edge cell as a dim of 1.
    *
    * @param point_1 The first point that describes the edge
    *
@@ -146,7 +142,7 @@ namespace LetheGridTools
 
   /**
    * @brief Flag for refinement of all the cells of a triangulation which lie within
-   * a refinement box
+   * a refinement box.
    *
    * @param[in] dof_handler The DoFHandler of the triangulation whose cells must
    * be flagged. No dofs need to be distributed on it, since the search is
@@ -165,8 +161,7 @@ namespace LetheGridTools
                                const Triangulation<dim> &box_triangulation);
 
   /**
-   * @brief
-   * Return a vector of cells from the dof_handler that are inside a cell from
+   * @brief Return a vector of cells from the dof_handler that are inside a cell from
    * another mesh.
    *
    * @param cell Describes the volume for which we want to obtain the enclosed cells.
@@ -178,8 +173,7 @@ namespace LetheGridTools
     const typename DoFHandler<dim>::active_cell_iterator &cell);
 
   /**
-   * @brief
-   * Return a bool that indicates if a cell is cut by a flat cell
+   * @brief Return a bool that indicates if a cell is cut by a flat cell.
    *
    * @param cell The cell that we want to check.
    *
@@ -192,8 +186,7 @@ namespace LetheGridTools
     const typename DoFHandler<dim - 1, dim>::active_cell_iterator &cell_flat);
 
   /**
-   * @brief
-   * Return a bool that say if a cell is cut by a edge cell
+   * @brief Return a bool that say if a cell is cut by a edge cell.
    *
    * @param cell The cell that we want to check.
    *
@@ -206,8 +199,7 @@ namespace LetheGridTools
     const TriaIterator<CellAccessor<1, dim>>             &cell_edge);
 
   /**
-   * @brief
-   * Return a bool that say if a cell is cut by a edge cell
+   * @brief Return a bool that say if a cell is cut by a edge cell.
    *
    * @param cell The cell that we want to check.
    *
@@ -224,9 +216,8 @@ namespace LetheGridTools
 
 
   /**
-   * @brief
-   * A copy of the project_to_d_linear from dealii that also outputs the normal
-   * of the flat
+   * @brief A copy of the project_to_d_linear from dealii that also outputs the normal
+   * of the flat.
    *
    * @param object The flat or the edge.
    *
@@ -241,8 +232,7 @@ namespace LetheGridTools
     const Point<spacedim> &trial_point);
 
   /**
-   * @brief
-   * Function returns all the boundary cells with at least one vertex in a
+   * @brief Function returns all the boundary cells with at least one vertex in a
    * sphere.
    *
    * @param dof_handler the dof handler containing all the elements.
@@ -260,8 +250,7 @@ namespace LetheGridTools
 
 
   /**
-   * @brief
-   * Function returns all the cells cut by a list of object defined by a mesh
+   * @brief Function returns all the cells cut by a list of object defined by a mesh.
    *
    * @param dof_handler the dof handler containing all the elements.
    * @param vertices_cell_map An objects that maps the vertices to cells.
@@ -300,6 +289,7 @@ namespace LetheGridTools
    * fundamental form), precomputed once by prepare_triangle_projection_data
    * so that repeated find_particle_triangle_projection queries against the
    * same triangle (e.g. for several nearby particles) do not recompute it.
+   *
    * This data is defined "Geometric Tools for Computer Graphics, Eberly 2003
    * Chapter 10.3.2 - Point to triangle."
    *
@@ -335,7 +325,9 @@ namespace LetheGridTools
   /**
    * @brief Finds the contact point between a triangle (defined using three
    * vertices) and a particle center, the normal contact vector and the contact
-   * type. The particle center is first compared to the plane formed by the
+   * type.
+   *
+   * The particle center is first compared to the plane formed by the
    * triangle. If the particle is farther from the plane than the defined
    * cutoff distance, the function returns right away with a
    * "pass_distance_check = false". Otherwise, the full contact point
@@ -376,9 +368,11 @@ namespace LetheGridTools
 
   /**
    * @brief Calculates the distance between points and a triangle (defined using
-   * three vertices). The full calculation is taken from  Geometric Tools for
-   * Computer Graphics, Eberly 2003 Chapter 10.3.2 - Point to triangle.
-   * The entire reference is available at:
+   * three vertices).
+   *
+   * The full calculation is taken from  Geometric Tools for Computer Graphics,
+   * Eberly 2003 Chapter 10.3.2 - Point to triangle. The entire reference is
+   * available at:
    * https://www.sciencedirect.com/science/article/pii/B9781558605947500138
    * A full implementation of the  above reference is also available here:
    * https://www.geometrictools.com/Documentation/DistancePoint3Triangle3.pdf
@@ -398,8 +392,9 @@ namespace LetheGridTools
 
 
   /**
-   * @brief Calculates the intersection points between a line and a sphere. The
-   * full calculation is taken from  Geometric Tools for Computer Graphics,
+   * @brief Calculates the intersection points between a line and a sphere.
+   *
+   * The full calculation is taken from  Geometric Tools for Computer Graphics,
    * Eberly 2003 Chapter 11.3.2 - LINEAR COMPONENTS AND A SPHERE. The entire
    * reference is available at:
    * https://www.sciencedirect.com/science/article/pii/B978155860594750014X
@@ -422,9 +417,11 @@ namespace LetheGridTools
 
   /**
    * @brief Calculate the minimum distance between a point and a line (defined using
-   * its orign and direction). The full calculation is taken from
-   * Geometric Tools for Computer Graphics, Eberly 2003 Chapter 10.2 - Point
-   * to linear component. The entire reference is available at:
+   * its orign and direction).
+   *
+   * The full calculation is taken from Geometric Tools for Computer Graphics,
+   * Eberly 2003 Chapter 10.2 - Point to linear component. The entire reference
+   * is available at:
    * https://www.sciencedirect.com/science/article/pii/B9781558605947500138
    * A full implementation of the  above reference is also available here:
    * https://www.geometrictools.com/Documentation/DistancePointLine.pdf
@@ -458,9 +455,10 @@ namespace LetheGridTools
   }
 
   /**
-   * @brief
-   * A functor that provides a unique and uniformly distributed hash for a
-   * a cell. Used to store cells in hash sets.
+   * @brief Provide a unique and uniformly distributed hash for a
+   * a cell.
+   *
+   * Used to store cells in hash sets.
    */
   template <int dim>
   struct hash_cell
@@ -513,7 +511,7 @@ namespace LetheGridTools
   }
 
   /**
-   * @brief Rotate the mapping according to the rotation angle in a rotor-stator configuration
+   * @brief Rotate the mapping according to the rotation angle in a rotor-stator configuration.
    *
    * @param[in] dof_handler DofHandler of the triangulation
    * @param[in,out] mapping_cache Rotated mapping
@@ -533,8 +531,8 @@ namespace LetheGridTools
                  const unsigned int     rotation_axis_direction = 2);
 
   /**
-   * @brief
-   * A functor that provides a way to check if two cells are the same cell.
+   * @brief Check whether two cells are the same cell.
+   *
    * Used to store cells in hash sets.
    */
   template <int dim>
@@ -568,9 +566,10 @@ namespace LetheGridTools
 
 
   /**
-   * @brief Return a vector of cells around a cell. This vector includes
-   * all the cells that share a vertex with the initial cell, including the
-   * initial cell.
+   * @brief Return a vector of Triangulation cells around a cell.
+   *
+   * This vector includes all the cells that share a vertex with the initial
+   * cell, including the initial cell.
    *
    * @param cell The initial cell. We want to know all the cells that share a
    * vertex with this cell.

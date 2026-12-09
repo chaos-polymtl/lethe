@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020, 2023-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020, 2023-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_solutions_output_h
@@ -12,7 +12,8 @@
 using namespace dealii;
 
 /**
- * @brief Output the data out to "group_files" vtu files, with a pvtu file and a pvd to store the timing
+ * @brief Output the data out to "group_files" vtu files, with a pvtu file and a pvd to store the timing.
+ *
  * This function outputs the data out to "group_files" vtu file that are
  * orchestrated by a .pvtu file. An additional pvd file takes care of storing
  * the time associated with each .pvtu file.
@@ -70,7 +71,8 @@ write_boundaries_vtu(const DataOutFaces<dim> &data_out,
                      const unsigned int digits      = 5);
 
 /**
- * @brief Output the Data Out Faces as vtu files, with a pvtu file and a pvd to store the timing
+ * @brief Output the Data Out Faces as vtu files, with a pvtu file and a pvd to store the timing.
+ *
  * This function is used only when the mortar feature is enabled, since the
  * rotating domain changes its boundary position over time.
  *

@@ -52,10 +52,10 @@ using CLSSubequationAssemblerBase =
   PhysicsAssemblerBase<ScratchDataType, StabilizedMethodsCopyData>;
 
 /**
- * @brief Class that assembles the core of the CLS solver.
- * According to the following weak form:
+ * @brief Assembles the core of the CLS solver
+ * according to the following weak form:
  * \f$\mathbf{u} \cdot T \cdot \nabla T =0 \f$ with an SUPG
- * stabilization
+ * stabilization.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -75,7 +75,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -85,7 +85,7 @@ public:
 
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -103,9 +103,10 @@ public:
 
 
 /**
- * @brief Class that assembles the transient time arising from BDF time
- * integration for the CLS equation. For example, if a BDF1 scheme is
- * chosen, the following is assembled
+ * @brief Assembles the transient term arising from BDF time
+ * integration for the CLS equation.
+ *
+ * For example, if a BDF1 scheme is chosen, the following is assembled
  * \f$\frac{\mathbf{T}^{t+\Delta t}-\mathbf{T}^{t}}{\Delta t}\f$
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -121,7 +122,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -131,7 +132,7 @@ public:
                   StabilizedMethodsCopyData &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -179,7 +180,7 @@ public:
   {}
 
   /**
-   * @brief Assemble the matrix
+   * @brief Assemble the matrix.
    *
    * @param[in] scratch_data (see base class).
    *
@@ -208,7 +209,8 @@ public:
 
 
 /**
- * @brief Class that assembles the core (cells) of the CLS equation for DG elements.
+ * @brief Assembles the core (cells) of the CLS equation for DG elements.
+ *
  * This class assembles the weak form of:
  * \f$\mathbf{u} \cdot \nabla \phi = 0 \f$
  *
@@ -223,7 +225,7 @@ public:
   CLSAssemblerDGCore() = default;
 
   /**
-   * @brief Assemble the matrix
+   * @brief Assemble the matrix.
    * @param[in] scratch_data (see base class)
    * @param[in,out] copy_data (see base class)
    */
@@ -233,7 +235,7 @@ public:
 
 
   /**
-   * @brief Assemble the rhs
+   * @brief Assemble the rhs.
    * @param[in] scratch_data (see base class)
    * @param[in,out] copy_data (see base class)
    */
@@ -245,9 +247,10 @@ public:
 
 /**
  * @brief Assembles the symmetric interior penalty Galerkin (SIPG) method (or
- * Nitsche's method) for internal faces. This assembler is only required
- * when solving the CLS equation using a discontinuous Galerkin
- * discretization.
+ * Nitsche's method) for internal faces.
+ *
+ * This assembler is only required when solving the CLS equation using a
+ * discontinuous Galerkin discretization.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -260,7 +263,7 @@ public:
   CLSAssemblerSIPG() = default;
 
   /**
-   * @brief Interface to call the matrix assembly
+   * @brief Interface to call the matrix assembly.
    * @param[in]  scratch_data Scratch data containing the CLS
    * information. It is important to note that the scratch data has to have been
    * re-inited before calling for matrix assembly.
@@ -273,7 +276,7 @@ public:
 
 
   /**
-   * @brief Interface for the call to rhs
+   * @brief Interface for the call to rhs.
    * @param[in]  scratch_data Scratch data containing the CLS
    * information. It is important to note that the scratch data has to have been
    * re-inited before calling for matrix assembly.

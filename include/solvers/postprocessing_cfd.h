@@ -43,7 +43,7 @@ calculate_pressure_drop(const DoFHandler<dim>     &dof_handler,
                         const unsigned int         outlet_boundary_id);
 
 /**
- * @brief Calculate the CFL condition on the simulation domain
+ * @brief Calculate the CFL condition on the simulation domain.
  * @return CFL maximal value in the domain
  * Post-processing function
  * This function calculates the maximal CFL value in the domain
@@ -65,7 +65,7 @@ calculate_CFL(const DoFHandler<dim> &dof_handler,
               const Mapping<dim>    &mapping);
 
 /**
- * @brief Calculate the average enstrophy in the simulation domain
+ * @brief Calculate the average enstrophy in the simulation domain.
  * @return average kinetic energy in the domain
  * Post-processing function
  * This function calculates the average enstrophy in the simulation domain
@@ -86,7 +86,7 @@ calculate_enstrophy(const DoFHandler<dim> &dof_handler,
                     const Mapping<dim>    &mapping);
 
 /**
- * @brief Calculate the average kinetic energy in the simulation domain
+ * @brief Calculate the average kinetic energy in the simulation domain.
  * @return average kinetic energy in the domain
  * Post-processing function
  * This function calculates the average kinetic energy in the simulation domain
@@ -108,7 +108,7 @@ calculate_kinetic_energy(const DoFHandler<dim> &dof_handler,
 
 /**
  * @brief Calculate the average power done by pressure in the simulation
- * domain. The average power is defined as ∫u.∇pdΩ/∫1dΩ
+ * domain. The average power is defined as ∫u.∇pdΩ/∫1dΩ.
  * @return Average power done by pressure in the simulation domain
  * Post-processing function
  *
@@ -129,7 +129,7 @@ calculate_pressure_power(const DoFHandler<dim> &dof_handler,
 
 /**
  * @brief Calculate the viscous dissipation of kinetic energy which is defined as
- *  ∫∇u.τdΩ/∫1dΩ
+ *  ∫∇u.τdΩ/∫1dΩ.
  * @return Viscous dissipation of kinetic energy
  * Post-processing function
  *
@@ -178,7 +178,7 @@ calculate_apparent_viscosity(
   const PhysicalPropertiesManager &properties_manager);
 
 /**
- * @brief Calculates the force due to the fluid motion on every boundary conditions
+ * @brief Calculates the force due to the fluid motion on every boundary conditions.
  * @return std::vector of forces on each boundary condition
  * Post-processing function
  * This function calculates the force acting on each of the boundary conditions
@@ -209,7 +209,7 @@ calculate_forces(const DoFHandler<dim>           &dof_handler,
 
 
 /**
- * @brief Calculates the torques due to the fluid motion on every boundary conditions
+ * @brief Calculates the torques due to the fluid motion on every boundary conditions.
  * @return std::vector of torques on each boundary condition
  * Post-processing function
  * This function calculates the torqueacting on each of the boundary conditions
@@ -240,7 +240,7 @@ calculate_torques(const DoFHandler<dim>           &dof_handler,
 
 
 /**
- * @brief Calculates the L2 norm of the error on velocity and pressure
+ * @brief Calculates the L2 norm of the error on velocity and pressure.
  * @return std::pair<double,double> containing the L2 norm of the error for velocity and pressure
  * Post-processing function
  * This function calculates the L2 norm of the error on the velocity and
@@ -267,10 +267,11 @@ calculate_L2_error(const DoFHandler<dim> &dof_handler,
                    const Mapping<dim>    &mapping);
 
 /**
- * @brief calculate_flow_rate. This function calculates the volumetric flow
- * rate at the selected boundary. It actually calculates the flow rate through
- * the summation of the value at each cell surface with the normal vector,
- * the velocity value and the area.
+ * @brief Calculates the volumetric flow
+ * rate at the selected boundary.
+ *
+ * It actually calculates the flow rate through the summation of the value at
+ * each cell surface with the normal vector, the velocity value and the area.
  *
  * @param dof_handler. The argument used to get finite elements
  *

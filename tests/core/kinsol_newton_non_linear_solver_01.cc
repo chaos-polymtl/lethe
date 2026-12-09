@@ -3,7 +3,7 @@
 
 /**
  * @brief The TestClass tests the non-linear solvers using a simple system
- * of two equations, only one of which is non-linear
+ * of two equations, only one of which is non-linear.
  */
 
 // Lethe

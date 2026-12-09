@@ -24,16 +24,17 @@
 #pragma GCC diagnostic pop
 
 /**
- * @brief This namespace defines all the data containers and required operations on
- * these containers for the DEM solver. At the moment, only overloaded operators
- * are here, but eventually all the data containers of the DEM solver will be
- * moved here
+ * @brief Define all the data containers and required operations on
+ * these containers for the DEM solver.
+ *
+ * At the moment, only overloaded operators are here, but eventually all the
+ * data containers of the DEM solver will be moved here
  */
 namespace DEM
 {
   /**
    * @brief Defined global face id as a type to ensure that we know what the
-   * structures use as index. This is more verbose than unsigned int
+   * structures use as index. This is more verbose than unsigned int.
    */
   using global_face_id = unsigned int;
 
@@ -42,7 +43,8 @@ namespace DEM
 
 
   /**
-   * @brief DEM data structure containers
+   * @brief DEM data structure containers.
+   *
    * To improve readability of containers, there's a simple description above
    * all declarations which follow these representation :
    * <> : map or unordered map or unordered multimap

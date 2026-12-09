@@ -14,7 +14,7 @@ using namespace dealii;
 
 /**
  * @brief Calculate the stabilization parameter for the Navier-Stokes equations
- * in steady-state
+ * in steady-state.
  * @return Value of the stabilization parameter - tau
  *
  * @param u_mag Magnitude of the velocity
@@ -34,7 +34,7 @@ calculate_navier_stokes_gls_tau_steady(const double u_mag,
 
 /**
  * @brief Calculate the stabilization parameter for the transient Navier-Stokes
- * equations
+ * equations.
  *
  * @param u_mag Magnitude of the velocity
  * @param kinematic_viscosity Kinematic viscosity
@@ -58,9 +58,11 @@ calculate_navier_stokes_gls_tau_transient(const double u_mag,
 }
 
 /**
- * @brief Implements a Moe a posteriori shock capturing method to keep the field bounded. This limiter is only used when DG advection is selected for the Tracer.
- * The limiter is based on the implementation proposed by: Moe, Scott A.,
- * James A. Rossmanith, and David C. Seal. "A simple and effective high-order
+ * @brief Implements a Moe a posteriori shock capturing method to keep the field bounded.
+ *
+ * This limiter is only used when DG advection is selected for the Tracer. The
+ * limiter is based on the implementation proposed by: Moe, Scott A., James A.
+ * Rossmanith, and David C. Seal. "A simple and effective high-order
  * shock-capturing limiter for discontinuous Galerkin methods." arXiv preprint
  * arXiv:1507.03024 (2015). https://doi.org/10.48550/arXiv.1507.03024
  *

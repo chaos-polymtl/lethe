@@ -17,7 +17,7 @@ namespace Parameters
   /**
    * @brief Manifolds - This class manages attaching manifolds to
    * faces when a manual attachment is required (for example if the mesh
-   * is coming from a GMSH file)
+   * is coming from a GMSH file).
    */
   class Manifolds
   {
@@ -170,7 +170,7 @@ public:
 
 
 /**
- * @brief Attaches manifold to boundaries of the triangulation
+ * @brief Attaches manifold to boundaries of the triangulation.
  *
  * @param triangulation The triangulation to manifolds are attached
  *
@@ -184,8 +184,10 @@ attach_manifolds_to_triangulation(
 
 /**
  * @brief Attaches CAD manifolds using IGES or STEP files to boundaries of the
- * triangulation. This function attaches a CAD manifold to the faces of a
- * triangulation. Note that this only works in 3D.
+ * triangulation.
+ *
+ * This function attaches a CAD manifold to the faces of a triangulation. Note
+ * that this only works in 3D.
  *
  * @param triangulation The triangulation to manifolds are attached
  *

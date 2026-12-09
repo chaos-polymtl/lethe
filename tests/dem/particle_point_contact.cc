@@ -3,8 +3,10 @@
 
 /**
  * @brief This test reports the normal overlap and corresponding normal force
- * during a complete particle-wall contact. Interested reader may be interested
- * inplotting normal force against normal overlap.
+ * during a complete particle-wall contact.
+ *
+ * The reader may be interested in plotting normal force against normal
+ * overlap.
  */
 
 // Deal.II

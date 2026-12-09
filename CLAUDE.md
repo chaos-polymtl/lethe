@@ -162,7 +162,8 @@ this summary; naming details are in `.claude/rules/cpp.md`.
 ## What a change must include
 
 - **Doxygen**: document every function in its header with `@brief`, a `@param`
-  per argument and a `@tparam` per template parameter.
+  per argument and a `@tparam` per template parameter. The `@brief` is one or
+  two short sentences; details go in a paragraph after it.
 - **Tests**: add unit and/or application tests for a new feature. For a bug
   fix, add a test reproducing the bug and explain the root cause in the PR
   description.

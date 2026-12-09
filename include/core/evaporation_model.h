@@ -12,13 +12,14 @@
 using namespace dealii;
 
 /**
- * @brief EvaporationModel. Abstract class that allows to calculate the
- * evaporation mass, heat and momentum fluxes. This model computes all the terms
- * required for the assembly of the governing equations, i.e., Navier-Stokes
- * momentum and energy, when evaporation is considered. The former terms are
- * the momentum flux (i.e., pressure) acting on the evaporative front in the
- * normal direction, the heat flux, acting at the same location as a cooling
- * term, and the fluxes' jacobian, if required.
+ * @brief Abstract class that allows to calculate the
+ * evaporation mass, heat and momentum fluxes.
+ *
+ * This model computes all the terms required for the assembly of the governing
+ * equations, i.e., Navier-Stokes momentum and energy, when evaporation is
+ * considered. The former terms are the momentum flux (i.e., pressure) acting on
+ * the evaporative front in the normal direction, the heat flux, acting at the
+ * same location as a cooling term, and the fluxes' jacobian, if required.
  *
  * The EvaporativeModel is the parent class, and its children are specific
  * types of evaporative models, e.g., constant, temperature dependent. The
@@ -356,7 +357,7 @@ public:
 
   /**
    * @brief momentum_flux_jacobian Calculates the derivative of the
-   * evaporation momentum flux with respect to a field
+   * evaporation momentum flux with respect to a field.
    * @param field_vectors Map storing the vectors of the values for each field
    * on which the momentum flux may depend. Each vector contains the field
    * values at the points of interest.

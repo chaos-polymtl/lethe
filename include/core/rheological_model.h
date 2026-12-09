@@ -18,13 +18,13 @@ class RheologicalModel : public PhysicalPropertyModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   RheologicalModel() = default;
 
   /**
    * @brief Instantiates and returns a pointer to a RheologicalModel object by
-   * casting it to the proper child class
+   * casting it to the proper child class.
    *
    * @param material_properties Parsed physical properties that will provide
    * either the model rheological model being used or say it is a
@@ -60,9 +60,10 @@ public:
   }
 
   /**
-   * @brief Returns the kinematic viscosity scale. This is used to get the
-   * kinematic viscosity scale in the problem when it's not constant. This is
-   * useful for weak boundary conditions.
+   * @brief Returns the kinematic viscosity scale.
+   *
+   * This is used to get the kinematic viscosity scale in the problem when it's
+   * not constant. This is useful for weak boundary conditions.
    */
   virtual double
   get_kinematic_viscosity_scale() const
@@ -203,7 +204,7 @@ class Newtonian : public RheologicalModel
 {
 public:
   /**
-   * @brief Parameter constructor
+   * @brief Parameter constructor.
    *
    * @param p_kinematic_viscosity The constant newtonian viscosity
    */
@@ -240,7 +241,7 @@ public:
   /**
    * @brief jacobian Calculates the jacobian (the partial derivative) of the
    * kinematic viscosity
-   * with respect to a field
+   * with respect to a field.
    * @param field_values Value of the various fields on which the property may
    * depend. The constant kinematic viscosity does not depend on anything
    * @param id Indicator of the field with respect to which the jacobian
@@ -258,7 +259,7 @@ public:
 
   /**
    * @brief vector_jacobian Calculate the derivative of the with respect to a
-   * field
+   * field.
    * @param[in] field_vectors Vector for the values of the fields used to
    * evaluate the property
    * @param[in] id Identifier of the field with respect to which a derivative
@@ -349,7 +350,7 @@ class PowerLaw : public RheologicalModel
 {
 public:
   /**
-   * @brief Parameter constructor
+   * @brief Parameter constructor.
    *
    * @param K Todo
    * @param n Todo
@@ -392,7 +393,7 @@ public:
 
   /**
    * @brief jacobian Calculates the jacobian (the partial derivative) of the
-   * kinematic viscosity with respect to a field
+   * kinematic viscosity with respect to a field.
    * @param field_values Value of the various fields on which the property may
    * depend. The constant kinematic viscosity does not depend on anything.
    * @param id Indicator of the field with respect to which the jacobian
@@ -407,7 +408,7 @@ public:
 
   /**
    * @brief vector_jacobian Calculate the derivative of the with respect to a
-   * field
+   * field.
    * @param field_vectors Vector for the values of the fields used to evaluate
    * the property
    * @param id Identifier of the field with respect to which a derivative
@@ -521,7 +522,7 @@ class Carreau : public RheologicalModel
 {
 public:
   /**
-   * @brief Parameter constructor
+   * @brief Parameter constructor.
    *
    * @param p_kinematic_viscosity_0
    * @param p_kinematic_viscosity_inf
@@ -570,7 +571,7 @@ public:
 
   /**
    * @brief jacobian Calculates the jacobian (the partial derivative) of the
-   * viscosity with respect to a field
+   * viscosity with respect to a field.
    * @param field_values Value of the various fields on which the property may
    * depend. The constant viscosity does not depend on anything
    * @param id Indicator of the field with respect to which the jacobian
@@ -583,7 +584,7 @@ public:
 
   /**
    * @brief vector_jacobian Calculate the derivative of the with respect to a
-   * field
+   * field.
    * @param field_vectors Vector for the values of the fields used to evaluate
    * the property
    * @param id Identifier of the field with respect to which a derivative should
@@ -681,7 +682,7 @@ private:
 };
 
 /**
- * @brief Calculates the magnitude of the shear rate tensor given as input
+ * @brief Calculates the magnitude of the shear rate tensor given as input.
  *
  * @param shear_rate A shear rate tensor
  */
@@ -706,7 +707,7 @@ class PhaseChangeRheology : public RheologicalModel
 {
 public:
   /**
-   * @brief Parameter constructor
+   * @brief Parameter constructor.
    *
    * @param p_phase_change_parameters The parameters needed by the phase change
    * rheology
@@ -742,7 +743,7 @@ public:
 
   /**
    * @brief jacobian Calculates the jacobian (the partial derivative) of the
-   * kinematic viscosity with respect to a field
+   * kinematic viscosity with respect to a field.
    * @param field_values Value of the various fields on which the property may
    * depend. The constant kinematic viscosity does not depend on anything.
    * @param id Indicator of the field with respect to which the jacobian
@@ -756,7 +757,7 @@ public:
 
   /**
    * @brief vector_jacobian Calculate the derivative of the with respect to a
-   * field
+   * field.
    * @param field_vectors Vector for the values of the fields used to evaluate
    * the property
    * @param id Identifier of the field with respect to which a derivative should
@@ -861,7 +862,7 @@ public:
 private:
   /**
    * @brief kinematic_viscosity Calculates the kinematic viscosity from the
-   * temperature using the liquid fraction
+   * temperature using the liquid fraction.
    *
    * @param T value of the temperature
    * @return value of the kinematic viscosity

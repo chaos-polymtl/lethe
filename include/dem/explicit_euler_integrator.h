@@ -10,8 +10,10 @@ using namespace dealii;
 
 /**
  * @brief Implementation of a classical explicit euler scheme for the integration
- * of the particle motion. Note that reinitialization of force and torque is
- * also integrated into integration class
+ * of the particle motion.
+ *
+ * Note that reinitialization of force and torque is also integrated into
+ * integration class
  *
  * @note Euler is a first-order integration scheme. Calculation proceudre:
  * @tparam dim An integer that denotes the number of spatial dimensions.
@@ -28,10 +30,11 @@ public:
   ExplicitEulerIntegrator() = default;
 
   /**
-   * @brief Integrate the opening step of the scheme. The explicit Euler scheme is
-   * self-starting and keeps the velocities synchronized with the positions, so
-   * the first time step needs no special treatment: this function simply
-   * carries out a regular step.
+   * @brief Integrate the opening step of the scheme.
+   *
+   * The explicit Euler scheme is self-starting and keeps the velocities
+   * synchronized with the positions, so the first time step needs no special
+   * treatment: this function simply carries out a regular step.
    *
    * @param particle_handler The particle handler whose particle motion we wish
    * to integrate
@@ -50,11 +53,13 @@ public:
                   const std::vector<double>       &MOI) override;
 
   /**
-   * @brief Integrate the closing step of the scheme. The velocities of the explicit
-   * Euler scheme are already synchronized with the positions, so they are left
-   * untouched. The force and the torque containers are still reset, since they
-   * have been filled by the force evaluation that precedes this call and would
-   * otherwise be accumulated into by the next time step.
+   * @brief Integrate the closing step of the scheme.
+   *
+   * The velocities of the explicit Euler scheme are already synchronized with
+   * the positions, so they are left untouched. The force and the torque
+   * containers are still reset, since they have been filled by the force
+   * evaluation that precedes this call and would otherwise be accumulated into
+   * by the next time step.
    *
    * @param particle_handler The particle handler whose particle motion we wish
    * to integrate
@@ -74,11 +79,12 @@ public:
 
   /**
    * @brief Integrate the closing step of the scheme when the adaptive sparse
-   * contacts are enabled. The velocities of the explicit Euler scheme are
-   * already synchronized with the positions, so they are left untouched and
-   * only the force and the torque containers are reset. Note that the adaptive
-   * sparse contacts are not supported by the explicit Euler scheme in the first
-   * place.
+   * contacts are enabled.
+   *
+   * The velocities of the explicit Euler scheme are already synchronized with
+   * the positions, so they are left untouched and only the force and the torque
+   * containers are reset. Note that the adaptive sparse contacts are not
+   * supported by the explicit Euler scheme in the first place.
    *
    * @param particle_handler The particle handler whose particle motion we wish
    * to integrate

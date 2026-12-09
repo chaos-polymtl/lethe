@@ -10,6 +10,7 @@ using namespace dealii;
 
 /**
  * @brief Abstract class that defines the interface for a interface property model.
+ *
  * Interface property model provides an abstract interface to calculate the
  * value of an interface property or a vector of interface property value for
  * given field value. By default, the interface does not require that all (or
@@ -59,7 +60,7 @@ public:
   value(const std::map<field, double> &fields_value) = 0;
 
   /**
-   * @brief vector_value Calculates the values of an interface property for multiple points
+   * @brief vector_value Calculates the values of an interface property for multiple points.
    * @param field_vectors
    */
   virtual void
@@ -68,7 +69,7 @@ public:
 
   /**
    * @brief jacobian Calculates the jacobian (the partial derivative) of the interface
-   * property with respect to a field
+   * property with respect to a field.
    * @param field_values Value of the various fields on which the property may depend.
    * @param id Indicator of the field with respect to which the jacobian
    * should be calculated
@@ -79,7 +80,7 @@ public:
   jacobian(const std::map<field, double> &field_values, const field id) = 0;
 
   /**
-   * @brief vector_jacobian Calculate the derivative of the property with respect to a field
+   * @brief vector_jacobian Calculate the derivative of the property with respect to a field.
    * @param field_vectors Vector for the values of the fields used to evaluate the property
    * @param id Identifier of the field with respect to which a derivative should be calculated
    * @param jacobian Vector of the value of the derivative of the property with respect to the field id
@@ -93,6 +94,7 @@ public:
 
   /**
    * @brief numerical_jacobian Calculates the jacobian through a forward finite difference (Euler) approximation.
+   *
    * This approach, although not preferable, is meant as a fall-back when
    * calculating the jacobian manually is too difficult.
    * @param fields_values The values of the various fields
@@ -113,6 +115,7 @@ public:
 
   /**
    * @brief vector_numerical_jacobian Calculates the vector of jacobian through forward finite difference (Euler) approximation.
+   *
    * This approach, although not preferable, is meant as a fall-back when
    * calculating the jacobian manually is too difficult.
    * @param field_vectors

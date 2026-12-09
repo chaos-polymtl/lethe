@@ -1,9 +1,11 @@
-// SPDX-FileCopyrightText: Copyright (c) 2022-2023 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2022-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief Tests the Carreau viscosity rheology model. This model should always
- * return kinematic_viscosity_inf + (kinematic_viscosity_0 -
+ * @brief Tests the Carreau viscosity rheology model.
+ *
+ * This model should always return kinematic_viscosity_inf +
+ * (kinematic_viscosity_0 -
  * kinematic_viscosity_inf)*[1+(gamma*lambda)^a]^{(n-1)/a}.
  */
 

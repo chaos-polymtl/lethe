@@ -132,7 +132,7 @@ protected:
   virtual ~NavierStokesBase() = default;
 
   /**
-   * @brief Getter methods to get the private attributes for the physic currently solved
+   * @brief Getter methods to get the private attributes for the physic currently solved.
    *
    * @param current_physics_id Indicates the number associated with the physic currently solved.
    * If the solver is only solving for a fluid dynamics problem, then the value
@@ -177,9 +177,10 @@ protected:
   output_newton_update_norms() override;
 
   /**
-   * @brief Return the metric for residual rescaling. By default, should return 1.
-   * If the rescale_residual_by_volume is set to true, the method
-   * returns the global volume of the triangulation.
+   * @brief Return the metric for residual rescaling.
+   *
+   * By default, should return 1. If the rescale_residual_by_volume is set to
+   * true, the method returns the global volume of the triangulation.
    *
    * @return Rescale metric.
    */
@@ -199,7 +200,7 @@ protected:
    **/
 
   /**
-   * @brief Finish the simulation by calling all the post-processing elements that are required
+   * @brief Finish the simulation by calling all the post-processing elements that are required.
    */
   void
   finish_simulation()
@@ -209,7 +210,7 @@ protected:
   }
 
   /**
-   * @brief Post-process simulation after an iteration
+   * @brief Post-process simulation after an iteration.
    *
    * @param first_iteration Indicator if the simulation is at its first simulation or not.
    */
@@ -241,7 +242,7 @@ protected:
   };
 
   /**
-   * @brief Set the initial condition
+   * @brief Set the initial condition.
    *
    * @param initial_condition_type Type of method  use to impose initial condition.
    *
@@ -286,33 +287,33 @@ protected:
    **/
 
   /**
-   * @brief Finishes the time step of the fluid dynamics. Post-processing and time stepping
+   * @brief Finishes the time step of the fluid dynamics. Post-processing and time stepping.
    */
   virtual void
   finish_time_step();
 
   /**
-   * @brief finish_time_step
-   * Finishes the time step of the fluid dynamics
+   * @brief Finishes the time step of the fluid dynamics.
+   *
    * Post-processing and time stepping
    */
   virtual void
   percolate_time_vectors_fd();
 
   /**
-   * @brief Finishes the simulation for fluid dynamics by calling the post-processing elements that are required
+   * @brief Finishes the simulation for fluid dynamics by calling the post-processing elements that are required.
    */
   void
   finish_simulation_fd();
 
   /**
-   * @brief Post-process fluid dynamics after an iteration
+   * @brief Post-process fluid dynamics after an iteration.
    */
   virtual void
   postprocess_fd(bool first_iteration);
 
   /**
-   * @brief Initialize the dofs for fluid dynamics
+   * @brief Initialize the dofs for fluid dynamics.
    */
   virtual void
   setup_dofs_fd() = 0;
@@ -328,7 +329,7 @@ protected:
   {}
 
   /**
-   * @brief  Update the time average velocity field solution
+   * @brief  Update the time average velocity field solution.
    */
   virtual void
   update_multiphysics_time_average_solution() = 0;
@@ -358,14 +359,14 @@ protected:
 
   /**
    * @brief Post-processing function
-   * Outputs the forces acting on each boundary condition
+   * Outputs the forces acting on each boundary condition.
    */
   void
   postprocessing_forces(const VectorType &evaluation_point);
 
   /**
    * @brief Post-processing function
-   * Outputs the torque acting on each boundary condition
+   * Outputs the torque acting on each boundary condition.
    */
   void
   postprocessing_torques(const VectorType &evaluation_point);
@@ -388,7 +389,8 @@ protected:
     Parameters::SimulationControl::TimeSteppingMethod method);
 
   /**
-   * @brief Calculate \f$ k_i \f$ from \f$ u*_i : k_i = \frac{u*_i - u_n}{time_step*a_ii} - \sum{j=1}^{i-1} a_ij * k_j \f$
+   * @brief Calculate \f$ k_i \f$ from \f$ u*_i : k_i = \frac{u*_i - u_n}{time_step*a_ii} - \sum{j=1}^{i-1} a_ij * k_j \f$.
+   *
    * Update \f$ \sum_{i=1}^{N_{stages}} b_i * k_i \f$
    *
    * @param stage An unsigned integer which gives the index of the current stage
@@ -402,7 +404,7 @@ protected:
     double                                            time_step);
 
   /**
-   * @brief \f$ u_{n+1} = u_n + time_step * \sum_{i=1}^{N_{stages}} b_i * k_i \f$
+   * @brief \f$ u_{n+1} = u_n + time_step * \sum_{i=1}^{N_{stages}} b_i * k_i \f$.
    *
    * @param time_step The current time step to build the solution at the next time step
    */
@@ -422,7 +424,7 @@ protected:
   set_specified_fluid_dynamics_solution();
 
   /**
-   * @brief Do a regular CFD iteration
+   * @brief Do a regular CFD iteration.
    */
   virtual void
   iterate();
@@ -449,7 +451,7 @@ protected:
   box_refine_mesh(const bool restart);
 
   /**
-   * @brief Allow the refinement of the mesh according to one of the 2 methods proposed
+   * @brief Allow the refinement of the mesh according to one of the 2 methods proposed.
    */
   virtual void
   refine_mesh();
@@ -467,7 +469,7 @@ protected:
   refine_mesh_uniform();
 
   /**
-   * @brief Transfer solution after mesh refinement
+   * @brief Transfer solution after mesh refinement.
    */
   void
   transfer_solution(SolutionTransfer<dim, VectorType> &solution_transfer,
@@ -482,12 +484,14 @@ protected:
 
   /**
    * @brief Indicate whether the time-averaged velocity object holds vectors that
-   * must be preserved. The averaging is used either when it is explicitly
-   * requested through the post-processing parameters or when the initial
-   * condition is an average velocity profile, which is read back from a
-   * checkpoint. This condition must be identical everywhere the average
-   * velocity vectors are serialized, deserialized or transferred to a new
-   * mesh partition, otherwise the accumulated sums are silently lost.
+   * must be preserved.
+   *
+   * The averaging is used either when it is explicitly requested through the
+   * post-processing parameters or when the initial condition is an average
+   * velocity profile, which is read back from a checkpoint. This condition must
+   * be identical everywhere the average velocity vectors are serialized,
+   * deserialized or transferred to a new mesh partition, otherwise the
+   * accumulated sums are silently lost.
    *
    * @return Whether the average velocity vectors must be preserved.
    */
@@ -527,7 +531,7 @@ protected:
   set_solution_from_checkpoint(const std::string &checkpoint_file_prefix);
 
   /**
-   * @brief Set the nodal values of velocity and pressure
+   * @brief Set the nodal values of velocity and pressure.
    */
   void
   set_nodal_values();
@@ -545,14 +549,14 @@ protected:
   define_zero_constraints();
 
   /**
-   * @brief Initialize mortar coupling manager, operator, and evaluator
+   * @brief Initialize mortar coupling manager, operator, and evaluator.
    */
   void
   reinit_mortar_operators();
 
   /**
    * @brief Returns the mapping shared pointer. A MappingQCache is
-   * necessary for prescribed rotation in rotor-stator configurations
+   * necessary for prescribed rotation in rotor-stator configurations.
    */
   inline std::shared_ptr<Mapping<dim>>
   get_mapping()
@@ -564,7 +568,7 @@ protected:
   }
 
   /**
-   * @brief Rotate rotor mapping in mortar method
+   * @brief Rotate rotor mapping in mortar method.
    *
    * @param[in] is_first Whether this is the first mapping rotation. This
    * boolean is used only for printing output purposes; since the mapping needs
@@ -578,6 +582,7 @@ protected:
 
   /**
    * @brief Connect weight signals for load balancing of mortar cells.
+   *
    * Cells touching mortar boundaries can be assigned assigned higher weight for
    * better load distribution across processors.
    */
@@ -604,7 +609,7 @@ protected:
   update_forcing_and_boundary_conditions();
 
   /**
-   * @brief Check if a specifique boundary condition exist
+   * @brief Check if a specifique boundary condition exist.
    * @param bc, the boundary type that we want to check if it exists
    */
   bool
@@ -645,9 +650,10 @@ protected:
 
   /**
    * @brief Checks and identifies if the cell is located in the constraining
-   * domain defined by a plane with its outward-pointing normal vector. The
-   * check is done through a scalar product between a vector formed by a vertex
-   * of the cell to @plane_point and @plane_normal_vector. If one of the
+   * domain defined by a plane with its outward-pointing normal vector.
+   *
+   * The check is done through a scalar product between a vector formed by a
+   * vertex of the cell to @plane_point and @plane_normal_vector. If one of the
    * vertices of the cell results in a negative scalar product result, the cell
    * is excluded from the constrained domain.
    *
@@ -798,7 +804,7 @@ protected:
   gather_tables();
 
   /**
-   * @brief Write the checkpoint
+   * @brief Write the checkpoint.
    */
   virtual void
   write_checkpoint();
@@ -827,7 +833,7 @@ protected:
   gather_output_hook();
 
   /**
-   * @brief Gather solution information to generate output results
+   * @brief Gather solution information to generate output results.
    *
    * @param[in] solution Vector of the present solution
    * @param[in,out] solution_output_structs Vector of OutputStructs that will be
@@ -840,7 +846,7 @@ protected:
 
   /**
    * @brief Generate post-processing parallel VTU files from vector of
-   * solution_output_struct
+   * solution_output_struct.
    *
    * @param[in] solution Vector of present solution
    */
@@ -848,26 +854,26 @@ protected:
   write_output_results(const VectorType &solution);
 
   /**
-   * @brief Writes the forces per boundary condition to a text file output
+   * @brief Writes the forces per boundary condition to a text file output.
    */
   void
   write_output_forces();
 
   /**
-   * @brief Writes the torques per boundary condition to a text file output
+   * @brief Writes the torques per boundary condition to a text file output.
    */
   void
   write_output_torques();
 
   /**
-   * @brief This function is used to rescale pressure DOFs in the newton correction
+   * @brief This function is used to rescale pressure DOFs in the newton correction.
    */
   void
   rescale_pressure_dofs_in_newton_update();
 
   /**
    * @brief This function initializes correctly a temporary vector depending on the
-   * vector type
+   * vector type.
    */
   inline VectorType
   init_temporary_vector();

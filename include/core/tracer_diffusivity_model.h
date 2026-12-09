@@ -17,7 +17,7 @@ class TracerDiffusivityModel : public PhysicalPropertyModel
 public:
   /**
    * @brief Instantiates and returns a pointer to a TracerDiffusivityModel object by casting it to
-   * the proper child class
+   * the proper child class.
    *
    * @param material_properties Parameters for a material
    */
@@ -33,14 +33,14 @@ class ConstantTracerDiffusivity : public TracerDiffusivityModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   ConstantTracerDiffusivity(const double p_tracer_diffusivity)
     : tracer_diffusivity(p_tracer_diffusivity)
   {}
 
   /**
-   * @brief value Calculates the tracer diffusivity
+   * @brief value Calculates the tracer diffusivity.
    * @param fields_value Value of the various fields on which the property may depend.
    * @return value of the physical property calculated with the fields_value
    */
@@ -63,7 +63,7 @@ public:
   }
 
   /**
-   * @brief jacobian Calculates the jacobian (the partial derivative) of the diffusivity with respect to a field
+   * @brief jacobian Calculates the jacobian (the partial derivative) of the diffusivity with respect to a field.
    * @param field_values Value of the various fields on which the property may depend.
    * @param id Indicator of the field with respect to which the jacobian
    * should be calculated.
@@ -98,7 +98,7 @@ private:
 };
 
 /**
- * @brief Diffusivity that depends on the tanh of the level set
+ * @brief Diffusivity that depends on the tanh of the level set.
  */
 class TanhLevelsetTracerDiffusivity : public TracerDiffusivityModel
 {
@@ -240,7 +240,7 @@ private:
 };
 
 /**
- * @brief Diffusivity that depends on the Gaussian of the level set
+ * @brief Diffusivity that depends on the Gaussian of the level set.
  */
 class GaussianLevelsetTracerDiffusivity : public TracerDiffusivityModel
 {

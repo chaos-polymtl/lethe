@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020, 2023-2024 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020, 2023-2024, 2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_input_parameter_inspection_h
@@ -9,8 +9,10 @@
 
 /**
  * @brief Check input parameters in the parameter handler to be in the
- * correct range. Warnings or error would appear if the parameters are not in
- * their acceptable range.
+ * correct range.
+ *
+ * Warnings or error would appear if the parameters are not in their acceptable
+ * range.
  *
  * @param dem_parameters Input DEM parameters in the parameter handler file
  * @param pcout Printing in parallel

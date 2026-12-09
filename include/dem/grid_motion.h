@@ -76,7 +76,7 @@ public:
 
 private:
   /**
-   * @brief Carries out rotational motion of the triangulation
+   * @brief Carries out rotational motion of the triangulation.
    *
    * @param triangulation Triangulation
    */
@@ -84,7 +84,7 @@ private:
   move_grid_rotational(Triangulation<dim, spacedim> &triangulation);
 
   /**
-   * @brief Carries out translational motion of the triangulation
+   * @brief Carries out translational motion of the triangulation.
    *
    * @param triangulation Triangulation
    */

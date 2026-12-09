@@ -2,15 +2,16 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief Tests the generation of the impinging-jet mixer mesh. The grid is
- * only implemented in 3D, so only dim = spacedim = 3 is tested. For each
- * configuration, the number of active cells, the number of vertices, the
- * mesh volume and the number of faces carrying each boundary id are
- * reported. The discretisation is fixed internally, so only the parsed
- * geometry dimensions differ between cases: the cell/vertex/face counts are
- * therefore identical across cases while the volume changes, which confirms
- * that the geometry arguments are actually parsed. The common inlet axis is
- * also checked to lie on the z = 0 impingement plane.
+ * @brief Tests the generation of the impinging-jet mixer mesh.
+ *
+ * The grid is only implemented in 3D, so only dim = spacedim = 3 is tested. For
+ * each configuration, the number of active cells, the number of vertices, the
+ * mesh volume and the number of faces carrying each boundary id are reported.
+ * The discretisation is fixed internally, so only the parsed geometry
+ * dimensions differ between cases: the cell/vertex/face counts are therefore
+ * identical across cases while the volume changes, which confirms that the
+ * geometry arguments are actually parsed. The common inlet axis is also checked
+ * to lie on the z = 0 impingement plane.
  */
 
 // Deal.II

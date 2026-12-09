@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2023-2024 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2023-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_navier_stokes_cahn_hilliard_assemblers_h
@@ -14,12 +14,14 @@
 
 
 /**
- * @brief Class that assembles the core of the Navier-Stokes equation with
- * free surface using Cahn-Hilliard modeling.
- * According to the following weak form:
+ * @brief Assemble the core of the Navier-Stokes equation with
+ * free surface using Cahn-Hilliard modeling and an SUPG and PSPG
+ * stabilization.
+ *
+ * It assembles the following weak form:
  * \f$ \nabla \cdot \mathbf{u} + \rho \mathbf{u} \cdot \nabla
  * \mathbf{u} + \nabla p - \mu \nabla\cdot (\nabla \mathbf{u} +
- * (\nabla \mathbf{u})^T)=0 \f$ with an SUPG and PSPG stabilization
+ * (\nabla \mathbf{u})^T)=0 \f$.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -38,7 +40,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -47,7 +49,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -63,9 +65,11 @@ public:
 
 
 /**
- * @brief Class that assembles the transient time arising from BDF time
+ * @brief Class that assembles the transient term arising from BDF time
  * integration for the Navier-Stokes equation with
- * free surface using Cahn-Hilliard modeling. For example, if a BDF1 scheme is
+ * free surface using Cahn-Hilliard modeling.
+ *
+ * For example, if a BDF1 scheme is
  * chosen, the following is assembled
  * \f$\frac{(\rho \mathbf{u})^{t+\Delta t}-(\rho \mathbf{u})^{t}}{\Delta t} \f$
  *
@@ -84,7 +88,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -93,7 +97,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */

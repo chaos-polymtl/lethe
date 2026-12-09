@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2023-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2023-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_insertion_plane_h
@@ -8,6 +8,7 @@
 
 /**
  * @brief Insertion of particles using cells cut by a plane.
+ *
  * Particle insertion using cells cut by a plane. Locally owned cells that are
  * cut by the plane are flagged. From those flagged cells, we insert a particle
  * at their centroids if they are individually empty (contain no particle). This
@@ -91,7 +92,7 @@ private:
     const Tensor<1, 3>                              &plane_normal_vector);
 
   /**
-   * @brief Store the location of the centers of all the cells that are in the plane
+   * @brief Store the location of the centers of all the cells that are in the plane.
    */
   void
   find_centers_of_inplane_cells();

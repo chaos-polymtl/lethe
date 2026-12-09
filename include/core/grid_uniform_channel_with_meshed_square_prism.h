@@ -13,9 +13,10 @@ using namespace dealii;
 
 /**
  * @brief Generates a rectangular channel mesh with a meshed square obstacle
- * in 2D (extruded to a square prism in 3D). By default, this geometry defines
- * two material IDs. The obstacle is assigned the material_id = 1 and the
- * remaining domain is assigned material_id = 0.
+ * in 2D (extruded to a square prism in 3D).
+ *
+ * By default, this geometry defines two material IDs. The obstacle is assigned
+ * the material_id = 1 and the remaining domain is assigned material_id = 0.
  *
  * The mesh consists of three nested regions around the obstacle center:
  * - An inner square of half-side @p inner_half_side (material_id = 1).

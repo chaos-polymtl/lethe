@@ -20,17 +20,18 @@
 using namespace dealii;
 
 /**
- * @brief Class that stores the information required by the assembly procedure
- * for a heat transfer advection-diffusion equation. Consequently, this class
- * calculates the heat transfer (values, gradients, laplacians) and the shape
- * function (values, gradients, laplacians) at all the gauss points for all
- * degrees of freedom and stores it into arrays. Additionally, the user can
- * request that this class gathers additional fields for physics which are
- * coupled to the heat transfer equation, such as the velocity which is
- * required. This class serves as a separation between the evaluation at the
- * gauss point of the variables of interest and their use in the assembly, which
- * is carried out by the assembler methods. For more information on this
- * design, the reader can consult deal.II step-9
+ * @brief Store the information required by the assembly procedure
+ * for a heat transfer advection-diffusion equation.
+ *
+ * Consequently, this class calculates the heat transfer (values, gradients,
+ * laplacians) and the shape function (values, gradients, laplacians) at all the
+ * gauss points for all degrees of freedom and stores it into arrays.
+ * Additionally, the user can request that this class gathers additional fields
+ * for physics which are coupled to the heat transfer equation, such as the
+ * velocity which is required. This class serves as a separation between the
+ * evaluation at the gauss point of the variables of interest and their use in
+ * the assembly, which is carried out by the assembler methods. For more
+ * information on this design, the reader can consult deal.II step-9
  * "https://www.dealii.org/current/doxygen/deal.II/step_9.html". In this latter
  * example, the scratch is a struct instead of a templated class because of the
  * simplicity of step-9.
@@ -46,10 +47,12 @@ class HeatTransferScratchData : public PhysicsScratchDataBase
 {
 public:
   /**
-   * @brief Constructor. The constructor creates the fe_values that will be used
-   * to fill the member variables of the scratch. It also allocated the
-   * necessary memory for all member variables. However, it does not do any
-   * evaluation, since this needs to be done at the cell level.
+   * @brief Create the fe_values that will be used
+   * to fill the member variables of the scratch.
+   *
+   * It also allocates the necessary memory for all member variables. However,
+   * it does not do any evaluation, since this needs to be done at the cell
+   * level.
    *
    * @param properties_manager The physical properties Manager (see physical_properties_manager.h)
    *
@@ -73,17 +76,18 @@ public:
                           const double                     delta_T_ref);
 
   /**
-   * @brief Copy Constructor. Same as the main constructor.
-   * This constructor only uses the other scratch to build the FeValues, it
-   * does not copy the content of the other scratch into itself since, by
-   * definition of the WorkStream mechanism, it is assumed that the content of
-   * the scratch will be reset on a cell basis.
+   * @brief Copy constructor (same as main constructor).
+   *
+   * This constructor only uses the other scratch to build the FeValues, it does
+   * not copy the content of the other scratch into itself since, by definition
+   * of the WorkStream mechanism, it is assumed that the content of the scratch
+   * will be reset on a cell basis.
    *
    * @param sd The scratch data
    */
   HeatTransferScratchData(const HeatTransferScratchData<dim> &sd);
 
-  /** @brief Allocates the memory for the scratch
+  /** @brief Allocates the memory for the scratch.
    *
    * This method allocates the necessary memory for all members of the scratch
    *
@@ -144,7 +148,7 @@ public:
     const VectorType                                     &current_solution,
     const Parameters::ALE<dim>                           &ale);
 
-  /** @brief Reinitialize the velocity gradient, calculated by the Fluid Dynamics
+  /** @brief Reinitialize the velocity gradient, calculated by the Fluid Dynamics.
    *
    * @tparam VectorType The Vector type used for the solvers
    *
@@ -179,7 +183,7 @@ public:
              const Parameters::CLS_PhaseFilter &phase_filter_parameters);
 
   /**
-   * @brief enable_cls Enables the collection of the CLS data by the scratch - function overload used in the copy constructor of HeatTransferScratchData
+   * @brief enable_cls Enables the collection of the CLS data by the scratch - function overload used in the copy constructor of HeatTransferScratchData.
    *
    * @param fe FiniteElement associated with the CLS.
    *
@@ -219,7 +223,7 @@ public:
   /**
    * @brief enable_time_harmonic_maxwell Enables the collection of the
    * time-harmonic Maxwell data by the scratch - function overload used in the
-   * copy constructor of HeatTransferScratchData
+   * copy constructor of HeatTransferScratchData.
    *
    * @param fe FiniteElement associated with the time-harmonic Maxwell problem.
    *
@@ -253,10 +257,11 @@ public:
     const typename DoFHandler<dim>::active_cell_iterator &cell,
     const VectorType                                     &current_solution);
 
-  /** @brief Calculates the physical properties. This method calculates the
-   * physical properties that may be required by the heat transfer problem.
-   * Namely the density, specific heat, thermal conductivity and viscosity (for
-   * viscous dissipation).
+  /** @brief Calculates the physical properties.
+   *
+   * This method calculates the physical properties that may be required by the
+   * heat transfer problem. Namely the density, specific heat, thermal
+   * conductivity and viscosity (for viscous dissipation).
    *
    */
   void

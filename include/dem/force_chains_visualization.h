@@ -20,8 +20,9 @@ using namespace DEM;
 
 /**
  * @brief Base class for the particles force chains contact force models.
- * This class does not implement any of the models, but ensures that
- * an interface without template specialization is available. Every model
+ *
+ * This class does not implement any of the models, but ensures that an
+ * interface without template specialization is available. Every model
  * implementation are carried out in the ParticlesForceChains class which is
  * templated by the contact model type.
  * @tparam dim An integer that denotes the number of spatial dimensions.
@@ -33,8 +34,9 @@ class ParticlesForceChainsBase
 protected:
   /**
    * @brief Use a ParticleParticleContactForce object to calculate normal forces
-   * between particles. Store normal forces and particles position in
-   * vectors.
+   * between particles.
+   *
+   * Store normal forces and particles position in vectors.
    *
    * @param[in] local_adjacent_particles Container of the contact pair
    * candidates information for calculation of the local particle-particle
@@ -89,13 +91,14 @@ public:
 };
 
 /**
- * @brief Class that carries out the calculation of
+ * @brief Calculate the
  * particle-particle contact force and the visualization of force chains
- * by writing vtu files, pvtu files and a pvd file. Instead of using an
- * inheritance hierarchy to distinguish between the contact model, the class is
- * templated with the type of force model and rolling friction model.
- * Consequently, the code for each combination of force model is generated at
- * compile time.
+ * by writing vtu files, pvtu files and a pvd file.
+ *
+ * Instead of using an inheritance hierarchy to distinguish between the contact
+ * model, the class is templated with the type of force model and rolling
+ * friction model. Consequently, the code for each combination of force model is
+ * generated at compile time.
  *
  * @tparam dim The dimension of the problem
  * @tparam force_model The particle-particle contact force model
@@ -153,8 +156,9 @@ public:
 private:
   /**
    * @brief Calculate normal forces between all touching particles with
-   * ParticleParticleContactForce class' methods. Stock normal forces and
-   * particles position in vectors.
+   * ParticleParticleContactForce class' methods.
+   *
+   * Stock normal forces and particles position in vectors.
    *
    * @param[in] local_adjacent_particles Container of the contact pair
    * candidates information for calculation of the local particle-particle
@@ -178,6 +182,7 @@ private:
   /**
    * @brief Execute the contact calculation step for the particle-particle
    * contact only for local-local and local-ghost contacts with no periodicity.
+   *
    * This is a simplified version of the contact calculation of the
    * particle-particle contact forces class, without the other contact types and
    * the update of the particles forces, torques and tangential displacement.

@@ -3,14 +3,15 @@
 
 /**
  * @brief This code tests that the particle temperature projected by the VANS
- * solvers can be shared through the multiphysics interface. As done by the
- * VANS solvers, the particle temperature is enabled in the interface, then a
- * temperature field, its DoFHandler and its mapping are registered with
- * PhysicsID::particle_temperature. The field is read back only through the
- * getters of the interface and integrated over the unit square/cube. Since the
- * field is linear, it is represented exactly by FE_Q(1) and its integral is
- * known analytically. The test also checks that the interface shares the
- * registered vector instead of copying it.
+ * solvers can be shared through the multiphysics interface.
+ *
+ * As done by the VANS solvers, the particle temperature is enabled in the
+ * interface, then a temperature field, its DoFHandler and its mapping are
+ * registered with PhysicsID::particle_temperature. The field is read back only
+ * through the getters of the interface and integrated over the unit
+ * square/cube. Since the field is linear, it is represented exactly by FE_Q(1)
+ * and its integral is known analytically. The test also checks that the
+ * interface shares the registered vector instead of copying it.
  */
 
 // Deal.II includes
@@ -84,9 +85,11 @@ LinearTemperature<dim>::value(const Point<dim> &p,
 }
 
 /**
- * @brief Interpolate a function into a ghosted vector. A ghosted vector cannot
- * be written to, so the function is interpolated into a locally owned vector,
- * which is then assigned to the ghosted vector to import the ghost values.
+ * @brief Interpolate a function into a ghosted vector.
+ *
+ * A ghosted vector cannot be written to, so the function is interpolated into a
+ * locally owned vector, which is then assigned to the ghosted vector to import
+ * the ghost values.
  *
  * @param[in] mapping Mapping used for the interpolation.
  * @param[in] dof_handler DoFHandler of the field.

@@ -161,13 +161,13 @@ public:
     const BackgroundCellsSearchTree<spacedim> &background_cells_search_tree);
 
   /**
-   * @brief Manages solid triangulation setup
+   * @brief Manages solid triangulation setup.
    */
   void
   initial_setup();
 
   /**
-   * @brief Generates a solid triangulation from a dealii or gmsh mesh
+   * @brief Generates a solid triangulation from a dealii or gmsh mesh.
    *
    * @param restart Boolean variable that indicates if the simulation is being restarted
    */
@@ -175,16 +175,18 @@ public:
   setup_triangulation(const bool restart);
 
   /**
-   * @brief Set-ups the displacement vector to store the motion of the triangulation
+   * @brief Set-ups the displacement vector to store the motion of the triangulation.
    */
   void
   setup_dof_handler();
 
   /**
    * @brief Builds the neighboring cells information for each cell of the solid
-   * object. These containers store for each of these cells which neighboring
-   * cells are sharing a vertex or an edge (two vertex). Also stores which of
-   * these neighboring cells are coplanar or non-coplanar.
+   * object.
+   *
+   * These containers store for each of these cells which neighboring cells are
+   * sharing a vertex or an edge (two vertex). Also stores which of these
+   * neighboring cells are coplanar or non-coplanar.
    */
   void
   setup_containers();
@@ -198,7 +200,7 @@ public:
   get_triangulation();
 
   /**
-   * @brief Returns the dof_handler associated with the displacement of the solid object
+   * @brief Returns the dof_handler associated with the displacement of the solid object.
    *
    * @return the reference to the displacement dof handler
    */
@@ -206,7 +208,7 @@ public:
   get_dof_handler();
 
   /**
-   * @brief Returns the displacement vector of all the vertices of the solid object
+   * @brief Returns the displacement vector of all the vertices of the solid object.
    *
    * @return the reference to the displacement vector
    */
@@ -214,8 +216,9 @@ public:
   get_displacement_vector();
 
   /**
-   * @brief Calculates the max displacement of the solid object. The max
-   * displacement is defined as the L^\infty norm of the displacement
+   * @brief Calculates the max displacement of the solid object.
+   *
+   * The max displacement is defined as the L^\infty norm of the displacement
    * components. This is a measure of the maximal displacement in any direction.
    *
    * @return The reference to the vector of the displacement since the mapping
@@ -224,7 +227,7 @@ public:
   get_max_displacement_since_mapped() const;
 
   /**
-   * @brief Returns translational velocity of the center of mass of the solid object
+   * @brief Returns translational velocity of the center of mass of the solid object.
    *
    * @return The translational velocity of the solid object
    */
@@ -235,7 +238,7 @@ public:
   }
 
   /**
-   * @brief Returns the angular velocity of the center of mass of the solid object
+   * @brief Returns the angular velocity of the center of mass of the solid object.
    *
    * @return The angular velocity of the solid object
    */
@@ -246,7 +249,7 @@ public:
   }
 
   /**
-   * @brief Returns the center of rotation of the center of mass of the solid object
+   * @brief Returns the center of rotation of the center of mass of the solid object.
    *
    * @return The center of rotation of the solid object
    */
@@ -261,7 +264,7 @@ public:
   }
 
   /**
-   * @brief Returns the temperature of the solid object
+   * @brief Returns the temperature of the solid object.
    *
    * @return The temperature of the solid object
    */
@@ -272,7 +275,7 @@ public:
   }
 
   /**
-   * @brief Returns the thermal boundary type of the solid object
+   * @brief Returns the thermal boundary type of the solid object.
    *
    * @return The thermal boundary type of the solid object
    */
@@ -284,6 +287,7 @@ public:
 
   /**
    * @brief Returns the solid id of the solid object.
+   *
    * This ID is an unsigned integer which is given to the solid object at
    * compile time and is mostly used when writing files.
    *
@@ -302,6 +306,7 @@ public:
 
   /**
    * @brief Returns the neighboring cells maps of the solid object triangulation.
+   *
    * These maps store for each cell of the solid object which neighboring cells
    * are sharing a vertex or an edge (two vertex). 1. edge-sharing and 2.
    * vertex-sharing.
@@ -326,9 +331,10 @@ public:
   update_solid_temperature(const double initial_time);
 
   /**
-   * @brief Moves the vertices of the solid triangulation. This function
-   * uses explicitEuler scheme time integrator to displace the vertices
-   * of the solid triangulation and stores the displacement in an array
+   * @brief Moves the vertices of the solid triangulation.
+   *
+   * This function uses explicitEuler scheme time integrator to displace the
+   * vertices of the solid triangulation and stores the displacement in an array
    * in order to allow correct checkpointing of the triangulation.
    *
    * @param time_step The time_step value for this iteration
@@ -339,7 +345,7 @@ public:
   move_solid_triangulation(double time_step, double initial_time);
 
   /**
-   * @brief Write the output file of the solid object triangulation
+   * @brief Write the output file of the solid object triangulation.
    *
    * @param simulation_control The simulation control object
    */
@@ -349,7 +355,7 @@ public:
 
   /**
    * @brief read solid base triangulation checkpoint and replaces the
-   * triangulation at the location where it was when it was checkpointed
+   * triangulation at the location where it was when it was checkpointed.
    *
    * @param prefix_name The prefix of the checkpoint of the simulation
    *
@@ -358,7 +364,7 @@ public:
   read_checkpoint(const std::string &prefix_name);
 
   /**
-   * @brief write solid base triangulation checkpoint
+   * @brief write solid base triangulation checkpoint.
    *
    * @param prefix_name The prefix of the checkpoint of the simulation
    */
@@ -369,6 +375,7 @@ public:
 private:
   /**
    * @brief Moves the dofs of the solid_triangulation by using the displacement vector.
+   *
    * This is only used to move the solid triangulation at the correct location
    * when the simulation is restarted.
    */
@@ -376,7 +383,7 @@ private:
   displace_solid_triangulation();
 
   /**
-   * @brief Reset displacements since intersection for contact detection
+   * @brief Reset displacements since intersection for contact detection.
    */
   void
   reset_displacement_monitoring()
@@ -386,15 +393,17 @@ private:
 
   /**
    * @brief Moves the vertices of the solid triangulation using the displacement
-   * vector. This is mostly used when restarting simulations which contain
-   * a serial solid in order to replace it at the position it was when the
-   * simulation finished.
+   * vector.
+   *
+   * This is mostly used when restarting simulations which contain a serial
+   * solid in order to replace it at the position it was when the simulation
+   * finished.
    */
   void
   move_solid_triangulation_with_displacement();
 
   /**
-   * @brief Rotates the grid by a given angle around an axis
+   * @brief Rotates the grid by a given angle around an axis.
    *
    * @param angle The angle (in rad) with which the solid is rotated
    * @param axis The axis over which the solid is rotated.
@@ -405,7 +414,7 @@ private:
               [[maybe_unused]] const Tensor<1, spacedim> &axis);
 
   /**
-   * @brief Translate the grid. In spacedim=2, the third component is ignored
+   * @brief Translate the grid. In spacedim=2, the third component is ignored.
    *
    * @param translate The vector with which the solid is translated.
    */

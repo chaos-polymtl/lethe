@@ -534,8 +534,7 @@ namespace InterfaceTools
   }
 
   /**
-   * @brief
-   * Compute the volume enclosed by the 0 level of a level set field
+   * @brief Compute the volume enclosed by the 0 level of a level set field
    * inside a cell.
    *
    * @param[in] fe_point_evaluation FePointEvaluation
@@ -603,8 +602,7 @@ namespace InterfaceTools
   }
 
   /**
-   * @brief
-   * Compute the volume enclosed by the 0 level of a level set field
+   * @brief Compute the volume enclosed by the 0 level of a level set field
    * in the domain.
    *
    * @param[in] mapping Mapping of the domain
@@ -655,8 +653,7 @@ namespace InterfaceTools
   }
 
   /**
-   * @brief
-   * Reconstruct the interface defined by the 0 level of a level set field
+   * @brief Reconstruct the interface defined by the 0 level of a level set field
    * in the domain.
    *
    * @param[in] mapping Mapping of the domain
@@ -2062,8 +2059,7 @@ namespace InterfaceTools
   }
 
   /**
-   * @brief
-   * Return the face transformation jacobian (dim-1 x dim-1).
+   * @brief Return the face transformation jacobian (dim-1 x dim-1).
    *
    * @param[in] cell_transformation_jac Transformation jacobian of the cell (dim
    * x dim)
@@ -2094,8 +2090,7 @@ namespace InterfaceTools
   }
 
   /**
-   * @brief
-   * Transform a point dim-1 in a reference face to a point dim in the
+   * @brief Transform a point dim-1 in a reference face to a point dim in the
    * reference cell.
    *
    * @param[in] x_ref_face Point dim-1 in the reference face

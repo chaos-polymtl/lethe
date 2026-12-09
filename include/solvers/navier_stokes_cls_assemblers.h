@@ -15,11 +15,12 @@
 
 /**
  * @brief Assembles the core of the Navier-Stokes equation with
- * free surface using CLS modeling.
- * According to the following weak form:
+ * free surface using CLS modeling and an SUPG and PSPG stabilization.
+ *
+ * It assembles the following weak form:
  * \f$ \nabla \cdot \mathbf{u} + \rho \mathbf{u} \cdot \nabla
  * \mathbf{u} + \nabla p - \mu \nabla\cdot (\nabla \mathbf{u} +
- * (\nabla \mathbf{u})^T) = 0 \f$ with an SUPG and PSPG stabilization
+ * (\nabla \mathbf{u})^T) = 0 \f$.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -37,7 +38,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -46,7 +47,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -62,10 +63,11 @@ public:
 
 
 /**
- * @brief Assembles the transient time arising from BDF time
+ * @brief Assembles the transient term arising from BDF time
  * integration for the Navier-Stokes equation with
- * free surface using CLS modeling. For example, if a BDF1 scheme is
- * chosen, the following is assembled
+ * free surface using CLS modeling.
+ *
+ * For example, if a BDF1 scheme is chosen, the following is assembled
  * \f$\frac{(\rho \mathbf{u})^{t+\Delta t}-(\rho \mathbf{u})^{t}}{\Delta t} \f$
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -82,7 +84,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -91,7 +93,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -105,13 +107,15 @@ public:
 
 /**
  * @brief Assembles a phase change Darcy forcing term for a CLS two-fluid
- * simulation. The term  \f$-\phi \beta_D  \mathbf{u} \f$ is added to the right
- * hand-side of the Navier-Stokes equations to prohibit the motion of a
- * material. In the phase change model, the value of the \f$ \beta_D \f$
- * coefficient depends on the temperature field and the material (fluid)
- * properties. Generally, this is used to impose the stasis in the solid
- * phase. This generally leads to a better conditioning of the linear
- * system than increasing the viscosity of the solid phase.
+ * simulation.
+ *
+ * The term  \f$-\phi \beta_D  \mathbf{u} \f$ is added to the right hand-side of
+ * the Navier-Stokes equations to prohibit the motion of a material. In the
+ * phase change model, the value of the \f$ \beta_D \f$ coefficient depends on
+ * the temperature field and the material (fluid) properties. Generally, this is
+ * used to impose the stasis in the solid phase. This generally leads to a
+ * better conditioning of the linear system than increasing the viscosity of the
+ * solid phase.
  *
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -140,7 +144,7 @@ public:
 
 
   /**
-   * @brief assemble_rhs Assembles the weak form of: \f$-\beta_D  \mathbf{u} \f$
+   * @brief assemble_rhs Assembles the weak form of: \f$-\beta_D  \mathbf{u} \f$.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -225,7 +229,7 @@ public:
    * \f[
    * \boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\mu}{A_\mathrm{perm}}
    * \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
-   * \delta}\right] \boldsymbol{u} \f]
+   * \delta}\right] \boldsymbol{u}, \f]
    *
    * with \f$\mu\f$ the dynamic viscosity, \f$A_\mathrm{perm}\f$ the
    * permeability area, \f$\alpha_\mathrm{l}\f$ the liquid fraction,
@@ -247,7 +251,7 @@ public:
    * \f[
    * \boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{-\mu}{A_\mathrm{perm}}
    * \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 +
-   * \delta}\right] \boldsymbol{u} \f]
+   * \delta}\right] \boldsymbol{u}, \f]
    *
    * with \f$\mu\f$ the dynamic viscosity, \f$A_\mathrm{perm}\f$ the
    * permeability area, \f$\alpha_\mathrm{l}\f$ the liquid fraction,
@@ -290,7 +294,9 @@ private:
   /**
    * @brief Checks which fluid(s) has/have phase change and returns a vector of
    * boolean indicating if each fluid has phase change (@p true) or not
-   * (@p false). The indices of the vector correspond to the fluid ID.
+   * (@p false).
+   *
+   * The indices of the vector correspond to the fluid ID.
    *
    * @param[in] fluid_with_phase_change Indicates which fluid(s) has/have phase
    * change.
@@ -362,10 +368,11 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Adds the surface tension force to the strong
-   * residual used by the stabilization terms of the Jacobian. The force does
-   * not depend on the velocity or the pressure, so nothing is added to the
-   * local matrix.
+   * @brief Adds the surface tension force to the strong
+   * residual used by the stabilization terms of the Jacobian.
+   *
+   * The force does not depend on the velocity or the pressure, so nothing is
+   * added to the local matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -374,7 +381,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -415,10 +422,11 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Adds the surface tension and Marangoni forces to the
-   * strong residual used by the stabilization terms of the Jacobian. The forces
-   * do not depend on the velocity or the pressure, so nothing is added to the
-   * local matrix.
+   * @brief Adds the surface tension and Marangoni forces to the
+   * strong residual used by the stabilization terms of the Jacobian.
+   *
+   * The forces do not depend on the velocity or the pressure, so nothing is
+   * added to the local matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -427,7 +435,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -469,10 +477,11 @@ public:
   }
 
   /**
-   * @brief assemble_matrix Adds the recoil pressure force to the strong
-   * residual used by the stabilization terms of the Jacobian. The force does
-   * not depend on the velocity or the pressure, so nothing is added to the
-   * local matrix.
+   * @brief Adds the recoil pressure force to the strong
+   * residual used by the stabilization terms of the Jacobian.
+   *
+   * The force does not depend on the velocity or the pressure, so nothing is
+   * added to the local matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -481,7 +490,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -498,7 +507,7 @@ private:
 
 /**
  * @brief Assembles the core of the Navier-Stokes equation
- * using a Rheological model to predict non-Newtonian behaviors
+ * using a Rheological model to predict non-Newtonian behaviors.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -517,7 +526,7 @@ public:
   {}
 
   /**
-   * @brief Calculates an approximation of the gradient of the viscosity
+   * @brief Calculates an approximation of the gradient of the viscosity.
    * @param velocity_gradient The velocity gradient tensor on the quadrature point
      @param velocity_hessians The velocity hessian tensor on the quadrature point
      @param non_newtonian_viscosity The viscosity at which the gradient is calculated
@@ -568,7 +577,7 @@ public:
   };
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -577,7 +586,7 @@ public:
                   StabilizedMethodsTensorCopyData<dim> &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -599,8 +608,9 @@ public:
 
 /**
  * @brief Assembles the thermal buoyancy source term for CLS simulations.
- * This assembler includes density explicitly in the buoyancy term since
- * the CLS momentum equation is written as:
+ *
+ * This assembler includes density explicitly in the buoyancy term since the CLS
+ * momentum equation is written as:
  * \f$ \rho \frac{\partial \mathbf{u}}{\partial t} + \rho \mathbf{u} \cdot
  * \nabla \mathbf{u} = ... \f$
  *
@@ -625,9 +635,11 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Adds the buoyancy force to the strong residual used
-   * by the stabilization terms of the Jacobian. The force does not depend on
-   * the velocity or the pressure, so nothing is added to the local matrix.
+   * @brief Adds the buoyancy force to the strong residual used
+   * by the stabilization terms of the Jacobian.
+   *
+   * The force does not depend on the velocity or the pressure, so nothing is
+   * added to the local matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -637,7 +649,7 @@ public:
 
   /**
    * @brief assemble_rhs Assembles the weak form of:
-   * \f$-\rho \mathbf{g} \beta (T - T_0)\f$
+   * \f$-\rho \mathbf{g} \beta (T - T_0)\f$.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */

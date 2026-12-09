@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2022, 2024-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2022, 2024-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_particle_wall_broad_search_h
@@ -19,8 +19,10 @@ using namespace dealii;
  * @brief Finds unordered map of tuples (tuple of particle located in
  * boundary cells, normal vector of the boundary face, a
  * point on the face and the corresponding boundary cell) which shows the
- * candidate particle-wall collision pairs. These collision candidates will be
- * investigated in the fine search to check if they are in contact or not.
+ * candidate particle-wall collision pairs.
+ *
+ * These collision candidates will be investigated in the fine search to check
+ * if they are in contact or not.
  *
  * @param boundary_cells_information Information of the boundary cells and
  * faces. This is the output of the FindBoundaryCellsInformation class.
@@ -44,8 +46,10 @@ find_particle_wall_contact_pairs(
  * @brief Finds unordered map of tuples (tuple of particle located in
  * boundary cells, normal vector of the boundary face, a
  * point on the face and the corresponding boundary cell) which shows the
- * candidate particle-wall collision pairs. These collision candidates will be
- * investigated in the fine search to check if they are in contact or not.
+ * candidate particle-wall collision pairs.
+ *
+ * These collision candidates will be investigated in the fine search to check
+ * if they are in contact or not.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
@@ -73,9 +77,10 @@ find_particle_wall_contact_pairs(
 
 /**
  * @brief Find a two-layered unordered map of particle iterators which shows the
- * candidate particle-floating wall collision candidates. These collision
- * pairs will be investigated in the fine search to check if they are in
- * contact or not
+ * candidate particle-floating wall collision candidates.
+ *
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not
  *
  * @param boundary_cells_for_floating_walls Boundary cells located adjacent to
  * floating walls
@@ -103,9 +108,10 @@ find_particle_floating_wall_contact_pairs(
 
 /**
  * @brief Find a two-layered unordered map of particle iterators which shows the
- * candidate particle-floating wall collision candidates. These collision
- * pairs will be investigated in the fine search to check if they are in
- * contact or not
+ * candidate particle-floating wall collision candidates.
+ *
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
@@ -140,9 +146,10 @@ find_particle_floating_wall_contact_pairs(
 /**
  * @brief Find a two-layered unordered map
  * (particle_floating_mesh_contact_candidates) of particle iterators that
- * shows the candidate particle-floating mesh collision candidates. These
- * collision pairs will be investigated in the fine search to check if they
- * are in contact or not
+ * shows the candidate particle-floating mesh collision candidates.
+ *
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not
  *
  * @param solid_surfaces_mesh_information Information of the solid surfaces mapped
  * in the background triangulation.
@@ -167,9 +174,10 @@ particle_solid_surfaces_contact_search(
 /**
  * @brief Find a two-layered unordered map
  * (particle_floating_mesh_contact_candidates) of particle iterators that
- * shows the candidate particle-floating mesh collision candidates. These
- * collision pairs will be investigated in the fine search to check if they
- * are in contact or not
+ * shows the candidate particle-floating mesh collision candidates.
+ *
+ * These collision pairs will be investigated in the fine search to check if
+ * they are in contact or not
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.

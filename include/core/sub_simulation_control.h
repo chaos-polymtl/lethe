@@ -45,7 +45,7 @@ class SubSimulationControlDEM
 {
 public:
   /**
-   * @brief Type of iteration method for DEM sub simulation control
+   * @brief Type of iteration method for DEM sub simulation control.
    *
    * Declares the types of sub simulation control that are available for CFD-DEM
    * simulations.
@@ -60,7 +60,7 @@ public:
   };
 
   /**
-   * @brief Construct a SubSimulationControlDEM object
+   * @brief Construct a SubSimulationControlDEM object.
    *
    * Depending on the iteration logic, the constructor calculates the total
    * number of DEM iterations and the DEM time step. When using a fixed number
@@ -92,7 +92,7 @@ public:
 
 
   /**
-   * @brief Advance the DEM sub simulation by one iteration
+   * @brief Advance the DEM sub simulation by one iteration.
    *
    * Increments the iteration counter by one and checks whether additional
    * iterations are required to complete the DEM sub simulation within the
@@ -106,7 +106,7 @@ public:
   iterate();
 
   /**
-   * @brief Get the current DEM sub iteration number
+   * @brief Get the current DEM sub iteration number.
    *
    * @return The current iteration number within the DEM sub simulation.
    */
@@ -117,7 +117,7 @@ public:
   }
 
   /**
-   * @brief Get the DEM sub simulation time step
+   * @brief Get the DEM sub simulation time step.
    *
    * @return The time step used for the DEM sub iterations.
    */
@@ -128,7 +128,7 @@ public:
   }
 
   /**
-   * @brief Check if this is the first DEM sub iteration
+   * @brief Check if this is the first DEM sub iteration.
    *
    * The first iteration corresponds to either the state before the sub
    * simulation control has started iterating (iteration_number == 0) or the
@@ -143,7 +143,7 @@ public:
   }
 
   /**
-   * @brief Check if this is the last DEM sub iteration
+   * @brief Check if this is the last DEM sub iteration.
    *
    * The last iteration is reached when the iteration number equals the total
    * number of iterations required to complete the DEM sub simulation within

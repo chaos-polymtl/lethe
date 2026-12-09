@@ -19,9 +19,11 @@ using namespace dealii;
 /**
  * @brief Calculate the non-linear particle-point and particle-line contact force
  * using the information obtained from the fine search and physical properties
- * of particles and walls. Since the inputs and the calculation method of
- * particle-point and particle-line contact forces are similar, we only used one
- * function for both tasks.
+ * of particles and walls.
+ *
+ * Since the inputs and the calculation method of particle-point and
+ * particle-line contact forces are similar, we only used one function for both
+ * tasks.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
@@ -34,7 +36,7 @@ public:
 
   /**
    * @brief Calculate of the particle-point contact force using
-   * non-linear (Hertzian) model
+   * non-linear (Hertzian) model.
    *
    * @param particle_point_pairs_in_contact Required information for
    * calculation of the particle-point contact force
@@ -52,7 +54,7 @@ public:
 
   /**
    * @brief Calculate of the particle-line contact force using
-   * non-linear (Hertzian) model
+   * non-linear (Hertzian) model.
    *
    * @param particle_line_pairs_in_contact Required information for
    * calculation of the particle-line contact force
@@ -70,8 +72,9 @@ public:
 
   /**
    * @brief Calculate the displacements that separate the particles from the
-   * boundary points they overlap. This "contact force" model is used by the
-   * packed insertion method.
+   * boundary points they overlap.
+   *
+   * This "contact force" model is used by the packed insertion method.
    *
    * @param[in] particle_point_pairs_in_contact Required information for
    * calculation of the particle-point contacts.
@@ -90,8 +93,9 @@ public:
 
   /**
    * @brief Calculate the displacements that separate the particles from the
-   * boundary lines they overlap. This "contact force" model is used by the
-   * packed insertion method.
+   * boundary lines they overlap.
+   *
+   * This "contact force" model is used by the packed insertion method.
    *
    * @param[in] particle_line_pairs_in_contact Required information for
    * calculation of the particle-line contacts.
@@ -131,8 +135,9 @@ public:
 private:
   /**
    * @brief Add the displacement that separates a particle from the boundary
-   * point or line it overlaps to the displacement of the particle. The
-   * displacement is along the normal from the closest point of the boundary
+   * point or line it overlaps to the displacement of the particle.
+   *
+   * The displacement is along the normal from the closest point of the boundary
    * to the particle center. As in the particle-wall shift model, its norm is
    * the normal overlap multiplied by the packed particle-wall overlap factor,
    * plus the particle diameter multiplied by the packed clearance ratio.
@@ -156,7 +161,7 @@ private:
   /**
    * @brief This private function is used to find the projection of point_p on
    * a line with beginning and ending vertices of point_a and point_b,
-   * respectively
+   * respectively.
    * @param point_p A point which is going to be projected on the line
    * @param point_a Beginning point of the line
    * @param point_b Ending point of the line

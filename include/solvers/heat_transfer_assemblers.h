@@ -16,7 +16,7 @@
 
 /**
  * @brief A pure virtual class that serves as an interface for all
- * of the assemblers for heat transfer
+ * of the assemblers for heat transfer.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -31,7 +31,8 @@ using HeatTransferAssemblerBase =
 
 
 /**
- * @brief Class that assembles the core of the heat transfer equation.
+ * @brief Assemble the core of the heat transfer equation.
+ *
  * This class assembles the weak form of:
  * \f$ - k * \nabla^2 T + \rho * cp * \mathbf{u} * \nabla T - f - \tau :
  * \nabla \mathbf{u} =0 \f$
@@ -53,7 +54,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -63,7 +64,7 @@ public:
 
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -76,7 +77,7 @@ public:
 
 
 /**
- * @brief Class that assembles the transient time arising from BDF time
+ * @brief Class that assembles the transient term arising from BDF time
  * integration for the heat transfer solver.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
@@ -96,7 +97,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -106,7 +107,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -146,7 +147,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -156,7 +157,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -196,7 +197,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -209,11 +210,12 @@ public:
 
 
 /**
- * @brief Class that assembles the viscous dissipation for the heat transfer
- * solver, for the specific case of CLS simulations. The only difference
- * compared to the regular one is that the viscous dissipation can be applied in
- * one of the fluids rather than both, through the viscous_dissipative_fluid
- * parameter.
+ * @brief Assemble the viscous dissipation for the heat transfer
+ * solver, for the specific case of CLS simulations.
+ *
+ * The only difference compared to the regular one is that the viscous
+ * dissipation can be applied in one of the fluids rather than both, through the
+ * viscous_dissipative_fluid parameter.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -241,7 +243,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -256,13 +258,14 @@ protected:
 
 
 /**
- * @brief Class that assembles the Discontinuity-Capturing Directional
+ * @brief Assemble the Discontinuity-Capturing Directional
  * Dissipation stabilization term for the heat transfer
- * solver. For more information see Tezduyar, T. E. (2003). Computation of
- * moving boundaries and interfaces and stabilization parameters. International
- * Journal for Numerical Methods in Fluids, 43(5), 555-575. The implementation
- * is based on equations (70) and (79), which are adapted for the heat transfer
  * solver.
+ *
+ * For more information see Tezduyar, T. E. (2003). Computation of moving
+ * boundaries and interfaces and stabilization parameters. International Journal
+ * for Numerical Methods in Fluids, 43(5), 555-575. The implementation is based
+ * on equations (70) and (79), which are adapted for the heat transfer solver.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -287,7 +290,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -300,9 +303,11 @@ public:
 
 
 /**
- * @brief Class that assembles the laser heating as a volumetric source for
- * the heat transfer solver. Exponentially decaying model is used to simulate
- * the laser heat source: "Liu, S., Zhu, H., Peng, G., Yin, J. and Zeng, X.,
+ * @brief Assemble the laser heating as a volumetric source for
+ * the heat transfer solver.
+ *
+ * Exponentially decaying model is used to simulate the laser heat source: "Liu,
+ * S., Zhu, H., Peng, G., Yin, J. and Zeng, X.,
  * 2018. Microstructure prediction of selective laser melting AlSi10Mg
  * using finite element analysis. Materials & Design, 142, pp.319-328."
  *
@@ -327,7 +332,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -337,7 +342,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -352,9 +357,11 @@ protected:
 
 
 /**
- * @brief Class that assembles the laser heating as a surface flux for the
- * heat transfer solver when CLS is enabled. The laser heat flux is
- * applied at the CLS interface (where the phase gradient is non-null).
+ * @brief Assemble the laser heating as a surface flux for the
+ * heat transfer solver when CLS is enabled.
+ *
+ * The laser heat flux is applied at the CLS interface (where the phase gradient
+ * is non-null).
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -377,7 +384,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -386,7 +393,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -401,9 +408,11 @@ protected:
 
 
 /**
- * @brief Class that assembles the laser heating as a uniform surface flux for
- * the heat transfer solver when CLS is enabled. The laser heat flux is
- * applied at the CLS interface (where the phase gradient is non-null).
+ * @brief Assemble the laser heating as a uniform surface flux for
+ * the heat transfer solver when CLS is enabled.
+ *
+ * The laser heat flux is applied at the CLS interface (where the phase gradient
+ * is non-null).
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
@@ -426,7 +435,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -435,7 +444,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -450,12 +459,14 @@ protected:
 
 
 /**
- * @brief Class that assembles the laser heating as a volumetric source for
- * the heat transfer solver when CLS is enabled. Exponentially decaying model is
- * used to simulate the laser heat source: "Liu, S., Zhu, H., Peng, G.,
- * Yin, J. and Zeng, X., 2018. Microstructure prediction of selective
- * laser melting AlSi10Mg using finite element analysis. Materials &
- * Design, 142, pp.319-328." The laser heat source is only applied in the metal
+ * @brief Assemble the laser heating as a volumetric source for
+ * the heat transfer solver when CLS is enabled.
+ *
+ * Exponentially decaying model is used to simulate the laser heat source: "Liu,
+ * S., Zhu, H., Peng, G., Yin, J. and Zeng, X., 2018. Microstructure prediction
+ * of selective laser melting AlSi10Mg using finite element analysis. Materials
+ * & Design, 142, pp.319-328." The laser heat source is only applied in the
+ * metal
  * (when phase value is non-null) using the phase value alpha as a multiplying
  * factor on the laser heat source.
  *
@@ -480,7 +491,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -489,7 +500,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -504,9 +515,11 @@ protected:
 
 
 /**
- * @brief Class that assembles the radiation sink for the heat
+ * @brief Assemble the radiation sink for the heat
  * transfer solver at the free surface (air/metal interface) when CLS and the
- * laser are active. The phase gradient of the CLS solver is used to transform
+ * laser are active.
+ *
+ * The phase gradient of the CLS solver is used to transform
  * radiative boundary condition at free surface into a volumetric sink at the
  * air/metal interface: "Tao Yu, Jidong Zhao,Semi-coupled resolved CFD–DEM
  * simulation of powder-based selective laser melting for additive
@@ -535,7 +548,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -544,7 +557,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -585,7 +598,7 @@ public:
   }
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -594,7 +607,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -611,9 +624,11 @@ private:
 
 
 /**
- * @brief Class that assembles the time average electromagnetic heating for the heat transfer solver when the time-harmonic Maxwell solver is enabled. The electromagnetic heating is applied as a volumetric source term in the heat equation, and is calculated as
- \f$ Q = 1/2(\sigma |E|^2 + \omega \varepsilon_0 \varepsilon_i |E|^2 + \omega
- \mu_0 \mu_i |H|^2 ) \f$
+ * @brief Assemble the time average electromagnetic heating for the heat transfer solver when the time-harmonic Maxwell solver is enabled.
+ *
+ * The electromagnetic heating is applied as a volumetric source term in the
+ * heat equation, and is calculated as \f$ Q = 1/2(\sigma |E|^2 + \omega
+ * \varepsilon_0 \varepsilon_i |E|^2 + \omega \mu_0 \mu_i |H|^2 ) \f$
  * @tparam dim An integer that denotes the number of spatial dimensions.
  *
  * @param simulation_control Shared pointer of the SimulationControl object
@@ -644,7 +659,7 @@ public:
   {}
 
   /**
-   * @brief assemble_matrix Assembles the matrix
+   * @brief assemble_matrix Assembles the matrix.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */
@@ -653,7 +668,7 @@ public:
                   StabilizedMethodsCopyData          &copy_data) override;
 
   /**
-   * @brief assemble_rhs Assembles the rhs
+   * @brief assemble_rhs Assembles the rhs.
    * @param scratch_data (see base class)
    * @param copy_data (see base class)
    */

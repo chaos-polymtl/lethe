@@ -5,8 +5,10 @@
  * @brief This test checks the capabilities of the SubSimulationControlDEM
  * to correctly calculate the time step and the number of iterations in both
  * the fixed coupling frequency and in the fixed fraction of Rayleigh time step
- * modes. In both cases, the test iterates through all DEM sub iterations and
- * verifies the iteration count and time step value at each step.
+ * modes.
+ *
+ * In both cases, the test iterates through all DEM sub iterations and verifies
+ * the iteration count and time step value at each step.
  */
 
 

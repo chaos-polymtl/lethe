@@ -670,7 +670,7 @@ class LevelsetGradientPostprocessor : public DataPostprocessorVector<dim>
 {
 public:
   /**
-   * @brief Constructor for the level set gradient postprocessor
+   * @brief Constructor for the level set gradient postprocessor.
    *
    * @param[in] shape Geometrical entity.
    */

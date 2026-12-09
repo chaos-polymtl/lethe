@@ -10,8 +10,10 @@ using namespace dealii;
 
 /**
  * @brief Implementation of a classical velocity verlet scheme for the
- * integration of the particle motion. Note that reinitialization of force and
- * torque is also integrated into integration class.
+ * integration of the particle motion.
+ *
+ * Note that reinitialization of force and torque is also integrated into
+ * integration class.
  *
  * Velocity Verlet is a second-order integration scheme. It is implemented in
  * its staggered (leapfrog) form: the velocities are stored at the half steps
@@ -47,11 +49,12 @@ public:
 
   /**
    * @brief Integrate the opening half step of the Velocity Verlet scheme, which
-   * starts the staggering. The velocities are advanced by half a time step,
-   * from v(0) to v(1/2), whereas the positions are advanced by a full time
-   * step, from x(0) to x(1). No time is therefore lost by the opening step: it
-   * consumes a full time step of the simulation, only the velocity is lagging
-   * by dt/2.
+   * starts the staggering.
+   *
+   * The velocities are advanced by half a time step, from v(0) to v(1/2),
+   * whereas the positions are advanced by a full time step, from x(0) to x(1).
+   * No time is therefore lost by the opening step: it consumes a full time step
+   * of the simulation, only the velocity is lagging by dt/2.
    *
    * @param particle_handler The particle handler whose particle motion we wish
    * to integrate
@@ -72,9 +75,10 @@ public:
                   const std::vector<double>       &MOI) override;
 
   /**
-   * @brief Integrate the closing half step of the Velocity Verlet scheme. The
-   * velocities are advanced by half a time step to synchronize them with the
-   * positions. The positions are left untouched.
+   * @brief Integrate the closing half step of the Velocity Verlet scheme.
+   *
+   * The velocities are advanced by half a time step to synchronize them with
+   * the positions. The positions are left untouched.
    *
    * @param particle_handler The particle handler whose particle motion we wish
    * to integrate
@@ -96,9 +100,10 @@ public:
 
   /**
    * @brief Integrate the closing half step of the Velocity Verlet scheme when the
-   * adaptive sparse contacts are enabled. Only the particles located in mobile
-   * cells have their velocities advanced, the other ones only have their force
-   * and torque reset.
+   * adaptive sparse contacts are enabled.
+   *
+   * Only the particles located in mobile cells have their velocities advanced,
+   * the other ones only have their force and torque reset.
    *
    * @param particle_handler The particle handler whose particle motion we wish
    * to integrate

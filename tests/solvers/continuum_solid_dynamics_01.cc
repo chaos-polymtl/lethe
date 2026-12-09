@@ -3,7 +3,9 @@
 
 /**
  * @brief This code tests the solid phase (Euler-Euler model) auxiliary physics
- * through the MultiphysicsInterface. It checks that:
+ * through the MultiphysicsInterface.
+ *
+ * It checks that:
  * - the solid phase is reported as active when driven by a VANS fluid solver;
  * - its DoFHandler is shared through the interface and holds dim + 1
  *   components (solid velocity and solid volume fraction);

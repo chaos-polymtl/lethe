@@ -99,7 +99,7 @@ enum class Variable : unsigned int
 
 /**
  * @brief Utility function used for parsing physics-based
- * parameters
+ * parameters.
  *
  */
 inline PhysicsID
@@ -176,6 +176,7 @@ get_variable_string(Variable variable)
 
 /**
  * @brief Gets for every available Variable the string corresponding to the variable.
+ *
  * Words are separated by underscores to form 1-word strings used for example in
  * column names in output .dat files.
  *

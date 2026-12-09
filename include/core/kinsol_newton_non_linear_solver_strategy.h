@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2021, 2023-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2021, 2023-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_kinsol_newton_non_linear_solver_strategy_h
@@ -11,9 +11,10 @@
 
 /**
  * @brief Non-linear Newton solver for non-linear systems of equations implemented
- * in the SUNDIALS suite, specifically the KINSOL package. This solver has
- * internal algorithms to determine the time step and decide whether to
- * reassemble the Jacobian matrix or not.
+ * in the SUNDIALS suite, specifically the KINSOL package.
+ *
+ * This solver has internal algorithms to determine the time step and decide
+ * whether to reassemble the Jacobian matrix or not.
  */
 template <typename VectorType>
 class KinsolNewtonNonLinearSolverStrategy

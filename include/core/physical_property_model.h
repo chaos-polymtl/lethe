@@ -63,12 +63,13 @@ set_field_vector(const field                          &id,
 }
 
 /**
- * @brief Abstract class that defines the interface for a physical property model
- * Physical property model provides an abstract interface to calculate the
- * value of a physical property or a vector of physical property value for
- * given field value. By default, the interface does not require that all (or
- * any) fields be specified. This is why a map is used to pass the dependent
- * variable. To allow for the calculation of the appropriate jacobian matrix
+ * @brief Abstract class that defines the interface for a physical property model.
+ *
+ * Physical property model provides an abstract interface to calculate the value
+ * of a physical property or a vector of physical property value for given field
+ * value. By default, the interface does not require that all (or any) fields be
+ * specified. This is why a map is used to pass the dependent variable. To allow
+ * for the calculation of the appropriate jacobian matrix
  * (when that is necessary) the interface also provides a jacobian function,
  * which must provide the derivative with respect to the field specified as an
  * argument.
@@ -77,8 +78,9 @@ class PhysicalPropertyModel
 {
 public:
   /**
-   * @brief Part of a complex physical property returned by a model. A
-   * PhysicalPropertyModel can only return a single double value, so this flag
+   * @brief Part of a complex physical property returned by a model.
+   *
+   * A PhysicalPropertyModel can only return a single double value, so this flag
    * is used to select which part of the complex property is returned.
    */
   enum class ComplexComponent : std::int8_t
@@ -128,7 +130,7 @@ public:
   value(const std::map<field, double> &fields_value) = 0;
 
   /**
-   * @brief vector_value Calculates the values of a physical property for multiple points
+   * @brief vector_value Calculates the values of a physical property for multiple points.
    * @param field_vectors
    */
   virtual void
@@ -137,7 +139,7 @@ public:
 
   /**
    * @brief jacobian Calcualtes the jacobian (the partial derivative) of the physical
-   * property with respect to a field
+   * property with respect to a field.
    * @param field_values Value of the various fields on which the property may depend.
    * @param id Indicator of the field with respect to which the jacobian
    * should be calculated
@@ -148,7 +150,7 @@ public:
   jacobian(const std::map<field, double> &field_values, const field id) = 0;
 
   /**
-   * @brief vector_jacobian Calculate the derivative of the property with respect to a field
+   * @brief vector_jacobian Calculate the derivative of the property with respect to a field.
    * @param field_vectors Vector for the values of the fields used to evaluate the property
    * @param id Identifier of the field with respect to which a derivative should be calculated
    * @param jacobian Vector of the value of the derivative of the property with respect to the field id
@@ -162,7 +164,7 @@ public:
   /**
    * @brief Provides the physical property with the simulation control object ensuring
    * that the PhysicalPropertyModel can calculate physical properties that
-   * depend on time or time-history
+   * depend on time or time-history.
    *
    * @param p_simulation_control shared pointed to a SimulationControl object. A copy of this shared pointer is stored in the physical property.
    */
@@ -176,6 +178,7 @@ public:
 
   /**
    * @brief numerical_jacobian Calculates the jacobian through a forward finite difference (Euler) approximation.
+   *
    * This approach, although not preferable, is meant as a fall-back when
    * calculating the jacobian manually is too difficult.
    * @param fields_values The values of the various fields
@@ -196,6 +199,7 @@ public:
 
   /**
    * @brief vector_numerical_jacobian Calculates the vector of jacobian through forward finite difference (Euler) approximation.
+   *
    * This approach, although not preferable, is meant as a fall-back when
    * calculating the jacobian manually is too difficult.
    * @param field_vectors

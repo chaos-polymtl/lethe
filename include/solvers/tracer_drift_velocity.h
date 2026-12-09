@@ -48,7 +48,7 @@ flow through the tracer physics.
 
     /**
      * @brief Parse the parameters required by the analytical solution
-     * within a parameter file
+     * within a parameter file.
      *
      * @param[in] prm The parameter handler object.
      *

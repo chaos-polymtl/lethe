@@ -120,9 +120,10 @@ public:
 
 private:
   /**
-   * @brief Calculate a beta force from the last average velocity only. It is
-   * used for the first and second time steps, when no initial beta is given or
-   * when the history of the main controller is not available yet.
+   * @brief Calculate a beta force from the last average velocity only.
+   *
+   * It is used for the first and second time steps, when no initial beta is
+   * given or when the history of the main controller is not available yet.
    *
    * @param[in] average_velocity_n Average velocity of the last time step.
    *

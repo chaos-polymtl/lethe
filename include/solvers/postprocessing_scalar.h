@@ -125,9 +125,11 @@ public:
   /**
    * @brief Sanitize the average scalar object after a checkpoint has been read by
    * resetting all of the locally_owned vectors using the locally_relevant
-   * vectors. This is necessary because only the locally_relevant_vectors are
-   * saved, but the calculation routines expect that the content of the
-   * locally_owned vectors match that of the locally_relevant vectors.
+   * vectors.
+   *
+   * This is necessary because only the locally_relevant_vectors are saved, but
+   * the calculation routines expect that the content of the locally_owned
+   * vectors match that of the locally_relevant vectors.
    */
   void
   sanitize_after_restart()
@@ -136,7 +138,12 @@ public:
   }
 
   /**
-   * @brief Reinitialize the values of sum_scalar_dt_with_ghost_cells vector to 0 and the has_started_averaging flag to false. If the initial time for average temperature and heat flux parameter is greater than the simulation time, the checkpointed time-averaged heat flux is ignored after a restart. This allows users to restart a simulation with a different averaging start time.
+   * @brief Reinitialize the values of sum_scalar_dt_with_ghost_cells vector to 0 and the has_started_averaging flag to false.
+   *
+   * If the initial time for average temperature and heat flux parameter is
+   * greater than the simulation time, the checkpointed time-averaged heat flux
+   * is ignored after a restart. This allows users to restart a simulation with
+   * a different averaging start time.
    */
   void
   zero_average_after_restart();

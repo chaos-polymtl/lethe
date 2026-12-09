@@ -33,7 +33,7 @@ class CLSLinearSubequationsSolver : public PhysicsLinearSubequationsSolver
 public:
   /**
    * @brief Constructor for linear subequations solvers within the CLS
-   * auxiliary physics
+   * auxiliary physics.
    *
    * @param[in] p_subequation_id Identifier corresponding to the subequation.
    *

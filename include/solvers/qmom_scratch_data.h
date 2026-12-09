@@ -170,9 +170,10 @@ public:
 
   /**
    * @brief Gather the fluid velocity at the quadrature points of a face, as
-   * seen from the "here" side of the face. These quadrature points are the
-   * ones of the last call to reinit_internal_face() or
-   * reinit_boundary_face().
+   * seen from the "here" side of the face.
+   *
+   * These quadrature points are the ones of the last call to
+   * reinit_internal_face() or reinit_boundary_face().
    *
    * @tparam VectorType Vector type of the fluid dynamics solution.
    * @param[in] fluid_cell Cell of the fluid dynamics DoFHandler on the "here"

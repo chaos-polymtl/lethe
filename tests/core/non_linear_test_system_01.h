@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2019-2021, 2024-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2019-2021, 2024-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 // Deal.II includes
@@ -8,10 +8,10 @@
 #include <core/physics_solver.h>
 
 /**
- * @brief The NonLinearProblemTestClass houses a very simple non-linear system that is used to test the various non-linear solvers
- * The linear solution is obtained using LAPACK
- * it uses a LAPACKMatrix and a Vector to store the analytical jacobian and the
- * right-hand side respectively
+ * @brief The NonLinearProblemTestClass houses a very simple non-linear system that is used to test the various non-linear solvers.
+ *
+ * The linear solution is obtained using LAPACK it uses a LAPACKMatrix and a
+ * Vector to store the analytical jacobian and the right-hand side respectively
  *
  * We use the base deal.II types (Vector<double>) to store the information as
  * there is no need to use the complex Trilinos Vector that support parallelism
@@ -83,7 +83,7 @@ public:
   }
 
   /**
-   * @brief solve_linear_system
+   * @brief solve_linear_system.
    *
    * Solve the linear system of equation using LAPACK
    */

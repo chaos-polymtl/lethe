@@ -37,7 +37,7 @@ namespace Parameters
 
 
   /**
-   * @brief Extract the maximum number of all variable size sections within the parameter file
+   * @brief Extract the maximum number of all variable size sections within the parameter file.
    *
    * @param[in] file_name Name of the parameter file from which the sizes are
    * parsed
@@ -67,8 +67,9 @@ namespace Parameters
 
   /**
    * @brief Class to account for different fluid indicators.
-   * This is used for multiphase simulations in PostProcessing, in
-   * CLS (see parameter_multiphysics.h), and in VelocitySource (phase change
+   *
+   * This is used for multiphase simulations in PostProcessing, in CLS (see
+   * parameter_multiphysics.h), and in VelocitySource (phase change
    * Carman-Kozeny permeability model).
    */
   enum class FluidIndicator : std::uint8_t
@@ -253,11 +254,12 @@ namespace Parameters
 
 
   /**
-   * @brief Phase change model for melting/freezing liquids
-   * The model assumes that the phase change occurs between
-   * a solidus and liquidus temperature. This defines a solidification
-   * interval which is used to smooth the non-linearity of the melting problem
-   * or to fit the real thermodynamics of the melting process.
+   * @brief Phase change model for melting/freezing liquids.
+   *
+   * The model assumes that the phase change occurs between a solidus and
+   * liquidus temperature. This defines a solidification interval which is used
+   * to smooth the non-linearity of the melting problem or to fit the real
+   * thermodynamics of the melting process.
    *
    */
   struct PhaseChange
@@ -419,7 +421,7 @@ namespace Parameters
   };
 
   /**
-   * @brief Tanh-based physical properties model to handle properties in/out of immersed solids
+   * @brief Tanh-based physical properties model to handle properties in/out of immersed solids.
    */
   struct ImmersedSolidTanhParameters
   {
@@ -451,7 +453,7 @@ namespace Parameters
 
   /**
    * @brief Gaussian-based physical properties model to handle properties at the
-   * interface of immersed solids and in the bulk of each phase
+   * interface of immersed solids and in the bulk of each phase.
    */
   struct ImmersedSolidGaussianParameters
   {
@@ -515,7 +517,7 @@ namespace Parameters
 
   /**
    * @brief SurfaceTensionParameters - Defines parameters for surface tension
-   * models
+   * models.
    */
   struct SurfaceTensionParameters
   {
@@ -586,7 +588,8 @@ namespace Parameters
 
 
   /**
-   * @brief Material - Class that defines the physical property of a material.
+   * @brief Define the physical property of a material.
+   *
    * Generally a material will be a fluid, but for conjugated heat transfer,
    * this may also be a solid.
    */
@@ -829,11 +832,12 @@ namespace Parameters
   };
 
   /**
-   * @brief PhysicalProperties - Define the possible physical properties.
+   * @brief Define the possible physical properties.
+   *
    * All continuum equations share the same physical properties object but only
-   * take the subset of properties they require
-   * Defined as a class with public attributes in order to use a non-static
-   * declare_parameters methods (useful for multiple fluid simulations).
+   * take the subset of properties they require. Defined as a class with public
+   * attributes in order to use a non-static declare_parameters methods (useful
+   * for multiple fluid simulations).
    */
   class PhysicalProperties
   {
@@ -1035,10 +1039,10 @@ namespace Parameters
   };
 
   /**
-   * @brief Timer - Defines the parameters that control the timing of the simulation.
+   * @brief Define the parameters that control the timing of the simulation.
+   *
    * Lethe supports advanced timing features which supports the monitoring of
-   * specific subsections of the software to evaluate the relative
-   * workload.
+   * specific subsections of the software to evaluate the relative workload.
    */
   struct Timer
   {
@@ -1279,11 +1283,12 @@ namespace Parameters
   };
 
   /**
-   * @brief Postprocessing - Defines the parameters
-   * for the post-processing. In Lethe, post-processing
-   * implies the calculation of quantities derived from the principal
-   * variables. For example, the integral kinetic energy or the integral
-   * enstrophy.
+   * @brief Define the parameters
+   * for the post-processing.
+   *
+   * In Lethe, post-processing implies the calculation of quantities derived
+   * from the principal variables. For example, the integral kinetic energy or
+   * the integral enstrophy.
    *
    * @tparam dim Denotes the number of spatial dimensions.
    */
@@ -1292,7 +1297,9 @@ namespace Parameters
   {
   public:
     /**
-     * @brief Isocontour bounding box parameters. This is used to get the
+     * @brief Isocontour bounding box parameters.
+     *
+     * This is used to get the
      * evolution of the bounding values (In 2D: \f$x_\mathrm{min}\f$,
      * \f$x_\mathrm{max}\f$, \f$y_\mathrm{min}\f$, and \f$y_\mathrm{max}\f$;
      * In 3D: \f$x_\mathrm{min}\f$, \f$x_\mathrm{max}\f$, \f$y_\mathrm{min}\f$,
@@ -1631,9 +1638,10 @@ namespace Parameters
   };
 
   /**
-   * @brief FEM - The finite element section
-   * controls the properties of the finite element method. This section
-   * controls the interpolation degree of polynomial integration
+   * @brief The finite element section
+   * controls the properties of the finite element method.
+   *
+   * This section controls the interpolation degree of polynomial integration
    * and the number of quadrature points within the cells.
    */
   struct FEM
@@ -1791,7 +1799,7 @@ namespace Parameters
   /**
    * @brief LinearSolver - Parameters that control the solution of the
    * linear system of equations that arise from the finite element problem for
-   * each of the physics available in Lethe
+   * each of the physics available in Lethe.
    */
   struct LinearSolver
   {
@@ -2088,7 +2096,7 @@ namespace Parameters
   };
 
   /**
-   * @brief Mesh Adaptation Parameters that can differ for each refinement variable
+   * @brief Mesh Adaptation Parameters that can differ for each refinement variable.
    */
   struct MultipleAdaptationParameters
   {
@@ -2107,9 +2115,10 @@ namespace Parameters
   };
 
   /**
-   * @brief MeshAdaption - Parameters that control dynamic mesh adaptation.
-   * Dynamic mesh adaptation in Lethe is very flexible and can be both local
-   * and global.
+   * @brief Parameters that control dynamic mesh adaptation.
+   *
+   * Dynamic mesh adaptation in Lethe is very flexible and can be both local and
+   * global.
    */
   struct MeshAdaptation
   {
@@ -2223,9 +2232,10 @@ namespace Parameters
 
 
   /**
-   * @brief Testing - Some solvers have a specific testing
-   * mode that can be enabled to output more variables to the
-   * terminal. This is enabled using the Testing parameters.
+   * @brief Solver-specific testing mode that can be enabled to output more variables to the
+   * terminal.
+   *
+   * This is enabled using the Testing parameters.
    */
   struct Testing
   {
@@ -2303,12 +2313,12 @@ namespace Parameters
   };
 
   /**
-   * @brief VelocitySource - Adds velocity-dependent
+   * @brief Adds velocity-dependent
    * source term to the Navier-Stokes equations with
-   * the appropriate jacobian matrix. Currently only
-   * a change to a rotating frame is supported, but additional
-   * terms such as a Darcy force or similar could be easily
-   * added.
+   * the appropriate jacobian matrix.
+   *
+   * Currently only a change to a rotating frame is supported, but additional
+   * terms such as a Darcy force or similar could be easily added.
    */
 
   struct VelocitySource

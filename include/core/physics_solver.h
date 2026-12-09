@@ -15,10 +15,11 @@
 #include <deal.II/lac/affine_constraints.h>
 
 /**
- * @brief Contain all the common elements of a physics solver. It creates
- * the non-linear solver as specified by the user using the parameters file and
- * provides all the necessary elements needed by the solver to solve a physics
- * problem.
+ * @brief Contain all the common elements of a physics solver.
+ *
+ * It creates the non-linear solver as specified by the user using the
+ * parameters file and provides all the necessary elements needed by the solver
+ * to solve a physics problem.
  *
  * @param[in] non_linear_solver_parameters Set of parameters that will be used
  * to construct the non-linear solver.
@@ -38,7 +39,10 @@ public:
 
 
   /**
-   * @brief Constructor for the linear physics. Since the Physics is linear, a LinearSolutionStrategy is automatically generated as a PhysicsSolverStrategy.
+   * @brief Constructor for the linear physics.
+   *
+   * Since the Physics is linear, a LinearSolutionStrategy is automatically
+   * generated as a PhysicsSolverStrategy.
    *
    */
   PhysicsSolver();
@@ -97,8 +101,10 @@ public:
 
   /**
    * @brief Getter methods that give access to the private attributes of the
-   * physics being solved. These methods must be provided by the physics as they
-   * are the key to solve a problem using Lethe.
+   * physics being solved.
+   *
+   * These methods must be provided by the physics as they are the key to solve
+   * a problem using Lethe.
    */
   virtual VectorType &
   get_evaluation_point() = 0;
@@ -120,9 +126,11 @@ public:
   output_newton_update_norms() = 0;
 
   /**
-   * @brief Return the metric for residual rescaling. By default, should return 1.
-   * If the rescale_residual_by_volume is set to true, the method
-   * returns the square root of the global volume of the triangulation.
+   * @brief Return the metric for residual rescaling.
+   *
+   * By default, should return 1. If the rescale_residual_by_volume is set to
+   * true, the method returns the square root of the global volume of the
+   * triangulation.
    *
    * @return Rescale metric.
    */
@@ -131,6 +139,7 @@ public:
 
   /**
    * @brief Default way to evaluate the residual for the nonlinear solver, which is simply the norm of the RHS vector.
+   *
    * Some application may use more complex evaluation of the residual and
    * override this method.
    *

@@ -856,7 +856,7 @@ BoundaryCellsInformation<dim>::add_boundary_neighbors_of_boundary_cells(
                                       1)) +
                     boundary_neighbor_info.global_face_id;
 
-                  // Create a cell info structure which is contains all the
+                  // Create a cell info structure which contains all the
                   // neighboring cell information applied to the main boundary
                   // cell & store in map with imaginary key.
                   boundary_cells_info_struct<dim> boundary_information =

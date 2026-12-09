@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief This code tests the restart of the flow control: a flow controller
- * read from the checkpoint file of another flow controller must calculate the
- * same beta force at every following time step as the uninterrupted one.
+ * @brief This code tests the restart of the flow control.
+ *
+ * A flow controller read from the checkpoint file of another flow controller
+ * must calculate the same beta force at every following time step as the
+ * uninterrupted one.
  */
 
 // Lethe

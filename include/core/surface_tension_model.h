@@ -18,7 +18,7 @@ class SurfaceTensionModel : public InterfacePropertyModel
 public:
   /**
    * @brief Instantiates and returns a pointer to a SurfaceTensionModel object
-   * by casting it to the proper child class
+   * by casting it to the proper child class.
    *
    * @param material_interaction_parameters Parameters for the surface tension
    * coefficient calculation
@@ -51,7 +51,7 @@ class SurfaceTensionConstant : public SurfaceTensionModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   SurfaceTensionConstant(const double p_surface_tension_coefficient)
     : surface_tension_coefficient(p_surface_tension_coefficient)
@@ -60,7 +60,7 @@ public:
   }
 
   /**
-   * @brief value Calculates the surface tension coefficient
+   * @brief value Calculates the surface tension coefficient.
    * @param fields_value Value of the various field on which the property may
    * depend.
    * @return value of the physical property calculated with the fields_value
@@ -86,7 +86,7 @@ public:
 
   /**
    * @brief jacobian Calculates the jacobian (the partial derivative) of the
-   * surface tension coefficient with respect to a field
+   * surface tension coefficient with respect to a field.
    * @param field_values Value of the various fields on which the property may
    * depend.
    * @param id Indicator of the field with respect to which the jacobian
@@ -132,7 +132,7 @@ class SurfaceTensionLinear : public SurfaceTensionModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    * @param p_surface_tension_parameters The parameters for the surface tension
    * model, including the surface tension coefficient sigma_0 and surface
    * tension gradient dsimga/dT at the reference temperature T_0
@@ -149,7 +149,7 @@ public:
   }
 
   /**
-   * @brief value Calculates the surface tension coefficient
+   * @brief value Calculates the surface tension coefficient.
    * @param field_vectors Vectors of the fields on which the surface tension
    * depends. In this case, it depends on the temperature.
    * @return value of the physical property calculated with the fields_value
@@ -187,7 +187,7 @@ public:
 
   /**
    * @brief jacobian Calculates the jacobian (the partial derivative) of the
-   * surface tension coefficient with respect to a field
+   * surface tension coefficient with respect to a field.
    * @param field_values Value of the various fields on which the property may
    * depend.
    * @param id Indicator of the field with respect to which the jacobian
@@ -240,7 +240,7 @@ class SurfaceTensionPhaseChange : public SurfaceTensionLinear
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    * @param p_surface_tension_parameters The parameters for the surface tension
    * model, including the surface tension coefficient sigma_0 and surface
    * tension gradient dsimga/dT at the reference temperature T_0, and the

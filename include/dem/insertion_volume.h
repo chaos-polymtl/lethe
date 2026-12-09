@@ -16,9 +16,10 @@ public:
    * @brief The constructor investigates if the insertion box is large enough
    * to handle the desired number of particles with the specified insertion
    * parameters.
-   * If the insertion box is not adequately large, the number of
-   * inserted particles at each insertion step is updated. It also finds the
-   * insertion points in each direction (number_of_particles_x_direction,
+   *
+   * If the insertion box is not adequately large, the number of inserted
+   * particles at each insertion step is updated. It also finds the insertion
+   * points in each direction (number_of_particles_x_direction,
    * number_of_particles_y_direction and number_of_particles_z_direction).
    *
    * @param[in] size_distribution_object_container Contains all distribution for
@@ -97,7 +98,7 @@ private:
     unsigned int             &inserted_this_step);
 
   /**
-   * @brief Converts id of particles to volume insertion location
+   * @brief Converts id of particles to volume insertion location.
    *
    * @param[out] insertion_location Insertion location of the particle
    * @param[in] id Particle_id
@@ -116,9 +117,10 @@ private:
                           const InsertionInfo<dim> &insertion_information);
 
   /**
-   * @brief Fills the filted_box_index vector. Also finds how many insertion
-   * points are valid inside the insertion box after applying the acceptance
-   * function.
+   * @brief Fills the filted_box_index vector.
+   *
+   * Also finds how many insertion points are valid inside the insertion box
+   * after applying the acceptance function.
    *
    * @param[in] insertion_information DEM insertion parameters declared in the
    * .prm

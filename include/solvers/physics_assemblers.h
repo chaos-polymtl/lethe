@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2021-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2021-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_physics_assemblers_h
@@ -46,7 +46,7 @@ public:
                CopyDataType          &copy_data) = 0;
 
   /**
-   * @brief Default destructor
+   * @brief Default destructor.
    */
 
   virtual ~PhysicsAssemblerBase() = default;
@@ -55,6 +55,7 @@ public:
 
 /**
  * @brief Base class for assembler objects of physics and subequations that require a face assembly.
+ *
  * This type of assembler is generally used for DG equations.
  *
  * @tparam ScratchDataType Type of scratch data object used for face
@@ -68,7 +69,7 @@ class PhysicsFaceAssemblerBase
 {
 public:
   /**
-   * @brief Interface for the call to matrix assembly
+   * @brief Interface for the call to matrix assembly.
    * @param[in]  scratch_data Scratch data containing the physical solver
    * information. It is important to note that the scratch data has to have been
    * re-inited before calling for matrix assembly.
@@ -82,7 +83,7 @@ public:
 
 
   /**
-   * @brief Interface for the call to rhs
+   * @brief Interface for the call to rhs.
    * @param[in]  scratch_data Scratch data containing the physical solver
    * information. It is important to note that the scratch data has to have been
    * re-inited before calling for matrix assembly.
@@ -95,7 +96,7 @@ public:
                CopyDataType          &copy_data) = 0;
 
   /**
-   * @brief Default destructor
+   * @brief Default destructor.
    */
 
   virtual ~PhysicsFaceAssemblerBase() = default;

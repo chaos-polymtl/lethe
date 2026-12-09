@@ -43,14 +43,14 @@ class ConstantMagneticPermeability : public MagneticPermeabilityModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   ConstantMagneticPermeability(const double p_magnetic_permeability)
     : magnetic_permeability(p_magnetic_permeability)
   {}
 
   /**
-   * @brief Calculates the value of the magnetic permeability
+   * @brief Calculates the value of the magnetic permeability.
    * @param[in] field_values Values of the various fields on which the magnetic
    * permeability depends.
    * @return Value of the magnetic permeability calculated with the `field_values`.
@@ -62,7 +62,7 @@ public:
   };
 
   /**
-   * @brief Calculates, in a vector, values of magnetic permeabilities
+   * @brief Calculates, in a vector, values of magnetic permeabilities.
    * @param[in] field_vectors Vector of properties on which the magnetic
    * permeabilities depend
    * @param[in,out] property_vector Values of the magnetic permeabilities
@@ -76,7 +76,7 @@ public:
   }
 
   /**
-   * @brief Calculates the jacobian (the partial derivative) of the magnetic permeability with respect to a field
+   * @brief Calculates the jacobian (the partial derivative) of the magnetic permeability with respect to a field.
    * @param[in] field_values Value of the various fields on which the property
    * may depend.
    * @param[in] id Identifier of the field with respect to which the jacobian
@@ -92,7 +92,7 @@ public:
   };
 
   /**
-   * @brief Calculates, in a vector, the derivatives of the magnetic permeability with respect to a field
+   * @brief Calculates, in a vector, the derivatives of the magnetic permeability with respect to a field.
    * @param[in] field_vectors Vector for the values of the fields used to
    * evaluate the property
    * @param[in] id Identifier of the field with respect to which a derivative
@@ -121,7 +121,7 @@ class PolynomialMagneticPermeability : public MagneticPermeabilityModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    */
   PolynomialMagneticPermeability(
     const std::vector<double> &p_magnetic_permeability_polynomial_coefficients)
@@ -132,7 +132,7 @@ public:
   }
 
   /**
-   * @brief Calculates the value of the magnetic permeability
+   * @brief Calculates the value of the magnetic permeability.
    * @param[in] field_values Values of the various fields on which the magnetic
    * permeability depends.
    * @return Value of the magnetic permeability calculated with the `field_values`.
@@ -159,7 +159,7 @@ public:
   }
 
   /**
-   * @brief Calculates, in a vector, values of magnetic permeabilities
+   * @brief Calculates, in a vector, values of magnetic permeabilities.
    * @param[in] field_vectors Vector of properties on which the magnetic
    * permeabilities depend
    * @param[in,out] property_vector Values of the magnetic permeabilities
@@ -191,7 +191,7 @@ public:
   }
 
   /**
-   * @brief Calculates the jacobian (the partial derivative) of the magnetic permeability with respect to a field
+   * @brief Calculates the jacobian (the partial derivative) of the magnetic permeability with respect to a field.
    * @param[in] field_values Value of the various fields on which the property
    * may depend.
    * @param[in] id Identifier of the field with respect to which the jacobian
@@ -234,7 +234,7 @@ public:
   }
 
   /**
-   * @brief Calculates, in a vector, the derivatives of the magnetic permeability with respect to a field
+   * @brief Calculates, in a vector, the derivatives of the magnetic permeability with respect to a field.
    * @param[in] field_vectors Vector for the values of the fields used to
    * evaluate the property
    * @param[in] id Identifier of the field with respect to which a derivative

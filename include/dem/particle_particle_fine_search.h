@@ -13,7 +13,7 @@ using namespace dealii;
 
 /**
  * @brief Selects adjacent_particle_pairs or periodic_adjacent_particle_pairs
- * based on the contact_type
+ * based on the contact_type.
  */
 template <int dim, ContactType contact_type>
 using adjacent_pairs_for_contact_t = std::conditional_t<
@@ -27,15 +27,17 @@ using adjacent_pairs_for_contact_t = std::conditional_t<
 /**
  * @brief Iterates over a vector of maps (pairs_in_contact) to see if the
  * particles which were in contact in the last time step, are still in contact
- * or not. If they are still in contact it will update the collision info,
- * including tangential displacement, based on new properties of the particle
- * pair, if they are not in contact anymore it will delete the pair from the
- * pairs_in_contact and also its information from pairs_in_contact_info.
- * Then it iterates over the contact candidates from broad search to see if
- * they already exist in the pairs_in_contact or not, if they are not in the
- * pairs_in_contact and have an overlap, the pair will be added to the
- * pairs_in_contact and its contact information will be stored in the
- * corresponding element of the pairs_in_contact_info.
+ * or not.
+ *
+ * If they are still in contact it will update the collision info, including
+ * tangential displacement, based on new properties of the particle pair, if
+ * they are not in contact anymore it will delete the pair from the
+ * pairs_in_contact and also its information from pairs_in_contact_info. Then it
+ * iterates over the contact candidates from broad search to see if they already
+ * exist in the pairs_in_contact or not, if they are not in the pairs_in_contact
+ * and have an overlap, the pair will be added to the pairs_in_contact and its
+ * contact information will be stored in the corresponding element of the
+ * pairs_in_contact_info.
  *
  * @param particle_container A container that is used to obtain iterators to
  * particles using their ids.
@@ -64,9 +66,10 @@ particle_particle_fine_search(
 
 /**
  * @brief Find the translation that brings the nearest periodic image of
- * particle two to particle one. Since periodic directions are axis-aligned
- * and independent, this translation is found directly, one direction at a
- * time.
+ * particle two to particle one.
+ *
+ * Since periodic directions are axis-aligned and independent, this translation
+ * is found directly, one direction at a time.
  *
  * @param particle_one_location Location of particle one.
  * @param particle_two_real_location Real (non-translated) location of

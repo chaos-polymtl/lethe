@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_ib_particle_h
@@ -114,8 +114,9 @@ public:
 
   /**
    * @brief Determine if the given point is inside the crown for which the limits
-   * are defined by inner and outer radius factors. An effective radius is used
-   * for non spherical shapes.
+   * are defined by inner and outer radius factors.
+   *
+   * An effective radius is used for non spherical shapes.
    *
    *  @param[in] evaluation_point Point at which the evaluation is performed.
    *
@@ -311,12 +312,12 @@ public:
   double mass;
 
   /**
-   * @brief Particle's volume
+   * @brief Particle's volume.
    */
   double volume;
 
   /**
-   * @brief Surface energy
+   * @brief Surface energy.
    */
   double surface_energy;
 

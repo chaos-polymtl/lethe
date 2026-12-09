@@ -3,7 +3,7 @@
 
 /**
  * @brief Test to check the number of stages returned by the method
- * SimulationControl::get_number_of_stages()
+ * SimulationControl::get_number_of_stages().
  */
 
 // Lethe

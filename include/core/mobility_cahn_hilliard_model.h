@@ -47,7 +47,7 @@ class MobilityCahnHilliardModelConstant : public MobilityCahnHilliardModel
 {
 public:
   /**
-   * @brief Default constructor
+   * @brief Default constructor.
    *
    * @param[in] p_mobility_cahn_hilliard_constant the user defined mobility
    * constant.

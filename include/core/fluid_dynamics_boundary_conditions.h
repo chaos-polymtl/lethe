@@ -62,7 +62,7 @@ namespace BoundaryConditions
 
   /**
    * @brief This class manages the functions associated with function-type boundary conditions
-   * of the Navier-Stokes equations
+   * of the Navier-Stokes equations.
    */
   template <int dim>
   class NavierStokesBoundaryFunctions
@@ -107,7 +107,8 @@ namespace BoundaryConditions
   };
 
   /**
-   * @brief This class manages the boundary conditions forhe fluid dynamics solver
+   * @brief Manage the boundary conditions for the fluid dynamics solver.
+   *
    * It introduces the boundary functions and declares the boundary conditions
    * coherently.
    */
@@ -132,7 +133,7 @@ namespace BoundaryConditions
       navier_stokes_functions;
 
     /**
-     * @brief Declare the default parameters for one fluid dynamics boundary condition
+     * @brief Declare the default parameters for one fluid dynamics boundary condition.
      *
      * @param[in,out] prm The parameter handler object.
      * @param[in] default_boundary_id The default mesh boundary id.
@@ -142,7 +143,7 @@ namespace BoundaryConditions
                           types::boundary_id default_boundary_id);
 
     /**
-     * @brief Declare the fluid dynamics boundary conditions
+     * @brief Declare the fluid dynamics boundary conditions.
      *
      * @param[in,out] prm The parameter handler object.
      * @param[in] number_of_boundary_conditions The number of boundary
@@ -162,7 +163,7 @@ namespace BoundaryConditions
     parse_boundary(ParameterHandler &prm);
 
     /**
-     * @brief Parse the fluid dynamics boundary conditions
+     * @brief Parse the fluid dynamics boundary conditions.
      *
      * @param[in] prm The parameter handler object.
      */
@@ -170,7 +171,7 @@ namespace BoundaryConditions
     parse_parameters(ParameterHandler &prm);
 
     /**
-     * @brief Creates a noslip boundary condition for id=0. Used in tests only
+     * @brief Creates a noslip boundary condition for id=0. Used in tests only.
      */
     void
     createNoSlip();
@@ -192,7 +193,7 @@ namespace BoundaryConditions
 
 /**
  * @brief This class implements a boundary conditions for the fluid dynamics solver
- * where the velocity component are defined using individual functions
+ * where the velocity component are defined using individual functions.
  */
 template <int dim>
 class FluidDynamicsVelocityFunctionDefined : public Function<dim>
@@ -220,7 +221,7 @@ public:
   {}
 
   /**
-   * @brief Calculates the value of a Function-type fluid dynamics equations
+   * @brief Calculates the value of a Function-type fluid dynamics equations.
    *
    * @param[in] point A point at which the function will be evaluated
    * @param[in] component The vector component of the boundary condition (0-x,
@@ -250,7 +251,7 @@ public:
   {}
 
   /**
-   * @brief Calculates the value of a Function-type fluid dynamics equations
+   * @brief Calculates the value of a Function-type fluid dynamics equations.
    *
    * @param[in] point A point (generally a gauss point)
    * @param[in] component The vector component of the boundary condition (0-x,

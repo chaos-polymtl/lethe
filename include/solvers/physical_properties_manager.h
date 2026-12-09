@@ -54,16 +54,17 @@ enum material_interactions_type
 };
 
 
-/** @brief Class that manages the physical properties
- * model which are required to calculate the various physical properties
- * This centralizes the place where the models are created.
- * The class can be constructed empty and initialized from parameters
- * or it can be constructed directly with a Parameters section.
- * The architecture of the PhysicalPropertiesManager is made to ensure that it
- * can store as many physical properties models as required. It first stores
- * the physical properties of the fluids, which are always assumed to lie in
- * material_id=0, and then stores the physical properties of the solid, which
- * may be in cells for which material_id>0.
+/** @brief Manages the physical properties
+ * model which are required to calculate the various physical properties.
+ *
+ * This centralizes the place where the models are created. The class can be
+ * constructed empty and initialized from parameters or it can be constructed
+ * directly with a Parameters section. The architecture of the
+ * PhysicalPropertiesManager is made to ensure that it can store as many
+ * physical properties models as required. It first stores the physical
+ * properties of the fluids, which are always assumed to lie in material_id=0,
+ * and then stores the physical properties of the solid, which may be in cells
+ * for which material_id>0.
  *
  */
 
@@ -71,7 +72,7 @@ class PhysicalPropertiesManager
 {
 public:
   /**
-   * @brief Default constructor that initialized none of the physical properties
+   * @brief Default constructor that initialized none of the physical properties.
    */
   PhysicalPropertiesManager()
     : is_initialized(false)
@@ -79,14 +80,14 @@ public:
   {}
 
   /**
-   * @brief PhysicalPropertiesManager Constructor that initializes the class
+   * @brief PhysicalPropertiesManager Constructor that initializes the class.
    * @param physical_properties Parameters for the physical properties
    */
 
   PhysicalPropertiesManager(Parameters::PhysicalProperties physical_properties);
 
   /**
-   * @brief initialize Initializes the physical properties using the parameters
+   * @brief initialize Initializes the physical properties using the parameters.
    * @param physical_properties Parameters for the physical properties
    */
 
@@ -184,7 +185,7 @@ public:
 
   /**
    * @brief Returns the mobility model for a given material_interaction_id
-   * (integer)
+   * (integer).
    * @param material_interaction_id
    * @return A shared pointer to a MobilityCahnHilliardModel which inherits from
    * the InterfacePropertyModel class.
@@ -197,7 +198,7 @@ public:
   }
 
   /**
-   * @brief Returns the electric conductivity model for a given fluid_id and material_id
+   * @brief Returns the electric conductivity model for a given fluid_id and material_id.
    * @param fluid_id
    * @param material_id
    * @return A shared pointer to a ElectricConductivityModel which inherits from
@@ -211,7 +212,7 @@ public:
   }
 
   /**
-   * @brief Returns the electric permittivity model of the real part for a given fluid_id and material_id
+   * @brief Returns the electric permittivity model of the real part for a given fluid_id and material_id.
    * @param fluid_id
    * @param material_id
    * @return A shared pointer to a ElectricPermittivityModel which inherits from
@@ -226,7 +227,7 @@ public:
   }
 
   /**
-   * @brief Returns the electric permittivity model of the imaginary part for a given fluid_id and material_id
+   * @brief Returns the electric permittivity model of the imaginary part for a given fluid_id and material_id.
    * @param fluid_id
    * @param material_id
    * @return A shared pointer to a ElectricPermittivityModel which inherits from
@@ -241,7 +242,7 @@ public:
   }
 
   /**
-   * @brief Returns the magnetic permeability model of the real part for a given fluid_id and material_id
+   * @brief Returns the magnetic permeability model of the real part for a given fluid_id and material_id.
    * @param fluid_id
    * @param material_id
    * @return A shared pointer to a MagneticPermeabilityModel which inherits from
@@ -256,7 +257,7 @@ public:
   }
 
   /**
-   * @brief Returns the magnetic permeability model of the imaginary part for a given fluid_id and material_id
+   * @brief Returns the magnetic permeability model of the imaginary part for a given fluid_id and material_id.
    * @param fluid_id
    * @param material_id
    * @return A shared pointer to a MagneticPermeabilityModel which inherits from
@@ -579,7 +580,9 @@ private:
   void
   establish_fields_required_by_model(InterfacePropertyModel &model);
 
-  /** @brief Calculates the global id of the physical property. By default. Lethe stores all
+  /** @brief Calculates the global id of the physical property.
+   *
+   * By default. Lethe stores all
    *  the properties of the fluids, then the properties of the solid. Fluids
    * need to have a material id of 0, then solids are consequential.
    *

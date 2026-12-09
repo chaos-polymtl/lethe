@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2024-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2024-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_physics_subequations_solver_h
@@ -10,8 +10,9 @@
 
 /**
  * @brief Base class to solve subequations solved inside a physics (or auxiliary
- * physics) that are not part of the main equations set. It contains all the
- * common elements of a subequation solver.
+ * physics) that are not part of the main equations set.
+ *
+ * It contains all the common elements of a subequation solver.
  */
 class PhysicsSubequationsSolverBase
 {

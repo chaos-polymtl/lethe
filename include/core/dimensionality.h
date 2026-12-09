@@ -13,19 +13,19 @@ namespace Parameters
   /**
    * @brief Class used to rescale physical properties for cases where the main dimensions
    * of the problems (Length, Mass, Time and Temperature) are not expressed in
-   * SI, but are expressed in another set of units. For example, this can be
-   * used to carry out a simulation where the mesh is expressed in millimeters
-   * instead of meters. This class is currently only used to rescale the
-   * physical properties in the FEM-based physics (e.g. all of those that are
-   * solvers). Support for DEM, CFD-DEM and rescaling of boundary conditions is
-   * planned in the midterm.
+   * SI, but are expressed in another set of units.
+   *
+   * For example, this can be used to carry out a simulation where the mesh is
+   * expressed in millimeters instead of meters. This class is currently only
+   * used to rescale the physical properties in the FEM-based physics (e.g. all
+   * of those that are solvers). Support for DEM, CFD-DEM and rescaling of
+   * boundary conditions is planned in the midterm.
    */
   class Dimensionality
   {
   public:
     /**
-     * @brief
-     * Default constructor that assumes that the units used in the simulation
+     * @brief Default constructor that assumes that the units used in the simulation
      * are consistent.
      */
     Dimensionality()
@@ -39,18 +39,17 @@ namespace Parameters
     }
 
     /**
-     * @brief
-     * Defines all the sub-scales that are relevant to simulations. This is used
-     * to define scaling laws for kinematic viscosity or other quantities which
-     * appear multiple times in the simulation. This prevents the recalculation
-     * of these scales (and thus, human errors).
+     * @brief Define all the sub-scales that are relevant to simulations.
+     *
+     * This is used to define scaling laws for kinematic viscosity or other
+     * quantities which appear multiple times in the simulation. This prevents
+     * the recalculation of these scales (and thus, human errors).
      */
     void
     define_all_scales();
 
     /**
-     * @brief
-     * Declare the fundamental dimensions of the parameter file
+     * @brief Declare the fundamental dimensions of the parameter file.
      *
      * @param[in,out] prm The parameter handler object
      */
@@ -58,8 +57,7 @@ namespace Parameters
     declare_parameters(ParameterHandler &prm);
 
     /**
-     * @brief
-     * Parses the fundamental dimensions from the parameter file
+     * @brief Parses the fundamental dimensions from the parameter file.
      *
      * @param[in] prm The parameter handler object
      */

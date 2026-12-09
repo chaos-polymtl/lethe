@@ -3,15 +3,16 @@
 
 /**
  * @brief In this test, the shift particle-particle contact model used by the
- * packed insertion method is checked for three particles. Particle 1 overlaps
- * particles 0 and 2, which do not overlap each other. With two processes,
- * particle 0 is owned by process 1 and particles 1 and 2 by process 0, so
- * particle 1 has a local-ghost and a local-local contact. The contact
- * evaluation must not move the particles, particle 1 must be displaced by the
- * sum of the displacements of its two contacts, and a single displacement
- * must separate the particles. Since the displacements do not depend on the
- * order in which the contacts are evaluated nor on the partitioning, the output
- * is the same with one and two processes.
+ * packed insertion method is checked for three particles.
+ *
+ * Particle 1 overlaps particles 0 and 2, which do not overlap each other. With
+ * two processes, particle 0 is owned by process 1 and particles 1 and 2 by
+ * process 0, so particle 1 has a local-ghost and a local-local contact. The
+ * contact evaluation must not move the particles, particle 1 must be displaced
+ * by the sum of the displacements of its two contacts, and a single
+ * displacement must separate the particles. Since the displacements do not
+ * depend on the order in which the contacts are evaluated nor on the
+ * partitioning, the output is the same with one and two processes.
  */
 
 // Deal.II
