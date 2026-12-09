@@ -1788,12 +1788,37 @@ ParticleProjector<dim, PropertiesIndex>::
         particle_field_values[field::temperature];
 
       // Electric (R^E_q) and magnetic (R^H_q) powers per unit weight at the
-      // quadrature points, indexed by the active cell index and the quadrature
-      // point. They are zero where no particle covers the quadrature point.
-      std::vector<double> electric_power_per_weight(
-        triangulation->n_active_cells() * n_q_points, 0.);
-      std::vector<double> magnetic_power_per_weight(
-        triangulation->n_active_cells() * n_q_points, 0.);
+      // quadrature points. They are zero where no particle covers the
+      // quadrature point. They are stored in distributed vectors with one
+      // entry per quadrature point of the locally owned cells, and ghost
+      // entries for the quadrature points of the ghost cells, so that the
+      // values calculated by the owner of a cell can be sent to the processes
+      // on which the cell is a ghost cell. The entries of a cell start at its
+      // global active cell index times the number of quadrature points.
+      const types::global_dof_index n_global_points =
+        triangulation->n_global_active_cells() * n_q_points;
+      IndexSet locally_owned_points(n_global_points);
+      IndexSet ghost_points(n_global_points);
+      for (const auto &cell : triangulation->active_cell_iterators())
+        {
+          const types::global_dof_index first_point_index =
+            cell->global_active_cell_index() * n_q_points;
+          if (cell->is_locally_owned())
+            locally_owned_points.add_range(first_point_index,
+                                           first_point_index + n_q_points);
+          else if (cell->is_ghost())
+            ghost_points.add_range(first_point_index,
+                                   first_point_index + n_q_points);
+        }
+      locally_owned_points.compress();
+      ghost_points.compress();
+
+      LinearAlgebra::distributed::Vector<double> electric_power_per_weight(
+        locally_owned_points,
+        ghost_points,
+        triangulation->get_mpi_communicator());
+      LinearAlgebra::distributed::Vector<double> magnetic_power_per_weight(
+        electric_power_per_weight);
 
       // QCM filter characteristic length. As in the calculation of the
       // volumetric contributions of the particles, it is set by the smoothing
@@ -1928,8 +1953,8 @@ ParticleProjector<dim, PropertiesIndex>::
                     }
                 }
 
-              const unsigned int point_index =
-                cell->active_cell_index() * n_q_points + q;
+              const types::global_dof_index point_index =
+                cell->global_active_cell_index() * n_q_points + q;
               if (total_weight > 0.)
                 {
                   electric_power_per_weight[point_index] =
@@ -1943,6 +1968,16 @@ ParticleProjector<dim, PropertiesIndex>::
                 dissipated_power_without_particles += point_dissipated_power;
             }
         }
+
+      // The particles of a locally owned cell receive power from the
+      // quadrature points of its neighboring cells, some of which are ghost
+      // cells. The powers per unit weight of a cell can only be calculated by
+      // its owner, since the particles around a ghost cell are not all known
+      // locally. They are therefore sent to the ghost entries of the processes
+      // on which the cell is a ghost cell. These are collective calls, so every
+      // process must reach them, even without particles.
+      electric_power_per_weight.update_ghost_values();
+      magnetic_power_per_weight.update_ghost_values();
 
       const MPI_Comm mpi_communicator = triangulation->get_mpi_communicator();
       dissipated_power =
