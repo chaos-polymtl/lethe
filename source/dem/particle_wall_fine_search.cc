@@ -8,8 +8,6 @@
 
 #include <deal.II/particles/particle_handler.h>
 
-#include <boost/math/special_functions/sign.hpp>
-
 #include <utility>
 #include <vector>
 
@@ -188,11 +186,11 @@ particle_solid_surface_fine_search(
     previous_triangle_particle_potentially_in_contact_map =
       std::exchange(triangle_particles_potentially_in_contact_map, {});
 
-  // Loop on the triangles and their candidate background cells
+  // Loop on the triangles and their background cell candidates
   for (const auto &[triangle_cell, candidate_background_cells] :
        triangle_background_cell_candidates)
     {
-      // If the triangle does not have candidate background cell, we go to the
+      // If the triangle does not have a background cell candidate, we go to the
       // next triangle.
       if (candidate_background_cells.empty())
         continue;
@@ -200,80 +198,86 @@ particle_solid_surface_fine_search(
       // previous_triangle_particle_potentially_in_contact_map and
       // triangle_particles_potentially_in_contact_map are maps keyed by
       // triangle.
-      // We try to find the triangle_cell in the previous container. If find
-      // returns end(), triangle_cell is not in the previous container. This
-      // happens when the previous fine search found no particle potentially in
-      // contact with that same triangle, either because the triangle was close
-      // to background cells with no particle inside or because the triangle was
-      // outside of the background triangulation.
+      // We try to find the triangle_cell in the previous map. If find
+      // returns end(), triangle_cell is not in the previous map, thus no
+      // contact info needs to get pass to the new map.
+      //
+      // find will return end() when the previous fine search found no particle
+      // potentially in contact with this triangle, either because this triangle
+      // was close to at least one background cell with no particle inside or
+      // because the triangle was outside of the background triangulation.
       const auto previous_triangle_map_iterator =
         previous_triangle_particle_potentially_in_contact_map.find(
           triangle_cell);
 
       // True if the triangle iterator was inside the previous map.
-      const bool triangle_has_previous_pairs =
+      const bool triangle_has_previous_contact_candidates =
         previous_triangle_map_iterator !=
         previous_triangle_particle_potentially_in_contact_map.end();
 
-      // Pairs of the triangle found by this fine search. It is nullptr until
-      // the first particle of the triangle is reached.
+      // Contact candidates of the triangle found by this fine search. It is
+      // nullptr until the first particle of the triangle is reached.
       // The map of the triangle is created only then, so that a triangle whose
       // background cells hold no particle has no entry in
-      // particle_triangle_pairs.
+      // triangle_particles_potentially_in_contact_map.
       ankerl::unordered_dense::map<types::particle_index,
                                    particle_wall_contact_info<dim>>
-        *current_triangle_map = nullptr;
+        *current_triangle_contact_candidates_map = nullptr;
 
-      // Loop on the candidate cells
+      // Loop on the background cell candidates
       for (const auto &candidate_cell : candidate_background_cells)
         {
-          // Loop on the particles of that candidate background cell, which are
-          // the candidates particles of the triangle
+          // Loop on the particles of this background cell candidate, which are
+          // the particles that are potentially in contact with the triangle.
           const auto particles_in_cell =
             particle_handler.particles_in_cell(candidate_cell);
 
+          // This background cell holds at least one particle: the broad search
+          // kept only the non-empty background cells, and the particles have
+          // not been sorted into the cells again since.
           for (auto particle = particles_in_cell.begin();
                particle != particles_in_cell.end();
                ++particle)
             {
-              // If we are here, this means that the triangle has at least one
-              // candidate particle. If this is its first particle, the current
-              // triangle map will be a nullptr.
-              if (current_triangle_map == nullptr)
-                current_triangle_map =
+              // If this is its first particle, the current triangle map will be
+              // a nullptr, thus we need to create the map.
+              if (current_triangle_contact_candidates_map == nullptr)
+                current_triangle_contact_candidates_map =
                   &triangle_particles_potentially_in_contact_map[triangle_cell];
 
               // Get this particle id
               const types::particle_index particle_id = particle->get_id();
 
-              // If this triangle was present in the previous map
-              if (triangle_has_previous_pairs)
+              // If this triangle was present in the previous map, we need to
+              // keep the previous contact info.
+              if (triangle_has_previous_contact_candidates)
                 {
                   // Iterator to the contact info stored in the previous
                   // container
                   const auto previous_contact_info_iterator =
                     previous_triangle_map_iterator->second.find(particle_id);
 
-                  // Could be .end if the triangle  has previous pairs, but not
-                  // with this particle id.
+                  // previous_contact_info_iterator could be .end() if the
+                  // triangle did not have this particle as a contact candidate
+                  // in the previous fine search. Otherwise, we need to keep the
+                  // contact info in the next container.
                   if (previous_contact_info_iterator !=
                       previous_triangle_map_iterator->second.end())
                     {
-                      // This particle and this triangle were potentially in
-                      // contact in the past, thus we copy the previous
-                      // contact_info to the next map.
                       particle_wall_contact_info<dim> &contact_info =
-                        current_triangle_map
+                        current_triangle_contact_candidates_map
                           ->emplace(particle_id,
                                     previous_contact_info_iterator->second)
                           .first->second;
+
                       contact_info.particle = particle;
+
                       continue;
                     }
                 }
 
               // New pair, without contact history
-              current_triangle_map->emplace(
+              current_triangle_contact_candidates_map->emplace(
                 particle_id,
                 particle_wall_contact_info<dim>{particle,
                                                 Tensor<1, 3>(),
@@ -287,7 +291,7 @@ particle_solid_surface_fine_search(
       // The previous pairs of the triangle are no longer needed. Freeing them
       // now keeps the previous and the new pairs from both being stored in
       // full. Assigning an empty map releases the memory; clear() keeps it.
-      if (triangle_has_previous_pairs)
+      if (triangle_has_previous_contact_candidates)
         previous_triangle_map_iterator->second =
           ankerl::unordered_dense::map<types::particle_index,
                                        particle_wall_contact_info<dim>>();
@@ -332,7 +336,7 @@ particle_solid_surface_fine_search<2>(
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<2> &particle_handler,
   dem_data_structures<2>::triangle_from_mesh_to_particles_potentially_in_contact
-    &particle_triangle_pairs);
+    &triangle_particles_potentially_in_contact_map);
 
 template void
 particle_solid_surface_fine_search<3>(
@@ -340,4 +344,4 @@ particle_solid_surface_fine_search<3>(
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<3> &particle_handler,
   dem_data_structures<3>::triangle_from_mesh_to_particles_potentially_in_contact
-    &particle_triangle_pairs);
+    &triangle_particles_potentially_in_contact_map);

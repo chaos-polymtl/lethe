@@ -57,7 +57,7 @@ public:
    * using the contact pair information and physical properties.
    *
    * @param[in] particle_solid_surface_potentially_in_contact A container that
-   * stores the information of particle-floating mesh contact.
+   * stores the information of particle-solid surface contact.
    * @param[in] dt DEM time step.
    * @param[in] solids Floating solids.
    * @param[out] contact_outcome Interaction outcomes.
@@ -135,7 +135,7 @@ public:
    * using the contact pair information and physical properties.
    *
    * @param[in] particle_solid_surface_potentially_in_contact A container that
-   * stores the information of particle-floating mesh contact.
+   * stores the information of particle-solid surface contact.
    * @param[in] dt DEM time step.
    * @param[in] solids Floating solids.
    * @param[out] contact_outcome Interaction outcomes.

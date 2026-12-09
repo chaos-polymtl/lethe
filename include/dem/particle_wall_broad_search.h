@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2022, 2024-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2022, 2024-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_particle_wall_broad_search_h
@@ -145,9 +145,13 @@ find_particle_floating_wall_contact_pairs(
 
 /**
  * @brief Find the (triangle, [candidate background cell]) pairs of a solid
- * surface. The particles located in a candidate background cell are contact
- * candidates of the triangle.
+ * surface. The particles located in those candidate background cells are the
+ * contact candidates of the triangle of the pair.
  *
+ * The background cells of a triangle are the background cells to which the
+ * triangle is mapped and their neighbors. This function is called after each
+ * mapping of the solid surface; the broad search then only keeps the
+ * background cells that holds at least one particle right now.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  *
@@ -175,7 +179,7 @@ find_triangle_background_cell_pairs(
 
 /**
  * @brief Find, for each triangle of each solid surface, the background cells
- * whose particles are contact candidates of the triangle.
+ * whose particles are contact candidates to it.
  *
  * For each triangle, the background cells found by
  * find_triangle_background_cell_pairs() are kept if they hold at least one
@@ -206,8 +210,8 @@ particle_solid_surfaces_contact_search(
     &triangle_background_cell_candidates);
 
 /**
- * @brief Find, for each triangle of each solid surface, the background cells
- * whose particles are contact candidates of the triangle, with adaptive sparse
+* @briefFind, for each triangle of each solid surface, the background cells
+ * whose particles are contact candidates to it, with adaptive sparse
  * contacts.
  *
  * For each triangle, the background cells found by

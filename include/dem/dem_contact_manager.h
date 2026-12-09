@@ -399,8 +399,8 @@ private:
   typename dem_data_structures<dim>::particle_wall_candidates
     particle_wall_candidates;
 
-  // Container with all the contact information of the object in contact
-  // with a particle
+  // Container with all the contact information of the solid objects
+  // potentiality in contact  with the particles
   typename dem_data_structures<
     dim>::particle_solid_surface_potentially_in_contact
     particle_solid_surface_potentially_in_contact;

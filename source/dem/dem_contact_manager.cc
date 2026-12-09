@@ -384,9 +384,17 @@ DEMContactManager<dim, PropertiesIndex>::
     const Particles::ParticleHandler<dim> &particle_handler,
     const unsigned int                     solid_index)
 {
-  // One container of triangle --> particles per solid surface, which the
-  // particle-solid surface force calculation loops over. Each pair represent a
-  // particle that is potentially in contact with its given triangle.
+  // This is a vector of map.
+  // Each solid surface has its own map.
+  // They keys of that map are the triangle of that solid surface that has
+  // particles that are potentially in contact with it. A triangle that doesn't
+  // have particle near it will not have a key since it doesn't have contact
+  // candidate.
+  // The value associated with each key is another map (sub-map).
+  // The keys of that sub-map are the particle ids of the particles that are
+  // potentially in contact with the triangle.
+  // The value associated with each key is the contact_info between that same
+  // triangle and that same particle.
   particle_solid_surface_potentially_in_contact.resize(
     solid_surfaces_triangle_background_cell_candidates.size());
 
