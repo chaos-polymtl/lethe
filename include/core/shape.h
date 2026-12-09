@@ -1084,8 +1084,7 @@ public:
 
 
   /**
-   * @brief
-   * Sets the closest_point parameter to be the point on the surface of the
+   * @brief Sets the closest_point parameter to be the point on the surface of the
    * shape which has the minimal distance from the given point p.
    *
    * @param p The point at which the evaluation is performed
@@ -1102,8 +1101,7 @@ public:
   closest_surface_point(const Point<dim> &p, Point<dim> &closest_point) const;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    *
    * @return The displaced volume, or 0 for shapes whose volume is not
    * computed. The caller is responsible to handle this second case (0)
@@ -1114,8 +1112,7 @@ public:
 
 
   /**
-   * @brief
-   * Return the curvature of the level set at a given point.
+   * @brief Return the curvature of the level set at a given point.
    */
   virtual double
   local_curvature_radius(Point<dim> p)
@@ -1139,8 +1136,7 @@ public:
                     this->effective_radius * 1e2);
   }
   /**
-   * @brief
-   * Return the curvature of the level at a given point using the cell guess
+   * @brief Return the curvature of the level at a given point using the cell guess
    * functions.
    * @param cell The cell that is likely to contain the evaluation point
    * @param p The point where the curvature is evaluated.
@@ -1175,8 +1171,7 @@ public:
   }
 
   /**
-   * @brief
-   * Sets a new position for the shape.
+   * @brief Sets a new position for the shape.
    *
    * @param new_position The new position the shape will be placed at
    */
@@ -1188,8 +1183,7 @@ public:
   }
 
   /**
-   * @brief
-   * Sets a new orientation for the shape.
+   * @brief Sets a new orientation for the shape.
    *
    * @param new_orientation The new orientation the shape will be set at
    */
@@ -1306,8 +1300,7 @@ public:
   align_and_center(const Point<dim> &evaluation_point) const;
 
   /**
-   * @brief
-   * This function applies the inverse operation of align_and_center.
+   * @brief This function applies the inverse operation of align_and_center.
    *
    * Returns the centered and aligned point used on the level set evaluation in
    * the global reference frame.
@@ -1342,8 +1335,7 @@ public:
   }
 
   /**
-   * @brief
-   * Sets the layer thickening value (positive or negative) of the particle's
+   * @brief Sets the layer thickening value (positive or negative) of the particle's
    * shape.
    *
    * @param the_layer_thickening Thickness to be artificially added to the particle.
@@ -1357,8 +1349,7 @@ public:
   }
 
   /**
-   * @brief
-   * Function that return the XYZ rotation angles from a rotation matrix.
+   * @brief Function that return the XYZ rotation angles from a rotation matrix.
    *
    * @param rotation_matrix_representation The rotation matrix.
    */
@@ -1463,8 +1454,7 @@ public:
            const unsigned int component = 0) const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -1531,8 +1521,7 @@ public:
                     bool exact_distance_outside_of_contact = false) override;
 
   /**
-   * @brief
-   * Return the curvature of the level set at a given point.
+   * @brief Return the curvature of the level set at a given point.
    *
    * @param p The point where the curvature is evaluated.
    */
@@ -1540,8 +1529,7 @@ public:
   local_curvature_radius(Point<dim> p) override;
 
   /**
-   * @brief
-   * Return the curvature of the level set at a given point using the.
+   * @brief Return the curvature of the level set at a given point using the.
    * @param cell The cell that is likely to contain the evaluation point
    * @param p The point where the curvature is evaluated.
    */
@@ -1614,8 +1602,7 @@ public:
            const unsigned int component = 0) const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -1838,8 +1825,7 @@ public:
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -1889,8 +1875,7 @@ public:
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -1949,8 +1934,7 @@ public:
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -2010,8 +1994,7 @@ public:
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -2077,8 +2060,7 @@ public:
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -2148,8 +2130,7 @@ public:
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -2448,15 +2429,13 @@ public:
     std::map<unsigned int, Tensor<1, dim>> constituent_shapes_gradients) const;
 
   /**
-   * @brief
-   * Clear the cache of the shape.
+   * @brief Clear the cache of the shape.
    */
   virtual void
   clear_cache() override;
 
   /**
-   * @brief
-   * See base.
+   * @brief See base.
    */
   void
   set_layer_thickening(const double layer_thickening) override;
@@ -2641,15 +2620,13 @@ public:
     const unsigned int component = 0) override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
 
   /**
-   * @brief
-   * Sets a new position for the shape.
+   * @brief Sets a new position for the shape.
    *
    * @param position The new position the shape will be placed at
    */
@@ -2818,8 +2795,7 @@ public:
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -3310,8 +3286,7 @@ public:
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -3373,8 +3348,7 @@ public:
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;
@@ -3441,8 +3415,7 @@ public:
   static_copy() const override;
 
   /**
-   * @brief
-   * Return the volume displaced by the solid.
+   * @brief Return the volume displaced by the solid.
    */
   double
   displaced_volume() override;

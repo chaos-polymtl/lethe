@@ -18,8 +18,7 @@ using namespace dealii;
 namespace LetheGridTools
 {
   /**
-   * @brief
-   * Map the vertex index to the cells that includes that vertex.
+   * @brief Map the vertex index to the cells that includes that vertex.
    *
    * @param dof_handler DofHandler of the triangulation on which to create the map
    *
@@ -35,8 +34,7 @@ namespace LetheGridTools
       &vertices_cell_map);
 
   /**
-   * @brief
-   * Map the vertex index to the cells on periodic boundaries that includes the
+   * @brief Map the vertex index to the cells on periodic boundaries that includes the
    * periodic coinciding vertex.
    *
    * @param dof_handler DofHandler of the triangulation on which to create the map
@@ -54,8 +52,7 @@ namespace LetheGridTools
       &vertices_cell_map);
 
   /**
-   * @brief
-   * Return the cell around a point by starting from the least refined level and
+   * @brief Return the cell around a point by starting from the least refined level and
    * iterating over children.
    *
    * @param point The point around which we want to find the cell.
@@ -67,8 +64,7 @@ namespace LetheGridTools
                                    const Point<dim>      &point);
 
   /**
-   * @brief
-   * Return the cell around a point based on an initial guess of a nearby cell.
+   * @brief Return the cell around a point based on an initial guess of a nearby cell.
    *
    * @param cell The initial cell. We suspect that the point is in one of the neighbours of this cell.
    *
@@ -165,8 +161,7 @@ namespace LetheGridTools
                                const Triangulation<dim> &box_triangulation);
 
   /**
-   * @brief
-   * Return a vector of cells from the dof_handler that are inside a cell from
+   * @brief Return a vector of cells from the dof_handler that are inside a cell from
    * another mesh.
    *
    * @param cell Describes the volume for which we want to obtain the enclosed cells.
@@ -178,8 +173,7 @@ namespace LetheGridTools
     const typename DoFHandler<dim>::active_cell_iterator &cell);
 
   /**
-   * @brief
-   * Return a bool that indicates if a cell is cut by a flat cell.
+   * @brief Return a bool that indicates if a cell is cut by a flat cell.
    *
    * @param cell The cell that we want to check.
    *
@@ -192,8 +186,7 @@ namespace LetheGridTools
     const typename DoFHandler<dim - 1, dim>::active_cell_iterator &cell_flat);
 
   /**
-   * @brief
-   * Return a bool that say if a cell is cut by a edge cell.
+   * @brief Return a bool that say if a cell is cut by a edge cell.
    *
    * @param cell The cell that we want to check.
    *
@@ -206,8 +199,7 @@ namespace LetheGridTools
     const TriaIterator<CellAccessor<1, dim>>             &cell_edge);
 
   /**
-   * @brief
-   * Return a bool that say if a cell is cut by a edge cell.
+   * @brief Return a bool that say if a cell is cut by a edge cell.
    *
    * @param cell The cell that we want to check.
    *
@@ -224,8 +216,7 @@ namespace LetheGridTools
 
 
   /**
-   * @brief
-   * A copy of the project_to_d_linear from dealii that also outputs the normal
+   * @brief A copy of the project_to_d_linear from dealii that also outputs the normal
    * of the flat.
    *
    * @param object The flat or the edge.
@@ -241,8 +232,7 @@ namespace LetheGridTools
     const Point<spacedim> &trial_point);
 
   /**
-   * @brief
-   * Function returns all the boundary cells with at least one vertex in a
+   * @brief Function returns all the boundary cells with at least one vertex in a
    * sphere.
    *
    * @param dof_handler the dof handler containing all the elements.
@@ -260,8 +250,7 @@ namespace LetheGridTools
 
 
   /**
-   * @brief
-   * Function returns all the cells cut by a list of object defined by a mesh.
+   * @brief Function returns all the cells cut by a list of object defined by a mesh.
    *
    * @param dof_handler the dof handler containing all the elements.
    * @param vertices_cell_map An objects that maps the vertices to cells.

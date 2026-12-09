@@ -71,8 +71,7 @@ public:
   };
 
   /**
-   * @brief
-   * Initialize the IBParticlesDEM object with the parameters, the mpi
+   * @brief Initialize the IBParticlesDEM object with the parameters, the mpi
    * communicator and the particles.
    *
    * @param p_nsparam The parameters for the immersed boundary particles
@@ -92,8 +91,7 @@ public:
 
 
   /**
-   * @brief
-   * Updates the boundary cells that are contact candidates for each of the
+   * @brief Updates the boundary cells that are contact candidates for each of the
    * particles.
    *
    * @param particles The particles vector containing all the IB particles.
@@ -104,8 +102,7 @@ public:
 
 
   /**
-   * @brief
-   * Integrates the dynamics of the IB_particle taking into account the contact
+   * @brief Integrates the dynamics of the IB_particle taking into account the contact
    * between particles and between particles and walls.
    *
    * @param dt The CFD time step.

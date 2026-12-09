@@ -336,8 +336,7 @@ namespace InterfaceTools
                        const double              iso_level);
 
   /**
-   * @brief
-   * Reconstruct the interface defined by a given level of a level set field
+   * @brief Reconstruct the interface defined by a given level of a level set field
    * in the domain.
    *
    * @tparam dim An integer that denotes the dimension of the space in which
@@ -976,8 +975,7 @@ namespace InterfaceTools
     };
 
     /**
-     * @brief
-     * Compute the analytical jacobian at the point x_n of the distance
+     * @brief Compute the analytical jacobian at the point x_n of the distance
      * minimization problem for the DoF x_I in the reference face space (dim -
      * 1): J_R = J^T*H*J, where J is the face transformation jacobian, and
      * H is the Hessian matrix in the real space (H = H(d) + H(||x_I - x_n||)).
@@ -1064,8 +1062,7 @@ namespace InterfaceTools
     };
 
     /**
-     * @brief
-     * Compute the distance according to: d(x_I) = d(x_n) + ||x_I - x_n||.
+     * @brief Compute the distance according to: d(x_I) = d(x_n) + ||x_I - x_n||.
      *
      * @param[in] x_n_to_x_I_real vector from x_n to x_I in the real space
      *

@@ -25,8 +25,7 @@ namespace Parameters
   {
   public:
     /**
-     * @brief
-     * Default constructor that assumes that the units used in the simulation
+     * @brief Default constructor that assumes that the units used in the simulation
      * are consistent.
      */
     Dimensionality()
@@ -50,8 +49,7 @@ namespace Parameters
     define_all_scales();
 
     /**
-     * @brief
-     * Declare the fundamental dimensions of the parameter file.
+     * @brief Declare the fundamental dimensions of the parameter file.
      *
      * @param[in,out] prm The parameter handler object
      */
@@ -59,8 +57,7 @@ namespace Parameters
     declare_parameters(ParameterHandler &prm);
 
     /**
-     * @brief
-     * Parses the fundamental dimensions from the parameter file.
+     * @brief Parses the fundamental dimensions from the parameter file.
      *
      * @param[in] prm The parameter handler object
      */

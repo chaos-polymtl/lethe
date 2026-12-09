@@ -217,8 +217,7 @@ private:
   define_particles();
 
   /**
-   * @brief
-   * Evaluate the forces applied on each of the IB particle.
+   * @brief Evaluate the forces applied on each of the IB particle.
    */
   void
   force_on_ib();
@@ -238,16 +237,14 @@ private:
   sharp_edge();
 
   /**
-   * @brief
-   * Write in a specifique file for each of the paticles its forces, velocity,
+   * @brief Write in a specifique file for each of the paticles its forces, velocity,
    * position at each time step.
    */
   void
   write_force_ib();
 
   /**
-   * @brief
-   * Integrate the particle velocity and position based on the forces and
+   * @brief Integrate the particle velocity and position based on the forces and
    * torques and applies the next value to the particle.
    */
   void
@@ -356,8 +353,7 @@ private:
 
 
   /**
-   * @brief
-   * Same function as its standard GLS counterpart but it used the error
+   * @brief Same function as its standard GLS counterpart but it used the error
    * evaluation that takes into account the particle’s position.
    */
   virtual void
@@ -398,8 +394,7 @@ private:
   void
   check_whether_all_particles_are_sphere();
   /**
-   * @brief
-   *This function creates a map (cut_cells_map) that indicates if a cell is
+   * @brief This function creates a map (cut_cells_map) that indicates if a cell is
    *cut, and the particle id of the particle that cut it.
    */
   void
@@ -540,13 +535,12 @@ private:
 
 
   /**
-* @brief
-Return a bool that describes  if a cell contains a specific point.
-*
-* @param cell , The initial cell for which we want to check if the point is inside.
-*
-* @param point, The point that we wish to check
-*/
+   * @brief Return a bool that describes  if a cell contains a specific point.
+   *
+   * @param cell , The initial cell for which we want to check if the point is inside.
+   *
+   * @param point, The point that we wish to check
+   */
   bool
   point_inside_cell(const typename DoFHandler<dim>::active_cell_iterator &cell,
                     Point<dim> point);
@@ -587,8 +581,7 @@ Return a bool that describes  if a cell contains a specific point.
   }
 
   /**
-   * @brief
-   *This function updates the precalculations for every immersed particle.
+   * @brief This function updates the precalculations for every immersed particle.
    */
   void
   update_precalculations_for_ib();
