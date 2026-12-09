@@ -1839,17 +1839,6 @@ CFDDEMSolver<dim, PropertiesIndex>::solve()
 
               const Parameters::Dimensionality &dimensionality =
                 this->simulation_parameters.dimensionality;
-              const double angular_frequency =
-                2. * numbers::PI *
-                (this->simulation_parameters.multiphysics
-                   .time_harmonic_maxwell_parameters.electromagnetic_frequency /
-                 dimensionality.electromagnetic_frequency_scaling *
-                 dimensionality.time);
-              const double vacuum_permittivity =
-                8.854187817e-12 * dimensionality.vacuum_permittivity_scaling;
-              const double vacuum_permeability =
-                4. * numbers::PI * 1e-7 *
-                dimensionality.vacuum_permeability_scaling;
 
               this->particle_projector
                 .calculate_particle_electromagnetic_heat_source(
@@ -1857,9 +1846,12 @@ CFDDEMSolver<dim, PropertiesIndex>::solve()
                     PhysicsID::electromagnetics),
                   this->multiphysics->get_solution(PhysicsID::electromagnetics),
                   this->simulation_parameters.physical_properties_manager,
-                  angular_frequency,
-                  vacuum_permittivity,
-                  vacuum_permeability);
+                  dimensionality.electromagnetic_angular_frequency(
+                    this->simulation_parameters.multiphysics
+                      .time_harmonic_maxwell_parameters
+                      .electromagnetic_frequency),
+                  dimensionality.vacuum_permittivity(),
+                  dimensionality.vacuum_permeability());
             }
         }
 
