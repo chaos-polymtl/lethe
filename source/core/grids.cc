@@ -11,6 +11,7 @@
 #include <core/grid_t_junction.h>
 #include <core/grid_uniform_channel_with_meshed_cylinder.h>
 #include <core/grid_uniform_channel_with_meshed_square_prism.h>
+#include <core/grid_y_junction.h>
 #include <core/grids.h>
 #include <core/utilities.h>
 
@@ -357,6 +358,18 @@ attach_grid_to_triangulation(
               "Unsupported mesh type - t_junction mesh with simplex is not supported"));
 
           GridTJunction<dim, spacedim> grid(mesh_parameters.grid_arguments);
+          grid.make_grid(triangulation);
+
+          GridTools::scale(mesh_parameters.scale, triangulation);
+        }
+      else if (grid_type == "y_junction")
+        {
+          AssertThrow(
+            !mesh_parameters.simplex,
+            ExcMessage(
+              "Unsupported mesh type - y_junction mesh with simplex is not supported"));
+
+          GridYJunction<dim, spacedim> grid(mesh_parameters.grid_arguments);
           grid.make_grid(triangulation);
 
           GridTools::scale(mesh_parameters.scale, triangulation);

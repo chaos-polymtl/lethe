@@ -100,6 +100,9 @@ This subsection provides information of the simulation geometry and its mesh. Th
    * - :ref:`T-Junction <t-junction>`
      - .. image:: images/mesh_t_junction.png
           :align: center
+   * - :ref:`Y-Junction <y-junction>`
+     - .. image:: images/mesh_y_junction.png
+          :align: center
 
 * The ``initial refinement`` number determines the number of refinements the grid will undergo in the simulation before the simulation is run. This allows one to refine a coarse grid automatically. By default, most deal.II grids will be as coarse as possible and need to be refined. This is a desirable behavior for parallel simulations, since for quad/hex meshes, the coarsest level of the grid is shared amongst all cores. Consequently, using a coarse grid with too many cells will lead to a prohibitive memory consumption.
 
@@ -405,4 +408,34 @@ Boundary IDs are assigned as follows:
 * ``0``: opening of the left branch
 * ``1``: opening of the right branch
 * ``2``: opening of the side branch
+* ``3``: walls
+
+.. _y-junction:
+
+Y-Junction
+^^^^^^^^^^
+
+.. code-block:: text
+
+  subsection mesh
+    set type            = lethe
+    set grid type       = y_junction
+    set grid arguments  = d_left : d_right : d_stem : L_left : L_right : L_stem : angle
+  end
+
+This two-dimensional mesh is a Y-junction: a stem along :math:`+y`, and a left and a right branch below it, symmetric about the axis :math:`-y`. The axes of the three branches meet at the origin. The following ``grid arguments`` must be prescribed, all positive:
+
+* ``d_left``, ``d_right`` and ``d_stem`` are the widths of the left and right branches and of the stem;
+* ``L_left``, ``L_right`` and ``L_stem`` are the lengths of the left and right branches and of the stem, measured along their axes from the corner of the junction farthest along these axes;
+* ``angle`` is the angle between the axes of the left and right branches, in degrees, strictly between 0 and 180. Each of these axes is at half this angle from the axis :math:`-y`. For an angle of 180 degrees, use the :ref:`T-junction <t-junction>`.
+
+The walls of two neighboring branches meet at a corner, and the three corners delimit a triangular junction. The branches must not overlap: the walls of the left and right branches facing each other must meet below the line through the two other corners, which excludes, for example, a stem wider than :math:`2d / \cos(\theta / 2)` when the left and right branches have the same width :math:`d` and the angle between them is :math:`\theta`.
+
+The cells are quadrilaterals. The junction is divided into three quadrilaterals, which meet at its centroid. Each branch has two cells across its width, so the cells are larger in the wider branches, and cells about half as long as its width along its axis.
+
+Boundary IDs are assigned as follows:
+
+* ``0``: opening of the left branch
+* ``1``: opening of the right branch
+* ``2``: opening of the stem
 * ``3``: walls
