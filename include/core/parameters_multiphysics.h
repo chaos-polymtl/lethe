@@ -538,12 +538,6 @@ namespace Parameters
     /// Enable the adaptive number of nodes of the phase-space quadrature
     bool enable_adaptive_node_count = false;
 
-    /// Minimum ratio of the smallest to the largest weight of the phase-space
-    /// quadrature [-], used with the adaptive number of nodes: a quadrature
-    /// whose ratio is smaller or equal is rejected, and the number of nodes is
-    /// reduced. The default is that of QMOMKit.
-    double minimum_weight_ratio = 1e-10;
-
     /// Relative tolerance of the adaptive Runge-Kutta integration of the
     /// trajectories of the quadrature nodes in phase space [-], which QMOMKit
     /// uses for the growth. It is tighter than the QMOMKit default (1e-6) to

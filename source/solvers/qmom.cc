@@ -1539,8 +1539,6 @@ QMOM<dim>::advance_phase_space([[maybe_unused]] const double time_step)
   qmom_case.node_count = qmom_parameters.number_of_nodes;
   qmom_case.qmom_options.adaptive =
     qmom_parameters.phase_evolution.enable_adaptive_node_count;
-  qmom_case.qmom_options.rmin =
-    qmom_parameters.phase_evolution.minimum_weight_ratio;
 
   // Tolerances of the adaptive Runge-Kutta integration of the trajectories
   // of the nodes
