@@ -1654,6 +1654,47 @@ CFDDEMSolver<dim, PropertiesIndex>::solve()
     ExcMessage(
       "To run a steady simulation of a fluid-particle mixture, the lethe-fluid-vans application should be used."));
 
+  // With thermal particles (solver type = dem_mp), the power dissipated by the
+  // electromagnetic fields is given to the particles as a heat source, since
+  // the energy equation of the fluid is not solved. The fluid must therefore
+  // be lossless, and the electromagnetic fields must not be dimensionless for
+  // the heat source to be a power. These conditions do not change during the
+  // simulation, so they are checked once here.
+  if constexpr (DEM::has_thermal_properties<PropertiesIndex>)
+    {
+      if (this->simulation_parameters.multiphysics.electromagnetics)
+        {
+          AssertThrow(
+            this->simulation_parameters.multiphysics
+                .time_harmonic_maxwell_parameters
+                .electromagnetic_scaling_type !=
+              Parameters::ElectromagneticScalingType::none,
+            ExcMessage(
+              "Time-harmonic Maxwell solution scaling is none, but the electromagnetic heat source of the particles requires a non-dimensionless solution."));
+
+          // Loss models of the fluid (fluid 0, material 0): the imaginary part
+          // of the electric permittivity, the electric conductivity and the
+          // imaginary part of the magnetic permeability. A model that depends
+          // on the temperature cannot be checked once for all temperatures, so
+          // only constant models equal to zero are accepted. The field values
+          // are not used by a constant model.
+          const PhysicalPropertiesManager &physical_properties_manager =
+            this->simulation_parameters.physical_properties_manager;
+          const std::vector<std::shared_ptr<PhysicalPropertyModel>>
+            fluid_loss_models = {
+              physical_properties_manager.get_electric_permittivity_imag(0, 0),
+              physical_properties_manager.get_electric_conductivity(0, 0),
+              physical_properties_manager.get_magnetic_permeability_imag(0, 0)};
+          const std::map<field, double> no_field_values;
+          for (const auto &fluid_loss_model : fluid_loss_models)
+            AssertThrow(
+              !fluid_loss_model->depends_on(field::temperature) &&
+                fluid_loss_model->value(no_field_values) == 0.,
+              ExcMessage(
+                "The electromagnetic heat source of the particles requires a lossless fluid, since the energy equation of the fluid is not solved. Use constant models equal to zero for the imaginary part of the electric permittivity, the electric conductivity and the imaginary part of the magnetic permeability of the fluid."));
+        }
+    }
+
   this->computing_timer.enter_subsection("Read mesh, manifolds and particles");
 
   read_mesh_and_manifolds(
@@ -1783,6 +1824,44 @@ CFDDEMSolver<dim, PropertiesIndex>::solve()
           }
       }
       this->iterate();
+
+      // Give the power dissipated by the electromagnetic fields to the
+      // particles as a heat source (thermal CFD-DEM simulations only). It is
+      // calculated at every time step, even when the electromagnetic fields
+      // were not solved again, since the particles have moved and heated.
+      if constexpr (DEM::has_thermal_properties<PropertiesIndex>)
+        {
+          if (this->simulation_parameters.multiphysics.electromagnetics)
+            {
+              TimerOutput::Scope t(
+                this->computing_timer,
+                "Calculate particle electromagnetic heat source");
+
+              const Parameters::Dimensionality &dimensionality =
+                this->simulation_parameters.dimensionality;
+              const double angular_frequency =
+                2. * numbers::PI *
+                (this->simulation_parameters.multiphysics
+                   .time_harmonic_maxwell_parameters.electromagnetic_frequency /
+                 dimensionality.electromagnetic_frequency_scaling *
+                 dimensionality.time);
+              const double vacuum_permittivity =
+                8.854187817e-12 * dimensionality.vacuum_permittivity_scaling;
+              const double vacuum_permeability =
+                4. * numbers::PI * 1e-7 *
+                dimensionality.vacuum_permeability_scaling;
+
+              this->particle_projector
+                .calculate_particle_electromagnetic_heat_source(
+                  this->multiphysics->get_dof_handler(
+                    PhysicsID::electromagnetics),
+                  this->multiphysics->get_solution(PhysicsID::electromagnetics),
+                  this->simulation_parameters.physical_properties_manager,
+                  angular_frequency,
+                  vacuum_permittivity,
+                  vacuum_permeability);
+            }
+        }
 
       if (this->cfd_dem_simulation_parameters.cfd_parameters.test.enabled)
         {

@@ -1644,6 +1644,90 @@ ParticleProjector<dim, PropertiesIndex>::calculate_field_projection_impl(
 
 
 template <int dim, typename PropertiesIndex>
+void
+ParticleProjector<dim, PropertiesIndex>::
+  calculate_particle_electromagnetic_heat_source(
+    const DoFHandler<dim>           &electromagnetics_dof_handler,
+    const GlobalVectorType          &electromagnetics_solution,
+    const PhysicalPropertiesManager &physical_properties_manager,
+    const double                     angular_frequency,
+    const double                     vacuum_permittivity,
+    const double                     vacuum_permeability)
+{
+  // The filter type is only known at run time, but the filter is evaluated in
+  // the innermost loop. The implementation is therefore templated on the filter
+  // type, so that the filter is selected once here and not at each evaluation.
+  switch (void_fraction_parameters->qcm_filter_type)
+    {
+      case Parameters::QCMFilterType::spherical:
+        calculate_particle_electromagnetic_heat_source_impl<
+          Parameters::QCMFilterType::spherical>(electromagnetics_dof_handler,
+                                                electromagnetics_solution,
+                                                physical_properties_manager,
+                                                angular_frequency,
+                                                vacuum_permittivity,
+                                                vacuum_permeability);
+        break;
+      case Parameters::QCMFilterType::gaussian:
+        calculate_particle_electromagnetic_heat_source_impl<
+          Parameters::QCMFilterType::gaussian>(electromagnetics_dof_handler,
+                                               electromagnetics_solution,
+                                               physical_properties_manager,
+                                               angular_frequency,
+                                               vacuum_permittivity,
+                                               vacuum_permeability);
+        break;
+      default:
+        AssertThrow(
+          false,
+          ExcMessage(
+            "Unhandled QCMFilterType in calculate_particle_electromagnetic_heat_source dispatcher."));
+    }
+}
+
+
+
+template <int dim, typename PropertiesIndex>
+template <Parameters::QCMFilterType filter_type>
+void
+ParticleProjector<dim, PropertiesIndex>::
+  calculate_particle_electromagnetic_heat_source_impl(
+    const DoFHandler<dim>           &electromagnetics_dof_handler,
+    const GlobalVectorType          &electromagnetics_solution,
+    const PhysicalPropertiesManager &physical_properties_manager,
+    const double                     angular_frequency,
+    const double                     vacuum_permittivity,
+    const double                     vacuum_permeability)
+{
+  // Only the particles of thermal CFD-DEM simulations (solver type = dem_mp)
+  // carry a temperature and a heat source term.
+  if constexpr (DEM::has_thermal_properties<PropertiesIndex>)
+    {
+      // As for the QCM projection of the particle fields, the neighboring
+      // cells across periodic boundaries are not handled.
+      AssertThrow(
+        has_periodic_boundaries == false,
+        ExcMessage(
+          "The electromagnetic heat source of the particles is not currently "
+          "supported with periodic boundary conditions."));
+
+      // TEMPORARY (step 3a): pass 1 (power dissipated at the quadrature points
+      // and its share per unit weight, step 3b) and pass 2 (heat source of the
+      // particles, step 4) are added here.
+    }
+  else
+    {
+      AssertThrow(
+        false,
+        ExcMessage(
+          "The electromagnetic heat source of the particles requires thermal "
+          "particles (solver type = dem_mp)."));
+    }
+}
+
+
+
+template <int dim, typename PropertiesIndex>
 template <typename VectorType>
 void
 ParticleProjector<dim, PropertiesIndex>::

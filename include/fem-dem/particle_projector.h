@@ -453,6 +453,38 @@ public:
   calculate_particle_temperature_projection();
 
   /**
+   * @brief Calculate the electromagnetic heat source of each particle and store
+   * it in its heat source term property. It is the reverse operation of the QCM
+   * projection: the power dissipated by the electromagnetic fields at each QCM
+   * quadrature point is shared between the particles whose filter covers that
+   * point, in proportion to the power their material would dissipate in the
+   * fields at that point. The sum of the heat
+   * sources of the particles is therefore the power dissipated in the mixture.
+   * Only thermal particles (solver type = dem_mp) have a heat source term.
+   *
+   * @param[in] electromagnetics_dof_handler DoFHandler of the interior
+   * electromagnetic fields of the time-harmonic Maxwell solver.
+   * @param[in] electromagnetics_solution Interior electromagnetic fields (real
+   * and imaginary parts of E and H), in the units of the simulation (not
+   * dimensionless).
+   * @param[in] physical_properties_manager Physical properties manager. It
+   * provides the effective electromagnetic properties of the mixture and those
+   * of the dispersed phase (the material of the particles).
+   * @param[in] angular_frequency Angular frequency of the electromagnetic
+   * fields.
+   * @param[in] vacuum_permittivity Vacuum permittivity.
+   * @param[in] vacuum_permeability Vacuum permeability.
+   */
+  void
+  calculate_particle_electromagnetic_heat_source(
+    const DoFHandler<dim>           &electromagnetics_dof_handler,
+    const GlobalVectorType          &electromagnetics_solution,
+    const PhysicalPropertiesManager &physical_properties_manager,
+    const double                     angular_frequency,
+    const double                     vacuum_permittivity,
+    const double                     vacuum_permeability);
+
+  /**
    * @brief Calculate all the necessary information for the particle-fluid coupling.
    *
    * This means calculating the projection of the particle-fluid interaction
@@ -797,6 +829,36 @@ private:
   void
   calculate_field_projection_impl(
     ParticleFieldQCM<dim, n_components, property_start_index> &field_qcm);
+
+  /**
+   * @brief Templated implementation of
+   * calculate_particle_electromagnetic_heat_source.
+   *
+   * @tparam filter_type The QCM filter type used to weigh particle
+   * contributions. Selected at runtime by the public dispatcher.
+   *
+   * @param[in] electromagnetics_dof_handler See
+   * calculate_particle_electromagnetic_heat_source().
+   * @param[in] electromagnetics_solution See
+   * calculate_particle_electromagnetic_heat_source().
+   * @param[in] physical_properties_manager See
+   * calculate_particle_electromagnetic_heat_source().
+   * @param[in] angular_frequency See
+   * calculate_particle_electromagnetic_heat_source().
+   * @param[in] vacuum_permittivity See
+   * calculate_particle_electromagnetic_heat_source().
+   * @param[in] vacuum_permeability See
+   * calculate_particle_electromagnetic_heat_source().
+   */
+  template <Parameters::QCMFilterType filter_type>
+  void
+  calculate_particle_electromagnetic_heat_source_impl(
+    const DoFHandler<dim>           &electromagnetics_dof_handler,
+    const GlobalVectorType          &electromagnetics_solution,
+    const PhysicalPropertiesManager &physical_properties_manager,
+    const double                     angular_frequency,
+    const double                     vacuum_permittivity,
+    const double                     vacuum_permeability);
 
   /**
    * @brief Solve the linear system resulting from the assemblies.
