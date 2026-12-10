@@ -2,9 +2,9 @@
 Boundary Conditions
 ===================
 
-In this subsection, the boundary conditions of the DEM simulation are defined. First of all, the ``number of boundary conditions`` is specified. Then for each boundary condition, its information is defined. There are five boundary types: ``fixed_wall``, ``outlet``, ``rotational`` (around the center), ``translational``, and ``periodic``. For ``rotational`` motion, ``rotational speed`` and ``rotational vector`` are required, while for ``translational`` motion, the ``speed`` should be defined in each direction. For ``periodic`` boundaries, ``periodic id 0``, ``periodic id 1`` and ``periodic direction`` are required.
+In this subsection, the boundary conditions of the DEM simulation are defined. First of all, the ``number of boundary conditions`` is specified. Then for each boundary condition, its information is defined. There are five boundary types: ``fixed_wall``, ``outlet``, ``rotational`` (around the center), ``translational``, ``periodic`` and ``periodic``. For ``rotational`` motion, ``rotational speed`` and ``rotational vector`` are required, while for ``translational`` motion, the ``speed`` should be defined in each direction. For ``periodic`` boundaries, ``periodic id 0``, ``periodic id 1`` and ``periodic direction`` are required.
 
-``fixed_wall`` is a static wall, and particles collide with these static walls upon reaching the wall. The only way to move these walls is to move the entire triangulation. If the ``outlet`` condition is chosen for a boundary, particles can leave the simulation domain via this outlet. Using ``rotational`` and ``translational`` boundary conditions, exerts imaginary rotational and translational velocities to that boundary. In other words, the boundary does not move, but the particles that have collisions with these walls receive a rotational or translational velocity from the wall. This feature is used in the rotating drum example.
+``fixed_wall`` is a static wall, and particles collide with these static walls upon reaching the wall. The only way to move these walls is to move the entire triangulation. If the ``outlet`` condition is chosen for a boundary, particles can leave the simulation domain via this outlet. The ``none`` boundary type can be used when the mesh contains boundaries that should not be considered as walls in the DEM simulation, for example when using the mortar method in CFD-DEM simulations. Currently, the ``outlet`` and ``none`` boundary types are treated the same way in the code. Using ``rotational`` and ``translational`` boundary conditions exerts imaginary rotational and translational velocities to that boundary. In other words, the boundary does not move, but the particles that have collisions with these walls receive a rotational or translational velocity from the wall. This feature is used in the rotating drum example.
 
 In multiphysic DEM (``solver type = dem_mp`` in the :doc:`model_parameters` subsection), each wall can also be given a ``thermal boundary type``, independently of its motion. A wall is ``adiabatic`` by default: it does not exchange heat with the particles. A wall with the ``temperature`` thermal boundary type has a temperature imposed by the user, which can vary in space and time, and it exchanges heat with the particles in contact with it via the particle-wall heat transfer model described in the :ref:`theory guide <particle-wall-resistances>`.
 
@@ -20,7 +20,7 @@ In multiphysic DEM (``solver type = dem_mp`` in the :doc:`model_parameters` subs
       set boundary id         = 0
 
       # Boundary type
-      # Choices are fixed_wall|outlet|rotational|translational
+      # Choices are fixed_wall|outlet|rotational|translational|periodic|none
       set type                = rotational
 
       # Rotational speed magnitude
@@ -77,7 +77,7 @@ In multiphysic DEM (``solver type = dem_mp`` in the :doc:`model_parameters` subs
 
 * The ``boundary id`` parameter specifies the boundary ID for which the boundary condition should be applied. Periodic boundaries are an exception. By default, Lethe assumes that the id is equivalent to the number ``#`` of the bc. The parameter also accepts a list of boundary ids, to which the same boundary condition will be applied. In this case, id numbers should be separated by commas, for example: ``set id = 0,1,2``.
 
-* The ``type`` parameter specifies the type of the boundary condition. Acceptable types are: ``fixed_wall``, ``outlet``, ``rotational``, ``translational`` and ``periodic``. The default boundary condition type is ``fixed_wall``.
+* The ``type`` parameter specifies the type of the boundary condition. Acceptable types are: ``fixed_wall``, ``outlet``, ``rotational``, ``translational``, ``periodic`` and ``none``. The default boundary condition type is ``fixed_wall``.
 
 * The ``periodic id 0`` and ``periodic id 1`` parameters specify the periodic boundaries ID for which the periodic boundary condition should be applied. By convention, ``periodic id 0`` should correspond to the boundary ID for which the boundary is further along the coordinate axis (this is the principal boundary).
 
