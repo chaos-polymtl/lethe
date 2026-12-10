@@ -511,8 +511,9 @@ private:
   read_checkpoint() override;
 
   /**
-   * @brief Gather the TableHandler objects to serialize in the checkpoint: those
-   * of NavierStokesBase and the force table of each particle.
+   * @brief Gather the tables to serialize in the checkpoint.
+   *
+   * Adds the force table of each particle to the tables of NavierStokesBase.
    *
    * @return Vector of OutputStructTableHandler containing references to the
    * TableHandler objects and their corresponding file names.
