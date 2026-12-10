@@ -464,6 +464,22 @@ public:
 
 private:
   /**
+   * @brief Calculate the maximum relative change of the effective
+   * electromagnetic properties since the last time the time-harmonic Maxwell
+   * equations were solved. The effective electric permittivity and magnetic
+   * permeability are evaluated at the quadrature points of the locally owned
+   * cells, once with the temperature and void fraction fields of the last solve
+   * and once with the current ones. The relative change of a property is the
+   * magnitude of the difference of the two values divided by the magnitude of
+   * the value of the last solve. Used by the threshold time coupling strategy.
+   *
+   * @return Square of the maximum relative change, over all the quadrature
+   * points, both properties and all the processes.
+   */
+  double
+  calculate_maximum_squared_relative_property_change();
+
+  /**
    * @brief Verify consistency of the input parameters for boundary
    * conditions to ensure that for every boundary id within the
    * triangulation, a boundary condition has been specified in the input file.
@@ -1028,6 +1044,23 @@ private:
    */
   std::shared_ptr<SolutionTransfer<dim, GlobalVectorType>>
     temperature_last_solved_solution_transfer;
+
+  /**
+   * A vector containing all the values of the void fraction when the last
+   * solve of the time-harmonic Maxwell system was performed. This is used to
+   * determine the effective electromagnetic properties of the last solve when
+   * they depend on the void fraction.
+   */
+  GlobalVectorType void_fraction_last_solved_solution;
+
+  /**
+   * Solution transfer of the void fraction of the last solve, used for
+   * simulation restarts. The void fraction needs its own solution transfer
+   * since it does not have the same dof handler as the time-harmonic Maxwell
+   * physics.
+   */
+  std::shared_ptr<SolutionTransfer<dim, GlobalVectorType>>
+    void_fraction_last_solved_solution_transfer;
 
 
   /**

@@ -197,38 +197,40 @@ public:
     // sequentially.
     for (auto &iphys : physics)
       {
-        // Skip physics if not required from the coupling strategy
+        // Skip the physics that are not solved in this pass. The physics set
+        // to true in solve_pre_fluid are solved BEFORE the fluid dynamics, the
+        // others (including those absent from the map) AFTER it.
+        const bool solved_before_fluid = solve_pre_fluid[iphys.first];
+        if (solved_before_fluid && fluid_dynamics_has_been_solved)
+          continue;
+        if (!solved_before_fluid && !fluid_dynamics_has_been_solved)
+          continue;
+
+        // Skip physics if not required from the coupling strategy. This is
+        // only checked in the pass in which the physics is solved because of
+        // the previous two conditions.
         if (!iphys.second->should_solve_auxiliary_physics())
           continue;
 
-        // If iphys.first should be solved BEFORE fluid dynamics
-        if (!fluid_dynamics_has_been_solved && solve_pre_fluid[iphys.first])
-          solve_physics(iphys.first, time_stepping_method);
-
-        // If iphys.first should be solved AFTER fluid dynamics OR if is not
-        // present in solve_pre_fluid map
-        else if (fluid_dynamics_has_been_solved &&
-                 (!solve_pre_fluid[iphys.first] ||
-                  solve_pre_fluid.count(iphys.first) == 0))
-          solve_physics(iphys.first, time_stepping_method);
+        solve_physics(iphys.first, time_stepping_method);
       }
 
     for (auto &iphys : block_physics)
       {
-        // Skip physics if not required from the coupling strategy
+        // Skip the physics that are not solved in this pass, as above
+        const bool solved_before_fluid = solve_pre_fluid[iphys.first];
+        if (solved_before_fluid && fluid_dynamics_has_been_solved)
+          continue;
+        if (!solved_before_fluid && !fluid_dynamics_has_been_solved)
+          continue;
+
+        // Skip physics if not required from the coupling strategy. This is
+        // only checked in the pass in which the physics is solved because of
+        // the previous two conditions.
         if (!iphys.second->should_solve_auxiliary_physics())
           continue;
 
-        // If iphys.first should be solved BEFORE fluid dynamics
-        if (!fluid_dynamics_has_been_solved && solve_pre_fluid[iphys.first])
-          solve_block_physics(iphys.first, time_stepping_method);
-
-        // If iphys.first should be solved AFTER fluid dynamics OR if is not
-        // present in solve_pre_fluid map
-        else if (fluid_dynamics_has_been_solved &&
-                 (!solve_pre_fluid[iphys.first] ||
-                  solve_pre_fluid.count(iphys.first) == 0))
-          solve_block_physics(iphys.first, time_stepping_method);
+        solve_block_physics(iphys.first, time_stepping_method);
       }
   }
 
