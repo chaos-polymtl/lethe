@@ -731,8 +731,8 @@ public:
   data_size() const = 0;
 
   /**
-   * @brief Number of coefficient entries stored at the end of the data of each
-   * quadrature point. A coefficient (e.g. the void fraction) is a known field
+   * @brief Number of field variables entries stored at the end of the data of each
+   * quadrature point. This is a known field (e.g. the void fraction)
    * that multiplies the unknowns: it is not linear in the unknowns and must
    * not be zeroed when the matrix is assembled one side at a time (see
    * CouplingOperator::add_system_matrix_entries).
