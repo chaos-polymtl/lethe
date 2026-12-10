@@ -545,11 +545,13 @@ FluidDynamicsSharp<dim>::optimized_generate_cut_cells_map()
       bool         empty    = true;
       unsigned int lvl_iter = 0;
 
-      // Fix max level search
-      unsigned int max_lvl_search =
-        this->dof_handler->get_triangulation().n_levels() - 2;
+      // Fix max level search. n_levels - 2 would underflow with a single
+      // level.
+      const unsigned int n_levels =
+        this->dof_handler->get_triangulation().n_levels();
+      unsigned int max_lvl_search = (n_levels > 2) ? n_levels - 2 : 0;
       if (max_lvl_search < 4)
-        max_lvl_search = this->dof_handler->get_triangulation().n_levels();
+        max_lvl_search = n_levels;
 
       // Search for candidates until at least one is found or until the
       // max_lvl_search is reached
