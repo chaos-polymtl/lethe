@@ -276,7 +276,7 @@ Multiphysics Post-processing
 
         Do not forget to ``set qmom = true`` in the :doc:`multiphysics` subsection of the ``.prm``.
 
-    * ``QMOM flow rate name``: output filename for the QMOM flow rates.
+    * ``QMOM flow rate name``: prefix of the output files of the QMOM flow rates. The flow rates through every boundary are written in their own file, ``<QMOM flow rate name>.<boundary id>.dat``, with the boundary id on two digits (e.g. ``qmom_flow_rate.01.dat``).
 
 * ``postprocessed fluid``: fluid domain used for thermal postprocesses. Choices are : ``fluid_0``, ``fluid_1``, or ``both`` (default).
     * For monophasic simulations (``set cls = false`` in :doc:`multiphysics`), ``both`` and ``fluid_0`` are equivalent and the temperature statistics are computed over the entire domain.
