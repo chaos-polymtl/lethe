@@ -152,12 +152,14 @@ LetheGridTools::find_cell_around_point_with_tree(
   MappingQ1<dim>                          mapping;
   typename DoFHandler<dim>::cell_iterator best_cell_iter;
 
-  bool         cell_found_on_level_search = false;
-  unsigned int lvl                        = 0;
-  unsigned int max_lvl_search = dof_handler.get_triangulation().n_levels() - 2;
+  bool               cell_found_on_level_search = false;
+  unsigned int       lvl                        = 0;
+  const unsigned int n_levels = dof_handler.get_triangulation().n_levels();
+  // n_levels - 2 would underflow with a single level.
+  unsigned int max_lvl_search = (n_levels > 2) ? n_levels - 2 : 0;
 
   if (max_lvl_search < 4)
-    max_lvl_search = dof_handler.get_triangulation().n_levels();
+    max_lvl_search = n_levels;
 
   while (lvl < max_lvl_search)
     {

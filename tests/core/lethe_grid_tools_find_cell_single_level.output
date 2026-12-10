@@ -1,0 +1,5 @@
+
+DEAL::Number of levels: 1
+DEAL::Point 0.500000 0.500000 is in the cell centered at 0.500000 0.500000
+DEAL::Point 0.100000 0.900000 is in the cell centered at 0.166667 0.833333
+DEAL::Point 0.900000 0.100000 is in the cell centered at 0.833333 0.166667
