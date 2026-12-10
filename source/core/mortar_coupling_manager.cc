@@ -2237,7 +2237,7 @@ VANSCouplingEvaluationSIPG<dim, Number>::local_integrate(
       // jump(u) = u_m - u_p
       const auto u_value_jump = u_value_m - u_value_p;
 
-      // jump(u) = \eps_m*u_m - \eps_p*u_p
+      // jump(\eps*u) = \eps_m*u_m - \eps_p*u_p
       const auto u_value_vf_jump =
         void_fraction_m * u_value_m - void_fraction_p * u_value_p;
 
