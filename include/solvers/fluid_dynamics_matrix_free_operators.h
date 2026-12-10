@@ -6,6 +6,7 @@
 
 #include <core/fluid_dynamics_boundary_conditions.h>
 #include <core/mortar_coupling_manager.h>
+#include <core/parameters.h>
 #include <core/simulation_control.h>
 
 #include <solvers/simulation_parameters.h>
@@ -189,6 +190,8 @@ public:
    * @param[in] quadrature Required for local operations on cells.
    * @param[in] forcing_function Function specified in parameter file as source
    * term.
+   * @param[in] velocity_sources Velocity source parameters, which contain the
+   * single rotating frame.
    * @param[in] properties_manager The physical properties manager (see
    physical_properties_manager.h)
    * @param[in] stabilization Stabilization type specified in parameter file.
@@ -211,6 +214,7 @@ public:
     const AffineConstraints<number>      &constraints,
     const Quadrature<dim>                &quadrature,
     const std::shared_ptr<Function<dim>> &forcing_function,
+    const Parameters::VelocitySource     &velocity_sources,
     const std::shared_ptr<PhysicalPropertiesManager>
                                              &physical_properties_manager,
     const StabilizationType                   stabilization,
@@ -235,6 +239,8 @@ public:
    * @param[in] quadrature Required for local operations on cells.
    * @param[in] forcing_function Function specified in parameter file as source
    * term.
+   * @param[in] velocity_sources Velocity source parameters, which contain the
+   * single rotating frame.
    * @param[in] properties_manager The physical properties manager (see
    * physical_properties_manager.h)
    * @param[in] stabilization Stabilization type specified in parameter file.
@@ -254,6 +260,7 @@ public:
          const AffineConstraints<number>      &constraints,
          const Quadrature<dim>                &quadrature,
          const std::shared_ptr<Function<dim>> &forcing_function,
+         const Parameters::VelocitySource     &velocity_sources,
          const std::shared_ptr<PhysicalPropertiesManager>
                                                   &physical_properties_manager,
          const StabilizationType                   stabilization,
@@ -741,6 +748,21 @@ protected:
    *
    */
   Tensor<1, dim, VectorizedArray<number>> beta_force;
+
+  /**
+   * @brief Type of rotating frame. With srf, the Coriolis and centrifugal
+   * accelerations are added to the momentum equation.
+   *
+   */
+  Parameters::VelocitySource::RotatingFrameType rotating_frame_type =
+    Parameters::VelocitySource::RotatingFrameType::none;
+
+  /**
+   * @brief Angular velocity \f$\boldsymbol{\omega}\f$ of the rotating frame.
+   * Only its z component is used in 2D.
+   *
+   */
+  Tensor<1, 3> angular_velocity;
 
   /**
    * @brief Stabilization type needed to add or remove terms from operator.

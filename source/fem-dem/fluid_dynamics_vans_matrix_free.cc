@@ -583,6 +583,14 @@ FluidDynamicsVANSMatrixFree<dim, PropertiesIndex>::FluidDynamicsVANSMatrixFree(
       "SDIRK time-stepping methods are not supported by the VANS matrix-free "
       "solver. Use a BDF method instead."));
 
+  // The VANS operator does not implement the rotating frame terms.
+  AssertThrow(
+    param.cfd_parameters.velocity_sources.rotating_frame_type ==
+      Parameters::VelocitySource::RotatingFrameType::none,
+    ExcMessage(
+      "The single rotating frame is not supported by the VANS matrix-free "
+      "solver. Set <rotating frame type = none> in subsection <velocity source>."));
+
   // After a mesh adaptation, the void fraction is recomputed on the new mesh,
   // but its previous time steps are not transferred: they are reset to zero by
   // setup_dofs(). Mesh adaptation is therefore only valid with the steady
