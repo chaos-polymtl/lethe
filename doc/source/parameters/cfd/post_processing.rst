@@ -79,6 +79,8 @@ This subsection controls the post-processing other than the forces and torque on
     # QMOM postprocessing
     set calculate qmom statistics = false
     set qmom statistics name      = qmom_statistics
+    set calculate QMOM flow rate = false
+    set QMOM flow rate name      = qmom_flow_rate
 
     # Thermal postprocessing
     set postprocessed fluid               = both
@@ -262,6 +264,19 @@ Multiphysics Post-processing
         Do not forget to ``set qmom = true`` in the :doc:`multiphysics` subsection of the ``.prm``.
 
     * ``qmom statistics name``: output filename for QMOM statistics calculations.
+
+* ``calculate QMOM flow rate``: controls if the flow rates of the QMOM scalars and moments through every boundary are calculated. For every boundary :math:`\Gamma`, the output file has the volumetric flow rate :math:`Q` and the flow rate :math:`F_c` of every scalar and moment :math:`\zeta_c`:
+
+  .. math::
+      Q = \int_{\Gamma} \mathbf{u} \cdot \mathbf{n} \, d \Gamma, \qquad F_c = \int_{\Gamma} \zeta_c \, \mathbf{u} \cdot \mathbf{n} \, d \Gamma
+
+  with :math:`\mathbf{u}` the velocity and :math:`\mathbf{n}` the outward normal vector, so that the flow rates are positive where the flow leaves the domain. :math:`F_c` is the flux of the upwind discretization of the QMOM physics: :math:`\zeta_c` is the value inside the domain where the flow leaves it, and the value imposed by the ``dirichlet`` boundary condition where the flow enters it. Nothing enters through an ``outlet`` boundary and :math:`F_c = 0` through a ``noflux`` boundary. The flux-weighted (mixing-cup) average of a scalar or moment over an outflow boundary is :math:`F_c / Q`: for the moments, they are the moments of the particle size distribution of the fluid leaving the domain through this boundary.
+
+    .. warning::
+
+        Do not forget to ``set qmom = true`` in the :doc:`multiphysics` subsection of the ``.prm``.
+
+    * ``QMOM flow rate name``: output filename for the QMOM flow rates.
 
 * ``postprocessed fluid``: fluid domain used for thermal postprocesses. Choices are : ``fluid_0``, ``fluid_1``, or ``both`` (default).
     * For monophasic simulations (``set cls = false`` in :doc:`multiphysics`), ``both`` and ``fluid_0`` are equivalent and the temperature statistics are computed over the entire domain.

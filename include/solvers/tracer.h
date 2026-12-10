@@ -526,7 +526,7 @@ private:
    *
    * @return values of the tracer flow rate at each boundary
    *
-   * @tparam GlobalVectorType The type of the global vector used for the tracer physic
+   * @tparam GlobalVectorType The type of the global vector used for the tracer physics
    */
   template <typename GlobalVectorType>
   std::map<types::boundary_id, double>
