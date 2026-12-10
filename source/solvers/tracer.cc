@@ -901,7 +901,7 @@ Tracer<dim>::calculate_tracer_statistics()
 
   double volume_integral  = 0;
   double max_tracer_value = std::numeric_limits<double>::lowest();
-  double min_tracer_value = DBL_MAX;
+  double min_tracer_value = std::numeric_limits<double>::max();
 
   for (const auto &cell : dof_handler->active_cell_iterators())
     {
