@@ -8,6 +8,15 @@
 # x < 0.2 are refined once, so that the first rank owns exactly the fine cells:
 # the faces between the two ranks have hanging nodes, and the upwind fluxes
 # cross them from the fine to the coarse cells.
+# The flow rates of the moments through the boundaries are their upwind values
+# times the volumetric flow rate Q = u H = 0.05 at the outlet (id 1), -0.05 at
+# the inlet (id 0) and 0 at the walls (ids 2 and 3), where the flow rates of
+# the moments are zero (noflux). At the inlet, they are Q times the Dirichlet
+# values, -0.05e18 (1 - 0.5 sin(2 pi t)) exp(k mu + k^2 s^2 / 2) for moment k,
+# with mu = log(1e-7) and s = 0.3. At the outlet, they are Q times the values
+# inside the domain, which approximate the opposite of the inlet values up to
+# the discretization error. The inlet and the outlet are on different MPI
+# ranks.
 
 set dimension = 2
 
@@ -98,6 +107,15 @@ end
 
 subsection multiphysics
   set qmom = true
+end
+
+#---------------------------------------------------
+# Post-processing
+#---------------------------------------------------
+
+subsection post-processing
+  set verbosity                = verbose
+  set calculate QMOM flow rate = true
 end
 
 #---------------------------------------------------

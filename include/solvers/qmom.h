@@ -239,7 +239,7 @@ public:
 
   /**
    * @brief Gather the post-processing tables to serialize: the QMOM flow rate
-   * table, if it is calculated.
+   * table of every boundary, if it is calculated.
    *
    * @return Vector of table handlers.
    */
@@ -578,9 +578,12 @@ private:
   postprocess_qmom_flow_rate(const VectorType &current_solution_fd) const;
 
   /**
-   * @brief Add the flow rates through the boundaries to the QMOM flow rate
-   * table, print them if the post-processing is verbose, and write the table
-   * at the output frequency of the post-processing.
+   * @brief Add the flow rates through every boundary to the QMOM flow rate
+   * table of this boundary, and print them if the post-processing is verbose.
+   *
+   * At the output frequency of the post-processing, the table of every
+   * boundary is written in its own file, named after the QMOM flow rate name
+   * and the boundary id.
    *
    * @param[in] qmom_flow_rates Flow rates of the components and volumetric
    * flow rate of every boundary, as returned by postprocess_qmom_flow_rate().
@@ -687,8 +690,8 @@ private:
   TableHandler statistics_table;
 
   /// Flow rates of the components and volumetric flow rate through every
-  /// boundary
-  TableHandler qmom_flow_rate_table;
+  /// boundary, one table per boundary id
+  std::map<types::boundary_id, TableHandler> qmom_flow_rate_tables;
 };
 
 #endif

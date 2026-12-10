@@ -529,30 +529,21 @@ void
 QMOM<dim>::write_qmom_flow_rates(
   const std::map<types::boundary_id, std::vector<double>> &qmom_flow_rates)
 {
-  const auto column_name = [](const std::string       &quantity,
-                              const types::boundary_id boundary_id) {
-    return quantity + "-" + Utilities::int_to_string(boundary_id, 2);
-  };
-
-  // Fill the table
-  qmom_flow_rate_table.add_value("time",
-                                 simulation_control->get_current_time());
-  qmom_flow_rate_table.set_precision("time", 12);
+  // Fill the table of every boundary
   for (const auto &[boundary_id, boundary_flow_rates] : qmom_flow_rates)
     {
-      const std::string volumetric_column =
-        column_name("flow-rate", boundary_id);
-      qmom_flow_rate_table.add_value(volumetric_column,
-                                     boundary_flow_rates[n_components]);
-      qmom_flow_rate_table.set_scientific(volumetric_column, true);
+      TableHandler &table = qmom_flow_rate_tables[boundary_id];
+      table.add_value("time", simulation_control->get_current_time());
+      table.set_precision("time", 12);
+
+      table.add_value("flow-rate", boundary_flow_rates[n_components]);
+      table.set_scientific("flow-rate", true);
 
       for (unsigned int component = 0; component < n_components; ++component)
         {
-          const std::string component_column =
-            column_name(component_names[component] + "-flow-rate", boundary_id);
-          qmom_flow_rate_table.add_value(component_column,
-                                         boundary_flow_rates[component]);
-          qmom_flow_rate_table.set_scientific(component_column, true);
+          const std::string column = component_names[component] + "_FR";
+          table.add_value(column, boundary_flow_rates[component]);
+          table.set_scientific(column, true);
         }
     }
 
@@ -570,20 +561,21 @@ QMOM<dim>::write_qmom_flow_rates(
                       << std::endl;
       }
 
-  // Write the table at the output frequency
+  // Write the table of every boundary in its own file at the output frequency
   if ((simulation_control->get_iteration_number() %
          simulation_parameters.post_processing.output_frequency ==
        0) &&
       Utilities::MPI::this_mpi_process(triangulation->get_mpi_communicator()) ==
         0)
-    {
-      const std::string filename =
-        simulation_parameters.simulation_control.output_folder +
-        simulation_parameters.post_processing.qmom_flow_rate_output_name +
-        ".dat";
-      std::ofstream output(filename.c_str());
-      qmom_flow_rate_table.write_text(output);
-    }
+    for (const auto &[boundary_id, table] : qmom_flow_rate_tables)
+      {
+        const std::string filename =
+          simulation_parameters.simulation_control.output_folder +
+          simulation_parameters.post_processing.qmom_flow_rate_output_name +
+          "." + Utilities::int_to_string(boundary_id, 2) + ".dat";
+        std::ofstream output(filename.c_str());
+        table.write_text(output);
+      }
 }
 
 template <int dim>
@@ -711,10 +703,13 @@ QMOM<dim>::gather_tables()
   std::vector<OutputStructTableHandler> table_output_structs;
 
   if (simulation_parameters.post_processing.calculate_qmom_flow_rate)
-    table_output_structs.emplace_back(
-      qmom_flow_rate_table,
-      simulation_parameters.simulation_control.output_folder +
-        simulation_parameters.post_processing.qmom_flow_rate_output_name);
+    for (const auto &[boundary_id, boundary_type] :
+         simulation_parameters.qmom_boundary_conditions.type)
+      table_output_structs.emplace_back(
+        qmom_flow_rate_tables[boundary_id],
+        simulation_parameters.simulation_control.output_folder +
+          simulation_parameters.post_processing.qmom_flow_rate_output_name +
+          "_" + Utilities::int_to_string(boundary_id, 2));
 
   return table_output_structs;
 }
