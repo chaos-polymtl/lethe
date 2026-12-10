@@ -56,9 +56,22 @@ jobs:
           cd build-debug
           git config --global --add safe.directory /__w/lethe/lethe
           cmake ../ -DCMAKE_BUILD_TYPE=Debug -G Ninja
-          ninja -j${{ env.COMPILE_JOBS }}
+          # Also build the unit tests, so that ctest can start them right away
+          # instead of compiling them while other tests hold the cores
+          ninja -j${{ env.COMPILE_JOBS }} all compile_test_executables
 
-      # These tests require a single core each so we will run them in parallel
+      # ctest saves each test's run time in CTestCostData.txt and, when it
+      # finds this file, starts the longest tests first
+      - name: Restore the test run times
+        uses: actions/cache@v4
+        with:
+          path: build-debug/Testing/Temporary/CTestCostData.txt
+          # A cache entry can't be overwritten: save under a new key each run
+          # and restore the latest one
+          key: ctest-cost-data-debug-${{ github.run_id }}
+          restore-keys: ctest-cost-data-debug-
+
+      # The tests run in parallel, an MPI test using one core per process
       - name: Run Lethe tests (Debug-deal.ii:${{ matrix.dealii_version }})
         run: |
           #Allow OMPI to run as root
