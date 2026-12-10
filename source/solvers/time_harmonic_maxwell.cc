@@ -2784,7 +2784,11 @@ TimeHarmonicMaxwell<dim>::calculate_maximum_squared_relative_property_change()
                                       field_quadrature,
                                       update_values);
 
-  // Fields of the last solve and current fields at the quadrature points
+  // Fields of the last solve and current fields at the quadrature points. The
+  // models of a material never read the fields that its properties do not
+  // depend on, so these fields are neither evaluated nor reset from one cell to
+  // the next. They are only initialized to zero (temperature) and one (void
+  // fraction), as in the assembly.
   std::map<field, std::vector<double>> field_values_last_solved;
   std::map<field, std::vector<double>> field_values_current;
   std::vector<double>                 &temperature_last_solved_values =
@@ -2795,10 +2799,10 @@ TimeHarmonicMaxwell<dim>::calculate_maximum_squared_relative_property_change()
     field_values_last_solved[field::void_fraction];
   std::vector<double> &void_fraction_current_values =
     field_values_current[field::void_fraction];
-  temperature_last_solved_values.resize(n_q_points);
-  temperature_current_values.resize(n_q_points);
-  void_fraction_last_solved_values.resize(n_q_points);
-  void_fraction_current_values.resize(n_q_points);
+  temperature_last_solved_values.resize(n_q_points, 0.);
+  temperature_current_values.resize(n_q_points, 0.);
+  void_fraction_last_solved_values.resize(n_q_points, 1.);
+  void_fraction_current_values.resize(n_q_points, 1.);
 
   std::vector<std::complex<double>>
     effective_electric_permittivities_last_solved;
@@ -2809,30 +2813,39 @@ TimeHarmonicMaxwell<dim>::calculate_maximum_squared_relative_property_change()
 
   double max_squared_relative_change = 0.;
 
+  // The dependencies of the material of a cell are only evaluated again when
+  // the material differs from the one of the previous cell
+  unsigned int previous_material_id            = numbers::invalid_unsigned_int;
+  bool         cell_material_needs_temperature = false;
+  bool         cell_material_needs_void_fraction = false;
+
   for (const auto &cell : this->triangulation->active_cell_iterators())
     {
       if (!cell->is_locally_owned())
         continue;
 
+      const unsigned int material_id = cell->material_id();
+      if (material_id != previous_material_id)
+        {
+          cell_material_needs_temperature =
+            needs_temperature &&
+            electromagnetic_properties_depend_on(physical_properties_manager,
+                                                 material_id,
+                                                 field::temperature);
+          cell_material_needs_void_fraction =
+            needs_void_fraction &&
+            electromagnetic_properties_depend_on(physical_properties_manager,
+                                                 material_id,
+                                                 field::void_fraction);
+          previous_material_id = material_id;
+        }
+
       // The properties of a material that depends neither on the temperature
       // nor on the void fraction do not change
-      const unsigned int material_id = cell->material_id();
-      const bool         cell_material_needs_temperature =
-        needs_temperature &&
-        electromagnetic_properties_depend_on(physical_properties_manager,
-                                             material_id,
-                                             field::temperature);
-      const bool cell_material_needs_void_fraction =
-        needs_void_fraction &&
-        electromagnetic_properties_depend_on(physical_properties_manager,
-                                             material_id,
-                                             field::void_fraction);
       if (!cell_material_needs_temperature &&
           !cell_material_needs_void_fraction)
         continue;
 
-      // As in the assembly, the fields that the properties of the material do
-      // not depend on are set to zero (temperature) and one (void fraction)
       if (cell_material_needs_temperature)
         {
           fe_values_temperature->reinit(
@@ -2842,11 +2855,6 @@ TimeHarmonicMaxwell<dim>::calculate_maximum_squared_relative_property_change()
             temperature_last_solved_values);
           fe_values_temperature->get_function_values(
             *temperature_current_solution, temperature_current_values);
-        }
-      else
-        {
-          std::ranges::fill(temperature_last_solved_values, 0.);
-          std::ranges::fill(temperature_current_values, 0.);
         }
 
       if (cell_material_needs_void_fraction)
@@ -2858,11 +2866,6 @@ TimeHarmonicMaxwell<dim>::calculate_maximum_squared_relative_property_change()
             void_fraction_last_solved_values);
           fe_values_void_fraction->get_function_values(
             *void_fraction_current_solution, void_fraction_current_values);
-        }
-      else
-        {
-          std::ranges::fill(void_fraction_last_solved_values, 1.);
-          std::ranges::fill(void_fraction_current_values, 1.);
         }
 
       compute_effective_electromagnetic_properties(
