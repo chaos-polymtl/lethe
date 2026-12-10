@@ -1,0 +1,207 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+
+# Listing of Parameters
+#----------------------
+
+# Flow rates of a scalar and of the moments of a log-normal particle size
+# distribution through the boundaries, transported by a uniform velocity u = 1
+# in a channel of height H = 0.05. The volumetric flow rate is Q = u H = 0.05
+# at the outlet (id 1), -0.05 at the inlet (id 0) and 0 at the walls (ids 2
+# and 3), where the flow rates of the scalar and of the moments are zero
+# (noflux). The flow rate of a field through a boundary is its upwind value
+# times Q:
+#  - outlet: the initial values, scalar = 1 and number density N = 1e18. The
+#    change of the inflow values reaches the outlet, 20 cells downstream, with
+#    a relative amplitude far below the printed precision;
+#  - inlet: the Dirichlet values, scalar = 3 and N = 2e18, which differ from
+#    the values inside the domain.
+# The flow rate of the scalar is 0.05 at the outlet and -0.15 at the inlet.
+# The flow rate of moment k is Q N exp(k mu + k^2 s^2 / 2), with mu = log(1e-7)
+# and s = 0.3: 5e16, 5.230139e9, 5.986087e2 and 7.496513e-5 at the outlet, and
+# -2 times these values at the inlet. The inlet and the outlet are on
+# different MPI ranks.
+
+set dimension = 2
+
+#---------------------------------------------------
+# Simulation Control
+#---------------------------------------------------
+
+subsection simulation control
+  set method           = bdf1
+  set time end         = 0.01
+  set time step        = 0.005
+  set output frequency = 0
+end
+
+#---------------------------------------------------
+# FEM
+#---------------------------------------------------
+
+subsection FEM
+  set velocity degree = 1
+  set pressure degree = 1
+  set qmom degree     = 1
+end
+
+#---------------------------------------------------
+# QMOM
+#---------------------------------------------------
+
+subsection QMOM
+  set number of scalars = 1
+  set scalar names      = scalar
+  set number of moments = 4
+end
+
+#---------------------------------------------------
+# Initial Conditions
+#---------------------------------------------------
+
+subsection initial conditions
+  set type = nodal
+  subsection uvwp
+    set Function expression = 1; 0; 0
+  end
+  subsection QMOM
+    subsection scalars
+      set Function expression = 1
+    end
+    subsection particle distribution
+      set type                = lognormal
+      set Function expression = 1e18; log(1e-7); 0.3
+    end
+  end
+end
+
+#---------------------------------------------------
+# Physical Properties
+#---------------------------------------------------
+
+subsection physical properties
+  set number of fluids = 1
+end
+
+#---------------------------------------------------
+# Mesh
+#---------------------------------------------------
+
+subsection mesh
+  set type               = dealii
+  set grid type          = subdivided_hyper_rectangle
+  set grid arguments     = 20, 1 : 0, 0 : 1, 0.05 : true
+  set initial refinement = 0
+end
+
+#---------------------------------------------------
+# Multiphysics
+#---------------------------------------------------
+
+subsection multiphysics
+  set qmom = true
+end
+
+#---------------------------------------------------
+# Post-processing
+#---------------------------------------------------
+
+subsection post-processing
+  set verbosity                = verbose
+  set calculate QMOM flow rate = true
+end
+
+#---------------------------------------------------
+# Boundary Conditions
+#---------------------------------------------------
+
+subsection boundary conditions
+  set number = 3
+  subsection bc 0
+    set id   = 0
+    set type = function
+    subsection u
+      set Function expression = 1
+    end
+  end
+  subsection bc 1
+    set id   = 2, 3
+    set type = slip
+  end
+  subsection bc 2
+    set id   = 1
+    set type = outlet
+    set beta = 0
+  end
+end
+
+#---------------------------------------------------
+# Boundary Conditions QMOM
+#---------------------------------------------------
+
+subsection boundary conditions qmom
+  set number = 3
+  subsection bc 0
+    set id   = 0
+    set type = dirichlet
+    subsection dirichlet
+      subsection scalars
+        set Function expression = 3
+      end
+      subsection particle distribution
+        set type                = lognormal
+        set Function expression = 2e18; log(1e-7); 0.3
+      end
+    end
+  end
+  subsection bc 1
+    set id   = 1
+    set type = outlet
+  end
+  subsection bc 2
+    set id   = 2, 3
+    set type = noflux
+  end
+end
+
+#---------------------------------------------------
+# Non-Linear Solver Control
+#---------------------------------------------------
+
+subsection non-linear solver
+  subsection fluid dynamics
+    set verbosity      = quiet
+    set tolerance      = 1e-9
+    set max iterations = 1
+  end
+end
+
+#---------------------------------------------------
+# Linear Solver Control
+#---------------------------------------------------
+
+subsection linear solver
+  subsection fluid dynamics
+    set verbosity                             = quiet
+    set method                                = gmres
+    set max iters                             = 100
+    set relative residual                     = 1e-13
+    set minimum residual                      = 1e-14
+    set preconditioner                        = ilu
+    set ilu preconditioner fill               = 0
+    set ilu preconditioner absolute tolerance = 1e-14
+    set ilu preconditioner relative tolerance = 1.00
+  end
+  subsection qmom
+    set verbosity                             = quiet
+    set method                                = gmres
+    set max iters                             = 100
+    set max krylov vectors                    = 100
+    set relative residual                     = 1e-12
+    set minimum residual                      = 1e-30
+    set preconditioner                        = ilu
+    set ilu preconditioner fill               = 0
+    set ilu preconditioner absolute tolerance = 1e-14
+    set ilu preconditioner relative tolerance = 1.00
+  end
+end

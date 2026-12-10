@@ -221,7 +221,7 @@ public:
 
   /**
    * @brief Serialize the present and previous solutions of every component
-   * for restart.
+   * and the post-processing tables for restart.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -230,7 +230,7 @@ public:
 
   /**
    * @brief Deserialize the present and previous solutions of every
-   * component.
+   * component and the post-processing tables.
    *
    * @param[in] checkpoint_slot_label Label of the checkpoint slot.
    */
@@ -238,9 +238,10 @@ public:
   read_checkpoint(const std::string &checkpoint_slot_label) override;
 
   /**
-   * @brief Gather the post-processing tables to serialize. None yet.
+   * @brief Gather the post-processing tables to serialize: the QMOM flow rate
+   * table, if it is calculated.
    *
-   * @return Empty vector of table handlers.
+   * @return Vector of table handlers.
    */
   std::vector<OutputStructTableHandler>
   gather_tables() override;
@@ -547,6 +548,47 @@ private:
   void
   calculate_statistics();
 
+  /**
+   * @brief Calculate the flow rate of every component and the volumetric flow
+   * rate through every boundary,
+   * \f[
+   * F_c = \int_{\Gamma} \zeta_c \, \mathbf{u} \cdot \mathbf{n} \, d\Gamma,
+   * \qquad
+   * Q = \int_{\Gamma} \mathbf{u} \cdot \mathbf{n} \, d\Gamma,
+   * \f]
+   * with \f$\zeta_c\f$ the component \f$c\f$, \f$\mathbf{u}\f$ the fluid
+   * velocity and \f$\mathbf{n}\f$ the outward normal, so that the outflow is
+   * positive. \f$\zeta_c\f$ is the upwind value of the assembly, so that
+   * \f$F_c\f$ is the flux of the discretization: where the flow leaves the
+   * domain, the value inside the domain; where it enters, the value imposed by
+   * a Dirichlet boundary condition, and zero through an outlet. \f$F_c\f$ is
+   * zero through a noflux boundary. The flux-weighted mean of a component
+   * through an outflow boundary is \f$F_c / Q\f$.
+   *
+   * @tparam VectorType Type of the solution vector of the fluid dynamics.
+   *
+   * @param[in] current_solution_fd Present solution of the fluid dynamics.
+   *
+   * @return For every boundary id of the QMOM boundary conditions, a vector of
+   * size n_components + 1: the flow rate of every component, in the order of
+   * component_names, then the volumetric flow rate.
+   */
+  template <typename VectorType>
+  std::map<types::boundary_id, std::vector<double>>
+  postprocess_qmom_flow_rate(const VectorType &current_solution_fd) const;
+
+  /**
+   * @brief Add the flow rates through the boundaries to the QMOM flow rate
+   * table, print them if the post-processing is verbose, and write the table
+   * at the output frequency of the post-processing.
+   *
+   * @param[in] qmom_flow_rates Flow rates of the components and volumetric
+   * flow rate of every boundary, as returned by postprocess_qmom_flow_rate().
+   */
+  void
+  write_qmom_flow_rates(
+    const std::map<types::boundary_id, std::vector<double>> &qmom_flow_rates);
+
   /// Number of user-defined scalars
   const unsigned int n_scalars;
 
@@ -643,6 +685,10 @@ private:
 
   /// Minimum, maximum, average and standard deviation of the components
   TableHandler statistics_table;
+
+  /// Flow rates of the components and volumetric flow rate through every
+  /// boundary
+  TableHandler qmom_flow_rate_table;
 };
 
 #endif
