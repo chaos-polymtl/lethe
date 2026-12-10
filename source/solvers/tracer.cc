@@ -48,6 +48,17 @@ Tracer<dim>::setup_assemblers()
       this->assemblers.emplace_back(
         std::make_shared<TracerAssemblerBDF<dim>>(this->simulation_control));
     }
+
+  // The reaction assembler contributes to the strong residual, so it must be
+  // added before the core assembler, which uses it for stabilization.
+  auto reaction_constant_model =
+    simulation_parameters.physical_properties_manager
+      .get_tracer_reaction_prefactor();
+  if (!std::dynamic_pointer_cast<NoneTracerReactionPrefactor>(
+        reaction_constant_model))
+    this->assemblers.emplace_back(
+      std::make_shared<TracerAssemblerReaction<dim>>(this->simulation_control));
+
   // Core assemblers are different between DG and CG versions.
   if (simulation_parameters.fem_parameters.tracer_uses_dg)
     {
@@ -70,14 +81,6 @@ Tracer<dim>::setup_assemblers()
       this->assemblers.emplace_back(
         std::make_shared<TracerAssemblerCore<dim>>(this->simulation_control));
     }
-
-  auto reaction_constant_model =
-    simulation_parameters.physical_properties_manager
-      .get_tracer_reaction_prefactor();
-  if (!std::dynamic_pointer_cast<NoneTracerReactionPrefactor>(
-        reaction_constant_model))
-    this->assemblers.emplace_back(
-      std::make_shared<TracerAssemblerReaction<dim>>(this->simulation_control));
 }
 
 template <int dim>

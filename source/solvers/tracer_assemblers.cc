@@ -220,8 +220,9 @@ TracerAssemblerCore<dim>::assemble_rhs(
                          9 * std::pow(4 * diffusivity / (h * h), 2));
 
       // Calculate the strong residual for GLS stabilization
-      strong_residual_vec[q] +=
-        velocity * tracer_gradient - diffusivity * tracer_laplacian;
+      strong_residual_vec[q] += velocity * tracer_gradient -
+                                diffusivity * tracer_laplacian -
+                                scratch_data.source[q];
 
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
@@ -782,13 +783,13 @@ TracerAssemblerReaction<dim>::assemble_matrix(
       const double C              = scratch_data.tracer_values[q];
 
       // Update the strong Jacobian with the reaction term contribution:
-      // It comes from the derivative -d/dC (k * C) = -(k + C*dk/dC).
+      // It comes from the derivative d/dC (k * C) = k + C*dk/dC.
       for (unsigned int j = 0; j < n_dofs; ++j)
         {
           const double &phi_C_j = scratch_data.phi[q][j];
           strong_jacobian_vec[q][j] +=
-            -(reaction_coeff +
-              scratch_data.grad_tracer_reaction_prefactor[q] * C) *
+            (reaction_coeff +
+             scratch_data.grad_tracer_reaction_prefactor[q] * C) *
             phi_C_j;
         }
 
@@ -837,7 +838,7 @@ TracerAssemblerReaction<dim>::assemble_rhs(
       const double C = scratch_data.tracer_values[q];
 
       // Calculate the strong residual for GLS stabilization
-      strong_residual_vec[q] += -k[q] * C;
+      strong_residual_vec[q] += k[q] * C;
 
       for (unsigned int i = 0; i < n_dofs; ++i)
         {

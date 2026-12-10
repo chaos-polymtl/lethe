@@ -1,0 +1,51 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       64
+   Number of degrees of freedom: 243
+   Volume of triangulation:      1.000000e+00
+   Number of tracer degrees of freedom: 81
+
+*****************************
+Steady iteration:        1/4
+*****************************
+L2 error velocity: 6.206335e-17
+L2 error tracer: 6.323205e-03
+
+*****************************
+Steady iteration:        2/4
+*****************************
+   Number of active cells:       256
+   Number of degrees of freedom: 867
+   Volume of triangulation:      1.000000e+00
+   Number of tracer degrees of freedom: 289
+L2 error velocity: 6.206335e-17
+L2 error tracer: 6.581466e-04
+
+*****************************
+Steady iteration:        3/4
+*****************************
+   Number of active cells:       1024
+   Number of degrees of freedom: 3267
+   Volume of triangulation:      1.000000e+00
+   Number of tracer degrees of freedom: 1089
+L2 error velocity: 6.206335e-17
+L2 error tracer: 4.880429e-05
+
+*****************************
+Steady iteration:        4/4
+*****************************
+   Number of active cells:       4096
+   Number of degrees of freedom: 12675
+   Volume of triangulation:      1.000000e+00
+   Number of tracer degrees of freedom: 4225
+L2 error velocity: 6.206335e-17
+L2 error tracer: 3.238540e-06
+cells  error_velocity    error_pressure  
+   64 6.206335e-17    - 0.000000e+00   - 
+  256 6.206335e-17 0.00 0.000000e+00 nan 
+ 1024 6.206335e-17 0.00 0.000000e+00 nan 
+ 4096 6.206335e-17 0.00 0.000000e+00 nan 
+cells   error_tracer    
+   64 6.323205e-03    - 
+  256 6.581466e-04 3.26 
+ 1024 4.880429e-05 3.75 
+ 4096 3.238540e-06 3.91 
