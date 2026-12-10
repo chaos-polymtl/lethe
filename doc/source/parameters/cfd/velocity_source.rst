@@ -31,6 +31,9 @@ Rotating frame simulations use the following parameters:
 
 * The ``omega_z`` parameter is a double representing the :math:`z` component of the angular velocity of the reference frame.
 
+.. note::
+    The single rotating frame is supported by ``lethe-fluid-matrix-free`` for Newtonian and non-Newtonian fluids, but not by the VANS matrix-free solver.
+
 
 Permeability Models
 ~~~~~~~~~~~~~~~~~~~

@@ -185,6 +185,7 @@ apply_jacobian(
     constraints,
     QGauss<dim>(fe_degree + 1),
     std::shared_ptr<Function<dim>>(),
+    Parameters::VelocitySource(),
     properties_manager,
     Parameters::Stabilization::NavierStokesStabilization::pspg_supg,
     numbers::invalid_unsigned_int,

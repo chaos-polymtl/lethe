@@ -73,6 +73,77 @@ create_bool_dof_mask(const FiniteElement<dim, spacedim> &fe,
   return bool_dof_mask;
 }
 
+/**
+ * @brief Cross product of the angular velocity of the rotating frame with a
+ * vector. In 2D, the angular velocity is along z.
+ *
+ * @tparam dim An integer that denotes the number of spatial dimensions.
+ * @tparam n_components Number of components of @p vector, of which only the
+ * first @p dim are used.
+ * @tparam Number Abstract type for number across the class (i.e., double).
+ *
+ * @param[in] angular_velocity Angular velocity of the rotating frame.
+ * @param[in] vector Vector multiplied by the angular velocity.
+ *
+ * @return \f$\boldsymbol{\omega} \times \mathbf{v}\f$.
+ */
+template <int dim, int n_components, typename Number>
+inline Tensor<1, dim, VectorizedArray<Number>>
+angular_velocity_cross_product(
+  const Tensor<1, 3>                                     &angular_velocity,
+  const Tensor<1, n_components, VectorizedArray<Number>> &vector)
+{
+  static_assert(n_components >= dim,
+                "The vector must have at least dim components.");
+
+  Tensor<1, dim, VectorizedArray<Number>> result;
+  if constexpr (dim == 2)
+    {
+      result[0] = -angular_velocity[2] * vector[1];
+      result[1] = angular_velocity[2] * vector[0];
+    }
+  else
+    {
+      result[0] =
+        angular_velocity[1] * vector[2] - angular_velocity[2] * vector[1];
+      result[1] =
+        angular_velocity[2] * vector[0] - angular_velocity[0] * vector[2];
+      result[2] =
+        angular_velocity[0] * vector[1] - angular_velocity[1] * vector[0];
+    }
+  return result;
+}
+
+/**
+ * @brief Coriolis and centrifugal accelerations of the single rotating frame,
+ * \f$2\boldsymbol{\omega} \times \mathbf{u} + \boldsymbol{\omega} \times
+ * (\boldsymbol{\omega} \times \mathbf{r})\f$, with the rotation axis passing
+ * through the origin.
+ *
+ * @tparam dim An integer that denotes the number of spatial dimensions.
+ * @tparam n_components Number of components of @p velocity, of which only the
+ * first @p dim are used.
+ * @tparam Number Abstract type for number across the class (i.e., double).
+ *
+ * @param[in] angular_velocity Angular velocity of the rotating frame.
+ * @param[in] velocity Velocity in the rotating frame.
+ * @param[in] position Position of the quadrature points.
+ *
+ * @return Sum of the Coriolis and centrifugal accelerations.
+ */
+template <int dim, int n_components, typename Number>
+inline Tensor<1, dim, VectorizedArray<Number>>
+rotating_frame_acceleration(
+  const Tensor<1, 3>                                     &angular_velocity,
+  const Tensor<1, n_components, VectorizedArray<Number>> &velocity,
+  const Point<dim, VectorizedArray<Number>>              &position)
+{
+  return 2. * angular_velocity_cross_product<dim>(angular_velocity, velocity) +
+         angular_velocity_cross_product<dim>(
+           angular_velocity,
+           angular_velocity_cross_product<dim>(angular_velocity, position));
+}
+
 
 
 template <int dim, typename number>
@@ -88,6 +159,7 @@ NavierStokesOperatorBase<dim, number>::NavierStokesOperatorBase(
   const AffineConstraints<number>                  &constraints,
   const Quadrature<dim>                            &quadrature,
   const std::shared_ptr<Function<dim>>             &forcing_function,
+  const Parameters::VelocitySource                 &velocity_sources,
   const std::shared_ptr<PhysicalPropertiesManager> &physical_properties_manager,
   const StabilizationType                           stabilization,
   const unsigned int                                mg_level,
@@ -105,6 +177,7 @@ NavierStokesOperatorBase<dim, number>::NavierStokesOperatorBase(
                constraints,
                quadrature,
                forcing_function,
+               velocity_sources,
                physical_properties_manager,
                stabilization,
                mg_level,
@@ -123,6 +196,7 @@ NavierStokesOperatorBase<dim, number>::reinit(
   const AffineConstraints<number>                  &constraints,
   const Quadrature<dim>                            &quadrature,
   const std::shared_ptr<Function<dim>>             &forcing_function,
+  const Parameters::VelocitySource                 &velocity_sources,
   const std::shared_ptr<PhysicalPropertiesManager> &physical_properties_manager,
   const StabilizationType                           stabilization,
   const unsigned int                                mg_level,
@@ -156,9 +230,18 @@ NavierStokesOperatorBase<dim, number>::reinit(
        physical_properties_manager->is_non_newtonian()))
     additional_data.mapping_update_flags |= update_hessians;
 
+  this->rotating_frame_type = velocity_sources.rotating_frame_type;
+  this->angular_velocity[0] = velocity_sources.omega_x;
+  this->angular_velocity[1] = velocity_sources.omega_y;
+  this->angular_velocity[2] = velocity_sources.omega_z;
+
+  const bool is_srf = this->rotating_frame_type ==
+                      Parameters::VelocitySource::RotatingFrameType::srf;
+
   // The quadrature points of the cells are only used to evaluate the forcing
-  // function and the ALE velocity of the mortar method.
-  if (forcing_function || enable_mortar)
+  // function, the ALE velocity of the mortar method and the centrifugal
+  // acceleration.
+  if (forcing_function || enable_mortar || is_srf)
     additional_data.mapping_update_flags |= update_quadrature_points;
 
   additional_data.mg_level = mg_level;
@@ -1765,6 +1848,8 @@ NavierStokesStabilizedOperator<dim, number>::NavierStokesStabilizedOperator() =
  * simulation is performed. In this case, u_adv = u - u_ALE, and u_ALE is
  * previously subtracted from u_adv at the function
  * evaluate_non_linear_term_and_calculate_tau().
+ * With a single rotating frame, f contains -(2ω×u + ω×(ω×r)) and 2ω×δu is
+ * added wherever (δu·∇)u appears.
  */
 template <int dim, typename number>
 void
@@ -1815,6 +1900,9 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
   const bool is_gls = this->stabilization ==
                       Parameters::Stabilization::NavierStokesStabilization::gls;
 
+  const bool is_srf = this->rotating_frame_type ==
+                      Parameters::VelocitySource::RotatingFrameType::srf;
+
   // The hessians of the trial function are evaluated whenever they are
   // enabled, since the laplacian of the velocity appears in the PSPG and SUPG
   // terms. The hessians of the test functions only appear in the GLS term,
@@ -1857,6 +1945,14 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
         previous_hessian_diagonal =
           this->nonlinear_previous_hessian_diagonal(cell, q);
       auto previous_advective_values = advective_values(cell, q);
+
+      // Coriolis and centrifugal accelerations at the linearization point,
+      // moved to the source term
+      if (is_srf)
+        source_value -=
+          rotating_frame_acceleration(this->angular_velocity,
+                                      previous_values,
+                                      integrator.quadrature_point(q));
 
       Tensor<1, dim + 1, VectorizedArray<number>> previous_time_derivatives;
       if (transient)
@@ -1935,6 +2031,19 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
           gradient_result[i][i] += -value[dim];
           // +(q,∇·δu)
           value_result[dim] += gradient[i][i];
+        }
+
+      if (is_srf)
+        {
+          // +(v,2ω×δu) and +2ω×δu
+          const auto coriolis =
+            2. *
+            angular_velocity_cross_product<dim>(this->angular_velocity, value);
+          for (int i = 0; i < dim; ++i)
+            {
+              value_result[i] += coriolis[i];
+              linearized_strong_residual[i] += coriolis[i];
+            }
         }
 
       // PSPG Jacobian
@@ -2019,6 +2128,7 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
  * simulation is performed. In this case, u_adv = u - u_ALE, and u_ALE is
  * previously subtracted from u_adv at the function
  * evaluate_non_linear_term_and_calculate_tau().
+ * With a single rotating frame, f contains -(2ω×u + ω×(ω×r)).
  */
 template <int dim, typename number>
 void
@@ -2040,6 +2150,9 @@ NavierStokesStabilizedOperator<dim, number>::local_evaluate_residual(
 
   const bool is_gls = this->stabilization ==
                       Parameters::Stabilization::NavierStokesStabilization::gls;
+
+  const bool is_srf = this->rotating_frame_type ==
+                      Parameters::VelocitySource::RotatingFrameType::srf;
 
   // The hessians of the solution are evaluated whenever they are enabled,
   // since the laplacian of the velocity appears in the PSPG and SUPG terms. The
@@ -2103,6 +2216,13 @@ NavierStokesStabilizedOperator<dim, number>::local_evaluate_residual(
             integrator.get_gradient(q);
           typename FECellIntegrator::gradient_type hessian_diagonal;
           const auto advective_value = advective_values(cell, q);
+
+          // Coriolis and centrifugal accelerations moved to the source term
+          if (is_srf)
+            source_value -=
+              rotating_frame_acceleration(this->angular_velocity,
+                                          value,
+                                          integrator.quadrature_point(q));
 
           if (this->enable_hessians_residual)
             hessian_diagonal = integrator.get_hessian_diagonal(q);
@@ -2262,6 +2382,8 @@ NavierStokesNonNewtonianStabilizedOperator<dim, number>::
  * simulation is performed. In this case, u_adv = u - u_ALE, and u_ALE is
  * previously subtracted from u_adv at the function
  * evaluate_non_linear_term_and_calculate_tau().
+ * With a single rotating frame, f contains -(2ω×u + ω×(ω×r)) and 2ω×δu is
+ * added wherever (δu·∇)u appears.
  */
 template <int dim, typename number>
 void
@@ -2301,6 +2423,9 @@ NavierStokesNonNewtonianStabilizedOperator<dim, number>::do_cell_integral_local(
                                    this->nonlinear_previous_advective_values :
                                    this->nonlinear_previous_values;
 
+  const bool is_srf = this->rotating_frame_type ==
+                      Parameters::VelocitySource::RotatingFrameType::srf;
+
   for (const auto q : integrator.quadrature_point_indices())
     {
       Tensor<1, dim, VectorizedArray<number>> source_value;
@@ -2336,6 +2461,14 @@ NavierStokesNonNewtonianStabilizedOperator<dim, number>::do_cell_integral_local(
         previous_hessian_diagonal =
           this->nonlinear_previous_hessian_diagonal(cell, q);
       auto previous_advective_values = advective_values(cell, q);
+
+      // Coriolis and centrifugal accelerations at the linearization point,
+      // moved to the source term
+      if (is_srf)
+        source_value -=
+          rotating_frame_acceleration(this->angular_velocity,
+                                      previous_values,
+                                      integrator.quadrature_point(q));
 
       Tensor<1, dim + 1, VectorizedArray<number>> previous_time_derivatives;
       if (transient)
@@ -2496,6 +2629,22 @@ NavierStokesNonNewtonianStabilizedOperator<dim, number>::do_cell_integral_local(
             }
         }
 
+      if (is_srf)
+        {
+          // +(v,2ω×δu), +(2ω×δu)·τ∇q and +(2ω×δu)τ(u_adv·∇)v
+          const auto coriolis =
+            2. *
+            angular_velocity_cross_product<dim>(this->angular_velocity, value);
+          for (int i = 0; i < dim; ++i)
+            {
+              value_result[i] += coriolis[i];
+              gradient_result[dim][i] += tau * coriolis[i];
+              for (int k = 0; k < dim; ++k)
+                gradient_result[i][k] +=
+                  tau * coriolis[i] * previous_advective_values[k];
+            }
+        }
+
       if (this->has_solids)
         {
           gradient_result = gradient_result * cell_mask;
@@ -2520,6 +2669,7 @@ NavierStokesNonNewtonianStabilizedOperator<dim, number>::do_cell_integral_local(
  * simulation is performed. In this case, u_adv = u - u_ALE, and u_ALE is
  * previously subtracted from u_adv at the function
  * evaluate_non_linear_term_and_calculate_tau().
+ * With a single rotating frame, f contains -(2ω×u + ω×(ω×r)).
  */
 template <int dim, typename number>
 void
@@ -2537,6 +2687,9 @@ NavierStokesNonNewtonianStabilizedOperator<dim, number>::
   const auto &advective_values = this->enable_mortar ?
                                    this->nonlinear_previous_advective_values :
                                    this->nonlinear_previous_values;
+
+  const bool is_srf = this->rotating_frame_type ==
+                      Parameters::VelocitySource::RotatingFrameType::srf;
 
   for (unsigned int cell = range.first; cell < range.second; ++cell)
     {
@@ -2590,6 +2743,13 @@ NavierStokesNonNewtonianStabilizedOperator<dim, number>::
             integrator.get_gradient(q);
           typename FECellIntegrator::gradient_type hessian_diagonal;
           const auto advective_value = advective_values(cell, q);
+
+          // Coriolis and centrifugal accelerations moved to the source term
+          if (is_srf)
+            source_value -=
+              rotating_frame_acceleration(this->angular_velocity,
+                                          value,
+                                          integrator.quadrature_point(q));
 
           if (this->enable_hessians_residual)
             hessian_diagonal = integrator.get_hessian_diagonal(q);
