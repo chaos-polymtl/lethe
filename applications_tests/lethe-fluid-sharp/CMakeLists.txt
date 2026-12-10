@@ -13,7 +13,7 @@ file(COPY check_point_files/check_point.checkpoint_controller DESTINATION "${CMA
 file(COPY check_point_files/check_point_0.triangulation DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/check_point.${_build_type}/mpirun=1/")
 file(COPY check_point_files/check_point_0.triangulation.info DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/check_point.${_build_type}/mpirun=1/")
 file(COPY check_point_files/check_point_0.triangulation_fixed.data DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/check_point.${_build_type}/mpirun=1/")
-file(COPY check_point_files/ib_force.00.dat DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/check_point.${_build_type}/mpirun=1/")
+file(COPY check_point_files/ib_force.00_0.checkpoint DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/check_point.${_build_type}/mpirun=1/")
 
 file(COPY particles.input DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/load_particles_from_file_test.${_build_type}/mpirun=1/")
 file(COPY particles_mixed_integration.input DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/load_particles_from_file_mixed_integration.${_build_type}/mpirun=1/")
