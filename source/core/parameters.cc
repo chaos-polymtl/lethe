@@ -2950,6 +2950,19 @@ namespace Parameters
         Patterns::FileName(),
         "Name of phases volume output file in cfd-dem simulations. The file is stored in the output folder specified in the simulation control subsection");
 
+      prm.declare_entry(
+        "calculate particle energy balance",
+        Patterns::Tools::Convert<bool>::to_string(
+          calculate_particle_energy_balance),
+        Patterns::Bool(),
+        "Enable calculation of the energy balance of the thermal particles in cfd-dem simulations.");
+
+      prm.declare_entry(
+        "particle energy balance name",
+        particle_energy_balance_output_name,
+        Patterns::FileName(),
+        "Name of the particle energy balance output file in cfd-dem simulations. The file is stored in the output folder specified in the simulation control subsection");
+
       prm.declare_entry("output qcriterion",
                         Patterns::Tools::Convert<bool>::to_string(
                           output_q_criterion),
@@ -3049,9 +3062,13 @@ namespace Parameters
       phase_energy_output_name      = prm.get("phase energy name");
       calculate_phase_volumes       = prm.get_bool("calculate phase volumes");
       phase_volumes_output_name     = prm.get("phase volumes name");
-      output_q_criterion            = prm.get_bool("output qcriterion");
-      output_vorticity              = prm.get_bool("output vorticity");
-      output_velocity_gradient      = prm.get_bool("output velocity gradient");
+      calculate_particle_energy_balance =
+        prm.get_bool("calculate particle energy balance");
+      particle_energy_balance_output_name =
+        prm.get("particle energy balance name");
+      output_q_criterion       = prm.get_bool("output qcriterion");
+      output_vorticity         = prm.get_bool("output vorticity");
+      output_velocity_gradient = prm.get_bool("output velocity gradient");
 
       // Electromagnetic power
       calculate_electromagnetic_power =

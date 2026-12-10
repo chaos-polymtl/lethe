@@ -22,6 +22,8 @@ namespace DEM
     rotational_kinetic_energy,
     velocity,
     omega,
+    thermal_energy,
+    heat_source,
   };
 
   /**
@@ -32,6 +34,8 @@ namespace DEM
    * - Rotational (angular) kinetic energy
    * - Translational velocity
    * - Rotational (angular) velocity
+   * - Thermal energy m c_p T, relative to T = 0 (thermal particles only)
+   * - Heat source term (thermal particles only)
    *
    * @tparam dim An integer that denotes the number of spatial dimensions.
    * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.

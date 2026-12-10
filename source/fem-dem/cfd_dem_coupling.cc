@@ -388,6 +388,10 @@ CFDDEMSolver<dim, PropertiesIndex>::gather_tables()
     table_output_structs.emplace_back(
       this->table_phase_volumes,
       prefix + post_processing.phase_volumes_output_name);
+  if (post_processing.calculate_particle_energy_balance)
+    table_output_structs.emplace_back(
+      this->table_particle_energy_balance,
+      prefix + post_processing.particle_energy_balance_output_name);
   return table_output_structs;
 }
 
@@ -1299,6 +1303,154 @@ CFDDEMSolver<dim, PropertiesIndex>::postprocess_cfd_dem()
 
 template <int dim, typename PropertiesIndex>
 void
+CFDDEMSolver<dim, PropertiesIndex>::postprocess_particle_energy_balance(
+  const ParticleElectromagneticPowers &electromagnetic_powers,
+  const double                         particle_thermal_energy_before_dem)
+{
+  // Only thermal particles carry a temperature and a heat source term
+  if constexpr (DEM::has_thermal_properties<PropertiesIndex>)
+    {
+      TimerOutput::Scope t(this->computing_timer,
+                           "Particle energy balance calculation");
+
+      const double particle_thermal_energy_after_dem =
+        DEM::calculate_granular_statistics<
+          dim,
+          PropertiesIndex,
+          DEM::dem_statistic_variable::thermal_energy>(this->particle_handler,
+                                                       this->mpi_communicator)
+          .total;
+      const double particle_heat_sources =
+        DEM::calculate_granular_statistics<
+          dim,
+          PropertiesIndex,
+          DEM::dem_statistic_variable::heat_source>(this->particle_handler,
+                                                    this->mpi_communicator)
+          .total;
+
+      // The heat sources are constant during the DEM iterations and the heat
+      // exchanged between particles cancels in pairs, so the rate of change of
+      // the thermal energy of the particles equals the sum of their heat
+      // sources, up to the heat exchanged with the walls and the particles
+      // that left the domain.
+      const double particle_thermal_energy_rate =
+        (particle_thermal_energy_after_dem -
+         particle_thermal_energy_before_dem) /
+        this->simulation_control->get_time_step();
+
+      const bool electromagnetics =
+        this->simulation_parameters.multiphysics.electromagnetics;
+
+      this->table_particle_energy_balance.add_value(
+        "time", this->simulation_control->get_current_time());
+      if (electromagnetics)
+        {
+          this->table_particle_energy_balance.add_value(
+            "electromagnetic-dissipated-power",
+            electromagnetic_powers.dissipated_power);
+          this->table_particle_energy_balance.add_value(
+            "electromagnetic-power-lost",
+            electromagnetic_powers.dissipated_power_lost);
+          this->table_particle_energy_balance.add_value(
+            "electromagnetic-power-given-to-particles",
+            electromagnetic_powers.power_given_to_particles);
+        }
+      this->table_particle_energy_balance.add_value("particle-heat-sources",
+                                                    particle_heat_sources);
+      this->table_particle_energy_balance.add_value(
+        "particle-thermal-energy-rate", particle_thermal_energy_rate);
+
+      const bool is_first_process =
+        Utilities::MPI::this_mpi_process(this->mpi_communicator) == 0;
+
+      // Print the balance of the current time step, one quantity per row
+      if (this->simulation_parameters.post_processing.verbosity ==
+          Parameters::Verbosity::verbose)
+        {
+          announce_string(this->pcout, "Particle energy balance");
+          if (is_first_process)
+            {
+              TableHandler balance_report;
+              if (electromagnetics)
+                {
+                  balance_report.add_value(
+                    "Quantity",
+                    std::string(
+                      "Electromagnetic power dissipated in the mixture"));
+                  balance_report.add_value(
+                    "Value", electromagnetic_powers.dissipated_power);
+                  balance_report.add_value(
+                    "Quantity", std::string("Electromagnetic power lost"));
+                  balance_report.add_value(
+                    "Value", electromagnetic_powers.dissipated_power_lost);
+                  balance_report.add_value(
+                    "Quantity",
+                    std::string(
+                      "Electromagnetic power given to the particles"));
+                  balance_report.add_value(
+                    "Value", electromagnetic_powers.power_given_to_particles);
+                }
+              balance_report.add_value(
+                "Quantity", std::string("Sum of the particle heat sources"));
+              balance_report.add_value("Value", particle_heat_sources);
+              balance_report.add_value(
+                "Quantity",
+                std::string("Rate of change of the particle thermal energy"));
+              balance_report.add_value("Value", particle_thermal_energy_rate);
+
+              balance_report.set_scientific("Value", true);
+              balance_report.set_precision(
+                "Value", this->simulation_control->get_log_precision());
+              balance_report.write_text(std::cout,
+                                        TableHandler::org_mode_table);
+            }
+        }
+
+      // Write the whole table at the post-processing output frequency
+      if ((this->simulation_control->get_iteration_number() %
+             this->simulation_parameters.post_processing.output_frequency ==
+           0) &&
+          is_first_process)
+        {
+          const std::string filename =
+            this->simulation_parameters.simulation_control.output_folder +
+            this->simulation_parameters.post_processing
+              .particle_energy_balance_output_name +
+            ".dat";
+          std::ofstream output(filename.c_str());
+
+          // Columns of powers, written in scientific notation
+          std::vector<std::string> power_columns;
+          if (electromagnetics)
+            {
+              power_columns.push_back("electromagnetic-dissipated-power");
+              power_columns.push_back("electromagnetic-power-lost");
+              power_columns.push_back(
+                "electromagnetic-power-given-to-particles");
+            }
+          power_columns.push_back("particle-heat-sources");
+          power_columns.push_back("particle-thermal-energy-rate");
+
+          this->table_particle_energy_balance.set_precision("time", 12);
+          for (const std::string &column : power_columns)
+            {
+              this->table_particle_energy_balance.set_scientific(column, true);
+              this->table_particle_energy_balance.set_precision(column, 12);
+            }
+
+          this->table_particle_energy_balance.write_text(output);
+        }
+    }
+  else
+    {
+      AssertThrow(false,
+                  ExcMessage("The energy balance of the particles requires "
+                             "thermal particles (solver type = dem_mp)."));
+    }
+}
+
+template <int dim, typename PropertiesIndex>
+void
 CFDDEMSolver<dim, PropertiesIndex>::dynamic_flow_control()
 {
   if (this->simulation_parameters.flow_control.enable_flow_control &&
@@ -1784,6 +1936,12 @@ CFDDEMSolver<dim, PropertiesIndex>::solve()
       }
       this->iterate();
 
+      // Electromagnetic powers of the heat source of the particles, for the
+      // energy balance of the particles calculated after the DEM iterations.
+      // They stay zero when the electromagnetics are not solved.
+      [[maybe_unused]] ParticleElectromagneticPowers
+        particle_electromagnetic_powers;
+
       // Heat sources of the particles (thermal CFD-DEM simulations only). They
       // are calculated once per CFD time step and added to the heat source
       // term of the particles, which is reset first. The power dissipated by
@@ -1804,18 +1962,20 @@ CFDDEMSolver<dim, PropertiesIndex>::solve()
               const Parameters::Dimensionality &dimensionality =
                 this->simulation_parameters.dimensionality;
 
-              this->particle_projector
-                .calculate_particle_electromagnetic_heat_source(
-                  this->multiphysics->get_dof_handler(
-                    PhysicsID::electromagnetics),
-                  this->multiphysics->get_solution(PhysicsID::electromagnetics),
-                  this->simulation_parameters.physical_properties_manager,
-                  dimensionality.electromagnetic_angular_frequency(
-                    this->simulation_parameters.multiphysics
-                      .time_harmonic_maxwell_parameters
-                      .electromagnetic_frequency),
-                  dimensionality.vacuum_permittivity(),
-                  dimensionality.vacuum_permeability());
+              particle_electromagnetic_powers =
+                this->particle_projector
+                  .calculate_particle_electromagnetic_heat_source(
+                    this->multiphysics->get_dof_handler(
+                      PhysicsID::electromagnetics),
+                    this->multiphysics->get_solution(
+                      PhysicsID::electromagnetics),
+                    this->simulation_parameters.physical_properties_manager,
+                    dimensionality.electromagnetic_angular_frequency(
+                      this->simulation_parameters.multiphysics
+                        .time_harmonic_maxwell_parameters
+                        .electromagnetic_frequency),
+                    dimensionality.vacuum_permittivity(),
+                    dimensionality.vacuum_permeability());
             }
         }
 
@@ -1853,6 +2013,25 @@ CFDDEMSolver<dim, PropertiesIndex>::solve()
                 print_particles_summary();
             }
         }
+
+      // Thermal energy of the particles before the DEM iterations, for the
+      // energy balance calculated after them. The variable needs to be declared
+      // here to be in scope for the energy balance calculation after the DEM
+      // iterations.
+      [[maybe_unused]] double particle_thermal_energy_before_dem = 0.;
+      if constexpr (DEM::has_thermal_properties<PropertiesIndex>)
+        {
+          if (this->simulation_parameters.post_processing
+                .calculate_particle_energy_balance)
+            particle_thermal_energy_before_dem =
+              DEM::calculate_granular_statistics<
+                dim,
+                PropertiesIndex,
+                DEM::dem_statistic_variable::thermal_energy>(
+                this->particle_handler, this->mpi_communicator)
+                .total;
+        }
+
 
       // DEM iterations
       {
@@ -1899,6 +2078,16 @@ CFDDEMSolver<dim, PropertiesIndex>::solve()
       }
 
       contact_search_total_number += contact_search_counter;
+
+      // Energy balance of the particles over the DEM iterations
+      if constexpr (DEM::has_thermal_properties<PropertiesIndex>)
+        {
+          if (this->simulation_parameters.post_processing
+                .calculate_particle_energy_balance)
+            this->postprocess_particle_energy_balance(
+              particle_electromagnetic_powers,
+              particle_thermal_energy_before_dem);
+        }
 
       this->postprocess(false);
       this->postprocess_cfd_dem();

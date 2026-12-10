@@ -258,6 +258,25 @@ public:
 };
 
 /**
+ * @brief Electromagnetic powers of the heat source of the particles, summed
+ * over all the processes. The power dissipated at the quadrature points that
+ * no particle covers is lost: it is given to no particle. The power given to
+ * the particles is therefore the dissipated power minus the lost power, up to
+ * round-off.
+ */
+struct ParticleElectromagneticPowers
+{
+  /// Power dissipated by the electromagnetic fields in the mixture
+  double dissipated_power = 0.;
+
+  /// Power dissipated at the quadrature points that no particle covers
+  double dissipated_power_lost = 0.;
+
+  /// Sum of the electromagnetic heat sources of the particles
+  double power_given_to_particles = 0.;
+};
+
+/**
  * @brief Manage the calculation
  * of the projection of the particle fields onto a triangulation.
  *
@@ -474,8 +493,11 @@ public:
    * fields.
    * @param[in] vacuum_permittivity Vacuum permittivity.
    * @param[in] vacuum_permeability Vacuum permeability.
+   *
+   * @return Electromagnetic powers dissipated in the mixture, lost and given
+   * to the particles, summed over all the processes.
    */
-  void
+  ParticleElectromagneticPowers
   calculate_particle_electromagnetic_heat_source(
     const DoFHandler<dim>           &electromagnetics_dof_handler,
     const GlobalVectorType          &electromagnetics_solution,
@@ -849,9 +871,11 @@ private:
    * calculate_particle_electromagnetic_heat_source().
    * @param[in] vacuum_permeability See
    * calculate_particle_electromagnetic_heat_source().
+   *
+   * @return See calculate_particle_electromagnetic_heat_source().
    */
   template <Parameters::QCMFilterType filter_type>
-  void
+  ParticleElectromagneticPowers
   calculate_particle_electromagnetic_heat_source_impl(
     const DoFHandler<dim>           &electromagnetics_dof_handler,
     const GlobalVectorType          &electromagnetics_solution,

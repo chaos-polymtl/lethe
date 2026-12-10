@@ -1611,6 +1611,14 @@ namespace Parameters
     /// prefix for the total volume output in cfd-dem simulation
     std::string phase_volumes_output_name = "phase_volumes";
 
+    /// Enable calculation of the energy balance of the thermal particles in
+    /// cfd-dem simulation
+    bool calculate_particle_energy_balance = false;
+
+    /// Prefix for the energy balance output of the particles in cfd-dem
+    /// simulation
+    std::string particle_energy_balance_output_name = "particle_energy_balance";
+
     /// Enable output of Q-criterion field
     bool output_q_criterion = true;
 

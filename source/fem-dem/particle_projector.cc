@@ -27,7 +27,6 @@
 
 #include <deal.II/numerics/vector_tools.h>
 
-#include <iomanip> // TEMPORARY: precision of the conservation check
 #include <type_traits>
 
 using namespace dealii;
@@ -1647,7 +1646,7 @@ ParticleProjector<dim, PropertiesIndex>::calculate_field_projection_impl(
 
 
 template <int dim, typename PropertiesIndex>
-void
+ParticleElectromagneticPowers
 ParticleProjector<dim, PropertiesIndex>::
   calculate_particle_electromagnetic_heat_source(
     const DoFHandler<dim>           &electromagnetics_dof_handler,
@@ -1663,28 +1662,27 @@ ParticleProjector<dim, PropertiesIndex>::
   switch (void_fraction_parameters->qcm_filter_type)
     {
       case Parameters::QCMFilterType::spherical:
-        calculate_particle_electromagnetic_heat_source_impl<
+        return calculate_particle_electromagnetic_heat_source_impl<
           Parameters::QCMFilterType::spherical>(electromagnetics_dof_handler,
                                                 electromagnetics_solution,
                                                 physical_properties_manager,
                                                 angular_frequency,
                                                 vacuum_permittivity,
                                                 vacuum_permeability);
-        break;
       case Parameters::QCMFilterType::gaussian:
-        calculate_particle_electromagnetic_heat_source_impl<
+        return calculate_particle_electromagnetic_heat_source_impl<
           Parameters::QCMFilterType::gaussian>(electromagnetics_dof_handler,
                                                electromagnetics_solution,
                                                physical_properties_manager,
                                                angular_frequency,
                                                vacuum_permittivity,
                                                vacuum_permeability);
-        break;
       default:
         AssertThrow(
           false,
           ExcMessage(
             "Unhandled QCMFilterType in calculate_particle_electromagnetic_heat_source dispatcher."));
+        return ParticleElectromagneticPowers();
     }
 }
 
@@ -1692,7 +1690,7 @@ ParticleProjector<dim, PropertiesIndex>::
 
 template <int dim, typename PropertiesIndex>
 template <Parameters::QCMFilterType filter_type>
-void
+ParticleElectromagneticPowers
 ParticleProjector<dim, PropertiesIndex>::
   calculate_particle_electromagnetic_heat_source_impl(
     const DoFHandler<dim>           &electromagnetics_dof_handler,
@@ -1837,9 +1835,9 @@ ParticleProjector<dim, PropertiesIndex>::
 
       // Power dissipated in the locally owned cells, and the part of it
       // dissipated at quadrature points covered by no particle. The latter
-      // cannot be given to any particle.
-      double dissipated_power                   = 0.;
-      double dissipated_power_without_particles = 0.;
+      // cannot be given to any particle and is lost.
+      double dissipated_power      = 0.;
+      double dissipated_power_lost = 0.;
 
       for (const auto &cell : dof_handler->active_cell_iterators())
         {
@@ -1968,7 +1966,7 @@ ParticleProjector<dim, PropertiesIndex>::
                     total_weight;
                 }
               else
-                dissipated_power_without_particles += point_dissipated_power;
+                dissipated_power_lost += point_dissipated_power;
             }
         }
 
@@ -2093,27 +2091,18 @@ ParticleProjector<dim, PropertiesIndex>::
             }
         }
 
+      // Powers summed over all the processes. The power given to the particles
+      // equals the dissipated power minus the lost power, up to round-off.
       const MPI_Comm mpi_communicator = triangulation->get_mpi_communicator();
-      dissipated_power =
+      ParticleElectromagneticPowers electromagnetic_powers;
+      electromagnetic_powers.dissipated_power =
         Utilities::MPI::sum(dissipated_power, mpi_communicator);
-      dissipated_power_without_particles =
-        Utilities::MPI::sum(dissipated_power_without_particles,
-                            mpi_communicator);
-      power_given_to_particles =
+      electromagnetic_powers.dissipated_power_lost =
+        Utilities::MPI::sum(dissipated_power_lost, mpi_communicator);
+      electromagnetic_powers.power_given_to_particles =
         Utilities::MPI::sum(power_given_to_particles, mpi_communicator);
 
-      // The power given to the particles equals the dissipated power minus the
-      // power dissipated at the quadrature points without particles, up to
-      // round-off
-      // TEMPORARY: precision 12 for the conservation check, remove the two
-      // setprecision and the iomanip include afterwards
-      pcout << std::setprecision(12)
-            << "Electromagnetic power dissipated in the mixture: "
-            << dissipated_power << " (at quadrature points without particles: "
-            << dissipated_power_without_particles << ")" << std::endl;
-      pcout << "Electromagnetic power given to the particles: "
-            << power_given_to_particles << std::endl
-            << std::setprecision(6);
+      return electromagnetic_powers;
     }
   else
     {
@@ -2122,6 +2111,7 @@ ParticleProjector<dim, PropertiesIndex>::
         ExcMessage(
           "The electromagnetic heat source of the particles requires thermal "
           "particles (solver type = dem_mp)."));
+      return ParticleElectromagneticPowers();
     }
 }
 

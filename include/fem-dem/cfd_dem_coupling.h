@@ -297,6 +297,22 @@ protected:
   postprocess_cfd_dem();
 
   /**
+   * @brief Add the energy balance of the thermal particles over the current
+   * CFD time step to the particle energy balance table, write the table in the
+   * output folder at the post-processing output frequency, and print the
+   * balance when the post-processing is verbose.
+   *
+   * @param[in] electromagnetic_powers Electromagnetic powers dissipated in the
+   * mixture, lost and given to the particles over the time step.
+   * @param[in] particle_thermal_energy_before_dem Thermal energy of the
+   * particles before the DEM iterations of the time step.
+   */
+  void
+  postprocess_particle_energy_balance(
+    const ParticleElectromagneticPowers &electromagnetic_powers,
+    const double                         particle_thermal_energy_before_dem);
+
+  /**
    * @brief Calculate dynamic flow control accounting for void fraction.
    *
    * Performs dynamic flow control calculations that incorporate the local
@@ -509,6 +525,9 @@ protected:
   /// TableHandler for post-processing phase volume calculations
   /// Stores total fluid volume and total particle volume data
   TableHandler table_phase_volumes;
+
+  /// TableHandler for the energy balance of the thermal particles
+  TableHandler table_particle_energy_balance;
 
   /// Pointer to DEM action manager for handling DEM-specific operations
   DEMActionManager *dem_action_manager;
