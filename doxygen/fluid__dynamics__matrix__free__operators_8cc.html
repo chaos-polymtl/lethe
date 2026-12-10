@@ -106,7 +106,7 @@ $(function() {
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for fluid_dynamics_matrix_free_operators.cc:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="fluid__dynamics__matrix__free__operators_8cc__incl.svg" width="3071" height="646"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="fluid__dynamics__matrix__free__operators_8cc__incl.svg" width="3242" height="646"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="fluid__dynamics__matrix__free__operators_8cc_source.html">Go to the source code of this file.</a></p>
@@ -115,8 +115,63 @@ Include dependency graph for fluid_dynamics_matrix_free_operators.cc:</div>
 Functions</h2></td></tr>
 <tr class="memitem:a3b586bfd310632eb0c877a0042cae50f" id="r_a3b586bfd310632eb0c877a0042cae50f"><td class="memTemplParams" colspan="2">template&lt;int dim, int spacedim&gt; </td></tr>
 <tr class="memitem:a3b586bfd310632eb0c877a0042cae50f template"><td class="memItemLeft" align="right" valign="top">const Table&lt; 2, bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b586bfd310632eb0c877a0042cae50f">create_bool_dof_mask</a> (const FiniteElement&lt; dim, spacedim &gt; &amp;fe, const Quadrature&lt; dim &gt; &amp;quadrature)</td></tr>
+<tr class="memitem:af6f18d5c72dd866a2c85148ed5c9e874" id="r_af6f18d5c72dd866a2c85148ed5c9e874"><td class="memTemplParams" colspan="2">template&lt;int dim, int n_components, typename Number&gt; </td></tr>
+<tr class="memitem:af6f18d5c72dd866a2c85148ed5c9e874 template"><td class="memItemLeft" align="right" valign="top">Tensor&lt; 1, dim, VectorizedArray&lt; Number &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6f18d5c72dd866a2c85148ed5c9e874">angular_velocity_cross_product</a> (const Tensor&lt; 1, 3 &gt; &amp;angular_velocity, const Tensor&lt; 1, n_components, VectorizedArray&lt; Number &gt; &gt; &amp;vector)</td></tr>
+<tr class="memitem:a383df2585a3d102ade21636c8a4f26c2" id="r_a383df2585a3d102ade21636c8a4f26c2"><td class="memTemplParams" colspan="2">template&lt;int dim, int n_components, typename Number&gt; </td></tr>
+<tr class="memitem:a383df2585a3d102ade21636c8a4f26c2 template"><td class="memItemLeft" align="right" valign="top">Tensor&lt; 1, dim, VectorizedArray&lt; Number &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a383df2585a3d102ade21636c8a4f26c2">rotating_frame_acceleration</a> (const Tensor&lt; 1, 3 &gt; &amp;angular_velocity, const Tensor&lt; 1, n_components, VectorizedArray&lt; Number &gt; &gt; &amp;velocity, const Point&lt; dim, VectorizedArray&lt; Number &gt; &gt; &amp;position)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="af6f18d5c72dd866a2c85148ed5c9e874" name="af6f18d5c72dd866a2c85148ed5c9e874"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6f18d5c72dd866a2c85148ed5c9e874">&#9670;&#160;</a></span>angular_velocity_cross_product()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim, int n_components, typename Number&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Tensor&lt; 1, dim, VectorizedArray&lt; Number &gt; &gt; angular_velocity_cross_product </td>
+          <td>(</td>
+          <td class="paramtype">const Tensor&lt; 1, 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>angular_velocity</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Tensor&lt; 1, n_components, VectorizedArray&lt; Number &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>vector</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cross product of the angular velocity of the rotating frame with a vector. In 2D, the angular velocity is along z. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions. </td></tr>
+    <tr><td class="paramname">n_components</td><td>Number of components of <code class="param">vector</code>, of which only the first <code class="param">dim</code> are used. </td></tr>
+    <tr><td class="paramname">Number</td><td>Abstract type for number across the class (i.e., double).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">angular_velocity</td><td>Angular velocity of the rotating frame. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">vector</td><td>Vector multiplied by the angular velocity.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>\(\boldsymbol{\omega} \times \mathbf{v}\). </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__matrix__free__operators_8cc_source.html#l00092">92</a> of file <a class="el" href="fluid__dynamics__matrix__free__operators_8cc_source.html">fluid_dynamics_matrix_free_operators.cc</a>.</p>
+
+</div>
+</div>
 <a id="a3b586bfd310632eb0c877a0042cae50f" name="a3b586bfd310632eb0c877a0042cae50f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3b586bfd310632eb0c877a0042cae50f">&#9670;&#160;</a></span>create_bool_dof_mask()</h2>
 
@@ -156,6 +211,66 @@ template&lt;int dim, int spacedim&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>Table&lt;2, bool&gt; Boolean mask with pairs of dof indices. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="fluid__dynamics__matrix__free__operators_8cc_source.html#l00029">29</a> of file <a class="el" href="fluid__dynamics__matrix__free__operators_8cc_source.html">fluid_dynamics_matrix_free_operators.cc</a>.</p>
+
+</div>
+</div>
+<a id="a383df2585a3d102ade21636c8a4f26c2" name="a383df2585a3d102ade21636c8a4f26c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a383df2585a3d102ade21636c8a4f26c2">&#9670;&#160;</a></span>rotating_frame_acceleration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim, int n_components, typename Number&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Tensor&lt; 1, dim, VectorizedArray&lt; Number &gt; &gt; rotating_frame_acceleration </td>
+          <td>(</td>
+          <td class="paramtype">const Tensor&lt; 1, 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>angular_velocity</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Tensor&lt; 1, n_components, VectorizedArray&lt; Number &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>velocity</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Point&lt; dim, VectorizedArray&lt; Number &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>position</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Coriolis and centrifugal accelerations of the single rotating frame,  \(2\boldsymbol{\omega} \times \mathbf{u} + \boldsymbol{\omega} \times
+(\boldsymbol{\omega} \times \mathbf{r})\), with the rotation axis passing through the origin. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions. </td></tr>
+    <tr><td class="paramname">n_components</td><td>Number of components of <code class="param">velocity</code>, of which only the first <code class="param">dim</code> are used. </td></tr>
+    <tr><td class="paramname">Number</td><td>Abstract type for number across the class (i.e., double).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">angular_velocity</td><td>Angular velocity of the rotating frame. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">velocity</td><td>Velocity in the rotating frame. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">position</td><td>Position of the quadrature points.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Sum of the Coriolis and centrifugal accelerations. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="fluid__dynamics__matrix__free__operators_8cc_source.html#l00136">136</a> of file <a class="el" href="fluid__dynamics__matrix__free__operators_8cc_source.html">fluid_dynamics_matrix_free_operators.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="fluid__dynamics__matrix__free__operators_8cc_source.html#l00092">angular_velocity_cross_product()</a>, and <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>.</p>
 
 </div>
 </div>
