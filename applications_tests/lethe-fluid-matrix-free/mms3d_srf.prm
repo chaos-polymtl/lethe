@@ -1,6 +1,12 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
+# This test verifies the single rotating frame (SRF) in the matrix-free solver
+# with a 3D manufactured solution (Q2-Q2, omega = (1, 2, 3)) and the gcmg
+# preconditioner. The Coriolis and centrifugal accelerations are added to the
+# source term, so the errors only converge if the solver includes them. The
+# errors must be the same as in lethe-fluid/mms3d_srf (matrix-based).
+
 # Listing of Parameters
 #----------------------
 
