@@ -2037,8 +2037,8 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
         {
           // +(v,2ω×δu) and +2ω×δu
           const auto coriolis =
-            2. * angular_velocity_cross_product<dim>(this->angular_velocity,
-                                                     value);
+            2. *
+            angular_velocity_cross_product<dim>(this->angular_velocity, value);
           for (int i = 0; i < dim; ++i)
             {
               value_result[i] += coriolis[i];
@@ -2633,8 +2633,8 @@ NavierStokesNonNewtonianStabilizedOperator<dim, number>::do_cell_integral_local(
         {
           // +(v,2ω×δu), +(2ω×δu)·τ∇q and +(2ω×δu)τ(u_adv·∇)v
           const auto coriolis =
-            2. * angular_velocity_cross_product<dim>(this->angular_velocity,
-                                                     value);
+            2. *
+            angular_velocity_cross_product<dim>(this->angular_velocity, value);
           for (int i = 0; i < dim; ++i)
             {
               value_result[i] += coriolis[i];
