@@ -5,7 +5,7 @@ Running on 1 MPI rank(s)...
    Number of tracer degrees of freedom: 2304
 Tracer statistics: 
 	     Min: 0.000000e+00
-	     Max: 2.225074e-308
+	     Max: 0.000000e+00
 	 Average: 0.000000e+00
 	 Std-Dev: 0.000000e+00
 ------------------
