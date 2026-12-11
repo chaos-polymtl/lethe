@@ -251,11 +251,21 @@ Multiphysics Post-processing
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * ``calculate tracer statistics``: controls if calculation of tracer statistics is enabled. Statistics include: minimum, maximum, average and standard-deviation.
+
+    * ``tracer statistics name``: output filename for tracer statistics calculations.
+
+* ``calculate tracer flow rate``: controls if the tracer flow rate through every boundary is calculated. For every boundary :math:`\Gamma`, the tracer flow rate :math:`F` is the sum of its diffusive and advective fluxes:
+
+  .. math::
+      F = \int_{\Gamma} \left( D \nabla \phi \cdot \mathbf{n} - \phi \, \mathbf{u} \cdot \mathbf{n} \right) d \Gamma
+
+  with :math:`\phi` the tracer concentration inside the domain, :math:`D` the tracer diffusivity, :math:`\mathbf{u}` the velocity and :math:`\mathbf{n}` the outward normal vector, so that the flow rate is positive where the tracer enters the domain.
+
     .. warning::
 
         Do not forget to ``set tracer = true`` in the :doc:`multiphysics` subsection of the ``.prm``.
 
-    * ``tracer statistics name``: output filename for tracer statistics calculations.
+    * ``tracer flow rate name``: output filename for tracer flow rate calculations.
 
 * ``calculate qmom statistics``: controls if calculation of the statistics of the scalars and moments of the QMOM physics is enabled. Statistics include: minimum, maximum, average and standard-deviation of each scalar and moment. The output table has one column per statistic and per field, named after the field, for example ``moment_0_average``.
 
@@ -270,7 +280,7 @@ Multiphysics Post-processing
   .. math::
       Q = \int_{\Gamma} \mathbf{u} \cdot \mathbf{n} \, d \Gamma, \qquad F_c = \int_{\Gamma} \zeta_c \, \mathbf{u} \cdot \mathbf{n} \, d \Gamma
 
-  with :math:`\mathbf{u}` the velocity and :math:`\mathbf{n}` the outward normal vector, so that the flow rates are positive where the flow leaves the domain. :math:`F_c` is the flux of the upwind discretization of the QMOM physics: :math:`\zeta_c` is the value inside the domain where the flow leaves it, and the value imposed by the ``dirichlet`` boundary condition where the flow enters it. Nothing enters through an ``outlet`` boundary and :math:`F_c = 0` through a ``noflux`` boundary.
+  with :math:`\mathbf{u}` the velocity and :math:`\mathbf{n}` the outward normal vector, so that the flow rates are positive where the flow leaves the domain. :math:`\zeta_c` is the value of the scalar or moment inside the domain.
 
     .. warning::
 
