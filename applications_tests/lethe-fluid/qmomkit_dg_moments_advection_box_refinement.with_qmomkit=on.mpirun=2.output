@@ -49,10 +49,10 @@ QMOM flow rates
 ----------------
 Boundary 0
 	 volumetric flow rate: -5.000000e-02
-	 moment_0 flow rate: -4.968585e+16
-	 moment_1 flow rate: -5.197278e+09
-	 moment_2 flow rate: -5.948476e+02
-	 moment_3 flow rate: -7.449412e-05
+	 moment_0 flow rate: -4.968679e+16
+	 moment_1 flow rate: -5.197377e+09
+	 moment_2 flow rate: -5.948589e+02
+	 moment_3 flow rate: -7.449553e-05
 Boundary 1
 	 volumetric flow rate: 5.000000e-02
 	 moment_0 flow rate: 4.968935e+16
@@ -85,10 +85,10 @@ QMOM flow rates
 ----------------
 Boundary 0
 	 volumetric flow rate: -5.000000e-02
-	 moment_0 flow rate: -4.921473e+16
-	 moment_1 flow rate: -5.147998e+09
-	 moment_2 flow rate: -5.892073e+02
-	 moment_3 flow rate: -7.378777e-05
+	 moment_0 flow rate: -4.921662e+16
+	 moment_1 flow rate: -5.148195e+09
+	 moment_2 flow rate: -5.892299e+02
+	 moment_3 flow rate: -7.379060e-05
 Boundary 1
 	 volumetric flow rate: 5.000000e-02
 	 moment_0 flow rate: 4.922190e+16
@@ -121,10 +121,10 @@ QMOM flow rates
 ----------------
 Boundary 0
 	 volumetric flow rate: -5.000000e-02
-	 moment_0 flow rate: -4.843024e+16
-	 moment_1 flow rate: -5.065938e+09
-	 moment_2 flow rate: -5.798152e+02
-	 moment_3 flow rate: -7.261158e-05
+	 moment_0 flow rate: -4.843237e+16
+	 moment_1 flow rate: -5.066160e+09
+	 moment_2 flow rate: -5.798407e+02
+	 moment_3 flow rate: -7.261477e-05
 Boundary 1
 	 volumetric flow rate: 5.000000e-02
 	 moment_0 flow rate: 4.844073e+16
@@ -157,10 +157,10 @@ QMOM flow rates
 ----------------
 Boundary 0
 	 volumetric flow rate: -5.000000e-02
-	 moment_0 flow rate: -4.764729e+16
-	 moment_1 flow rate: -4.984040e+09
-	 moment_2 flow rate: -5.704417e+02
-	 moment_3 flow rate: -7.143770e-05
+	 moment_0 flow rate: -4.764826e+16
+	 moment_1 flow rate: -4.984141e+09
+	 moment_2 flow rate: -5.704533e+02
+	 moment_3 flow rate: -7.143916e-05
 Boundary 1
 	 volumetric flow rate: 5.000000e-02
 	 moment_0 flow rate: 4.765993e+16
@@ -193,10 +193,10 @@ QMOM flow rates
 ----------------
 Boundary 0
 	 volumetric flow rate: -5.000000e-02
-	 moment_0 flow rate: -4.686667e+16
-	 moment_1 flow rate: -4.902384e+09
-	 moment_2 flow rate: -5.610959e+02
-	 moment_3 flow rate: -7.026731e-05
+	 moment_0 flow rate: -4.686545e+16
+	 moment_1 flow rate: -4.902256e+09
+	 moment_2 flow rate: -5.610813e+02
+	 moment_3 flow rate: -7.026548e-05
 Boundary 1
 	 volumetric flow rate: 5.000000e-02
 	 moment_0 flow rate: 4.688176e+16
@@ -229,10 +229,10 @@ QMOM flow rates
 ----------------
 Boundary 0
 	 volumetric flow rate: -5.000000e-02
-	 moment_0 flow rate: -4.608914e+16
-	 moment_1 flow rate: -4.821052e+09
-	 moment_2 flow rate: -5.517872e+02
-	 moment_3 flow rate: -6.910156e-05
+	 moment_0 flow rate: -4.608505e+16
+	 moment_1 flow rate: -4.820624e+09
+	 moment_2 flow rate: -5.517382e+02
+	 moment_3 flow rate: -6.909542e-05
 Boundary 1
 	 volumetric flow rate: 5.000000e-02
 	 moment_0 flow rate: 4.610764e+16
@@ -265,10 +265,10 @@ QMOM flow rates
 ----------------
 Boundary 0
 	 volumetric flow rate: -5.000000e-02
-	 moment_0 flow rate: -4.531547e+16
-	 moment_1 flow rate: -4.740124e+09
-	 moment_2 flow rate: -5.425246e+02
-	 moment_3 flow rate: -6.794159e-05
+	 moment_0 flow rate: -4.530812e+16
+	 moment_1 flow rate: -4.739356e+09
+	 moment_2 flow rate: -5.424367e+02
+	 moment_3 flow rate: -6.793058e-05
 Boundary 1
 	 volumetric flow rate: 5.000000e-02
 	 moment_0 flow rate: 4.533842e+16
@@ -301,10 +301,10 @@ QMOM flow rates
 ----------------
 Boundary 0
 	 volumetric flow rate: -5.000000e-02
-	 moment_0 flow rate: -4.454642e+16
-	 moment_1 flow rate: -4.659680e+09
-	 moment_2 flow rate: -5.333175e+02
-	 moment_3 flow rate: -6.678856e-05
+	 moment_0 flow rate: -4.453564e+16
+	 moment_1 flow rate: -4.658552e+09
+	 moment_2 flow rate: -5.331885e+02
+	 moment_3 flow rate: -6.677240e-05
 Boundary 1
 	 volumetric flow rate: 5.000000e-02
 	 moment_0 flow rate: 4.457466e+16
@@ -337,10 +337,10 @@ QMOM flow rates
 ----------------
 Boundary 0
 	 volumetric flow rate: -5.000000e-02
-	 moment_0 flow rate: -4.378275e+16
-	 moment_1 flow rate: -4.579798e+09
-	 moment_2 flow rate: -5.241747e+02
-	 moment_3 flow rate: -6.564359e-05
+	 moment_0 flow rate: -4.376851e+16
+	 moment_1 flow rate: -4.578308e+09
+	 moment_2 flow rate: -5.240042e+02
+	 moment_3 flow rate: -6.562223e-05
 Boundary 1
 	 volumetric flow rate: 5.000000e-02
 	 moment_0 flow rate: 4.381690e+16
@@ -373,10 +373,10 @@ QMOM flow rates
 ----------------
 Boundary 0
 	 volumetric flow rate: -5.000000e-02
-	 moment_0 flow rate: -4.302522e+16
-	 moment_1 flow rate: -4.500558e+09
-	 moment_2 flow rate: -5.151054e+02
-	 moment_3 flow rate: -6.450782e-05
+	 moment_0 flow rate: -4.300754e+16
+	 moment_1 flow rate: -4.498709e+09
+	 moment_2 flow rate: -5.148937e+02
+	 moment_3 flow rate: -6.448131e-05
 Boundary 1
 	 volumetric flow rate: 5.000000e-02
 	 moment_0 flow rate: 4.306566e+16
@@ -409,10 +409,10 @@ QMOM flow rates
 ----------------
 Boundary 0
 	 volumetric flow rate: -5.000000e-02
-	 moment_0 flow rate: -4.227458e+16
-	 moment_1 flow rate: -4.422038e+09
-	 moment_2 flow rate: -5.061186e+02
-	 moment_3 flow rate: -6.338238e-05
+	 moment_0 flow rate: -4.225352e+16
+	 moment_1 flow rate: -4.419836e+09
+	 moment_2 flow rate: -5.058665e+02
+	 moment_3 flow rate: -6.335081e-05
 Boundary 1
 	 volumetric flow rate: 5.000000e-02
 	 moment_0 flow rate: 4.232152e+16
