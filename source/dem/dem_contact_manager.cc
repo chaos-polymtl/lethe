@@ -51,7 +51,7 @@ DEMContactManager<dim, PropertiesIndex>::execute_cell_neighbors_search(
 template <int dim, typename PropertiesIndex>
 void
 DEMContactManager<dim, PropertiesIndex>::
-  filter_background_cell_candidates_for_each_triangles(
+  filter_background_cell_candidates_for_each_solid_surface(
     const typename dem_data_structures<
       dim>::solid_surfaces_triangles_to_their_background_cells
       &mapped_background_cells_onto_triangles)
@@ -312,7 +312,7 @@ DEMContactManager<dim, PropertiesIndex>::execute_particle_wall_broad_search(
       // Particle to solid surfaces broad search
       if (action_manager->check_solid_objects_enabled())
         {
-          particle_solid_surfaces_contact_search<dim>(
+          filter_background_cell_candidates<dim>(
             filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
             particle_handler,
             background_cell_candidates_for_each_triangles_of_each_solid_surface);
@@ -355,7 +355,7 @@ DEMContactManager<dim, PropertiesIndex>::execute_particle_wall_broad_search(
       // Particle solid surface broad search
       if (action_manager->check_solid_objects_enabled())
         {
-          particle_solid_surfaces_contact_search<dim>(
+          filter_background_cell_candidates<dim>(
             filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
             particle_handler,
             background_cell_candidates_for_each_triangles_of_each_solid_surface,
