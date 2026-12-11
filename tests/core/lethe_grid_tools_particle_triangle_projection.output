@@ -47,3 +47,8 @@ DEAL::  In the plane, far from the triangle
 DEAL::  Distance check: pass, contact type: edge
 DEAL::  Projection point: 0.500000 0.500000 0.000000
 DEAL::  Normal vector: 0.707107 0.707107 0.000000
+DEAL::  Obtuse triangle, vertex region of vertex 0
+DEAL::  Distance check: pass, contact type: vertex
+DEAL::  Projection point: -0.150000 0.150000 0.000000
+DEAL::  Normal vector: -0.703526 -0.703526 0.100504
+DEAL::  Distance: 0.497494
