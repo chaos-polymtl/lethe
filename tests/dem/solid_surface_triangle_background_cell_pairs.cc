@@ -77,7 +77,7 @@ using namespace dealii;
  */
 void
 print_pairs(const typename DEM::dem_data_structures<
-            3>::triangle_background_cell_candidates &pairs)
+            3>::triangles_to_their_background_cells &pairs)
 {
   for (const auto &[triangle, background_cells] : pairs)
     {
@@ -138,9 +138,9 @@ test()
   // 1. Mapping that map_solid_in_background_triangulation() would compute:
   // the cells whose center is at distance 0 or 1 from the triangle
   const typename DEM::dem_data_structures<
-    3>::solid_surfaces_triangles_to_their_background_cells::value_type
-    mapped_triangles = {{left_triangle, background_cells(0, 4)},
-                        {right_triangle, background_cells(2, 6)}};
+    3>::triangles_to_their_background_cells mapped_triangles = {
+    {left_triangle, background_cells(0, 4)},
+    {right_triangle, background_cells(2, 6)}};
 
   deallog << "Background cells mapped to each triangle (given by the test)"
           << std::endl;
@@ -152,7 +152,7 @@ test()
   find_full_cell_neighbors<3>(background_triangulation,
                               cells_total_neighbor_list);
 
-  typename DEM::dem_data_structures<3>::triangle_background_cell_candidates
+  typename DEM::dem_data_structures<3>::triangles_to_their_background_cells
     triangle_background_cell_candidates;
   find_triangle_background_cell_candidates<3>(
     mapped_triangles,

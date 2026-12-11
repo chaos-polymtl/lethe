@@ -88,7 +88,7 @@ template <int dim>
 void
 particle_solid_surface_fine_search(
   const typename DEM::dem_data_structures<dim>::
-    triangle_background_cell_candidates &triangle_background_cell_candidates,
+    triangles_to_their_background_cells &triangle_background_cell_candidates,
   const Particles::ParticleHandler<dim> &particle_handler,
   typename DEM::dem_data_structures<
     dim>::triangle_to_particles_potentially_in_contact

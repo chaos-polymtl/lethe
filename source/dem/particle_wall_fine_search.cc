@@ -167,7 +167,7 @@ particle_floating_wall_fine_search(
 template <int dim>
 void
 particle_solid_surface_fine_search(
-  const typename dem_data_structures<dim>::triangle_background_cell_candidates
+  const typename dem_data_structures<dim>::triangles_to_their_background_cells
                                         &triangle_background_cell_candidates,
   const Particles::ParticleHandler<dim> &particle_handler,
   typename dem_data_structures<
@@ -333,7 +333,7 @@ particle_floating_wall_fine_search<3>(
 
 template void
 particle_solid_surface_fine_search<2>(
-  const dem_data_structures<2>::triangle_background_cell_candidates
+  const dem_data_structures<2>::triangles_to_their_background_cells
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<2> &particle_handler,
   dem_data_structures<2>::triangle_to_particles_potentially_in_contact
@@ -341,7 +341,7 @@ particle_solid_surface_fine_search<2>(
 
 template void
 particle_solid_surface_fine_search<3>(
-  const dem_data_structures<3>::triangle_background_cell_candidates
+  const dem_data_structures<3>::triangles_to_their_background_cells
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<3> &particle_handler,
   dem_data_structures<3>::triangle_to_particles_potentially_in_contact

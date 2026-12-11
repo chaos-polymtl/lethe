@@ -144,38 +144,31 @@ find_particle_floating_wall_contact_pairs(
   const AdaptiveSparseContacts<dim, PropertiesIndex> &sparse_contacts_object);
 
 /**
- * @brief Find the (triangle, [candidate background cell]) pairs of a solid
- * surface. The particles located in those candidate background cells are the
- * contact candidates of the triangle of the pair.
- *
- * The background cells of a triangle are the background cells to which the
- * triangle is mapped and their neighbors. This function is called after each
- * mapping of the solid surface; the broad search then only keeps the
- * background cells that holds at least one particle right now.
+ * @brief Find the background cell candidates of the triangles of a specific
+ * solid surface. A background cell candidate is a cell that got mapped onto
+ * that same triangle or that is a neighbor to a mapped cell.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  *
- * @param[in] mapped_background_cells Vector of pairs of one solid surface. Each
- * pair holds a triangle of the solid surface and the locally owned background
- * cells to which it is mapped.
+ * @param[in] mapped_background_cells Vector of pairs associated with a specific
+ * solid surface. Each pair holds a triangle of that solid surface and the
+ * locally owned background cells to which it is mapped.
  * @param[in] cells_total_neighbor_list For each locally owned cell, the cell
  * itself and the locally owned cells that share a vertex with it. The key is
  * the global active cell index of the cell, the value is a vector of the cell
  * iterators.
- * @param[out] triangles_background_cells_candidates One (triangle, [background
- * cell]) pair per triangle mapped to a background cell of this processor, in
- * the order of the triangle active cell indices. Each background cell appears
- * once per triangle.
+ * @param[out] triangles_background_cells_candidates ector of pairs associated
+ * with a specific solid surface. Each pair holds a triangle and its candidates
+ * background cells.
  */
 template <int dim>
 void
 find_triangle_background_cell_candidates(
   const typename DEM::dem_data_structures<
-    dim>::solid_surfaces_triangles_to_their_background_cells::value_type
-    &mapped_background_cells,
+    dim>::triangles_to_their_background_cells &mapped_background_cells,
   const typename DEM::dem_data_structures<dim>::cells_total_neighbor_list
     &cells_total_neighbor_list,
-  typename DEM::dem_data_structures<dim>::triangle_background_cell_candidates
+  typename DEM::dem_data_structures<dim>::triangles_to_their_background_cells
     &triangles_background_cells_candidates);
 
 /**
