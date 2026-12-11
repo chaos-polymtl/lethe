@@ -121,8 +121,9 @@ BackgroundCellsSearchTree<spacedim>::build(
       const Point<spacedim> center   = background_cell->center();
       const double          diameter = background_cell->diameter();
 
-      // The bounding box is a cube, centered at the background cell center.
-      // The cube sides are a cell diameter.
+      // The cube is centered at the background cell center and its width
+      // is twice the cell diameter (slightly enlarged). The cell diameter is
+      // define a the maximum distance between all of its vertex.
       BoundingBox<spacedim> cube(center);
       cube.extend(diameter * (1. + cube_enlargement_relative_tolerance));
 
@@ -146,7 +147,7 @@ template <int dim, int spacedim>
 std::vector<std::pair<
   typename Triangulation<dim, spacedim>::active_cell_iterator,
   std::vector<typename Triangulation<spacedim>::active_cell_iterator>>>
-SerialSolid<dim, spacedim>::map_solid_in_background_triangulation(
+SerialSolid<dim, spacedim>::map_background_cells_to_triangles(
   const BackgroundCellsSearchTree<spacedim> &background_cells_search_tree)
 {
   // Each pair contained in this vector stores the mapped background cells for
