@@ -395,13 +395,13 @@ DEMContactManager<dim, PropertiesIndex>::
   // potentially in contact with the triangle.
   // The value associated with each key is the contact_info between that same
   // triangle and that same particle.
-  particle_solid_surface_potentially_in_contact.resize(
+  triangles_to_their_particles_potentially_in_contact.resize(
     solid_surfaces_triangle_background_cell_candidates.size());
 
   particle_solid_surface_fine_search<dim>(
     solid_surfaces_triangle_background_cell_candidates[solid_index],
     particle_handler,
-    particle_solid_surface_potentially_in_contact[solid_index]);
+    triangles_to_their_particles_potentially_in_contact[solid_index]);
 }
 
 template <int dim, typename PropertiesIndex>

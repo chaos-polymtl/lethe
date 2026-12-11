@@ -239,10 +239,10 @@ public:
    * @brief Return the particle-floating mesh contact container.
    */
   inline typename dem_data_structures<
-    dim>::particle_solid_surface_potentially_in_contact &
-  get_particle_solid_surface_potentially_in_contact()
+    dim>::triangles_to_their_particles_potentially_in_contact &
+  get_triangles_to_their_particles_potentially_in_contact()
   {
-    return particle_solid_surface_potentially_in_contact;
+    return triangles_to_their_particles_potentially_in_contact;
   }
 
   /**
@@ -402,8 +402,8 @@ private:
   // Container with all the contact information of the solid objects
   // potentiality in contact  with the particles
   typename dem_data_structures<
-    dim>::particle_solid_surface_potentially_in_contact
-    particle_solid_surface_potentially_in_contact;
+    dim>::triangles_to_their_particles_potentially_in_contact
+    triangles_to_their_particles_potentially_in_contact;
   typename dem_data_structures<dim>::particle_wall_in_contact
     particle_floating_wall_in_contact;
   typename dem_data_structures<dim>::particle_wall_in_contact

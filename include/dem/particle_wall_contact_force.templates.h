@@ -223,8 +223,8 @@ ParticleWallContactForce<dim,
                          rolling_friction_model>::
   calculate_particle_solid_object_contact(
     typename DEM::dem_data_structures<
-      dim>::particle_solid_surface_potentially_in_contact
-                &particle_solid_surface_potentially_in_contact,
+      dim>::triangles_to_their_particles_potentially_in_contact
+                &triangles_to_their_particles_potentially_in_contact,
     const double dt,
     const std::vector<std::shared_ptr<SerialSolid<dim - 1, dim>>> &solids,
     ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome)
@@ -266,9 +266,9 @@ ParticleWallContactForce<dim,
       contact_record.clear();
 
       typename DEM::dem_data_structures<
-        dim>::triangle_from_mesh_to_particles_potentially_in_contact
+        dim>::triangle_to_particles_potentially_in_contact
         &particle_floating_mesh_potential_contact_pair =
-          particle_solid_surface_potentially_in_contact[solid_counter];
+          triangles_to_their_particles_potentially_in_contact[solid_counter];
 
       // Reserve for an upper bound on the number of distinct particles this
       // solid's contact record will hold (the same particle may appear near

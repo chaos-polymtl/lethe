@@ -91,7 +91,7 @@ particle_solid_surface_fine_search(
     triangle_background_cell_candidates &triangle_background_cell_candidates,
   const Particles::ParticleHandler<dim> &particle_handler,
   typename DEM::dem_data_structures<
-    dim>::triangle_from_mesh_to_particles_potentially_in_contact
+    dim>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);
 
 #endif

@@ -174,7 +174,7 @@ namespace DEM
     // Map of triangle cell iterator. Each triangle has its own sub map that
     // stores its contact candidates.
     // A contact candidate is
-    using triangle_from_mesh_to_particles_potentially_in_contact =
+    using triangle_to_particles_potentially_in_contact =
       ankerl::unordered_dense::map<
         typename Triangulation<dim - 1, dim>::active_cell_iterator,
         ankerl::unordered_dense::map<types::particle_index,
@@ -182,8 +182,8 @@ namespace DEM
         cut_cell_hash<dim>>;
 
     // [<cell iterator, <particle id, particle-wall info>>]
-    using particle_solid_surface_potentially_in_contact =
-      std::vector<triangle_from_mesh_to_particles_potentially_in_contact>;
+    using triangles_to_their_particles_potentially_in_contact =
+      std::vector<triangle_to_particles_potentially_in_contact>;
 
     // <particle id, [particle id]>
     using particle_particle_candidates =
