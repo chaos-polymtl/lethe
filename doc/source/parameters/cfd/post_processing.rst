@@ -270,7 +270,7 @@ Multiphysics Post-processing
   .. math::
       Q = \int_{\Gamma} \mathbf{u} \cdot \mathbf{n} \, d \Gamma, \qquad F_c = \int_{\Gamma} \zeta_c \, \mathbf{u} \cdot \mathbf{n} \, d \Gamma
 
-  with :math:`\mathbf{u}` the velocity and :math:`\mathbf{n}` the outward normal vector, so that the flow rates are positive where the flow leaves the domain. :math:`F_c` is the flux of the upwind discretization of the QMOM physics: :math:`\zeta_c` is the value inside the domain where the flow leaves it, and the value imposed by the ``dirichlet`` boundary condition where the flow enters it. Nothing enters through an ``outlet`` boundary and :math:`F_c = 0` through a ``noflux`` boundary. The flux-weighted (mixing-cup) average of a scalar or moment over an outflow boundary is :math:`F_c / Q`: for the moments, they are the moments of the particle size distribution of the fluid leaving the domain through this boundary.
+  with :math:`\mathbf{u}` the velocity and :math:`\mathbf{n}` the outward normal vector, so that the flow rates are positive where the flow leaves the domain. :math:`F_c` is the flux of the upwind discretization of the QMOM physics: :math:`\zeta_c` is the value inside the domain where the flow leaves it, and the value imposed by the ``dirichlet`` boundary condition where the flow enters it. Nothing enters through an ``outlet`` boundary and :math:`F_c = 0` through a ``noflux`` boundary.
 
     .. warning::
 
