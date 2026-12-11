@@ -9,6 +9,10 @@
 # distribution of the nuclei, the right half (second rank) is empty. The number
 # density is therefore 1e17 (x < 0.5) + 1e19 t. Checks that both ranks call the
 # same collective operations.
+#
+# Checks the QMOM statistics over the ranks: the minimum of moment_0 is 1e19 t,
+# on the second rank, its maximum 1e17 + 1e19 t, on the first rank, its average
+# 5e16 + 1e19 t and its standard deviation 5e16.
 
 set dimension = 2
 
@@ -90,6 +94,15 @@ end
 
 subsection multiphysics
   set qmom = true
+end
+
+#---------------------------------------------------
+# Post-processing
+#---------------------------------------------------
+
+subsection post-processing
+  set verbosity                 = verbose
+  set calculate qmom statistics = true
 end
 
 #---------------------------------------------------

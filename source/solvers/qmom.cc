@@ -55,6 +55,7 @@
 #include <cmath>
 #include <fstream>
 #include <iomanip>
+#include <limits>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -345,6 +346,24 @@ QMOM<dim>::postprocess(bool first_iteration)
           this->pcout << "Relative L2 error "
                       << this->component_names[component] << ": "
                       << errors[component] << std::endl;
+    }
+
+  if (simulation_parameters.post_processing.calculate_qmom_statistics)
+    {
+      calculate_statistics();
+
+      if (simulation_control->get_iteration_number() %
+              simulation_parameters.post_processing.output_frequency ==
+            0 &&
+          Utilities::MPI::this_mpi_process(
+            triangulation->get_mpi_communicator()) == 0)
+        {
+          const std::string filename =
+            simulation_parameters.simulation_control.output_folder +
+            simulation_parameters.post_processing.qmom_statistics_name + ".dat";
+          std::ofstream output(filename.c_str());
+          statistics_table.write_text(output);
+        }
     }
 }
 
@@ -1556,6 +1575,122 @@ QMOM<dim>::calculate_L2_errors()
                                     global_squared_exact_norms[component]) :
                           std::sqrt(global_squared_errors[component]);
   return errors;
+}
+
+template <int dim>
+void
+QMOM<dim>::calculate_statistics()
+{
+  TimerOutput::Scope t(computing_timer, "Calculate statistics");
+
+  const MPI_Comm mpi_communicator = triangulation->get_mpi_communicator();
+
+  FEValues<dim>       fe_values(*mapping,
+                          *fe,
+                          *cell_quadrature,
+                          update_values | update_JxW_values);
+  const unsigned int  n_q_points = cell_quadrature->size();
+  std::vector<double> values(n_q_points);
+
+  std::vector<double> local_minima(n_components,
+                                   std::numeric_limits<double>::max());
+  std::vector<double> local_maxima(n_components,
+                                   std::numeric_limits<double>::lowest());
+  std::vector<double> local_integrals(n_components, 0.);
+
+  for (const auto &cell : dof_handler->active_cell_iterators())
+    {
+      if (!cell->is_locally_owned())
+        continue;
+
+      fe_values.reinit(cell);
+      for (unsigned int component = 0; component < n_components; ++component)
+        {
+          fe_values.get_function_values(present_solutions[component], values);
+          for (unsigned int q = 0; q < n_q_points; ++q)
+            {
+              local_minima[component] =
+                std::min(local_minima[component], values[q]);
+              local_maxima[component] =
+                std::max(local_maxima[component], values[q]);
+              local_integrals[component] += values[q] * fe_values.JxW(q);
+            }
+        }
+    }
+
+  std::vector<double> minima(n_components);
+  std::vector<double> maxima(n_components);
+  std::vector<double> integrals(n_components);
+  Utilities::MPI::min(local_minima, mpi_communicator, minima);
+  Utilities::MPI::max(local_maxima, mpi_communicator, maxima);
+  Utilities::MPI::sum(local_integrals, mpi_communicator, integrals);
+
+  const double        volume = GridTools::volume(*triangulation, *mapping);
+  std::vector<double> averages(n_components);
+  for (unsigned int component = 0; component < n_components; ++component)
+    averages[component] = integrals[component] / volume;
+
+  // The variance is integrated in a second pass, around the average, to
+  // avoid the cancellation of the difference between the average of the
+  // squares and the square of the average
+  std::vector<double> local_variance_integrals(n_components, 0.);
+  for (const auto &cell : dof_handler->active_cell_iterators())
+    {
+      if (!cell->is_locally_owned())
+        continue;
+
+      fe_values.reinit(cell);
+      for (unsigned int component = 0; component < n_components; ++component)
+        {
+          fe_values.get_function_values(present_solutions[component], values);
+          for (unsigned int q = 0; q < n_q_points; ++q)
+            local_variance_integrals[component] +=
+              Utilities::fixed_power<2>(values[q] - averages[component]) *
+              fe_values.JxW(q);
+        }
+    }
+
+  std::vector<double> variance_integrals(n_components);
+  Utilities::MPI::sum(local_variance_integrals,
+                      mpi_communicator,
+                      variance_integrals);
+
+  const bool is_verbose = simulation_parameters.post_processing.verbosity ==
+                          Parameters::Verbosity::verbose;
+  if (is_verbose)
+    this->pcout << "QMOM statistics:" << std::endl;
+
+  // Number of significant digits of the statistics file
+  constexpr unsigned int table_precision = 12;
+
+  statistics_table.add_value("time", simulation_control->get_current_time());
+  statistics_table.set_scientific("time", true);
+  statistics_table.set_precision("time", table_precision);
+
+  for (unsigned int component = 0; component < n_components; ++component)
+    {
+      const double standard_deviation =
+        std::sqrt(variance_integrals[component] / volume);
+      const std::string &name = component_names[component];
+
+      if (is_verbose)
+        this->pcout << "  " << name << ": min = " << minima[component]
+                    << ", max = " << maxima[component]
+                    << ", average = " << averages[component]
+                    << ", std-dev = " << standard_deviation << std::endl;
+
+      const std::vector<std::pair<std::string, double>> statistics = {
+        {name + "_min", minima[component]},
+        {name + "_max", maxima[component]},
+        {name + "_average", averages[component]},
+        {name + "_std-dev", standard_deviation}};
+      for (const auto &[column, value] : statistics)
+        {
+          statistics_table.add_value(column, value);
+          statistics_table.set_scientific(column, true);
+          statistics_table.set_precision(column, table_precision);
+        }
+    }
 }
 
 template <int dim>
