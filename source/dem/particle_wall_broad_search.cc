@@ -17,7 +17,7 @@ find_triangle_background_cell_candidates(
   typename DEM::dem_data_structures<dim>::triangles_to_their_background_cells
     &triangles_background_cells_candidates)
 {
-  // We clear and resize to the total number of mapped triangle of this solid
+  // We clear and resserve to the total number of mapped triangle of this solid
   // surface.
   triangles_background_cells_candidates.clear();
   triangles_background_cells_candidates.reserve(mapped_background_cells.size());
@@ -25,7 +25,7 @@ find_triangle_background_cell_candidates(
   // A candidate background cell is a cell that either mapped or that is the
   // neighboring to a map cell. Since mapped cells are neighboring cells one to
   // the other, we do not want to store the same background cell many times,
-  // thus we use one std::set per triangle.
+  // thus we use one ankerl::unordered_dense::set per triangle.
   // Note: Idk if the ankerl set is really required...
   ankerl::unordered_dense::set<types::global_cell_index>
     paired_background_cells;
