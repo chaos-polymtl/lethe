@@ -171,7 +171,7 @@ particle_solid_surface_fine_search(
                                         &triangle_background_cell_candidates,
   const Particles::ParticleHandler<dim> &particle_handler,
   typename dem_data_structures<
-    dim>::triangle_from_mesh_to_particles_potentially_in_contact
+    dim>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map)
 {
   // The map found by the previous fine search holds the contact history
@@ -182,7 +182,7 @@ particle_solid_surface_fine_search(
   // its contact history. The previous contact candidates of a triangle are
   // freed once its new ones are stored.
   typename dem_data_structures<
-    dim>::triangle_from_mesh_to_particles_potentially_in_contact
+    dim>::triangle_to_particles_potentially_in_contact
     previous_triangle_particle_potentially_in_contact_map =
       std::exchange(triangle_particles_potentially_in_contact_map, {});
 
@@ -336,7 +336,7 @@ particle_solid_surface_fine_search<2>(
   const dem_data_structures<2>::triangle_background_cell_candidates
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<2> &particle_handler,
-  dem_data_structures<2>::triangle_from_mesh_to_particles_potentially_in_contact
+  dem_data_structures<2>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);
 
 template void
@@ -344,5 +344,5 @@ particle_solid_surface_fine_search<3>(
   const dem_data_structures<3>::triangle_background_cell_candidates
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<3> &particle_handler,
-  dem_data_structures<3>::triangle_from_mesh_to_particles_potentially_in_contact
+  dem_data_structures<3>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);
