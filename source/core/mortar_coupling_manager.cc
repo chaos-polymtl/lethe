@@ -1666,6 +1666,25 @@ CouplingOperator<dim, Number>::add_system_matrix_entries(
                       all_values_ghost.size()),
     n_dofs_per_cell * n_q_points * q_data_size);
 
+  // Storage of field variables used by both sides of the mortar interface.
+  const unsigned int n_field_variables = evaluator->n_field_variables();
+  AssertIndexRange(n_field_variables, q_data_size + 1);
+
+  std::vector<Number> field_variables_local;
+  std::vector<Number> field_variables_ghost;
+  if (n_field_variables > 0)
+    {
+      field_variables_local.assign(all_values_local.size(), Number(0));
+      field_variables_ghost.assign(all_values_ghost.size(), Number(0));
+      for (std::size_t k = 0; k < all_values_local.size(); ++k)
+        // Field variables are stored in the last n_field_variables entries of
+        // each quadrature point's q_data_size data vector.
+        if (k % q_data_size >= q_data_size - n_field_variables)
+          {
+            field_variables_local[k] = all_values_local[k];
+            field_variables_ghost[k] = all_values_ghost[k];
+          }
+    }
 
   ptr_q                 = 0;
   unsigned int ptr_dofs = 0;
@@ -1700,24 +1719,28 @@ CouplingOperator<dim, Number>::add_system_matrix_entries(
                     for (unsigned int i = 0; i < n_dofs_per_cell; ++i)
                       {
                         buffer.reinit(n_dofs_per_cell);
+                        const unsigned int offset =
+                          (ptr_q * n_dofs_per_cell + i) * q_data_size;
                         if (b == 0) // local cell
                           evaluator->local_integrate(
                             data,
                             buffer,
                             ptr_q,
                             n_dofs_per_cell,
-                            all_values_local.data() +
-                              (ptr_q * n_dofs_per_cell + i) * q_data_size,
-                            nullptr);
+                            all_values_local.data() + offset,
+                            n_field_variables > 0 ?
+                              field_variables_ghost.data() + offset :
+                              nullptr);
                         else // ghost cell
                           evaluator->local_integrate(
                             data,
                             buffer,
                             ptr_q,
                             n_dofs_per_cell,
-                            nullptr,
-                            all_values_ghost.data() +
-                              (ptr_q * n_dofs_per_cell + i) * q_data_size);
+                            n_field_variables > 0 ?
+                              field_variables_local.data() + offset :
+                              nullptr,
+                            all_values_ghost.data() + offset);
 
                         // Copy data from buffer to cell matrix
                         for (unsigned int j = 0; j < n_dofs_per_cell; ++j)
@@ -1928,7 +1951,7 @@ template <int dim, typename Number>
 unsigned int
 NavierStokesCouplingEvaluationSIPG<dim, Number>::data_size() const
 {
-  return 4 * dim;
+  return 3 * dim;
 }
 
 template <int dim, typename Number>
@@ -1961,8 +1984,9 @@ NavierStokesCouplingEvaluationSIPG<dim, Number>::local_evaluate(
   AssertDimension(buffer.size(),
                   fe_sub_u.n_dofs_per_cell() + fe_sub_p.n_dofs_per_cell());
 
-  ArrayView<const Number> buffer_u(buffer.data() + 0,
-                                   fe_sub_u.n_dofs_per_cell());
+  const unsigned int q_data_size = this->data_size();
+
+  ArrayView<const Number> buffer_u(buffer.data(), fe_sub_u.n_dofs_per_cell());
   ArrayView<const Number> buffer_p(buffer.data() + fe_sub_u.n_dofs_per_cell(),
                                    fe_sub_p.n_dofs_per_cell());
 
@@ -1986,7 +2010,7 @@ NavierStokesCouplingEvaluationSIPG<dim, Number>::local_evaluate(
 
       // Initialize buffer for local side of the interface (i.e. rotor),
       // where information is evaluated
-      BufferRW<Number> buffer_m(all_values_m, q * 4 * dim * q_stride);
+      BufferRW<Number> buffer_m(all_values_m, q * q_data_size * q_stride);
 
       // Store values and gradients at the created buffer
       buffer_m.write(u_value);
@@ -2005,13 +2029,15 @@ NavierStokesCouplingEvaluationSIPG<dim, Number>::local_integrate(
   Number                                    *all_values_m,
   Number                                    *all_values_p) const
 {
+  const unsigned int q_data_size = this->data_size();
+
   for (const auto q : this->phi_u_m.quadrature_point_indices())
     {
       const unsigned int q_index = ptr_q + q;
 
       // Initialize buffer for both local and ghost sides
-      BufferRW<Number> buffer_m(all_values_m, q * 4 * dim * q_stride);
-      BufferRW<Number> buffer_p(all_values_p, q * 4 * dim * q_stride);
+      BufferRW<Number> buffer_m(all_values_m, q * q_data_size * q_stride);
+      BufferRW<Number> buffer_p(all_values_p, q * q_data_size * q_stride);
 
       // Read shape functions values and gradients stored in the buffer
       const auto u_value_m        = buffer_m.template read<u_value_type>();
@@ -2071,9 +2097,213 @@ NavierStokesCouplingEvaluationSIPG<dim, Number>::local_integrate(
   AssertDimension(buffer.size(),
                   fe_sub_u.n_dofs_per_cell() + fe_sub_p.n_dofs_per_cell());
 
-  ArrayView<Number> buffer_u(buffer.data() + 0, fe_sub_u.n_dofs_per_cell());
+  ArrayView<Number> buffer_u(buffer.data(), fe_sub_u.n_dofs_per_cell());
   ArrayView<Number> buffer_p(buffer.data() + fe_sub_u.n_dofs_per_cell(),
                              fe_sub_p.n_dofs_per_cell());
+
+  this->phi_u_m.test_and_sum(buffer_u,
+                             EvaluationFlags::values |
+                               EvaluationFlags::gradients);
+  this->phi_p_m.test_and_sum(buffer_p, EvaluationFlags::values);
+}
+
+
+/*----------- VANSCouplingEvaluationSIPG -------------------------*/
+
+template <int dim, typename Number>
+unsigned int
+VANSCouplingEvaluationSIPG<dim, Number>::data_size() const
+{
+  return 3 * dim + 1;
+}
+
+template <int dim, typename Number>
+unsigned int
+VANSCouplingEvaluationSIPG<dim, Number>::n_field_variables() const
+{
+  // The void fraction, written last in local_evaluate()
+  return 1;
+}
+
+template <int dim, typename Number>
+void
+VANSCouplingEvaluationSIPG<dim, Number>::local_reinit(
+  const typename Triangulation<dim>::cell_iterator &cell,
+  const ArrayView<const Point<dim, Number>>        &points) const
+{
+  NavierStokesCouplingEvaluationSIPG<dim, Number>::local_reinit(cell, points);
+
+  this->void_fraction_cell = typename DoFHandler<dim>::active_cell_iterator(
+    &cell->get_triangulation(),
+    cell->level(),
+    cell->index(),
+    &(*this->void_fraction_dof_handler));
+
+  this->phi_eps_m.reinit(this->void_fraction_cell, points);
+}
+
+template <int dim, typename Number>
+void
+VANSCouplingEvaluationSIPG<dim, Number>::local_evaluate(
+  const CouplingEvaluationData<dim, Number> &data,
+  const Vector<Number>                      &buffer,
+  const unsigned int                         ptr_q,
+  const unsigned int                         q_stride,
+  Number                                    *all_values_m) const
+{
+  AssertDimension(buffer.size(),
+                  this->fe_sub_u.n_dofs_per_cell() +
+                    this->fe_sub_p.n_dofs_per_cell());
+
+  const unsigned int q_data_size = this->data_size();
+
+  ArrayView<const Number> buffer_u(buffer.data(),
+                                   this->fe_sub_u.n_dofs_per_cell());
+  ArrayView<const Number> buffer_p(buffer.data() +
+                                     this->fe_sub_u.n_dofs_per_cell(),
+                                   this->fe_sub_p.n_dofs_per_cell());
+
+  this->phi_u_m.evaluate(buffer_u,
+                         EvaluationFlags::values | EvaluationFlags::gradients);
+  this->phi_p_m.evaluate(buffer_p, EvaluationFlags::values);
+
+  Vector<double> local_void_fraction_dofs(
+    this->void_fraction_cell->get_fe().n_dofs_per_cell());
+  this->void_fraction_cell->get_dof_values(*this->void_fraction_solution,
+                                           local_void_fraction_dofs);
+  this->phi_eps_m.evaluate(local_void_fraction_dofs, EvaluationFlags::values);
+
+  for (const auto q : this->phi_u_m.quadrature_point_indices())
+    {
+      // Quadrature point index ('global' index within the rotor-stator
+      // interface)
+      const unsigned int q_index = ptr_q + q;
+
+      // Normal, value, and gradient referring to the quadrature point
+      const auto normal = data.all_normals[q_index];
+
+      const auto u_value = this->phi_u_m.get_value(q);
+      // The VANS (model A) viscous term is written with the full symmetric
+      // gradient, ν(ε(∇u + ∇u^T), ∇v). The consistent interface flux is
+      // therefore the traction (∇u + ∇u^T)·n and not only ∇u·n, as in the
+      // Navier-Stokes coupling (Laplacian form).
+      const auto u_grad        = this->phi_u_m.get_gradient(q);
+      const auto u_grad_normal = contract(u_grad + transpose(u_grad), normal);
+      const auto p_value_normal = this->phi_p_m.get_value(q) * normal;
+      const auto epsilon        = this->phi_eps_m.get_value(q);
+
+      // Initialize buffer for local side of the interface (i.e. rotor),
+      // where information is evaluated
+      BufferRW<Number> buffer_m(all_values_m, q * q_data_size * q_stride);
+
+      // Store values and gradients at the created buffer
+      buffer_m.write(u_value);
+      buffer_m.write(u_grad_normal);
+      buffer_m.write(p_value_normal);
+      buffer_m.write(epsilon);
+    }
+}
+
+template <int dim, typename Number>
+void
+VANSCouplingEvaluationSIPG<dim, Number>::local_integrate(
+  const CouplingEvaluationData<dim, Number> &data,
+  Vector<Number>                            &buffer,
+  const unsigned int                         ptr_q,
+  const unsigned int                         q_stride,
+  Number                                    *all_values_m,
+  Number                                    *all_values_p) const
+{
+  const unsigned int q_data_size = this->data_size();
+
+  for (const auto q : this->phi_u_m.quadrature_point_indices())
+    {
+      const unsigned int q_index = ptr_q + q;
+
+      // Initialize buffer for both local and ghost sides
+      BufferRW<Number> buffer_m(all_values_m, q * q_data_size * q_stride);
+      BufferRW<Number> buffer_p(all_values_p, q * q_data_size * q_stride);
+
+      // Read shape functions values and gradients stored in the buffer
+      const auto u_value_m        = buffer_m.template read<u_value_type>();
+      const auto u_value_p        = buffer_p.template read<u_value_type>();
+      const auto u_grad_normal_m  = buffer_m.template read<u_value_type>();
+      const auto u_grad_normal_p  = buffer_p.template read<u_value_type>();
+      const auto p_value_normal_m = buffer_m.template read<u_value_type>();
+      const auto p_value_normal_p = buffer_p.template read<u_value_type>();
+      const auto void_fraction_m  = buffer_m.template read<Number>();
+      const auto void_fraction_p  = buffer_p.template read<Number>();
+
+      const auto JxW               = data.all_weights[q_index];
+      const auto penalty_parameter = data.all_penalty_parameter[q_index];
+      const auto normal            = data.all_normals[q_index];
+
+      // jump(u) = u_m - u_p
+      const auto u_value_jump = u_value_m - u_value_p;
+
+      // jump(\eps*u) = \eps_m*u_m - \eps_p*u_p
+      const auto u_value_vf_jump =
+        void_fraction_m * u_value_m - void_fraction_p * u_value_p;
+
+      // The expression for the average on the mortar interface is
+      // avg(\eps*(∇u+∇u^T)).n = (\eps_m*(∇u_m+∇u_m^T).normal_m +
+      // \eps_p*(∇u_p+∇u_p^T).normal_p) * 0.5. Since we are accessing only the
+      // value of normal_m, we use a minus sign here because
+      // normal_p = - normal_m
+      const auto u_grad_vf_avg = (void_fraction_m * u_grad_normal_m -
+                                  void_fraction_p * u_grad_normal_p) *
+                                 0.5;
+
+      // {{\eps*p}} = (\eps_m*p_m + \eps_p*p_p)/2
+      const auto p_value_vf_avg = (void_fraction_m * p_value_normal_m -
+                                   void_fraction_p * p_value_normal_p) *
+                                  0.5;
+
+      // {{\eps}} = (\eps_m + \eps_p)/2
+      const auto void_fraction_avg = 0.5 * (void_fraction_m + void_fraction_p);
+
+      typename FEPointIntegratorU::value_type u_grad_result  = {};
+      typename FEPointIntegratorU::value_type u_value_result = {};
+      typename FEPointIntegratorP::value_type p_value_result = {};
+
+      // SIPG penalty parameter
+      const double sigma = penalty_parameter * data.penalty_factor;
+
+      /* Contributions from viscous term */
+      // - (n avg(∇v + ∇v^T), jump(u))
+      u_grad_result -= u_value_jump * void_fraction_avg;
+      // - (jump(v), ν avg(ε(∇δu + ∇δu^T)) n)
+      u_value_result -= u_grad_vf_avg * this->kinematic_viscosity;
+      // + (jump(v), ν σ jump(δu))
+      u_value_result +=
+        sigma * this->kinematic_viscosity * void_fraction_avg * u_value_jump;
+
+      /* Contribution from pressure gradient term */
+      // + (jump(v), avg(δp) n)
+      u_value_result += p_value_vf_avg;
+
+      /* Contribution from velocity divergence term */
+      // - (avg(q), jump(u) n)
+      p_value_result -= 0.5 * contract(u_value_vf_jump, normal);
+
+      // - (n avg(∇v + ∇v^T), ν/2 jump(δu)). The outer(normal, ·) part tests
+      // the transposed gradient ∇v^T, consistent with the symmetric viscous
+      // term of the VANS equations.
+      this->phi_u_m.submit_gradient((outer(u_grad_result, normal) +
+                                     outer(normal, u_grad_result)) *
+                                      this->kinematic_viscosity * 0.5 * JxW,
+                                    q);
+      this->phi_u_m.submit_value(u_value_result * JxW, q);
+      this->phi_p_m.submit_value(p_value_result * JxW, q);
+    }
+
+  AssertDimension(buffer.size(),
+                  this->fe_sub_u.n_dofs_per_cell() +
+                    this->fe_sub_p.n_dofs_per_cell());
+
+  ArrayView<Number> buffer_u(buffer.data(), this->fe_sub_u.n_dofs_per_cell());
+  ArrayView<Number> buffer_p(buffer.data() + this->fe_sub_u.n_dofs_per_cell(),
+                             this->fe_sub_p.n_dofs_per_cell());
 
   this->phi_u_m.test_and_sum(buffer_u,
                              EvaluationFlags::values |
@@ -2163,6 +2393,9 @@ template class ScalarCouplingEvaluationSIPG<3, 4, double>;
 
 template class NavierStokesCouplingEvaluationSIPG<2, double>;
 template class NavierStokesCouplingEvaluationSIPG<3, double>;
+
+template class VANSCouplingEvaluationSIPG<2, double>;
+template class VANSCouplingEvaluationSIPG<3, double>;
 
 template std::vector<unsigned int>
 compute_number_interface_cells<2>(

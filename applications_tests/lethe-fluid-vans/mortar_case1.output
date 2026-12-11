@@ -1,0 +1,74 @@
+Running on 1 MPI rank(s)...
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    0.000000e+00 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+   Number of active cells:       1280
+   Number of degrees of freedom: 6691
+   Volume of triangulation:      4.000000e+00
+
+*****************************
+Steady iteration:        1/3
+*****************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    0.000000e+00 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: -5.081043e-07 s^-1
+Max local continuity error: 3.016508e-04 s^-1
+
+*****************************
+Steady iteration:        2/3
+*****************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    0.000000e+00 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+   Number of active cells:       5120
+   Number of degrees of freedom: 26179
+   Volume of triangulation:      4.000000e+00
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: -1.565398e-07 s^-1
+Max local continuity error: 4.329532e-05 s^-1
+
+*****************************
+Steady iteration:        3/3
+*****************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    0.000000e+00 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+   Number of active cells:       20480
+   Number of degrees of freedom: 103555
+   Volume of triangulation:      4.000000e+00
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: -3.798314e-08 s^-1
+Max local continuity error: 5.559517e-06 s^-1
+cells  error_velocity    error_pressure   
+ 1280 8.219290e-03    - 6.739830e-02    - 
+ 5120 1.937335e-03 2.08 2.823799e-02 1.26 
+20480 4.850230e-04 2.00 1.726416e-02 0.71 
