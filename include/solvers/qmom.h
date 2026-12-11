@@ -558,12 +558,7 @@ private:
    * \f]
    * with \f$\zeta_c\f$ the component \f$c\f$, \f$\mathbf{u}\f$ the fluid
    * velocity and \f$\mathbf{n}\f$ the outward normal, so that the outflow is
-   * positive. \f$\zeta_c\f$ is the upwind value of the assembly, so that
-   * \f$F_c\f$ is the flux of the discretization: where the flow leaves the
-   * domain, the value inside the domain; where it enters, the value imposed by
-   * a Dirichlet boundary condition, and zero through an outlet. \f$F_c\f$ is
-   * zero through a noflux boundary. The flux-weighted mean of a component
-   * through an outflow boundary is \f$F_c / Q\f$.
+   * positive. \f$\zeta_c\f$ is the value inside the domain on every boundary.
    *
    * @tparam VectorType Type of the solution vector of the fluid dynamics.
    *

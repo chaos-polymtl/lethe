@@ -412,13 +412,8 @@ QMOM<dim>::postprocess_qmom_flow_rate(
                                         *fe,
                                         *face_quadrature,
                                         update_values | update_JxW_values |
-                                          update_normal_vectors |
-                                          update_quadrature_points);
+                                          update_normal_vectors);
   std::vector<double> component_values(n_q_points_face);
-
-  // Values of the components imposed by the Dirichlet boundary conditions
-  std::vector<Vector<double>> dirichlet_values(n_q_points_face,
-                                               Vector<double>(n_components));
 
   // Velocity on the boundary faces
   const DoFHandler<dim> &dof_handler_fd =
@@ -452,8 +447,6 @@ QMOM<dim>::postprocess_qmom_flow_rate(
 
           const types::boundary_id boundary_id =
             cell->face(face)->boundary_id();
-          const BoundaryConditions::QMOMBoundaryType boundary_type =
-            simulation_parameters.qmom_boundary_conditions.type.at(boundary_id);
           std::vector<double> &boundary_flow_rates =
             qmom_flow_rates.at(boundary_id);
 
@@ -466,6 +459,7 @@ QMOM<dim>::postprocess_qmom_flow_rate(
                                                             velocity_values);
           fe_face_values_qmom.reinit(cell, face);
 
+          // Compute fluid flow rates
           for (unsigned int q = 0; q < n_q_points_face; ++q)
             {
               // Outward normal: the outflow is positive
@@ -475,42 +469,15 @@ QMOM<dim>::postprocess_qmom_flow_rate(
               boundary_flow_rates[n_components] += volumetric_fluxes[q];
             }
 
-          // The flow rates of the components are the upwind fluxes of the
-          // assembly: no flux crosses a boundary of type noflux
-          if (boundary_type == BoundaryConditions::QMOMBoundaryType::noflux)
-            continue;
-
-          // Where the flow enters through a Dirichlet boundary, the imposed
-          // values enter the domain. Nothing enters through an outlet.
-          const bool is_dirichlet =
-            boundary_type == BoundaryConditions::QMOMBoundaryType::dirichlet;
-          if (is_dirichlet)
-            {
-              const QMOMFieldFunction<dim> &dirichlet_function =
-                *dirichlet_functions.at(boundary_id);
-              for (unsigned int q = 0; q < n_q_points_face; ++q)
-                if (volumetric_fluxes[q] < 0.)
-                  dirichlet_function.vector_value(
-                    fe_face_values_qmom.quadrature_point(q),
-                    dirichlet_values[q]);
-            }
-
+          // Compute components (moments and scalars) flow rates
           for (unsigned int component = 0; component < n_components;
                ++component)
             {
               fe_face_values_qmom.get_function_values(
                 present_solutions[component], component_values);
               for (unsigned int q = 0; q < n_q_points_face; ++q)
-                {
-                  // Where the flow leaves the domain, the values inside the
-                  // domain leave it
-                  if (volumetric_fluxes[q] > 0.)
-                    boundary_flow_rates[component] +=
-                      component_values[q] * volumetric_fluxes[q];
-                  else if (is_dirichlet && volumetric_fluxes[q] < 0.)
-                    boundary_flow_rates[component] +=
-                      dirichlet_values[q][component] * volumetric_fluxes[q];
-                }
+                boundary_flow_rates[component] +=
+                  component_values[q] * volumetric_fluxes[q];
             }
         }
     }
