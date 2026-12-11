@@ -145,6 +145,8 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:af01bc48139441fbb517820338fea91d4" id="r_af01bc48139441fbb517820338fea91d4"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af01bc48139441fbb517820338fea91d4">tracer_output_name</a> = &quot;tracer_statistics&quot;</td></tr>
 <tr class="memitem:a8c9bd4da191ec6d972ded498a7573436" id="r_a8c9bd4da191ec6d972ded498a7573436"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c9bd4da191ec6d972ded498a7573436">calculate_temperature_statistics</a> = false</td></tr>
 <tr class="memitem:ace1b6536e4ffc3e6b41d2b66008672be" id="r_ace1b6536e4ffc3e6b41d2b66008672be"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace1b6536e4ffc3e6b41d2b66008672be">temperature_output_name</a> = &quot;temperature_statistics&quot;</td></tr>
+<tr class="memitem:a0df25a85bbffc300231c3b6d648d95c6" id="r_a0df25a85bbffc300231c3b6d648d95c6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0df25a85bbffc300231c3b6d648d95c6">calculate_qmom_statistics</a> = false</td></tr>
+<tr class="memitem:a3ce261d4b4d4abe28ef50d2d262a8623" id="r_a3ce261d4b4d4abe28ef50d2d262a8623"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ce261d4b4d4abe28ef50d2d262a8623">qmom_statistics_name</a> = &quot;qmom_statistics&quot;</td></tr>
 <tr class="memitem:ad153277397a83ebb36ea2f9a755702ba" id="r_ad153277397a83ebb36ea2f9a755702ba"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad153277397a83ebb36ea2f9a755702ba">calculate_algebraic_melt_volume</a> = false</td></tr>
 <tr class="memitem:a4b906ec96570bbfd8cc06b42e2e4bf77" id="r_a4b906ec96570bbfd8cc06b42e2e4bf77"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b906ec96570bbfd8cc06b42e2e4bf77">algebraic_melt_volume_output_name</a> = &quot;melt_volume_alge&quot;</td></tr>
 <tr class="memitem:a0722b8f1865fd44fb977a0dd6eb63b36" id="r_a0722b8f1865fd44fb977a0dd6eb63b36"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0722b8f1865fd44fb977a0dd6eb63b36">calculate_geometric_melt_volume</a> = false</td></tr>
@@ -210,7 +212,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="parameters_8cc_source.html#l02644">2644</a> of file <a class="el" href="parameters_8cc_source.html">parameters.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l01550">algebraic_melt_volume_output_name</a>, <a class="el" href="parameters_8h_source.html#l01532">apparent_viscosity_output_name</a>, <a class="el" href="parameters_8h_source.html#l01587">barycenter_output_name</a>, <a class="el" href="parameters_8h_source.html#l01547">calculate_algebraic_melt_volume</a>, <a class="el" href="parameters_8h_source.html#l01474">calculate_apparent_viscosity</a>, <a class="el" href="parameters_8h_source.html#l01480">calculate_average_temp_and_hf</a>, <a class="el" href="parameters_8h_source.html#l01477">calculate_average_velocities</a>, <a class="el" href="parameters_8h_source.html#l01584">calculate_barycenter</a>, <a class="el" href="parameters_8h_source.html#l01573">calculate_electromagnetic_power</a>, <a class="el" href="parameters_8h_source.html#l01465">calculate_enstrophy</a>, <a class="el" href="parameters_8h_source.html#l01492">calculate_flow_rate</a>, <a class="el" href="parameters_8h_source.html#l01553">calculate_geometric_melt_volume</a>, <a class="el" href="parameters_8h_source.html#l01566">calculate_heat_flux</a>, <a class="el" href="parameters_8h_source.html#l01462">calculate_kinetic_energy</a>, <a class="el" href="parameters_8h_source.html#l01596">calculate_mass_conservation</a>, <a class="el" href="parameters_8h_source.html#l01602">calculate_phase_energy</a>, <a class="el" href="parameters_8h_source.html#l01590">calculate_phase_statistics</a>, <a class="el" href="parameters_8h_source.html#l01609">calculate_phase_volumes</a>, <a class="el" href="parameters_8h_source.html#l01483">calculate_pressure_drop</a>, <a class="el" href="parameters_8h_source.html#l01468">calculate_pressure_power</a>, <a class="el" href="parameters_8h_source.html#l01541">calculate_temperature_statistics</a>, <a class="el" href="parameters_8h_source.html#l01495">calculate_tracer_flow_rate</a>, <a class="el" href="parameters_8h_source.html#l01535">calculate_tracer_statistics</a>, <a class="el" href="parameters_8h_source.html#l01471">calculate_viscous_dissipation</a>, <a class="el" href="parameters_8h_source.html#l01505">calculation_frequency</a>, <a class="el" href="core_2utilities_8h_source.html#l00915">declare_enum_entry()</a>, <a class="el" href="parameters_8cc_source.html#l00116">Parameters::deprecated_fluid_indicator_names()</a>, <a class="el" href="parameters_8cc_source.html#l00100">Parameters::deprecated_verbosity_names()</a>, <a class="el" href="parameters_8h_source.html#l01576">electromagnetic_power_output_name</a>, <a class="el" href="parameters_8h_source.html#l01523">enstrophy_output_name</a>, <a class="el" href="parameters_8h_source.html#l01517">flow_rate_output_name</a>, <a class="el" href="parameters_8h_source.html#l01556">geometric_melt_volume_output_name</a>, <a class="el" href="parameters_8h_source.html#l01569">heat_flux_output_name</a>, <a class="el" href="parameters_8h_source.html#l01502">initial_time_for_average_temp_and_hf</a>, <a class="el" href="parameters_8h_source.html#l01498">initial_time_for_average_velocities</a>, <a class="el" href="parameters_8h_source.html#l01486">inlet_boundary_id</a>, <a class="el" href="parameters_8h_source.html#l01453">isocontour_bounding_boxes</a>, <a class="el" href="parameters_8h_source.html#l01511">kinetic_energy_output_name</a>, <a class="el" href="parameters_8h_source.html#l01599">mass_conservation_output_name</a>, <a class="el" href="parameters_8h_source.html#l01563">melting_temperature</a>, <a class="el" href="parameters_8h_source.html#l01559">monitored_fluid_with_phase_change</a>, <a class="el" href="parameters_8h_source.html#l01489">outlet_boundary_id</a>, <a class="el" href="parameters_8h_source.html#l01508">output_frequency</a>, <a class="el" href="parameters_8h_source.html#l01615">output_q_criterion</a>, <a class="el" href="parameters_8h_source.html#l01621">output_velocity_gradient</a>, <a class="el" href="parameters_8h_source.html#l01618">output_vorticity</a>, <a class="el" href="parameters_8h_source.html#l01605">phase_energy_output_name</a>, <a class="el" href="parameters_8h_source.html#l01593">phase_output_name</a>, <a class="el" href="parameters_8h_source.html#l01612">phase_volumes_output_name</a>, <a class="el" href="parameters_8h_source.html#l01579">postprocessed_fluid</a>, <a class="el" href="parameters_8h_source.html#l01514">pressure_drop_output_name</a>, <a class="el" href="parameters_8h_source.html#l01526">pressure_power_output_name</a>, <a class="el" href="parameters_8h_source.html#l01456">probing_points</a>, <a class="el" href="parameters_8cc_source.html#l00108">Parameters::quiet_or_verbose()</a>, <a class="el" href="parameters_8cc_source.html#l00125">Parameters::single_fluid_indicators()</a>, <a class="el" href="parameters_8h_source.html#l01544">temperature_output_name</a>, <a class="el" href="parameters_8h_source.html#l01520">tracer_flow_rate_output_name</a>, <a class="el" href="parameters_8h_source.html#l01538">tracer_output_name</a>, <a class="el" href="parameters_8h_source.html#l01459">verbosity</a>, and <a class="el" href="parameters_8h_source.html#l01529">viscous_dissipation_output_name</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l01556">algebraic_melt_volume_output_name</a>, <a class="el" href="parameters_8h_source.html#l01532">apparent_viscosity_output_name</a>, <a class="el" href="parameters_8h_source.html#l01593">barycenter_output_name</a>, <a class="el" href="parameters_8h_source.html#l01553">calculate_algebraic_melt_volume</a>, <a class="el" href="parameters_8h_source.html#l01474">calculate_apparent_viscosity</a>, <a class="el" href="parameters_8h_source.html#l01480">calculate_average_temp_and_hf</a>, <a class="el" href="parameters_8h_source.html#l01477">calculate_average_velocities</a>, <a class="el" href="parameters_8h_source.html#l01590">calculate_barycenter</a>, <a class="el" href="parameters_8h_source.html#l01579">calculate_electromagnetic_power</a>, <a class="el" href="parameters_8h_source.html#l01465">calculate_enstrophy</a>, <a class="el" href="parameters_8h_source.html#l01492">calculate_flow_rate</a>, <a class="el" href="parameters_8h_source.html#l01559">calculate_geometric_melt_volume</a>, <a class="el" href="parameters_8h_source.html#l01572">calculate_heat_flux</a>, <a class="el" href="parameters_8h_source.html#l01462">calculate_kinetic_energy</a>, <a class="el" href="parameters_8h_source.html#l01602">calculate_mass_conservation</a>, <a class="el" href="parameters_8h_source.html#l01608">calculate_phase_energy</a>, <a class="el" href="parameters_8h_source.html#l01596">calculate_phase_statistics</a>, <a class="el" href="parameters_8h_source.html#l01615">calculate_phase_volumes</a>, <a class="el" href="parameters_8h_source.html#l01483">calculate_pressure_drop</a>, <a class="el" href="parameters_8h_source.html#l01468">calculate_pressure_power</a>, <a class="el" href="parameters_8h_source.html#l01547">calculate_qmom_statistics</a>, <a class="el" href="parameters_8h_source.html#l01541">calculate_temperature_statistics</a>, <a class="el" href="parameters_8h_source.html#l01495">calculate_tracer_flow_rate</a>, <a class="el" href="parameters_8h_source.html#l01535">calculate_tracer_statistics</a>, <a class="el" href="parameters_8h_source.html#l01471">calculate_viscous_dissipation</a>, <a class="el" href="parameters_8h_source.html#l01505">calculation_frequency</a>, <a class="el" href="core_2utilities_8h_source.html#l00915">declare_enum_entry()</a>, <a class="el" href="parameters_8cc_source.html#l00116">Parameters::deprecated_fluid_indicator_names()</a>, <a class="el" href="parameters_8cc_source.html#l00100">Parameters::deprecated_verbosity_names()</a>, <a class="el" href="parameters_8h_source.html#l01582">electromagnetic_power_output_name</a>, <a class="el" href="parameters_8h_source.html#l01523">enstrophy_output_name</a>, <a class="el" href="parameters_8h_source.html#l01517">flow_rate_output_name</a>, <a class="el" href="parameters_8h_source.html#l01562">geometric_melt_volume_output_name</a>, <a class="el" href="parameters_8h_source.html#l01575">heat_flux_output_name</a>, <a class="el" href="parameters_8h_source.html#l01502">initial_time_for_average_temp_and_hf</a>, <a class="el" href="parameters_8h_source.html#l01498">initial_time_for_average_velocities</a>, <a class="el" href="parameters_8h_source.html#l01486">inlet_boundary_id</a>, <a class="el" href="parameters_8h_source.html#l01453">isocontour_bounding_boxes</a>, <a class="el" href="parameters_8h_source.html#l01511">kinetic_energy_output_name</a>, <a class="el" href="parameters_8h_source.html#l01605">mass_conservation_output_name</a>, <a class="el" href="parameters_8h_source.html#l01569">melting_temperature</a>, <a class="el" href="parameters_8h_source.html#l01565">monitored_fluid_with_phase_change</a>, <a class="el" href="parameters_8h_source.html#l01489">outlet_boundary_id</a>, <a class="el" href="parameters_8h_source.html#l01508">output_frequency</a>, <a class="el" href="parameters_8h_source.html#l01621">output_q_criterion</a>, <a class="el" href="parameters_8h_source.html#l01627">output_velocity_gradient</a>, <a class="el" href="parameters_8h_source.html#l01624">output_vorticity</a>, <a class="el" href="parameters_8h_source.html#l01611">phase_energy_output_name</a>, <a class="el" href="parameters_8h_source.html#l01599">phase_output_name</a>, <a class="el" href="parameters_8h_source.html#l01618">phase_volumes_output_name</a>, <a class="el" href="parameters_8h_source.html#l01585">postprocessed_fluid</a>, <a class="el" href="parameters_8h_source.html#l01514">pressure_drop_output_name</a>, <a class="el" href="parameters_8h_source.html#l01526">pressure_power_output_name</a>, <a class="el" href="parameters_8h_source.html#l01456">probing_points</a>, <a class="el" href="parameters_8h_source.html#l01550">qmom_statistics_name</a>, <a class="el" href="parameters_8cc_source.html#l00108">Parameters::quiet_or_verbose()</a>, <a class="el" href="parameters_8cc_source.html#l00125">Parameters::single_fluid_indicators()</a>, <a class="el" href="parameters_8h_source.html#l01544">temperature_output_name</a>, <a class="el" href="parameters_8h_source.html#l01520">tracer_flow_rate_output_name</a>, <a class="el" href="parameters_8h_source.html#l01538">tracer_output_name</a>, <a class="el" href="parameters_8h_source.html#l01459">verbosity</a>, and <a class="el" href="parameters_8h_source.html#l01529">viscous_dissipation_output_name</a>.</p>
 
 </div>
 </div>
@@ -239,9 +241,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8cc_source.html#l02979">2979</a> of file <a class="el" href="parameters_8cc_source.html">parameters.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8cc_source.html#l02991">2991</a> of file <a class="el" href="parameters_8cc_source.html">parameters.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l01550">algebraic_melt_volume_output_name</a>, <a class="el" href="parameters_8h_source.html#l01532">apparent_viscosity_output_name</a>, <a class="el" href="parameters_8h_source.html#l01587">barycenter_output_name</a>, <a class="el" href="parameters_8h_source.html#l01547">calculate_algebraic_melt_volume</a>, <a class="el" href="parameters_8h_source.html#l01474">calculate_apparent_viscosity</a>, <a class="el" href="parameters_8h_source.html#l01480">calculate_average_temp_and_hf</a>, <a class="el" href="parameters_8h_source.html#l01477">calculate_average_velocities</a>, <a class="el" href="parameters_8h_source.html#l01584">calculate_barycenter</a>, <a class="el" href="parameters_8h_source.html#l01573">calculate_electromagnetic_power</a>, <a class="el" href="parameters_8h_source.html#l01465">calculate_enstrophy</a>, <a class="el" href="parameters_8h_source.html#l01492">calculate_flow_rate</a>, <a class="el" href="parameters_8h_source.html#l01553">calculate_geometric_melt_volume</a>, <a class="el" href="parameters_8h_source.html#l01566">calculate_heat_flux</a>, <a class="el" href="parameters_8h_source.html#l01462">calculate_kinetic_energy</a>, <a class="el" href="parameters_8h_source.html#l01596">calculate_mass_conservation</a>, <a class="el" href="parameters_8h_source.html#l01602">calculate_phase_energy</a>, <a class="el" href="parameters_8h_source.html#l01590">calculate_phase_statistics</a>, <a class="el" href="parameters_8h_source.html#l01609">calculate_phase_volumes</a>, <a class="el" href="parameters_8h_source.html#l01483">calculate_pressure_drop</a>, <a class="el" href="parameters_8h_source.html#l01468">calculate_pressure_power</a>, <a class="el" href="parameters_8h_source.html#l01541">calculate_temperature_statistics</a>, <a class="el" href="parameters_8h_source.html#l01495">calculate_tracer_flow_rate</a>, <a class="el" href="parameters_8h_source.html#l01535">calculate_tracer_statistics</a>, <a class="el" href="parameters_8h_source.html#l01471">calculate_viscous_dissipation</a>, <a class="el" href="parameters_8h_source.html#l01505">calculation_frequency</a>, <a class="el" href="parameters_8cc_source.html#l00116">Parameters::deprecated_fluid_indicator_names()</a>, <a class="el" href="parameters_8cc_source.html#l00100">Parameters::deprecated_verbosity_names()</a>, <a class="el" href="parameters_8h_source.html#l01576">electromagnetic_power_output_name</a>, <a class="el" href="parameters_8h_source.html#l01523">enstrophy_output_name</a>, <a class="el" href="parameters_8h_source.html#l01517">flow_rate_output_name</a>, <a class="el" href="parameters_8h_source.html#l01556">geometric_melt_volume_output_name</a>, <a class="el" href="parameters_8h_source.html#l01569">heat_flux_output_name</a>, <a class="el" href="parameters_8h_source.html#l01502">initial_time_for_average_temp_and_hf</a>, <a class="el" href="parameters_8h_source.html#l01498">initial_time_for_average_velocities</a>, <a class="el" href="parameters_8h_source.html#l01486">inlet_boundary_id</a>, <a class="el" href="parameters_8h_source.html#l01453">isocontour_bounding_boxes</a>, <a class="el" href="parameters_8h_source.html#l01511">kinetic_energy_output_name</a>, <a class="el" href="parameters_8h_source.html#l01599">mass_conservation_output_name</a>, <a class="el" href="parameters_8h_source.html#l01563">melting_temperature</a>, <a class="el" href="parameters_8h_source.html#l01559">monitored_fluid_with_phase_change</a>, <a class="el" href="parameters_8h_source.html#l01489">outlet_boundary_id</a>, <a class="el" href="parameters_8h_source.html#l01508">output_frequency</a>, <a class="el" href="parameters_8h_source.html#l01615">output_q_criterion</a>, <a class="el" href="parameters_8h_source.html#l01621">output_velocity_gradient</a>, <a class="el" href="parameters_8h_source.html#l01618">output_vorticity</a>, <a class="el" href="parameters_8h_source.html#l01605">phase_energy_output_name</a>, <a class="el" href="parameters_8h_source.html#l01593">phase_output_name</a>, <a class="el" href="parameters_8h_source.html#l01612">phase_volumes_output_name</a>, <a class="el" href="parameters_8h_source.html#l01579">postprocessed_fluid</a>, <a class="el" href="parameters_8h_source.html#l01514">pressure_drop_output_name</a>, <a class="el" href="parameters_8h_source.html#l01526">pressure_power_output_name</a>, <a class="el" href="parameters_8h_source.html#l01456">probing_points</a>, <a class="el" href="core_2utilities_8h_source.html#l00754">string_to_enum()</a>, <a class="el" href="parameters_8h_source.html#l01544">temperature_output_name</a>, <a class="el" href="parameters_8h_source.html#l01520">tracer_flow_rate_output_name</a>, <a class="el" href="parameters_8h_source.html#l01538">tracer_output_name</a>, <a class="el" href="parameters_8h_source.html#l01459">verbosity</a>, and <a class="el" href="parameters_8h_source.html#l01529">viscous_dissipation_output_name</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l01556">algebraic_melt_volume_output_name</a>, <a class="el" href="parameters_8h_source.html#l01532">apparent_viscosity_output_name</a>, <a class="el" href="parameters_8h_source.html#l01593">barycenter_output_name</a>, <a class="el" href="parameters_8h_source.html#l01553">calculate_algebraic_melt_volume</a>, <a class="el" href="parameters_8h_source.html#l01474">calculate_apparent_viscosity</a>, <a class="el" href="parameters_8h_source.html#l01480">calculate_average_temp_and_hf</a>, <a class="el" href="parameters_8h_source.html#l01477">calculate_average_velocities</a>, <a class="el" href="parameters_8h_source.html#l01590">calculate_barycenter</a>, <a class="el" href="parameters_8h_source.html#l01579">calculate_electromagnetic_power</a>, <a class="el" href="parameters_8h_source.html#l01465">calculate_enstrophy</a>, <a class="el" href="parameters_8h_source.html#l01492">calculate_flow_rate</a>, <a class="el" href="parameters_8h_source.html#l01559">calculate_geometric_melt_volume</a>, <a class="el" href="parameters_8h_source.html#l01572">calculate_heat_flux</a>, <a class="el" href="parameters_8h_source.html#l01462">calculate_kinetic_energy</a>, <a class="el" href="parameters_8h_source.html#l01602">calculate_mass_conservation</a>, <a class="el" href="parameters_8h_source.html#l01608">calculate_phase_energy</a>, <a class="el" href="parameters_8h_source.html#l01596">calculate_phase_statistics</a>, <a class="el" href="parameters_8h_source.html#l01615">calculate_phase_volumes</a>, <a class="el" href="parameters_8h_source.html#l01483">calculate_pressure_drop</a>, <a class="el" href="parameters_8h_source.html#l01468">calculate_pressure_power</a>, <a class="el" href="parameters_8h_source.html#l01547">calculate_qmom_statistics</a>, <a class="el" href="parameters_8h_source.html#l01541">calculate_temperature_statistics</a>, <a class="el" href="parameters_8h_source.html#l01495">calculate_tracer_flow_rate</a>, <a class="el" href="parameters_8h_source.html#l01535">calculate_tracer_statistics</a>, <a class="el" href="parameters_8h_source.html#l01471">calculate_viscous_dissipation</a>, <a class="el" href="parameters_8h_source.html#l01505">calculation_frequency</a>, <a class="el" href="parameters_8cc_source.html#l00116">Parameters::deprecated_fluid_indicator_names()</a>, <a class="el" href="parameters_8cc_source.html#l00100">Parameters::deprecated_verbosity_names()</a>, <a class="el" href="parameters_8h_source.html#l01582">electromagnetic_power_output_name</a>, <a class="el" href="parameters_8h_source.html#l01523">enstrophy_output_name</a>, <a class="el" href="parameters_8h_source.html#l01517">flow_rate_output_name</a>, <a class="el" href="parameters_8h_source.html#l01562">geometric_melt_volume_output_name</a>, <a class="el" href="parameters_8h_source.html#l01575">heat_flux_output_name</a>, <a class="el" href="parameters_8h_source.html#l01502">initial_time_for_average_temp_and_hf</a>, <a class="el" href="parameters_8h_source.html#l01498">initial_time_for_average_velocities</a>, <a class="el" href="parameters_8h_source.html#l01486">inlet_boundary_id</a>, <a class="el" href="parameters_8h_source.html#l01453">isocontour_bounding_boxes</a>, <a class="el" href="parameters_8h_source.html#l01511">kinetic_energy_output_name</a>, <a class="el" href="parameters_8h_source.html#l01605">mass_conservation_output_name</a>, <a class="el" href="parameters_8h_source.html#l01569">melting_temperature</a>, <a class="el" href="parameters_8h_source.html#l01565">monitored_fluid_with_phase_change</a>, <a class="el" href="parameters_8h_source.html#l01489">outlet_boundary_id</a>, <a class="el" href="parameters_8h_source.html#l01508">output_frequency</a>, <a class="el" href="parameters_8h_source.html#l01621">output_q_criterion</a>, <a class="el" href="parameters_8h_source.html#l01627">output_velocity_gradient</a>, <a class="el" href="parameters_8h_source.html#l01624">output_vorticity</a>, <a class="el" href="parameters_8h_source.html#l01611">phase_energy_output_name</a>, <a class="el" href="parameters_8h_source.html#l01599">phase_output_name</a>, <a class="el" href="parameters_8h_source.html#l01618">phase_volumes_output_name</a>, <a class="el" href="parameters_8h_source.html#l01585">postprocessed_fluid</a>, <a class="el" href="parameters_8h_source.html#l01514">pressure_drop_output_name</a>, <a class="el" href="parameters_8h_source.html#l01526">pressure_power_output_name</a>, <a class="el" href="parameters_8h_source.html#l01456">probing_points</a>, <a class="el" href="parameters_8h_source.html#l01550">qmom_statistics_name</a>, <a class="el" href="core_2utilities_8h_source.html#l00754">string_to_enum()</a>, <a class="el" href="parameters_8h_source.html#l01544">temperature_output_name</a>, <a class="el" href="parameters_8h_source.html#l01520">tracer_flow_rate_output_name</a>, <a class="el" href="parameters_8h_source.html#l01538">tracer_output_name</a>, <a class="el" href="parameters_8h_source.html#l01459">verbosity</a>, and <a class="el" href="parameters_8h_source.html#l01529">viscous_dissipation_output_name</a>.</p>
 
 </div>
 </div>
@@ -262,7 +264,7 @@ template&lt;int dim&gt; </div>
 
 <p>Prefix for the algebraic melt volume output. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01550">1550</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01556">1556</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -302,7 +304,7 @@ template&lt;int dim&gt; </div>
 
 <p>Prefix for the <a class="el" href="structParameters_1_1CLS.html" title="Defines the parameters for free surface simulations using the CLS method.">CLS</a> and Cahn-Hilliard barycenter output. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01587">1587</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01593">1593</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -322,7 +324,7 @@ template&lt;int dim&gt; </div>
 
 <p>Enable calculation of algebraic melt volume in phase change problems. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01547">1547</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01553">1553</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -401,7 +403,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Enable barycenter calculation for fluid 1 in <a class="el" href="structParameters_1_1CLS.html" title="Defines the parameters for free surface simulations using the CLS method.">CLS</a> and Cahn-Hilliard simulations </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01584">1584</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01590">1590</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -420,7 +422,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Enable the calculation of the incident, outgoing and absorbed electromagnetic powers </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01573">1573</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01579">1579</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -480,7 +482,7 @@ template&lt;int dim&gt; </div>
 
 <p>Enable calculation of geometric melt volume in phase change problems. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01553">1553</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01559">1559</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -500,7 +502,7 @@ template&lt;int dim&gt; </div>
 
 <p>Enable heat flux calculation. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01566">1566</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01572">1572</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -540,7 +542,7 @@ template&lt;int dim&gt; </div>
 
 <p>Enable mass conservation calculation for both fluids in <a class="el" href="structParameters_1_1CLS.html" title="Defines the parameters for free surface simulations using the CLS method.">CLS</a> simulations. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01596">1596</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01602">1602</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -560,7 +562,7 @@ template&lt;int dim&gt; </div>
 
 <p>Enable energies calculation on the domain in Cahn-Hilliard simulations. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01602">1602</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01608">1608</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -580,7 +582,7 @@ template&lt;int dim&gt; </div>
 
 <p>Enable phase statistics. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01590">1590</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01596">1596</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -599,7 +601,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Enable calculation of total fluid volume and total particles volume in cfd-dem simulation </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01609">1609</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01615">1615</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -640,6 +642,26 @@ template&lt;int dim&gt; </div>
 <p>Enable pressure power post-processing. </p>
 
 <p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01468">1468</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+
+</div>
+</div>
+<a id="a0df25a85bbffc300231c3b6d648d95c6" name="a0df25a85bbffc300231c3b6d648d95c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0df25a85bbffc300231c3b6d648d95c6">&#9670;&#160;</a></span>calculate_qmom_statistics</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classParameters_1_1PostProcessing.html">Parameters::PostProcessing</a>&lt; dim &gt;::calculate_qmom_statistics = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enable the statistics of the scalars and moments of the <a class="el" href="structParameters_1_1QMOM.html" title="Parameters of the quadrature method of moments (QMOM) physics, declared in the &quot;QMOM&quot; subsection.">QMOM</a> physics. </p>
+
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01547">1547</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -759,7 +781,7 @@ template&lt;int dim&gt; </div>
 
 <p>Prefix for the electromagnetic power output. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01576">1576</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01582">1582</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -819,7 +841,7 @@ template&lt;int dim&gt; </div>
 
 <p>Prefix for the geometric melt volume output. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01556">1556</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01562">1562</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -839,7 +861,7 @@ template&lt;int dim&gt; </div>
 
 <p>Prefix for the total heat flux output. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01569">1569</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01575">1575</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -958,7 +980,7 @@ template&lt;int dim&gt; </div>
 
 <p>Prefix for the <a class="el" href="structParameters_1_1CLS.html" title="Defines the parameters for free surface simulations using the CLS method.">CLS</a> mass conservation output. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01599">1599</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01605">1605</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -978,7 +1000,7 @@ template&lt;int dim&gt; </div>
 
 <p>Melting temperature iso-value. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01563">1563</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01569">1569</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -1001,7 +1023,7 @@ template&lt;int dim&gt; </div>
 </div><!-- fragment -->
 <p><a class="el" href="namespaceParameters.html#af7808f8635a6a7dc05ee8c1487118f2f" title="Class to account for different fluid indicators.">FluidIndicator</a> corresponding to the fluid which has phase change. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01559">1559</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01565">1565</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -1061,7 +1083,7 @@ template&lt;int dim&gt; </div>
 
 <p>Enable output of Q-criterion field. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01615">1615</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01621">1621</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -1081,7 +1103,7 @@ template&lt;int dim&gt; </div>
 
 <p>Enable output of velocity gradient field. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01621">1621</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01627">1627</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -1101,7 +1123,7 @@ template&lt;int dim&gt; </div>
 
 <p>Enable output of vorticity field. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01618">1618</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01624">1624</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -1121,7 +1143,7 @@ template&lt;int dim&gt; </div>
 
 <p>Prefix for the energy output in Cahn-Hilliard simulations. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01605">1605</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01611">1611</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -1141,7 +1163,7 @@ template&lt;int dim&gt; </div>
 
 <p>Prefix for the phase output. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01593">1593</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01599">1599</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -1161,7 +1183,7 @@ template&lt;int dim&gt; </div>
 
 <p>prefix for the total volume output in cfd-dem simulation </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01612">1612</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01618">1618</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -1184,7 +1206,7 @@ template&lt;int dim&gt; </div>
 </div><!-- fragment -->
 <p>Fluid domain, used when post-processing a multiphase simulation. </p>
 
-<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01579">1579</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01585">1585</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>
@@ -1245,6 +1267,26 @@ template&lt;int dim&gt; </div>
 <p>Contains all probing points. </p>
 
 <p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01456">1456</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
+
+</div>
+</div>
+<a id="a3ce261d4b4d4abe28ef50d2d262a8623" name="a3ce261d4b4d4abe28ef50d2d262a8623"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ce261d4b4d4abe28ef50d2d262a8623">&#9670;&#160;</a></span>qmom_statistics_name</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string <a class="el" href="classParameters_1_1PostProcessing.html">Parameters::PostProcessing</a>&lt; dim &gt;::qmom_statistics_name = &quot;qmom_statistics&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prefix for the <a class="el" href="structParameters_1_1QMOM.html" title="Parameters of the quadrature method of moments (QMOM) physics, declared in the &quot;QMOM&quot; subsection.">QMOM</a> statistics output. </p>
+
+<p class="definition">Definition at line <a class="el" href="parameters_8h_source.html#l01550">1550</a> of file <a class="el" href="parameters_8h_source.html">parameters.h</a>.</p>
 
 </div>
 </div>

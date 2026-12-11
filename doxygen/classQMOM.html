@@ -159,6 +159,7 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:a593221e6a843a78c2d24734a0a3cbefe" id="r_a593221e6a843a78c2d24734a0a3cbefe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a593221e6a843a78c2d24734a0a3cbefe">solve_component_transport</a> (const unsigned int component, const double rescale_metric)</td></tr>
 <tr class="memitem:ade4a1300d9a91b37c63f8838f2c3e2fe" id="r_ade4a1300d9a91b37c63f8838f2c3e2fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade4a1300d9a91b37c63f8838f2c3e2fe">advance_phase_space</a> (const double time_step)</td></tr>
 <tr class="memitem:aba177ddb637c49d51be76fcc03fc01a9" id="r_aba177ddb637c49d51be76fcc03fc01a9"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba177ddb637c49d51be76fcc03fc01a9">calculate_L2_errors</a> ()</td></tr>
+<tr class="memitem:a3f50c8001c0c9b311c3657122ad61a47" id="r_a3f50c8001c0c9b311c3657122ad61a47"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f50c8001c0c9b311c3657122ad61a47">calculate_statistics</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -193,6 +194,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:abdcb3ed3fcbfbba8d90fcc8b90e8e82f" id="r_abdcb3ed3fcbfbba8d90fcc8b90e8e82f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="vector_8h.html#a4ea4005d75c88e60bee47d4e79a13a39">GlobalVectorType</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abdcb3ed3fcbfbba8d90fcc8b90e8e82f">system_rhs</a></td></tr>
 <tr class="memitem:aab74fa5d52d904245286472586956477" id="r_aab74fa5d52d904245286472586956477"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; SolutionTransfer&lt; dim, <a class="el" href="vector_8h.html#a4ea4005d75c88e60bee47d4e79a13a39">GlobalVectorType</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab74fa5d52d904245286472586956477">solution_transfer</a></td></tr>
 <tr class="memitem:a6d73495695884d1f4b781f618ccdc0a3" id="r_a6d73495695884d1f4b781f618ccdc0a3"><td class="memItemLeft" align="right" valign="top">ConvergenceTable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d73495695884d1f4b781f618ccdc0a3">error_table</a></td></tr>
+<tr class="memitem:acd834555608cc2812340a7b229199dca" id="r_acd834555608cc2812340a7b229199dca"><td class="memItemLeft" align="right" valign="top">TableHandler&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd834555608cc2812340a7b229199dca">statistics_table</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -211,7 +213,7 @@ class QMOM&lt; dim &gt;</div><p>Quadrature method of moments (<a class="el" href
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00134">134</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00135">135</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a608da4c8f926f672bf37c880f6e708ea" name="a608da4c8f926f672bf37c880f6e708ea"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a608da4c8f926f672bf37c880f6e708ea">&#9670;&#160;</a></span>QMOM()</h2>
@@ -255,9 +257,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00065">65</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00066">66</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00596">analytical_solution</a>, <a class="el" href="auxiliary__physics_8h_source.html#l00057">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;::AuxiliaryPhysics()</a>, <a class="el" href="qmom_8h_source.html#l00578">cell_quadrature</a>, <a class="el" href="qmom_8h_source.html#l00582">component_names</a>, <a class="el" href="qmom_8h_source.html#l00559">computing_timer</a>, <a class="el" href="qmom_8h_source.html#l00589">dirichlet_functions</a>, <a class="el" href="qmom_8h_source.html#l00571">dof_handler</a>, <a class="el" href="core_2utilities_8h_source.html#l00724">enum_to_string()</a>, <a class="el" href="qmom_8h_source.html#l00579">face_quadrature</a>, <a class="el" href="qmom_8h_source.html#l00574">fe</a>, <a class="el" href="qmom_8h_source.html#l00553">has_phase_space_mechanism</a>, <a class="el" href="qmom_8h_source.html#l00585">initial_conditions</a>, <a class="el" href="dimensionality_8h_source.html#l00071">Parameters::Dimensionality::length</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00754">Parameters::lie</a>, <a class="el" href="qmom_8h_source.html#l00577">mapping</a>, <a class="el" href="dimensionality_8h_source.html#l00072">Parameters::Dimensionality::mass</a>, <a class="el" href="bdf_8h_source.html#l00084">maximum_number_of_previous_solutions()</a>, <a class="el" href="qmom_8h_source.html#l00556">multiphysics</a>, <a class="el" href="qmom_8h_source.html#l00549">n_components</a>, <a class="el" href="qmom_8h_source.html#l00546">n_moments</a>, <a class="el" href="qmom_8h_source.html#l00543">n_scalars</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="qmom_8h_source.html#l00599">phase_space_source_terms</a>, <a class="el" href="qmom_8h_source.html#l00619">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00623">previous_solutions</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01039">Parameters::QMOM::scalar_names</a>, <a class="el" href="qmom_8h_source.html#l00568">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00562">simulation_parameters</a>, <a class="el" href="qmom_8h_source.html#l00630">solution_transfer</a>, <a class="el" href="qmom_8h_source.html#l00592">source_term</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01052">Parameters::QMOM::splitting_scheme</a>, <a class="el" href="qmom_8h_source.html#l00626">system_rhs</a>, <a class="el" href="dimensionality_8h_source.html#l00074">Parameters::Dimensionality::temperature</a>, <a class="el" href="dimensionality_8h_source.html#l00073">Parameters::Dimensionality::time</a>, and <a class="el" href="qmom_8h_source.html#l00565">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00604">analytical_solution</a>, <a class="el" href="auxiliary__physics_8h_source.html#l00057">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;::AuxiliaryPhysics()</a>, <a class="el" href="qmom_8h_source.html#l00586">cell_quadrature</a>, <a class="el" href="qmom_8h_source.html#l00590">component_names</a>, <a class="el" href="qmom_8h_source.html#l00567">computing_timer</a>, <a class="el" href="qmom_8h_source.html#l00597">dirichlet_functions</a>, <a class="el" href="qmom_8h_source.html#l00579">dof_handler</a>, <a class="el" href="core_2utilities_8h_source.html#l00724">enum_to_string()</a>, <a class="el" href="qmom_8h_source.html#l00587">face_quadrature</a>, <a class="el" href="qmom_8h_source.html#l00582">fe</a>, <a class="el" href="qmom_8h_source.html#l00561">has_phase_space_mechanism</a>, <a class="el" href="qmom_8h_source.html#l00593">initial_conditions</a>, <a class="el" href="dimensionality_8h_source.html#l00071">Parameters::Dimensionality::length</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00754">Parameters::lie</a>, <a class="el" href="qmom_8h_source.html#l00585">mapping</a>, <a class="el" href="dimensionality_8h_source.html#l00072">Parameters::Dimensionality::mass</a>, <a class="el" href="bdf_8h_source.html#l00084">maximum_number_of_previous_solutions()</a>, <a class="el" href="qmom_8h_source.html#l00564">multiphysics</a>, <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, <a class="el" href="qmom_8h_source.html#l00554">n_moments</a>, <a class="el" href="qmom_8h_source.html#l00551">n_scalars</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="qmom_8h_source.html#l00607">phase_space_source_terms</a>, <a class="el" href="qmom_8h_source.html#l00627">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00631">previous_solutions</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01039">Parameters::QMOM::scalar_names</a>, <a class="el" href="qmom_8h_source.html#l00576">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>, <a class="el" href="qmom_8h_source.html#l00638">solution_transfer</a>, <a class="el" href="qmom_8h_source.html#l00600">source_term</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01052">Parameters::QMOM::splitting_scheme</a>, <a class="el" href="qmom_8h_source.html#l00634">system_rhs</a>, <a class="el" href="dimensionality_8h_source.html#l00074">Parameters::Dimensionality::temperature</a>, <a class="el" href="dimensionality_8h_source.html#l00073">Parameters::Dimensionality::time</a>, and <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>.</p>
 
 </div>
 </div>
@@ -289,9 +291,9 @@ template&lt;int dim&gt; </div>
 
 <p>Transport the moments in physical space over the time step. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01141">1141</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01160">1160</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00559">computing_timer</a>, <a class="el" href="qmom_8cc_source.html#l01563">get_residual_rescale_metric()</a>, <a class="el" href="qmom_8h_source.html#l00546">n_moments</a>, <a class="el" href="qmom_8h_source.html#l00543">n_scalars</a>, and <a class="el" href="qmom_8cc_source.html#l01174">solve_component_transport()</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00567">computing_timer</a>, <a class="el" href="qmom_8cc_source.html#l01698">get_residual_rescale_metric()</a>, <a class="el" href="qmom_8h_source.html#l00554">n_moments</a>, <a class="el" href="qmom_8h_source.html#l00551">n_scalars</a>, and <a class="el" href="qmom_8cc_source.html#l01193">solve_component_transport()</a>.</p>
 
 </div>
 </div>
@@ -329,9 +331,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01248">1248</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01267">1267</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00564">Parameters::QMOMPhaseEvolution::absolute_tolerance</a>, <a class="el" href="qmom_8h_source.html#l00559">computing_timer</a>, <a class="el" href="qmom_8h_source.html#l00571">dof_handler</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00550">Parameters::QMOMPhaseEvolution::enable_adaptive_node_count</a>, <a class="el" href="core_2utilities_8h_source.html#l00724">enum_to_string()</a>, <a class="el" href="qmom_8h_source.html#l00602">locally_owned_dofs</a>, <a class="el" href="qmom_8h_source.html#l00546">n_moments</a>, <a class="el" href="qmom_8h_source.html#l00543">n_scalars</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01048">Parameters::QMOM::number_of_nodes</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01074">Parameters::QMOM::phase_evolution</a>, <a class="el" href="qmom_8h_source.html#l00599">phase_space_source_terms</a>, <a class="el" href="qmom_8h_source.html#l00619">present_solutions</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00556">Parameters::QMOMPhaseEvolution::relative_tolerance</a>, <a class="el" href="qmom_8h_source.html#l00568">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00562">simulation_parameters</a>, and <a class="el" href="qmom_8h_source.html#l00565">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="parameters__multiphysics_8h_source.html#l00564">Parameters::QMOMPhaseEvolution::absolute_tolerance</a>, <a class="el" href="qmom_8h_source.html#l00567">computing_timer</a>, <a class="el" href="qmom_8h_source.html#l00579">dof_handler</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00550">Parameters::QMOMPhaseEvolution::enable_adaptive_node_count</a>, <a class="el" href="core_2utilities_8h_source.html#l00724">enum_to_string()</a>, <a class="el" href="qmom_8h_source.html#l00610">locally_owned_dofs</a>, <a class="el" href="qmom_8h_source.html#l00554">n_moments</a>, <a class="el" href="qmom_8h_source.html#l00551">n_scalars</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01048">Parameters::QMOM::number_of_nodes</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l01074">Parameters::QMOM::phase_evolution</a>, <a class="el" href="qmom_8h_source.html#l00607">phase_space_source_terms</a>, <a class="el" href="qmom_8h_source.html#l00627">present_solutions</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00556">Parameters::QMOMPhaseEvolution::relative_tolerance</a>, <a class="el" href="qmom_8h_source.html#l00576">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>, and <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>.</p>
 
 </div>
 </div>
@@ -363,9 +365,9 @@ template&lt;int dim&gt; </div>
 <p>Transport the scalars in physical space over the time step. </p>
 <p>The scalars are only advected for now, so they share the matrix and the preconditioner of the moments. They are separated from the moments so that terms that only apply to the scalars (e.g. diffusion) can be added. Their source in physical space is the source term of the "QMOM" subsection of the source term subsection: the exchange of mass with the particles is applied at the end of the phase-space step (see <a class="el" href="#ade4a1300d9a91b37c63f8838f2c3e2fe" title="Evolve the moments in phase space at every locally owned degree of freedom, with QMOMKit.">advance_phase_space()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01155">1155</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01174">1174</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00559">computing_timer</a>, <a class="el" href="qmom_8cc_source.html#l01563">get_residual_rescale_metric()</a>, <a class="el" href="qmom_8h_source.html#l00543">n_scalars</a>, and <a class="el" href="qmom_8cc_source.html#l01174">solve_component_transport()</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00567">computing_timer</a>, <a class="el" href="qmom_8cc_source.html#l01698">get_residual_rescale_metric()</a>, <a class="el" href="qmom_8h_source.html#l00551">n_scalars</a>, and <a class="el" href="qmom_8cc_source.html#l01193">solve_component_transport()</a>.</p>
 
 </div>
 </div>
@@ -399,9 +401,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classPhysicsSolver.html#a73215f315918e22864cf04248c583045">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00618">618</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00637">637</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00187">QMOMCopyData::cell_is_local</a>, <a class="el" href="qmom_8h_source.html#l00578">cell_quadrature</a>, <a class="el" href="qmom_8h_source.html#l00559">computing_timer</a>, <a class="el" href="qmom_8h_source.html#l00606">constraints</a>, <a class="el" href="qmom_8h_source.html#l00571">dof_handler</a>, <a class="el" href="copy__data_8h_source.html#l00202">QMOMCopyData::face_data</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00259">QMOMScratchData&lt; dim &gt;::face_jump_phi</a>, <a class="el" href="copy__data_8h_source.html#l00195">QMOMCopyData::FaceData::face_matrix</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00251">QMOMScratchData&lt; dim &gt;::face_phi_here</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00255">QMOMScratchData&lt; dim &gt;::face_phi_there</a>, <a class="el" href="qmom_8h_source.html#l00579">face_quadrature</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00262">QMOMScratchData&lt; dim &gt;::face_velocity_values</a>, <a class="el" href="qmom_8h_source.html#l00574">fe</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00200">QMOMScratchData&lt; dim &gt;::fe_interface_values</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00237">QMOMScratchData&lt; dim &gt;::grad_phi</a>, <a class="el" href="copy__data_8h_source.html#l00198">QMOMCopyData::FaceData::joint_dof_indices</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00227">QMOMScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00183">QMOMCopyData::local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00176">QMOMCopyData::local_matrix</a>, <a class="el" href="qmom_8h_source.html#l00602">locally_owned_dofs</a>, <a class="el" href="qmom_8h_source.html#l00577">mapping</a>, <a class="el" href="qmom_8h_source.html#l00556">multiphysics</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00215">QMOMScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00221">QMOMScratchData&lt; dim &gt;::n_face_q_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00224">QMOMScratchData&lt; dim &gt;::n_interface_dofs</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00218">QMOMScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="qmom__boundary__conditions_8h_source.html#l00021">BoundaryConditions::noflux</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00233">QMOMScratchData&lt; dim &gt;::phi</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00096">QMOMScratchData&lt; dim &gt;::reinit()</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00184">QMOMScratchData&lt; dim &gt;::reinit_boundary_face()</a>, <a class="el" href="qmom_8cc_source.html#l00596">reinit_face_velocity_with_adequate_solution()</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00151">QMOMScratchData&lt; dim &gt;::reinit_internal_face()</a>, <a class="el" href="qmom_8cc_source.html#l00581">reinit_velocity_with_adequate_solution()</a>, <a class="el" href="qmom_8h_source.html#l00568">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00562">simulation_parameters</a>, <a class="el" href="qmom_8h_source.html#l00609">system_matrix</a>, <a class="el" href="qmom_8h_source.html#l00565">triangulation</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00247">QMOMScratchData&lt; dim &gt;::velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00187">QMOMCopyData::cell_is_local</a>, <a class="el" href="qmom_8h_source.html#l00586">cell_quadrature</a>, <a class="el" href="qmom_8h_source.html#l00567">computing_timer</a>, <a class="el" href="qmom_8h_source.html#l00614">constraints</a>, <a class="el" href="qmom_8h_source.html#l00579">dof_handler</a>, <a class="el" href="copy__data_8h_source.html#l00202">QMOMCopyData::face_data</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00259">QMOMScratchData&lt; dim &gt;::face_jump_phi</a>, <a class="el" href="copy__data_8h_source.html#l00195">QMOMCopyData::FaceData::face_matrix</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00251">QMOMScratchData&lt; dim &gt;::face_phi_here</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00255">QMOMScratchData&lt; dim &gt;::face_phi_there</a>, <a class="el" href="qmom_8h_source.html#l00587">face_quadrature</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00262">QMOMScratchData&lt; dim &gt;::face_velocity_values</a>, <a class="el" href="qmom_8h_source.html#l00582">fe</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00200">QMOMScratchData&lt; dim &gt;::fe_interface_values</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00237">QMOMScratchData&lt; dim &gt;::grad_phi</a>, <a class="el" href="copy__data_8h_source.html#l00198">QMOMCopyData::FaceData::joint_dof_indices</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00227">QMOMScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00183">QMOMCopyData::local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00176">QMOMCopyData::local_matrix</a>, <a class="el" href="qmom_8h_source.html#l00610">locally_owned_dofs</a>, <a class="el" href="qmom_8h_source.html#l00585">mapping</a>, <a class="el" href="qmom_8h_source.html#l00564">multiphysics</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00215">QMOMScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00221">QMOMScratchData&lt; dim &gt;::n_face_q_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00224">QMOMScratchData&lt; dim &gt;::n_interface_dofs</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00218">QMOMScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="qmom__boundary__conditions_8h_source.html#l00021">BoundaryConditions::noflux</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00233">QMOMScratchData&lt; dim &gt;::phi</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00096">QMOMScratchData&lt; dim &gt;::reinit()</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00184">QMOMScratchData&lt; dim &gt;::reinit_boundary_face()</a>, <a class="el" href="qmom_8cc_source.html#l00615">reinit_face_velocity_with_adequate_solution()</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00151">QMOMScratchData&lt; dim &gt;::reinit_internal_face()</a>, <a class="el" href="qmom_8cc_source.html#l00600">reinit_velocity_with_adequate_solution()</a>, <a class="el" href="qmom_8h_source.html#l00576">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>, <a class="el" href="qmom_8h_source.html#l00617">system_matrix</a>, <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00247">QMOMScratchData&lt; dim &gt;::velocity_values</a>.</p>
 
 </div>
 </div>
@@ -435,9 +437,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classPhysicsSolver.html#a74110493860247f4ed2da56ef3050f08">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00858">858</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00877">877</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="bdf_8cc_source.html#l00010">bdf_coefficients()</a>, <a class="el" href="copy__data_8h_source.html#l00187">QMOMCopyData::cell_is_local</a>, <a class="el" href="qmom_8h_source.html#l00578">cell_quadrature</a>, <a class="el" href="qmom_8h_source.html#l00559">computing_timer</a>, <a class="el" href="qmom_8h_source.html#l00606">constraints</a>, <a class="el" href="qmom__boundary__conditions_8h_source.html#l00022">BoundaryConditions::dirichlet</a>, <a class="el" href="qmom_8h_source.html#l00589">dirichlet_functions</a>, <a class="el" href="qmom_8h_source.html#l00571">dof_handler</a>, <a class="el" href="qmom_8h_source.html#l00579">face_quadrature</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00262">QMOMScratchData&lt; dim &gt;::face_velocity_values</a>, <a class="el" href="qmom_8h_source.html#l00574">fe</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00200">QMOMScratchData&lt; dim &gt;::fe_interface_values</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00227">QMOMScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00183">QMOMCopyData::local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00180">QMOMCopyData::local_rhs</a>, <a class="el" href="qmom_8h_source.html#l00577">mapping</a>, <a class="el" href="qmom_8h_source.html#l00556">multiphysics</a>, <a class="el" href="qmom_8h_source.html#l00549">n_components</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00215">QMOMScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00221">QMOMScratchData&lt; dim &gt;::n_face_q_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00218">QMOMScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00233">QMOMScratchData&lt; dim &gt;::phi</a>, <a class="el" href="qmom_8h_source.html#l00623">previous_solutions</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00241">QMOMScratchData&lt; dim &gt;::previous_values</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00096">QMOMScratchData&lt; dim &gt;::reinit()</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00184">QMOMScratchData&lt; dim &gt;::reinit_boundary_face()</a>, <a class="el" href="qmom_8cc_source.html#l00596">reinit_face_velocity_with_adequate_solution()</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00115">QMOMScratchData&lt; dim &gt;::reinit_previous_solutions()</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00128">QMOMScratchData&lt; dim &gt;::reinit_source()</a>, <a class="el" href="qmom_8h_source.html#l00568">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00562">simulation_parameters</a>, <a class="el" href="qmom_8h_source.html#l00592">source_term</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00244">QMOMScratchData&lt; dim &gt;::source_values</a>, <a class="el" href="qmom_8h_source.html#l00626">system_rhs</a>, <a class="el" href="qmom_8h_source.html#l00565">triangulation</a>, and <a class="el" href="qmom__field__function_8cc_source.html#l00082">QMOMFieldFunction&lt; dim &gt;::vector_value()</a>.</p>
+<p class="reference">References <a class="el" href="bdf_8cc_source.html#l00010">bdf_coefficients()</a>, <a class="el" href="copy__data_8h_source.html#l00187">QMOMCopyData::cell_is_local</a>, <a class="el" href="qmom_8h_source.html#l00586">cell_quadrature</a>, <a class="el" href="qmom_8h_source.html#l00567">computing_timer</a>, <a class="el" href="qmom_8h_source.html#l00614">constraints</a>, <a class="el" href="qmom__boundary__conditions_8h_source.html#l00022">BoundaryConditions::dirichlet</a>, <a class="el" href="qmom_8h_source.html#l00597">dirichlet_functions</a>, <a class="el" href="qmom_8h_source.html#l00579">dof_handler</a>, <a class="el" href="qmom_8h_source.html#l00587">face_quadrature</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00262">QMOMScratchData&lt; dim &gt;::face_velocity_values</a>, <a class="el" href="qmom_8h_source.html#l00582">fe</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00200">QMOMScratchData&lt; dim &gt;::fe_interface_values</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00227">QMOMScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00183">QMOMCopyData::local_dof_indices</a>, <a class="el" href="copy__data_8h_source.html#l00180">QMOMCopyData::local_rhs</a>, <a class="el" href="qmom_8h_source.html#l00585">mapping</a>, <a class="el" href="qmom_8h_source.html#l00564">multiphysics</a>, <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00215">QMOMScratchData&lt; dim &gt;::n_dofs</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00221">QMOMScratchData&lt; dim &gt;::n_face_q_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00218">QMOMScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="bdf_8h_source.html#l00097">number_of_previous_solutions()</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00233">QMOMScratchData&lt; dim &gt;::phi</a>, <a class="el" href="qmom_8h_source.html#l00631">previous_solutions</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00241">QMOMScratchData&lt; dim &gt;::previous_values</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00096">QMOMScratchData&lt; dim &gt;::reinit()</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00184">QMOMScratchData&lt; dim &gt;::reinit_boundary_face()</a>, <a class="el" href="qmom_8cc_source.html#l00615">reinit_face_velocity_with_adequate_solution()</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00115">QMOMScratchData&lt; dim &gt;::reinit_previous_solutions()</a>, <a class="el" href="qmom__scratch__data_8cc_source.html#l00128">QMOMScratchData&lt; dim &gt;::reinit_source()</a>, <a class="el" href="qmom_8h_source.html#l00576">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>, <a class="el" href="qmom_8h_source.html#l00600">source_term</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00244">QMOMScratchData&lt; dim &gt;::source_values</a>, <a class="el" href="qmom_8h_source.html#l00634">system_rhs</a>, <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>, and <a class="el" href="qmom__field__function_8cc_source.html#l00082">QMOMFieldFunction&lt; dim &gt;::vector_value()</a>.</p>
 
 </div>
 </div>
@@ -469,9 +471,42 @@ template&lt;int dim&gt; </div>
 <p>Compute the L2 error of every component with respect to the analytical solution at the current time, relative to the L2 norm of that solution. The error of a component whose analytical solution vanishes is absolute. </p>
 <dl class="section return"><dt>Returns</dt><dd>Relative L2 errors, ordered as the components. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01496">1496</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01515">1515</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00596">analytical_solution</a>, <a class="el" href="qmom_8h_source.html#l00578">cell_quadrature</a>, <a class="el" href="qmom_8h_source.html#l00571">dof_handler</a>, <a class="el" href="qmom_8h_source.html#l00574">fe</a>, <a class="el" href="qmom_8h_source.html#l00577">mapping</a>, <a class="el" href="qmom_8h_source.html#l00549">n_components</a>, <a class="el" href="qmom_8h_source.html#l00619">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00568">simulation_control</a>, and <a class="el" href="qmom_8h_source.html#l00565">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00604">analytical_solution</a>, <a class="el" href="qmom_8h_source.html#l00586">cell_quadrature</a>, <a class="el" href="qmom_8h_source.html#l00579">dof_handler</a>, <a class="el" href="qmom_8h_source.html#l00582">fe</a>, <a class="el" href="qmom_8h_source.html#l00585">mapping</a>, <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, <a class="el" href="qmom_8h_source.html#l00627">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00576">simulation_control</a>, and <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>.</p>
+
+</div>
+</div>
+<a id="a3f50c8001c0c9b311c3657122ad61a47" name="a3f50c8001c0c9b311c3657122ad61a47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f50c8001c0c9b311c3657122ad61a47">&#9670;&#160;</a></span>calculate_statistics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classQMOM.html">QMOM</a>&lt; dim &gt;::calculate_statistics </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calculate the minimum, maximum, average and standard deviation of every component over the domain, add them to the statistics table and, if the post-processing is verbose, print them. </p>
+
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01582">1582</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00586">cell_quadrature</a>, <a class="el" href="qmom_8h_source.html#l00590">component_names</a>, <a class="el" href="qmom_8h_source.html#l00567">computing_timer</a>, <a class="el" href="qmom_8h_source.html#l00579">dof_handler</a>, <a class="el" href="qmom_8h_source.html#l00582">fe</a>, <a class="el" href="qmom_8h_source.html#l00585">mapping</a>, <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="qmom_8h_source.html#l00627">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00576">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>, <a class="el" href="qmom_8h_source.html#l00645">statistics_table</a>, <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>
@@ -515,7 +550,7 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#a4fd20b9411d6ac816873465deae02530">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00410">410</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00429">429</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
 </div>
 </div>
@@ -546,9 +581,9 @@ template&lt;int dim&gt; </div>
 
 <p>Define the (empty) constraints of the discontinuous Galerkin discretization. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00478">478</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00497">497</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00606">constraints</a>, <a class="el" href="qmom_8h_source.html#l00602">locally_owned_dofs</a>, and <a class="el" href="qmom_8h_source.html#l00603">locally_relevant_dofs</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00614">constraints</a>, <a class="el" href="qmom_8h_source.html#l00610">locally_owned_dofs</a>, and <a class="el" href="qmom_8h_source.html#l00611">locally_relevant_dofs</a>.</p>
 
 </div>
 </div>
@@ -581,9 +616,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#aa917fdacf48dbefe7657aa7978edd53a">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00261">261</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00262">262</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="qmom_8h_source.html#l00582">component_names</a>, <a class="el" href="qmom_8h_source.html#l00559">computing_timer</a>, <a class="el" href="parameters_8h_source.html#l01055">Parameters::Timer::end</a>, <a class="el" href="qmom_8h_source.html#l00634">error_table</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="qmom_8h_source.html#l00568">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00562">simulation_parameters</a>, <a class="el" href="qmom_8h_source.html#l00565">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="qmom_8h_source.html#l00590">component_names</a>, <a class="el" href="qmom_8h_source.html#l00567">computing_timer</a>, <a class="el" href="parameters_8h_source.html#l01055">Parameters::Timer::end</a>, <a class="el" href="qmom_8h_source.html#l00642">error_table</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="qmom_8h_source.html#l00576">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>, <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>
@@ -617,9 +652,9 @@ template&lt;int dim&gt; </div>
 
 <p>Reimplemented from <a class="el" href="classAuxiliaryPhysics.html#a4ebbb78aa057532aae3143b3a1f5647a">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00240">240</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00241">241</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00571">dof_handler</a>, <a class="el" href="qmom_8h_source.html#l00549">n_components</a>, and <a class="el" href="qmom_8h_source.html#l00619">present_solutions</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00579">dof_handler</a>, <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, and <a class="el" href="qmom_8h_source.html#l00627">present_solutions</a>.</p>
 
 </div>
 </div>
@@ -653,7 +688,7 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#a764abbac51050515970d14a13b5e8aad">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00471">471</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00490">490</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
 </div>
 </div>
@@ -689,7 +724,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00303">303</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00571">dof_handler</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00579">dof_handler</a>.</p>
 
 </div>
 </div>
@@ -828,7 +863,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00377">377</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00606">constraints</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00614">constraints</a>.</p>
 
 </div>
 </div>
@@ -896,9 +931,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classPhysicsSolver.html#a365035283c1495135aaee11de8abaa19">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01563">1563</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01698">1698</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00577">mapping</a>, <a class="el" href="multiphysics_8h_source.html#l00057">qmom</a>, <a class="el" href="qmom_8h_source.html#l00562">simulation_parameters</a>, and <a class="el" href="qmom_8h_source.html#l00565">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00585">mapping</a>, <a class="el" href="multiphysics_8h_source.html#l00057">qmom</a>, <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>, and <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>.</p>
 
 </div>
 </div>
@@ -998,9 +1033,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#a80ca51c9663936458f15d33e85774e4d">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00353">353</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00372">372</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="qmom_8h_source.html#l00559">computing_timer</a>, and <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="qmom_8h_source.html#l00567">computing_timer</a>, and <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>.</p>
 
 </div>
 </div>
@@ -1033,9 +1068,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#a0e74925e0067b4bcf2578f18a2f15204">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00291">291</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00292">292</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00549">n_components</a>, <a class="el" href="qmom_8h_source.html#l00619">present_solutions</a>, and <a class="el" href="qmom_8h_source.html#l00623">previous_solutions</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, <a class="el" href="qmom_8h_source.html#l00627">present_solutions</a>, and <a class="el" href="qmom_8h_source.html#l00631">previous_solutions</a>.</p>
 
 </div>
 </div>
@@ -1068,9 +1103,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#a3870a0c5dc427098c9bec1afc9a668c0">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00382">382</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00401">401</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00602">locally_owned_dofs</a>, <a class="el" href="bdf_8h_source.html#l00084">maximum_number_of_previous_solutions()</a>, <a class="el" href="qmom_8h_source.html#l00549">n_components</a>, <a class="el" href="qmom_8h_source.html#l00619">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00623">previous_solutions</a>, <a class="el" href="qmom_8h_source.html#l00630">solution_transfer</a>, and <a class="el" href="qmom_8h_source.html#l00565">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00610">locally_owned_dofs</a>, <a class="el" href="bdf_8h_source.html#l00084">maximum_number_of_previous_solutions()</a>, <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, <a class="el" href="qmom_8h_source.html#l00627">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00631">previous_solutions</a>, <a class="el" href="qmom_8h_source.html#l00638">solution_transfer</a>, and <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>.</p>
 
 </div>
 </div>
@@ -1099,8 +1134,8 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Calculate the L2 error of every component, if an analytical solution is given. </p>
-<p>The errors are written to a file and, if the analytical solution is verbose, printed. The output of the solution itself is done by attach_solution_to_output().</p>
+<p>Calculate the L2 error of every component, if an analytical solution is given, and the statistics of every component, if enabled. </p>
+<p>The errors and statistics are written to files and, if verbose, printed. The output of the solution itself is done by <a class="el" href="#a5949a4f04479df471c8788868d28c230" title="Gather the components for output, one output structure per component, since each component is stored ...">gather_output_hook()</a>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">first_iteration</td><td>Whether this is the first call, in which case the errors are not calculated. </td></tr>
@@ -1110,9 +1145,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#a5cddfe1a7224404a899d7564d908d098">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00309">309</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00310">310</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8cc_source.html#l01496">calculate_L2_errors()</a>, <a class="el" href="qmom_8h_source.html#l00582">component_names</a>, <a class="el" href="qmom_8h_source.html#l00559">computing_timer</a>, <a class="el" href="qmom_8h_source.html#l00634">error_table</a>, <a class="el" href="qmom_8h_source.html#l00549">n_components</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="qmom_8h_source.html#l00568">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00562">simulation_parameters</a>, <a class="el" href="qmom_8h_source.html#l00565">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8cc_source.html#l01515">calculate_L2_errors()</a>, <a class="el" href="qmom_8cc_source.html#l01582">calculate_statistics()</a>, <a class="el" href="qmom_8h_source.html#l00590">component_names</a>, <a class="el" href="qmom_8h_source.html#l00567">computing_timer</a>, <a class="el" href="qmom_8h_source.html#l00642">error_table</a>, <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="qmom_8h_source.html#l00576">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>, <a class="el" href="qmom_8h_source.html#l00645">statistics_table</a>, <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>
@@ -1145,9 +1180,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#ae80e26995eb53ee0ea0239a2390d082f">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00364">364</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00383">383</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00549">n_components</a>, <a class="el" href="qmom_8h_source.html#l00619">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00623">previous_solutions</a>, and <a class="el" href="qmom_8h_source.html#l00630">solution_transfer</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, <a class="el" href="qmom_8h_source.html#l00627">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00631">previous_solutions</a>, and <a class="el" href="qmom_8h_source.html#l00638">solution_transfer</a>.</p>
 
 </div>
 </div>
@@ -1186,9 +1221,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#a6dbe750520cad5d5caf5a74fb7da0394">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00443">443</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00462">462</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00602">locally_owned_dofs</a>, <a class="el" href="bdf_8h_source.html#l00084">maximum_number_of_previous_solutions()</a>, <a class="el" href="qmom_8h_source.html#l00549">n_components</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="qmom_8h_source.html#l00619">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00623">previous_solutions</a>, <a class="el" href="qmom_8h_source.html#l00630">solution_transfer</a>, and <a class="el" href="qmom_8h_source.html#l00565">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00610">locally_owned_dofs</a>, <a class="el" href="bdf_8h_source.html#l00084">maximum_number_of_previous_solutions()</a>, <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="qmom_8h_source.html#l00627">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00631">previous_solutions</a>, <a class="el" href="qmom_8h_source.html#l00638">solution_transfer</a>, and <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>.</p>
 
 </div>
 </div>
@@ -1242,9 +1277,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00596">596</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00615">615</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="qmom_8h_source.html#l00556">multiphysics</a>, and <a class="el" href="qmom__scratch__data_8cc_source.html#l00194">QMOMScratchData&lt; dim &gt;::reinit_face_velocity()</a>.</p>
+<p class="reference">References <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="qmom_8h_source.html#l00564">multiphysics</a>, and <a class="el" href="qmom__scratch__data_8cc_source.html#l00194">QMOMScratchData&lt; dim &gt;::reinit_face_velocity()</a>.</p>
 
 </div>
 </div>
@@ -1286,9 +1321,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00581">581</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00600">600</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="qmom_8h_source.html#l00556">multiphysics</a>, and <a class="el" href="qmom__scratch__data_8cc_source.html#l00140">QMOMScratchData&lt; dim &gt;::reinit_velocity()</a>.</p>
+<p class="reference">References <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="qmom_8h_source.html#l00564">multiphysics</a>, and <a class="el" href="qmom__scratch__data_8cc_source.html#l00140">QMOMScratchData&lt; dim &gt;::reinit_velocity()</a>.</p>
 
 </div>
 </div>
@@ -1322,9 +1357,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#aeecb470de43133aa878a5e9499509b31">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00541">541</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00560">560</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00606">constraints</a>, <a class="el" href="qmom_8h_source.html#l00571">dof_handler</a>, <a class="el" href="qmom_8h_source.html#l00585">initial_conditions</a>, <a class="el" href="qmom_8h_source.html#l00602">locally_owned_dofs</a>, <a class="el" href="qmom_8h_source.html#l00577">mapping</a>, <a class="el" href="qmom_8h_source.html#l00549">n_components</a>, <a class="el" href="qmom_8cc_source.html#l00291">percolate_time_vectors()</a>, <a class="el" href="qmom_8h_source.html#l00619">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00568">simulation_control</a>, and <a class="el" href="qmom_8h_source.html#l00565">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00614">constraints</a>, <a class="el" href="qmom_8h_source.html#l00579">dof_handler</a>, <a class="el" href="qmom_8h_source.html#l00593">initial_conditions</a>, <a class="el" href="qmom_8h_source.html#l00610">locally_owned_dofs</a>, <a class="el" href="qmom_8h_source.html#l00585">mapping</a>, <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, <a class="el" href="qmom_8cc_source.html#l00292">percolate_time_vectors()</a>, <a class="el" href="qmom_8h_source.html#l00627">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00576">simulation_control</a>, and <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>.</p>
 
 </div>
 </div>
@@ -1355,9 +1390,9 @@ template&lt;int dim&gt; </div>
 
 <p>Set up the AMG preconditioner stored in amg_preconditioner. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01063">1063</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01082">1082</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l01874">Parameters::LinearSolver::amg_aggregation_threshold</a>, <a class="el" href="parameters_8h_source.html#l01877">Parameters::LinearSolver::amg_n_cycles</a>, <a class="el" href="parameters_8h_source.html#l01868">Parameters::LinearSolver::amg_precond_ilu_atol</a>, <a class="el" href="parameters_8h_source.html#l01865">Parameters::LinearSolver::amg_precond_ilu_fill</a>, <a class="el" href="parameters_8h_source.html#l01871">Parameters::LinearSolver::amg_precond_ilu_rtol</a>, <a class="el" href="qmom_8h_source.html#l00615">amg_preconditioner</a>, <a class="el" href="parameters_8h_source.html#l01886">Parameters::LinearSolver::amg_smoother_overlap</a>, <a class="el" href="parameters_8h_source.html#l01883">Parameters::LinearSolver::amg_smoother_sweeps</a>, <a class="el" href="parameters_8h_source.html#l01880">Parameters::LinearSolver::amg_w_cycles</a>, <a class="el" href="qmom_8h_source.html#l00559">computing_timer</a>, <a class="el" href="qmom_8h_source.html#l00571">dof_handler</a>, <a class="el" href="qmom_8h_source.html#l00574">fe</a>, <a class="el" href="multiphysics_8h_source.html#l00057">qmom</a>, <a class="el" href="qmom_8h_source.html#l00562">simulation_parameters</a>, and <a class="el" href="qmom_8h_source.html#l00609">system_matrix</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l01880">Parameters::LinearSolver::amg_aggregation_threshold</a>, <a class="el" href="parameters_8h_source.html#l01883">Parameters::LinearSolver::amg_n_cycles</a>, <a class="el" href="parameters_8h_source.html#l01874">Parameters::LinearSolver::amg_precond_ilu_atol</a>, <a class="el" href="parameters_8h_source.html#l01871">Parameters::LinearSolver::amg_precond_ilu_fill</a>, <a class="el" href="parameters_8h_source.html#l01877">Parameters::LinearSolver::amg_precond_ilu_rtol</a>, <a class="el" href="qmom_8h_source.html#l00623">amg_preconditioner</a>, <a class="el" href="parameters_8h_source.html#l01892">Parameters::LinearSolver::amg_smoother_overlap</a>, <a class="el" href="parameters_8h_source.html#l01889">Parameters::LinearSolver::amg_smoother_sweeps</a>, <a class="el" href="parameters_8h_source.html#l01886">Parameters::LinearSolver::amg_w_cycles</a>, <a class="el" href="qmom_8h_source.html#l00567">computing_timer</a>, <a class="el" href="qmom_8h_source.html#l00579">dof_handler</a>, <a class="el" href="qmom_8h_source.html#l00582">fe</a>, <a class="el" href="multiphysics_8h_source.html#l00057">qmom</a>, <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>, and <a class="el" href="qmom_8h_source.html#l00617">system_matrix</a>.</p>
 
 </div>
 </div>
@@ -1391,9 +1426,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#a3d0c0d037152ce2e8552227c3dda383e">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00489">489</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00508">508</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00606">constraints</a>, <a class="el" href="qmom_8cc_source.html#l00478">define_constraints()</a>, <a class="el" href="qmom_8h_source.html#l00571">dof_handler</a>, <a class="el" href="qmom_8h_source.html#l00574">fe</a>, <a class="el" href="qmom_8h_source.html#l00602">locally_owned_dofs</a>, <a class="el" href="qmom_8h_source.html#l00603">locally_relevant_dofs</a>, <a class="el" href="qmom_8h_source.html#l00577">mapping</a>, <a class="el" href="qmom_8h_source.html#l00556">multiphysics</a>, <a class="el" href="qmom_8h_source.html#l00549">n_components</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="qmom_8h_source.html#l00619">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00623">previous_solutions</a>, <a class="el" href="multiphysics_8h_source.html#l00057">qmom</a>, <a class="el" href="qmom_8h_source.html#l00609">system_matrix</a>, <a class="el" href="qmom_8h_source.html#l00626">system_rhs</a>, and <a class="el" href="qmom_8h_source.html#l00565">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00614">constraints</a>, <a class="el" href="qmom_8cc_source.html#l00497">define_constraints()</a>, <a class="el" href="qmom_8h_source.html#l00579">dof_handler</a>, <a class="el" href="qmom_8h_source.html#l00582">fe</a>, <a class="el" href="qmom_8h_source.html#l00610">locally_owned_dofs</a>, <a class="el" href="qmom_8h_source.html#l00611">locally_relevant_dofs</a>, <a class="el" href="qmom_8h_source.html#l00585">mapping</a>, <a class="el" href="qmom_8h_source.html#l00564">multiphysics</a>, <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="qmom_8h_source.html#l00627">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00631">previous_solutions</a>, <a class="el" href="multiphysics_8h_source.html#l00057">qmom</a>, <a class="el" href="qmom_8h_source.html#l00617">system_matrix</a>, <a class="el" href="qmom_8h_source.html#l00634">system_rhs</a>, and <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>.</p>
 
 </div>
 </div>
@@ -1424,9 +1459,9 @@ template&lt;int dim&gt; </div>
 
 <p>Set up the ILU preconditioner stored in ilu_preconditioner. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01045">1045</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01064">1064</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00559">computing_timer</a>, <a class="el" href="parameters_8h_source.html#l01856">Parameters::LinearSolver::ilu_precond_atol</a>, <a class="el" href="parameters_8h_source.html#l01853">Parameters::LinearSolver::ilu_precond_fill</a>, <a class="el" href="parameters_8h_source.html#l01859">Parameters::LinearSolver::ilu_precond_rtol</a>, <a class="el" href="qmom_8h_source.html#l00612">ilu_preconditioner</a>, <a class="el" href="multiphysics_8h_source.html#l00057">qmom</a>, <a class="el" href="qmom_8h_source.html#l00562">simulation_parameters</a>, and <a class="el" href="qmom_8h_source.html#l00609">system_matrix</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00567">computing_timer</a>, <a class="el" href="parameters_8h_source.html#l01862">Parameters::LinearSolver::ilu_precond_atol</a>, <a class="el" href="parameters_8h_source.html#l01859">Parameters::LinearSolver::ilu_precond_fill</a>, <a class="el" href="parameters_8h_source.html#l01865">Parameters::LinearSolver::ilu_precond_rtol</a>, <a class="el" href="qmom_8h_source.html#l00620">ilu_preconditioner</a>, <a class="el" href="multiphysics_8h_source.html#l00057">qmom</a>, <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>, and <a class="el" href="qmom_8h_source.html#l00617">system_matrix</a>.</p>
 
 </div>
 </div>
@@ -1459,9 +1494,9 @@ template&lt;int dim&gt; </div>
 
 <p>Reimplemented from <a class="el" href="classAuxiliaryPhysics.html#a664990d705edc069f7676ac5e575e3c8">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01026">1026</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01045">1045</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l01845">Parameters::LinearSolver::amg</a>, <a class="el" href="parameters_8h_source.html#l01844">Parameters::LinearSolver::ilu</a>, <a class="el" href="multiphysics_8h_source.html#l00057">qmom</a>, <a class="el" href="qmom_8cc_source.html#l01063">setup_amg()</a>, <a class="el" href="qmom_8cc_source.html#l01045">setup_ilu()</a>, and <a class="el" href="qmom_8h_source.html#l00562">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l01851">Parameters::LinearSolver::amg</a>, <a class="el" href="parameters_8h_source.html#l01850">Parameters::LinearSolver::ilu</a>, <a class="el" href="multiphysics_8h_source.html#l00057">qmom</a>, <a class="el" href="qmom_8cc_source.html#l01082">setup_amg()</a>, <a class="el" href="qmom_8cc_source.html#l01064">setup_ilu()</a>, and <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -1503,9 +1538,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01174">1174</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01193">1193</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l01845">Parameters::LinearSolver::amg</a>, <a class="el" href="qmom_8h_source.html#l00615">amg_preconditioner</a>, <a class="el" href="qmom_8h_source.html#l00582">component_names</a>, <a class="el" href="qmom_8h_source.html#l00606">constraints</a>, <a class="el" href="parameters_8h_source.html#l01844">Parameters::LinearSolver::ilu</a>, <a class="el" href="qmom_8h_source.html#l00612">ilu_preconditioner</a>, <a class="el" href="qmom_8h_source.html#l00602">locally_owned_dofs</a>, <a class="el" href="parameters_8h_source.html#l01830">Parameters::LinearSolver::max_iterations</a>, <a class="el" href="parameters_8h_source.html#l01833">Parameters::LinearSolver::max_krylov_vectors</a>, <a class="el" href="parameters_8h_source.html#l01827">Parameters::LinearSolver::minimum_residual</a>, <a class="el" href="qmom_8h_source.html#l00549">n_components</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="parameters_8h_source.html#l01850">Parameters::LinearSolver::preconditioner</a>, <a class="el" href="qmom_8h_source.html#l00619">present_solutions</a>, <a class="el" href="multiphysics_8h_source.html#l00057">qmom</a>, <a class="el" href="parameters_8h_source.html#l00063">Parameters::quiet</a>, <a class="el" href="parameters_8h_source.html#l01824">Parameters::LinearSolver::relative_residual</a>, <a class="el" href="qmom_8h_source.html#l00562">simulation_parameters</a>, <a class="el" href="qmom_8h_source.html#l00609">system_matrix</a>, <a class="el" href="qmom_8h_source.html#l00626">system_rhs</a>, <a class="el" href="qmom_8h_source.html#l00565">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l01817">Parameters::LinearSolver::verbosity</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l01851">Parameters::LinearSolver::amg</a>, <a class="el" href="qmom_8h_source.html#l00623">amg_preconditioner</a>, <a class="el" href="qmom_8h_source.html#l00590">component_names</a>, <a class="el" href="qmom_8h_source.html#l00614">constraints</a>, <a class="el" href="parameters_8h_source.html#l01850">Parameters::LinearSolver::ilu</a>, <a class="el" href="qmom_8h_source.html#l00620">ilu_preconditioner</a>, <a class="el" href="qmom_8h_source.html#l00610">locally_owned_dofs</a>, <a class="el" href="parameters_8h_source.html#l01836">Parameters::LinearSolver::max_iterations</a>, <a class="el" href="parameters_8h_source.html#l01839">Parameters::LinearSolver::max_krylov_vectors</a>, <a class="el" href="parameters_8h_source.html#l01833">Parameters::LinearSolver::minimum_residual</a>, <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; GlobalVectorType &gt;::pcout</a>, <a class="el" href="parameters_8h_source.html#l01856">Parameters::LinearSolver::preconditioner</a>, <a class="el" href="qmom_8h_source.html#l00627">present_solutions</a>, <a class="el" href="multiphysics_8h_source.html#l00057">qmom</a>, <a class="el" href="parameters_8h_source.html#l00063">Parameters::quiet</a>, <a class="el" href="parameters_8h_source.html#l01830">Parameters::LinearSolver::relative_residual</a>, <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>, <a class="el" href="qmom_8h_source.html#l00617">system_matrix</a>, <a class="el" href="qmom_8h_source.html#l00634">system_rhs</a>, <a class="el" href="qmom_8h_source.html#l00573">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l01823">Parameters::LinearSolver::verbosity</a>.</p>
 
 </div>
 </div>
@@ -1539,9 +1574,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classPhysicsSolver.html#a375f91bc1e5a05dac2c71f5ae5575f84">PhysicsSolver&lt; GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01117">1117</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l01136">1136</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8cc_source.html#l01141">advance_moments_physical_space()</a>, <a class="el" href="qmom_8cc_source.html#l01248">advance_phase_space()</a>, <a class="el" href="qmom_8cc_source.html#l01155">advance_scalars_physical_space()</a>, <a class="el" href="qmom_8h_source.html#l00553">has_phase_space_mechanism</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00754">Parameters::lie</a>, <a class="el" href="qmom_8h_source.html#l00568">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00562">simulation_parameters</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l00755">Parameters::strang</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8cc_source.html#l01160">advance_moments_physical_space()</a>, <a class="el" href="qmom_8cc_source.html#l01267">advance_phase_space()</a>, <a class="el" href="qmom_8cc_source.html#l01174">advance_scalars_physical_space()</a>, <a class="el" href="qmom_8h_source.html#l00561">has_phase_space_mechanism</a>, <a class="el" href="parameters__multiphysics_8h_source.html#l00754">Parameters::lie</a>, <a class="el" href="qmom_8h_source.html#l00576">simulation_control</a>, <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>, and <a class="el" href="parameters__multiphysics_8h_source.html#l00755">Parameters::strang</a>.</p>
 
 </div>
 </div>
@@ -1575,9 +1610,9 @@ template&lt;int dim&gt; </div>
 
 <p>Reimplemented from <a class="el" href="classAuxiliaryPhysics.html#aa4eb967dee8229dc43ff95182df011fe">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00569">569</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00588">588</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00589">dirichlet_functions</a>, <a class="el" href="qmom_8h_source.html#l00568">simulation_control</a>, and <a class="el" href="qmom_8h_source.html#l00562">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00597">dirichlet_functions</a>, <a class="el" href="qmom_8h_source.html#l00576">simulation_control</a>, and <a class="el" href="qmom_8h_source.html#l00570">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -1616,9 +1651,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classAuxiliaryPhysics.html#ab4a6fff2ef9cd5297df0104744b3e265">AuxiliaryPhysics&lt; dim, GlobalVectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00424">424</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8cc_source.html#l00443">443</a> of file <a class="el" href="qmom_8cc_source.html">qmom.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom_8h_source.html#l00549">n_components</a>, <a class="el" href="qmom_8h_source.html#l00619">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00623">previous_solutions</a>, and <a class="el" href="qmom_8h_source.html#l00630">solution_transfer</a>.</p>
+<p class="reference">References <a class="el" href="qmom_8h_source.html#l00557">n_components</a>, <a class="el" href="qmom_8h_source.html#l00627">present_solutions</a>, <a class="el" href="qmom_8h_source.html#l00631">previous_solutions</a>, and <a class="el" href="qmom_8h_source.html#l00638">solution_transfer</a>.</p>
 
 </div>
 </div>
@@ -1647,7 +1682,7 @@ template&lt;int dim&gt; </div>
 
 <p>AMG preconditioner of the transport matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00615">615</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00623">623</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -1674,7 +1709,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Analytical solution of all the components, used to compute the L2 errors </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00596">596</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00604">604</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -1700,7 +1735,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00578">578</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00586">586</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -1728,7 +1763,7 @@ template&lt;int dim&gt; </div>
 
 <p>Names of the components, used for the output and the error table. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00582">582</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00590">590</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -1756,7 +1791,7 @@ template&lt;int dim&gt; </div>
 
 <p>Timer of the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> physics. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00559">559</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00567">567</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -1784,7 +1819,7 @@ template&lt;int dim&gt; </div>
 
 <p>Empty constraints of the discontinuous Galerkin discretization. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00606">606</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00614">614</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -1812,7 +1847,7 @@ template&lt;int dim&gt; </div>
 
 <p>Values imposed by the Dirichlet boundary conditions, by boundary id. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00589">589</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00597">597</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -1840,7 +1875,7 @@ template&lt;int dim&gt; </div>
 
 <p>DoFHandler shared by all the components. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00571">571</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00579">579</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -1867,7 +1902,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Relative L2 errors of the components with respect to the analytical solution </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00634">634</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00642">642</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -1893,7 +1928,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00579">579</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00587">587</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -1921,7 +1956,7 @@ template&lt;int dim&gt; </div>
 
 <p>Scalar discontinuous element shared by all the components. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00574">574</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00582">582</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -1948,7 +1983,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Whether growth, nucleation, or coalescence is enabled. Otherwise, the phase-space step is skipped. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00553">553</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00561">561</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -1976,7 +2011,7 @@ template&lt;int dim&gt; </div>
 
 <p>ILU preconditioner of the transport matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00612">612</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00620">620</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2004,7 +2039,7 @@ template&lt;int dim&gt; </div>
 
 <p>Initial conditions of all the components. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00585">585</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00593">593</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2032,7 +2067,7 @@ template&lt;int dim&gt; </div>
 
 <p>Locally owned and locally relevant DoFs. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00602">602</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00610">610</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2058,7 +2093,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00603">603</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00611">611</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2086,7 +2121,7 @@ template&lt;int dim&gt; </div>
 
 <p>Mapping, and physical-space quadratures of the cells and faces. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00577">577</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00585">585</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2114,7 +2149,7 @@ template&lt;int dim&gt; </div>
 
 <p>Multiphysics interface, used to get the fluid velocity. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00556">556</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00564">564</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2142,7 +2177,7 @@ template&lt;int dim&gt; </div>
 
 <p>Total number of components: n_scalars + n_moments. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00549">549</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00557">557</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2170,7 +2205,7 @@ template&lt;int dim&gt; </div>
 
 <p>Number of transported moments. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00546">546</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00554">554</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2198,7 +2233,7 @@ template&lt;int dim&gt; </div>
 
 <p>Number of user-defined scalars. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00543">543</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00551">551</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2226,7 +2261,7 @@ template&lt;int dim&gt; </div>
 
 <p>Growth, nucleation and coalescence of the particles in phase space. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00599">599</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00607">607</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2253,7 +2288,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Ghosted present solution of each component: present_solutions[component] </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00619">619</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00627">627</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2280,7 +2315,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Ghosted previous solutions of each component, used by the BDF schemes: previous_solutions[component][p] is the solution p + 1 time steps ago </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00623">623</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00631">631</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2308,7 +2343,7 @@ template&lt;int dim&gt; </div>
 
 <p>Simulation control. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00568">568</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00576">576</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2336,7 +2371,7 @@ template&lt;int dim&gt; </div>
 
 <p>Simulation parameters. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00562">562</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00570">570</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2363,7 +2398,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Solution transfer of the present and previous solutions of all the components, for mesh adaptation and checkpointing </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00630">630</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00638">638</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2391,7 +2426,35 @@ template&lt;int dim&gt; </div>
 
 <p>Source term of all the components. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00592">592</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00600">600</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+
+</div>
+</div>
+<a id="acd834555608cc2812340a7b229199dca" name="acd834555608cc2812340a7b229199dca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd834555608cc2812340a7b229199dca">&#9670;&#160;</a></span>statistics_table</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableHandler <a class="el" href="classQMOM.html">QMOM</a>&lt; dim &gt;::statistics_table</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Minimum, maximum, average and standard deviation of the components. </p>
+
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00645">645</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2419,7 +2482,7 @@ template&lt;int dim&gt; </div>
 
 <p>Transport matrix, shared by all the components. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00609">609</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00617">617</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2447,7 +2510,7 @@ template&lt;int dim&gt; </div>
 
 <p>Right-hand side of each component: system_rhs[component]. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00626">626</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00634">634</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>
@@ -2475,7 +2538,7 @@ template&lt;int dim&gt; </div>
 
 <p>Triangulation shared by all physics. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00565">565</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom_8h_source.html#l00573">573</a> of file <a class="el" href="qmom_8h_source.html">qmom.h</a>.</p>
 
 </div>
 </div>

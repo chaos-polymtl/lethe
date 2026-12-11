@@ -530,6 +530,10 @@
   set calculate tracer flow rate  = false
   set tracer flow rate name       = tracer_flow_rate
 
+  # QMOM postprocessing
+  set calculate qmom statistics = false
+  set qmom statistics name      = qmom_statistics
+
   # Thermal postprocessing
   set postprocessed fluid               = both
   set calculate temperature statistics  = false
@@ -762,6 +766,17 @@ end
 </ul>
 </dd>
 </dl>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">calculate</span> <span class="pre">qmom</span> <span class="pre">statistics</span></code>: controls if calculation of the statistics of the scalars and moments of the QMOM physics is enabled. Statistics include: minimum, maximum, average and standard-deviation of each scalar and moment. The output table has one column per statistic and per field, named after the field, for example <code class="docutils literal notranslate"><span class="pre">moment_0_average</span></code>.</p>
+<blockquote>
+<div><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not forget to <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">qmom</span> <span class="pre">=</span> <span class="pre">true</span></code> in the <a class="reference internal" href="multiphysics.html"><span class="doc">Multiphysics</span></a> subsection of the <code class="docutils literal notranslate"><span class="pre">.prm</span></code>.</p>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">qmom</span> <span class="pre">statistics</span> <span class="pre">name</span></code>: output filename for QMOM statistics calculations.</p></li>
+</ul>
+</div></blockquote>
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">postprocessed</span> <span class="pre">fluid</span></code>: fluid domain used for thermal postprocesses. Choices are<span class="classifier"><code class="docutils literal notranslate"><span class="pre">fluid_0</span></code>, <code class="docutils literal notranslate"><span class="pre">fluid_1</span></code>, or <code class="docutils literal notranslate"><span class="pre">both</span></code> (default).</span></dt><dd><ul class="simple">
