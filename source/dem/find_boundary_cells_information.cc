@@ -153,8 +153,8 @@ BoundaryCellsInformation<dim>::find_boundary_cells_information(
       // Iterating over the faces of each cell
       for (const auto &face : cell->face_iterators())
         {
-          // We search to see if the boundary is defined as an outlet, periodic,
-          // none or not. If it is not defined as one of those, we proceed.
+          // We check if the boundary type is defined as outlet, periodic,
+          // or none. If it is not defined as one of those, we proceed.
           const int  face_id = cell->face_iterator_to_index(face);
           const bool is_open = open_boundaries.contains(face->boundary_id());
           const bool is_periodic = cell->has_periodic_neighbor(face_id);
@@ -466,8 +466,8 @@ BoundaryCellsInformation<dim>::find_global_boundary_cells_with_faces(
       // Iterating over the faces of each cell
       for (const auto &face : cell->face_iterators())
         {
-          // We search to see if the boundary is defined as an open boundary or
-          // not. If it is not defined as an outlet or a none we proceed.
+          // We check if the boundary type is defined as outlet, periodic,
+          // or none. If it is not defined as one of those, we proceed.
           if (!open_boundaries.contains(face->boundary_id()))
             {
               // Check to see if the face is located at boundary

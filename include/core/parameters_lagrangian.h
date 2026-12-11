@@ -833,7 +833,7 @@ namespace Parameters
       unsigned int number_of_dem_boundary_conditions = 0;
 
       /// Boundary ids designated as passive, which includes outlets and none
-      /// boundaries. A boundary's DEM boundary condition type is encoded by
+      /// boundary types. A boundary's DEM boundary condition type is encoded by
       /// which container holds it: open boundaries here,
       /// translational/rotational boundaries in the motion maps below, and
       /// periodic boundaries in periodic_boundaries. Fixed walls (the default)
