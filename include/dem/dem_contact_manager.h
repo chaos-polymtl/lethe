@@ -396,7 +396,7 @@ private:
     particle_wall_candidates;
 
   // Stores the particles, and their contact info, that are potentially in
-  // contact with a triangle from a solid surface.  
+  // contact with a triangle from a solid surface.
   typename dem_data_structures<
     dim>::triangles_to_their_particles_potentially_in_contact
     triangles_to_their_particles_potentially_in_contact;
