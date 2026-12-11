@@ -171,7 +171,7 @@ test_contact_candidates_and_history()
 
   // The candidate background cells of the triangle are the cells of particles
   // 0, 1 and 3
-  typename DEM::dem_data_structures<3>::triangle_background_cell_candidates
+  typename DEM::dem_data_structures<3>::triangles_to_their_background_cells
     background_cell_candidates = {
       {triangle_cell,
        {particle_cells[0], particle_cells[1], particle_cells[3]}}};

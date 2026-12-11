@@ -11,11 +11,10 @@ template <int dim>
 void
 find_triangle_background_cell_candidates(
   const typename DEM::dem_data_structures<
-    dim>::solid_surfaces_triangles_to_their_background_cells::value_type
-    &mapped_background_cells,
+    dim>::triangles_to_their_background_cells &mapped_background_cells,
   const typename DEM::dem_data_structures<dim>::cells_total_neighbor_list
     &cells_total_neighbor_list,
-  typename DEM::dem_data_structures<dim>::triangle_background_cell_candidates
+  typename DEM::dem_data_structures<dim>::triangles_to_their_background_cells
     &triangles_background_cells_candidates)
 {
   // We clear and resize to the total number of mapped triangle of this solid
@@ -846,20 +845,18 @@ particle_solid_surfaces_contact_search<
 
 template void
 find_triangle_background_cell_candidates<2>(
-  const DEM::dem_data_structures<
-    2>::solid_surfaces_triangles_to_their_background_cells::value_type
+  const DEM::dem_data_structures<2>::triangles_to_their_background_cells
     &mapped_triangles,
   const DEM::dem_data_structures<2>::cells_total_neighbor_list
     &cells_total_neighbor_list,
-  DEM::dem_data_structures<2>::triangle_background_cell_candidates
+  DEM::dem_data_structures<2>::triangles_to_their_background_cells
     &triangle_background_cell_pairs);
 
 template void
 find_triangle_background_cell_candidates<3>(
-  const DEM::dem_data_structures<
-    3>::solid_surfaces_triangles_to_their_background_cells::value_type
+  const DEM::dem_data_structures<3>::triangles_to_their_background_cells
     &mapped_triangles,
   const DEM::dem_data_structures<3>::cells_total_neighbor_list
     &cells_total_neighbor_list,
-  DEM::dem_data_structures<3>::triangle_background_cell_candidates
+  DEM::dem_data_structures<3>::triangles_to_their_background_cells
     &triangle_background_cell_pairs);
