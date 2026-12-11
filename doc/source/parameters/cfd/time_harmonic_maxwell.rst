@@ -313,12 +313,14 @@ electromagnetic fields are recomputed during the time evolution of a coupled
   * ``threshold``: recompute whenever the electromagnetic properties of the
     medium change by more than ``coupling threshold``.
 
-  .. attention::
+  .. note::
 
-    The ``threshold`` strategy only tracks the changes of the temperature. It
-    is therefore not supported when the electromagnetic properties depend on
-    the void fraction (e.g., with the ``bruggeman`` effective medium model),
-    and the simulation stops with an error in that case.
+    The ``threshold`` strategy tracks the changes of the fields on which the
+    electromagnetic properties depend: the temperature and, in unresolved
+    CFD-DEM simulations with an effective medium model (e.g., ``bruggeman``),
+    the void fraction. The temperature is the one of the fluid, or the
+    projected temperature of the particles when no heat transfer equation is
+    solved for the fluid.
 
 * ``coupling iteration``: number of time iterations between two
   electromagnetic solves when ``type = iteration``.

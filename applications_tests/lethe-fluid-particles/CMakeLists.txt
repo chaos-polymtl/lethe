@@ -127,6 +127,19 @@ file(COPY restart_particle_insertion_files/restart_0.triangulation_variable.data
 
 file(COPY heat_transfer_in_aligned_particles_files/particles-equilibrium.input DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/heat_transfer_in_aligned_particles.${_build_type}/serial/")
 
+file(COPY time_harmonic_maxwell_particle_heating_restart_files/restart_0.insertion_object DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/time_harmonic_maxwell_particle_heating_restart.${_build_type}/mpirun=2/")
+file(COPY time_harmonic_maxwell_particle_heating_restart_files/restart_0.particles DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/time_harmonic_maxwell_particle_heating_restart.${_build_type}/mpirun=2/")
+file(COPY time_harmonic_maxwell_particle_heating_restart_files/restart_0_particles.pvdhandler DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/time_harmonic_maxwell_particle_heating_restart.${_build_type}/mpirun=2/")
+file(COPY time_harmonic_maxwell_particle_heating_restart_files/restart_0.pvdhandler DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/time_harmonic_maxwell_particle_heating_restart.${_build_type}/mpirun=2/")
+file(COPY time_harmonic_maxwell_particle_heating_restart_files/restart_0.simulationcontrol DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/time_harmonic_maxwell_particle_heating_restart.${_build_type}/mpirun=2/")
+file(COPY time_harmonic_maxwell_particle_heating_restart_files/restart.checkpoint_controller DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/time_harmonic_maxwell_particle_heating_restart.${_build_type}/mpirun=2/")
+file(COPY time_harmonic_maxwell_particle_heating_restart_files/restart_0.triangulation DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/time_harmonic_maxwell_particle_heating_restart.${_build_type}/mpirun=2/")
+file(COPY time_harmonic_maxwell_particle_heating_restart_files/restart_0.triangulation.info DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/time_harmonic_maxwell_particle_heating_restart.${_build_type}/mpirun=2/")
+file(COPY time_harmonic_maxwell_particle_heating_restart_files/restart_0.triangulation_fixed.data DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/time_harmonic_maxwell_particle_heating_restart.${_build_type}/mpirun=2/")
+file(COPY time_harmonic_maxwell_particle_heating_restart_files/restart_0.triangulation_variable.data DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/time_harmonic_maxwell_particle_heating_restart.${_build_type}/mpirun=2/")
+file(COPY time_harmonic_maxwell_particle_heating_restart_files/electromagnetic_power_0.checkpoint DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/time_harmonic_maxwell_particle_heating_restart.${_build_type}/mpirun=2/")
+file(COPY time_harmonic_maxwell_particle_heating_restart_files/particle_energy_balance_0.checkpoint DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/time_harmonic_maxwell_particle_heating_restart.${_build_type}/mpirun=2/")
+
 deal_ii_pickup_tests()
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")

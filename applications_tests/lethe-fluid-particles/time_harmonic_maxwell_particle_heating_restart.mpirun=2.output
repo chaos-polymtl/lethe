@@ -1,0 +1,127 @@
+Running on 2 MPI rank(s)...
+The particle size distribution of particle type 0 is uniform.
+DEM time step is 1.218043208893e+01% of Rayleigh time step
+   Number of active cells:       40
+   Number of degrees of freedom: 360
+   Volume of triangulation:      3.729024800000e-04
+  DPG system for Time-Harmonic Maxwell Equations:
+   Number of skeleton degrees of freedom for Time-Harmonic Maxwell: 5144
+   Number of interior degrees of freedom for Time-Harmonic Maxwell: 3840
+************************
+---> Simulation Restart 
+************************
+   Number of active cells:       40
+   Number of degrees of freedom: 360
+   Volume of triangulation:      3.729024800000e-04
+  DPG system for Time-Harmonic Maxwell Equations:
+   Number of skeleton degrees of freedom for Time-Harmonic Maxwell: 5144
+   Number of interior degrees of freedom for Time-Harmonic Maxwell: 3840
+Reading time-harmonic Maxwell checkpoint
+Minimum vertex distance between cell vertices: 2.000000000000e-02
+Minimum cell size to maximum particle diameter ratio: 6.666666666667e+00
+-------------------------------------------------------------------
+Initializing DEM parameters
+Warning: expansion of particle-wall contact list is disabled. 
+This feature is useful in geometries with convex boundaries. 
+Finished initializing DEM parameters
+DEM time step is 5.000000000000e-05 s
+
+*******************************************************************************
+Transient iteration: 3        Time: 0.003    Time step: 0.001    CFL: 0       
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
++------------------------------------------+
+|  Electromagnetic power summary           |
++------------------------------------------+
+Powers in W, positive net powers enter the domain.
+
+Boundaries:
+boundary  type                              incident              outgoing                 cross          net entering
+0         pec                                      -                     -                     -    0.000000000000e+00
+1         pec                                      -                     -                     -   -2.030892212355e-16
+2         pec                                      -                     -                     -    0.000000000000e+00
+3         pec                                      -                     -                     -    5.168169099913e-18
+4         waveguide_port          1.000000000000e+03    2.930391096044e-02   -6.953571550957e-06    9.999706891355e+02
+5         impedance_boundary      0.000000000000e+00    9.998007614656e+02    0.000000000000e+00   -9.998007614656e+02
+
+Materials:
+material                absorbed         % of incident
+0             6.430254875029e-01                 0.064 %
+
+Balance (percentages of the incident power):
+  incident                                            1.000000000000e+03  100.000 %
+  reflected (outgoing, excited Robin boundaries)      2.930391096044e-02  0.003 %
+  transmitted (outgoing, other Robin boundaries)      9.998007614656e+02  99.980 %
+  cross power (lossy Robin boundaries)               -6.953571550957e-06  -0.000 %
+  imposed (non-Robin boundaries)                     -1.979210521355e-16  -0.000 %
+  absorbed                                            6.430254875029e-01  0.064 %
+  imbalance                                          -4.730978176812e-01  -0.047 %
+
+----
+DEM
+----
+DEM contact search at dem step 1
+DEM contact search at dem step 3
+DEM contact search at dem step 5
+DEM contact search at dem step 7
+DEM contact search at dem step 9
+DEM contact search at dem step 11
+DEM contact search at dem step 13
+DEM contact search at dem step 15
+DEM contact search at dem step 17
+DEM contact search at dem step 19
+DEM contact search at dem step 20
+Finished 20 DEM iterations
+------------------------
+Particle energy balance
+------------------------
+| Quantity                                        | Value              | 
+| Electromagnetic power dissipated in the mixture | 6.430254874736e-01 | 
+| Electromagnetic power lost                      | 3.894918646504e-03 | 
+| Electromagnetic power given to the particles    | 6.391305688271e-01 | 
+| Sum of the particle heat sources                | 6.391305688271e-01 | 
+| Rate of change of the particle thermal energy   | 6.391305688283e-01 | 
+---------------------------------------------------------------
+Global continuity equation error: 0.000000000000e+00 s^-1
+Max local continuity error: 0.000000000000e+00 s^-1
+
+*******************************************************************************
+Transient iteration: 4        Time: 0.004    Time step: 0.001    CFL: 0       
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+----
+DEM
+----
+DEM contact search at dem step 2
+DEM contact search at dem step 4
+DEM contact search at dem step 6
+DEM contact search at dem step 8
+DEM contact search at dem step 10
+DEM contact search at dem step 12
+DEM contact search at dem step 14
+DEM contact search at dem step 16
+DEM contact search at dem step 18
+DEM contact search at dem step 20
+Finished 20 DEM iterations
+------------------------
+Particle energy balance
+------------------------
+| Quantity                                        | Value              | 
+| Electromagnetic power dissipated in the mixture | 6.434866217983e-01 | 
+| Electromagnetic power lost                      | 3.881368217563e-03 | 
+| Electromagnetic power given to the particles    | 6.396052535807e-01 | 
+| Sum of the particle heat sources                | 6.396052535807e-01 | 
+| Rate of change of the particle thermal energy   | 6.396052535820e-01 | 
+---------------------------------------------------------------
+Global continuity equation error: 0.000000000000e+00 s^-1
+Max local continuity error: 0.000000000000e+00 s^-1
