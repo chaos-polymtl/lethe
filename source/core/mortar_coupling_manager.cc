@@ -2183,8 +2183,12 @@ VANSCouplingEvaluationSIPG<dim, Number>::local_evaluate(
       const auto normal = data.all_normals[q_index];
 
       const auto u_value = this->phi_u_m.get_value(q);
-      const auto u_grad_normal =
-        contract(this->phi_u_m.get_gradient(q), normal);
+      // The VANS (model A) viscous term is written with the full symmetric
+      // gradient, ν(ε(∇u + ∇u^T), ∇v). The consistent interface flux is
+      // therefore the traction (∇u + ∇u^T)·n and not only ∇u·n, as in the
+      // Navier-Stokes coupling (Laplacian form).
+      const auto u_grad        = this->phi_u_m.get_gradient(q);
+      const auto u_grad_normal = contract(u_grad + transpose(u_grad), normal);
       const auto p_value_normal = this->phi_p_m.get_value(q) * normal;
       const auto epsilon        = this->phi_eps_m.get_value(q);
 
@@ -2242,9 +2246,10 @@ VANSCouplingEvaluationSIPG<dim, Number>::local_integrate(
         void_fraction_m * u_value_m - void_fraction_p * u_value_p;
 
       // The expression for the average on the mortar interface is
-      // avg(\eps*∇u).n = (\eps_m*∇u_m.normal_m + \eps_p*∇u_p.normal_p) * 0.5.
-      // Since we are accessing only the value of normal_m, we use a minus sign
-      // here because normal_p = - normal_m
+      // avg(\eps*(∇u+∇u^T)).n = (\eps_m*(∇u_m+∇u_m^T).normal_m +
+      // \eps_p*(∇u_p+∇u_p^T).normal_p) * 0.5. Since we are accessing only the
+      // value of normal_m, we use a minus sign here because
+      // normal_p = - normal_m
       const auto u_grad_vf_avg = (void_fraction_m * u_grad_normal_m -
                                   void_fraction_p * u_grad_normal_p) *
                                  0.5;
@@ -2265,9 +2270,9 @@ VANSCouplingEvaluationSIPG<dim, Number>::local_integrate(
       const double sigma = penalty_parameter * data.penalty_factor;
 
       /* Contributions from viscous term */
-      // - (n avg(∇v), jump(u))
+      // - (n avg(∇v + ∇v^T), jump(u))
       u_grad_result -= u_value_jump * void_fraction_avg;
-      // - (jump(v), ν avg(∇δu) n)
+      // - (jump(v), ν avg(ε(∇δu + ∇δu^T)) n)
       u_value_result -= u_grad_vf_avg * this->kinematic_viscosity;
       // + (jump(v), ν σ jump(δu))
       u_value_result +=
@@ -2281,8 +2286,11 @@ VANSCouplingEvaluationSIPG<dim, Number>::local_integrate(
       // - (avg(q), jump(u) n)
       p_value_result -= 0.5 * contract(u_value_vf_jump, normal);
 
-      // - (n avg(∇v), ν/2 jump(δu))
-      this->phi_u_m.submit_gradient(outer(u_grad_result, normal) *
+      // - (n avg(∇v + ∇v^T), ν/2 jump(δu)). The outer(normal, ·) part tests
+      // the transposed gradient ∇v^T, consistent with the symmetric viscous
+      // term of the VANS equations.
+      this->phi_u_m.submit_gradient((outer(u_grad_result, normal) +
+                                     outer(normal, u_grad_result)) *
                                       this->kinematic_viscosity * 0.5 * JxW,
                                     q);
       this->phi_u_m.submit_value(u_value_result * JxW, q);
