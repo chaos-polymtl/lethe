@@ -72,10 +72,12 @@ public:
     cells_ghost_local_periodic_neighbor_list.clear();
     total_neighbor_list.clear();
 
-    // The (triangle, [background cell]) pairs were found with the previous
-    // neighbor lists. They are found again when the solid surfaces are mapped
-    // again.
-    solid_surfaces_triangle_background_cell_pairs.clear();
+    // The background cell candidates of the triangles were found using the
+    // previous neighboring list, thus it needs to be rebuild. We clear it here,
+    // it will get rebuild after the mapping for the background cells on the
+    // triangles.
+    filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface
+      .clear();
 
     execute_cell_neighbors_search(triangulation,
                                   periodic_boundaries_cells_information);
@@ -92,17 +94,18 @@ public:
    * each mapping of the solid surfaces, once the neighbor lists of the
    * background cells are up to date.
    *
-   * @param[in] solid_surfaces_mesh_info Vector of vector of pairs. Each outer
-   * vector is related to each solid surface. The inner vectors hold the pairs
-   * of triangle - locally owned background cells that are mapped to each
-   * other. A triangle is mapped to a background cell if the distance between
-   * the triangle and the background cell center is smaller than the
-   * background cell diameter.
+   * @param[in] mapped_background_cells_onto_triangles Vector of vector of
+   * pairs. Each outer vector is related to each solid surface. The inner
+   * vectors hold the pairs of triangle - locally owned background cells that
+   * are mapped to each other. A triangle is mapped to a background cell if the
+   * distance between the triangle and the background cell center is smaller
+   * than the background cell diameter.
    */
   void
-  update_solid_surfaces_triangle_background_cell_pairs(
-    const typename dem_data_structures<dim>::solid_surfaces_mesh_information
-      &solid_surfaces_mesh_info);
+  filter_background_cell_candidates_for_each_triangles(
+    const typename dem_data_structures<
+      dim>::solid_surfaces_triangles_to_their_background_cells
+      &mapped_background_cells_onto_triangles);
 
   /**
    * @brief Execute functions to update the contact data containers with the new
@@ -112,9 +115,7 @@ public:
    * pairs to the contact containers when particles are exchanged between
    * processors after the fine search.
    * Contact pairs are local particle-particle, ghost particle-particle,
-   * particle-wall and particle-floating wall contacts. The particle-triangle
-   * pairs of the solid surfaces are updated by
-   * execute_particle_solid_surface_fine_search() instead.
+   * particle-wall and particle-floating wall contacts.
    */
   void
   update_contacts();
@@ -378,17 +379,19 @@ private:
   typename dem_data_structures<dim>::particle_particle_candidates
     ghost_local_contact_pair_periodic_candidates;
 
+  // A vector of candidate background cells for every triangle of every solid
+  // surface.
   typename dem_data_structures<
-    dim>::solid_surfaces_triangle_background_cell_candidates
-    solid_surfaces_triangle_background_cell_candidates;
+    dim>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    background_cell_candidates_for_each_triangles_of_each_solid_surface;
 
-  // For each solid surface, its (triangle, [background cell]) pairs, one per
-  // triangle. They are found after each mapping of the solid surfaces. The
-  // broad search keeps the background cells that can hold contact candidates
-  // in solid_surfaces_triangle_background_cell_candidates.
+  // A vector of candidate background cells for every triangle of every solid
+  // surface. The only difference with the previous container is that the
+  // background cells that do not owned a particle are removed from the
+  // container.
   typename dem_data_structures<
-    dim>::solid_surfaces_triangle_background_cell_candidates
-    solid_surfaces_triangle_background_cell_pairs;
+    dim>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface;
 
   typename dem_data_structures<dim>::particle_floating_wall_candidates
     particle_floating_wall_candidates;

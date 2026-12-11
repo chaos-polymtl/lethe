@@ -194,7 +194,7 @@ DEMSolver<dim, PropertiesIndex>::setup_solid_objects()
     }
 
   // Resize the mesh info containers
-  solid_surfaces_mesh_info.resize(solid_surfaces.size());
+  mapped_background_cells_onto_triangles.resize(solid_surfaces.size());
   solid_volumes_mesh_info.resize(solid_volumes.size());
 
   // Simulation has solid objects and resize the container
@@ -580,7 +580,8 @@ DEMSolver<dim, PropertiesIndex>::particle_wall_contact_force()
     {
       particle_wall_contact_force_object
         ->calculate_particle_solid_object_contact(
-          contact_manager.get_triangles_to_their_particles_potentially_in_contact(),
+          contact_manager
+            .get_triangles_to_their_particles_potentially_in_contact(),
           simulation_control->get_time_step(),
           solid_surfaces,
           contact_outcome);
@@ -709,19 +710,17 @@ DEMSolver<dim, PropertiesIndex>::execute_contact_detection_and_search()
       if (action_manager->check_background_cells_search_tree_update())
         background_cells_search_tree.build(triangulation);
 
-      // Store the information about the floating mesh and background mesh
-      // intersection
+      // Map the background cells of onto the triangle of every solid surface.
       for (unsigned int i_solid = 0; i_solid < solid_surfaces.size(); ++i_solid)
         {
-          solid_surfaces_mesh_info[i_solid] =
+          mapped_background_cells_onto_triangles[i_solid] =
             solid_surfaces[i_solid]->map_solid_in_background_triangulation(
               background_cells_search_tree);
         }
 
-      // Find the (triangle, [background cell]) pairs of each solid surface,
-      // which the broad searches use until the next mapping
-      contact_manager.update_solid_surfaces_triangle_background_cell_pairs(
-        solid_surfaces_mesh_info);
+      // From the mapped
+      contact_manager.filter_background_cell_candidates_for_each_triangles(
+        mapped_background_cells_onto_triangles);
 
       for (unsigned int i_solid = 0; i_solid < solid_volumes.size(); ++i_solid)
         {

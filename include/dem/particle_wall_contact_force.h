@@ -56,8 +56,8 @@ public:
    * @brief Calculate the contact outcomes for particle-solid objects contacts
    * using the contact pair information and physical properties.
    *
-   * @param[in] triangles_to_their_particles_potentially_in_contact A container that
-   * stores the information of particle-solid surface contact.
+   * @param[in] triangles_to_their_particles_potentially_in_contact A container
+   * that stores the information of particle-solid surface contact.
    * @param[in] dt DEM time step.
    * @param[in] solids Floating solids.
    * @param[out] contact_outcome Interaction outcomes.
@@ -134,8 +134,8 @@ public:
    * @brief Calculate the contact outcomes for particle-solid objects contacts
    * using the contact pair information and physical properties.
    *
-   * @param[in] triangles_to_their_particles_potentially_in_contact A container that
-   * stores the information of particle-solid surface contact.
+   * @param[in] triangles_to_their_particles_potentially_in_contact A container
+   * that stores the information of particle-solid surface contact.
    * @param[in] dt DEM time step.
    * @param[in] solids Floating solids.
    * @param[out] contact_outcome Interaction outcomes.

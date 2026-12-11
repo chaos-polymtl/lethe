@@ -138,9 +138,9 @@ test()
   // 1. Mapping that map_solid_in_background_triangulation() would compute:
   // the cells whose center is at distance 0 or 1 from the triangle
   const typename DEM::dem_data_structures<
-    3>::solid_surfaces_mesh_information::value_type mapped_triangles = {
-    {left_triangle, background_cells(0, 4)},
-    {right_triangle, background_cells(2, 6)}};
+    3>::solid_surfaces_triangles_to_their_background_cells::value_type
+    mapped_triangles = {{left_triangle, background_cells(0, 4)},
+                        {right_triangle, background_cells(2, 6)}};
 
   deallog << "Background cells mapped to each triangle (given by the test)"
           << std::endl;
@@ -188,14 +188,14 @@ test()
     }
 
   const typename DEM::dem_data_structures<
-    3>::solid_surfaces_triangle_background_cell_candidates
-    solid_surfaces_triangle_background_cell_candidates = {
+    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    background_cell_candidates_for_each_triangles_of_each_solid_surface = {
       triangle_background_cell_candidates};
   typename DEM::dem_data_structures<
-    3>::solid_surfaces_triangle_background_cell_candidates
+    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface
     kept_triangle_background_cell_candidates;
   particle_solid_surfaces_contact_search<3>(
-    solid_surfaces_triangle_background_cell_candidates,
+    background_cell_candidates_for_each_triangles_of_each_solid_surface,
     particle_handler,
     kept_triangle_background_cell_candidates);
 
