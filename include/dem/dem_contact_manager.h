@@ -84,15 +84,8 @@ public:
   }
 
   /**
-   * @brief Find the (triangle, [background cell]) pairs of each solid
-   * surface. The particles located in the background cells of a pair are the
-   * contact candidates of the triangle of the pair.
-   *
-   * The background cells of a triangle are the background cells to which the
-   * triangle is mapped and their neighbors (see
-   * find_triangle_background_cell_candidates()). This function is called after
-   * each mapping of the solid surfaces, once the neighbor lists of the
-   * background cells are up to date.
+   * @brief Removes the background cell candidates that do not any particle.
+   * Does this for every solid surface.
    *
    * @param[in] mapped_background_cells_onto_triangles Vector of vector of
    * pairs. Each outer vector is related to each solid surface. The inner
@@ -402,11 +395,12 @@ private:
   typename dem_data_structures<dim>::particle_wall_candidates
     particle_wall_candidates;
 
-  // Container with all the contact information of the solid objects
-  // potentiality in contact  with the particles
+  // Stores the particles, and their contact info, that are potentially in
+  // contact with a triangle from a solid surface.  
   typename dem_data_structures<
     dim>::triangles_to_their_particles_potentially_in_contact
     triangles_to_their_particles_potentially_in_contact;
+
   typename dem_data_structures<dim>::particle_wall_in_contact
     particle_floating_wall_in_contact;
   typename dem_data_structures<dim>::particle_wall_in_contact
