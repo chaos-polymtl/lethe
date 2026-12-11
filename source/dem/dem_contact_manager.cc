@@ -56,7 +56,7 @@ DEMContactManager<dim, PropertiesIndex>::
       dim>::solid_surfaces_triangles_to_their_background_cells
       &mapped_background_cells_onto_triangles)
 {
-  // One vector of pairs per solid surface
+  // One vector of std::pair(triangle,background_cell) per solid surface
   filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface
     .resize(mapped_background_cells_onto_triangles.size());
 
