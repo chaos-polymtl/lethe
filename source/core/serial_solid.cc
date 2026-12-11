@@ -234,7 +234,6 @@ SerialSolid<dim, spacedim>::map_solid_in_background_triangulation(
         "Solid volumes are not yet implemented in Lethe. Please, remove the whole \"solid volumes\" subsection from your parameter file.");
     }
 
-
   reset_displacement_monitoring();
 
   return mapped_solid;

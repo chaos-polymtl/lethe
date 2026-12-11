@@ -112,9 +112,9 @@ insert_particles(const parallel::distributed::Triangulation<3> &background_tria,
 // Print the ids of the contact candidates of the triangles, sorted
 void
 print_contact_candidates(
-  const typename DEM::dem_data_structures<3>::
-    triangle_to_particles_potentially_in_contact &contact_candidates,
-  const std::vector<std::pair<Point<3>, std::string>>      &locations)
+  const typename DEM::dem_data_structures<
+    3>::triangle_to_particles_potentially_in_contact  &contact_candidates,
+  const std::vector<std::pair<Point<3>, std::string>> &locations)
 {
   std::vector<types::particle_index> candidate_particles;
   for (const auto &[triangle, triangle_contact_candidates] : contact_candidates)
@@ -176,8 +176,8 @@ test_contact_candidates_and_history()
       {triangle_cell,
        {particle_cells[0], particle_cells[1], particle_cells[3]}}};
 
-  typename DEM::dem_data_structures<3>::
-    triangle_to_particles_potentially_in_contact contact_candidates;
+  typename DEM::dem_data_structures<
+    3>::triangle_to_particles_potentially_in_contact contact_candidates;
   particle_solid_surface_fine_search<3>(background_cell_candidates,
                                         particle_handler,
                                         contact_candidates);

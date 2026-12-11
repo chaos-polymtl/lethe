@@ -51,21 +51,23 @@ DEMContactManager<dim, PropertiesIndex>::execute_cell_neighbors_search(
 template <int dim, typename PropertiesIndex>
 void
 DEMContactManager<dim, PropertiesIndex>::
-  update_solid_surfaces_triangle_background_cell_pairs(
-    const typename dem_data_structures<dim>::solid_surfaces_mesh_information
-      &solid_surfaces_mesh_info)
+  filter_background_cell_candidates_for_each_triangles(
+    const typename dem_data_structures<
+      dim>::solid_surfaces_triangles_to_their_background_cells
+      &mapped_background_cells_onto_triangles)
 {
   // One vector of pairs per solid surface
-  solid_surfaces_triangle_background_cell_pairs.resize(
-    solid_surfaces_mesh_info.size());
+  filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface
+    .resize(mapped_background_cells_onto_triangles.size());
 
   for (unsigned int solid_index = 0;
-       solid_index < solid_surfaces_mesh_info.size();
+       solid_index < mapped_background_cells_onto_triangles.size();
        ++solid_index)
     find_triangle_background_cell_candidates<dim>(
-      solid_surfaces_mesh_info[solid_index],
+      mapped_background_cells_onto_triangles[solid_index],
       total_neighbor_list,
-      solid_surfaces_triangle_background_cell_pairs[solid_index]);
+      filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface
+        [solid_index]);
 }
 
 template <int dim, typename PropertiesIndex>
@@ -311,9 +313,9 @@ DEMContactManager<dim, PropertiesIndex>::execute_particle_wall_broad_search(
       if (action_manager->check_solid_objects_enabled())
         {
           particle_solid_surfaces_contact_search<dim>(
-            solid_surfaces_triangle_background_cell_pairs,
+            filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
             particle_handler,
-            solid_surfaces_triangle_background_cell_candidates);
+            background_cell_candidates_for_each_triangles_of_each_solid_surface);
         }
 
       find_particle_point_contact_pairs<dim>(
@@ -354,9 +356,9 @@ DEMContactManager<dim, PropertiesIndex>::execute_particle_wall_broad_search(
       if (action_manager->check_solid_objects_enabled())
         {
           particle_solid_surfaces_contact_search<dim>(
-            solid_surfaces_triangle_background_cell_pairs,
+            filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
             particle_handler,
-            solid_surfaces_triangle_background_cell_candidates,
+            background_cell_candidates_for_each_triangles_of_each_solid_surface,
             sparse_contacts_object);
         }
 
@@ -396,10 +398,11 @@ DEMContactManager<dim, PropertiesIndex>::
   // The value associated with each key is the contact_info between that same
   // triangle and that same particle.
   triangles_to_their_particles_potentially_in_contact.resize(
-    solid_surfaces_triangle_background_cell_candidates.size());
+    background_cell_candidates_for_each_triangles_of_each_solid_surface.size());
 
   particle_solid_surface_fine_search<dim>(
-    solid_surfaces_triangle_background_cell_candidates[solid_index],
+    background_cell_candidates_for_each_triangles_of_each_solid_surface
+      [solid_index],
     particle_handler,
     triangles_to_their_particles_potentially_in_contact[solid_index]);
 }
