@@ -510,6 +510,17 @@ private:
   virtual void
   read_checkpoint() override;
 
+  /**
+   * @brief Gather the tables to serialize in the checkpoint.
+   *
+   * Adds the force table of each particle to the tables of NavierStokesBase.
+   *
+   * @return Vector of OutputStructTableHandler containing references to the
+   * TableHandler objects and their corresponding file names.
+   */
+  std::vector<OutputStructTableHandler>
+  gather_tables() override;
+
 
   /*
    * @brief Read file to load particles.
