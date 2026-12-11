@@ -187,34 +187,30 @@ find_particle_floating_wall_contact_pairs(
 
 template <int dim>
 void
-particle_solid_surfaces_contact_search(
+filter_background_cell_candidates(
   const typename DEM::dem_data_structures<
-    dim>::background_cell_candidates_for_each_triangles_of_each_solid_surface &
-    filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
+    dim>::solid_surfaces_triangles_to_their_background_cells
+    &filtered_background_cell_candidates_for_each_triangles,
   const Particles::ParticleHandler<dim> &particle_handler,
   typename DEM::dem_data_structures<
-    dim>::background_cell_candidates_for_each_triangles_of_each_solid_surface
-    &triangle_background_cell_candidates)
+    dim>::solid_surfaces_triangles_to_their_background_cells
+    &filtered_background_cell_candidates)
 {
   // One vector of candidates per solid surface. The candidates of different
   // solid surfaces are never mixed, so two triangles of different solid
   // surfaces can share the same cell index.
-  triangle_background_cell_candidates.resize(
-    filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface
-      .size());
+  filtered_background_cell_candidates.resize(
+    filtered_background_cell_candidates_for_each_triangles.size());
 
-  for (
-    unsigned int solid_index = 0;
-    solid_index <
-    filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface
-      .size();
-    ++solid_index)
+  for (unsigned int solid_index = 0;
+       solid_index <
+       filtered_background_cell_candidates_for_each_triangles.size();
+       ++solid_index)
     {
       const auto &triangle_background_cell_pairs =
-        filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface
-          [solid_index];
+        filtered_background_cell_candidates_for_each_triangles[solid_index];
       auto &solid_triangle_background_cell_candidates =
-        triangle_background_cell_candidates[solid_index];
+        filtered_background_cell_candidates[solid_index];
 
       // One pair per triangle, in the same order as the pairs found after the
       // mapping. The pairs are kept from one broad search to the next, so the
@@ -376,32 +372,28 @@ find_particle_floating_wall_contact_pairs(
 
 template <int dim, typename PropertiesIndex>
 void
-particle_solid_surfaces_contact_search(
+filter_background_cell_candidates(
   const typename DEM::dem_data_structures<
-    dim>::background_cell_candidates_for_each_triangles_of_each_solid_surface &
-    filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
+    dim>::solid_surfaces_triangles_to_their_background_cells
+    &filtered_background_cell_candidates_for_each_triangles,
   const Particles::ParticleHandler<dim> &particle_handler,
   typename DEM::dem_data_structures<
-    dim>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    dim>::solid_surfaces_triangles_to_their_background_cells
     &triangle_background_cell_candidates,
   const AdaptiveSparseContacts<dim, PropertiesIndex> &sparse_contacts_object)
 {
   // One vector of candidates per solid surface, as in the overload without
   // adaptive sparse contacts
   triangle_background_cell_candidates.resize(
-    filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface
-      .size());
+    filtered_background_cell_candidates_for_each_triangles.size());
 
-  for (
-    unsigned int solid_index = 0;
-    solid_index <
-    filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface
-      .size();
-    ++solid_index)
+  for (unsigned int solid_index = 0;
+       solid_index <
+       filtered_background_cell_candidates_for_each_triangles.size();
+       ++solid_index)
     {
       const auto &triangle_background_cell_pairs =
-        filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface
-          [solid_index];
+        filtered_background_cell_candidates_for_each_triangles[solid_index];
       auto &solid_triangle_background_cell_candidates =
         triangle_background_cell_candidates[solid_index];
 
@@ -720,125 +712,117 @@ find_particle_floating_wall_contact_pairs<
     &sparse_contacts_object);
 
 template void
-particle_solid_surfaces_contact_search<2>(
+filter_background_cell_candidates<2>(
   const DEM::dem_data_structures<
-    2>::background_cell_candidates_for_each_triangles_of_each_solid_surface &
+    2>::solid_surfaces_triangles_to_their_background_cells &
     filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
   const Particles::ParticleHandler<2> &particle_handler,
   DEM::dem_data_structures<
-    2>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    2>::solid_surfaces_triangles_to_their_background_cells
     &triangle_background_cell_candidates);
 
 template void
-particle_solid_surfaces_contact_search<3>(
+filter_background_cell_candidates<3>(
   const DEM::dem_data_structures<
-    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface &
+    3>::solid_surfaces_triangles_to_their_background_cells &
     filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
   const Particles::ParticleHandler<3> &particle_handler,
   DEM::dem_data_structures<
-    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    3>::solid_surfaces_triangles_to_their_background_cells
     &triangle_background_cell_candidates);
 
 template void
-particle_solid_surfaces_contact_search<2, DEM::DEMProperties::PropertiesIndex>(
+filter_background_cell_candidates<2, DEM::DEMProperties::PropertiesIndex>(
   const DEM::dem_data_structures<
-    2>::background_cell_candidates_for_each_triangles_of_each_solid_surface &
+    2>::solid_surfaces_triangles_to_their_background_cells &
     filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
   const Particles::ParticleHandler<2> &particle_handler,
   DEM::dem_data_structures<
-    2>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    2>::solid_surfaces_triangles_to_their_background_cells
     &triangle_background_cell_candidates,
   const AdaptiveSparseContacts<2, DEM::DEMProperties::PropertiesIndex>
     &sparse_contacts_object);
 
 template void
-particle_solid_surfaces_contact_search<3, DEM::DEMProperties::PropertiesIndex>(
+filter_background_cell_candidates<3, DEM::DEMProperties::PropertiesIndex>(
   const DEM::dem_data_structures<
-    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface &
+    3>::solid_surfaces_triangles_to_their_background_cells &
     filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
   const Particles::ParticleHandler<3> &particle_handler,
   DEM::dem_data_structures<
-    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    3>::solid_surfaces_triangles_to_their_background_cells
     &triangle_background_cell_candidates,
   const AdaptiveSparseContacts<3, DEM::DEMProperties::PropertiesIndex>
     &sparse_contacts_object);
 
 template void
-particle_solid_surfaces_contact_search<2,
-                                       DEM::CFDDEMProperties::PropertiesIndex>(
+filter_background_cell_candidates<2, DEM::CFDDEMProperties::PropertiesIndex>(
   const DEM::dem_data_structures<
-    2>::background_cell_candidates_for_each_triangles_of_each_solid_surface &
+    2>::solid_surfaces_triangles_to_their_background_cells &
     filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
   const Particles::ParticleHandler<2> &particle_handler,
   DEM::dem_data_structures<
-    2>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    2>::solid_surfaces_triangles_to_their_background_cells
     &triangle_background_cell_candidates,
   const AdaptiveSparseContacts<2, DEM::CFDDEMProperties::PropertiesIndex>
     &sparse_contacts_object);
 
 template void
-particle_solid_surfaces_contact_search<3,
-                                       DEM::CFDDEMProperties::PropertiesIndex>(
+filter_background_cell_candidates<3, DEM::CFDDEMProperties::PropertiesIndex>(
   const DEM::dem_data_structures<
-    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface &
+    3>::solid_surfaces_triangles_to_their_background_cells &
     filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
   const Particles::ParticleHandler<3> &particle_handler,
   DEM::dem_data_structures<
-    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    3>::solid_surfaces_triangles_to_their_background_cells
     &triangle_background_cell_candidates,
   const AdaptiveSparseContacts<3, DEM::CFDDEMProperties::PropertiesIndex>
     &sparse_contacts_object);
 
 template void
-particle_solid_surfaces_contact_search<2,
-                                       DEM::DEMMPProperties::PropertiesIndex>(
+filter_background_cell_candidates<2, DEM::DEMMPProperties::PropertiesIndex>(
   const DEM::dem_data_structures<
-    2>::background_cell_candidates_for_each_triangles_of_each_solid_surface &
+    2>::solid_surfaces_triangles_to_their_background_cells &
     filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
   const Particles::ParticleHandler<2> &particle_handler,
   DEM::dem_data_structures<
-    2>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    2>::solid_surfaces_triangles_to_their_background_cells
     &triangle_background_cell_candidates,
   const AdaptiveSparseContacts<2, DEM::DEMMPProperties::PropertiesIndex>
     &sparse_contacts_object);
 
 template void
-particle_solid_surfaces_contact_search<
-  2,
-  DEM::CFDDEMMPProperties::PropertiesIndex>(
+filter_background_cell_candidates<2, DEM::CFDDEMMPProperties::PropertiesIndex>(
   const DEM::dem_data_structures<
-    2>::background_cell_candidates_for_each_triangles_of_each_solid_surface &
+    2>::solid_surfaces_triangles_to_their_background_cells &
     filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
   const Particles::ParticleHandler<2> &particle_handler,
   DEM::dem_data_structures<
-    2>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    2>::solid_surfaces_triangles_to_their_background_cells
     &triangle_background_cell_candidates,
   const AdaptiveSparseContacts<2, DEM::CFDDEMMPProperties::PropertiesIndex>
     &sparse_contacts_object);
 
 template void
-particle_solid_surfaces_contact_search<3,
-                                       DEM::DEMMPProperties::PropertiesIndex>(
+filter_background_cell_candidates<3, DEM::DEMMPProperties::PropertiesIndex>(
   const DEM::dem_data_structures<
-    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface &
+    3>::solid_surfaces_triangles_to_their_background_cells &
     filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
   const Particles::ParticleHandler<3> &particle_handler,
   DEM::dem_data_structures<
-    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    3>::solid_surfaces_triangles_to_their_background_cells
     &triangle_background_cell_candidates,
   const AdaptiveSparseContacts<3, DEM::DEMMPProperties::PropertiesIndex>
     &sparse_contacts_object);
 
 template void
-particle_solid_surfaces_contact_search<
-  3,
-  DEM::CFDDEMMPProperties::PropertiesIndex>(
+filter_background_cell_candidates<3, DEM::CFDDEMMPProperties::PropertiesIndex>(
   const DEM::dem_data_structures<
-    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface &
+    3>::solid_surfaces_triangles_to_their_background_cells &
     filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface,
   const Particles::ParticleHandler<3> &particle_handler,
   DEM::dem_data_structures<
-    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    3>::solid_surfaces_triangles_to_their_background_cells
     &triangle_background_cell_candidates,
   const AdaptiveSparseContacts<3, DEM::CFDDEMMPProperties::PropertiesIndex>
     &sparse_contacts_object);

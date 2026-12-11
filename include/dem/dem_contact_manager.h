@@ -102,7 +102,7 @@ public:
    * than the background cell diameter.
    */
   void
-  filter_background_cell_candidates_for_each_triangles(
+  filter_background_cell_candidates_for_each_solid_surface(
     const typename dem_data_structures<
       dim>::solid_surfaces_triangles_to_their_background_cells
       &mapped_background_cells_onto_triangles);
@@ -382,7 +382,7 @@ private:
   // A vector of candidate background cells for every triangle of every solid
   // surface.
   typename dem_data_structures<
-    dim>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    dim>::solid_surfaces_triangles_to_their_background_cells
     background_cell_candidates_for_each_triangles_of_each_solid_surface;
 
   // A vector of candidate background cells for every triangle of every solid
@@ -390,7 +390,7 @@ private:
   // background cells that do not owned a particle are removed from the
   // container.
   typename dem_data_structures<
-    dim>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    dim>::solid_surfaces_triangles_to_their_background_cells
     filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface;
 
   typename dem_data_structures<dim>::particle_floating_wall_candidates

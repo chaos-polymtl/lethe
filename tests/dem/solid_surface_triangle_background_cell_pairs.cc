@@ -33,9 +33,9 @@
  *    - at (3.5, 0.5, 0.8), in cell 3, 0.3 above the center of the surface;
  *    - at (7.5, 0.5, 0.5), in cell 7, right of the surface;
  *    - at (9.5, 0.5, 0.5), in cell 9, far from the surface.
- *    particle_solid_surfaces_contact_search() must keep the background cell
- *    candidates that hold a particle: cells 0 and 3 for triangle 0, cells 3
- *    and 7 for triangle 1, and cell 9 for neither.
+ *    filter_background_cell_candidates() must keep the background
+ *    cell candidates that hold a particle: cells 0 and 3 for triangle 0, cells
+ *    3 and 7 for triangle 1, and cell 9 for neither.
  */
 
 // Deal.II
@@ -188,13 +188,13 @@ test()
     }
 
   const typename DEM::dem_data_structures<
-    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    3>::solid_surfaces_triangles_to_their_background_cells
     background_cell_candidates_for_each_triangles_of_each_solid_surface = {
       triangle_background_cell_candidates};
   typename DEM::dem_data_structures<
-    3>::background_cell_candidates_for_each_triangles_of_each_solid_surface
+    3>::solid_surfaces_triangles_to_their_background_cells
     kept_triangle_background_cell_candidates;
-  particle_solid_surfaces_contact_search<3>(
+  filter_background_cell_candidates<3>(
     background_cell_candidates_for_each_triangles_of_each_solid_surface,
     particle_handler,
     kept_triangle_background_cell_candidates);

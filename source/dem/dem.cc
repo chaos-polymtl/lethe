@@ -719,7 +719,7 @@ DEMSolver<dim, PropertiesIndex>::execute_contact_detection_and_search()
         }
 
       // From the mapped
-      contact_manager.filter_background_cell_candidates_for_each_triangles(
+      contact_manager.filter_background_cell_candidates_for_each_solid_surface(
         mapped_background_cells_onto_triangles);
 
       for (unsigned int i_solid = 0; i_solid < solid_volumes.size(); ++i_solid)
