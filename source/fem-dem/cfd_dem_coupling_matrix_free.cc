@@ -248,15 +248,14 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::initialize_dem_parameters()
     *parallel_triangulation, periodic_boundaries_cells_information);
 
   // Find boundary cells with faces
-  boundary_cell_object.build(
-    *parallel_triangulation,
-    dem_parameters.floating_walls,
-    dem_parameters.boundary_conditions.outlet_boundaries,
-    this->cfd_dem_simulation_parameters.cfd_parameters.mesh
-      .check_for_diamond_cells,
-    this->cfd_dem_simulation_parameters.cfd_parameters.mesh
-      .expand_particle_wall_contact_search,
-    this->pcout);
+  boundary_cell_object.build(*parallel_triangulation,
+                             dem_parameters.floating_walls,
+                             dem_parameters.boundary_conditions.open_boundaries,
+                             this->cfd_dem_simulation_parameters.cfd_parameters
+                               .mesh.check_for_diamond_cells,
+                             this->cfd_dem_simulation_parameters.cfd_parameters
+                               .mesh.expand_particle_wall_contact_search,
+                             this->pcout);
 
   sort_particles_into_subdomains_and_cells();
 
@@ -859,15 +858,14 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::load_balance()
   contact_manager.update_cell_neighbors(*parallel_triangulation,
                                         periodic_boundaries_cells_information);
 
-  boundary_cell_object.build(
-    *parallel_triangulation,
-    dem_parameters.floating_walls,
-    dem_parameters.boundary_conditions.outlet_boundaries,
-    this->cfd_dem_simulation_parameters.cfd_parameters.mesh
-      .check_for_diamond_cells,
-    this->cfd_dem_simulation_parameters.cfd_parameters.mesh
-      .expand_particle_wall_contact_search,
-    this->pcout);
+  boundary_cell_object.build(*parallel_triangulation,
+                             dem_parameters.floating_walls,
+                             dem_parameters.boundary_conditions.open_boundaries,
+                             this->cfd_dem_simulation_parameters.cfd_parameters
+                               .mesh.check_for_diamond_cells,
+                             this->cfd_dem_simulation_parameters.cfd_parameters
+                               .mesh.expand_particle_wall_contact_search,
+                             this->pcout);
 
   const auto average_minimum_maximum_cells =
     Utilities::MPI::min_max_avg(parallel_triangulation->n_active_cells(),

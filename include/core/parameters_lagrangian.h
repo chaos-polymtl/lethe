@@ -821,7 +821,7 @@ namespace Parameters
      * This structure stores the motion parameters, the thermal parameters and
      * the periodic boundary information for each boundary of the DEM domain. A
      * boundary's type is encoded by which container holds it (see
-     * outlet_boundaries below); fixed walls are the default and are not stored
+     * open_boundaries below); fixed walls are the default and are not stored
      * in any container. For multi-physics simulations, each wall also has a
      * thermal boundary type (adiabatic by default) and, if its temperature is
      * imposed, a temperature function.
@@ -832,12 +832,13 @@ namespace Parameters
       /// Number of DEM boundary conditions.
       unsigned int number_of_dem_boundary_conditions = 0;
 
-      /// Boundary ids designated as outlets. A boundary's DEM boundary
-      /// condition type is encoded by which container holds it: outlets here,
+      /// Boundary ids designated as passive, which includes outlets and none
+      /// boundary types. A boundary's DEM boundary condition type is encoded by
+      /// which container holds it: open boundaries here,
       /// translational/rotational boundaries in the motion maps below, and
       /// periodic boundaries in periodic_boundaries. Fixed walls (the default)
       /// appear in none of these containers.
-      std::set<types::boundary_id> outlet_boundaries;
+      std::set<types::boundary_id> open_boundaries;
 
       /// Translational velocity of each translational boundary, keyed by the
       /// mesh boundary id. Only translational boundaries have an entry.

@@ -33,13 +33,13 @@ test()
                             true);
   int refinement_number = 2;
   triangulation.refine_global(refinement_number);
-  std::set<types::boundary_id> outlet_boundaries;
+  std::set<types::boundary_id> open_boundaries;
 
-  // Fining boundary cells information
+  // Finding boundary cells information
   BoundaryCellsInformation<dim> boundary_cells_object;
   boundary_cells_object.build(
     triangulation,
-    outlet_boundaries,
+    open_boundaries,
     false,
     ConditionalOStream(std::cout,
                        Utilities::MPI::this_mpi_process(MPI_COMM_WORLD) == 0));
