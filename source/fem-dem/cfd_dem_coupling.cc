@@ -703,13 +703,11 @@ CFDDEMSolver<dim, PropertiesIndex>::check_contact_detection_method(
         }
       case ModelParameters<dim>::ContactDetectionMethod::dynamic:
         {
-          double dt =
-            this->simulation_control->get_time_step() /
-            this->cfd_dem_simulation_parameters.cfd_dem.coupling_frequency;
+          const double dem_time_step = dem_simulation_control->get_time_step();
 
           find_particle_contact_detection_step<dim, PropertiesIndex>(
             this->particle_handler,
-            dt,
+            dem_time_step,
             smallest_contact_search_criterion,
             this->mpi_communicator,
             displacement);
