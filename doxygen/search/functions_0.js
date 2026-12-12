@@ -2,8 +2,8 @@ var searchData=
 [
   ['accumulate_5fsample_0',['accumulate_sample',['../structAverageVelocitiesWithVoidFraction_1_1TimeAveragedField.html#a1a212834f3e683cfb83197ad6da9ff33',1,'AverageVelocitiesWithVoidFraction::TimeAveragedField']]],
   ['adaptivesparsecontacts_1',['AdaptiveSparseContacts',['../classAdaptiveSparseContacts.html#a83daf0d5fdbae5c6e8fd0cc80f9deb6b',1,'AdaptiveSparseContacts']]],
-  ['add_5fboundary_5fneighbors_5fof_5fboundary_5fcells_2',['add_boundary_neighbors_of_boundary_cells',['../classBoundaryCellsInformation.html#ac1004bd6be070324ef4c1c5f2e4ae831',1,'BoundaryCellsInformation']]],
-  ['add_5fcells_5fwith_5fboundary_5flines_5fto_5fboundary_5fcells_3',['add_cells_with_boundary_lines_to_boundary_cells',['../classBoundaryCellsInformation.html#a9390ea4fd69baf222e6f5777723f2791',1,'BoundaryCellsInformation']]],
+  ['add_5fboundary_5fneighbors_5fof_5fboundary_5fcells_2',['add_boundary_neighbors_of_boundary_cells',['../classBoundaryCellsInformation.html#a24b9ebf89196eb90cc08e36d23089d1c',1,'BoundaryCellsInformation']]],
+  ['add_5fcells_5fwith_5fboundary_5flines_5fto_5fboundary_5fcells_3',['add_cells_with_boundary_lines_to_boundary_cells',['../classBoundaryCellsInformation.html#a31f9b25431b6ee03a613c34cae475acb',1,'BoundaryCellsInformation']]],
   ['add_5fdiagonal_5fentries_4',['add_diagonal_entries',['../classCouplingOperator.html#a16207cd8be71ddd6e86ce6798c290136',1,'CouplingOperator']]],
   ['add_5fevent_5',['add_event',['../classCompletedCollisionLog.html#a27b0a3f91a6ed879601244f72f67fb8d',1,'CompletedCollisionLog']]],
   ['add_5ffluid_5fparticle_5finteraction_6',['add_fluid_particle_interaction',['../classCFDDEMMatrixFree.html#a1b3746207d71a6a7f1849e4878d5fed3',1,'CFDDEMMatrixFree']]],
