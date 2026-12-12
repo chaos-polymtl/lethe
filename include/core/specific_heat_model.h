@@ -8,7 +8,14 @@
 #include <core/phase_change.h>
 #include <core/physical_property_model.h>
 
+#include <deal.II/lac/vector.h>
+
+#include <magic_enum.hpp>
+
 #include <algorithm>
+#include <cmath>
+#include <string>
+#include <vector>
 
 using namespace dealii;
 
@@ -30,6 +37,41 @@ public:
    */
   static std::shared_ptr<SpecificHeatModel>
   model_cast(const Parameters::Material &material_properties);
+
+  /**
+   * @brief Compute the BDF approximation of the time derivative of the
+   * enthalpy at each point.
+   *
+   * The time term of the energy equation is assembled in enthalpy form as
+   * \f$\rho \sum_{p} b_p H(T_p)\f$, where \f$b_p\f$ are the BDF coefficients,
+   * \f$T_0\f$ is the temperature at the current time and \f$T_p\f$ the
+   * temperature \f$p\f$ time steps earlier. This function returns
+   * \f$\sum_{p} b_p H(T_p)\f$, without the density. Writing the time term
+   * with the enthalpy, rather than as a specific heat multiplied by the BDF
+   * derivative of the temperature, keeps it consistent for BDF schemes with
+   * negative coefficients, in which the BDF derivatives of the temperature and
+   * of the enthalpy can have opposite signs (Blais and Ilinca, Computers &
+   * Fluids 172, 2018).
+   *
+   * @param[in] present_temperature Temperature at the current time at each
+   * point.
+   *
+   * @param[in] previous_temperatures Temperatures at the previous times at
+   * each point. previous_temperatures[p-1] holds the temperatures \f$p\f$ time
+   * steps earlier. It must hold at least bdf_coefs.size()-1 vectors.
+   *
+   * @param[in] bdf_coefs BDF coefficients \f$b_p\f$. Their number sets the
+   * order of the scheme.
+   *
+   * @param[out] enthalpy_time_derivative Value of \f$\sum_{p} b_p H(T_p)\f$
+   * at each point.
+   */
+  virtual void
+  vector_enthalpy_time_derivative(
+    const std::vector<double>              &present_temperature,
+    const std::vector<std::vector<double>> &previous_temperatures,
+    const Vector<double>                   &bdf_coefs,
+    std::vector<double>                    &enthalpy_time_derivative) = 0;
 };
 
 
@@ -139,6 +181,43 @@ public:
     std::ranges::fill(jacobian_vector, 0);
   };
 
+  /**
+   * @brief Compute the BDF approximation of the time derivative of the
+   * enthalpy, \f$c_\mathrm{p} \sum_{p} b_p T_p\f$, at each point.
+   *
+   * @param[in] present_temperature Temperature at the current time at each
+   * point.
+   *
+   * @param[in] previous_temperatures Temperatures at the previous times at
+   * each point. previous_temperatures[p-1] holds the temperatures \f$p\f$ time
+   * steps earlier.
+   *
+   * @param[in] bdf_coefs BDF coefficients \f$b_p\f$.
+   *
+   * @param[out] enthalpy_time_derivative Value of
+   * \f$c_\mathrm{p} \sum_{p} b_p T_p\f$ at each point.
+   */
+  void
+  vector_enthalpy_time_derivative(
+    const std::vector<double>              &present_temperature,
+    const std::vector<std::vector<double>> &previous_temperatures,
+    const Vector<double>                   &bdf_coefs,
+    std::vector<double>                    &enthalpy_time_derivative) override
+  {
+    const unsigned int n_values = present_temperature.size();
+    AssertDimension(enthalpy_time_derivative.size(), n_values);
+    Assert(bdf_coefs.size() <= previous_temperatures.size() + 1,
+           ExcMessage("Not enough previous temperatures for the BDF scheme."));
+
+    for (unsigned int i = 0; i < n_values; ++i)
+      {
+        double bdf_temperature = bdf_coefs[0] * present_temperature[i];
+        for (unsigned int p = 1; p < bdf_coefs.size(); ++p)
+          bdf_temperature += bdf_coefs[p] * previous_temperatures[p - 1][i];
+        enthalpy_time_derivative[i] = specific_heat * bdf_temperature;
+      }
+  }
+
 private:
   const double specific_heat;
 };
@@ -165,6 +244,20 @@ private:
  * where \f$C_\mathrm{p,s}\f$ and \f$C_\mathrm{p,l}\f$ are the solid and liquid
  * specific heat, respectively, and \f$h_\mathrm{l}\f$ is the latent enthalpy
  * (enthalpy related to the phase change).
+ *
+ * The time term of the energy equation is assembled in enthalpy form, as
+ * \f$\rho \sum_{p} b_p H(T_p)\f$ (see vector_enthalpy_time_derivative()). The
+ * specific heat returned by value() and vector_value(), which is used in the
+ * other terms (convection, stabilization and Jacobian), is the secant of the
+ * enthalpy between the current and the previous time:
+ * \f$ c_\mathrm{p} = \frac{H(T)-H(T^n)}{T-T^n} \f$. It is the mean of
+ * \f$c^{*}_\mathrm{p}\f$ over \f$[T^n, T]\f$ and therefore always lies between
+ * the smallest and the largest value of \f$c^{*}_\mathrm{p}\f$, whatever the
+ * BDF scheme. When \f$|T-T^n|\f$ is smaller than
+ * \f$\delta T\f$ = minimum_secant_temperature_difference, the secant is taken
+ * over \f$[T_\mathrm{min}, T_\mathrm{min}+\delta T]\f$ with
+ * \f$T_\mathrm{min}=\min(T,T^n)\f$. See Blais and Ilinca, Computers & Fluids
+ * 172 (2018).
  */
 class PhaseChangeSpecificHeat : public SpecificHeatModel
 {
@@ -181,15 +274,15 @@ public:
   {
     this->model_depends_on[field::temperature]    = true;
     this->model_depends_on[field::temperature_p1] = true;
-    this->model_depends_on[field::temperature_p2] = true;
   }
 
   /**
-   * @brief Compute the specific heat of the isothermal ideal gas.
+   * @brief Compute the secant specific heat of the phase change material.
    *
    * @param[in] field_values Values of the various fields on which the property
-   * may depend. In this case, the specific heat depends on temperature.
-   * The map stores a single value per field.
+   * may depend. In this case, the specific heat depends on the temperature at
+   * the current and at the previous time. The map stores a single value per
+   * field.
    *
    * @return Value of the specific heat computed with the @p field_values.
    */
@@ -202,76 +295,20 @@ public:
     Assert(field_values.find(field::temperature_p1) != field_values.end(),
            PhysicialPropertyModelFieldUndefined("PhaseChangeSpecificHeat",
                                                 "temperature_p1"));
-    Assert(field_values.find(field::temperature_p2) != field_values.end(),
-           PhysicialPropertyModelFieldUndefined("PhaseChangeSpecificHeat",
-                                                "temperature_p2"));
-    double temperature    = field_values.at(field::temperature);
-    double temperature_p1 = field_values.at(field::temperature_p1);
-    double temperature_p2 = field_values.at(field::temperature_p2);
+    check_time_stepping_method();
 
-
-    // Gather information required from the simulation control to have the time
-    // history
-    std::shared_ptr<SimulationControl> simulation_control =
-      get_simulation_control();
-
-    // Time stepping information
-    auto method = simulation_control->get_assembly_method();
-    // Vector for the BDF coefficients
-    const Vector<double> &bdf_coefs =
-      simulation_control->get_bdf_coefficients();
-
-    switch (method)
-      {
-        case Parameters::SimulationControl::TimeSteppingMethod::bdf1:
-          {
-            // Clipping to ensure a minimal temperature difference
-            if (temperature > temperature_p1)
-              temperature = std::max(temperature, temperature_p1 + 1e-6);
-            else
-              temperature_p1 = std::max(temperature_p1, temperature + 1e-6);
-
-            const double enthalpy_current = enthalpy(temperature);
-            const double enthalpy_p1      = enthalpy(temperature_p1);
-            const double dH =
-              bdf_coefs[0] * enthalpy_current + bdf_coefs[1] * enthalpy_p1;
-            const double dT =
-              bdf_coefs[0] * temperature + bdf_coefs[1] * temperature_p1;
-            return dH / dT;
-          }
-
-        case Parameters::SimulationControl::TimeSteppingMethod::bdf2:
-          {
-            // Clipping to ensure a minimal temperature difference
-            if (temperature > temperature_p2)
-              temperature = std::max(temperature, temperature_p2 + 1e-6);
-            else
-              temperature_p2 = std::max(temperature_p2, temperature + 1e-6);
-
-            const double enthalpy_current = enthalpy(temperature);
-            const double enthalpy_p1      = enthalpy(temperature_p1);
-            const double enthalpy_p2      = enthalpy(temperature_p2);
-            const double dH               = bdf_coefs[0] * enthalpy_current +
-                              bdf_coefs[1] * enthalpy_p1 +
-                              bdf_coefs[2] * enthalpy_p2;
-            const double dT = bdf_coefs[0] * temperature +
-                              bdf_coefs[1] * temperature_p1 +
-                              bdf_coefs[2] * temperature_p2;
-            return dH / dT;
-          }
-
-        default:
-          throw(std::runtime_error(
-            "Other time integration schemes are not supported by the phase change model"));
-      }
+    return secant_specific_heat(field_values.at(field::temperature),
+                                field_values.at(field::temperature_p1));
   }
 
   /**
-   * @brief Compute a vector of specific heat values for an isothermal ideal gas.
+   * @brief Compute a vector of secant specific heat values of the phase change
+   * material.
    *
    * @param[in] field_vectors Vectors of the fields on which the specific heat
-   * may depend. In this case, the specific heat depends on temperature. The map
-   * stores a vector of values per field.
+   * may depend. In this case, the specific heat depends on the temperature at
+   * the current and at the previous time. The map stores a vector of values
+   * per field.
    *
    * @param[out] property_vector Vectors of computed specific heat values.
    */
@@ -285,91 +322,60 @@ public:
     Assert(field_vectors.find(field::temperature_p1) != field_vectors.end(),
            PhysicialPropertyModelFieldUndefined("PhaseChangeSpecificHeat",
                                                 "temperature_p1"));
-    Assert(field_vectors.find(field::temperature_p2) != field_vectors.end(),
-           PhysicialPropertyModelFieldUndefined("PhaseChangeSpecificHeat",
-                                                "temperature_p2"));
     const std::vector<double> &temperature_vec =
       field_vectors.at(field::temperature);
     const std::vector<double> &p1_temperature_vec =
       field_vectors.at(field::temperature_p1);
-    const std::vector<double> &p2_temperature_vec =
-      field_vectors.at(field::temperature_p2);
 
     const unsigned int n_values = temperature_vec.size();
 
-    Assert(n_values == p2_temperature_vec.size(),
-           SizeOfFields(n_values, p2_temperature_vec.size()));
     Assert(n_values == p1_temperature_vec.size(),
            SizeOfFields(n_values, p1_temperature_vec.size()));
     Assert(n_values == property_vector.size(),
            SizeOfFields(n_values, property_vector.size()));
 
-    // Gather information required from the simulation control to have the time
-    // history
-    std::shared_ptr<SimulationControl> simulation_control =
-      get_simulation_control();
-    std::vector<double> time_steps_vector =
-      simulation_control->get_time_steps_vector();
+    check_time_stepping_method();
 
-    auto                  method = simulation_control->get_assembly_method();
-    const Vector<double> &bdf_coefs =
-      simulation_control->get_bdf_coefficients();
+    for (unsigned int i = 0; i < n_values; ++i)
+      property_vector[i] =
+        secant_specific_heat(temperature_vec[i], p1_temperature_vec[i]);
+  }
+
+  /**
+   * @brief Compute the BDF approximation of the time derivative of the
+   * enthalpy, \f$\sum_{p} b_p H(T_p)\f$, at each point.
+   *
+   * @param[in] present_temperature Temperature at the current time at each
+   * point.
+   *
+   * @param[in] previous_temperatures Temperatures at the previous times at
+   * each point. previous_temperatures[p-1] holds the temperatures \f$p\f$ time
+   * steps earlier.
+   *
+   * @param[in] bdf_coefs BDF coefficients \f$b_p\f$.
+   *
+   * @param[out] enthalpy_time_derivative Value of \f$\sum_{p} b_p H(T_p)\f$ at
+   * each point.
+   */
+  void
+  vector_enthalpy_time_derivative(
+    const std::vector<double>              &present_temperature,
+    const std::vector<std::vector<double>> &previous_temperatures,
+    const Vector<double>                   &bdf_coefs,
+    std::vector<double>                    &enthalpy_time_derivative) override
+  {
+    const unsigned int n_values = present_temperature.size();
+    AssertDimension(enthalpy_time_derivative.size(), n_values);
+    Assert(bdf_coefs.size() <= previous_temperatures.size() + 1,
+           ExcMessage("Not enough previous temperatures for the BDF scheme."));
 
     for (unsigned int i = 0; i < n_values; ++i)
       {
-        double temperature    = temperature_vec[i];
-        double temperature_p1 = p1_temperature_vec[i];
-        double temperature_p2 = p2_temperature_vec[i];
-
-        switch (method)
-          {
-            case Parameters::SimulationControl::TimeSteppingMethod::bdf1:
-              {
-                // Clipping to ensure a minimal temperature difference
-                if (temperature > temperature_p1)
-                  temperature = std::max(temperature, temperature_p1 + 1e-6);
-                else
-                  temperature_p1 = std::max(temperature_p1, temperature + 1e-6);
-
-                const double enthalpy_current = enthalpy(temperature);
-                const double enthalpy_p1      = enthalpy(temperature_p1);
-                const double dH =
-                  bdf_coefs[0] * enthalpy_current + bdf_coefs[1] * enthalpy_p1;
-                const double dT =
-                  bdf_coefs[0] * temperature + bdf_coefs[1] * temperature_p1;
-
-                // The division does not need a tolerance to avoid a division by
-                // 0 since the temperature is clipped
-                property_vector[i] = dH / dT;
-
-                break;
-              }
-
-            case Parameters::SimulationControl::TimeSteppingMethod::bdf2:
-              {
-                // Clipping to ensure a minimal temperature difference
-                if (temperature > temperature_p2)
-                  temperature = std::max(temperature, temperature_p2 + 1e-6);
-                else
-                  temperature_p2 = std::max(temperature_p2, temperature + 1e-6);
-
-                const double enthalpy_current = enthalpy(temperature);
-                const double enthalpy_p1      = enthalpy(temperature_p1);
-                const double enthalpy_p2      = enthalpy(temperature_p2);
-                const double dH = bdf_coefs[0] * enthalpy_current +
-                                  bdf_coefs[1] * enthalpy_p1 +
-                                  bdf_coefs[2] * enthalpy_p2;
-                const double dT = bdf_coefs[0] * temperature +
-                                  bdf_coefs[1] * temperature_p1 +
-                                  bdf_coefs[2] * temperature_p2;
-                property_vector[i] = dH / (dT + 1e-8);
-                break;
-              }
-
-            default:
-              throw(std::runtime_error(
-                "Other time integration schemes are not supported by the phase change model"));
-          }
+        double bdf_enthalpy = bdf_coefs[0] * enthalpy(present_temperature[i]);
+        for (unsigned int p = 1; p < bdf_coefs.size(); ++p)
+          bdf_enthalpy +=
+            bdf_coefs[p] * enthalpy(previous_temperatures[p - 1][i]);
+        enthalpy_time_derivative[i] = bdf_enthalpy;
       }
   }
 
@@ -469,7 +475,61 @@ public:
       return param.cp_s * T;
   }
 
+  /// Temperature difference between the current and the previous time below
+  /// which the secant specific heat is taken over an interval of this width
+  /// starting at the lower of the two temperatures.
+  static constexpr double minimum_secant_temperature_difference = 1e-6;
+
 private:
+  /**
+   * @brief Compute the secant specific heat between two temperatures.
+   *
+   * @param[in] temperature Temperature at the current time.
+   *
+   * @param[in] temperature_p1 Temperature at the previous time.
+   *
+   * @return \f$\frac{H(T)-H(T^n)}{T-T^n}\f$ if \f$|T-T^n|\geq\delta T\f$, and
+   * \f$\frac{H(T_\mathrm{min}+\delta T)-H(T_\mathrm{min})}{\delta T}\f$ with
+   * \f$T_\mathrm{min}=\min(T,T^n)\f$ otherwise, where \f$\delta T\f$ is
+   * minimum_secant_temperature_difference.
+   */
+  inline double
+  secant_specific_heat(const double temperature, const double temperature_p1)
+  {
+    const double temperature_difference = temperature - temperature_p1;
+    if (std::abs(temperature_difference) <
+        minimum_secant_temperature_difference)
+      {
+        // One-sided secant starting at the lower temperature, which is the
+        // specific heat that the former clipping of the temperatures gave
+        const double lower_temperature = std::min(temperature, temperature_p1);
+        return (enthalpy(lower_temperature +
+                         minimum_secant_temperature_difference) -
+                enthalpy(lower_temperature)) /
+               minimum_secant_temperature_difference;
+      }
+    return (enthalpy(temperature) - enthalpy(temperature_p1)) /
+           temperature_difference;
+  }
+
+  /**
+   * @brief Throw if the time-stepping method is not supported by the model.
+   */
+  void
+  check_time_stepping_method()
+  {
+    const auto method = get_simulation_control()->get_assembly_method();
+    AssertThrow(
+      method == Parameters::SimulationControl::TimeSteppingMethod::bdf1 ||
+        method == Parameters::SimulationControl::TimeSteppingMethod::bdf2,
+      ExcMessage(
+        "The phase_change specific heat model supports only the bdf1 and "
+        "bdf2 time-stepping methods, but the time-stepping method is " +
+        std::string(magic_enum::enum_name(method)) +
+        ". Set the method of the simulation control subsection to bdf1 or "
+        "bdf2."));
+  }
+
   const Parameters::PhaseChange param;
   double                        liquid_fraction;
 };

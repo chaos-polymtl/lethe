@@ -31,16 +31,14 @@ DeclException2(PhysicialPropertyModelFieldUndefined,
 /*
  * Fields on which physical property can depend. All fields are assumed
  * to be at time t+dt other than those for which a _p suffix is explicitly
- * given. The suffix _p1 implies that the field is at time t (previous one step)
- * and the suffix _p2 implies that the field is at time t_dt (previous two
- * steps).
+ * given. The suffix _p1 implies that the field is at time t (previous one
+ * step).
  */
 enum class field : int
 {
   shear_rate,
   temperature,
   temperature_p1, // temperature at time t
-  temperature_p2, // temperature at time t-dt
   pressure,
   phase_order_cahn_hilliard,
   phase_order_cahn_hilliard_filtered,
@@ -97,7 +95,6 @@ public:
     model_depends_on[field::shear_rate]                = false;
     model_depends_on[field::temperature]               = false;
     model_depends_on[field::temperature_p1]            = false;
-    model_depends_on[field::temperature_p2]            = false;
     model_depends_on[field::pressure]                  = false;
     model_depends_on[field::phase_order_cahn_hilliard] = false;
     model_depends_on[field::levelset]                  = false;

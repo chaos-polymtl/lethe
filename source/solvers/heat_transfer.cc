@@ -594,7 +594,7 @@ HeatTransfer<dim>::assemble_local_system_matrix(
         this->multiphysics->get_solution(PhysicsID::electromagnetics));
     }
 
-  scratch_data.calculate_physical_properties();
+  scratch_data.calculate_physical_properties(*this->simulation_control);
 
   copy_data.reset();
 
@@ -795,7 +795,7 @@ HeatTransfer<dim>::assemble_local_system_rhs(
         this->multiphysics->get_solution(PhysicsID::electromagnetics));
     }
 
-  scratch_data.calculate_physical_properties();
+  scratch_data.calculate_physical_properties(*this->simulation_control);
 
   copy_data.reset();
 

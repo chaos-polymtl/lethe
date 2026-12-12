@@ -6,6 +6,7 @@
 
 #include <core/ale.h>
 #include <core/physical_property_model.h>
+#include <core/simulation_control.h>
 #include <core/vector.h>
 
 #include <solvers/cls_filter.h>
@@ -261,11 +262,15 @@ public:
    *
    * This method calculates the physical properties that may be required by the
    * heat transfer problem. Namely the density, specific heat, thermal
-   * conductivity and viscosity (for viscous dissipation).
+   * conductivity and viscosity (for viscous dissipation). For BDF schemes, it
+   * also calculates the BDF approximation of the time derivative of the
+   * enthalpy used by the time term.
    *
+   * @param[in] simulation_control Simulation control providing the
+   * time-stepping method and the BDF coefficients.
    */
   void
-  calculate_physical_properties();
+  calculate_physical_properties(const SimulationControl &simulation_control);
 
 
   // Physical properties
@@ -280,6 +285,9 @@ public:
   // This is calculated by deriving the specific heat by the temperature
   // (dCp/dT)
   std::vector<double> grad_specific_heat_temperature;
+  // BDF approximation of the time derivative of the enthalpy (without the
+  // density), sum_p b_p H(T_p), used by the time term of BDF schemes
+  std::vector<double> enthalpy_time_derivative;
 
   // Auxiliary property vector for CLS simulations
   std::vector<double> specific_heat_0;
@@ -287,12 +295,14 @@ public:
   std::vector<double> density_0;
   std::vector<double> dynamic_viscosity_0;
   std::vector<double> grad_specific_heat_temperature_0;
+  std::vector<double> enthalpy_time_derivative_0;
 
   std::vector<double> specific_heat_1;
   std::vector<double> thermal_conductivity_1;
   std::vector<double> density_1;
   std::vector<double> dynamic_viscosity_1;
   std::vector<double> grad_specific_heat_temperature_1;
+  std::vector<double> enthalpy_time_derivative_1;
 
   // Physical properties for time-harmonic Maxwell's equations. Note that only
   // the imaginary part of the electric permittivity and magnetic permeability

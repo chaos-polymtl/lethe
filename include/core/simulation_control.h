@@ -864,7 +864,7 @@ public:
    * @return Const reference to the BDF coefficients vector
    */
   Vector<double> const &
-  get_bdf_coefficients()
+  get_bdf_coefficients() const
   {
     return bdf_coefs;
   }

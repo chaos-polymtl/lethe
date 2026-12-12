@@ -732,6 +732,8 @@ where :math:`H_0` is a reference enthalpy, taken to be 0, and :math:`c^{*}_\text
 
 where :math:`C_\text{p,s}` and :math:`C_\text{p,l}` are the solid and liquid specific heat, respectively. :math:`h_\text{l}` is the latent enthalpy (enthalpy related to the phase change), :math:`T_\text{l}` and :math:`T_\text{s}` are the liquidus and solidus temperature. The underlying hypothesis of this model is that the melting and the solidification occurs over a phase change interval. Melting will occur between :math:`T_\text{s}` and :math:`T_\text{l}` and solidification will occur between :math:`T_\text{l}` and :math:`T_\text{s}`.
 
+The time derivative of the energy equation is discretized in enthalpy form. For a BDF scheme of order :math:`k` and coefficients :math:`b_p`, the time term is :math:`\rho \sum_{p=0}^{k} b_p H(T^{n+1-p})`, where :math:`T^{n+1}=T` is the temperature at the current time and :math:`T^{n+1-p}` the temperature :math:`p` time steps earlier. The specific heat :math:`C_\text{p}` defined above, which is the mean of :math:`c^{*}_\text{p}` between :math:`T_0` and :math:`T`, is used in the convective and stabilization terms, for every BDF scheme. It always lies between the smallest and the largest value of :math:`c^{*}_\text{p}`. When :math:`|T-T_0|<\delta T` with :math:`\delta T=10^{-6}`, it is computed between :math:`T_\text{min}` and :math:`T_\text{min}+\delta T`, where :math:`T_\text{min}=\min(T,T_0)`. This model supports the ``bdf1`` and ``bdf2`` time-stepping methods.
+
 This model is parameterized using the following section:
 
 .. code-block:: text
