@@ -79,5 +79,11 @@ jobs:
           export OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
           cd build-debug
 
-          # Run in parallel
-          ctest --output-on-failure -j${{ env.TEST_JOBS }}
+          # Run in parallel. ctest starts an MPI test only when enough cores
+          # are free at once; otherwise a serial test takes the free core, so
+          # the MPI tests wait until the serial tests run out. The
+          # test_dependency/ setup tests only rebuild executables that the
+          # compile step already built, and would hold all the cores at the
+          # start: leaving them out lets the longest MPI tests start at once
+          ctest --output-on-failure -j${{ env.TEST_JOBS }} \
+                -E '^test_dependency/' --fixture-exclude-setup '.*'
