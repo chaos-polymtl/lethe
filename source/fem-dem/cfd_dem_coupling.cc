@@ -704,9 +704,6 @@ CFDDEMSolver<dim, PropertiesIndex>::check_contact_detection_method(
         }
       case ModelParameters<dim>::ContactDetectionMethod::dynamic:
         {
-          // Use the actual DEM time step: with a fraction of the Rayleigh
-          // time, it is not the CFD time step divided by the coupling
-          // frequency.
           const double dem_time_step = dem_simulation_control->get_time_step();
 
           find_particle_contact_detection_step<dim, PropertiesIndex>(
