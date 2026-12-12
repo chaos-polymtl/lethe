@@ -585,6 +585,18 @@ public:
         multiphysics.heat_transfer,
         ExcMessage(
           "You are attempting to evaluate temperature values using at least one postprocessing probe, but 'heat transfer = false' in the 'multiphysics' subsection."));
+
+    // For the tracer flow rates
+    AssertThrow(
+      !post_processing.calculate_tracer_flow_rate || multiphysics.tracer,
+      ExcMessage(
+        "You are attempting to calculate the tracer flow rates ('calculate tracer flow rate = true' in the 'post-processing' subsection), but 'tracer = false' in the 'multiphysics' subsection."));
+
+    // For the QMOM flow rates
+    AssertThrow(
+      !post_processing.calculate_qmom_flow_rate || multiphysics.qmom,
+      ExcMessage(
+        "You are attempting to calculate the QMOM flow rates ('calculate QMOM flow rate = true' in the 'post-processing' subsection), but 'qmom = false' in the 'multiphysics' subsection."));
   }
 
   inline bool

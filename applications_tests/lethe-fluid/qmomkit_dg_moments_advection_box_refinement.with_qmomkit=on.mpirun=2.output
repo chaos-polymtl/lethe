@@ -8,6 +8,33 @@ Initial refinement in box 0 - Step  1 of 1
    Number of degrees of freedom: 177
    Volume of triangulation:      5.000000e-02
    Number of QMOM degrees of freedom: 512 (4 components of 128)
+----------------
+QMOM flow rates
+----------------
+Boundary 0
+	 volumetric flow rate: -5.000000e-02
+	 moment_0 flow rate: -5.000000e+16
+	 moment_1 flow rate: -5.230139e+09
+	 moment_2 flow rate: -5.986087e+02
+	 moment_3 flow rate: -7.496513e-05
+Boundary 1
+	 volumetric flow rate: 5.000000e-02
+	 moment_0 flow rate: 5.000000e+16
+	 moment_1 flow rate: 5.230139e+09
+	 moment_2 flow rate: 5.986087e+02
+	 moment_3 flow rate: 7.496513e-05
+Boundary 2
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
+Boundary 3
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
 
 *******************************************************************************
 Transient iteration: 1        Time: 0.002    Time step: 0.002    CFL: 0.177245
@@ -17,6 +44,33 @@ Relative L2 error moment_0: 2.571612e-03
 Relative L2 error moment_1: 2.571612e-03
 Relative L2 error moment_2: 2.571612e-03
 Relative L2 error moment_3: 2.571612e-03
+----------------
+QMOM flow rates
+----------------
+Boundary 0
+	 volumetric flow rate: -5.000000e-02
+	 moment_0 flow rate: -4.968679e+16
+	 moment_1 flow rate: -5.197377e+09
+	 moment_2 flow rate: -5.948589e+02
+	 moment_3 flow rate: -7.449553e-05
+Boundary 1
+	 volumetric flow rate: 5.000000e-02
+	 moment_0 flow rate: 4.968935e+16
+	 moment_1 flow rate: 5.197645e+09
+	 moment_2 flow rate: 5.948896e+02
+	 moment_3 flow rate: 7.449937e-05
+Boundary 2
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
+Boundary 3
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
 
 ********************************************************************************
 Transient iteration: 2        Time: 0.005    Time step: 0.003    CFL: 0.0708982
@@ -26,6 +80,33 @@ Relative L2 error moment_0: 2.645223e-03
 Relative L2 error moment_1: 2.645223e-03
 Relative L2 error moment_2: 2.645223e-03
 Relative L2 error moment_3: 2.645223e-03
+----------------
+QMOM flow rates
+----------------
+Boundary 0
+	 volumetric flow rate: -5.000000e-02
+	 moment_0 flow rate: -4.921662e+16
+	 moment_1 flow rate: -5.148195e+09
+	 moment_2 flow rate: -5.892299e+02
+	 moment_3 flow rate: -7.379060e-05
+Boundary 1
+	 volumetric flow rate: 5.000000e-02
+	 moment_0 flow rate: 4.922190e+16
+	 moment_1 flow rate: 5.148748e+09
+	 moment_2 flow rate: 5.892931e+02
+	 moment_3 flow rate: 7.379851e-05
+Boundary 2
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
+Boundary 3
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
 
 *******************************************************************************
 Transient iteration: 3        Time: 0.01     Time step: 0.005    CFL: 0.106347
@@ -35,6 +116,33 @@ Relative L2 error moment_0: 2.771906e-03
 Relative L2 error moment_1: 2.771906e-03
 Relative L2 error moment_2: 2.771906e-03
 Relative L2 error moment_3: 2.771906e-03
+----------------
+QMOM flow rates
+----------------
+Boundary 0
+	 volumetric flow rate: -5.000000e-02
+	 moment_0 flow rate: -4.843237e+16
+	 moment_1 flow rate: -5.066160e+09
+	 moment_2 flow rate: -5.798407e+02
+	 moment_3 flow rate: -7.261477e-05
+Boundary 1
+	 volumetric flow rate: 5.000000e-02
+	 moment_0 flow rate: 4.844073e+16
+	 moment_1 flow rate: 5.067036e+09
+	 moment_2 flow rate: 5.799409e+02
+	 moment_3 flow rate: 7.262731e-05
+Boundary 2
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
+Boundary 3
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
 
 *******************************************************************************
 Transient iteration: 4        Time: 0.015    Time step: 0.005    CFL: 0.177245
@@ -44,6 +152,33 @@ Relative L2 error moment_0: 2.864996e-03
 Relative L2 error moment_1: 2.864996e-03
 Relative L2 error moment_2: 2.864996e-03
 Relative L2 error moment_3: 2.864996e-03
+----------------
+QMOM flow rates
+----------------
+Boundary 0
+	 volumetric flow rate: -5.000000e-02
+	 moment_0 flow rate: -4.764826e+16
+	 moment_1 flow rate: -4.984141e+09
+	 moment_2 flow rate: -5.704533e+02
+	 moment_3 flow rate: -7.143916e-05
+Boundary 1
+	 volumetric flow rate: 5.000000e-02
+	 moment_0 flow rate: 4.765993e+16
+	 moment_1 flow rate: 4.985361e+09
+	 moment_2 flow rate: 5.705929e+02
+	 moment_3 flow rate: 7.145665e-05
+Boundary 2
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
+Boundary 3
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
 
 *******************************************************************************
 Transient iteration: 5        Time: 0.02     Time step: 0.005    CFL: 0.177245
@@ -53,6 +188,33 @@ Relative L2 error moment_0: 2.922389e-03
 Relative L2 error moment_1: 2.922389e-03
 Relative L2 error moment_2: 2.922389e-03
 Relative L2 error moment_3: 2.922389e-03
+----------------
+QMOM flow rates
+----------------
+Boundary 0
+	 volumetric flow rate: -5.000000e-02
+	 moment_0 flow rate: -4.686545e+16
+	 moment_1 flow rate: -4.902256e+09
+	 moment_2 flow rate: -5.610813e+02
+	 moment_3 flow rate: -7.026548e-05
+Boundary 1
+	 volumetric flow rate: 5.000000e-02
+	 moment_0 flow rate: 4.688176e+16
+	 moment_1 flow rate: 4.903963e+09
+	 moment_2 flow rate: 5.612766e+02
+	 moment_3 flow rate: 7.028994e-05
+Boundary 2
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
+Boundary 3
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
 
 *******************************************************************************
 Transient iteration: 6        Time: 0.025    Time step: 0.005    CFL: 0.177245
@@ -62,6 +224,33 @@ Relative L2 error moment_0: 2.955625e-03
 Relative L2 error moment_1: 2.955625e-03
 Relative L2 error moment_2: 2.955625e-03
 Relative L2 error moment_3: 2.955625e-03
+----------------
+QMOM flow rates
+----------------
+Boundary 0
+	 volumetric flow rate: -5.000000e-02
+	 moment_0 flow rate: -4.608505e+16
+	 moment_1 flow rate: -4.820624e+09
+	 moment_2 flow rate: -5.517382e+02
+	 moment_3 flow rate: -6.909542e-05
+Boundary 1
+	 volumetric flow rate: 5.000000e-02
+	 moment_0 flow rate: 4.610764e+16
+	 moment_1 flow rate: 4.822988e+09
+	 moment_2 flow rate: 5.520087e+02
+	 moment_3 flow rate: 6.912931e-05
+Boundary 2
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
+Boundary 3
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
 
 *******************************************************************************
 Transient iteration: 7        Time: 0.03     Time step: 0.005    CFL: 0.177245
@@ -71,6 +260,33 @@ Relative L2 error moment_0: 2.975000e-03
 Relative L2 error moment_1: 2.975000e-03
 Relative L2 error moment_2: 2.975000e-03
 Relative L2 error moment_3: 2.975000e-03
+----------------
+QMOM flow rates
+----------------
+Boundary 0
+	 volumetric flow rate: -5.000000e-02
+	 moment_0 flow rate: -4.530812e+16
+	 moment_1 flow rate: -4.739356e+09
+	 moment_2 flow rate: -5.424367e+02
+	 moment_3 flow rate: -6.793058e-05
+Boundary 1
+	 volumetric flow rate: 5.000000e-02
+	 moment_0 flow rate: 4.533842e+16
+	 moment_1 flow rate: 4.742525e+09
+	 moment_2 flow rate: 5.427994e+02
+	 moment_3 flow rate: 6.797600e-05
+Boundary 2
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
+Boundary 3
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
 
 *******************************************************************************
 Transient iteration: 8        Time: 0.035    Time step: 0.005    CFL: 0.177245
@@ -80,6 +296,33 @@ Relative L2 error moment_0: 2.987077e-03
 Relative L2 error moment_1: 2.987077e-03
 Relative L2 error moment_2: 2.987077e-03
 Relative L2 error moment_3: 2.987077e-03
+----------------
+QMOM flow rates
+----------------
+Boundary 0
+	 volumetric flow rate: -5.000000e-02
+	 moment_0 flow rate: -4.453564e+16
+	 moment_1 flow rate: -4.658552e+09
+	 moment_2 flow rate: -5.331885e+02
+	 moment_3 flow rate: -6.677240e-05
+Boundary 1
+	 volumetric flow rate: 5.000000e-02
+	 moment_0 flow rate: 4.457466e+16
+	 moment_1 flow rate: 4.662634e+09
+	 moment_2 flow rate: 5.336556e+02
+	 moment_3 flow rate: 6.683090e-05
+Boundary 2
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
+Boundary 3
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
 
 *******************************************************************************
 Transient iteration: 9        Time: 0.04     Time step: 0.005    CFL: 0.177245
@@ -89,6 +332,33 @@ Relative L2 error moment_0: 2.995502e-03
 Relative L2 error moment_1: 2.995502e-03
 Relative L2 error moment_2: 2.995502e-03
 Relative L2 error moment_3: 2.995502e-03
+----------------
+QMOM flow rates
+----------------
+Boundary 0
+	 volumetric flow rate: -5.000000e-02
+	 moment_0 flow rate: -4.376851e+16
+	 moment_1 flow rate: -4.578308e+09
+	 moment_2 flow rate: -5.240042e+02
+	 moment_3 flow rate: -6.562223e-05
+Boundary 1
+	 volumetric flow rate: 5.000000e-02
+	 moment_0 flow rate: 4.381690e+16
+	 moment_1 flow rate: 4.583370e+09
+	 moment_2 flow rate: 5.245835e+02
+	 moment_3 flow rate: 6.569478e-05
+Boundary 2
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
+Boundary 3
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
 
 *******************************************************************************
 Transient iteration: 10       Time: 0.045    Time step: 0.005    CFL: 0.177245
@@ -98,6 +368,33 @@ Relative L2 error moment_0: 3.002142e-03
 Relative L2 error moment_1: 3.002142e-03
 Relative L2 error moment_2: 3.002142e-03
 Relative L2 error moment_3: 3.002142e-03
+----------------
+QMOM flow rates
+----------------
+Boundary 0
+	 volumetric flow rate: -5.000000e-02
+	 moment_0 flow rate: -4.300754e+16
+	 moment_1 flow rate: -4.498709e+09
+	 moment_2 flow rate: -5.148937e+02
+	 moment_3 flow rate: -6.448131e-05
+Boundary 1
+	 volumetric flow rate: 5.000000e-02
+	 moment_0 flow rate: 4.306566e+16
+	 moment_1 flow rate: 4.504787e+09
+	 moment_2 flow rate: 5.155895e+02
+	 moment_3 flow rate: 6.456844e-05
+Boundary 2
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
+Boundary 3
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
 
 *******************************************************************************
 Transient iteration: 11       Time: 0.05     Time step: 0.005    CFL: 0.177245
@@ -107,6 +404,33 @@ Relative L2 error moment_0: 3.007902e-03
 Relative L2 error moment_1: 3.007902e-03
 Relative L2 error moment_2: 3.007902e-03
 Relative L2 error moment_3: 3.007902e-03
+----------------
+QMOM flow rates
+----------------
+Boundary 0
+	 volumetric flow rate: -5.000000e-02
+	 moment_0 flow rate: -4.225352e+16
+	 moment_1 flow rate: -4.419836e+09
+	 moment_2 flow rate: -5.058665e+02
+	 moment_3 flow rate: -6.335081e-05
+Boundary 1
+	 volumetric flow rate: 5.000000e-02
+	 moment_0 flow rate: 4.232152e+16
+	 moment_1 flow rate: 4.426949e+09
+	 moment_2 flow rate: 5.066806e+02
+	 moment_3 flow rate: 6.345276e-05
+Boundary 2
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
+Boundary 3
+	 volumetric flow rate: 0.000000e+00
+	 moment_0 flow rate: 0.000000e+00
+	 moment_1 flow rate: 0.000000e+00
+	 moment_2 flow rate: 0.000000e+00
+	 moment_3 flow rate: 0.000000e+00
  time  error_velocity 
 0.0020   1.241267e-17 
 0.0050   1.241267e-17 

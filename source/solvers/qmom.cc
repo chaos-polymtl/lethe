@@ -19,6 +19,7 @@
 #include <deal.II/base/numbers.h>
 #include <deal.II/base/point.h>
 #include <deal.II/base/quadrature_lib.h>
+#include <deal.II/base/tensor.h>
 #include <deal.II/base/utilities.h>
 
 #include <deal.II/dofs/dof_tools.h>
@@ -27,6 +28,7 @@
 #include <deal.II/fe/fe_dgq.h>
 #include <deal.II/fe/fe_simplex_p.h>
 #include <deal.II/fe/fe_values.h>
+#include <deal.II/fe/fe_values_extractors.h>
 #include <deal.II/fe/mapping_fe.h>
 #include <deal.II/fe/mapping_q.h>
 
@@ -56,6 +58,7 @@
 #include <fstream>
 #include <iomanip>
 #include <limits>
+#include <map>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -371,6 +374,24 @@ QMOM<dim>::postprocess(bool first_iteration)
           statistics_table.write_text(output);
         }
     }
+
+  // Calculate the flow rates of the components through every boundary
+  if (simulation_parameters.post_processing.calculate_qmom_flow_rate)
+    {
+      TimerOutput::Scope t(computing_timer, "Calculate QMOM flow rate");
+
+      if (simulation_parameters.post_processing.verbosity ==
+          Parameters::Verbosity::verbose)
+        announce_string(this->pcout, "QMOM flow rates");
+
+      const std::map<types::boundary_id, std::vector<double>> qmom_flow_rates =
+        multiphysics->fluid_dynamics_is_block() ?
+          postprocess_qmom_flow_rate(
+            multiphysics->get_block_solution(PhysicsID::fluid_dynamics)) :
+          postprocess_qmom_flow_rate(
+            multiphysics->get_solution(PhysicsID::fluid_dynamics));
+      write_qmom_flow_rates(qmom_flow_rates);
+    }
 }
 
 template <int dim>
@@ -382,6 +403,152 @@ QMOM<dim>::output_per_iteration_timer()
   computing_timer.print_summary();
   this->pcout << std::scientific;
   computing_timer.reset();
+}
+
+template <int dim>
+template <typename VectorType>
+std::map<types::boundary_id, std::vector<double>>
+QMOM<dim>::postprocess_qmom_flow_rate(
+  const VectorType &current_solution_fd) const
+{
+  const unsigned int n_q_points_face = face_quadrature->size();
+
+  // Values of the components on the boundary faces, inside the domain
+  FEFaceValues<dim>   fe_face_values_qmom(*mapping,
+                                        *fe,
+                                        *face_quadrature,
+                                        update_values | update_JxW_values |
+                                          update_normal_vectors);
+  std::vector<double> component_values(n_q_points_face);
+
+  // Velocity on the boundary faces
+  const DoFHandler<dim> &dof_handler_fd =
+    multiphysics->get_dof_handler(PhysicsID::fluid_dynamics);
+  const FEValuesExtractors::Vector velocities(0);
+  FEFaceValues<dim>                fe_face_values_fd(*mapping,
+                                      dof_handler_fd.get_fe(),
+                                      *face_quadrature,
+                                      update_values);
+  std::vector<Tensor<1, dim>>      velocity_values(n_q_points_face);
+
+  // Volumetric flux through the face at each quadrature point: (u . n) JxW
+  std::vector<double> volumetric_fluxes(n_q_points_face);
+
+  // Every rank holds the flow rates of every boundary, so that they are all
+  // summed by every rank. The last entry is the volumetric flow rate.
+  std::map<types::boundary_id, std::vector<double>> qmom_flow_rates;
+  for (const auto &[boundary_id, boundary_type] :
+       simulation_parameters.qmom_boundary_conditions.type)
+    qmom_flow_rates[boundary_id] = std::vector<double>(n_components + 1, 0.);
+
+  for (const auto &cell : dof_handler->active_cell_iterators())
+    {
+      if (!cell->is_locally_owned() || !cell->at_boundary())
+        continue;
+
+      for (const auto face : cell->face_indices())
+        {
+          if (!cell->face(face)->at_boundary())
+            continue;
+
+          const types::boundary_id boundary_id =
+            cell->face(face)->boundary_id();
+          std::vector<double> &boundary_flow_rates =
+            qmom_flow_rates.at(boundary_id);
+
+          // Fluid dynamics cell of the same triangulation
+          const typename DoFHandler<dim>::active_cell_iterator cell_fd(
+            &(*triangulation), cell->level(), cell->index(), &dof_handler_fd);
+
+          fe_face_values_fd.reinit(cell_fd, face);
+          fe_face_values_fd[velocities].get_function_values(current_solution_fd,
+                                                            velocity_values);
+          fe_face_values_qmom.reinit(cell, face);
+
+          // Compute fluid flow rates
+          for (unsigned int q = 0; q < n_q_points_face; ++q)
+            {
+              // Outward normal: the outflow is positive
+              volumetric_fluxes[q] = velocity_values[q] *
+                                     fe_face_values_qmom.normal_vector(q) *
+                                     fe_face_values_qmom.JxW(q);
+              boundary_flow_rates[n_components] += volumetric_fluxes[q];
+            }
+
+          // Compute components (moments and scalars) flow rates
+          for (unsigned int component = 0; component < n_components;
+               ++component)
+            {
+              fe_face_values_qmom.get_function_values(
+                present_solutions[component], component_values);
+              for (unsigned int q = 0; q < n_q_points_face; ++q)
+                boundary_flow_rates[component] +=
+                  component_values[q] * volumetric_fluxes[q];
+            }
+        }
+    }
+
+  const MPI_Comm mpi_communicator = triangulation->get_mpi_communicator();
+  for (auto &[boundary_id, boundary_flow_rates] : qmom_flow_rates)
+    Utilities::MPI::sum(boundary_flow_rates,
+                        mpi_communicator,
+                        boundary_flow_rates);
+
+  return qmom_flow_rates;
+}
+
+template <int dim>
+void
+QMOM<dim>::write_qmom_flow_rates(
+  const std::map<types::boundary_id, std::vector<double>> &qmom_flow_rates)
+{
+  // Fill the table of every boundary
+  for (const auto &[boundary_id, boundary_flow_rates] : qmom_flow_rates)
+    {
+      TableHandler &table = qmom_flow_rate_tables[boundary_id];
+      table.add_value("time", simulation_control->get_current_time());
+      table.set_precision("time", 12);
+
+      table.add_value("flow-rate", boundary_flow_rates[n_components]);
+      table.set_scientific("flow-rate", true);
+
+      for (unsigned int component = 0; component < n_components; ++component)
+        {
+          const std::string column = component_names[component] + "_FR";
+          table.add_value(column, boundary_flow_rates[component]);
+          table.set_scientific(column, true);
+        }
+    }
+
+  // Console output
+  if (simulation_parameters.post_processing.verbosity ==
+      Parameters::Verbosity::verbose)
+    for (const auto &[boundary_id, boundary_flow_rates] : qmom_flow_rates)
+      {
+        this->pcout << "Boundary " << boundary_id << std::endl;
+        this->pcout << "\t volumetric flow rate: "
+                    << boundary_flow_rates[n_components] << std::endl;
+        for (unsigned int component = 0; component < n_components; ++component)
+          this->pcout << "\t " << component_names[component]
+                      << " flow rate: " << boundary_flow_rates[component]
+                      << std::endl;
+      }
+
+  // Write the table of every boundary in its own file at the output frequency
+  if ((simulation_control->get_iteration_number() %
+         simulation_parameters.post_processing.output_frequency ==
+       0) &&
+      Utilities::MPI::this_mpi_process(triangulation->get_mpi_communicator()) ==
+        0)
+    for (const auto &[boundary_id, table] : qmom_flow_rate_tables)
+      {
+        const std::string filename =
+          simulation_parameters.simulation_control.output_folder +
+          simulation_parameters.post_processing.qmom_flow_rate_output_name +
+          "." + Utilities::int_to_string(boundary_id, 2) + ".dat";
+        std::ofstream output(filename.c_str());
+        table.write_text(output);
+      }
 }
 
 template <int dim>
@@ -446,7 +613,7 @@ QMOM<dim>::compute_error_estimate(
 
 template <int dim>
 void
-QMOM<dim>::write_checkpoint(const std::string & /*checkpoint_slot_label*/)
+QMOM<dim>::write_checkpoint(const std::string &checkpoint_slot_label)
 {
   // Same order as in pre_mesh_adaptation()
   std::vector<const GlobalVectorType *> sol_set_transfer;
@@ -461,11 +628,16 @@ QMOM<dim>::write_checkpoint(const std::string & /*checkpoint_slot_label*/)
   solution_transfer =
     std::make_shared<SolutionTransfer<dim, GlobalVectorType>>(*dof_handler);
   solution_transfer->prepare_for_serialization(sol_set_transfer);
+
+  // Serialize the post-processing tables
+  serialize_tables_vector(gather_tables(),
+                          checkpoint_slot_label,
+                          triangulation->get_mpi_communicator());
 }
 
 template <int dim>
 void
-QMOM<dim>::read_checkpoint(const std::string & /*checkpoint_slot_label*/)
+QMOM<dim>::read_checkpoint(const std::string &checkpoint_slot_label)
 {
   const MPI_Comm mpi_communicator = triangulation->get_mpi_communicator();
   this->pcout << "Reading QMOM checkpoint" << std::endl;
@@ -489,13 +661,30 @@ QMOM<dim>::read_checkpoint(const std::string & /*checkpoint_slot_label*/)
       for (GlobalVectorType &previous_solution : previous_solutions[component])
         previous_solution = distributed_solutions[i_vector++];
     }
+
+  // Deserialize the post-processing tables
+  std::vector<OutputStructTableHandler> table_output_structs = gather_tables();
+  deserialize_tables_vector(table_output_structs,
+                            checkpoint_slot_label,
+                            mpi_communicator);
 }
 
 template <int dim>
 std::vector<OutputStructTableHandler>
 QMOM<dim>::gather_tables()
 {
-  return std::vector<OutputStructTableHandler>();
+  std::vector<OutputStructTableHandler> table_output_structs;
+
+  if (simulation_parameters.post_processing.calculate_qmom_flow_rate)
+    for (const auto &[boundary_id, boundary_type] :
+         simulation_parameters.qmom_boundary_conditions.type)
+      table_output_structs.emplace_back(
+        qmom_flow_rate_tables[boundary_id],
+        simulation_parameters.simulation_control.output_folder +
+          simulation_parameters.post_processing.qmom_flow_rate_output_name +
+          "_" + Utilities::int_to_string(boundary_id, 2));
+
+  return table_output_structs;
 }
 
 template <int dim>

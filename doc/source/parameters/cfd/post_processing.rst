@@ -79,6 +79,8 @@ This subsection controls the post-processing other than the forces and torque on
     # QMOM postprocessing
     set calculate qmom statistics = false
     set qmom statistics name      = qmom_statistics
+    set calculate QMOM flow rate  = false
+    set QMOM flow rate name       = qmom_flow_rate
 
     # Thermal postprocessing
     set postprocessed fluid               = both
@@ -249,11 +251,21 @@ Multiphysics Post-processing
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * ``calculate tracer statistics``: controls if calculation of tracer statistics is enabled. Statistics include: minimum, maximum, average and standard-deviation.
+
+    * ``tracer statistics name``: output filename for tracer statistics calculations.
+
+* ``calculate tracer flow rate``: controls if the tracer flow rate through every boundary is calculated. For every boundary :math:`\Gamma`, the tracer flow rate :math:`F` is the sum of its diffusive and advective fluxes:
+
+  .. math::
+      F = \int_{\Gamma} \left( D \nabla \phi \cdot \mathbf{n} - \phi \, \mathbf{u} \cdot \mathbf{n} \right) d \Gamma
+
+  with :math:`\phi` the tracer concentration inside the domain, :math:`D` the tracer diffusivity, :math:`\mathbf{u}` the velocity and :math:`\mathbf{n}` the outward normal vector, so that the flow rate is positive where the tracer enters the domain.
+
     .. warning::
 
         Do not forget to ``set tracer = true`` in the :doc:`multiphysics` subsection of the ``.prm``.
 
-    * ``tracer statistics name``: output filename for tracer statistics calculations.
+    * ``tracer flow rate name``: output filename for tracer flow rate calculations.
 
 * ``calculate qmom statistics``: controls if calculation of the statistics of the scalars and moments of the QMOM physics is enabled. Statistics include: minimum, maximum, average and standard-deviation of each scalar and moment. The output table has one column per statistic and per field, named after the field, for example ``moment_0_average``.
 
@@ -262,6 +274,19 @@ Multiphysics Post-processing
         Do not forget to ``set qmom = true`` in the :doc:`multiphysics` subsection of the ``.prm``.
 
     * ``qmom statistics name``: output filename for QMOM statistics calculations.
+
+* ``calculate QMOM flow rate``: controls if the flow rates of the QMOM scalars and moments through every boundary are calculated. For every boundary :math:`\Gamma`, the output file has the volumetric flow rate :math:`Q` and the flow rate :math:`F_c` of every scalar and moment :math:`\zeta_c`:
+
+  .. math::
+      Q = \int_{\Gamma} \mathbf{u} \cdot \mathbf{n} \, d \Gamma, \qquad F_c = \int_{\Gamma} \zeta_c \, \mathbf{u} \cdot \mathbf{n} \, d \Gamma
+
+  with :math:`\mathbf{u}` the velocity and :math:`\mathbf{n}` the outward normal vector, so that the flow rates are positive where the flow leaves the domain. :math:`\zeta_c` is the value of the scalar or moment inside the domain.
+
+    .. warning::
+
+        Do not forget to ``set qmom = true`` in the :doc:`multiphysics` subsection of the ``.prm``.
+
+    * ``QMOM flow rate name``: output filename for QMOM flow rates calculations.
 
 * ``postprocessed fluid``: fluid domain used for thermal postprocesses. Choices are : ``fluid_0``, ``fluid_1``, or ``both`` (default).
     * For monophasic simulations (``set cls = false`` in :doc:`multiphysics`), ``both`` and ``fluid_0`` are equivalent and the temperature statistics are computed over the entire domain.
