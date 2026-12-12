@@ -132,49 +132,55 @@ MFNavierStokesVANSPreconditionGMG<dim>::initialize(
                     "h-coarsening is supported."));
 
       // Build a transfer for each auxiliary field. The DoFHandler stored in
-      // the projector already has multigrid level DoFs distributed.
-      this->mg_transfer_ls_void_fraction = std::make_shared<LSTransferType>();
-      this->mg_transfer_ls_pf_force      = std::make_shared<LSTransferType>();
-      this->mg_transfer_ls_pf_drag       = std::make_shared<LSTransferType>();
-      this->mg_transfer_ls_particle_velocity =
-        std::make_shared<LSTransferType>();
-      this->mg_transfer_ls_momentum_transfer_coefficient =
-        std::make_shared<LSTransferType>();
+      // the projector already has multigrid level DoFs distributed. The
+      // transfers only depend on the mesh: they are built once for this
+      // preconditioner object, which is recreated whenever the DoFs change.
+      if (!this->mg_transfer_ls_void_fraction)
+        {
+          this->mg_transfer_ls_void_fraction =
+            std::make_shared<LSTransferType>();
+          this->mg_transfer_ls_pf_force = std::make_shared<LSTransferType>();
+          this->mg_transfer_ls_pf_drag  = std::make_shared<LSTransferType>();
+          this->mg_transfer_ls_particle_velocity =
+            std::make_shared<LSTransferType>();
+          this->mg_transfer_ls_momentum_transfer_coefficient =
+            std::make_shared<LSTransferType>();
 
-      // Build each transfer with a level-partitioner lambda. This stores
-      // per-level partitioners (locally owned + locally relevant level DoFs)
-      // inside the transfer, so that interpolate_to_mg auto-sizes its
-      // destination level vectors with the ghost layout our operator needs
-      // for cell-by-cell dof index lookups. This mirrors the GCMG pattern.
-      const auto make_level_partitioner = [](const DoFHandler<dim> &dh) {
-        return [&dh](const unsigned int l, MGVectorType &vec) {
-          vec.reinit(dh.locally_owned_mg_dofs(l),
-                     DoFTools::extract_locally_relevant_level_dofs(dh, l),
-                     dh.get_mpi_communicator());
-        };
-      };
+          // Build each transfer with a level-partitioner lambda. This stores
+          // per-level partitioners (locally owned + locally relevant level
+          // DoFs) inside the transfer, so that interpolate_to_mg auto-sizes its
+          // destination level vectors with the ghost layout our operator needs
+          // for cell-by-cell dof index lookups. This mirrors the GCMG pattern.
+          const auto make_level_partitioner = [](const DoFHandler<dim> &dh) {
+            return [&dh](const unsigned int l, MGVectorType &vec) {
+              vec.reinit(dh.locally_owned_mg_dofs(l),
+                         DoFTools::extract_locally_relevant_level_dofs(dh, l),
+                         dh.get_mpi_communicator());
+            };
+          };
 
-      this->mg_transfer_ls_void_fraction->build(
-        *particle_projector.dof_handler,
-        make_level_partitioner(*particle_projector.dof_handler));
-      this->mg_transfer_ls_pf_force->build(
-        *particle_projector.fluid_force_on_particles_two_way_coupling
-           .dof_handler,
-        make_level_partitioner(
-          *particle_projector.fluid_force_on_particles_two_way_coupling
-             .dof_handler));
-      this->mg_transfer_ls_pf_drag->build(
-        *particle_projector.fluid_drag_on_particles.dof_handler,
-        make_level_partitioner(
-          *particle_projector.fluid_drag_on_particles.dof_handler));
-      this->mg_transfer_ls_particle_velocity->build(
-        *particle_projector.particle_velocity.dof_handler,
-        make_level_partitioner(
-          *particle_projector.particle_velocity.dof_handler));
-      this->mg_transfer_ls_momentum_transfer_coefficient->build(
-        *particle_projector.momentum_transfer_coefficient.dof_handler,
-        make_level_partitioner(
-          *particle_projector.momentum_transfer_coefficient.dof_handler));
+          this->mg_transfer_ls_void_fraction->build(
+            *particle_projector.dof_handler,
+            make_level_partitioner(*particle_projector.dof_handler));
+          this->mg_transfer_ls_pf_force->build(
+            *particle_projector.fluid_force_on_particles_two_way_coupling
+               .dof_handler,
+            make_level_partitioner(
+              *particle_projector.fluid_force_on_particles_two_way_coupling
+                 .dof_handler));
+          this->mg_transfer_ls_pf_drag->build(
+            *particle_projector.fluid_drag_on_particles.dof_handler,
+            make_level_partitioner(
+              *particle_projector.fluid_drag_on_particles.dof_handler));
+          this->mg_transfer_ls_particle_velocity->build(
+            *particle_projector.particle_velocity.dof_handler,
+            make_level_partitioner(
+              *particle_projector.particle_velocity.dof_handler));
+          this->mg_transfer_ls_momentum_transfer_coefficient->build(
+            *particle_projector.momentum_transfer_coefficient.dof_handler,
+            make_level_partitioner(
+              *particle_projector.momentum_transfer_coefficient.dof_handler));
+        }
 
       // Allocate level vectors indexed by triangulation level.
       // interpolate_to_mg will reinit each entry from the level partitioner
@@ -277,163 +283,174 @@ MFNavierStokesVANSPreconditionGMG<dim>::initialize(
       const unsigned int min_level = this->minlevel;
       const unsigned int max_level = this->maxlevel;
 
-      // Resize all of the dof handlers related to every field for the
-      // particle-fluid coupling
-      this->void_fraction_dof_handlers.resize(min_level, max_level);
-      this->pf_force_dof_handlers.resize(min_level, max_level);
-      this->pf_drag_dof_handlers.resize(min_level, max_level);
-      this->particle_velocity_dof_handlers.resize(min_level, max_level);
-      this->momentum_transfer_coefficient_dof_handlers.resize(min_level,
-                                                              max_level);
-
-
-      for (unsigned int l = min_level; l <= max_level; l++)
+      // The level DoF handlers and the transfers of the particle-fluid
+      // coupling fields only depend on the mesh. They are built once for this
+      // preconditioner object, which is recreated whenever the DoFs change
+      // (setup_dofs). Rebuilding them at every Newton iteration was useless
+      // work and ran a very large number of MPI consensus (NBX) rounds
+      // during long simulations.
+      if (!this->mg_transfer_gc_void_fraction)
         {
-          // Void fraction
-          this->void_fraction_dof_handlers[l].reinit(
-            this->dof_handlers[l].get_triangulation());
-          this->void_fraction_dof_handlers[l].distribute_dofs(
-            particle_projector.dof_handler->get_fe());
+          // Resize all of the dof handlers related to every field for the
+          // particle-fluid coupling
+          this->void_fraction_dof_handlers.resize(min_level, max_level);
+          this->pf_force_dof_handlers.resize(min_level, max_level);
+          this->pf_drag_dof_handlers.resize(min_level, max_level);
+          this->particle_velocity_dof_handlers.resize(min_level, max_level);
+          this->momentum_transfer_coefficient_dof_handlers.resize(min_level,
+                                                                  max_level);
 
-          // Particle-fluid force
-          this->pf_force_dof_handlers[l].reinit(
-            this->dof_handlers[l].get_triangulation());
-          this->pf_force_dof_handlers[l].distribute_dofs(
-            particle_projector.fluid_force_on_particles_two_way_coupling
-              .dof_handler->get_fe());
 
-          // Particle-fluid drag
-          this->pf_drag_dof_handlers[l].reinit(
-            this->dof_handlers[l].get_triangulation());
-          this->pf_drag_dof_handlers[l].distribute_dofs(
-            particle_projector.fluid_drag_on_particles.dof_handler->get_fe());
+          for (unsigned int l = min_level; l <= max_level; l++)
+            {
+              // Void fraction
+              this->void_fraction_dof_handlers[l].reinit(
+                this->dof_handlers[l].get_triangulation());
+              this->void_fraction_dof_handlers[l].distribute_dofs(
+                particle_projector.dof_handler->get_fe());
 
-          // Particle velocity field
-          this->particle_velocity_dof_handlers[l].reinit(
-            this->dof_handlers[l].get_triangulation());
-          this->particle_velocity_dof_handlers[l].distribute_dofs(
-            particle_projector.particle_velocity.dof_handler->get_fe());
+              // Particle-fluid force
+              this->pf_force_dof_handlers[l].reinit(
+                this->dof_handlers[l].get_triangulation());
+              this->pf_force_dof_handlers[l].distribute_dofs(
+                particle_projector.fluid_force_on_particles_two_way_coupling
+                  .dof_handler->get_fe());
 
-          // Momentum exchange coefficient
-          this->momentum_transfer_coefficient_dof_handlers[l].reinit(
-            this->dof_handlers[l].get_triangulation());
-          this->momentum_transfer_coefficient_dof_handlers[l].distribute_dofs(
-            particle_projector.momentum_transfer_coefficient.dof_handler
-              ->get_fe());
+              // Particle-fluid drag
+              this->pf_drag_dof_handlers[l].reinit(
+                this->dof_handlers[l].get_triangulation());
+              this->pf_drag_dof_handlers[l].distribute_dofs(
+                particle_projector.fluid_drag_on_particles.dof_handler
+                  ->get_fe());
+
+              // Particle velocity field
+              this->particle_velocity_dof_handlers[l].reinit(
+                this->dof_handlers[l].get_triangulation());
+              this->particle_velocity_dof_handlers[l].distribute_dofs(
+                particle_projector.particle_velocity.dof_handler->get_fe());
+
+              // Momentum exchange coefficient
+              this->momentum_transfer_coefficient_dof_handlers[l].reinit(
+                this->dof_handlers[l].get_triangulation());
+              this->momentum_transfer_coefficient_dof_handlers[l]
+                .distribute_dofs(
+                  particle_projector.momentum_transfer_coefficient.dof_handler
+                    ->get_fe());
+            }
+
+          this->transfers_void_fraction.resize(min_level, max_level);
+          this->transfers_pf_force.resize(min_level, max_level);
+          this->transfers_pf_drag.resize(min_level, max_level);
+          this->transfers_particle_velocity.resize(min_level, max_level);
+          this->transfers_momentum_transfer_coefficient.resize(min_level,
+                                                               max_level);
+
+
+          for (unsigned int l = min_level; l < max_level; l++)
+            {
+              this->transfers_void_fraction[l + 1].reinit(
+                this->void_fraction_dof_handlers[l + 1],
+                this->void_fraction_dof_handlers[l],
+                {},
+                {});
+
+              this->transfers_pf_force[l + 1].reinit(
+                this->pf_force_dof_handlers[l + 1],
+                this->pf_force_dof_handlers[l],
+                {},
+                {});
+
+              this->transfers_pf_drag[l + 1].reinit(
+                this->pf_drag_dof_handlers[l + 1],
+                this->pf_drag_dof_handlers[l],
+                {},
+                {});
+
+              this->transfers_particle_velocity[l + 1].reinit(
+                this->particle_velocity_dof_handlers[l + 1],
+                this->particle_velocity_dof_handlers[l],
+                {},
+                {});
+
+              this->transfers_momentum_transfer_coefficient[l + 1].reinit(
+                this->momentum_transfer_coefficient_dof_handlers[l + 1],
+                this->momentum_transfer_coefficient_dof_handlers[l],
+                {},
+                {});
+            }
+
+          // Make the transfer operators for every field we will transfer
+          this->mg_transfer_gc_void_fraction =
+            std::make_shared<MFNavierStokesVANSPreconditionGMG::GCTransferType>(
+              this->transfers_void_fraction);
+
+          this->mg_transfer_gc_pf_force =
+            std::make_shared<MFNavierStokesVANSPreconditionGMG::GCTransferType>(
+              this->transfers_pf_force);
+
+          this->mg_transfer_gc_pf_drag =
+            std::make_shared<MFNavierStokesVANSPreconditionGMG::GCTransferType>(
+              this->transfers_pf_drag);
+
+          this->mg_transfer_gc_particle_velocity =
+            std::make_shared<MFNavierStokesVANSPreconditionGMG::GCTransferType>(
+              this->transfers_particle_velocity);
+
+          this->mg_transfer_gc_momentum_transfer_coefficient =
+            std::make_shared<MFNavierStokesVANSPreconditionGMG::GCTransferType>(
+              this->transfers_momentum_transfer_coefficient);
+
+
+          // Build transfer operator for every field
+          this->mg_transfer_gc_void_fraction->build(
+            *particle_projector.dof_handler, [&](const auto l, auto &vec) {
+              vec.reinit(
+                this->void_fraction_dof_handlers[l].locally_owned_dofs(),
+                DoFTools::extract_locally_active_dofs(
+                  this->void_fraction_dof_handlers[l]),
+                this->void_fraction_dof_handlers[l].get_mpi_communicator());
+            });
+
+          this->mg_transfer_gc_pf_force->build(
+            *particle_projector.fluid_force_on_particles_two_way_coupling
+               .dof_handler,
+            [&](const auto l, auto &vec) {
+              vec.reinit(this->pf_force_dof_handlers[l].locally_owned_dofs(),
+                         DoFTools::extract_locally_active_dofs(
+                           this->pf_force_dof_handlers[l]),
+                         this->pf_force_dof_handlers[l].get_mpi_communicator());
+            });
+
+          this->mg_transfer_gc_pf_drag->build(
+            *particle_projector.fluid_drag_on_particles.dof_handler,
+            [&](const auto l, auto &vec) {
+              vec.reinit(this->pf_drag_dof_handlers[l].locally_owned_dofs(),
+                         DoFTools::extract_locally_active_dofs(
+                           this->pf_drag_dof_handlers[l]),
+                         this->pf_drag_dof_handlers[l].get_mpi_communicator());
+            });
+
+          this->mg_transfer_gc_particle_velocity->build(
+            *particle_projector.particle_velocity.dof_handler,
+            [&](const auto l, auto &vec) {
+              vec.reinit(
+                this->particle_velocity_dof_handlers[l].locally_owned_dofs(),
+                DoFTools::extract_locally_active_dofs(
+                  this->particle_velocity_dof_handlers[l]),
+                this->particle_velocity_dof_handlers[l].get_mpi_communicator());
+            });
+
+          this->mg_transfer_gc_momentum_transfer_coefficient->build(
+            *particle_projector.momentum_transfer_coefficient.dof_handler,
+            [&](const auto l, auto &vec) {
+              vec.reinit(this->momentum_transfer_coefficient_dof_handlers[l]
+                           .locally_owned_dofs(),
+                         DoFTools::extract_locally_active_dofs(
+                           this->momentum_transfer_coefficient_dof_handlers[l]),
+                         this->momentum_transfer_coefficient_dof_handlers[l]
+                           .get_mpi_communicator());
+            });
         }
-
-      this->transfers_void_fraction.resize(min_level, max_level);
-      this->transfers_pf_force.resize(min_level, max_level);
-      this->transfers_pf_drag.resize(min_level, max_level);
-      this->transfers_particle_velocity.resize(min_level, max_level);
-      this->transfers_momentum_transfer_coefficient.resize(min_level,
-                                                           max_level);
-
-
-      for (unsigned int l = min_level; l < max_level; l++)
-        {
-          this->transfers_void_fraction[l + 1].reinit(
-            this->void_fraction_dof_handlers[l + 1],
-            this->void_fraction_dof_handlers[l],
-            {},
-            {});
-
-          this->transfers_pf_force[l + 1].reinit(
-            this->pf_force_dof_handlers[l + 1],
-            this->pf_force_dof_handlers[l],
-            {},
-            {});
-
-          this->transfers_pf_drag[l + 1].reinit(
-            this->pf_drag_dof_handlers[l + 1],
-            this->pf_drag_dof_handlers[l],
-            {},
-            {});
-
-          this->transfers_particle_velocity[l + 1].reinit(
-            this->particle_velocity_dof_handlers[l + 1],
-            this->particle_velocity_dof_handlers[l],
-            {},
-            {});
-
-          this->transfers_momentum_transfer_coefficient[l + 1].reinit(
-            this->momentum_transfer_coefficient_dof_handlers[l + 1],
-            this->momentum_transfer_coefficient_dof_handlers[l],
-            {},
-            {});
-        }
-
-      // Make the transfer operators for every field we will transfer
-      this->mg_transfer_gc_void_fraction =
-        std::make_shared<MFNavierStokesVANSPreconditionGMG::GCTransferType>(
-          this->transfers_void_fraction);
-
-      this->mg_transfer_gc_pf_force =
-        std::make_shared<MFNavierStokesVANSPreconditionGMG::GCTransferType>(
-          this->transfers_pf_force);
-
-      this->mg_transfer_gc_pf_drag =
-        std::make_shared<MFNavierStokesVANSPreconditionGMG::GCTransferType>(
-          this->transfers_pf_drag);
-
-      this->mg_transfer_gc_particle_velocity =
-        std::make_shared<MFNavierStokesVANSPreconditionGMG::GCTransferType>(
-          this->transfers_particle_velocity);
-
-      this->mg_transfer_gc_momentum_transfer_coefficient =
-        std::make_shared<MFNavierStokesVANSPreconditionGMG::GCTransferType>(
-          this->transfers_momentum_transfer_coefficient);
-
-
-      // Build transfer operator for every field
-      this->mg_transfer_gc_void_fraction->build(
-        *particle_projector.dof_handler, [&](const auto l, auto &vec) {
-          vec.reinit(
-            this->void_fraction_dof_handlers[l].locally_owned_dofs(),
-            DoFTools::extract_locally_active_dofs(
-              this->void_fraction_dof_handlers[l]),
-            this->void_fraction_dof_handlers[l].get_mpi_communicator());
-        });
-
-      this->mg_transfer_gc_pf_force->build(
-        *particle_projector.fluid_force_on_particles_two_way_coupling
-           .dof_handler,
-        [&](const auto l, auto &vec) {
-          vec.reinit(this->pf_force_dof_handlers[l].locally_owned_dofs(),
-                     DoFTools::extract_locally_active_dofs(
-                       this->pf_force_dof_handlers[l]),
-                     this->pf_force_dof_handlers[l].get_mpi_communicator());
-        });
-
-      this->mg_transfer_gc_pf_drag->build(
-        *particle_projector.fluid_drag_on_particles.dof_handler,
-        [&](const auto l, auto &vec) {
-          vec.reinit(this->pf_drag_dof_handlers[l].locally_owned_dofs(),
-                     DoFTools::extract_locally_active_dofs(
-                       this->pf_drag_dof_handlers[l]),
-                     this->pf_drag_dof_handlers[l].get_mpi_communicator());
-        });
-
-      this->mg_transfer_gc_particle_velocity->build(
-        *particle_projector.particle_velocity.dof_handler,
-        [&](const auto l, auto &vec) {
-          vec.reinit(
-            this->particle_velocity_dof_handlers[l].locally_owned_dofs(),
-            DoFTools::extract_locally_active_dofs(
-              this->particle_velocity_dof_handlers[l]),
-            this->particle_velocity_dof_handlers[l].get_mpi_communicator());
-        });
-
-      this->mg_transfer_gc_momentum_transfer_coefficient->build(
-        *particle_projector.momentum_transfer_coefficient.dof_handler,
-        [&](const auto l, auto &vec) {
-          vec.reinit(this->momentum_transfer_coefficient_dof_handlers[l]
-                       .locally_owned_dofs(),
-                     DoFTools::extract_locally_active_dofs(
-                       this->momentum_transfer_coefficient_dof_handlers[l]),
-                     this->momentum_transfer_coefficient_dof_handlers[l]
-                       .get_mpi_communicator());
-        });
 
       // Create the MG Level Object for every field
       MGLevelObject<MFNavierStokesVANSPreconditionGMG::MGVectorType>
