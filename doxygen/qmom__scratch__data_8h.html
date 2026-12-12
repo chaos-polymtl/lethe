@@ -130,7 +130,7 @@ Classes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Scratch data used to assemble the discontinuous Galerkin transport of the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> components. </p>
-<p>All the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> components (scalars and moments) are discretized with the same scalar discontinuous element and advected by the same fluid velocity. The matrix of the transport is therefore the same for every component, while each component has its own right-hand side. </p>
+<p>All the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> components (scalars and moments) are discretized with the same scalar discontinuous element and advected by the same fluid velocity. The matrix of the advection is therefore the same for every component, while each component has its own right-hand side. The scalars may also diffuse: the scratch data then provides the shape function gradients on the faces and the penalty factor of the symmetric interior penalty (SIPG) method. </p>
 
 <p class="definition">Definition in file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 </div></div><!-- contents -->

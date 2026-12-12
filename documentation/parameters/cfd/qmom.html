@@ -469,7 +469,7 @@
 <p>For more information on the QMOMKit library, including details on the implementation and some application examples, visit the <a class="reference external" href="https://github.com/polycfd/QMOMKit">repository</a> page.</p>
 </div>
 <p>The QMOM physics transports <code class="docutils literal notranslate"><span class="pre">number</span> <span class="pre">of</span> <span class="pre">scalars</span></code> user-defined scalar fields and <code class="docutils literal notranslate"><span class="pre">number</span> <span class="pre">of</span> <span class="pre">moments</span></code> <span class="math notranslate nohighlight">\(K\)</span> moments <span class="math notranslate nohighlight">\(M_0, \dots, M_{K-1}\)</span> of the particle size distribution, discretized with a discontinuous Galerkin finite element of degree <code class="docutils literal notranslate"><span class="pre">qmom</span> <span class="pre">degree</span></code> (see <a class="reference internal" href="fem.html"><span class="doc">Finite Element Interpolation (FEM)</span></a>).</p>
-<p>With the <code class="docutils literal notranslate"><span class="pre">lie</span></code> splitting scheme, each time step is split into the transport of the scalars and of the moments in physical space, independently from each other, followed by the evolution of the moments in phase space (growth, nucleation and coalescence) by QMOMKit. During the phase-space evolution, the scalars keep their values at the end of their transport; if the process couples them to the moments, they are then updated with the change of the moments. The order of these steps is detailed in <a class="reference internal" href="../../theory/multiphysics/qmom/qmom_equations.html#qmom-operator-splitting"><span class="std std-ref">Operator Splitting</span></a>. The scalars are named after the <code class="docutils literal notranslate"><span class="pre">scalar</span> <span class="pre">names</span></code> and the moments are named <code class="docutils literal notranslate"><span class="pre">moment_0</span></code> to <code class="docutils literal notranslate"><span class="pre">moment_&lt;K-1&gt;</span></code>.</p>
+<p>With the <code class="docutils literal notranslate"><span class="pre">lie</span></code> splitting scheme, each time step is split into the transport of the scalars and of the moments in physical space, independently from each other, followed by the evolution of the moments in phase space (growth, nucleation and coalescence) by QMOMKit. During the phase-space evolution, the scalars keep their values at the end of their transport; if the process couples them to the moments, they are then updated with the change of the moments. The order of these steps is detailed in <a class="reference internal" href="../../theory/multiphysics/qmom/qmom_equations.html#qmom-operator-splitting"><span class="std std-ref">Operator Splitting</span></a>. The scalars are named after the <code class="docutils literal notranslate"><span class="pre">scalar</span> <span class="pre">names</span></code> and the moments are named <code class="docutils literal notranslate"><span class="pre">moment_0</span></code> to <code class="docutils literal notranslate"><span class="pre">moment_&lt;K-1&gt;</span></code>. The scalars are advected and diffused, with the <code class="docutils literal notranslate"><span class="pre">scalar</span> <span class="pre">diffusivities</span></code> (zero by default), while the moments are advected and have no physical diffusivity.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p>The governing equations, the discretization and the phase-space models are described in <a class="reference internal" href="../../theory/multiphysics/qmom/qmom_equations.html"><span class="doc">QMOM Equations</span></a>.</p>
@@ -493,14 +493,15 @@
 <h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading">#</a></h2>
 <p>The default values of the QMOM parameters are given in the text box below:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>subsection QMOM
-  set process            = generic
-  set number of scalars  = 0
-  set scalar names       = # empty: scalar_0, scalar_1, ...
-  set number of moments  = 4
-  set splitting scheme   = lie
-  set enable nucleation  = false
-  set enable coalescence = false
-  set enable growth      = false
+  set process              = generic
+  set number of scalars    = 0
+  set scalar names         = # empty: scalar_0, scalar_1, ...
+  set scalar diffusivities = # empty: 0 for every scalar
+  set number of moments    = 4
+  set splitting scheme     = lie
+  set enable nucleation    = false
+  set enable coalescence   = false
+  set enable growth        = false
 
   subsection growth
     set model               = constant
@@ -592,6 +593,7 @@ end
 </li>
 <li><p><code class="docutils literal notranslate"><span class="pre">number</span> <span class="pre">of</span> <span class="pre">scalars</span></code>: number of user-defined scalars transported together with the moments.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">scalar</span> <span class="pre">names</span></code>: comma-separated list of scalars names, used for the output files (e.g. <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">scalar</span> <span class="pre">names</span> <span class="pre">=</span> <span class="pre">ethanol_concentration,</span> <span class="pre">free_lipids_concentration</span></code>). The names may only contain letters, digits and underscores. The default value is empty, in which case the scalars are named <code class="docutils literal notranslate"><span class="pre">scalar_0</span></code>, <code class="docutils literal notranslate"><span class="pre">scalar_1</span></code>, etc.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scalar</span> <span class="pre">diffusivities</span></code>: comma-separated list of the diffusivities of the scalars, in <span class="math notranslate nohighlight">\(\text{m}^{2} \cdot \text{s}^{-1}\)</span>, in the same order as the <code class="docutils literal notranslate"><span class="pre">scalar</span> <span class="pre">names</span></code>. The diffusivity of a scalar can be set to zero, the default, so that the scalar is only advected. Otherwise, there must be one non-negative value per scalar. The phase-space moments have no physical diffusivity.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">number</span> <span class="pre">of</span> <span class="pre">moments</span></code>: number <span class="math notranslate nohighlight">\(K\)</span> of transported moments, which must be even. The phase-space quadrature has <span class="math notranslate nohighlight">\(N = K/2\)</span> nodes. The default value, 4, gives a 2-node phase-space quadrature, the smallest one that represents a polydisperse distribution.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">splitting</span> <span class="pre">scheme</span></code>: splitting of the physical-space transport <span class="math notranslate nohighlight">\(T\)</span> and of the phase-space evolution <span class="math notranslate nohighlight">\(P\)</span> over a time step <span class="math notranslate nohighlight">\(\Delta t\)</span>. The choices are:</p>
 <ul class="simple">

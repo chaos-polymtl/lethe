@@ -241,7 +241,7 @@ var searchData=
   ['pdf_238',['PDF',['../namespaceParameters_1_1Lagrangian.html#ac10ed8fb97cb27524c9f57a60c60af8eabcd1b68617759b1dfcff0403a6b5a8d1',1,'Parameters::Lagrangian']]],
   ['pec_239',['pec',['../namespaceBoundaryConditions.html#a01aca7576c2c136de1c354a89009944bac3592ad763cac73a15466c0d3c10a77d',1,'BoundaryConditions']]],
   ['peg_5ffactor_240',['peg_factor',['../structParameters_1_1QMOMLipidNanoparticleProduction.html#a15184b8e9b75ef8ecdbf2684e9d9225f',1,'Parameters::QMOMLipidNanoparticleProduction']]],
-  ['penalty_5ffactor_241',['penalty_factor',['../structCouplingEvaluationData.html#a3cfb6d2586351a3843404f84798cf9a0',1,'CouplingEvaluationData::penalty_factor'],['../classTracerScratchData.html#a889189d763ee0f1f8843b529ed62011e',1,'TracerScratchData::penalty_factor']]],
+  ['penalty_5ffactor_241',['penalty_factor',['../structCouplingEvaluationData.html#a3cfb6d2586351a3843404f84798cf9a0',1,'CouplingEvaluationData::penalty_factor'],['../classQMOMScratchData.html#a8ede40c998e299a724ff7c7578c8a5d8',1,'QMOMScratchData::penalty_factor'],['../classTracerScratchData.html#a889189d763ee0f1f8843b529ed62011e',1,'TracerScratchData::penalty_factor']]],
   ['penalty_5fl_242',['penalty_l',['../structParameters_1_1PhaseChange.html#a19a11bf7d4d9968729f24905e7ad2e6b',1,'Parameters::PhaseChange']]],
   ['penalty_5fs_243',['penalty_s',['../structParameters_1_1PhaseChange.html#ad3f728c4816df78a2f99568ef227e484',1,'Parameters::PhaseChange']]],
   ['penetration_5fdepth_244',['penetration_depth',['../classParameters_1_1Laser.html#a20aec20f2b25717a8d5d4a6c7d273a35',1,'Parameters::Laser']]],

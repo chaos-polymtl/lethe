@@ -8,7 +8,7 @@ var searchData=
   ['f_5fvelocity_5',['f_velocity',['../classIBParticle.html#ac4076869d53bd0457f549553db66c0ad',1,'IBParticle']]],
   ['face_5fassemblers_6',['face_assemblers',['../classTimeHarmonicMaxwell.html#af0a0d4fe09ce6ae8ea40506ac3d3f5b2',1,'TimeHarmonicMaxwell']]],
   ['face_5fat_5fboundary_7',['face_at_boundary',['../classTimeHarmonicMaxwellScratchData.html#a2a397bcfd91d43e0332af0a5e9b929a7',1,'TimeHarmonicMaxwellScratchData']]],
-  ['face_5faverage_5fgrad_5fphi_5fdot_5fn_8',['face_average_grad_phi_dot_n',['../classTracerScratchData.html#a252840ec7ba888e9d6dd02021255f9f1',1,'TracerScratchData']]],
+  ['face_5faverage_5fgrad_5fphi_5fdot_5fn_8',['face_average_grad_phi_dot_n',['../classQMOMScratchData.html#aec9b759b40a4c70e77a531fcab59b064',1,'QMOMScratchData::face_average_grad_phi_dot_n'],['../classTracerScratchData.html#a252840ec7ba888e9d6dd02021255f9f1',1,'TracerScratchData::face_average_grad_phi_dot_n']]],
   ['face_5fboundary_5fid_9',['face_boundary_id',['../classTimeHarmonicMaxwellScratchData.html#a0d337965130cde5e6de3c6bd6c745c2a',1,'TimeHarmonicMaxwellScratchData']]],
   ['face_5fdata_10',['face_data',['../classStabilizedDGMethodsCopyData.html#a640d8d13ddb024540d51a17c8677ac8c',1,'StabilizedDGMethodsCopyData::face_data'],['../classQMOMCopyData.html#ae446c77f62f63e86ed87af70c78c3a8b',1,'QMOMCopyData::face_data']]],
   ['face_5fdiv_5fphi_5fu_11',['face_div_phi_u',['../classNavierStokesScratchData.html#a8d7c491f60dacd4d624b3665e4e4372c',1,'NavierStokesScratchData']]],

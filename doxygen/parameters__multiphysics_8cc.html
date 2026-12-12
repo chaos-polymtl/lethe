@@ -126,6 +126,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a9c2f195fe300249b8f8a38eb24588946" id="r_a9c2f195fe300249b8f8a38eb24588946"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c2f195fe300249b8f8a38eb24588946">DeclException1</a> (SharpeningThresholdErrorMaxDeviation, double,&lt;&lt; &quot;Sharpening threshold max deviation : &quot;&lt;&lt; arg1&lt;&lt; &quot; is smaller than 0 or larger than 0.5.&quot;&lt;&lt; std::endl&lt;&lt; &quot;Adaptive projection-based interface sharpening requires a maximum deviation of the&quot;&lt;&lt; &quot; sharpening threshold between 0.0 and 0.5. See documentation for further details&quot;)</td></tr>
 <tr class="memitem:a23ebbcbd2ce923e4c3e24a407a9d68fa" id="r_a23ebbcbd2ce923e4c3e24a407a9d68fa"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23ebbcbd2ce923e4c3e24a407a9d68fa">DeclException1</a> (ReinitializationMethodFrequencyError, int,&lt;&lt; &quot;Reinitialization method frequency : &quot;&lt;&lt; arg1&lt;&lt; &quot; is equal or smaller than 0.&quot;&lt;&lt; std::endl&lt;&lt; &quot;Interface reinitialization method requires an frequency larger than 0.&quot;)</td></tr>
 <tr class="memitem:abe6704926b4ff5e7debb702a3f925ebd" id="r_abe6704926b4ff5e7debb702a3f925ebd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe6704926b4ff5e7debb702a3f925ebd">DeclException2</a> (QMOMScalarNamesCountError, std::size_t, unsigned int,&lt;&lt; &quot;The \&quot;scalar names\&quot; of the <a class="el" href="classQMOM.html">QMOM</a> subsection has &quot;&lt;&lt; arg1&lt;&lt; &quot; names, but the \&quot;number of scalars\&quot; is &quot;&lt;&lt; arg2&lt;&lt; &quot;.&quot;&lt;&lt; std::endl&lt;&lt; &quot;Give one name per scalar, or no name to use scalar_0, scalar_1, ...&quot;)</td></tr>
+<tr class="memitem:adf70746c064d1b6dd953032eddcc5753" id="r_adf70746c064d1b6dd953032eddcc5753"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf70746c064d1b6dd953032eddcc5753">DeclException2</a> (QMOMScalarDiffusivitiesCountError, std::size_t, unsigned int,&lt;&lt; &quot;The \&quot;scalar diffusivities\&quot; of the <a class="el" href="classQMOM.html">QMOM</a> subsection has &quot;&lt;&lt; arg1&lt;&lt; &quot; values, but the number of scalars is &quot;&lt;&lt; arg2&lt;&lt; &quot;.&quot;&lt;&lt; std::endl&lt;&lt; &quot;Give one diffusivity per scalar, or none if the scalars do not &quot;&lt;&lt; &quot;diffuse.&quot;)</td></tr>
 <tr class="memitem:a7c5f3f305f8e253bb5d47ff4c3f98701" id="r_a7c5f3f305f8e253bb5d47ff4c3f98701"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c5f3f305f8e253bb5d47ff4c3f98701">DeclException1</a> (QMOMScalarNameError, std::string,&lt;&lt; &quot;The scalar name \&quot;&quot;&lt;&lt; arg1&lt;&lt; &quot;\&quot; of the <a class="el" href="classQMOM.html">QMOM</a> subsection is invalid.&quot;&lt;&lt; std::endl&lt;&lt; &quot;Scalar names may only contain letters, digits and underscores.&quot;)</td></tr>
 <tr class="memitem:a2b9ba0fd96b8a5680d9fa2f5a508f47e" id="r_a2b9ba0fd96b8a5680d9fa2f5a508f47e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b9ba0fd96b8a5680d9fa2f5a508f47e">DeclException1</a> (QMOMOddNumberOfMomentsError, unsigned int,&lt;&lt; &quot;The \&quot;number of moments\&quot; of the <a class="el" href="classQMOM.html">QMOM</a> subsection is &quot;&lt;&lt; arg1&lt;&lt; &quot;, but it must be even: a phase-space quadrature of N nodes is built &quot;&lt;&lt; &quot;from 2N moments.&quot;)</td></tr>
 <tr class="memitem:aef467d917e3ed7e39ff04ba6bd01855f" id="r_aef467d917e3ed7e39ff04ba6bd01855f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef467d917e3ed7e39ff04ba6bd01855f">DeclException2</a> (QMOMProcessConflictError, std::string, std::string,&lt;&lt; &quot;The \&quot;&quot;&lt;&lt; arg1&lt;&lt; &quot;\&quot; of the <a class="el" href="classQMOM.html">QMOM</a> subsection contradicts the \&quot;&quot;&lt;&lt; arg2&lt;&lt; &quot;\&quot; process, which imposes it.&quot;&lt;&lt; std::endl&lt;&lt; &quot;Remove \&quot;&quot;&lt;&lt; arg1&lt;&lt; &quot;\&quot; from the parameter file, or set the &quot;&lt;&lt; &quot;process to generic.&quot;)</td></tr>
@@ -273,7 +274,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="aef467d917e3ed7e39ff04ba6bd01855f" name="aef467d917e3ed7e39ff04ba6bd01855f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aef467d917e3ed7e39ff04ba6bd01855f">&#9670;&#160;</a></span>DeclException2() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aef467d917e3ed7e39ff04ba6bd01855f">&#9670;&#160;</a></span>DeclException2() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -313,8 +314,49 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="adf70746c064d1b6dd953032eddcc5753" name="adf70746c064d1b6dd953032eddcc5753"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf70746c064d1b6dd953032eddcc5753">&#9670;&#160;</a></span>DeclException2() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">DeclException2 </td>
+          <td>(</td>
+          <td class="paramtype">QMOMScalarDiffusivitiesCountError</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&lt;&lt; &quot;The \&quot;scalar diffusivities\&quot; of the <a class="el" href="classQMOM.html">QMOM</a> subsection has &quot;&lt;&lt; arg1&lt;&lt; &quot;</td>          <td class="paramname"><span class="paramname"><em>values</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">but the number of scalars is &quot;&lt;&lt; arg2&lt;&lt; &quot;.&quot;&lt;&lt; std::endl&lt;&lt; &quot;Give one diffusivity per</td>          <td class="paramname"><span class="paramname"><em>scalar</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">or none if the scalars do not &quot;&lt;&lt; &quot;diffuse.&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="abe6704926b4ff5e7debb702a3f925ebd" name="abe6704926b4ff5e7debb702a3f925ebd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abe6704926b4ff5e7debb702a3f925ebd">&#9670;&#160;</a></span>DeclException2() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#abe6704926b4ff5e7debb702a3f925ebd">&#9670;&#160;</a></span>DeclException2() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">

@@ -506,16 +506,28 @@
 </section>
 <section id="transport-in-physical-space">
 <h2>Transport in Physical Space<a class="headerlink" href="#transport-in-physical-space" title="Link to this heading">#</a></h2>
-<p>Every component <span class="math notranslate nohighlight">\(\zeta_c\)</span>, scalar or moment, is transported by the velocity <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> of the fluid at the end of the time step, which is solved before the QMOM physics, with a source term <span class="math notranslate nohighlight">\(S_c\)</span>:</p>
+<p>The scalars and the moments are transported by the velocity <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> of the fluid at the end of the time step, which is solved before the QMOM physics.</p>
+<p>Each scalar <span class="math notranslate nohighlight">\(\psi_i\)</span>, <span class="math notranslate nohighlight">\(0 \le i &lt; n_s\)</span>, is advected and diffused, with a diffusivity <span class="math notranslate nohighlight">\(\mathcal{D}_i\)</span> and a source term <span class="math notranslate nohighlight">\(S_{\psi_i}\)</span>:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
-\[\frac{\partial \zeta_c}{\partial t} + \nabla \cdot (\mathbf{u} \zeta_c) = S_c\]</div>
+\[\frac{\partial \psi_i}{\partial t} + \nabla \cdot (\mathbf{u} \psi_i) - \nabla \cdot (\mathcal{D}_i \nabla \psi_i) = S_{\psi_i}\]</div>
 </div>
-<p>The current implementation assumes a purely advective transport: the scalars and moments do not diffuse.</p>
-<p>The components are ordered as the scalars, followed by the moments: <span class="math notranslate nohighlight">\(\zeta_c\)</span> is the scalar <span class="math notranslate nohighlight">\(c\)</span> for <span class="math notranslate nohighlight">\(c &lt; n_s\)</span>, and the moment <span class="math notranslate nohighlight">\(M_{c - n_s}\)</span> otherwise.</p>
+<p>The diffusivity of each scalar is constant and given by the <code class="docutils literal notranslate"><span class="pre">scalar</span> <span class="pre">diffusivities</span></code> of the QMOM subsection (see <a class="reference internal" href="../../../parameters/cfd/qmom.html"><span class="doc">Quadrature Method of Moments</span></a>). It is zero by default, in which case the scalar is only advected.</p>
+<p>Each moment <span class="math notranslate nohighlight">\(M_k\)</span>, <span class="math notranslate nohighlight">\(0 \le k &lt; K\)</span>, has no physical diffusivity: it is advected, with a source term <span class="math notranslate nohighlight">\(S_{M_k}\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\frac{\partial M_k}{\partial t} + \nabla \cdot (\mathbf{u} M_k) = S_{M_k}\]</div>
+</div>
+<p>The advection is discretized with an upwind flux on the interior faces. The diffusion of the scalars is discretized with the symmetric interior penalty (SIPG) method on the interior faces, and the Dirichlet values are imposed weakly on the whole Dirichlet boundaries by the Nitsche method, with the same penalty factor. The <code class="docutils literal notranslate"><span class="pre">outlet</span></code> and <code class="docutils literal notranslate"><span class="pre">noflux</span></code> boundaries have no diffusive flux.</p>
 <section id="linear-systems">
 <h3>Linear Systems<a class="headerlink" href="#linear-systems" title="Link to this heading">#</a></h3>
-<p>Since all the scalars and moments share the same element and the same velocity, they share the same linear system matrix: it is assembled and preconditioned once per time step, then solved for the right-hand side of every scalar, and then of every moment. The linear systems are solved with the GMRES method and an ILU or AMG preconditioner.</p>
+<p>The scalars are advected and diffused, while the moments are only advected, so their linear systems differ:</p>
+<ul class="simple">
+<li><p>all the <span class="math notranslate nohighlight">\(n_s + K\)</span> components (the scalars, then the moments) share one advection matrix, which also contains the time derivative, assembled once per time step;</p></li>
+<li><p>each scalar adds its own diffusion matrix, the unit-diffusivity matrix (assembled once per mesh) scaled by its diffusivity, so it has its own system matrix and preconditioner, built once per time step;</p></li>
+<li><p>the moments use the advection matrix alone, with one preconditioner, but each has its own right-hand side; with the scalars, there are <span class="math notranslate nohighlight">\(n_s + K\)</span> systems to solve, one per component.</p></li>
+</ul>
+<p>These systems are solved with GMRES and an ILU or AMG preconditioner.</p>
 <p>The equations are linear, so no non-linear solver is used. Since the moments have very different magnitudes, the tolerance of each scalar and moment is a relative residual times its initial residual, computed with the solution at the beginning of the time step as initial guess, but at least a minimum residual. The minimum residual should therefore be much smaller than the initial residual of the smallest moment.</p>
 </section>
 </section>

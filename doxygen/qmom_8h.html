@@ -102,6 +102,7 @@ $(function() {
 <code>#include &lt;<a class="el" href="simulation__control_8h_source.html">core/simulation_control.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="vector_8h_source.html">core/vector.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="auxiliary__physics_8h_source.html">solvers/auxiliary_physics.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="copy__data_8h_source.html">solvers/copy_data.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="multiphysics__interface_8h_source.html">solvers/multiphysics_interface.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="qmom__field__function_8h_source.html">solvers/qmom_field_function.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="qmom__scratch__data_8h_source.html">solvers/qmom_scratch_data.h</a>&gt;</code><br />
@@ -131,7 +132,7 @@ $(function() {
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for qmom.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="qmom_8h__incl.svg" width="4192" height="722"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="qmom_8h__incl.svg" width="4426" height="704"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
@@ -154,7 +155,7 @@ Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Auxiliary physics for the transport of a particle size distribution with the quadrature method of moments (<a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a>). </p>
 <p>The evolution in phase space is computed by the QMOMKit library.</p>
-<p>The unknowns are user-defined scalars and the moments of the particle size distribution, called the components of the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> physics. All the components are discretized with the same scalar discontinuous Galerkin element, on a single DoFHandler, and each component is stored in its own vector. Since all the components are advected by the same fluid velocity, the matrix of their transport is the same: it is assembled and preconditioned once per time step, then solved with one right-hand side per component.</p>
+<p>The unknowns are user-defined scalars and the moments of the particle size distribution, called the components of the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> physics. All the components are discretized with the same scalar discontinuous Galerkin element, on a single DoFHandler, and each component is stored in its own vector. Since all the components are advected by the same fluid velocity, the matrix of their advection is the same: it is assembled and preconditioned once per time step, then solved with one right-hand side per moment. The scalars are also diffused, with the "scalar diffusivities" of the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> subsection (zero by default). The diffusion is discretized with the symmetric interior penalty (SIPG) method, and the Dirichlet boundary conditions are imposed weakly by the Nitsche method. Each scalar has its own transport matrix and its own preconditioner.</p>
 <p>Each time step of the fluid dynamics, from \(t^n\) to \(t^{n+1}\), is split (Lie splitting) into the following steps, run by solve_linear_system() once the fluid velocity at \(t^{n+1}\) is solved:</p><ol type="1">
 <li>the transport of the scalars in physical space by the fluid velocity, with their source terms, solved with an upwind discontinuous Galerkin discretization and an implicit BDF time integration (advance_scalars_physical_space());</li>
 <li>the transport of the moments in physical space, with the same discretization and their source terms (advance_moments_physical_space());</li>

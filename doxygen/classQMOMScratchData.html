@@ -131,6 +131,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:af8d8106185e51f8516273613ec534028" id="r_af8d8106185e51f8516273613ec534028"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8d8106185e51f8516273613ec534028">n_q_points</a></td></tr>
 <tr class="memitem:afc13ef4c151b7ec680723d89840da042" id="r_afc13ef4c151b7ec680723d89840da042"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc13ef4c151b7ec680723d89840da042">n_face_q_points</a></td></tr>
 <tr class="memitem:a26f0b6f5617050f17997608d0b349e41" id="r_a26f0b6f5617050f17997608d0b349e41"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26f0b6f5617050f17997608d0b349e41">n_interface_dofs</a></td></tr>
+<tr class="memitem:a8ede40c998e299a724ff7c7578c8a5d8" id="r_a8ede40c998e299a724ff7c7578c8a5d8"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ede40c998e299a724ff7c7578c8a5d8">penalty_factor</a></td></tr>
 <tr class="memitem:a83913cfd9ecd90b40bb4c6c3264035e8" id="r_a83913cfd9ecd90b40bb4c6c3264035e8"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83913cfd9ecd90b40bb4c6c3264035e8">JxW</a></td></tr>
 <tr class="memitem:a09e06481057956ab8096252e26d87252" id="r_a09e06481057956ab8096252e26d87252"><td class="memItemLeft" align="right" valign="top">std::vector&lt; Point&lt; dim &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a09e06481057956ab8096252e26d87252">quadrature_points</a></td></tr>
 <tr class="memitem:ac928b436a62f7aad6e1471588c48de63" id="r_ac928b436a62f7aad6e1471588c48de63"><td class="memItemLeft" align="right" valign="top">Table&lt; 2, double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac928b436a62f7aad6e1471588c48de63">phi</a></td></tr>
@@ -141,6 +142,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a53390d82d032a9ead620f716601de497" id="r_a53390d82d032a9ead620f716601de497"><td class="memItemLeft" align="right" valign="top">Table&lt; 2, double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53390d82d032a9ead620f716601de497">face_phi_here</a></td></tr>
 <tr class="memitem:a856e27a75cd1481b03d2979bf70020cd" id="r_a856e27a75cd1481b03d2979bf70020cd"><td class="memItemLeft" align="right" valign="top">Table&lt; 2, double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a856e27a75cd1481b03d2979bf70020cd">face_phi_there</a></td></tr>
 <tr class="memitem:af582a5ba322629572b5e69fb6b367fee" id="r_af582a5ba322629572b5e69fb6b367fee"><td class="memItemLeft" align="right" valign="top">Table&lt; 2, double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af582a5ba322629572b5e69fb6b367fee">face_jump_phi</a></td></tr>
+<tr class="memitem:aec9b759b40a4c70e77a531fcab59b064" id="r_aec9b759b40a4c70e77a531fcab59b064"><td class="memItemLeft" align="right" valign="top">Table&lt; 2, double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec9b759b40a4c70e77a531fcab59b064">face_average_grad_phi_dot_n</a></td></tr>
 <tr class="memitem:a5fe60bc3c75aa0f584c294a1cbf175f5" id="r_a5fe60bc3c75aa0f584c294a1cbf175f5"><td class="memItemLeft" align="right" valign="top">std::vector&lt; Tensor&lt; 1, dim &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5fe60bc3c75aa0f584c294a1cbf175f5">face_velocity_values</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -154,7 +156,7 @@ class QMOMScratchData&lt; dim &gt;</div><p>Scratch data of the transport of the 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00055">55</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00057">57</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a51c7139a74f97d4fd4aa8a02cd384231" name="a51c7139a74f97d4fd4aa8a02cd384231"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a51c7139a74f97d4fd4aa8a02cd384231">&#9670;&#160;</a></span>QMOMScratchData() <span class="overload">[1/2]</span></h2>
@@ -210,9 +212,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00016">16</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00017">17</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__scratch__data_8cc_source.html#l00059">allocate()</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00206">fe_face_values_fluid</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00200">fe_interface_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00197">fe_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00203">fe_values_fluid</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00212">n_components</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00209">velocities</a>.</p>
+<p class="reference">References <a class="el" href="qmom__scratch__data_8cc_source.html#l00061">allocate()</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00210">fe_face_values_fluid</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00204">fe_interface_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00201">fe_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00207">fe_values_fluid</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00216">n_components</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00213">velocities</a>.</p>
 
 </div>
 </div>
@@ -241,9 +243,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00048">48</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00050">50</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00200">fe_interface_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00197">fe_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00203">fe_values_fluid</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00212">n_components</a>, and <a class="el" href="qmom__scratch__data_8cc_source.html#l00016">QMOMScratchData()</a>.</p>
+<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00204">fe_interface_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00201">fe_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00207">fe_values_fluid</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00216">n_components</a>, and <a class="el" href="qmom__scratch__data_8cc_source.html#l00017">QMOMScratchData()</a>.</p>
 
 </div>
 </div>
@@ -277,9 +279,9 @@ template&lt;int dim&gt; </div>
 
 <p>Implements <a class="el" href="classPhysicsScratchDataBase.html#a9cfc31b987c334f3ebc6006b69889ea9">PhysicsScratchDataBase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00059">59</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00061">61</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00259">face_jump_phi</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00251">face_phi_here</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00255">face_phi_there</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00262">face_velocity_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00200">fe_interface_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00197">fe_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00237">grad_phi</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00227">JxW</a>, <a class="el" href="bdf_8h_source.html#l00084">maximum_number_of_previous_solutions()</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00212">n_components</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00215">n_dofs</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00221">n_face_q_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00224">n_interface_dofs</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00218">n_q_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00233">phi</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00241">previous_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00230">quadrature_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00244">source_values</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00247">velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00274">face_average_grad_phi_dot_n</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00268">face_jump_phi</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00260">face_phi_here</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00264">face_phi_there</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00277">face_velocity_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00204">fe_interface_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00201">fe_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00246">grad_phi</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00236">JxW</a>, <a class="el" href="bdf_8h_source.html#l00084">maximum_number_of_previous_solutions()</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00216">n_components</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00219">n_dofs</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00225">n_face_q_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00228">n_interface_dofs</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00222">n_q_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00233">penalty_factor</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00242">phi</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00250">previous_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00239">quadrature_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00253">source_values</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00256">velocity_values</a>.</p>
 
 </div>
 </div>
@@ -308,9 +310,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00096">96</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00100">100</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00197">fe_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00237">grad_phi</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00227">JxW</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00215">n_dofs</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00218">n_q_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00233">phi</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00230">quadrature_points</a>.</p>
+<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00201">fe_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00246">grad_phi</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00236">JxW</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00219">n_dofs</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00222">n_q_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00242">phi</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00239">quadrature_points</a>.</p>
 
 </div>
 </div>
@@ -335,7 +337,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Reinitialize the interface values on a boundary face. </p>
+<p>Reinitialize the interface values on a boundary face, and compute the penalty factor of the Nitsche method on that face. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">cell</td><td>Cell of the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> DoFHandler. </td></tr>
@@ -344,9 +346,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00184">184</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00201">201</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00200">fe_interface_values</a>.</p>
+<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00204">fe_interface_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00201">fe_values</a>, <a class="el" href="core_2utilities_8h_source.html#l01129">get_penalty_factor()</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00233">penalty_factor</a>.</p>
 
 </div>
 </div>
@@ -384,7 +386,7 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
 </div><div class="memdoc">
 
 <p>Gather the fluid velocity at the quadrature points of a face, as seen from the "here" side of the face. </p>
-<p>These quadrature points are the ones of the last call to <a class="el" href="#ac0646f89cba0b243a6ee1482a453db6b" title="Evaluate the shape functions of the two cells that share an interior face (the &quot;here&quot; and &quot;there&quot; sid...">reinit_internal_face()</a> or <a class="el" href="#a8a69060620d170ad437dd08e250bfe23" title="Reinitialize the interface values on a boundary face.">reinit_boundary_face()</a>.</p>
+<p>These quadrature points are the ones of the last call to <a class="el" href="#ac0646f89cba0b243a6ee1482a453db6b" title="Evaluate the shape functions of the two cells that share an interior face (the &quot;here&quot; and &quot;there&quot; sid...">reinit_internal_face()</a> or <a class="el" href="#a8a69060620d170ad437dd08e250bfe23" title="Reinitialize the interface values on a boundary face, and compute the penalty factor of the Nitsche m...">reinit_boundary_face()</a>.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname"><a class="el" href="time__harmonic__maxwell_8h.html#a5114f84176ad5081553f88d2b5d2525e">VectorType</a></td><td>Vector type of the fluid dynamics solution. </td></tr>
@@ -401,9 +403,9 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00194">194</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00216">216</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00262">face_velocity_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00206">fe_face_values_fluid</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00209">velocities</a>.</p>
+<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00277">face_velocity_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00210">fe_face_values_fluid</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00213">velocities</a>.</p>
 
 </div>
 </div>
@@ -448,7 +450,7 @@ template&lt;int dim&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Evaluate the shape functions of the two cells that share an interior face (the "here" and "there" sides), and their jump, at the face quadrature points. </p>
+<p>Evaluate the shape functions of the two cells that share an interior face (the "here" and "there" sides), their jump and the average of their normal gradient at the face quadrature points, and the SIPG penalty factor of the face. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">cell</td><td>Cell on the "here" side of the face. </td></tr>
@@ -461,9 +463,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00151">151</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00155">155</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00259">face_jump_phi</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00251">face_phi_here</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00255">face_phi_there</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00200">fe_interface_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00221">n_face_q_points</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00224">n_interface_dofs</a>.</p>
+<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00274">face_average_grad_phi_dot_n</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00268">face_jump_phi</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00260">face_phi_here</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00264">face_phi_there</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00204">fe_interface_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00201">fe_values</a>, <a class="el" href="core_2utilities_8h_source.html#l01129">get_penalty_factor()</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00225">n_face_q_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00228">n_interface_dofs</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00233">penalty_factor</a>.</p>
 
 </div>
 </div>
@@ -492,9 +494,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00115">115</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00119">119</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00197">fe_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00212">n_components</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00241">previous_values</a>.</p>
+<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00201">fe_values</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00216">n_components</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00250">previous_values</a>.</p>
 
 </div>
 </div>
@@ -523,9 +525,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00128">128</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00132">132</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00218">n_q_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00230">quadrature_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00244">source_values</a>, and <a class="el" href="qmom__field__function_8cc_source.html#l00082">QMOMFieldFunction&lt; dim &gt;::vector_value()</a>.</p>
+<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00222">n_q_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00239">quadrature_points</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00253">source_values</a>, and <a class="el" href="qmom__field__function_8cc_source.html#l00082">QMOMFieldFunction&lt; dim &gt;::vector_value()</a>.</p>
 
 </div>
 </div>
@@ -567,13 +569,32 @@ template&lt;typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f8
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00140">140</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8cc_source.html#l00144">144</a> of file <a class="el" href="qmom__scratch__data_8cc_source.html">qmom_scratch_data.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00203">fe_values_fluid</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00209">velocities</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00247">velocity_values</a>.</p>
+<p class="reference">References <a class="el" href="qmom__scratch__data_8h_source.html#l00207">fe_values_fluid</a>, <a class="el" href="qmom__scratch__data_8h_source.html#l00213">velocities</a>, and <a class="el" href="qmom__scratch__data_8h_source.html#l00256">velocity_values</a>.</p>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="aec9b759b40a4c70e77a531fcab59b064" name="aec9b759b40a4c70e77a531fcab59b064"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec9b759b40a4c70e77a531fcab59b064">&#9670;&#160;</a></span>face_average_grad_phi_dot_n</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">Table&lt;2, double&gt; <a class="el" href="classQMOMScratchData.html">QMOMScratchData</a>&lt; dim &gt;::face_average_grad_phi_dot_n</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Average of the normal gradient of the shape functions, with the normal pointing from the "here" cell to the "there" cell, at the face quadrature points: face_average_grad_phi_dot_n[q][i], with i an interface degree of freedom </p>
+
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00274">274</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+
+</div>
+</div>
 <a id="af582a5ba322629572b5e69fb6b367fee" name="af582a5ba322629572b5e69fb6b367fee"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af582a5ba322629572b5e69fb6b367fee">&#9670;&#160;</a></span>face_jump_phi</h2>
 
@@ -589,7 +610,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Jump of the shape functions, here minus there, at the face quadrature points: face_jump_phi[q][i], with i an interface degree of freedom </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00259">259</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00268">268</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -608,7 +629,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p><a class="el" href="classShape.html" title="A base class used to represent geometrical entities.">Shape</a> functions of the "here" cell at the face quadrature points: face_phi_here[q][i], with i an interface degree of freedom </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00251">251</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00260">260</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -627,7 +648,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p><a class="el" href="classShape.html" title="A base class used to represent geometrical entities.">Shape</a> functions of the "there" cell at the face quadrature points: face_phi_there[q][i], with i an interface degree of freedom </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00255">255</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00264">264</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -647,7 +668,7 @@ template&lt;int dim&gt; </div>
 
 <p>Fluid velocity at the face quadrature points. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00262">262</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00277">277</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -667,7 +688,7 @@ template&lt;int dim&gt; </div>
 
 <p>FEFaceValues of the fluid dynamics on faces. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00206">206</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00210">210</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -687,7 +708,7 @@ template&lt;int dim&gt; </div>
 
 <p>FEInterfaceValues of the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> element on interior and boundary faces. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00200">200</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00204">204</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -707,7 +728,7 @@ template&lt;int dim&gt; </div>
 
 <p>FEValues of the <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> element on cells. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00197">197</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00201">201</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -727,7 +748,7 @@ template&lt;int dim&gt; </div>
 
 <p>FEValues of the fluid dynamics on cells. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00203">203</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00207">207</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -746,7 +767,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Gradients of the shape functions at the cell quadrature points: grad_phi[q][i] </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00237">237</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00246">246</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -766,7 +787,7 @@ template&lt;int dim&gt; </div>
 
 <p>JxW values at the cell quadrature points. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00227">227</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00236">236</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -786,7 +807,7 @@ template&lt;int dim&gt; </div>
 
 <p>Number of <a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> components (scalars and moments). </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00212">212</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00216">216</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -806,7 +827,7 @@ template&lt;int dim&gt; </div>
 
 <p>Number of degrees of freedom of a cell. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00215">215</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00219">219</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -826,7 +847,7 @@ template&lt;int dim&gt; </div>
 
 <p>Number of face quadrature points. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00221">221</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00225">225</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -846,7 +867,7 @@ template&lt;int dim&gt; </div>
 
 <p>Number of degrees of freedom of the current interior face (both cells). </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00224">224</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00228">228</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -866,7 +887,26 @@ template&lt;int dim&gt; </div>
 
 <p>Number of cell quadrature points. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00218">218</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00222">222</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a8ede40c998e299a724ff7c7578c8a5d8" name="a8ede40c998e299a724ff7c7578c8a5d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ede40c998e299a724ff7c7578c8a5d8">&#9670;&#160;</a></span>penalty_factor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="classQMOMScratchData.html">QMOMScratchData</a>&lt; dim &gt;::penalty_factor</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Penalty factor of the SIPG method on the current interior face, or of the Nitsche method on the current boundary face. It is multiplied by the diffusivity in the assembly. </p>
+
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00233">233</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -886,7 +926,7 @@ template&lt;int dim&gt; </div>
 
 <p><a class="el" href="classShape.html" title="A base class used to represent geometrical entities.">Shape</a> functions at the cell quadrature points: phi[q][i]. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00233">233</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00242">242</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -905,7 +945,7 @@ template&lt;int dim&gt; </div>
 </div><div class="memdoc">
 <p>Previous solutions at the cell quadrature points: previous_values[component][p][q] is the solution p + 1 time steps ago </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00241">241</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00250">250</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -925,7 +965,7 @@ template&lt;int dim&gt; </div>
 
 <p>Cell quadrature points, in real space. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00230">230</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00239">239</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -945,7 +985,7 @@ template&lt;int dim&gt; </div>
 
 <p>Source term at the cell quadrature points: source_values[q][component]. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00244">244</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00253">253</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -965,7 +1005,7 @@ template&lt;int dim&gt; </div>
 
 <p>Extractor of the velocity in the fluid dynamics FESystem. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00209">209</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00213">213</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
@@ -985,7 +1025,7 @@ template&lt;int dim&gt; </div>
 
 <p>Fluid velocity at the cell quadrature points. </p>
 
-<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00247">247</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qmom__scratch__data_8h_source.html#l00256">256</a> of file <a class="el" href="qmom__scratch__data_8h_source.html">qmom_scratch_data.h</a>.</p>
 
 </div>
 </div>
