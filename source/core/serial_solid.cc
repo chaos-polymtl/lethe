@@ -121,8 +121,9 @@ BackgroundCellsSearchTree<spacedim>::build(
       const Point<spacedim> center   = background_cell->center();
       const double          diameter = background_cell->diameter();
 
-      // The bounding box is a cube, centered at the background cell center.
-      // The cube sides are a cell diameter.
+      // The cube is centered at the background cell center and its width
+      // is twice the cell diameter (slightly enlarged). The cell diameter is
+      // define a the maximum distance between all of its vertex.
       BoundingBox<spacedim> cube(center);
       cube.extend(diameter * (1. + cube_enlargement_relative_tolerance));
 
@@ -143,16 +144,17 @@ BackgroundCellsSearchTree<spacedim>::build(
 
 
 template <int dim, int spacedim>
-std::vector<
-  std::pair<typename Triangulation<spacedim>::active_cell_iterator,
-            typename Triangulation<dim, spacedim>::active_cell_iterator>>
-SerialSolid<dim, spacedim>::map_solid_in_background_triangulation(
+std::vector<std::pair<
+  typename Triangulation<dim, spacedim>::active_cell_iterator,
+  std::vector<typename Triangulation<spacedim>::active_cell_iterator>>>
+SerialSolid<dim, spacedim>::map_background_cells_to_triangles(
   const BackgroundCellsSearchTree<spacedim> &background_cells_search_tree)
 {
-  // Vector of pair. A pair is a background cell and a triangle (solid-cell)
-  std::vector<
-    std::pair<typename Triangulation<spacedim>::active_cell_iterator,
-              typename Triangulation<dim, spacedim>::active_cell_iterator>>
+  // Each pair contained in this vector stores the mapped background cells for
+  // a given triangle (solid cell).
+  std::vector<std::pair<
+    typename Triangulation<dim, spacedim>::active_cell_iterator,
+    std::vector<typename Triangulation<spacedim>::active_cell_iterator>>>
     mapped_solid;
 
   if constexpr (dim == 2)
@@ -174,14 +176,16 @@ SerialSolid<dim, spacedim>::map_solid_in_background_triangulation(
       std::vector<typename BackgroundCellsSearchTree<spacedim>::CubeAndIndex>
         intersected_cubes;
 
-      // Loop on the triangles of the solid-surface. The active cells are
-      // visited in the order of their active cell index, so the pairs are
-      // stored grouped by triangle: all the pairs of a triangle are next to
-      // each other in mapped_solid.
+      // Vector that will contain the background cells that will be mapped to
+      // this triangle. It is declared outside of the loop to reuse its memory.
+      std::vector<typename Triangulation<spacedim>::active_cell_iterator>
+        mapped_background_cells;
+
+      // Loop on the triangles of the solid-surface, in the order of their
+      // active cell index
       for (const auto &this_triangle : solid_tria->active_cell_iterators())
         {
-          // Loop on the vertex of the triangle and store the location of its
-          // vertex
+          // Loop on the vertex of this_triangle and store their location
           for (unsigned int v = 0; v < this_triangle->n_vertices(); ++v)
             triangles[v] = this_triangle->vertex(v);
 
@@ -193,26 +197,36 @@ SerialSolid<dim, spacedim>::map_solid_in_background_triangulation(
                             this_triangle->bounding_box()),
                           std::back_inserter(intersected_cubes));
 
-          // For each intersected_cubes, we check the distance of its center to
-          // the triangle. If the distance is smaller than the diameter of
-          // the background cell, we map the background cell to the triangle.
+          // For each intersected_cubes, we check the distance of its center,
+          // which is also the center of the linked background cell, to the
+          // triangle. If this distance is smaller than the diameter of linked
+          // the background cell, we map that same background cell to the
+          // triangle.
+          mapped_background_cells.clear();
+
+          // Loop on the cubes
           for (const auto &intersected_cube : intersected_cubes)
             {
               // Get the index of the cell associated with the cube.
               const unsigned int local_index = intersected_cube.second;
 
-              // Distance between the triangle and the cell center.
+              // Distance between the triangle and the cube/cell center.
               const double distance =
                 LetheGridTools::find_point_triangle_distance(
                   triangles, local_background_cell_centers[local_index]);
 
               // If the distance between the background cell center and the
               // triangle is smaller than the diameter of the cell,
-              // the triangle is mapped to the cell.
+              // the background cell is mapped to the triangle.
               if (distance < local_background_cell_diameters[local_index])
-                mapped_solid.emplace_back(local_background_cells[local_index],
-                                          this_triangle);
+                mapped_background_cells.emplace_back(
+                  local_background_cells[local_index]);
             }
+
+          // Only the triangles with at least one mapped background cell (that
+          // is locally owned) are stored
+          if (!mapped_background_cells.empty())
+            mapped_solid.emplace_back(this_triangle, mapped_background_cells);
         }
     }
   else if constexpr (dim == 3)
@@ -220,7 +234,6 @@ SerialSolid<dim, spacedim>::map_solid_in_background_triangulation(
       throw std::runtime_error(
         "Solid volumes are not yet implemented in Lethe. Please, remove the whole \"solid volumes\" subsection from your parameter file.");
     }
-
 
   reset_displacement_monitoring();
 

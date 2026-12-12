@@ -486,8 +486,9 @@ private:
    * @brief The vector of vector of pairs of the mapping of the background mesh
    * to the solid surface.
    */
-  typename dem_data_structures<dim>::solid_surfaces_mesh_information
-    solid_surfaces_mesh_info;
+  typename dem_data_structures<
+    dim>::solid_surfaces_triangles_to_their_background_cells
+    mapped_background_cells_onto_triangles;
 
   /**
    * @brief The vector of vector of pairs of the mapping of the background mesh

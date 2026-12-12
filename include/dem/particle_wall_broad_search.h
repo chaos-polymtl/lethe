@@ -144,64 +144,92 @@ find_particle_floating_wall_contact_pairs(
   const AdaptiveSparseContacts<dim, PropertiesIndex> &sparse_contacts_object);
 
 /**
- * @brief Find a two-layered unordered map
- * (particle_floating_mesh_contact_candidates) of particle iterators that
- * shows the candidate particle-floating mesh collision candidates.
+ * @brief Find the background cell candidates of the triangles of a specific
+ * solid surface. A background cell candidate is a cell that got mapped onto
+ * that same triangle or that is a neighbor to a mapped cell.
  *
- * These collision pairs will be investigated in the fine search to check if
- * they are in contact or not
+ * @tparam dim An integer that denotes the number of spatial dimensions.
  *
- * @param solid_surfaces_mesh_information Information of the solid surfaces mapped
- * in the background triangulation.
- * @param particle_handler
- * @param particle_floating_mesh_contact_candidates Particle-floating mesh contact
- * candidates.
- * @param cells_total_neighbor_list A container in which all the neighbor cells
- * of the local cells are stored.
+ * @param[in] mapped_background_cells Vector of pairs associated with a specific
+ * solid surface. Each pair holds a triangle of that solid surface and the
+ * locally owned background cells to which it is mapped.
+ * @param[in] cells_total_neighbor_list For each locally owned cell, the cell
+ * itself and the locally owned cells that share a vertex with it. The key is
+ * the global active cell index of the cell, the value is a vector of the cell
+ * iterators.
+ * @param[out] triangles_background_cells_candidates ector of pairs associated
+ * with a specific solid surface. Each pair holds a triangle and its candidates
+ * background cells.
  */
 template <int dim>
 void
-particle_solid_surfaces_contact_search(
-  const typename DEM::dem_data_structures<dim>::solid_surfaces_mesh_information
-                                        &solid_surfaces_mesh_information,
-  const Particles::ParticleHandler<dim> &particle_handler,
-  typename DEM::dem_data_structures<dim>::particle_floating_mesh_candidates
-    &particle_floating_mesh_contact_candidates,
-  typename DEM::dem_data_structures<dim>::cells_total_neighbor_list
-    &cells_total_neighbor_list);
-
+find_triangle_background_cell_candidates(
+  const typename DEM::dem_data_structures<
+    dim>::triangles_to_their_background_cells &mapped_background_cells,
+  const typename DEM::dem_data_structures<dim>::cells_total_neighbor_list
+    &cells_total_neighbor_list,
+  typename DEM::dem_data_structures<dim>::triangles_to_their_background_cells
+    &triangles_background_cells_candidates);
 
 /**
- * @brief Find a two-layered unordered map
- * (particle_floating_mesh_contact_candidates) of particle iterators that
- * shows the candidate particle-floating mesh collision candidates.
+ * @brief Removes the background cell candidates that do not hold any particle.
  *
- * These collision pairs will be investigated in the fine search to check if
- * they are in contact or not
+ * @tparam dim An integer that denotes the number of spatial dimensions.
+ *
+ * @param[in] background_cell_candidates_for_each_triangles
+ * Vector of vector of pairs. One vector per solid surface. Each pair holds a
+ * triangle of that solid surface and its background cell candidates.
+ * @param[in] particle_handler Particle handler, used to know if a background
+ * cell holds at least one particle.
+ * @param[out] filtered_background_cell_candidates Vector of vector of pairs.
+ * One vector per solid surface. Each pair holds a triangle of that solid
+ * surface and its background cell candidates that contain at least one
+ * particle.
+ */
+template <int dim>
+void
+filter_background_cell_candidates(
+  const typename DEM::dem_data_structures<
+    dim>::solid_surfaces_triangles_to_their_background_cells
+    &background_cell_candidates_for_each_triangles,
+  const Particles::ParticleHandler<dim> &particle_handler,
+  typename DEM::dem_data_structures<
+    dim>::solid_surfaces_triangles_to_their_background_cells
+    &filtered_background_cell_candidates);
+
+/**
+ * @brief Removes the background cell candidates that do not hold any particle.
+ *
+ * Same as the version without adaptive sparse contacts, except that the
+ * background cell candidates that are not mobile are also removed, since their
+ * particles are not contact candidates.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
  *
- * @param solid_surfaces_mesh_information Information of the solid surfaces mapped
- * in the background triangulation.
- * @param particle_handler
- * @param particle_floating_mesh_contact_candidates Particle-floating mesh contact
- * candidates
- * @param cells_total_neighbor_list A container in which all the neighbor cells
- * of the local cells are stored
- * @param sparse_contacts_object The object that contains the
- * information about the mobility status of cells
+ * @param[in] background_cell_candidates_for_each_triangles
+ * Vector of vector of pairs. One vector per solid surface. Each pair holds a
+ * triangle of that solid surface and its background cell candidates.
+ * @param[in] particle_handler Particle handler, used to know if a background
+ * cell holds at least one particle.
+ * @param[out] filtered_background_cell_candidates Vector of vector of pairs.
+ * One vector per solid surface. Each pair holds a triangle of that solid
+ * surface and its background cell candidates that contain at least one
+ * particle.
+ * @param[in] sparse_contacts_object Object that gives the mobility status of
+ * the background cells.
+ *
  */
 template <int dim, typename PropertiesIndex>
 void
-particle_solid_surfaces_contact_search(
-  const typename DEM::dem_data_structures<dim>::solid_surfaces_mesh_information
-                                        &solid_surfaces_mesh_information,
+filter_background_cell_candidates(
+  const typename DEM::dem_data_structures<
+    dim>::solid_surfaces_triangles_to_their_background_cells
+    &background_cell_candidates_for_each_triangles,
   const Particles::ParticleHandler<dim> &particle_handler,
-  typename DEM::dem_data_structures<dim>::particle_floating_mesh_candidates
-    &particle_floating_mesh_contact_candidates,
-  typename DEM::dem_data_structures<dim>::cells_total_neighbor_list
-                                                     &cells_total_neighbor_list,
+  typename DEM::dem_data_structures<
+    dim>::solid_surfaces_triangles_to_their_background_cells
+    &filtered_background_cell_candidates,
   const AdaptiveSparseContacts<dim, PropertiesIndex> &sparse_contacts_object);
 
 

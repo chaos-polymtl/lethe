@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2022, 2024 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2022, 2024, 2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/tensors_and_points_dimension_manipulation.h>
@@ -8,8 +8,7 @@
 
 #include <deal.II/particles/particle_handler.h>
 
-#include <boost/math/special_functions/sign.hpp>
-
+#include <utility>
 #include <vector>
 
 using namespace dealii;
@@ -167,45 +166,136 @@ particle_floating_wall_fine_search(
 
 template <int dim>
 void
-particle_floating_mesh_fine_search(
-  const typename dem_data_structures<dim>::particle_floating_mesh_candidates
-    &particle_floating_mesh_contact_candidates,
+particle_solid_surface_fine_search(
+  const typename dem_data_structures<dim>::triangles_to_their_background_cells
+                                        &triangle_background_cell_candidates,
+  const Particles::ParticleHandler<dim> &particle_handler,
   typename dem_data_structures<
-    dim>::particle_floating_mesh_potentially_in_contact
-    &particle_floating_mesh_potentially_in_contact)
+    dim>::triangle_to_particles_potentially_in_contact
+    &triangle_particles_potentially_in_contact_map)
 {
-  particle_floating_mesh_potentially_in_contact.resize(
-    particle_floating_mesh_contact_candidates.size());
+  // The map found by the previous fine search holds the contact history
+  // between the triangles and the particles. That same map is moved into
+  // previous_triangle_particle_potentially_in_contact_map, and
+  // triangle_particles_potentially_in_contact_map is filled again from the
+  // candidates of the broad search. A contact candidate found again gets back
+  // its contact history. The previous contact candidates of a triangle are
+  // freed once its new ones are stored.
+  typename dem_data_structures<
+    dim>::triangle_to_particles_potentially_in_contact
+    previous_triangle_particle_potentially_in_contact_map =
+      std::exchange(triangle_particles_potentially_in_contact_map, {});
 
-  for (unsigned int solid_counter = 0;
-       solid_counter < particle_floating_mesh_contact_candidates.size();
-       ++solid_counter)
+  // Loop on the triangles and their background cell candidates
+  for (const auto &[triangle_cell, candidate_background_cells] :
+       triangle_background_cell_candidates)
     {
-      auto &particle_floating_mesh_element =
-        particle_floating_mesh_potentially_in_contact[solid_counter];
+      // If the triangle does not have a background cell candidate, we go to the
+      // next triangle.
+      if (candidate_background_cells.empty())
+        continue;
 
-      auto &candidates =
-        particle_floating_mesh_contact_candidates[solid_counter];
+      // previous_triangle_particle_potentially_in_contact_map and
+      // triangle_particles_potentially_in_contact_map are maps keyed by
+      // triangle.
+      // We try to find the triangle_cell in the previous map. If find
+      // returns end(), triangle_cell is not in the previous map, thus no
+      // contact info needs to get pass to the new map.
+      //
+      // find will return end() when the previous fine search found no particle
+      // potentially in contact with this triangle, either because this triangle
+      // was close to at least one background cell with no particle inside or
+      // because the triangle was outside of the background triangulation.
+      const auto previous_triangle_map_iterator =
+        previous_triangle_particle_potentially_in_contact_map.find(
+          triangle_cell);
 
-      for (auto const &[cut_cell_key, candidate_particles] : candidates)
+      // True if the triangle iterator was inside the previous map.
+      const bool triangle_has_previous_contact_candidates =
+        previous_triangle_map_iterator !=
+        previous_triangle_particle_potentially_in_contact_map.end();
+
+      // Contact candidates of the triangle found by this fine search. It is
+      // nullptr until the first particle of the triangle is reached.
+      // The map of the triangle is created only then, so that a triangle whose
+      // background cells hold no particle has no entry in
+      // triangle_particles_potentially_in_contact_map.
+      ankerl::unordered_dense::map<types::particle_index,
+                                   particle_wall_contact_info<dim>>
+        *current_triangle_contact_candidates_map = nullptr;
+
+      // Loop on the background cell candidates
+      for (const auto &candidate_cell : candidate_background_cells)
         {
-          if (!candidate_particles.empty())
+          // Loop on the particles of this background cell candidate, which are
+          // the particles that are potentially in contact with the triangle.
+          const auto particles_in_cell =
+            particle_handler.particles_in_cell(candidate_cell);
+
+          // This background cell holds at least one particle: the broad search
+          // kept only the non-empty background cells, and the particles have
+          // not been sorted into the cells again since.
+          for (auto particle = particles_in_cell.begin();
+               particle != particles_in_cell.end();
+               ++particle)
             {
-              for (auto &particle_floating_mesh_candidate_iterator :
-                   candidate_particles)
+              // If this is its first particle, the current triangle map will be
+              // a nullptr, thus we need to create the map.
+              if (current_triangle_contact_candidates_map == nullptr)
+                current_triangle_contact_candidates_map =
+                  &triangle_particles_potentially_in_contact_map[triangle_cell];
+
+              // Get this particle id
+              const types::particle_index particle_id = particle->get_id();
+
+              // If this triangle was present in the previous map, we need to
+              // keep the previous contact info.
+              if (triangle_has_previous_contact_candidates)
                 {
-                  particle_floating_mesh_element[cut_cell_key].emplace(
-                    particle_floating_mesh_candidate_iterator.first,
-                    particle_wall_contact_info<dim>{
-                      particle_floating_mesh_candidate_iterator.second,
-                      Tensor<1, 3>(),
-                      Point<3>(),
-                      0,
-                      Tensor<1, 3>(),
-                      Tensor<1, 3>()});
+                  // Iterator to the contact info stored in the previous
+                  // container
+                  const auto previous_contact_info_iterator =
+                    previous_triangle_map_iterator->second.find(particle_id);
+
+                  // previous_contact_info_iterator could be .end() if the
+                  // triangle did not have this particle as a contact candidate
+                  // in the previous fine search. Otherwise, we need to keep the
+                  // contact info in the next container.
+                  if (previous_contact_info_iterator !=
+                      previous_triangle_map_iterator->second.end())
+                    {
+                      particle_wall_contact_info<dim> &contact_info =
+                        current_triangle_contact_candidates_map
+                          ->emplace(particle_id,
+                                    previous_contact_info_iterator->second)
+                          .first->second;
+
+                      contact_info.particle = particle;
+
+                      continue;
+                    }
                 }
+
+              // New contact candidate, without contact history
+              current_triangle_contact_candidates_map->emplace(
+                particle_id,
+                particle_wall_contact_info<dim>{particle,
+                                                Tensor<1, 3>(),
+                                                Point<3>(),
+                                                0,
+                                                Tensor<1, 3>(),
+                                                Tensor<1, 3>()});
             }
         }
+
+      // The previous contact candidates of the triangle are no longer needed.
+      // Freeing them now keeps the previous and the new contact candidates
+      // from both being stored in full. Assigning an empty map releases the
+      // memory; clear() keeps it.
+      if (triangle_has_previous_contact_candidates)
+        previous_triangle_map_iterator->second =
+          ankerl::unordered_dense::map<types::particle_index,
+                                       particle_wall_contact_info<dim>>();
     }
 }
 
@@ -242,15 +332,17 @@ particle_floating_wall_fine_search<3>(
     &particle_floating_wall_pairs_in_contact);
 
 template void
-particle_floating_mesh_fine_search<2>(
-  const typename dem_data_structures<2>::particle_floating_mesh_candidates
-    &particle_floating_mesh_contact_candidates,
-  typename dem_data_structures<2>::particle_floating_mesh_potentially_in_contact
-    &particle_floating_mesh_potentially_in_contact);
+particle_solid_surface_fine_search<2>(
+  const dem_data_structures<2>::triangles_to_their_background_cells
+                                      &triangle_background_cell_candidates,
+  const Particles::ParticleHandler<2> &particle_handler,
+  dem_data_structures<2>::triangle_to_particles_potentially_in_contact
+    &triangle_particles_potentially_in_contact_map);
 
 template void
-particle_floating_mesh_fine_search<3>(
-  const typename dem_data_structures<3>::particle_floating_mesh_candidates
-    &particle_floating_mesh_contact_candidates,
-  typename dem_data_structures<3>::particle_floating_mesh_potentially_in_contact
-    &particle_floating_mesh_potentially_in_contact);
+particle_solid_surface_fine_search<3>(
+  const dem_data_structures<3>::triangles_to_their_background_cells
+                                      &triangle_background_cell_candidates,
+  const Particles::ParticleHandler<3> &particle_handler,
+  dem_data_structures<3>::triangle_to_particles_potentially_in_contact
+    &triangle_particles_potentially_in_contact_map);
