@@ -8,8 +8,6 @@
 #include <core/phase_change.h>
 #include <core/physical_property_model.h>
 
-#include <deal.II/lac/vector.h>
-
 #include <magic_enum.hpp>
 
 #include <algorithm>
@@ -39,39 +37,25 @@ public:
   model_cast(const Parameters::Material &material_properties);
 
   /**
-   * @brief Compute the BDF approximation of the time derivative of the
-   * enthalpy at each point.
+   * @brief Compute the enthalpy at each point.
    *
    * The time term of the energy equation is assembled in enthalpy form as
-   * \f$\rho \sum_{p} b_p H(T_p)\f$, where \f$b_p\f$ are the BDF coefficients,
-   * \f$T_0\f$ is the temperature at the current time and \f$T_p\f$ the
-   * temperature \f$p\f$ time steps earlier. This function returns
-   * \f$\sum_{p} b_p H(T_p)\f$, without the density. Writing the time term
-   * with the enthalpy, rather than as a specific heat multiplied by the BDF
-   * derivative of the temperature, keeps it consistent for BDF schemes with
-   * negative coefficients, in which the BDF derivatives of the temperature and
-   * of the enthalpy can have opposite signs (Blais and Ilinca, Computers &
-   * Fluids 172, 2018).
+   * \f$\rho \sum_{p} b_p H(T_p)\f$, where \f$b_p\f$ are the BDF coefficients
+   * and \f$T_p\f$ the temperature \f$p\f$ time steps before the current time.
+   * Writing the time term with the enthalpy, rather than as a specific heat
+   * multiplied by the BDF derivative of the temperature, keeps it consistent
+   * for BDF schemes with negative coefficients, in which the BDF derivatives
+   * of the temperature and of the enthalpy can have opposite signs (Blais and
+   * Ilinca, Computers & Fluids 172, 2018). Only differences of enthalpy
+   * enter the time term, so the reference enthalpy is arbitrary.
    *
-   * @param[in] present_temperature Temperature at the current time at each
-   * point.
+   * @param[in] temperature Temperature at each point.
    *
-   * @param[in] previous_temperatures Temperatures at the previous times at
-   * each point. previous_temperatures[p-1] holds the temperatures \f$p\f$ time
-   * steps earlier. It must hold at least bdf_coefs.size()-1 vectors.
-   *
-   * @param[in] bdf_coefs BDF coefficients \f$b_p\f$. Their number sets the
-   * order of the scheme.
-   *
-   * @param[out] enthalpy_time_derivative Value of \f$\sum_{p} b_p H(T_p)\f$
-   * at each point.
+   * @param[out] enthalpy_values Enthalpy \f$H(T)\f$ at each point.
    */
   virtual void
-  vector_enthalpy_time_derivative(
-    const std::vector<double>              &present_temperature,
-    const std::vector<std::vector<double>> &previous_temperatures,
-    const Vector<double>                   &bdf_coefs,
-    std::vector<double>                    &enthalpy_time_derivative) = 0;
+  vector_enthalpy(const std::vector<double> &temperature,
+                  std::vector<double>       &enthalpy_values) = 0;
 
   /**
    * @brief Compute the derivative of the enthalpy with respect to the
@@ -195,40 +179,19 @@ public:
   };
 
   /**
-   * @brief Compute the BDF approximation of the time derivative of the
-   * enthalpy, \f$c_\mathrm{p} \sum_{p} b_p T_p\f$, at each point.
+   * @brief Compute the enthalpy \f$H = c_\mathrm{p} T\f$ at each point.
    *
-   * @param[in] present_temperature Temperature at the current time at each
-   * point.
+   * @param[in] temperature Temperature at each point.
    *
-   * @param[in] previous_temperatures Temperatures at the previous times at
-   * each point. previous_temperatures[p-1] holds the temperatures \f$p\f$ time
-   * steps earlier.
-   *
-   * @param[in] bdf_coefs BDF coefficients \f$b_p\f$.
-   *
-   * @param[out] enthalpy_time_derivative Value of
-   * \f$c_\mathrm{p} \sum_{p} b_p T_p\f$ at each point.
+   * @param[out] enthalpy_values Enthalpy \f$H(T)\f$ at each point.
    */
   void
-  vector_enthalpy_time_derivative(
-    const std::vector<double>              &present_temperature,
-    const std::vector<std::vector<double>> &previous_temperatures,
-    const Vector<double>                   &bdf_coefs,
-    std::vector<double>                    &enthalpy_time_derivative) override
+  vector_enthalpy(const std::vector<double> &temperature,
+                  std::vector<double>       &enthalpy_values) override
   {
-    const unsigned int n_values = present_temperature.size();
-    AssertDimension(enthalpy_time_derivative.size(), n_values);
-    Assert(bdf_coefs.size() <= previous_temperatures.size() + 1,
-           ExcMessage("Not enough previous temperatures for the BDF scheme."));
-
-    for (unsigned int i = 0; i < n_values; ++i)
-      {
-        double bdf_temperature = bdf_coefs[0] * present_temperature[i];
-        for (unsigned int p = 1; p < bdf_coefs.size(); ++p)
-          bdf_temperature += bdf_coefs[p] * previous_temperatures[p - 1][i];
-        enthalpy_time_derivative[i] = specific_heat * bdf_temperature;
-      }
+    AssertDimension(enthalpy_values.size(), temperature.size());
+    for (unsigned int i = 0; i < temperature.size(); ++i)
+      enthalpy_values[i] = specific_heat * temperature[i];
   }
 
   /**
@@ -275,9 +238,10 @@ private:
  * (enthalpy related to the phase change).
  *
  * The time term of the energy equation is assembled in enthalpy form, as
- * \f$\rho \sum_{p} b_p H(T_p)\f$ (see vector_enthalpy_time_derivative()). The
+ * \f$\rho \sum_{p} b_p H(T_p)\f$ (see vector_enthalpy()), and its Jacobian
+ * uses \f$dH/dT\f$ (see vector_enthalpy_temperature_derivative()). The
  * specific heat returned by value() and vector_value(), which is used in the
- * other terms (convection, stabilization and Jacobian), is the secant of the
+ * other terms (convection and stabilization), is the secant of the
  * enthalpy between the current and the previous time:
  * \f$ c_\mathrm{p} = \frac{H(T)-H(T^n)}{T-T^n} \f$. It is the mean of
  * \f$c^{*}_\mathrm{p}\f$ over \f$[T^n, T]\f$ and therefore always lies between
@@ -371,41 +335,20 @@ public:
   }
 
   /**
-   * @brief Compute the BDF approximation of the time derivative of the
-   * enthalpy, \f$\sum_{p} b_p H(T_p)\f$, at each point.
+   * @brief Compute the enthalpy of the phase change material at each point.
    *
-   * @param[in] present_temperature Temperature at the current time at each
-   * point.
+   * @param[in] temperature Temperature at each point.
    *
-   * @param[in] previous_temperatures Temperatures at the previous times at
-   * each point. previous_temperatures[p-1] holds the temperatures \f$p\f$ time
-   * steps earlier.
-   *
-   * @param[in] bdf_coefs BDF coefficients \f$b_p\f$.
-   *
-   * @param[out] enthalpy_time_derivative Value of \f$\sum_{p} b_p H(T_p)\f$ at
-   * each point.
+   * @param[out] enthalpy_values Enthalpy \f$H(T)\f$ at each point, as given by
+   * enthalpy().
    */
   void
-  vector_enthalpy_time_derivative(
-    const std::vector<double>              &present_temperature,
-    const std::vector<std::vector<double>> &previous_temperatures,
-    const Vector<double>                   &bdf_coefs,
-    std::vector<double>                    &enthalpy_time_derivative) override
+  vector_enthalpy(const std::vector<double> &temperature,
+                  std::vector<double>       &enthalpy_values) override
   {
-    const unsigned int n_values = present_temperature.size();
-    AssertDimension(enthalpy_time_derivative.size(), n_values);
-    Assert(bdf_coefs.size() <= previous_temperatures.size() + 1,
-           ExcMessage("Not enough previous temperatures for the BDF scheme."));
-
-    for (unsigned int i = 0; i < n_values; ++i)
-      {
-        double bdf_enthalpy = bdf_coefs[0] * enthalpy(present_temperature[i]);
-        for (unsigned int p = 1; p < bdf_coefs.size(); ++p)
-          bdf_enthalpy +=
-            bdf_coefs[p] * enthalpy(previous_temperatures[p - 1][i]);
-        enthalpy_time_derivative[i] = bdf_enthalpy;
-      }
+    AssertDimension(enthalpy_values.size(), temperature.size());
+    for (unsigned int i = 0; i < temperature.size(); ++i)
+      enthalpy_values[i] = enthalpy(temperature[i]);
   }
 
   /**

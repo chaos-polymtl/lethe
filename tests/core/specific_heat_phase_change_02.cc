@@ -2,28 +2,25 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief Tests the enthalpy form of the BDF time term of the specific heat
- * models.
+ * @brief Tests the quantities used by the enthalpy form of the BDF time term
+ * of the specific heat models.
  *
  * The phase change specific heat model returns the secant
  * (H(T) - H(T_p1)) / (T - T_p1), which lies between the smallest and the
  * largest local specific heat (cp_s, cp_l or the mushy-zone value) for any
- * temperature history. The time
- * term is the BDF derivative of the enthalpy, sum_p b_p H(T_p). This test
- * checks:
+ * temperature history. The time term is the BDF derivative of the enthalpy,
+ * sum_p b_p H(T_p), assembled from the enthalpies returned by
+ * vector_enthalpy(). This test checks:
  * - the secant on the two BDF2 histories for which the former
  *   BDF2(H) / BDF2(T) specific heat was negative or singular;
  * - that the secant stays within the range of the local specific heat for
  * random temperature histories;
  * - the fallback to the one-sided secant over [min(T, T_p1), min(T, T_p1) +
  *   1e-6] when |T - T_p1| < 1e-6, including T = T_p1 = T_solidus;
- * - that the enthalpy time derivative equals sum_p b_p H(T_p) for BDF1, BDF2
- *   and BDF3, with constant and variable time steps;
- * - that the derivative of the enthalpy dH/dT, used by the Jacobian of the
- *   time term, equals the right derivative of H(T), including at the solidus
- *   and at the liquidus;
- * - that the constant specific heat model returns cp sum_p b_p T_p and
- *   dH/dT = cp.
+ * - that vector_enthalpy() returns H(T) and that the derivative of the
+ *   enthalpy dH/dT, used by the Jacobian of the time term, equals the right
+ *   derivative of H(T), including at the solidus and at the liquidus;
+ * - that the constant specific heat model returns H = cp T and dH/dT = cp.
  */
 
 // Lethe
@@ -97,8 +94,8 @@ secant_specific_heat(PhaseChangeSpecificHeat &model,
 }
 
 /**
- * @brief Compare the enthalpy time derivative of the model with
- * sum_p b_p H(T_p) for a single point and print the result.
+ * @brief Print the BDF derivatives of the temperature and of the enthalpy,
+ * sum_p b_p T_p and sum_p b_p H(T_p), for a single point.
  *
  * @param[in,out] model Phase change specific heat model.
  *
@@ -108,39 +105,24 @@ secant_specific_heat(PhaseChangeSpecificHeat &model,
  * @param[in] bdf_coefs BDF coefficients.
  */
 void
-check_enthalpy_time_derivative(PhaseChangeSpecificHeat   &model,
-                               const std::vector<double> &temperatures,
-                               const Vector<double>      &bdf_coefs)
+print_bdf_derivatives(PhaseChangeSpecificHeat   &model,
+                      const std::vector<double> &temperatures,
+                      const Vector<double>      &bdf_coefs)
 {
-  const std::vector<double>        present_temperature = {temperatures[0]};
-  std::vector<std::vector<double>> previous_temperatures(
-    maximum_number_of_previous_solutions(), std::vector<double>(1, 0.));
-  for (unsigned int p = 1; p < temperatures.size(); ++p)
-    previous_temperatures[p - 1][0] = temperatures[p];
+  std::vector<double> enthalpies(temperatures.size());
+  model.vector_enthalpy(temperatures, enthalpies);
 
-  std::vector<double> enthalpy_time_derivative(1);
-  model.vector_enthalpy_time_derivative(present_temperature,
-                                        previous_temperatures,
-                                        bdf_coefs,
-                                        enthalpy_time_derivative);
-
-  double expected        = 0.;
   double bdf_temperature = 0.;
+  double bdf_enthalpy    = 0.;
   for (unsigned int p = 0; p < bdf_coefs.size(); ++p)
     {
-      expected += bdf_coefs[p] * model.enthalpy(temperatures[p]);
       bdf_temperature += bdf_coefs[p] * temperatures[p];
+      bdf_enthalpy += bdf_coefs[p] * enthalpies[p];
     }
 
   deallog << "  BDF" << bdf_coefs.size() - 1
           << " : sum b_p T_p = " << bdf_temperature
-          << " , D_H = " << enthalpy_time_derivative[0]
-          << " , sum b_p H(T_p) = " << expected << " , match = "
-          << (std::abs(enthalpy_time_derivative[0] - expected) <=
-                  1e-12 * std::max(1., std::abs(expected)) ?
-                "true" :
-                "false")
-          << std::endl;
+          << " , sum b_p H(T_p) = " << bdf_enthalpy << std::endl;
 }
 
 void
@@ -188,7 +170,7 @@ test()
                 << " , T_p2 = " << history[2] << " , secant Cp = "
                 << secant_specific_heat(model, history[0], history[1])
                 << std::endl;
-        check_enthalpy_time_derivative(model, history, bdf2_coefs);
+        print_bdf_derivatives(model, history, bdf2_coefs);
       }
   }
 
@@ -270,30 +252,15 @@ test()
       }
   }
 
-  deallog << "Enthalpy time derivative" << std::endl;
-  {
-    PhaseChangeSpecificHeat model(different_phases);
-    model.provide_simulation_control(simulation_control);
-    // History crossing the solidus and the liquidus
-    const std::vector<double> history = {2.2, 1.6, 1.1, 0.7};
-    for (const std::vector<double> &time_steps :
-         {std::vector<double>{1., 1., 1.}, std::vector<double>{0.1, 0.2, 0.3}})
-      {
-        deallog << " Time steps " << time_steps[0] << " " << time_steps[1]
-                << " " << time_steps[2] << std::endl;
-        for (const Method method : {Method::bdf1, Method::bdf2, Method::bdf3})
-          check_enthalpy_time_derivative(
-            model, history, calculate_bdf_coefficients(method, time_steps));
-      }
-  }
-
-  deallog << "Derivative of the enthalpy" << std::endl;
+  deallog << "Enthalpy and its derivative" << std::endl;
   {
     PhaseChangeSpecificHeat model(different_phases);
     model.provide_simulation_control(simulation_control);
     // Solid, solidus, mushy zone, liquidus and liquid
     const std::vector<double> temperature = {0.5, 1., 1.5, 2., 2.5};
+    std::vector<double>       enthalpy_values(temperature.size());
     std::vector<double>       enthalpy_derivative(temperature.size());
+    model.vector_enthalpy(temperature, enthalpy_values);
     model.vector_enthalpy_temperature_derivative(temperature,
                                                  enthalpy_derivative);
     // H(T) is piecewise linear, so a one-sided difference over an interval
@@ -301,14 +268,16 @@ test()
     const double temperature_increment = 1e-3;
     for (unsigned int i = 0; i < temperature.size(); ++i)
       {
+        const double enthalpy = model.enthalpy(temperature[i]);
         const double right_derivative =
-          (model.enthalpy(temperature[i] + temperature_increment) -
-           model.enthalpy(temperature[i])) /
+          (model.enthalpy(temperature[i] + temperature_increment) - enthalpy) /
           temperature_increment;
-        deallog << " T = " << temperature[i]
+        deallog << " T = " << temperature[i] << " , H = " << enthalpy_values[i]
+                << " , H match = "
+                << (enthalpy_values[i] == enthalpy ? "true" : "false")
                 << " , dH/dT = " << enthalpy_derivative[i]
                 << " , right derivative of H = " << right_derivative
-                << " , match = "
+                << " , dH/dT match = "
                 << (std::abs(enthalpy_derivative[i] - right_derivative) <=
                         1e-8 * right_derivative ?
                       "true" :
@@ -321,38 +290,17 @@ test()
   {
     const double         specific_heat = 5.;
     ConstantSpecificHeat model(specific_heat);
-    const Vector<double> bdf3_coefs =
-      calculate_bdf_coefficients(Method::bdf3, {0.1, 0.2, 0.3});
 
-    const std::vector<double>        present_temperature   = {2.2, -1.};
-    std::vector<std::vector<double>> previous_temperatures = {{1.6, -0.5},
-                                                              {1.1, 0.},
-                                                              {0.7, 0.25}};
-    std::vector<double>              enthalpy_time_derivative(2);
-    model.vector_enthalpy_time_derivative(present_temperature,
-                                          previous_temperatures,
-                                          bdf3_coefs,
-                                          enthalpy_time_derivative);
-    for (unsigned int i = 0; i < present_temperature.size(); ++i)
-      {
-        double expected = bdf3_coefs[0] * present_temperature[i];
-        for (unsigned int p = 1; p < bdf3_coefs.size(); ++p)
-          expected += bdf3_coefs[p] * previous_temperatures[p - 1][i];
-        expected *= specific_heat;
-        deallog << " D_H = " << enthalpy_time_derivative[i]
-                << " , Cp sum b_p T_p = " << expected << " , match = "
-                << (std::abs(enthalpy_time_derivative[i] - expected) <=
-                        1e-12 * std::max(1., std::abs(expected)) ?
-                      "true" :
-                      "false")
-                << std::endl;
-      }
-
-    std::vector<double> enthalpy_derivative(present_temperature.size());
-    model.vector_enthalpy_temperature_derivative(present_temperature,
+    const std::vector<double> temperature = {2.2, -1.};
+    std::vector<double>       enthalpy_values(temperature.size());
+    std::vector<double>       enthalpy_derivative(temperature.size());
+    model.vector_enthalpy(temperature, enthalpy_values);
+    model.vector_enthalpy_temperature_derivative(temperature,
                                                  enthalpy_derivative);
-    for (const double derivative : enthalpy_derivative)
-      deallog << " dH/dT = " << derivative << std::endl;
+    for (unsigned int i = 0; i < temperature.size(); ++i)
+      deallog << " T = " << temperature[i] << " , H = " << enthalpy_values[i]
+              << " , Cp T = " << specific_heat * temperature[i]
+              << " , dH/dT = " << enthalpy_derivative[i] << std::endl;
   }
 
   deallog << "OK" << std::endl;

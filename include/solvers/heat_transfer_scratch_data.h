@@ -6,7 +6,6 @@
 
 #include <core/ale.h>
 #include <core/physical_property_model.h>
-#include <core/simulation_control.h>
 #include <core/vector.h>
 
 #include <solvers/cls_filter.h>
@@ -262,15 +261,13 @@ public:
    *
    * This method calculates the physical properties that may be required by the
    * heat transfer problem. Namely the density, specific heat, thermal
-   * conductivity and viscosity (for viscous dissipation). For BDF schemes, it
-   * also calculates the BDF approximation of the time derivative of the
-   * enthalpy used by the time term.
+   * conductivity and viscosity (for viscous dissipation). It also calculates
+   * the enthalpy at the present and previous temperatures and its derivative
+   * with respect to the temperature, used by the time term of BDF schemes.
    *
-   * @param[in] simulation_control Simulation control providing the
-   * time-stepping method and the BDF coefficients.
    */
   void
-  calculate_physical_properties(const SimulationControl &simulation_control);
+  calculate_physical_properties();
 
 
   // Physical properties
@@ -281,27 +278,30 @@ public:
   std::vector<double>                  thermal_conductivity;
   std::vector<double>                  density;
   std::vector<double>                  dynamic_viscosity;
-  // BDF approximation of the time derivative of the enthalpy (without the
-  // density), sum_p b_p H(T_p), used by the time term of BDF schemes
-  std::vector<double> enthalpy_time_derivative;
+  // Enthalpy at the present and previous temperatures, used by the time term
+  // of BDF schemes, sum_p b_p H(T_p)
+  std::vector<double>              present_enthalpy_values;
+  std::vector<std::vector<double>> previous_enthalpy_values;
   // Derivative of the enthalpy with respect to the temperature, dH/dT, used
   // by the Jacobian of the time term of BDF schemes
   std::vector<double> enthalpy_temperature_derivative;
 
   // Auxiliary property vector for CLS simulations
-  std::vector<double> specific_heat_0;
-  std::vector<double> thermal_conductivity_0;
-  std::vector<double> density_0;
-  std::vector<double> dynamic_viscosity_0;
-  std::vector<double> enthalpy_time_derivative_0;
-  std::vector<double> enthalpy_temperature_derivative_0;
+  std::vector<double>              specific_heat_0;
+  std::vector<double>              thermal_conductivity_0;
+  std::vector<double>              density_0;
+  std::vector<double>              dynamic_viscosity_0;
+  std::vector<double>              present_enthalpy_values_0;
+  std::vector<std::vector<double>> previous_enthalpy_values_0;
+  std::vector<double>              enthalpy_temperature_derivative_0;
 
-  std::vector<double> specific_heat_1;
-  std::vector<double> thermal_conductivity_1;
-  std::vector<double> density_1;
-  std::vector<double> dynamic_viscosity_1;
-  std::vector<double> enthalpy_time_derivative_1;
-  std::vector<double> enthalpy_temperature_derivative_1;
+  std::vector<double>              specific_heat_1;
+  std::vector<double>              thermal_conductivity_1;
+  std::vector<double>              density_1;
+  std::vector<double>              dynamic_viscosity_1;
+  std::vector<double>              present_enthalpy_values_1;
+  std::vector<std::vector<double>> previous_enthalpy_values_1;
+  std::vector<double>              enthalpy_temperature_derivative_1;
 
   // Physical properties for time-harmonic Maxwell's equations. Note that only
   // the imaginary part of the electric permittivity and magnetic permeability

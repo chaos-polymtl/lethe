@@ -3,7 +3,6 @@
 
 #include <core/ale.h>
 #include <core/bdf.h>
-#include <core/time_integration_utilities.h>
 #include <core/utilities.h>
 
 #include <solvers/heat_transfer_scratch_data.h>
@@ -115,11 +114,14 @@ HeatTransferScratchData<dim>::allocate()
 
   // Initial arrays for physical properties
   this->specific_heat                   = std::vector<double>(n_q_points);
-  this->enthalpy_time_derivative        = std::vector<double>(n_q_points);
+  this->present_enthalpy_values         = std::vector<double>(n_q_points);
   this->enthalpy_temperature_derivative = std::vector<double>(n_q_points);
   this->thermal_conductivity            = std::vector<double>(n_q_points);
   this->density                         = std::vector<double>(n_q_points);
   this->dynamic_viscosity               = std::vector<double>(n_q_points);
+  this->previous_enthalpy_values =
+    std::vector<std::vector<double>>(maximum_number_of_previous_solutions(),
+                                     std::vector<double>(n_q_points));
 
   // Velocity for BDF schemes
   this->previous_temperature_values =
@@ -304,18 +306,24 @@ HeatTransferScratchData<dim>::enable_cls(
   phase_gradient_values = std::vector<Tensor<1, dim>>(this->n_q_points);
 
   // Allocate physical properties
-  specific_heat_0                   = std::vector<double>(n_q_points);
-  density_0                         = std::vector<double>(n_q_points);
-  thermal_conductivity_0            = std::vector<double>(n_q_points);
-  dynamic_viscosity_0               = std::vector<double>(n_q_points);
-  enthalpy_time_derivative_0        = std::vector<double>(n_q_points);
+  specific_heat_0           = std::vector<double>(n_q_points);
+  density_0                 = std::vector<double>(n_q_points);
+  thermal_conductivity_0    = std::vector<double>(n_q_points);
+  dynamic_viscosity_0       = std::vector<double>(n_q_points);
+  present_enthalpy_values_0 = std::vector<double>(n_q_points);
+  previous_enthalpy_values_0 =
+    std::vector<std::vector<double>>(maximum_number_of_previous_solutions(),
+                                     std::vector<double>(n_q_points));
   enthalpy_temperature_derivative_0 = std::vector<double>(n_q_points);
 
-  specific_heat_1                   = std::vector<double>(n_q_points);
-  density_1                         = std::vector<double>(n_q_points);
-  thermal_conductivity_1            = std::vector<double>(n_q_points);
-  dynamic_viscosity_1               = std::vector<double>(n_q_points);
-  enthalpy_time_derivative_1        = std::vector<double>(n_q_points);
+  specific_heat_1           = std::vector<double>(n_q_points);
+  density_1                 = std::vector<double>(n_q_points);
+  thermal_conductivity_1    = std::vector<double>(n_q_points);
+  dynamic_viscosity_1       = std::vector<double>(n_q_points);
+  present_enthalpy_values_1 = std::vector<double>(n_q_points);
+  previous_enthalpy_values_1 =
+    std::vector<std::vector<double>>(maximum_number_of_previous_solutions(),
+                                     std::vector<double>(n_q_points));
   enthalpy_temperature_derivative_1 = std::vector<double>(n_q_points);
 
   // Create filter
@@ -342,18 +350,24 @@ HeatTransferScratchData<dim>::enable_cls(
   phase_gradient_values = std::vector<Tensor<1, dim>>(this->n_q_points);
 
   // Allocate physical properties
-  specific_heat_0                   = std::vector<double>(n_q_points);
-  density_0                         = std::vector<double>(n_q_points);
-  thermal_conductivity_0            = std::vector<double>(n_q_points);
-  dynamic_viscosity_0               = std::vector<double>(n_q_points);
-  enthalpy_time_derivative_0        = std::vector<double>(n_q_points);
+  specific_heat_0           = std::vector<double>(n_q_points);
+  density_0                 = std::vector<double>(n_q_points);
+  thermal_conductivity_0    = std::vector<double>(n_q_points);
+  dynamic_viscosity_0       = std::vector<double>(n_q_points);
+  present_enthalpy_values_0 = std::vector<double>(n_q_points);
+  previous_enthalpy_values_0 =
+    std::vector<std::vector<double>>(maximum_number_of_previous_solutions(),
+                                     std::vector<double>(n_q_points));
   enthalpy_temperature_derivative_0 = std::vector<double>(n_q_points);
 
-  specific_heat_1                   = std::vector<double>(n_q_points);
-  density_1                         = std::vector<double>(n_q_points);
-  thermal_conductivity_1            = std::vector<double>(n_q_points);
-  dynamic_viscosity_1               = std::vector<double>(n_q_points);
-  enthalpy_time_derivative_1        = std::vector<double>(n_q_points);
+  specific_heat_1           = std::vector<double>(n_q_points);
+  density_1                 = std::vector<double>(n_q_points);
+  thermal_conductivity_1    = std::vector<double>(n_q_points);
+  dynamic_viscosity_1       = std::vector<double>(n_q_points);
+  present_enthalpy_values_1 = std::vector<double>(n_q_points);
+  previous_enthalpy_values_1 =
+    std::vector<std::vector<double>>(maximum_number_of_previous_solutions(),
+                                     std::vector<double>(n_q_points));
   enthalpy_temperature_derivative_1 = std::vector<double>(n_q_points);
 
   // Create filter
@@ -432,14 +446,23 @@ HeatTransferScratchData<dim>::reinit_time_harmonic_maxwell(
 
 template <int dim>
 void
-HeatTransferScratchData<dim>::calculate_physical_properties(
-  const SimulationControl &simulation_control)
+HeatTransferScratchData<dim>::calculate_physical_properties()
 {
-  // The time term of BDF schemes uses the BDF approximation of the time
-  // derivative of the enthalpy
-  const bool calculate_enthalpy_time_derivative =
-    time_stepping_is_bdf(simulation_control.get_assembly_method());
-  const Vector<double> &bdf_coefs = simulation_control.get_bdf_coefficients();
+  // Enthalpy at the present and previous temperatures and its derivative with
+  // respect to the temperature, used by the time term of BDF schemes
+  const auto calculate_enthalpy =
+    [&](SpecificHeatModel                &specific_heat_model,
+        std::vector<double>              &present_enthalpy,
+        std::vector<std::vector<double>> &previous_enthalpy,
+        std::vector<double>              &enthalpy_derivative) {
+      specific_heat_model.vector_enthalpy(present_temperature_values,
+                                          present_enthalpy);
+      for (unsigned int p = 0; p < previous_temperature_values.size(); ++p)
+        specific_heat_model.vector_enthalpy(previous_temperature_values[p],
+                                            previous_enthalpy[p]);
+      specific_heat_model.vector_enthalpy_temperature_derivative(
+        present_temperature_values, enthalpy_derivative);
+    };
 
   set_field_vector(field::temperature,
                    this->present_temperature_values,
@@ -487,17 +510,10 @@ HeatTransferScratchData<dim>::calculate_physical_properties(
 
               density_model->vector_value(fields, density);
               specific_heat_model->vector_value(fields, specific_heat);
-              if (calculate_enthalpy_time_derivative)
-                {
-                  specific_heat_model->vector_enthalpy_time_derivative(
-                    present_temperature_values,
-                    previous_temperature_values,
-                    bdf_coefs,
-                    enthalpy_time_derivative);
-                  specific_heat_model->vector_enthalpy_temperature_derivative(
-                    present_temperature_values,
-                    enthalpy_temperature_derivative);
-                }
+              calculate_enthalpy(*specific_heat_model,
+                                 present_enthalpy_values,
+                                 previous_enthalpy_values,
+                                 enthalpy_temperature_derivative);
               thermal_conductivity_model->vector_value(fields,
                                                        thermal_conductivity);
               rheology_model->get_dynamic_viscosity_vector(
@@ -541,18 +557,10 @@ HeatTransferScratchData<dim>::calculate_physical_properties(
                 density_models[0]->get_density_ref(),
                 fields,
                 dynamic_viscosity_0);
-              if (calculate_enthalpy_time_derivative)
-                {
-                  specific_heat_models[0]->vector_enthalpy_time_derivative(
-                    present_temperature_values,
-                    previous_temperature_values,
-                    bdf_coefs,
-                    enthalpy_time_derivative_0);
-                  specific_heat_models[0]
-                    ->vector_enthalpy_temperature_derivative(
-                      present_temperature_values,
-                      enthalpy_temperature_derivative_0);
-                }
+              calculate_enthalpy(*specific_heat_models[0],
+                                 present_enthalpy_values_0,
+                                 previous_enthalpy_values_0,
+                                 enthalpy_temperature_derivative_0);
 
               density_models[1]->vector_value(fields, density_1);
               specific_heat_models[1]->vector_value(fields, specific_heat_1);
@@ -562,18 +570,10 @@ HeatTransferScratchData<dim>::calculate_physical_properties(
                 density_models[1]->get_density_ref(),
                 fields,
                 dynamic_viscosity_1);
-              if (calculate_enthalpy_time_derivative)
-                {
-                  specific_heat_models[1]->vector_enthalpy_time_derivative(
-                    present_temperature_values,
-                    previous_temperature_values,
-                    bdf_coefs,
-                    enthalpy_time_derivative_1);
-                  specific_heat_models[1]
-                    ->vector_enthalpy_temperature_derivative(
-                      present_temperature_values,
-                      enthalpy_temperature_derivative_1);
-                }
+              calculate_enthalpy(*specific_heat_models[1],
+                                 present_enthalpy_values_1,
+                                 previous_enthalpy_values_1,
+                                 enthalpy_temperature_derivative_1);
 
               // Blend the physical properties using the CLS field
               for (unsigned int q = 0; q < this->n_q_points; ++q)
@@ -599,18 +599,20 @@ HeatTransferScratchData<dim>::calculate_physical_properties(
                                              this->dynamic_viscosity_0[q],
                                              this->dynamic_viscosity_1[q]);
 
-                  if (calculate_enthalpy_time_derivative)
-                    {
-                      enthalpy_time_derivative[q] = calculate_point_property(
-                        filtered_phase_value,
-                        this->enthalpy_time_derivative_0[q],
-                        this->enthalpy_time_derivative_1[q]);
-                      enthalpy_temperature_derivative[q] =
-                        calculate_point_property(
-                          filtered_phase_value,
-                          this->enthalpy_temperature_derivative_0[q],
-                          this->enthalpy_temperature_derivative_1[q]);
-                    }
+                  present_enthalpy_values[q] = calculate_point_property(
+                    filtered_phase_value,
+                    this->present_enthalpy_values_0[q],
+                    this->present_enthalpy_values_1[q]);
+                  for (unsigned int p = 0; p < previous_enthalpy_values.size();
+                       ++p)
+                    previous_enthalpy_values[p][q] = calculate_point_property(
+                      filtered_phase_value,
+                      this->previous_enthalpy_values_0[p][q],
+                      this->previous_enthalpy_values_1[p][q]);
+                  enthalpy_temperature_derivative[q] = calculate_point_property(
+                    filtered_phase_value,
+                    this->enthalpy_temperature_derivative_0[q],
+                    this->enthalpy_temperature_derivative_1[q]);
                 }
             }
             break;
@@ -630,16 +632,10 @@ HeatTransferScratchData<dim>::calculate_physical_properties(
 
       density_model->vector_value(fields, density);
       specific_heat_model->vector_value(fields, specific_heat);
-      if (calculate_enthalpy_time_derivative)
-        {
-          specific_heat_model->vector_enthalpy_time_derivative(
-            present_temperature_values,
-            previous_temperature_values,
-            bdf_coefs,
-            enthalpy_time_derivative);
-          specific_heat_model->vector_enthalpy_temperature_derivative(
-            present_temperature_values, enthalpy_temperature_derivative);
-        }
+      calculate_enthalpy(*specific_heat_model,
+                         present_enthalpy_values,
+                         previous_enthalpy_values,
+                         enthalpy_temperature_derivative);
       thermal_conductivity_model->vector_value(fields, thermal_conductivity);
       rheology_model->get_dynamic_viscosity_vector(
         density_model->get_density_ref(), fields, dynamic_viscosity);
