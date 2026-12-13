@@ -284,7 +284,7 @@ public:
   std::vector<std::vector<double>> previous_enthalpy_values;
   // Derivative of the enthalpy with respect to the temperature, dH/dT, used
   // by the Jacobian of the time term of BDF schemes
-  std::vector<double> enthalpy_temperature_derivative;
+  std::vector<double> enthalpy_derivative_with_temperature;
 
   // Auxiliary property vector for CLS simulations
   std::vector<double>              specific_heat_0;
@@ -293,7 +293,7 @@ public:
   std::vector<double>              dynamic_viscosity_0;
   std::vector<double>              present_enthalpy_values_0;
   std::vector<std::vector<double>> previous_enthalpy_values_0;
-  std::vector<double>              enthalpy_temperature_derivative_0;
+  std::vector<double>              enthalpy_derivative_with_temperature_0;
 
   std::vector<double>              specific_heat_1;
   std::vector<double>              thermal_conductivity_1;
@@ -301,7 +301,7 @@ public:
   std::vector<double>              dynamic_viscosity_1;
   std::vector<double>              present_enthalpy_values_1;
   std::vector<std::vector<double>> previous_enthalpy_values_1;
-  std::vector<double>              enthalpy_temperature_derivative_1;
+  std::vector<double>              enthalpy_derivative_with_temperature_1;
 
   // Physical properties for time-harmonic Maxwell's equations. Note that only
   // the imaginary part of the electric permittivity and magnetic permeability

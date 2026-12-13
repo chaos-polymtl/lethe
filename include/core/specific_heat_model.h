@@ -63,12 +63,13 @@ public:
    *
    * @param[in] temperature Temperature at each point.
    *
-   * @param[out] enthalpy_derivative Value of \f$dH/dT\f$ at each point.
+   * @param[out] enthalpy_derivative_with_temperature Value of \f$dH/dT\f$ at
+   * each point.
    */
   virtual void
-  vector_enthalpy_temperature_derivative(
+  vector_enthalpy_derivative_with_temperature(
     const std::vector<double> &temperature,
-    std::vector<double>       &enthalpy_derivative) = 0;
+    std::vector<double>       &enthalpy_derivative_with_temperature) = 0;
 };
 
 
@@ -199,15 +200,17 @@ public:
    *
    * @param[in] temperature Temperature at each point.
    *
-   * @param[out] enthalpy_derivative Value of \f$dH/dT\f$ at each point.
+   * @param[out] enthalpy_derivative_with_temperature Value of \f$dH/dT\f$ at
+   * each point.
    */
   void
-  vector_enthalpy_temperature_derivative(
+  vector_enthalpy_derivative_with_temperature(
     const std::vector<double> &temperature,
-    std::vector<double>       &enthalpy_derivative) override
+    std::vector<double>       &enthalpy_derivative_with_temperature) override
   {
-    AssertDimension(enthalpy_derivative.size(), temperature.size());
-    std::ranges::fill(enthalpy_derivative, specific_heat);
+    AssertDimension(enthalpy_derivative_with_temperature.size(),
+                    temperature.size());
+    std::ranges::fill(enthalpy_derivative_with_temperature, specific_heat);
   }
 
 private:
@@ -239,7 +242,7 @@ private:
  *
  * The time term of the energy equation is assembled in enthalpy form, as
  * \f$\rho \sum_{p} b_p H(T_p)\f$ (see vector_enthalpy()), and its Jacobian
- * uses \f$dH/dT\f$ (see vector_enthalpy_temperature_derivative()). The
+ * uses \f$dH/dT\f$ (see vector_enthalpy_derivative_with_temperature()). The
  * specific heat returned by value() and vector_value(), which is used in the
  * other terms (convection and stabilization), is the secant of the
  * enthalpy between the current and the previous time:
@@ -357,25 +360,27 @@ public:
    *
    * @param[in] temperature Temperature at each point.
    *
-   * @param[out] enthalpy_derivative Value of \f$dH/dT\f$ at each point.
+   * @param[out] enthalpy_derivative_with_temperature Value of \f$dH/dT\f$ at
+   * each point.
    */
   void
-  vector_enthalpy_temperature_derivative(
+  vector_enthalpy_derivative_with_temperature(
     const std::vector<double> &temperature,
-    std::vector<double>       &enthalpy_derivative) override
+    std::vector<double>       &enthalpy_derivative_with_temperature) override
   {
-    AssertDimension(enthalpy_derivative.size(), temperature.size());
+    AssertDimension(enthalpy_derivative_with_temperature.size(),
+                    temperature.size());
     const double mushy_zone_specific_heat =
       0.5 * (param.cp_l + param.cp_s) +
       param.latent_enthalpy / (param.T_liquidus - param.T_solidus);
     for (unsigned int i = 0; i < temperature.size(); ++i)
       {
         if (temperature[i] >= param.T_liquidus)
-          enthalpy_derivative[i] = param.cp_l;
+          enthalpy_derivative_with_temperature[i] = param.cp_l;
         else if (temperature[i] >= param.T_solidus)
-          enthalpy_derivative[i] = mushy_zone_specific_heat;
+          enthalpy_derivative_with_temperature[i] = mushy_zone_specific_heat;
         else
-          enthalpy_derivative[i] = param.cp_s;
+          enthalpy_derivative_with_temperature[i] = param.cp_s;
       }
   }
 

@@ -259,10 +259,11 @@ test()
     // Solid, solidus, mushy zone, liquidus and liquid
     const std::vector<double> temperature = {0.5, 1., 1.5, 2., 2.5};
     std::vector<double>       enthalpy_values(temperature.size());
-    std::vector<double>       enthalpy_derivative(temperature.size());
+    std::vector<double>       enthalpy_derivative_with_temperature(
+      temperature.size());
     model.vector_enthalpy(temperature, enthalpy_values);
-    model.vector_enthalpy_temperature_derivative(temperature,
-                                                 enthalpy_derivative);
+    model.vector_enthalpy_derivative_with_temperature(
+      temperature, enthalpy_derivative_with_temperature);
     // H(T) is piecewise linear, so a one-sided difference over an interval
     // within a single piece gives its right derivative up to round-off
     const double temperature_increment = 1e-3;
@@ -275,11 +276,11 @@ test()
         deallog << " T = " << temperature[i] << " , H = " << enthalpy_values[i]
                 << " , H match = "
                 << (enthalpy_values[i] == enthalpy ? "true" : "false")
-                << " , dH/dT = " << enthalpy_derivative[i]
+                << " , dH/dT = " << enthalpy_derivative_with_temperature[i]
                 << " , right derivative of H = " << right_derivative
                 << " , dH/dT match = "
-                << (std::abs(enthalpy_derivative[i] - right_derivative) <=
-                        1e-8 * right_derivative ?
+                << (std::abs(enthalpy_derivative_with_temperature[i] -
+                             right_derivative) <= 1e-8 * right_derivative ?
                       "true" :
                       "false")
                 << std::endl;
@@ -293,14 +294,16 @@ test()
 
     const std::vector<double> temperature = {2.2, -1.};
     std::vector<double>       enthalpy_values(temperature.size());
-    std::vector<double>       enthalpy_derivative(temperature.size());
+    std::vector<double>       enthalpy_derivative_with_temperature(
+      temperature.size());
     model.vector_enthalpy(temperature, enthalpy_values);
-    model.vector_enthalpy_temperature_derivative(temperature,
-                                                 enthalpy_derivative);
+    model.vector_enthalpy_derivative_with_temperature(
+      temperature, enthalpy_derivative_with_temperature);
     for (unsigned int i = 0; i < temperature.size(); ++i)
       deallog << " T = " << temperature[i] << " , H = " << enthalpy_values[i]
               << " , Cp T = " << specific_heat * temperature[i]
-              << " , dH/dT = " << enthalpy_derivative[i] << std::endl;
+              << " , dH/dT = " << enthalpy_derivative_with_temperature[i]
+              << std::endl;
   }
 
   deallog << "OK" << std::endl;
