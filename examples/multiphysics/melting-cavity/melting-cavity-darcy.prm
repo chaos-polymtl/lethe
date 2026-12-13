@@ -130,6 +130,7 @@ end
 
 subsection post-processing
   set calculate algebraic melt volume = true
+  set calculate geometric melt volume = true
   set verbosity                       = verbose
 end
 
