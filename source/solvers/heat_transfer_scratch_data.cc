@@ -454,14 +454,14 @@ HeatTransferScratchData<dim>::calculate_physical_properties()
     [&](SpecificHeatModel                &specific_heat_model,
         std::vector<double>              &present_enthalpy,
         std::vector<std::vector<double>> &previous_enthalpy,
-        std::vector<double> &enthalpy_derivative_with_temperature) {
+        std::vector<double>              &derivative_with_temperature) {
       specific_heat_model.vector_enthalpy(present_temperature_values,
                                           present_enthalpy);
       for (unsigned int p = 0; p < previous_temperature_values.size(); ++p)
         specific_heat_model.vector_enthalpy(previous_temperature_values[p],
                                             previous_enthalpy[p]);
       specific_heat_model.vector_enthalpy_derivative_with_temperature(
-        present_temperature_values, enthalpy_derivative_with_temperature);
+        present_temperature_values, derivative_with_temperature);
     };
 
   set_field_vector(field::temperature,
