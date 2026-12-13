@@ -217,8 +217,6 @@ HeatTransferAssemblerBDF<dim>::assemble_matrix(
 
   const std::vector<double> &density       = scratch_data.density;
   const std::vector<double> &specific_heat = scratch_data.specific_heat;
-  const std::vector<double> &grad_specific_heat_temperature =
-    scratch_data.grad_specific_heat_temperature;
   const std::vector<double> &enthalpy_time_derivative =
     scratch_data.enthalpy_time_derivative;
 
@@ -242,14 +240,9 @@ HeatTransferAssemblerBDF<dim>::assemble_matrix(
       // The time term is assembled in enthalpy form: rho * sum_p b_p H(T_p)
       strong_residual[q] += rho * enthalpy_time_derivative[q];
 
-      // Since H(T) = H(T_p1) + cp(T, T_p1) * (T - T_p1), with cp the secant
-      // specific heat, the derivative of the time term with respect to T is
-      // rho * b_0 * (cp + dcp/dT * (T - T_p1))
+      // The derivative of the time term with respect to T is rho * b_0 * dH/dT
       const double rho_enthalpy_temperature_derivative =
-        rho *
-        (specific_heat[q] + grad_specific_heat_temperature[q] *
-                              (scratch_data.present_temperature_values[q] -
-                               scratch_data.previous_temperature_values[0][q]));
+        rho * scratch_data.enthalpy_temperature_derivative[q];
 
       for (unsigned int j = 0; j < n_dofs; ++j)
         {

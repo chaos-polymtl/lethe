@@ -19,7 +19,11 @@
  *   1e-6] when |T - T_p1| < 1e-6, including T = T_p1 = T_solidus;
  * - that the enthalpy time derivative equals sum_p b_p H(T_p) for BDF1, BDF2
  *   and BDF3, with constant and variable time steps;
- * - that the constant specific heat model returns cp sum_p b_p T_p.
+ * - that the derivative of the enthalpy dH/dT, used by the Jacobian of the
+ *   time term, equals the right derivative of H(T), including at the solidus
+ *   and at the liquidus;
+ * - that the constant specific heat model returns cp sum_p b_p T_p and
+ *   dH/dT = cp.
  */
 
 // Lethe
@@ -283,6 +287,36 @@ test()
       }
   }
 
+  deallog << "Derivative of the enthalpy" << std::endl;
+  {
+    PhaseChangeSpecificHeat model(different_phases);
+    model.provide_simulation_control(simulation_control);
+    // Solid, solidus, mushy zone, liquidus and liquid
+    const std::vector<double> temperature = {0.5, 1., 1.5, 2., 2.5};
+    std::vector<double>       enthalpy_derivative(temperature.size());
+    model.vector_enthalpy_temperature_derivative(temperature,
+                                                 enthalpy_derivative);
+    // H(T) is piecewise linear, so a one-sided difference over an interval
+    // within a single piece gives its right derivative up to round-off
+    const double temperature_increment = 1e-3;
+    for (unsigned int i = 0; i < temperature.size(); ++i)
+      {
+        const double right_derivative =
+          (model.enthalpy(temperature[i] + temperature_increment) -
+           model.enthalpy(temperature[i])) /
+          temperature_increment;
+        deallog << " T = " << temperature[i]
+                << " , dH/dT = " << enthalpy_derivative[i]
+                << " , right derivative of H = " << right_derivative
+                << " , match = "
+                << (std::abs(enthalpy_derivative[i] - right_derivative) <=
+                        1e-8 * right_derivative ?
+                      "true" :
+                      "false")
+                << std::endl;
+      }
+  }
+
   deallog << "Constant specific heat" << std::endl;
   {
     const double         specific_heat = 5.;
@@ -313,6 +347,12 @@ test()
                       "false")
                 << std::endl;
       }
+
+    std::vector<double> enthalpy_derivative(present_temperature.size());
+    model.vector_enthalpy_temperature_derivative(present_temperature,
+                                                 enthalpy_derivative);
+    for (const double derivative : enthalpy_derivative)
+      deallog << " dH/dT = " << derivative << std::endl;
   }
 
   deallog << "OK" << std::endl;

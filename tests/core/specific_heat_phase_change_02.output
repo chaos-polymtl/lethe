@@ -21,7 +21,15 @@ DEAL:: Time steps 0.100000 0.200000 0.300000
 DEAL::  BDF1 : sum b_p T_p = 6.00000 , D_H = 414.000 , sum b_p H(T_p) = 414.000 , match = true
 DEAL::  BDF2 : sum b_p T_p = 7.16667 , D_H = 467.000 , sum b_p H(T_p) = 467.000 , match = true
 DEAL::  BDF3 : sum b_p T_p = 7.63333 , D_H = 471.500 , sum b_p H(T_p) = 471.500 , match = true
+DEAL::Derivative of the enthalpy
+DEAL:: T = 0.500000 , dH/dT = 1.00000 , right derivative of H = 1.00000 , match = true
+DEAL:: T = 1.00000 , dH/dT = 102.000 , right derivative of H = 102.000 , match = true
+DEAL:: T = 1.50000 , dH/dT = 102.000 , right derivative of H = 102.000 , match = true
+DEAL:: T = 2.00000 , dH/dT = 3.00000 , right derivative of H = 3.00000 , match = true
+DEAL:: T = 2.50000 , dH/dT = 3.00000 , right derivative of H = 3.00000 , match = true
 DEAL::Constant specific heat
 DEAL:: D_H = 38.1667 , Cp sum b_p T_p = 38.1667 , match = true
 DEAL:: D_H = -30.4167 , Cp sum b_p T_p = -30.4167 , match = true
+DEAL:: dH/dT = 5.00000
+DEAL:: dH/dT = 5.00000
 DEAL::OK

@@ -72,6 +72,19 @@ public:
     const std::vector<std::vector<double>> &previous_temperatures,
     const Vector<double>                   &bdf_coefs,
     std::vector<double>                    &enthalpy_time_derivative) = 0;
+
+  /**
+   * @brief Compute the derivative of the enthalpy with respect to the
+   * temperature, \f$dH/dT\f$, at each point.
+   *
+   * @param[in] temperature Temperature at each point.
+   *
+   * @param[out] enthalpy_derivative Value of \f$dH/dT\f$ at each point.
+   */
+  virtual void
+  vector_enthalpy_temperature_derivative(
+    const std::vector<double> &temperature,
+    std::vector<double>       &enthalpy_derivative) = 0;
 };
 
 
@@ -216,6 +229,22 @@ public:
           bdf_temperature += bdf_coefs[p] * previous_temperatures[p - 1][i];
         enthalpy_time_derivative[i] = specific_heat * bdf_temperature;
       }
+  }
+
+  /**
+   * @brief Compute \f$dH/dT = c_\mathrm{p}\f$ at each point.
+   *
+   * @param[in] temperature Temperature at each point.
+   *
+   * @param[out] enthalpy_derivative Value of \f$dH/dT\f$ at each point.
+   */
+  void
+  vector_enthalpy_temperature_derivative(
+    const std::vector<double> &temperature,
+    std::vector<double>       &enthalpy_derivative) override
+  {
+    AssertDimension(enthalpy_derivative.size(), temperature.size());
+    std::ranges::fill(enthalpy_derivative, specific_heat);
   }
 
 private:
@@ -376,6 +405,34 @@ public:
           bdf_enthalpy +=
             bdf_coefs[p] * enthalpy(previous_temperatures[p - 1][i]);
         enthalpy_time_derivative[i] = bdf_enthalpy;
+      }
+  }
+
+  /**
+   * @brief Compute the derivative of the enthalpy with respect to the
+   * temperature at each point, consistently with enthalpy().
+   *
+   * @param[in] temperature Temperature at each point.
+   *
+   * @param[out] enthalpy_derivative Value of \f$dH/dT\f$ at each point.
+   */
+  void
+  vector_enthalpy_temperature_derivative(
+    const std::vector<double> &temperature,
+    std::vector<double>       &enthalpy_derivative) override
+  {
+    AssertDimension(enthalpy_derivative.size(), temperature.size());
+    const double mushy_zone_specific_heat =
+      0.5 * (param.cp_l + param.cp_s) +
+      param.latent_enthalpy / (param.T_liquidus - param.T_solidus);
+    for (unsigned int i = 0; i < temperature.size(); ++i)
+      {
+        if (temperature[i] >= param.T_liquidus)
+          enthalpy_derivative[i] = param.cp_l;
+        else if (temperature[i] >= param.T_solidus)
+          enthalpy_derivative[i] = mushy_zone_specific_heat;
+        else
+          enthalpy_derivative[i] = param.cp_s;
       }
   }
 

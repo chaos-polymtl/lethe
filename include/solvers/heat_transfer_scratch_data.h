@@ -281,28 +281,27 @@ public:
   std::vector<double>                  thermal_conductivity;
   std::vector<double>                  density;
   std::vector<double>                  dynamic_viscosity;
-  // Gradient of the specific heat with respect to the temperature
-  // This is calculated by deriving the specific heat by the temperature
-  // (dCp/dT)
-  std::vector<double> grad_specific_heat_temperature;
   // BDF approximation of the time derivative of the enthalpy (without the
   // density), sum_p b_p H(T_p), used by the time term of BDF schemes
   std::vector<double> enthalpy_time_derivative;
+  // Derivative of the enthalpy with respect to the temperature, dH/dT, used
+  // by the Jacobian of the time term of BDF schemes
+  std::vector<double> enthalpy_temperature_derivative;
 
   // Auxiliary property vector for CLS simulations
   std::vector<double> specific_heat_0;
   std::vector<double> thermal_conductivity_0;
   std::vector<double> density_0;
   std::vector<double> dynamic_viscosity_0;
-  std::vector<double> grad_specific_heat_temperature_0;
   std::vector<double> enthalpy_time_derivative_0;
+  std::vector<double> enthalpy_temperature_derivative_0;
 
   std::vector<double> specific_heat_1;
   std::vector<double> thermal_conductivity_1;
   std::vector<double> density_1;
   std::vector<double> dynamic_viscosity_1;
-  std::vector<double> grad_specific_heat_temperature_1;
   std::vector<double> enthalpy_time_derivative_1;
+  std::vector<double> enthalpy_temperature_derivative_1;
 
   // Physical properties for time-harmonic Maxwell's equations. Note that only
   // the imaginary part of the electric permittivity and magnetic permeability
