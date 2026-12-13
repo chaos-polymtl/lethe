@@ -253,8 +253,8 @@ HeatTransferAssemblerBDF<dim>::assemble_matrix(
 
       for (unsigned int j = 0; j < n_dofs; ++j)
         {
-          strong_jacobian[q][j] +=
-            rho_cp * bdf_coefs[0] * scratch_data.phi_T[q][j];
+          strong_jacobian[q][j] += rho_enthalpy_temperature_derivative *
+                                   bdf_coefs[0] * scratch_data.phi_T[q][j];
         }
 
       const double tau_ggls =
