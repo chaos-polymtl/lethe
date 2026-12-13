@@ -158,7 +158,7 @@ public:
   std::vector<std::pair<
     typename Triangulation<dim, spacedim>::active_cell_iterator,
     std::vector<typename Triangulation<spacedim>::active_cell_iterator>>>
-  map_solid_in_background_triangulation(
+  map_background_cells_to_triangles(
     const BackgroundCellsSearchTree<spacedim> &background_cells_search_tree);
 
   /**

@@ -18,7 +18,7 @@
  * each triangle: 0 if the line crosses the triangle in the cell, then
  * 1, 2, 3, etc., for the next cells.
  *
- * 1. Mapping. map_solid_in_background_triangulation() maps a triangle to the
+ * 1. Mapping. map_background_cells_to_triangles() maps a triangle to the
  *    background cells whose center is closer to the triangle than the cell
  *    diameter. Here, diameter = sqrt(3) = 1.73, thus the cell this their
  *    distance equal to 0 or 1. It only maps the triangles of a SerialSolid, so
@@ -135,7 +135,7 @@ test()
   const auto left_triangle  = solid_triangulation.begin_active();
   const auto right_triangle = std::next(left_triangle);
 
-  // 1. Mapping that map_solid_in_background_triangulation() would compute:
+  // 1. Mapping that map_background_cells_to_triangles() would compute:
   // the cells whose center is at distance 0 or 1 from the triangle
   const typename DEM::dem_data_structures<
     3>::triangles_to_their_background_cells mapped_triangles = {

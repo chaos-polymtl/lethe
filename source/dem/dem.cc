@@ -714,7 +714,7 @@ DEMSolver<dim, PropertiesIndex>::execute_contact_detection_and_search()
       for (unsigned int i_solid = 0; i_solid < solid_surfaces.size(); ++i_solid)
         {
           mapped_background_cells_onto_triangles[i_solid] =
-            solid_surfaces[i_solid]->map_solid_in_background_triangulation(
+            solid_surfaces[i_solid]->map_background_cells_to_triangles(
               background_cells_search_tree);
         }
 
@@ -725,7 +725,7 @@ DEMSolver<dim, PropertiesIndex>::execute_contact_detection_and_search()
       for (unsigned int i_solid = 0; i_solid < solid_volumes.size(); ++i_solid)
         {
           solid_volumes_mesh_info[i_solid] =
-            solid_volumes[i_solid]->map_solid_in_background_triangulation(
+            solid_volumes[i_solid]->map_background_cells_to_triangles(
               background_cells_search_tree);
         }
     }

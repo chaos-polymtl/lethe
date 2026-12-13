@@ -63,7 +63,7 @@ test()
   // Calculate the intersections between the background triangulation and the
   // floating solid
   const auto mapped_triangles =
-    solid.map_solid_in_background_triangulation(background_cells_search_tree);
+    solid.map_background_cells_to_triangles(background_cells_search_tree);
 
   // Store the intersections as (background cell, solid cell) pairs
   std::vector<std::pair<typename Triangulation<3>::active_cell_iterator,
