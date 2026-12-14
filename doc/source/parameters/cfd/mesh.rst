@@ -339,12 +339,19 @@ Waveguide in a Cylindrical Cavity
     set grid arguments     = 0.04318 : 0.1 : 0.069 : 0.0363 : 0.0363 : 39.2 : 0.27 : 5 : 1 : 3 : 2 : 0.04932 : 0.08636 : 0.04932 : 5 : 7 : 5
   end
 
-This three-dimensional mesh is a waveguide embedded in a cylindrical cavity. The geometry consists of three sections joined along the z-axis: a bottom cylinder, a central cylinder into which the rectangular-based waveguide is embedded, and a top cylinder. The waveguide lies along the x-axis, between the port at ``x = 0`` and the lateral wall of the cylinder, which passes through the corners ``(rectangle_length, 0)`` and ``(rectangle_length, rectangle_width)`` of the waveguide.
+This three-dimensional mesh is a waveguide embedded in a cylindrical cavity. The geometry consists of three sections joined along the z-axis: a bottom cylinder, a central cylinder into which the rectangular-based waveguide is embedded, and a top cylinder. The waveguide lies along the x-axis, between the port at ``x = 0`` and the lateral wall of the cylinder, which passes through the corners ``(rectangle_length, 0)`` and ``(rectangle_length, rectangle_width)`` of the waveguide. The axis of the cylinder is therefore parallel to z and passes through ``(rectangle_length + sqrt(outer_radius^2 - rectangle_width^2 / 4), rectangle_width / 2)``.
 
 The cross section of the cylinder is a structured O-grid, designed so that its cells are close to squares:
 
 * an inner rectangle around the axis, divided into columns and rows. A band of rows of width ``rectangle_width`` continues the waveguide through the cylinder, and a strip of rows lies on each side of the band;
 * a ring of layers of cells between the inner rectangle and the lateral wall. The rows of the band end on the lateral wall at the same height, so that the band ends at the corners of the waveguide. The corners of the inner rectangle are joined to the lateral wall at the angle ``corner_angle`` from the x-axis, and they are pulled inward so that the cells of the ring at the corners are less skewed.
+
+The following figure shows the coarse cross section of the middle section, for the ``grid arguments`` given above, and the arguments that set each of its parts. The dotted circle is the lateral wall: the faces of the coarse mesh that lie on it are flat, and they follow the wall once the mesh is refined.
+
+.. figure:: images/mesh_pipe_waveguide_cross_section.png
+    :alt: Cross section of the pipe_and_waveguide mesh, with its O-grid and its grid arguments
+    :align: center
+    :width: 90%
 
 In the middle section, the waveguide is divided into the rows of the band, which it shares with the cylinder at their junction, and into columns. The number of columns is chosen so that its cells are close to squares. The following ``grid arguments`` can be prescribed:
 

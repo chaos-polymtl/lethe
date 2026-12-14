@@ -3,14 +3,17 @@
 
 # Post-processing of the heated rotating drum example. The script reads the
 # particle outputs of the heating simulation and plots:
-#   1. the energy received by the particles, E(t) = sum of m cp (T - T0), and
-#      the heating power P(t) = dE/dt. It also prints the wall temperature that
-#      delivers, during the same time, the energy of a microwave source of
-#      constant power;
+#   1. the heating power P(t) = dE/dt, where E(t) = sum of m cp (T - T0) is the
+#      energy received by the particles, and the time-averaged power from the
+#      start of the heating, E(t) / t. Both are divided by the mean power during
+#      the first second of the heating, P_1s;
 #   2. the mean, minimum, maximum, and 10th and 90th percentiles of the particle
-#      temperature, and the relative spread of its rise;
-#   3. the mean particle temperature against the distance to the lateral wall
-#      of the drum, and against the position along its axis, at a few times.
+#      temperature;
+#   3. the mean and standard deviation of the particle temperature against the
+#      radial position r / R, where r is the distance to the axis of the drum
+#      and R its radius, and against the axial position l / H, where l is the
+#      distance to the bottom end cap and H the length of the drum, at a few
+#      times.
 # The figures and the time evolution (heating-time-series.dat) are written in
 # the folder where the script is launched.
 #
@@ -23,6 +26,7 @@ import xml.etree.ElementTree as ElementTree
 import matplotlib.pyplot as plt
 import numpy as np
 import pyvista as pv
+from matplotlib.colors import LinearSegmentedColormap
 
 ######################################################################
 # Parameters
@@ -33,21 +37,22 @@ output_folder = "output"
 pvd_file = "out.pvd"
 
 # Only one output out of output_step is read for the time evolution. The
-# heating writes an output every 0.05 s (1201 outputs). Reading one output
-# takes about 0.35 s, so reading all of them takes about 7 min.
+# heating writes an output every 0.05 s (1200 outputs). Reading one output
+# takes about 0.8 s, so reading all of them takes about 15 min.
 output_step = 1
 
 # Heating times (s) at which the temperature profiles are plotted. The closest
 # output is used.
 profile_times = [5.0, 15.0, 30.0, 60.0]
 
-# Initial temperature of the particles and wall temperature of the simulation
-# (°C), as in the parameter files
+# Initial temperature of the particles and wall temperature (°C), as in the
+# parameter files
 initial_temperature = 20.0
 wall_temperature = 120.0
 
-# Power (W) of the microwave source whose energy the walls must deliver
-microwave_power = 1000.0
+# The power is divided by the mean power during the first
+# reference_power_duration seconds of the heating
+reference_power_duration = 1.0
 
 # Drum: axis (parallel to z), radius and position of the end caps (m)
 axis_x = 0.115535
@@ -56,19 +61,24 @@ drum_radius = 0.069
 z_bottom = -0.04932
 z_top = 0.13568
 
-# Waveguide opening along z (m), shown on the axial profile
-waveguide_z_start = 0.0
-waveguide_z_end = 0.08636
-
-# Width of the bins of the profiles (m): one particle diameter for the distance
-# to the lateral wall
-wall_distance_bin_width = 0.001
-z_bin_width = 0.0025
+# Width of the bins of the profiles (m): one particle diameter for the radial
+# position
+radial_bin_width = 0.001
+axial_bin_width = 0.0025
 
 # The particles closer than this distance (m) to an end cap are not used for
-# the profile against the distance to the lateral wall, since the end caps heat
-# them too
+# the profile against the radial position, since the end caps heat them too
 end_cap_margin = 0.02
+
+# The bins with fewer particles are not plotted, since their mean is noisy
+minimum_particles_per_bin = 100
+
+# Colors of the curves of the heating power and of the temperature statistics
+# (ColorBrewer Dark2, as in other Lethe examples)
+colors = ["#1b9e77", "#d95f02", "#7570b3"]
+
+# Colors of the temperature profiles, from the earliest to the latest time
+profile_palette = ["#feedde", "#fdbe85", "#fd8d3c", "#e6550d", "#a63603"]
 
 plt.rcParams["font.size"] = 14
 plt.rcParams["lines.linewidth"] = 2
@@ -76,14 +86,31 @@ plt.rcParams["savefig.bbox"] = "tight"
 plt.rcParams["savefig.dpi"] = 150
 
 
-def binned_mean(positions, values, bin_edges):
-    """Mean of the values of the particles whose position falls in each bin,
-    NaN for the empty bins."""
+def binned_mean_and_std(positions, values, bin_edges):
+    """Mean and standard deviation of the values of the particles whose
+    position falls in each bin, NaN for the bins with fewer than
+    minimum_particles_per_bin particles."""
     count, _ = np.histogram(positions, bins=bin_edges)
     total, _ = np.histogram(positions, bins=bin_edges, weights=values)
+    total_of_squares, _ = np.histogram(positions, bins=bin_edges,
+                                       weights=values**2)
     mean = np.full(len(count), np.nan)
-    mean[count > 0] = total[count > 0] / count[count > 0]
-    return mean
+    std = np.full(len(count), np.nan)
+    filled = count >= minimum_particles_per_bin
+    mean[filled] = total[filled] / count[filled]
+    variance = total_of_squares[filled] / count[filled] - mean[filled]**2
+    std[filled] = np.sqrt(np.maximum(variance, 0.0))
+    return mean, std
+
+
+def plot_mean_and_std(ax, position, mean, std, color):
+    """Mean as a solid line, mean plus or minus the standard deviation as
+    dashed lines with the area between them shaded."""
+    ax.fill_between(position, mean - std, mean + std, color=color, alpha=0.25,
+                    linewidth=0)
+    ax.plot(position, mean - std, "--", color=color, linewidth=1)
+    ax.plot(position, mean + std, "--", color=color, linewidth=1)
+    ax.plot(position, mean, color=color)
 
 
 ######################################################################
@@ -121,6 +148,13 @@ else:
 heating_outputs = list(range(first_heating_output, len(time), output_step))
 if heating_outputs[-1] != len(time) - 1:
     heating_outputs.append(len(time) - 1)
+
+# The output closest to the end of the reference duration is always read, so
+# that the reference power does not depend on output_step
+heating_output_times = time[first_heating_output:] - heating_start_time
+reference_output = first_heating_output + np.argmin(
+    np.abs(heating_output_times - reference_power_duration))
+heating_outputs = sorted(set(heating_outputs) | {reference_output})
 
 ######################################################################
 # Time evolution of the energy and of the temperature
@@ -162,36 +196,20 @@ percentile_90 = np.array(percentile_90)
 
 power = np.gradient(energy, heating_time)
 
-# Calibration of the wall temperature. The heat transfer coefficients depend on
-# the contacts, but not on the temperature, and the motion of the particles does
-# not depend on the temperature either. The temperature rise of every particle
-# is therefore proportional to the temperature difference T_w - T0, and so is
-# the energy received by the particles: with a wall temperature T_w, it is
-# E(t) (T_w - T0) / (T_w,ref - T0), where E(t) is the energy of this simulation
-# (wall temperature T_w,ref). The walls deliver the energy of the microwave
-# source, P t_heat, at the end of the heating when
-#   T_w = T0 + (T_w,ref - T0) P t_heat / E(t_heat).
-heating_duration = heating_time[-1]
-microwave_energy = microwave_power * heating_duration
-calibration_factor = microwave_energy / energy[-1]
-calibrated_wall_temperature = (initial_temperature
-                               + (wall_temperature - initial_temperature)
-                               * calibration_factor)
-calibrated_mean_temperature = (initial_temperature
-                               + (mean_temperature[-1] - initial_temperature)
-                               * calibration_factor)
+# Mean power during the first seconds of the heating, when the walls heat cold
+# particles
+reference_power = (np.interp(reference_power_duration, heating_time, energy)
+                   / reference_power_duration)
 
+heating_duration = heating_time[-1]
 print("=" * 80)
 print(f"Heating from t = {heating_start_time:.4f} s, "
       f"for {heating_duration:.4f} s")
 print(f"Energy received by the particles: {energy[-1] / 1000:.3f} kJ "
       f"(mean power {energy[-1] / heating_duration:.1f} W)")
+print(f"Mean power during the first {reference_power_duration:g} s of the "
+      f"heating: {reference_power:.1f} W")
 print(f"Mean particle temperature at the end: {mean_temperature[-1]:.2f} °C")
-print(f"Energy of the {microwave_power:.0f} W microwave source: "
-      f"{microwave_energy / 1000:.3f} kJ")
-print(f"Calibrated wall temperature: {calibrated_wall_temperature:.2f} °C")
-print(f"Mean particle temperature at the end with the calibrated wall "
-      f"temperature: {calibrated_mean_temperature:.2f} °C")
 print("=" * 80)
 
 np.savetxt("heating-time-series.dat",
@@ -204,84 +222,60 @@ np.savetxt("heating-time-series.dat",
                   "90th percentile of T (C)")
 
 ######################################################################
-# Figure 1: energy and heating power
+# Figure 1: heating power
 
-fig, (ax_energy, ax_power) = plt.subplots(1, 2, figsize=(14, 5))
-
-ax_energy.plot(heating_time, energy / 1000,
-               label=f"Lethe, $T_w$ = {wall_temperature:.0f} °C")
-ax_energy.plot(heating_time, calibration_factor * energy / 1000, "--",
-               label=f"Rescaled, $T_w$ = {calibrated_wall_temperature:.0f} °C")
-ax_energy.plot(heating_time, microwave_power * heating_time / 1000, "k:",
-               label=f"Microwave source, {microwave_power:.0f} W")
-ax_energy.set_xlabel("Heating time (s)")
-ax_energy.set_ylabel("Energy received by the particles (kJ)")
-ax_energy.legend()
-ax_energy.grid()
-
-ax_power.plot(heating_time, power,
-              label=f"Lethe, $T_w$ = {wall_temperature:.0f} °C")
-ax_power.plot(heating_time, calibration_factor * power, "--",
-              label=f"Rescaled, $T_w$ = {calibrated_wall_temperature:.0f} °C")
-ax_power.axhline(microwave_power, color="k", linestyle=":",
-                 label=f"Microwave source, {microwave_power:.0f} W")
-ax_power.set_xlabel("Heating time (s)")
-ax_power.set_ylabel("Heating power (W)")
-ax_power.legend()
-ax_power.grid()
-
-fig.savefig("energy-and-power.png")
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.plot(heating_time, power / reference_power, color=colors[0],
+        label="Heating power, $P(t)$")
+# The time-averaged power is not defined at t = 0
+ax.plot(heating_time[1:], energy[1:] / heating_time[1:] / reference_power,
+        "--", color=colors[1],
+        label=r"Time-averaged power, $\bar{P}(t) = E(t)/t$")
+ax.set_xlabel("Heating time (s)")
+ax.set_ylabel(r"Power / $P_\mathrm{1s}$")
+ax.legend()
+ax.grid()
+fig.savefig("heating-power.png")
 
 ######################################################################
 # Figure 2: temperature statistics
 
-fig, (ax_temperature, ax_spread) = plt.subplots(1, 2, figsize=(14, 5))
-
-# The distribution of the temperature is skewed (most particles stay cold while
-# those near the walls are hot), so the band shows the 10th and 90th
-# percentiles rather than the mean plus or minus the standard deviation
-ax_temperature.fill_between(heating_time, percentile_10, percentile_90,
-                            alpha=0.3, label="10th to 90th percentile")
-ax_temperature.plot(heating_time, mean_temperature, label="Mean")
-ax_temperature.plot(heating_time, minimum_temperature, "--", label="Minimum")
-ax_temperature.plot(heating_time, maximum_temperature, "--", label="Maximum")
-ax_temperature.axhline(wall_temperature, color="k", linestyle=":",
-                       label="Wall")
-ax_temperature.set_ylim(top=initial_temperature
-                        + 1.6 * (wall_temperature - initial_temperature))
-ax_temperature.set_xlabel("Heating time (s)")
-ax_temperature.set_ylabel("Particle temperature (°C)")
-ax_temperature.legend(loc="upper center", ncol=3, fontsize=11)
-ax_temperature.grid()
-
-# Relative spread of the temperature rise of the particles. It does not depend
-# on the wall temperature, since all the temperature rises are proportional to
-# T_w - T0. The initial time, where the mean temperature rise is zero, is
-# skipped.
-ax_spread.plot(heating_time[1:],
-               standard_deviation[1:]
-               / (mean_temperature[1:] - initial_temperature))
-ax_spread.set_xlabel("Heating time (s)")
-ax_spread.set_ylabel(r"$\sigma_T \, / \, (\langle T \rangle - T_0)$")
-ax_spread.grid()
-
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.fill_between(heating_time, percentile_10, percentile_90, color=colors[0],
+                alpha=0.25, linewidth=0, label="10th to 90th percentile")
+ax.plot(heating_time, maximum_temperature, "--", color=colors[1],
+        label="Maximum")
+ax.plot(heating_time, mean_temperature, color=colors[0], label="Mean")
+ax.plot(heating_time, minimum_temperature, "--", color=colors[2],
+        label="Minimum")
+ax.axhline(wall_temperature, color="k", linestyle=":", label="Wall")
+ax.set_xlabel("Heating time (s)")
+ax.set_ylabel("Particle temperature (°C)")
+ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5))
+ax.grid()
 fig.savefig("temperature-statistics.png")
 
 ######################################################################
-# Figure 3: temperature profiles
+# Figure 3: temperature profiles, one column per time, so that the standard
+# deviations of the different times do not overlap
 
-fig, (ax_wall, ax_axial) = plt.subplots(1, 2, figsize=(14, 5))
+drum_length = z_top - z_bottom
+n_radial_bins = round(drum_radius / radial_bin_width)
+radial_edges = np.linspace(0.0, drum_radius, n_radial_bins + 1)
+radial_centers = 0.5 * (radial_edges[1:] + radial_edges[:-1])
+n_axial_bins = round(drum_length / axial_bin_width)
+axial_edges = np.linspace(0.0, drum_length, n_axial_bins + 1)
+axial_centers = 0.5 * (axial_edges[1:] + axial_edges[:-1])
 
-wall_distance_edges = np.arange(0.0, drum_radius + wall_distance_bin_width,
-                                wall_distance_bin_width)
-wall_distance_centers = 0.5 * (wall_distance_edges[1:]
-                               + wall_distance_edges[:-1])
-n_z_bins = round((z_top - z_bottom) / z_bin_width)
-z_edges = np.linspace(z_bottom, z_top, n_z_bins + 1)
-z_centers = 0.5 * (z_edges[1:] + z_edges[:-1])
+# One color per time, from the palette, the lightest color excluded
+profile_colors = LinearSegmentedColormap.from_list("profiles", profile_palette)(
+    np.linspace(0.4, 1.0, len(profile_times)))
 
-heating_output_times = time[first_heating_output:] - heating_start_time
-for profile_time in profile_times:
+fig, axes = plt.subplots(2, len(profile_times),
+                         figsize=(4 * len(profile_times), 8),
+                         sharex="row", sharey=True)
+
+for column, profile_time in enumerate(profile_times):
     i = first_heating_output + np.argmin(np.abs(heating_output_times
                                                 - profile_time))
     print(f"Reading {output_files[i]}")
@@ -290,35 +284,41 @@ for profile_time in profile_times:
     y = data.points[:, 1]
     z = data.points[:, 2]
     temperature = np.asarray(data["temperature"], dtype=float)
-    label = f"t = {time[i] - heating_start_time:.1f} s"
+    color = profile_colors[column]
 
-    wall_distance = drum_radius - np.hypot(x - axis_x, y - axis_y)
+    # Radial position r, away from the end caps
+    radial_position = np.hypot(x - axis_x, y - axis_y)
     away_from_end_caps = ((z > z_bottom + end_cap_margin)
                           & (z < z_top - end_cap_margin))
-    ax_wall.plot(1000 * wall_distance_centers,
-                 binned_mean(wall_distance[away_from_end_caps],
-                             temperature[away_from_end_caps],
-                             wall_distance_edges),
-                 label=label)
+    mean, std = binned_mean_and_std(radial_position[away_from_end_caps],
+                                    temperature[away_from_end_caps],
+                                    radial_edges)
+    ax_radial = axes[0, column]
+    plot_mean_and_std(ax_radial, radial_centers / drum_radius, mean, std,
+                      color)
+    ax_radial.set_title(f"t = {time[i] - heating_start_time:.0f} s")
+    ax_radial.set_xlabel("$r/R$")
+    ax_radial.grid()
 
-    ax_axial.plot(1000 * (z_centers - z_bottom),
-                  binned_mean(z, temperature, z_edges),
-                  label=label)
+    # Axial position l, measured from the bottom end cap
+    mean, std = binned_mean_and_std(z - z_bottom, temperature, axial_edges)
+    ax_axial = axes[1, column]
+    plot_mean_and_std(ax_axial, axial_centers / drum_length, mean, std, color)
+    ax_axial.set_xlabel("$l/H$")
+    ax_axial.grid()
 
-ax_wall.set_xlabel("Distance to the lateral wall (mm)")
-ax_wall.set_ylabel("Mean particle temperature (°C)")
-ax_wall.legend()
-ax_wall.grid()
+axes[0, 0].set_ylabel("Particle temperature (°C)")
+axes[1, 0].set_ylabel("Particle temperature (°C)")
 
-ax_axial.axvspan(1000 * (waveguide_z_start - z_bottom),
-                 1000 * (waveguide_z_end - z_bottom),
-                 color="grey", alpha=0.15, label="Waveguide opening")
-ax_axial.set_xlabel("Distance to the bottom end cap (mm)")
-ax_axial.set_ylabel("Mean particle temperature (°C)")
-ax_axial.legend()
-ax_axial.grid()
+# Legend of the line styles, above the figure
+mean_line, = axes[0, 0].plot([], [], color="grey", label="Mean")
+std_line, = axes[0, 0].plot([], [], "--", color="grey", linewidth=1,
+                            label="Mean ± standard deviation")
+fig.legend(handles=[mean_line, std_line], loc="lower center",
+           bbox_to_anchor=(0.5, 1.0), ncol=2)
+fig.tight_layout()
 
 fig.savefig("temperature-profiles.png")
 
-print("Figures written: energy-and-power.png, temperature-statistics.png, "
+print("Figures written: heating-power.png, temperature-statistics.png, "
       "temperature-profiles.png")

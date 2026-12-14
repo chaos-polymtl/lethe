@@ -2,7 +2,9 @@
 Heated Rotating Drum
 ====================
 
-This example simulates the heating of silicon carbide (SiC) particles in a rotating drum whose walls are kept at a constant temperature, using the discrete element method (DEM) with heat transfer. The drum is joined to a rectangular waveguide, as in a microwave heating setup, and the temperature of its walls is chosen so that they deliver the same energy as a :math:`1000` W microwave source. More information on the multiphysics DEM parameters and on the heat transfer model is given in the :doc:`DEM parameters <../../../parameters/dem/dem>` and in the :doc:`theory guide <../../../theory/multiphase/dem/dem>`.
+This example simulates the heating of silicon carbide (SiC) particles in a rotating drum whose walls are kept at a constant temperature, using the discrete element method (DEM) with heat transfer. The drum uses the Lethe mesh :ref:`pipe_and_waveguide <pipe-waveguide>`, which is a drum joined to a rectangular waveguide. This setup is used for a comparison to a microwave heating reactor. 
+
+Additional information on the multiphysics DEM parameters and on the heat transfer model is given in the :doc:`DEM parameters <../../../parameters/dem/dem>` and in the :doc:`theory guide <../../../theory/multiphase/dem/dem>`.
 
 
 ----------------------------------
@@ -34,44 +36,18 @@ All files mentioned below are located in the example's folder (``examples/dem-mp
 Description of the Case
 -------------------------
 
-The drum has a radius :math:`R = 69` mm and a length :math:`L = 185` mm, the size of a laboratory drum. Its axis is parallel to :math:`z`. A WR-340 rectangular waveguide (:math:`43.18 \times 86.36` mm, the standard size at :math:`2.45` GHz), :math:`50` mm long, is joined to its lateral wall, with its narrow side along the circumference of the drum. Gravity is :math:`\mathbf{g} = 9.81 \mathbf{e_x}`, so that the waveguide is at the top of the drum. In a microwave heating setup, the waves would enter the waveguide through its end at :math:`x = 0`, called the port. Here, the waveguide only gives the drum its final shape, and a floating wall closes its opening so that the particles stay in the drum.
+The drum has a radius :math:`R = 69` mm and a length :math:`H = 185` mm, the size of a laboratory drum. Its axis is parallel to :math:`z`. A WR-340 rectangular waveguide (:math:`43.18 \times 86.36` mm, the standard size at :math:`2.45` GHz), :math:`50` mm long, is joined to its lateral wall, with its narrow side along the circumference of the drum. Gravity is :math:`\mathbf{g} = 9.81 \mathbf{e_x}`, so that the waveguide is at the top of the drum following the mesh orientation. In a microwave heating setup, the waves would enter the waveguide through its end at :math:`x = 0`, called the port. Here, the waveguide is not used, and a floating wall closes its opening so that the particles stay in the drum.
 
 This example is run in two stages:
 
 - During the loading (:math:`0-1` s), :math:`950\,000` SiC particles with a diameter of :math:`1` mm are inserted at :math:`20°C` in two batches, and settle under gravity. The bed fills about :math:`30\%` of the drum.
-- During the heating (:math:`1-61` s), the drum rotates at :math:`\omega = 0.843` rad/s, which corresponds to a Froude number :math:`\mathrm{Fr} = \omega^2 R / g = 0.005`, in the rolling regime [#mellmann2001]_. The bed first turns with the drum as a solid body. After a first avalanche, it rolls continuously from about :math:`1` s of rotation onward, with its free surface inclined at about :math:`25°` to the horizontal. The lateral wall and the two end caps of the drum are at :math:`T_w = 120°C`, and the particles are heated by conduction through their contacts with the walls and with each other.
+- During the heating (:math:`1-61` s), the drum rotates at :math:`\omega = 0.843` rad/s, which corresponds to a Froude number :math:`\mathrm{Fr} = \omega^2 R / g = 0.005`, in the rolling regime [#mellmann2001]_. The bed first turns with the drum as a solid body. After a first avalanche, it rolls continuously from about :math:`1` s of rotation onward, with its free surface inclined at about :math:`25°` to the horizontal. The lateral wall and the two end caps of the drum are maintained at :math:`T_w = 120°C`, and the particles are heated by conduction through their contacts with the walls and with each other.
 
-..
-    TODO: add a snapshot of the bed at the end of the loading and during the
-    heating, for example:
+The following figure shows the bed at the end of the loading, at rest and at :math:`20°C`, and at the end of the heating, inclined by the rotation. The particles are coloured by their temperature. On the free surface, the particles close to the end caps, which are heated too, are the hottest.
 
-    .. figure:: images/heated-rotating-drum.png
-        :width: 500
-        :align: center
-
-
-Calibration of the Wall Temperature
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The wall temperature that delivers the energy of a microwave source of power :math:`P` during the heating time :math:`t_\mathrm{heat}` is found from a single simulation. The temperature :math:`T_i` of a particle :math:`i`, of mass :math:`m_i` and specific heat :math:`c_{p}`, evolves as
-
-.. math::
-
-    m_i c_{p} \frac{\mathrm{d} T_i}{\mathrm{d} t} = \sum_j H_{ij} \left( T_j - T_i \right) + \sum_w H_{iw} \left( T_w - T_i \right)
-
-where :math:`H_{ij}` is the thermal conductance of the contact with the particle :math:`j`, and :math:`H_{iw}` the conductance of the contact with the wall :math:`w`. These conductances depend on the contacts, which do not depend on the temperature, and the properties of the particles, walls and gas are constant. The equations are therefore linear in the temperature rise :math:`T_i - T_0`, where :math:`T_0 = 20°C` is the initial temperature of all the particles, and their only source is the temperature difference :math:`T_w - T_0`. Consequently, the temperature rise of every particle is proportional to :math:`T_w - T_0`, and so is the energy received by the particles:
-
-.. math::
-
-    E(t) = \sum_i m_i c_{p} \left( T_i(t) - T_0 \right) = \frac{T_w - T_0}{T_{w,\mathrm{ref}} - T_0} E_\mathrm{ref}(t)
-
-where :math:`E_\mathrm{ref}` is the energy received with the wall temperature :math:`T_{w,\mathrm{ref}}`. The walls deliver the energy of the microwave source, :math:`E(t_\mathrm{heat}) = P t_\mathrm{heat}`, when
-
-.. math::
-
-    T_w = T_0 + \left( T_{w,\mathrm{ref}} - T_0 \right) \frac{P t_\mathrm{heat}}{E_\mathrm{ref}(t_\mathrm{heat})}
-
-This example is the reference simulation, with :math:`T_{w,\mathrm{ref}} = 120°C`, and the post-processing script computes :math:`T_w` for :math:`P = 1000` W and :math:`t_\mathrm{heat} = 60` s.
+.. figure:: images/heated-rotating-drum.png
+    :width: 700
+    :align: center
 
 
 --------------
@@ -81,7 +57,7 @@ Parameter File
 Mesh
 ~~~~
 
-The mesh is generated by Lethe with the :ref:`pipe_and_waveguide <pipe-waveguide>` grid type. The cross section of the drum is a structured O-grid, whose layout was optimized so that its cells are close to cubes. After three refinements, the mesh has :math:`493\,568` cells, and the smallest cell is :math:`1.28` times the diameter of the particles.
+The mesh is generated by Lethe with the :ref:`pipe_and_waveguide <pipe-waveguide>` grid type, for which we refer the user to the documentation for additional information of its arguments. The cross section of the drum is a structured O-grid, whose layout was optimized so that its cells are close to cubes. After three refinements, the mesh has :math:`493\,568` cells, and the smallest cell is :math:`1.28` times the diameter of the particles.
 
 .. code-block:: text
 
@@ -92,8 +68,6 @@ The mesh is generated by Lethe with the :ref:`pipe_and_waveguide <pipe-waveguide
       set initial refinement                  = 3
       set expand particle-wall contact search = true
     end
-
-The first two grid arguments are the width (along :math:`y`) and the length (along :math:`x`) of the waveguide, and the third one is the radius of the drum. The last six arguments are the heights of the bottom section of the drum, of the waveguide and of the top section of the drum, and their numbers of slices. The other arguments define the layout of the O-grid. The axis of the drum passes through the point :math:`(x, y) = (0.05 + \sqrt{0.069^2 - 0.02159^2}, 0.02159) = (0.115535, 0.02159)`: it moves if the length of the waveguide is changed.
 
 The boundary ids of the mesh are:
 
@@ -122,7 +96,7 @@ The time step, :math:`7 \times 10^{-6}` s, is :math:`14.7\%` of the Rayleigh tim
       set output boundaries = true
     end
 
-and the heating lasts :math:`8\,571\,429` iterations (:math:`60` s), so that it ends at iteration :math:`142\,857 + 8\,571\,429 = 8\,714\,286`. The outputs of the heating are written in a different folder, every :math:`0.05` s of simulated time (``output control = time``), which gives :math:`1201` outputs of about :math:`46` MB each (:math:`55` GB in total).
+and the heating lasts :math:`8\,571\,429` iterations (:math:`60` s), so that it ends at iteration :math:`142\,857 + 8\,571\,429 = 8\,714\,286`. The outputs of the heating are written in a different folder, every :math:`0.05` s of simulated time (``output control = time``), which gives :math:`1200` outputs.
 
 .. code-block:: text
 
@@ -182,8 +156,6 @@ The particles are made of SiC, the walls of stainless steel, and the gas between
 - the restitution coefficients (:math:`0.9`): assumed values, not calibrated for SiC;
 - the friction coefficients (:math:`0.3` for the particles and :math:`0.8` for the walls) and rolling friction coefficients (:math:`0.05` for the particles and :math:`0.1` for the walls): not calibrated for SiC, but chosen so that the bed rolls with the drum instead of slipping on its wall.
 
-Lethe computes the friction and rolling friction coefficients of a particle-wall contact as the harmonic mean of the particle and wall values, :math:`2ab/(a+b)`, which gives :math:`0.44` for the friction and :math:`0.067` for the rolling friction. With a wall friction coefficient of :math:`0.5` and rolling friction coefficients of :math:`0.01`, the bed slips on the wall of the drum: the particles touching the wall roll between the wall and the bed, like ball bearings, and the bed barely rotates. The rolling friction coefficients are increased to prevent this, but stay small, as for nearly spherical particles.
-
 .. code-block:: text
 
     subsection lagrangian physical properties
@@ -225,11 +197,6 @@ Lethe computes the friction and rolling friction coefficients of a particle-wall
       set molecular mean free path gas = 68.e-9
     end
 
-.. note::
-
-    The specific heat of each particle is stored in the particle when it is inserted. It is therefore read from the parameter file of the loading, and changing it in the parameter file of the heating has no effect.
-
-
 Model Parameters
 ~~~~~~~~~~~~~~~~
 
@@ -255,7 +222,6 @@ The heat transfer between the particles and with the walls is computed by the mu
     end
 
 The load balancing frequency is :math:`100\,000` iterations during the heating.
-
 
 Insertion Info
 ~~~~~~~~~~~~~~
@@ -286,7 +252,7 @@ During the loading, the particles are inserted in two batches of :math:`475\,000
 DEM Boundary Conditions
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-During the heating, the lateral wall (``3``) and the end caps (``1`` and ``2``) of the drum rotate around its axis at :math:`\omega = \sqrt{\mathrm{Fr} \, g / R} = 0.843131` rad/s, and their temperature is imposed with the ``temperature`` thermal boundary type (see :doc:`../../../parameters/dem/boundary_conditions`). The mesh does not move: the rotation only sets the velocity of the walls in the contact forces. The port (``0``) and the walls of the waveguide (``4``) are fixed and adiabatic, which is the default.
+During the heating, the lateral wall (``3``) and the end caps (``1`` and ``2``) of the drum rotate around its axis at :math:`\omega = \sqrt{\mathrm{Fr} \, g / R} = 0.843131` rad/s, and their temperature is imposed with the ``temperature`` thermal boundary type (see :doc:`../../../parameters/dem/boundary_conditions`). The port (``0``) and the walls of the waveguide (``4``) are fixed and adiabatic, which is the default.
 
 .. code-block:: text
 
@@ -307,7 +273,13 @@ During the heating, the lateral wall (``3``) and the end caps (``1`` and ``2``) 
 
 .. warning::
 
-    The ``point on rotational vector`` must be on the axis of the drum. Otherwise, the walls get a spurious translational velocity, and the drum rotates more slowly than intended.
+    The ``point on rotational vector`` must be on the axis of the drum, which is shifted from the origin by the length of the waveguide and the radius of the drum. The lateral wall of the drum passes through the corners :math:`(L_w, 0)` and :math:`(L_w, W_w)` of the waveguide, where :math:`W_w = 43.18` mm and :math:`L_w = 50` mm are the width and the length of the waveguide. These two corners are at the distance :math:`R = 69` mm from the axis, so that the axis passes through the point
+
+    .. math::
+
+        x = L_w + \sqrt{R^2 - \left( \frac{W_w}{2} \right)^2} = 0.115535 \ \mathrm{m}, \qquad y = \frac{W_w}{2} = 0.02159 \ \mathrm{m}
+
+    If the point is not on the axis, the walls get a spurious translational velocity.
 
 
 Floating Walls
@@ -347,14 +319,11 @@ Then, the heating is launched in the same folder, from the checkpoint of the loa
   mpirun -np 16 lethe-particles heated-rotating-drum-rolling.prm
 
 ..
-    TODO: add the running time of the two stages, for example
-    .. note::
-      The loading and the heating require respectively around X hours and
-      Y hours on Z cores.
+    TODO: add the running time of the loading.
 
 .. note::
 
-    The heating is a long simulation. It can be split into several jobs: launching the same file again resumes the simulation from its last checkpoint.
+    The heating is a long simulation: it takes about :math:`29` hours on :math:`128` cores. It can be split into several jobs: launching the same file again resumes the simulation from its last checkpoint.
 
 
 ---------------
@@ -363,9 +332,9 @@ Post-processing
 
 A Python post-processing script, ``heated-rotating-drum-postprocessing.py``, is provided with this example. It reads the outputs of the heating and:
 
-- computes the energy received by the particles, :math:`E(t)`, and the heating power :math:`P(t) = \mathrm{d}E/\mathrm{d}t`, and prints the calibrated wall temperature;
-- computes the mean, minimum, maximum and percentiles of the particle temperature;
-- plots the mean particle temperature against the distance to the lateral wall, and against the position along the axis of the drum, at a few times.
+- computes the energy received by the particles, :math:`E(t) = \sum_i m_i c_{p,i} \left( T_i(t) - T_0 \right)`, where :math:`T_0 = 20°C` is their initial temperature, the heating power :math:`P(t) = \mathrm{d}E/\mathrm{d}t`, and the time-averaged power from the start of the heating, :math:`\bar{P}(t) = \frac{1}{t} \int_0^t P(\tau) \, \mathrm{d}\tau = E(t)/t`. It divides both powers by the mean power during the first second of the heating, :math:`P_\mathrm{1s}`;
+- computes the mean, minimum, maximum, and 10th and 90th percentiles of the particle temperature;
+- plots the mean and the standard deviation of the particle temperature against the radial position :math:`r/R`, where :math:`r` is the distance to the axis of the drum, and against the axial position :math:`l/H`, where :math:`l` is the distance to the bottom end cap, at a few times.
 
 It also writes the time evolution of these quantities in ``heating-time-series.dat``. The script can be run with the following command, where the argument is the folder that contains the ``.prm`` files:
 
@@ -374,58 +343,66 @@ It also writes the time evolution of these quantities in ``heating-time-series.d
 
     python3 heated-rotating-drum-postprocessing.py --folder ./
 
-It requires NumPy, Matplotlib and PyVista. The parameters at the top of the script set the number of outputs read, the times of the profiles, and the temperatures and power used for the calibration.
-
+It requires NumPy, Matplotlib and PyVista. The parameters at the top of the script set the number of outputs read, the times of the profiles, and the duration over which :math:`P_\mathrm{1s}` is averaged.
 
 -------
 Results
 -------
 
 ..
-    TODO: add the animation of the heating, for example:
+    TODO: upload the animation (heated-rotating-drum-heating.mp4, axial view
+    of a 10 mm slab at mid-length, coloured by temperature) to YouTube, then
+    uncomment this block with its video id:
+
+    The following animation shows the temperature of the particles in a slab
+    at mid-length of the drum during the heating.
 
     .. raw:: html
 
         <iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID" frameborder="0" allowfullscreen></iframe>
 
-The following figure shows the energy received by the particles and the heating power, for the reference wall temperature :math:`T_{w,\mathrm{ref}} = 120°C` and rescaled to the calibrated wall temperature, compared with a :math:`1000` W microwave source.
+The following figure shows a cross section of the bed at mid-length of the drum: the particles of a slab one diameter thick, drawn to scale, at a few heating times :math:`t`.
 
-..
-    TODO: uncomment once the figure is generated, and give the values of
-    E_ref(t_heat) and of the calibrated wall temperature printed by the script.
+.. figure:: images/cross-section.png
+    :width: 700
+    :align: center
 
-    .. figure:: images/energy-and-power.png
-        :width: 700
-        :align: center
+The velocity of the particles at the end of the heating (left) shows the rolling regime. The particles touching the lateral wall move with it, and the bed turns with the drum as a solid body, except in a layer about :math:`11` mm thick along the free surface, inclined at :math:`25°`, where the particles flow down at about :math:`0.23` m/s, four times the velocity of the wall. This regime is established after :math:`1.5` s of rotation and does not change until the end of the heating. The temperature of the particles (other panels) shows that the bed is heated by a layer along the lateral wall. The rotation carries this layer up the rising side of the drum (on the right), and the flowing layer spreads its hot particles over the free surface. The core of the bed, around which the particles circulate, heats up last.
 
-The heating power of the walls is large at the beginning of the heating, when cold particles touch the walls, and decreases as the particles near the walls heat up. A microwave source instead delivers a constant power. The rescaled energy therefore matches the energy of the microwave source at the end of the heating only.
+The next figure shows the heating power :math:`P(t)`, which is the power delivered by the walls at the time :math:`t`, and the time-averaged power :math:`\bar{P}(t) = E(t)/t`, which is the constant power that would deliver the same energy in the time :math:`t`. Both are divided by the mean power during the first second of the heating, :math:`P_\mathrm{1s} = 1420` W.
 
-The next figure shows the statistics of the particle temperature. The relative spread of the temperature rise, :math:`\sigma_T / (\langle T \rangle - T_0)`, does not depend on the wall temperature, since the temperature rise of every particle is proportional to :math:`T_w - T_0`. It measures how uniformly the bed is heated.
+.. figure:: images/heating-power.png
+    :width: 500
+    :align: center
 
-..
-    TODO: uncomment once the figure is generated.
+The heating power is the largest at the beginning of the heating, :math:`1.24 \, P_\mathrm{1s}`, when cold particles touch the walls. It decreases as the particles near the walls heat up, to :math:`0.33 \, P_\mathrm{1s}` at the end of the heating. It rises briefly at about :math:`1` s, during the first avalanche of the bed. Since the heating power decreases, the time-averaged power stays above it. In :math:`60` s, the particles receive :math:`40.46` kJ, a time-averaged power of :math:`0.475 \, P_\mathrm{1s}` (:math:`674` W).
 
-    .. figure:: images/temperature-statistics.png
-        :width: 700
-        :align: center
+The next figure shows the statistics of the particle temperature.
 
-The last figure shows the mean particle temperature against the distance to the lateral wall, away from the end caps, and against the position along the axis of the drum.
+.. figure:: images/temperature-statistics.png
+    :width: 600
+    :align: center
 
-..
-    TODO: uncomment once the figure is generated.
+At the end of the heating, the mean temperature of the particles is :math:`57.5°C`. The hottest particles, in contact with the walls, exceed :math:`100°C` after :math:`2.5` s, while the coldest particle stays within :math:`0.1°C` of :math:`T_0` during the first :math:`30` s, and reaches :math:`23.3°C` at the end. The bed is therefore far from uniform: at the end, the 10th and 90th percentiles of the temperature are :math:`31.5°C` and :math:`83.1°C`.
 
-    .. figure:: images/temperature-profiles.png
-        :width: 700
-        :align: center
+The last figure shows the mean particle temperature, and the mean plus or minus the standard deviation (dashed lines), at four times (columns). The top row is against the radial position :math:`r/R`, where :math:`r` is the distance to the axis of the drum, for the particles more than :math:`20` mm from the end caps. The bottom row is against the axial position :math:`l/H`, where :math:`l` is the distance to the bottom end cap.
+
+.. figure:: images/temperature-profiles.png
+    :width: 700
+    :align: center
+
+Against the radial position (top), the mean temperature decreases from the heated layer along the lateral wall, at :math:`r/R = 1`, to the cold core of the bed, at about :math:`r/R = 0.53`. It increases again closer to the axis: the particles closest to the axis, at :math:`r/R \approx 0.3`, are those of the free surface, which are heated by the hot particles that the flowing layer brings from the wall. At the end of the heating, the standard deviation grows from about :math:`6°C` near the wall to about :math:`15°C` in the core: the particles at the same distance from the axis can be in the cold core or in the hot flowing layer. At the beginning of the heating, most particles are still at :math:`T_0` while a few are much hotter, so that the mean minus the standard deviation is below :math:`T_0`.
+
+Along the axis of the drum (bottom), the end caps heat the particles close to them. In the middle of the drum, the mean temperature does not depend on the axial position. At about :math:`l/H = 0.13` and :math:`0.87`, it is lower than in the middle of the drum, although the number of particles per unit length is the same. Close to the end caps, the motion of the bed is different: the free surface is steeper, at :math:`27°` instead of :math:`25°`, and the axial velocity of the particles is larger. In each slice of the drum, the standard deviation, about :math:`17°C` at the end of the heating, comes from the difference between the heated layers and the cold core of the bed, seen in the cross sections above.
 
 
 ----------------------------
 Possibilities for Extension
 ----------------------------
 
-- Compute the electric field in the drum with the time-harmonic Maxwell solver of ``lethe-fluid`` (see :doc:`../../../parameters/cfd/time_harmonic_maxwell`), on the same mesh: the TE10 mode enters through the port (boundary id ``0``), and the other boundaries (ids ``1`` to ``4``) are perfect electric conductors.
-- Impose a wall temperature that increases with time, so that the heating power stays closer to the constant power of a microwave source.
+- Impose a wall temperature that changes with time, so that the heating power can be adjusted to stay closer to a constant value.
 - Study the effect of the fill level or of the particle size on the heating of the bed.
+- Change the rotation speed of the drum to study the effect of the flow regime on the heating of the bed.
 
 
 ----------

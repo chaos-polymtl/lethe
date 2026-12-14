@@ -21,8 +21,8 @@ set dimension = 3
 
 # The heating lasts 8571429 iterations of 7e-6 s (60 s) after the end of the
 # loading (iteration 142857): it ends at iteration 142857 + 8571429 = 8714286,
-# at t = 61 s. The particles are written every 0.05 s (1201 outputs of
-# about 46 MB each, 55 GB in total).
+# at t = 61 s. The particles are written every 0.05 s (1200 outputs of
+# about 54 MB each, 65 GB in total).
 
 subsection simulation control
   set time step             = 7e-6
@@ -190,8 +190,6 @@ end
 # The port (0) and the walls of the waveguide (4) are fixed and adiabatic, which
 # is the default: the particles never reach them, since the floating wall
 # closes the waveguide.
-# The wall temperature 120 is the reference value T0 + 100 used to calibrate
-# the wall temperature that delivers the energy of a 1000 W microwave source.
 
 subsection DEM boundary conditions
   set number of boundary conditions = 1
