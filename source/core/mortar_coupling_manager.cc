@@ -2187,8 +2187,8 @@ VANSCouplingEvaluationSIPG<dim, Number>::local_evaluate(
       // gradient, ν(ε(∇u + ∇u^T), ∇v). The consistent interface flux is
       // therefore the traction (∇u + ∇u^T)·n and not only ∇u·n, as in the
       // Navier-Stokes coupling (Laplacian form).
-      const auto u_grad        = this->phi_u_m.get_gradient(q);
-      const auto u_grad_normal = contract(u_grad + transpose(u_grad), normal);
+      const auto u_grad         = this->phi_u_m.get_gradient(q);
+      const auto u_grad_normal  = contract(u_grad + transpose(u_grad), normal);
       const auto p_value_normal = this->phi_p_m.get_value(q) * normal;
       const auto epsilon        = this->phi_eps_m.get_value(q);
 
