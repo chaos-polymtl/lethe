@@ -1,0 +1,10 @@
+
+DEAL::Fine search
+DEAL::Particle 0 (near the triangle) is a contact candidate
+DEAL::Particle 1 (above the triangle) is a contact candidate
+DEAL::Particle 3 (far from the triangle) is a contact candidate
+DEAL::Fine search after the cell of particle 1 is removed from the candidates
+DEAL::Particle 0 (near the triangle) is a contact candidate
+DEAL::Particle 3 (far from the triangle) is a contact candidate
+DEAL::Tangential displacement kept by particle 0: 1.00000 2.00000 3.00000
+DEAL::Tangential displacement of particle 3: 0.00000 0.00000 0.00000

@@ -72,9 +72,33 @@ public:
     cells_ghost_local_periodic_neighbor_list.clear();
     total_neighbor_list.clear();
 
+    // The background cell candidates of the triangles were found using the
+    // previous neighboring list, thus it needs to be rebuild. We clear it here,
+    // it will get rebuild after the mapping for the background cells on the
+    // triangles.
+    filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface
+      .clear();
+
     execute_cell_neighbors_search(triangulation,
                                   periodic_boundaries_cells_information);
   }
+
+  /**
+   * @brief Removes the background cell candidates that do not any particle.
+   * Does this for every solid surface.
+   *
+   * @param[in] mapped_background_cells_onto_triangles Vector of vector of
+   * pairs. Each outer vector is related to each solid surface. The inner
+   * vectors hold the pairs of triangle - locally owned background cells that
+   * are mapped to each other. A triangle is mapped to a background cell if the
+   * distance between the triangle and the background cell center is smaller
+   * than the background cell diameter.
+   */
+  void
+  filter_background_cell_candidates_for_each_solid_surface(
+    const typename dem_data_structures<
+      dim>::solid_surfaces_triangles_to_their_background_cells
+      &mapped_background_cells_onto_triangles);
 
   /**
    * @brief Execute functions to update the contact data containers with the new
@@ -84,8 +108,7 @@ public:
    * pairs to the contact containers when particles are exchanged between
    * processors after the fine search.
    * Contact pairs are local particle-particle, ghost particle-particle,
-   * particle-wall, particle-floating wall contacts and particle-floating mesh
-   * contacts.
+   * particle-wall and particle-floating wall contacts.
    */
   void
   update_contacts();
@@ -142,7 +165,6 @@ public:
    * functions.
    * @param[in] boundary_cell_object Information of the boundary cells and
    * faces.
-   * @param[in] solid_surfaces_mesh_info Mapping of solid surfaces meshes.
    * @param[in] floating_walls Properties of the floating walls.
    * @param[in] simulation_time Current simulation time.
    * @param[in] sparse_particle_contact_object Allow to check the mobility
@@ -150,10 +172,8 @@ public:
    */
   void
   execute_particle_wall_broad_search(
-    const Particles::ParticleHandler<dim> &particle_handler,
-    BoundaryCellsInformation<dim>         &boundary_cell_object,
-    const typename dem_data_structures<dim>::solid_surfaces_mesh_information
-                                                     &solid_surfaces_mesh_info,
+    const Particles::ParticleHandler<dim>            &particle_handler,
+    BoundaryCellsInformation<dim>                    &boundary_cell_object,
     const Parameters::Lagrangian::FloatingWalls<dim> &floating_walls,
     const double                                      simulation_time,
     const AdaptiveSparseContacts<dim, PropertiesIndex>
@@ -187,6 +207,19 @@ public:
     const double                                      neighborhood_threshold);
 
   /**
+   * @brief Execute the fine search between the particle and a specific solid
+   * surface.
+   *
+   * @param[in] particle_handler Storage of particles and their accessor
+   * functions.
+   * @param[in] solid_index Index of the solid surface.
+   */
+  void
+  execute_particle_solid_surface_fine_search(
+    const Particles::ParticleHandler<dim> &particle_handler,
+    const unsigned int                     solid_index);
+
+  /**
    * @brief Set the signed periodic offset for every direction.
    *
    * @param[in] offset_per_direction Signed periodic offsets of the domain along
@@ -200,10 +233,10 @@ public:
    * @brief Return the particle-floating mesh contact container.
    */
   inline typename dem_data_structures<
-    dim>::particle_floating_mesh_potentially_in_contact &
-  get_particle_floating_mesh_potentially_in_contact()
+    dim>::triangles_to_their_particles_potentially_in_contact &
+  get_triangles_to_their_particles_potentially_in_contact()
   {
-    return particle_floating_mesh_potentially_in_contact;
+    return triangles_to_their_particles_potentially_in_contact;
   }
 
   /**
@@ -338,8 +371,21 @@ private:
     ghost_contact_pair_periodic_candidates;
   typename dem_data_structures<dim>::particle_particle_candidates
     ghost_local_contact_pair_periodic_candidates;
-  typename dem_data_structures<dim>::particle_floating_mesh_candidates
-    particle_floating_mesh_candidates;
+
+  // A vector of candidate background cells for every triangle of every solid
+  // surface.
+  typename dem_data_structures<
+    dim>::solid_surfaces_triangles_to_their_background_cells
+    background_cell_candidates_for_each_triangles_of_each_solid_surface;
+
+  // A vector of candidate background cells for every triangle of every solid
+  // surface. The only difference with the previous container is that the
+  // background cells that do not owned a particle are removed from the
+  // container.
+  typename dem_data_structures<
+    dim>::solid_surfaces_triangles_to_their_background_cells
+    filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface;
+
   typename dem_data_structures<dim>::particle_floating_wall_candidates
     particle_floating_wall_candidates;
   typename dem_data_structures<dim>::particle_point_candidates
@@ -349,11 +395,12 @@ private:
   typename dem_data_structures<dim>::particle_wall_candidates
     particle_wall_candidates;
 
-  // Container with all the contact information of the object in contact
-  // with a particle
+  // Stores the particles, and their contact info, that are potentially in
+  // contact with a triangle from a solid surface.
   typename dem_data_structures<
-    dim>::particle_floating_mesh_potentially_in_contact
-    particle_floating_mesh_potentially_in_contact;
+    dim>::triangles_to_their_particles_potentially_in_contact
+    triangles_to_their_particles_potentially_in_contact;
+
   typename dem_data_structures<dim>::particle_wall_in_contact
     particle_floating_wall_in_contact;
   typename dem_data_structures<dim>::particle_wall_in_contact
