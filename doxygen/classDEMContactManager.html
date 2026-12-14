@@ -101,14 +101,16 @@ $(function() {
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a550460d8d41d41b73529ec4dec6e28b9" id="r_a550460d8d41d41b73529ec4dec6e28b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a550460d8d41d41b73529ec4dec6e28b9">execute_cell_neighbors_search</a> (const parallel::distributed::Triangulation&lt; dim &gt; &amp;triangulation, const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::periodic_boundaries_cells_info &amp;periodic_boundaries_cells_information)</td></tr>
 <tr class="memitem:a4e8a3468aa26719e168ea678721083e3" id="r_a4e8a3468aa26719e168ea678721083e3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e8a3468aa26719e168ea678721083e3">update_cell_neighbors</a> (const parallel::distributed::Triangulation&lt; dim &gt; &amp;triangulation, const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::periodic_boundaries_cells_info &amp;periodic_boundaries_cells_information)</td></tr>
+<tr class="memitem:a9bfc1e32ce84485b78feafcabb3204e5" id="r_a9bfc1e32ce84485b78feafcabb3204e5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bfc1e32ce84485b78feafcabb3204e5">filter_background_cell_candidates_for_each_solid_surface</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::solid_surfaces_triangles_to_their_background_cells &amp;mapped_background_cells_onto_triangles)</td></tr>
 <tr class="memitem:a03a33ccbab1db07d26c105677f4b0741" id="r_a03a33ccbab1db07d26c105677f4b0741"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03a33ccbab1db07d26c105677f4b0741">update_contacts</a> ()</td></tr>
 <tr class="memitem:aa28c060306742dbaad81a3ba7c874aaa" id="r_aa28c060306742dbaad81a3ba7c874aaa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa28c060306742dbaad81a3ba7c874aaa">update_local_particles_in_cells</a> (const Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler)</td></tr>
 <tr class="memitem:a1a31a151fd5ba3630abd432ffc385a5a" id="r_a1a31a151fd5ba3630abd432ffc385a5a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a31a151fd5ba3630abd432ffc385a5a">execute_particle_particle_broad_search</a> (dealii::Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; dim, PropertiesIndex &gt; &amp;sparse_particle_contact_object)</td></tr>
-<tr class="memitem:a9e45f26c10e5560131cb633c36c43be7" id="r_a9e45f26c10e5560131cb633c36c43be7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e45f26c10e5560131cb633c36c43be7">execute_particle_wall_broad_search</a> (const Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler, <a class="el" href="classBoundaryCellsInformation.html">BoundaryCellsInformation</a>&lt; dim &gt; &amp;boundary_cell_object, const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::solid_surfaces_mesh_information &amp;solid_surfaces_mesh_info, const <a class="el" href="classParameters_1_1Lagrangian_1_1FloatingWalls.html">Parameters::Lagrangian::FloatingWalls</a>&lt; dim &gt; &amp;floating_walls, const double simulation_time, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; dim, PropertiesIndex &gt; &amp;sparse_particle_contact_object)</td></tr>
+<tr class="memitem:a13afe909e6fafa3b737a2c9ea52cb3df" id="r_a13afe909e6fafa3b737a2c9ea52cb3df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13afe909e6fafa3b737a2c9ea52cb3df">execute_particle_wall_broad_search</a> (const Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler, <a class="el" href="classBoundaryCellsInformation.html">BoundaryCellsInformation</a>&lt; dim &gt; &amp;boundary_cell_object, const <a class="el" href="classParameters_1_1Lagrangian_1_1FloatingWalls.html">Parameters::Lagrangian::FloatingWalls</a>&lt; dim &gt; &amp;floating_walls, const double simulation_time, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; dim, PropertiesIndex &gt; &amp;sparse_particle_contact_object)</td></tr>
 <tr class="memitem:ad7ea1ccc7dcba07d91a5a0d94c687f94" id="r_ad7ea1ccc7dcba07d91a5a0d94c687f94"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7ea1ccc7dcba07d91a5a0d94c687f94">execute_particle_particle_fine_search</a> (const double neighborhood_threshold)</td></tr>
 <tr class="memitem:a63acfff5b61c976f709fb2fa7e4f0030" id="r_a63acfff5b61c976f709fb2fa7e4f0030"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63acfff5b61c976f709fb2fa7e4f0030">execute_particle_wall_fine_search</a> (const <a class="el" href="classParameters_1_1Lagrangian_1_1FloatingWalls.html">Parameters::Lagrangian::FloatingWalls</a>&lt; dim &gt; &amp;floating_walls, const double simulation_time, const double neighborhood_threshold)</td></tr>
+<tr class="memitem:a2f5b012152ad3a78440806063dbe6769" id="r_a2f5b012152ad3a78440806063dbe6769"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2f5b012152ad3a78440806063dbe6769">execute_particle_solid_surface_fine_search</a> (const Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler, const unsigned int solid_index)</td></tr>
 <tr class="memitem:a230ad9f45f653108a3641f33a2904660" id="r_a230ad9f45f653108a3641f33a2904660"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a230ad9f45f653108a3641f33a2904660">set_periodic_offset_per_direction</a> (const std::array&lt; double, dim &gt; &amp;offset_per_direction)</td></tr>
-<tr class="memitem:a0d5de5a67f52833f666c0f3858de5d33" id="r_a0d5de5a67f52833f666c0f3858de5d33"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;<a class="el" href="#a0754e30ca1134bfbf78c36727061e9e7">::particle_floating_mesh_potentially_in_contact</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d5de5a67f52833f666c0f3858de5d33">get_particle_floating_mesh_potentially_in_contact</a> ()</td></tr>
+<tr class="memitem:a1a01d15f1d43165d662dcff85df9e136" id="r_a1a01d15f1d43165d662dcff85df9e136"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;<a class="el" href="#a405053093733f0dccf4656a9c12b9760">::triangles_to_their_particles_potentially_in_contact</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a01d15f1d43165d662dcff85df9e136">get_triangles_to_their_particles_potentially_in_contact</a> ()</td></tr>
 <tr class="memitem:aad63943c3472d192771a5f6395cfda25" id="r_aad63943c3472d192771a5f6395cfda25"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;<a class="el" href="#a2a2a0bfc12712080cfbba658127f6fb8">::particle_wall_in_contact</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad63943c3472d192771a5f6395cfda25">get_particle_floating_wall_in_contact</a> ()</td></tr>
 <tr class="memitem:ad5817400e32e593c39e2424f306fd5c8" id="r_ad5817400e32e593c39e2424f306fd5c8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;<a class="el" href="#a2a2a0bfc12712080cfbba658127f6fb8">::particle_wall_in_contact</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad5817400e32e593c39e2424f306fd5c8">get_particle_wall_in_contact</a> ()</td></tr>
 <tr class="memitem:a9bfe8dc96492e00b0472952a5e819f7a" id="r_a9bfe8dc96492e00b0472952a5e819f7a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;<a class="el" href="#aa43e73ae1497867681848fd771dda1cd">::particle_line_candidates</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bfe8dc96492e00b0472952a5e819f7a">get_particle_lines_in_contact</a> ()</td></tr>
@@ -136,12 +138,13 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a7c2ff0eeb5e68266876506fe458da43a" id="r_a7c2ff0eeb5e68266876506fe458da43a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_particle_candidates&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c2ff0eeb5e68266876506fe458da43a">local_contact_pair_periodic_candidates</a></td></tr>
 <tr class="memitem:aa1f747ef226f4d5ebb9669e9a7910673" id="r_aa1f747ef226f4d5ebb9669e9a7910673"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_particle_candidates&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1f747ef226f4d5ebb9669e9a7910673">ghost_contact_pair_periodic_candidates</a></td></tr>
 <tr class="memitem:acb3987da2d6aa98420a9e0f2ef26c599" id="r_acb3987da2d6aa98420a9e0f2ef26c599"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_particle_candidates&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb3987da2d6aa98420a9e0f2ef26c599">ghost_local_contact_pair_periodic_candidates</a></td></tr>
-<tr class="memitem:acc0e4df5dbb4ff04bf07a6f88876c14a" id="r_acc0e4df5dbb4ff04bf07a6f88876c14a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_floating_mesh_candidates&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc0e4df5dbb4ff04bf07a6f88876c14a">particle_floating_mesh_candidates</a></td></tr>
+<tr class="memitem:ad1d5ff19df4eca0306277f6817172571" id="r_ad1d5ff19df4eca0306277f6817172571"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::solid_surfaces_triangles_to_their_background_cells&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1d5ff19df4eca0306277f6817172571">background_cell_candidates_for_each_triangles_of_each_solid_surface</a></td></tr>
+<tr class="memitem:aa9171703903dddab2c4132b7d304dd52" id="r_aa9171703903dddab2c4132b7d304dd52"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::solid_surfaces_triangles_to_their_background_cells&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9171703903dddab2c4132b7d304dd52">filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</a></td></tr>
 <tr class="memitem:ae315958e02440efcf58e26f25f0a3d6b" id="r_ae315958e02440efcf58e26f25f0a3d6b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_floating_wall_candidates&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae315958e02440efcf58e26f25f0a3d6b">particle_floating_wall_candidates</a></td></tr>
 <tr class="memitem:a431ee5c6b2acef1d744095e5d5dde9a0" id="r_a431ee5c6b2acef1d744095e5d5dde9a0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_point_candidates&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a431ee5c6b2acef1d744095e5d5dde9a0">particle_point_candidates</a></td></tr>
 <tr class="memitem:aa43e73ae1497867681848fd771dda1cd" id="r_aa43e73ae1497867681848fd771dda1cd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_line_candidates&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa43e73ae1497867681848fd771dda1cd">particle_line_candidates</a></td></tr>
 <tr class="memitem:a3c9c8bb5aeb7712e6f391ed95c689d89" id="r_a3c9c8bb5aeb7712e6f391ed95c689d89"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_wall_candidates&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c9c8bb5aeb7712e6f391ed95c689d89">particle_wall_candidates</a></td></tr>
-<tr class="memitem:a0754e30ca1134bfbf78c36727061e9e7" id="r_a0754e30ca1134bfbf78c36727061e9e7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_floating_mesh_potentially_in_contact&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0754e30ca1134bfbf78c36727061e9e7">particle_floating_mesh_potentially_in_contact</a></td></tr>
+<tr class="memitem:a405053093733f0dccf4656a9c12b9760" id="r_a405053093733f0dccf4656a9c12b9760"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::triangles_to_their_particles_potentially_in_contact&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a405053093733f0dccf4656a9c12b9760">triangles_to_their_particles_potentially_in_contact</a></td></tr>
 <tr class="memitem:a6f00979ce64058c8a31b15b856971469" id="r_a6f00979ce64058c8a31b15b856971469"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;<a class="el" href="#a2a2a0bfc12712080cfbba658127f6fb8">::particle_wall_in_contact</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f00979ce64058c8a31b15b856971469">particle_floating_wall_in_contact</a></td></tr>
 <tr class="memitem:a2a2a0bfc12712080cfbba658127f6fb8" id="r_a2a2a0bfc12712080cfbba658127f6fb8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_wall_in_contact&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a2a0bfc12712080cfbba658127f6fb8">particle_wall_in_contact</a></td></tr>
 <tr class="memitem:a218acc18dce1149c922594e1cd4ee49d" id="r_a218acc18dce1149c922594e1cd4ee49d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;<a class="el" href="#aa43e73ae1497867681848fd771dda1cd">::particle_line_candidates</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a218acc18dce1149c922594e1cd4ee49d">particle_lines_in_contact</a></td></tr>
@@ -201,7 +204,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00020">20</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00326">cells_ghost_local_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00320">cells_ghost_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00324">cells_ghost_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00318">cells_local_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00322">cells_local_periodic_neighbor_list</a>, <a class="el" href="find__cell__neighbors_8cc_source.html#l00013">find_cell_neighbors()</a>, <a class="el" href="find__cell__neighbors_8cc_source.html#l00107">find_cell_periodic_neighbors()</a>, <a class="el" href="find__cell__neighbors_8cc_source.html#l00323">find_full_cell_neighbors()</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00316">total_neighbor_list</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00359">cells_ghost_local_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00353">cells_ghost_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00357">cells_ghost_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00351">cells_local_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00355">cells_local_periodic_neighbor_list</a>, <a class="el" href="find__cell__neighbors_8cc_source.html#l00013">find_cell_neighbors()</a>, <a class="el" href="find__cell__neighbors_8cc_source.html#l00107">find_cell_periodic_neighbors()</a>, <a class="el" href="find__cell__neighbors_8cc_source.html#l00323">find_full_cell_neighbors()</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00349">total_neighbor_list</a>.</p>
 
 </div>
 </div>
@@ -236,9 +239,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00241">241</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00230">230</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00326">cells_ghost_local_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00320">cells_ghost_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00324">cells_ghost_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00318">cells_local_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00322">cells_local_periodic_neighbor_list</a>, <a class="el" href="particle__particle__broad__search_8cc_source.html#l00011">find_particle_particle_contact_pairs()</a>, <a class="el" href="particle__particle__broad__search_8cc_source.html#l00318">find_particle_particle_periodic_contact_pairs()</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00332">ghost_contact_pair_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00338">ghost_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00340">ghost_local_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00330">local_contact_pair_candidates</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00336">local_contact_pair_periodic_candidates</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00359">cells_ghost_local_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00353">cells_ghost_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00357">cells_ghost_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00351">cells_local_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00355">cells_local_periodic_neighbor_list</a>, <a class="el" href="particle__particle__broad__search_8cc_source.html#l00011">find_particle_particle_contact_pairs()</a>, <a class="el" href="particle__particle__broad__search_8cc_source.html#l00318">find_particle_particle_periodic_contact_pairs()</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00365">ghost_contact_pair_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00371">ghost_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00373">ghost_local_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00363">local_contact_pair_candidates</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00369">local_contact_pair_periodic_candidates</a>.</p>
 
 </div>
 </div>
@@ -268,14 +271,50 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00407">407</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00420">420</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00372">ghost_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00332">ghost_contact_pair_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00338">ghost_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00340">ghost_local_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00378">ghost_local_periodic_adjacent_particles</a>, <a class="el" href="contact__type_8h_source.html#l00016">ghost_local_periodic_particle_particle</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00370">local_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00330">local_contact_pair_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00336">local_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00376">local_ghost_periodic_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00374">local_local_periodic_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00311">particle_container</a>, <a class="el" href="particle__particle__fine__search_8cc_source.html#l00021">particle_particle_fine_search()</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00391">periodic_offset_per_direction</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00419">ghost_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00365">ghost_contact_pair_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00371">ghost_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00373">ghost_local_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00425">ghost_local_periodic_adjacent_particles</a>, <a class="el" href="contact__type_8h_source.html#l00016">ghost_local_periodic_particle_particle</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00417">local_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00363">local_contact_pair_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00369">local_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00423">local_ghost_periodic_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00421">local_local_periodic_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00344">particle_container</a>, <a class="el" href="particle__particle__fine__search_8cc_source.html#l00021">particle_particle_fine_search()</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00438">periodic_offset_per_direction</a>.</p>
 
 </div>
 </div>
-<a id="a9e45f26c10e5560131cb633c36c43be7" name="a9e45f26c10e5560131cb633c36c43be7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9e45f26c10e5560131cb633c36c43be7">&#9670;&#160;</a></span>execute_particle_wall_broad_search()</h2>
+<a id="a2f5b012152ad3a78440806063dbe6769" name="a2f5b012152ad3a78440806063dbe6769"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f5b012152ad3a78440806063dbe6769">&#9670;&#160;</a></span>execute_particle_solid_surface_fine_search()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim, typename PropertiesIndex&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classDEMContactManager.html">DEMContactManager</a>&lt; dim, PropertiesIndex &gt;::execute_particle_solid_surface_fine_search </td>
+          <td>(</td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; dim &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned int</td>          <td class="paramname"><span class="paramname"><em>solid_index</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Execute the fine search between the particle and a specific solid surface. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">particle_handler</td><td>Storage of particles and their accessor functions. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">solid_index</td><td>Index of the solid surface. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00384">384</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00379">background_cell_candidates_for_each_triangles_of_each_solid_surface</a>, <a class="el" href="particle__wall__fine__search_8cc_source.html#l00169">particle_solid_surface_fine_search()</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00402">triangles_to_their_particles_potentially_in_contact</a>.</p>
+
+</div>
+</div>
+<a id="a13afe909e6fafa3b737a2c9ea52cb3df" name="a13afe909e6fafa3b737a2c9ea52cb3df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13afe909e6fafa3b737a2c9ea52cb3df">&#9670;&#160;</a></span>execute_particle_wall_broad_search()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -291,11 +330,6 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="classBoundaryCellsInformation.html">BoundaryCellsInformation</a>&lt; dim &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>boundary_cell_object</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::solid_surfaces_mesh_information &amp;</td>          <td class="paramname"><span class="paramname"><em>solid_surfaces_mesh_info</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -321,7 +355,6 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">particle_handler</td><td>Storage of particles and their accessor functions. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">boundary_cell_object</td><td>Information of the boundary cells and faces. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">solid_surfaces_mesh_info</td><td>Mapping of solid surfaces meshes. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">floating_walls</td><td>Properties of the floating walls. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">simulation_time</td><td>Current simulation time. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">sparse_particle_contact_object</td><td>Allow to check the mobility status of cells. </td></tr>
@@ -329,9 +362,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00295">295</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00284">284</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00060">find_particle_floating_wall_contact_pairs()</a>, <a class="el" href="particle__point__line__broad__search_8cc_source.html#l00126">find_particle_line_contact_pairs()</a>, <a class="el" href="particle__point__line__broad__search_8cc_source.html#l00014">find_particle_point_contact_pairs()</a>, <a class="el" href="particle__wall__broad__search_8cc_source.html#l00010">find_particle_wall_contact_pairs()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00756">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::floating_walls_number</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00069">BoundaryCellsInformation&lt; dim &gt;::get_boundary_cells_information()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00089">BoundaryCellsInformation&lt; dim &gt;::get_boundary_cells_with_floating_walls()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00081">BoundaryCellsInformation&lt; dim &gt;::get_boundary_cells_with_lines()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00075">BoundaryCellsInformation&lt; dim &gt;::get_boundary_cells_with_points()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00342">particle_floating_mesh_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00344">particle_floating_wall_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00348">particle_line_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00346">particle_point_candidates</a>, <a class="el" href="particle__wall__broad__search_8cc_source.html#l00129">particle_solid_surfaces_contact_search()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00350">particle_wall_candidates</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00316">total_neighbor_list</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00379">background_cell_candidates_for_each_triangles_of_each_solid_surface</a>, <a class="el" href="particle__wall__broad__search_8cc_source.html#l00190">filter_background_cell_candidates()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00387">filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</a>, <a class="el" href="particle__wall__broad__search_8cc_source.html#l00121">find_particle_floating_wall_contact_pairs()</a>, <a class="el" href="particle__point__line__broad__search_8cc_source.html#l00126">find_particle_line_contact_pairs()</a>, <a class="el" href="particle__point__line__broad__search_8cc_source.html#l00014">find_particle_point_contact_pairs()</a>, <a class="el" href="particle__wall__broad__search_8cc_source.html#l00073">find_particle_wall_contact_pairs()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00756">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::floating_walls_number</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00069">BoundaryCellsInformation&lt; dim &gt;::get_boundary_cells_information()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00089">BoundaryCellsInformation&lt; dim &gt;::get_boundary_cells_with_floating_walls()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00081">BoundaryCellsInformation&lt; dim &gt;::get_boundary_cells_with_lines()</a>, <a class="el" href="find__boundary__cells__information_8h_source.html#l00075">BoundaryCellsInformation&lt; dim &gt;::get_boundary_cells_with_points()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00390">particle_floating_wall_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00394">particle_line_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00392">particle_point_candidates</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00396">particle_wall_candidates</a>.</p>
 
 </div>
 </div>
@@ -372,9 +405,40 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00456">456</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00469">469</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters__lagrangian_8h_source.html#l00756">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::floating_walls_number</a>, <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00342">particle_floating_mesh_candidates</a>, <a class="el" href="particle__wall__fine__search_8cc_source.html#l00170">particle_floating_mesh_fine_search()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00356">particle_floating_mesh_potentially_in_contact</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00344">particle_floating_wall_candidates</a>, <a class="el" href="particle__wall__fine__search_8cc_source.html#l00075">particle_floating_wall_fine_search()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00358">particle_floating_wall_in_contact</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00348">particle_line_candidates</a>, <a class="el" href="particle__point__line__fine__search_8cc_source.html#l00078">particle_line_fine_search()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00362">particle_lines_in_contact</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00346">particle_point_candidates</a>, <a class="el" href="particle__point__line__fine__search_8cc_source.html#l00020">particle_point_fine_search()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00364">particle_points_in_contact</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00350">particle_wall_candidates</a>, <a class="el" href="particle__wall__fine__search_8cc_source.html#l00020">particle_wall_fine_search()</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00360">particle_wall_in_contact</a>.</p>
+<p class="reference">References <a class="el" href="parameters__lagrangian_8h_source.html#l00756">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::floating_walls_number</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00390">particle_floating_wall_candidates</a>, <a class="el" href="particle__wall__fine__search_8cc_source.html#l00074">particle_floating_wall_fine_search()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00405">particle_floating_wall_in_contact</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00394">particle_line_candidates</a>, <a class="el" href="particle__point__line__fine__search_8cc_source.html#l00078">particle_line_fine_search()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00409">particle_lines_in_contact</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00392">particle_point_candidates</a>, <a class="el" href="particle__point__line__fine__search_8cc_source.html#l00020">particle_point_fine_search()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00411">particle_points_in_contact</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00396">particle_wall_candidates</a>, <a class="el" href="particle__wall__fine__search_8cc_source.html#l00019">particle_wall_fine_search()</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00407">particle_wall_in_contact</a>.</p>
+
+</div>
+</div>
+<a id="a9bfc1e32ce84485b78feafcabb3204e5" name="a9bfc1e32ce84485b78feafcabb3204e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9bfc1e32ce84485b78feafcabb3204e5">&#9670;&#160;</a></span>filter_background_cell_candidates_for_each_solid_surface()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim, typename PropertiesIndex&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classDEMContactManager.html">DEMContactManager</a>&lt; dim, PropertiesIndex &gt;::filter_background_cell_candidates_for_each_solid_surface </td>
+          <td>(</td>
+          <td class="paramtype">const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>mapped_background_cells_onto_triangles</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes the background cell candidates that do not any particle. Does this for every solid surface. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mapped_background_cells_onto_triangles</td><td>Vector of vector of pairs. Each outer vector is related to each solid surface. The inner vectors hold the pairs of triangle - locally owned background cells that are mapped to each other. A triangle is mapped to a background cell if the distance between the triangle and the background cell center is smaller than the background cell diameter. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00053">53</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00387">filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</a>, <a class="el" href="particle__wall__broad__search_8cc_source.html#l00012">find_triangle_background_cell_candidates()</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00349">total_neighbor_list</a>.</p>
 
 </div>
 </div>
@@ -405,9 +469,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Return the local-ghost particle contact container. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00258">258</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00291">291</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00372">ghost_adjacent_particles</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00419">ghost_adjacent_particles</a>.</p>
 
 </div>
 </div>
@@ -438,9 +502,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Return the ghost particle-particle contact candidates. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00303">303</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00336">336</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00332">ghost_contact_pair_candidates</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00365">ghost_contact_pair_candidates</a>.</p>
 
 </div>
 </div>
@@ -471,9 +535,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Return the ghost-local periodic particle contact container. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00285">285</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00318">318</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00378">ghost_local_periodic_adjacent_particles</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00425">ghost_local_periodic_adjacent_particles</a>.</p>
 
 </div>
 </div>
@@ -504,9 +568,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Return the local-local particle contact container. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00249">249</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00282">282</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00370">local_adjacent_particles</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00417">local_adjacent_particles</a>.</p>
 
 </div>
 </div>
@@ -537,9 +601,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Return the local particle-particle contact candidates. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00294">294</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00327">327</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00330">local_contact_pair_candidates</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00363">local_contact_pair_candidates</a>.</p>
 
 </div>
 </div>
@@ -570,9 +634,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Return the local-ghost periodic particle contact container. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00276">276</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00309">309</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00376">local_ghost_periodic_adjacent_particles</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00423">local_ghost_periodic_adjacent_particles</a>.</p>
 
 </div>
 </div>
@@ -603,42 +667,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Return the local-local periodic particle contact container. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00267">267</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00300">300</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00374">local_local_periodic_adjacent_particles</a>.</p>
-
-</div>
-</div>
-<a id="a0d5de5a67f52833f666c0f3858de5d33" name="a0d5de5a67f52833f666c0f3858de5d33"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0d5de5a67f52833f666c0f3858de5d33">&#9670;&#160;</a></span>get_particle_floating_mesh_potentially_in_contact()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;int dim, typename PropertiesIndex&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;<a class="el" href="#a0754e30ca1134bfbf78c36727061e9e7">::particle_floating_mesh_potentially_in_contact</a> &amp; <a class="el" href="classDEMContactManager.html">DEMContactManager</a>&lt; dim, PropertiesIndex &gt;::get_particle_floating_mesh_potentially_in_contact </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Return the particle-floating mesh contact container. </p>
-
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00204">204</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
-
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00356">particle_floating_mesh_potentially_in_contact</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00421">local_local_periodic_adjacent_particles</a>.</p>
 
 </div>
 </div>
@@ -669,9 +700,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Return the particle-floating wall contact container. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00213">213</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00246">246</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00358">particle_floating_wall_in_contact</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00405">particle_floating_wall_in_contact</a>.</p>
 
 </div>
 </div>
@@ -702,9 +733,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Return the particle-line contact container. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00231">231</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00264">264</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00362">particle_lines_in_contact</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00409">particle_lines_in_contact</a>.</p>
 
 </div>
 </div>
@@ -735,9 +766,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Return the particle-point contact container. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00240">240</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00273">273</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00364">particle_points_in_contact</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00411">particle_points_in_contact</a>.</p>
 
 </div>
 </div>
@@ -768,9 +799,42 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Return the particle-wall contact container. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00222">222</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00255">255</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00360">particle_wall_in_contact</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00407">particle_wall_in_contact</a>.</p>
+
+</div>
+</div>
+<a id="a1a01d15f1d43165d662dcff85df9e136" name="a1a01d15f1d43165d662dcff85df9e136"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a01d15f1d43165d662dcff85df9e136">&#9670;&#160;</a></span>get_triangles_to_their_particles_potentially_in_contact()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim, typename PropertiesIndex&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;<a class="el" href="#a405053093733f0dccf4656a9c12b9760">::triangles_to_their_particles_potentially_in_contact</a> &amp; <a class="el" href="classDEMContactManager.html">DEMContactManager</a>&lt; dim, PropertiesIndex &gt;::get_triangles_to_their_particles_potentially_in_contact </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the particle-floating mesh contact container. </p>
+
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00237">237</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00402">triangles_to_their_particles_potentially_in_contact</a>.</p>
 
 </div>
 </div>
@@ -799,9 +863,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00399">399</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00412">412</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00391">periodic_offset_per_direction</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00438">periodic_offset_per_direction</a>.</p>
 
 </div>
 </div>
@@ -845,7 +909,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00063">63</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00326">cells_ghost_local_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00320">cells_ghost_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00324">cells_ghost_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00318">cells_local_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00322">cells_local_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8cc_source.html#l00020">execute_cell_neighbors_search()</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00316">total_neighbor_list</a>.</p>
+<p class="reference">References <a class="el" href="dem__contact__manager_8h_source.html#l00359">cells_ghost_local_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00353">cells_ghost_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00357">cells_ghost_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00351">cells_local_neighbor_list</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00355">cells_local_periodic_neighbor_list</a>, <a class="el" href="dem__contact__manager_8cc_source.html#l00020">execute_cell_neighbors_search()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00387">filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</a>, and <a class="el" href="dem__contact__manager_8h_source.html#l00349">total_neighbor_list</a>.</p>
 
 </div>
 </div>
@@ -867,11 +931,11 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </div><div class="memdoc">
 
 <p>Execute functions to update the contact data containers with the new contact pairs. </p>
-<p>Call proper functions to remove contact repetitions and to add new contact pairs to the contact containers when particles are exchanged between processors after the fine search. Contact pairs are local particle-particle, ghost particle-particle, particle-wall, particle-floating wall contacts and particle-floating mesh contacts. </p>
+<p>Call proper functions to remove contact repetitions and to add new contact pairs to the contact containers when particles are exchanged between processors after the fine search. Contact pairs are local particle-particle, ghost particle-particle, particle-wall and particle-floating wall contacts. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00053">53</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00075">75</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00372">ghost_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00332">ghost_contact_pair_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00338">ghost_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00340">ghost_local_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00378">ghost_local_periodic_adjacent_particles</a>, <a class="el" href="contact__type_8h_source.html#l00016">ghost_local_periodic_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00013">ghost_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00015">ghost_periodic_particle_particle</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00370">local_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00330">local_contact_pair_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00336">local_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00376">local_ghost_periodic_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00374">local_local_periodic_adjacent_particles</a>, <a class="el" href="contact__type_8h_source.html#l00012">local_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00014">local_periodic_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00019">particle_floating_mesh</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00342">particle_floating_mesh_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00356">particle_floating_mesh_potentially_in_contact</a>, <a class="el" href="contact__type_8h_source.html#l00018">particle_floating_wall</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00344">particle_floating_wall_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00358">particle_floating_wall_in_contact</a>, <a class="el" href="contact__type_8h_source.html#l00017">particle_wall</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00350">particle_wall_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00360">particle_wall_in_contact</a>, and <a class="el" href="update__fine__search__candidates_8cc_source.html#l00014">update_fine_search_candidates()</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00419">ghost_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00365">ghost_contact_pair_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00371">ghost_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00373">ghost_local_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00425">ghost_local_periodic_adjacent_particles</a>, <a class="el" href="contact__type_8h_source.html#l00016">ghost_local_periodic_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00013">ghost_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00015">ghost_periodic_particle_particle</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00417">local_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00363">local_contact_pair_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00369">local_contact_pair_periodic_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00423">local_ghost_periodic_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00421">local_local_periodic_adjacent_particles</a>, <a class="el" href="contact__type_8h_source.html#l00012">local_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00014">local_periodic_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00018">particle_floating_wall</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00390">particle_floating_wall_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00405">particle_floating_wall_in_contact</a>, <a class="el" href="contact__type_8h_source.html#l00017">particle_wall</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00396">particle_wall_candidates</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00407">particle_wall_in_contact</a>, and <a class="el" href="update__fine__search__candidates_8cc_source.html#l00014">update_fine_search_candidates()</a>.</p>
 
 </div>
 </div>
@@ -901,13 +965,39 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00149">149</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8cc_source.html#l00153">153</a> of file <a class="el" href="dem__contact__manager_8cc_source.html">dem_contact_manager.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00372">ghost_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00378">ghost_local_periodic_adjacent_particles</a>, <a class="el" href="contact__type_8h_source.html#l00016">ghost_local_periodic_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00013">ghost_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00015">ghost_periodic_particle_particle</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00370">local_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00376">local_ghost_periodic_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00374">local_local_periodic_adjacent_particles</a>, <a class="el" href="contact__type_8h_source.html#l00012">local_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00014">local_periodic_particle_particle</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00311">particle_container</a>, <a class="el" href="contact__type_8h_source.html#l00019">particle_floating_mesh</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00356">particle_floating_mesh_potentially_in_contact</a>, <a class="el" href="contact__type_8h_source.html#l00018">particle_floating_wall</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00358">particle_floating_wall_in_contact</a>, <a class="el" href="contact__type_8h_source.html#l00021">particle_line</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00362">particle_lines_in_contact</a>, <a class="el" href="contact__type_8h_source.html#l00020">particle_point</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00364">particle_points_in_contact</a>, <a class="el" href="contact__type_8h_source.html#l00017">particle_wall</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00360">particle_wall_in_contact</a>, <a class="el" href="update__local__particle__containers_8cc_source.html#l00042">update_contact_container_iterators()</a>, and <a class="el" href="update__local__particle__containers_8cc_source.html#l00013">update_particle_container()</a>.</p>
+<p class="reference">References <a class="el" href="dem__action__manager_8cc_source.html#l00009">DEMActionManager::get_action_manager()</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00419">ghost_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00425">ghost_local_periodic_adjacent_particles</a>, <a class="el" href="contact__type_8h_source.html#l00016">ghost_local_periodic_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00013">ghost_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00015">ghost_periodic_particle_particle</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00417">local_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00423">local_ghost_periodic_adjacent_particles</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00421">local_local_periodic_adjacent_particles</a>, <a class="el" href="contact__type_8h_source.html#l00012">local_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00014">local_periodic_particle_particle</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00344">particle_container</a>, <a class="el" href="contact__type_8h_source.html#l00018">particle_floating_wall</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00405">particle_floating_wall_in_contact</a>, <a class="el" href="contact__type_8h_source.html#l00021">particle_line</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00409">particle_lines_in_contact</a>, <a class="el" href="contact__type_8h_source.html#l00020">particle_point</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00411">particle_points_in_contact</a>, <a class="el" href="contact__type_8h_source.html#l00017">particle_wall</a>, <a class="el" href="dem__contact__manager_8h_source.html#l00407">particle_wall_in_contact</a>, <a class="el" href="update__local__particle__containers_8cc_source.html#l00042">update_contact_container_iterators()</a>, and <a class="el" href="update__local__particle__containers_8cc_source.html#l00013">update_particle_container()</a>.</p>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="ad1d5ff19df4eca0306277f6817172571" name="ad1d5ff19df4eca0306277f6817172571"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1d5ff19df4eca0306277f6817172571">&#9670;&#160;</a></span>background_cell_candidates_for_each_triangles_of_each_solid_surface</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim, typename PropertiesIndex&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt;dim&gt;::solid_surfaces_triangles_to_their_background_cells <a class="el" href="classDEMContactManager.html">DEMContactManager</a>&lt; dim, PropertiesIndex &gt;::background_cell_candidates_for_each_triangles_of_each_solid_surface</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00379">379</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+
+</div>
+</div>
 <a id="a0645db1847089253bbeab912c717a6f3" name="a0645db1847089253bbeab912c717a6f3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0645db1847089253bbeab912c717a6f3">&#9670;&#160;</a></span>cells_ghost_local_periodic_neighbor_list</h2>
 
@@ -930,7 +1020,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00326">326</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00359">359</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -956,7 +1046,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00320">320</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00353">353</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -982,7 +1072,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00324">324</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00357">357</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1008,7 +1098,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00318">318</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00351">351</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1034,7 +1124,33 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00322">322</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00355">355</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+
+</div>
+</div>
+<a id="aa9171703903dddab2c4132b7d304dd52" name="aa9171703903dddab2c4132b7d304dd52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9171703903dddab2c4132b7d304dd52">&#9670;&#160;</a></span>filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim, typename PropertiesIndex&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt;dim&gt;::solid_surfaces_triangles_to_their_background_cells <a class="el" href="classDEMContactManager.html">DEMContactManager</a>&lt; dim, PropertiesIndex &gt;::filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00387">387</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1060,7 +1176,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00372">372</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00419">419</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1086,7 +1202,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00332">332</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00365">365</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1112,7 +1228,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00338">338</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00371">371</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1138,7 +1254,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00334">334</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00367">367</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1164,7 +1280,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00340">340</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00373">373</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1190,7 +1306,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00378">378</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00425">425</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1216,7 +1332,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00370">370</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00417">417</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1242,7 +1358,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00330">330</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00363">363</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1268,7 +1384,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00336">336</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00369">369</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1294,7 +1410,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00376">376</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00423">423</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1320,7 +1436,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00374">374</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00421">421</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1346,59 +1462,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00311">311</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
-
-</div>
-</div>
-<a id="acc0e4df5dbb4ff04bf07a6f88876c14a" name="acc0e4df5dbb4ff04bf07a6f88876c14a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc0e4df5dbb4ff04bf07a6f88876c14a">&#9670;&#160;</a></span>particle_floating_mesh_candidates</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;int dim, typename PropertiesIndex&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt;dim&gt;::particle_floating_mesh_candidates <a class="el" href="classDEMContactManager.html">DEMContactManager</a>&lt; dim, PropertiesIndex &gt;::particle_floating_mesh_candidates</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00342">342</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
-
-</div>
-</div>
-<a id="a0754e30ca1134bfbf78c36727061e9e7" name="a0754e30ca1134bfbf78c36727061e9e7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0754e30ca1134bfbf78c36727061e9e7">&#9670;&#160;</a></span>particle_floating_mesh_potentially_in_contact</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;int dim, typename PropertiesIndex&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt;dim&gt;::particle_floating_mesh_potentially_in_contact <a class="el" href="classDEMContactManager.html">DEMContactManager</a>&lt; dim, PropertiesIndex &gt;::particle_floating_mesh_potentially_in_contact</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00356">356</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00344">344</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1424,7 +1488,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00344">344</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00390">390</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1450,7 +1514,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00358">358</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00405">405</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1476,7 +1540,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00348">348</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00394">394</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1502,7 +1566,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00362">362</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00409">409</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1528,7 +1592,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00346">346</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00392">392</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1554,7 +1618,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00364">364</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00411">411</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1580,7 +1644,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00350">350</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00396">396</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1606,7 +1670,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00360">360</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00407">407</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1632,7 +1696,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00381">381</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00428">428</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1661,7 +1725,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 <p>Signed periodic offset of the domain along every direction, used by the particle-particle fine search to find the nearest periodic image of a particle. </p>
 <p>Component d is 0 if direction d is not periodic. </p>
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00391">391</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00438">438</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>
@@ -1687,7 +1751,33 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00316">316</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00349">349</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
+
+</div>
+</div>
+<a id="a405053093733f0dccf4656a9c12b9760" name="a405053093733f0dccf4656a9c12b9760"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a405053093733f0dccf4656a9c12b9760">&#9670;&#160;</a></span>triangles_to_their_particles_potentially_in_contact</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim, typename PropertiesIndex&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt;dim&gt;::triangles_to_their_particles_potentially_in_contact <a class="el" href="classDEMContactManager.html">DEMContactManager</a>&lt; dim, PropertiesIndex &gt;::triangles_to_their_particles_potentially_in_contact</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="dem__contact__manager_8h_source.html#l00402">402</a> of file <a class="el" href="dem__contact__manager_8h_source.html">dem_contact_manager.h</a>.</p>
 
 </div>
 </div>

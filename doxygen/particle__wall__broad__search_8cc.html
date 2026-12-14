@@ -97,28 +97,31 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="particle__wall__broad__search_8h_source.html">dem/particle_wall_broad_search.h</a>&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for particle_wall_broad_search.cc:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="particle__wall__broad__search_8cc__incl.svg" width="4379" height="704"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="particle__wall__broad__search_8cc__incl.svg" width="4214" height="704"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="particle__wall__broad__search_8cc_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a367cb8bbccd509335417b482a1866ddf" id="r_a367cb8bbccd509335417b482a1866ddf"><td class="memTemplParams" colspan="2">template&lt;int dim&gt; </td></tr>
+<tr class="memitem:a367cb8bbccd509335417b482a1866ddf template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a367cb8bbccd509335417b482a1866ddf">find_triangle_background_cell_candidates</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::triangles_to_their_background_cells &amp;mapped_background_cells, const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list, typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::triangles_to_their_background_cells &amp;triangles_background_cells_candidates)</td></tr>
 <tr class="memitem:a0c9d7a0c3f630dd0b01704aa8c0d8e14" id="r_a0c9d7a0c3f630dd0b01704aa8c0d8e14"><td class="memTemplParams" colspan="2">template&lt;int dim&gt; </td></tr>
 <tr class="memitem:a0c9d7a0c3f630dd0b01704aa8c0d8e14 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c9d7a0c3f630dd0b01704aa8c0d8e14">find_particle_wall_contact_pairs</a> (const std::map&lt; int, <a class="el" href="structboundary__cells__info__struct.html">boundary_cells_info_struct</a>&lt; dim &gt; &gt; &amp;boundary_cells_information, const Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler, typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_wall_candidates &amp;particle_wall_contact_candidates)</td></tr>
 <tr class="memitem:a10d103f04a7780e5249384ef4d1b1079" id="r_a10d103f04a7780e5249384ef4d1b1079"><td class="memTemplParams" colspan="2">template&lt;int dim&gt; </td></tr>
 <tr class="memitem:a10d103f04a7780e5249384ef4d1b1079 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10d103f04a7780e5249384ef4d1b1079">find_particle_floating_wall_contact_pairs</a> (const std::unordered_map&lt; types::global_dof_index, std::set&lt; typename Triangulation&lt; dim &gt;::active_cell_iterator &gt; &gt; &amp;boundary_cells_for_floating_walls, const Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler, const <a class="el" href="classParameters_1_1Lagrangian_1_1FloatingWalls.html">Parameters::Lagrangian::FloatingWalls</a>&lt; dim &gt; &amp;floating_wall_properties, const double simulation_time, typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_floating_wall_candidates &amp;particle_floating_wall_candidates)</td></tr>
-<tr class="memitem:a6b91c2d51c44928bdd6119a44bc43709" id="r_a6b91c2d51c44928bdd6119a44bc43709"><td class="memTemplParams" colspan="2">template&lt;int dim&gt; </td></tr>
-<tr class="memitem:a6b91c2d51c44928bdd6119a44bc43709 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b91c2d51c44928bdd6119a44bc43709">particle_solid_surfaces_contact_search</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::solid_surfaces_mesh_information &amp;solid_surfaces_mesh_information, const Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler, typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list)</td></tr>
+<tr class="memitem:a0105afcc80269d56eaf96d3d07f37cc8" id="r_a0105afcc80269d56eaf96d3d07f37cc8"><td class="memTemplParams" colspan="2">template&lt;int dim&gt; </td></tr>
+<tr class="memitem:a0105afcc80269d56eaf96d3d07f37cc8 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0105afcc80269d56eaf96d3d07f37cc8">filter_background_cell_candidates</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::solid_surfaces_triangles_to_their_background_cells &amp;filtered_background_cell_candidates_for_each_triangles, const Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler, typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::solid_surfaces_triangles_to_their_background_cells &amp;filtered_background_cell_candidates)</td></tr>
 <tr class="memitem:ac18e373ac8538ae0e6fc0c52e99d48e4" id="r_ac18e373ac8538ae0e6fc0c52e99d48e4"><td class="memTemplParams" colspan="2">template&lt;int dim, typename PropertiesIndex&gt; </td></tr>
 <tr class="memitem:ac18e373ac8538ae0e6fc0c52e99d48e4 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac18e373ac8538ae0e6fc0c52e99d48e4">find_particle_wall_contact_pairs</a> (const std::map&lt; int, <a class="el" href="structboundary__cells__info__struct.html">boundary_cells_info_struct</a>&lt; dim &gt; &gt; &amp;boundary_cells_information, const Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler, typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_wall_candidates &amp;particle_wall_contact_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; dim, PropertiesIndex &gt; &amp;sparse_contacts_object)</td></tr>
 <tr class="memitem:ad06588d904300436f2909e96a27c89aa" id="r_ad06588d904300436f2909e96a27c89aa"><td class="memTemplParams" colspan="2">template&lt;int dim, typename PropertiesIndex&gt; </td></tr>
 <tr class="memitem:ad06588d904300436f2909e96a27c89aa template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad06588d904300436f2909e96a27c89aa">find_particle_floating_wall_contact_pairs</a> (const std::unordered_map&lt; types::global_dof_index, std::set&lt; typename Triangulation&lt; dim &gt;::active_cell_iterator &gt; &gt; &amp;boundary_cells_for_floating_walls, const Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler, const <a class="el" href="classParameters_1_1Lagrangian_1_1FloatingWalls.html">Parameters::Lagrangian::FloatingWalls</a>&lt; dim &gt; &amp;floating_wall_properties, const double simulation_time, typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_floating_wall_candidates &amp;particle_floating_wall_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; dim, PropertiesIndex &gt; &amp;sparse_contacts_object)</td></tr>
-<tr class="memitem:a2eeeb69a94761e790086699dd572a4a4" id="r_a2eeeb69a94761e790086699dd572a4a4"><td class="memTemplParams" colspan="2">template&lt;int dim, typename PropertiesIndex&gt; </td></tr>
-<tr class="memitem:a2eeeb69a94761e790086699dd572a4a4 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2eeeb69a94761e790086699dd572a4a4">particle_solid_surfaces_contact_search</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::solid_surfaces_mesh_information &amp;solid_surfaces_mesh_information, const Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler, typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; dim, PropertiesIndex &gt; &amp;sparse_contacts_object)</td></tr>
+<tr class="memitem:a421bc795e624e7ff49aa39a9332eaf14" id="r_a421bc795e624e7ff49aa39a9332eaf14"><td class="memTemplParams" colspan="2">template&lt;int dim, typename PropertiesIndex&gt; </td></tr>
+<tr class="memitem:a421bc795e624e7ff49aa39a9332eaf14 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a421bc795e624e7ff49aa39a9332eaf14">filter_background_cell_candidates</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::solid_surfaces_triangles_to_their_background_cells &amp;filtered_background_cell_candidates_for_each_triangles, const Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler, typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::solid_surfaces_triangles_to_their_background_cells &amp;triangle_background_cell_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; dim, PropertiesIndex &gt; &amp;sparse_contacts_object)</td></tr>
 <tr class="memitem:aeb83b084b18ab8ae088ce79d96d7ccd4" id="r_aeb83b084b18ab8ae088ce79d96d7ccd4"><td class="memTemplParams" colspan="2">template&lt;int dim&gt; </td></tr>
 <tr class="memitem:aeb83b084b18ab8ae088ce79d96d7ccd4 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb83b084b18ab8ae088ce79d96d7ccd4">store_candidates</a> (const typename Particles::ParticleHandler&lt; dim &gt;::particle_iterator_range::iterator &amp;particle_iterator, const <a class="el" href="namespaceDEM.html#a3c1d5f3682234cef804dd752e1475036">DEM::global_face_id</a> &amp;floating_wall_id, typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_floating_wall_candidates &amp;contact_pair_candidates)</td></tr>
 <tr class="memitem:a65585d7d2c187a35436ffef4c6933c5e" id="r_a65585d7d2c187a35436ffef4c6933c5e"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65585d7d2c187a35436ffef4c6933c5e">find_particle_wall_contact_pairs&lt; 2 &gt;</a> (const std::map&lt; int, <a class="el" href="structboundary__cells__info__struct.html">boundary_cells_info_struct</a>&lt; 2 &gt; &gt; &amp;boundary_cells_information, const Particles::ParticleHandler&lt; 2 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::particle_wall_candidates &amp;particle_wall_contact_candidates)</td></tr>
@@ -141,18 +144,422 @@ Functions</h2></td></tr>
 <tr class="memitem:a767113df18d24cd7a4607d83dd83f3df" id="r_a767113df18d24cd7a4607d83dd83f3df"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a767113df18d24cd7a4607d83dd83f3df">find_particle_floating_wall_contact_pairs&lt; 2, DEM::CFDDEMMPProperties::PropertiesIndex &gt;</a> (const std::unordered_map&lt; types::global_dof_index, std::set&lt; typename Triangulation&lt; 2 &gt;::active_cell_iterator &gt; &gt; &amp;boundary_cells_for_floating_walls, const Particles::ParticleHandler&lt; 2 &gt; &amp;particle_handler, const <a class="el" href="classParameters_1_1Lagrangian_1_1FloatingWalls.html">Parameters::Lagrangian::FloatingWalls</a>&lt; 2 &gt; &amp;floating_wall_properties, const double simulation_time, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::particle_floating_wall_candidates &amp;particle_floating_wall_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
 <tr class="memitem:a4c8b9319fa11394ff07c68eff6bcea8e" id="r_a4c8b9319fa11394ff07c68eff6bcea8e"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c8b9319fa11394ff07c68eff6bcea8e">find_particle_floating_wall_contact_pairs&lt; 3, DEM::DEMMPProperties::PropertiesIndex &gt;</a> (const std::unordered_map&lt; types::global_dof_index, std::set&lt; typename Triangulation&lt; 3 &gt;::active_cell_iterator &gt; &gt; &amp;boundary_cells_for_floating_walls, const Particles::ParticleHandler&lt; 3 &gt; &amp;particle_handler, const <a class="el" href="classParameters_1_1Lagrangian_1_1FloatingWalls.html">Parameters::Lagrangian::FloatingWalls</a>&lt; 3 &gt; &amp;floating_wall_properties, const double simulation_time, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::particle_floating_wall_candidates &amp;particle_floating_wall_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
 <tr class="memitem:aec43add4361840c83e21fc3e86ab8faf" id="r_aec43add4361840c83e21fc3e86ab8faf"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec43add4361840c83e21fc3e86ab8faf">find_particle_floating_wall_contact_pairs&lt; 3, DEM::CFDDEMMPProperties::PropertiesIndex &gt;</a> (const std::unordered_map&lt; types::global_dof_index, std::set&lt; typename Triangulation&lt; 3 &gt;::active_cell_iterator &gt; &gt; &amp;boundary_cells_for_floating_walls, const Particles::ParticleHandler&lt; 3 &gt; &amp;particle_handler, const <a class="el" href="classParameters_1_1Lagrangian_1_1FloatingWalls.html">Parameters::Lagrangian::FloatingWalls</a>&lt; 3 &gt; &amp;floating_wall_properties, const double simulation_time, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::particle_floating_wall_candidates &amp;particle_floating_wall_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
-<tr class="memitem:a0491072c99371d324517076c0c4dca24" id="r_a0491072c99371d324517076c0c4dca24"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0491072c99371d324517076c0c4dca24">particle_solid_surfaces_contact_search&lt; 2 &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_mesh_information &amp;solid_surfaces_mesh_information, const Particles::ParticleHandler&lt; 2 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list)</td></tr>
-<tr class="memitem:ae2dfaea619cdfc581d484ca2c691fadb" id="r_ae2dfaea619cdfc581d484ca2c691fadb"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2dfaea619cdfc581d484ca2c691fadb">particle_solid_surfaces_contact_search&lt; 3 &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_mesh_information &amp;solid_surfaces_mesh_information, const Particles::ParticleHandler&lt; 3 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list)</td></tr>
-<tr class="memitem:a71f87121a637d624278b2767464f4563" id="r_a71f87121a637d624278b2767464f4563"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71f87121a637d624278b2767464f4563">particle_solid_surfaces_contact_search&lt; 2, DEM::DEMProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_mesh_information &amp;solid_surfaces_mesh_information, const Particles::ParticleHandler&lt; 2 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1DEMProperties.html#ad4c9c6eeafe6423a5619617d6c8a5987">DEM::DEMProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
-<tr class="memitem:ad5f68310e818f0009c097774f9a31500" id="r_ad5f68310e818f0009c097774f9a31500"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad5f68310e818f0009c097774f9a31500">particle_solid_surfaces_contact_search&lt; 3, DEM::DEMProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_mesh_information &amp;solid_surfaces_mesh_information, const Particles::ParticleHandler&lt; 3 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1DEMProperties.html#ad4c9c6eeafe6423a5619617d6c8a5987">DEM::DEMProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
-<tr class="memitem:ab6b9d26c1af67e123f3bb67b59488628" id="r_ab6b9d26c1af67e123f3bb67b59488628"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6b9d26c1af67e123f3bb67b59488628">particle_solid_surfaces_contact_search&lt; 2, DEM::CFDDEMProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_mesh_information &amp;solid_surfaces_mesh_information, const Particles::ParticleHandler&lt; 2 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1CFDDEMProperties.html#ae9734b9d29480269e4764c5092d87b2f">DEM::CFDDEMProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
-<tr class="memitem:aa2e17a49f6bfe306b018742a28588cd9" id="r_aa2e17a49f6bfe306b018742a28588cd9"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2e17a49f6bfe306b018742a28588cd9">particle_solid_surfaces_contact_search&lt; 3, DEM::CFDDEMProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_mesh_information &amp;solid_surfaces_mesh_information, const Particles::ParticleHandler&lt; 3 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1CFDDEMProperties.html#ae9734b9d29480269e4764c5092d87b2f">DEM::CFDDEMProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
-<tr class="memitem:a6ac9a014ffa7ac8d37140329a348e858" id="r_a6ac9a014ffa7ac8d37140329a348e858"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ac9a014ffa7ac8d37140329a348e858">particle_solid_surfaces_contact_search&lt; 2, DEM::DEMMPProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_mesh_information &amp;solid_surfaces_mesh_information, const Particles::ParticleHandler&lt; 2 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
-<tr class="memitem:abd087a98b5500ae587532b48f8020e55" id="r_abd087a98b5500ae587532b48f8020e55"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd087a98b5500ae587532b48f8020e55">particle_solid_surfaces_contact_search&lt; 2, DEM::CFDDEMMPProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_mesh_information &amp;solid_surfaces_mesh_information, const Particles::ParticleHandler&lt; 2 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
-<tr class="memitem:abf378c047f371a97002cce62ab5fd848" id="r_abf378c047f371a97002cce62ab5fd848"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf378c047f371a97002cce62ab5fd848">particle_solid_surfaces_contact_search&lt; 3, DEM::DEMMPProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_mesh_information &amp;solid_surfaces_mesh_information, const Particles::ParticleHandler&lt; 3 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
-<tr class="memitem:a9f988f2af2eda84470620ce5ce6b4179" id="r_a9f988f2af2eda84470620ce5ce6b4179"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f988f2af2eda84470620ce5ce6b4179">particle_solid_surfaces_contact_search&lt; 3, DEM::CFDDEMMPProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_mesh_information &amp;solid_surfaces_mesh_information, const Particles::ParticleHandler&lt; 3 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
+<tr class="memitem:a8e7c344a3efeddb4f5126dacc3eaeda7" id="r_a8e7c344a3efeddb4f5126dacc3eaeda7"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e7c344a3efeddb4f5126dacc3eaeda7">filter_background_cell_candidates&lt; 2 &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface, const Particles::ParticleHandler&lt; 2 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;triangle_background_cell_candidates)</td></tr>
+<tr class="memitem:a1d9f8db66ba33d0d542e2f901edefbfa" id="r_a1d9f8db66ba33d0d542e2f901edefbfa"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d9f8db66ba33d0d542e2f901edefbfa">filter_background_cell_candidates&lt; 3 &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface, const Particles::ParticleHandler&lt; 3 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;triangle_background_cell_candidates)</td></tr>
+<tr class="memitem:ac3986460211fb495d4b4f648054352e0" id="r_ac3986460211fb495d4b4f648054352e0"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3986460211fb495d4b4f648054352e0">filter_background_cell_candidates&lt; 2, DEM::DEMProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface, const Particles::ParticleHandler&lt; 2 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;triangle_background_cell_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1DEMProperties.html#ad4c9c6eeafe6423a5619617d6c8a5987">DEM::DEMProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
+<tr class="memitem:a4fd011ac5dc7a472cdda3590847822c0" id="r_a4fd011ac5dc7a472cdda3590847822c0"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4fd011ac5dc7a472cdda3590847822c0">filter_background_cell_candidates&lt; 3, DEM::DEMProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface, const Particles::ParticleHandler&lt; 3 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;triangle_background_cell_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1DEMProperties.html#ad4c9c6eeafe6423a5619617d6c8a5987">DEM::DEMProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
+<tr class="memitem:a403fbabe0e2cfd92be835935999eaabb" id="r_a403fbabe0e2cfd92be835935999eaabb"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a403fbabe0e2cfd92be835935999eaabb">filter_background_cell_candidates&lt; 2, DEM::CFDDEMProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface, const Particles::ParticleHandler&lt; 2 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;triangle_background_cell_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1CFDDEMProperties.html#ae9734b9d29480269e4764c5092d87b2f">DEM::CFDDEMProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
+<tr class="memitem:a361afd47cbb23fa2e8a6733e18a70ce0" id="r_a361afd47cbb23fa2e8a6733e18a70ce0"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a361afd47cbb23fa2e8a6733e18a70ce0">filter_background_cell_candidates&lt; 3, DEM::CFDDEMProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface, const Particles::ParticleHandler&lt; 3 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;triangle_background_cell_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1CFDDEMProperties.html#ae9734b9d29480269e4764c5092d87b2f">DEM::CFDDEMProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
+<tr class="memitem:a7cf65d0898180e948d8f2d438f887990" id="r_a7cf65d0898180e948d8f2d438f887990"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7cf65d0898180e948d8f2d438f887990">filter_background_cell_candidates&lt; 2, DEM::DEMMPProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface, const Particles::ParticleHandler&lt; 2 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;triangle_background_cell_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
+<tr class="memitem:a455f885505b464bcb703a0b6a893a914" id="r_a455f885505b464bcb703a0b6a893a914"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a455f885505b464bcb703a0b6a893a914">filter_background_cell_candidates&lt; 2, DEM::CFDDEMMPProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface, const Particles::ParticleHandler&lt; 2 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;triangle_background_cell_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
+<tr class="memitem:ada0957577306ffd7eec89d53807185c5" id="r_ada0957577306ffd7eec89d53807185c5"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada0957577306ffd7eec89d53807185c5">filter_background_cell_candidates&lt; 3, DEM::DEMMPProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface, const Particles::ParticleHandler&lt; 3 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;triangle_background_cell_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
+<tr class="memitem:aa2c2084c023aece3c4dbc555f514b8c0" id="r_aa2c2084c023aece3c4dbc555f514b8c0"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2c2084c023aece3c4dbc555f514b8c0">filter_background_cell_candidates&lt; 3, DEM::CFDDEMMPProperties::PropertiesIndex &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface, const Particles::ParticleHandler&lt; 3 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;triangle_background_cell_candidates, const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; &amp;sparse_contacts_object)</td></tr>
+<tr class="memitem:a80f70ee75534825f16afc89e630b5196" id="r_a80f70ee75534825f16afc89e630b5196"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80f70ee75534825f16afc89e630b5196">find_triangle_background_cell_candidates&lt; 2 &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::triangles_to_their_background_cells &amp;mapped_triangles, const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::triangles_to_their_background_cells &amp;triangle_background_cell_pairs)</td></tr>
+<tr class="memitem:ad9c1fdc3d8d201406b2ad6b015d4cd8b" id="r_ad9c1fdc3d8d201406b2ad6b015d4cd8b"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9c1fdc3d8d201406b2ad6b015d4cd8b">find_triangle_background_cell_candidates&lt; 3 &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::triangles_to_their_background_cells &amp;mapped_triangles, const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::cells_total_neighbor_list &amp;cells_total_neighbor_list, <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::triangles_to_their_background_cells &amp;triangle_background_cell_pairs)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a0105afcc80269d56eaf96d3d07f37cc8" name="a0105afcc80269d56eaf96d3d07f37cc8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0105afcc80269d56eaf96d3d07f37cc8">&#9670;&#160;</a></span>filter_background_cell_candidates() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void filter_background_cell_candidates </td>
+          <td>(</td>
+          <td class="paramtype">const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>background_cell_candidates_for_each_triangles</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; dim &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>filtered_background_cell_candidates</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes the background cell candidates that do not hold any particle. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">background_cell_candidates_for_each_triangles</td><td>Vector of vector of pairs. One vector per solid surface. Each pair holds a triangle of that solid surface and its background cell candidates. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">particle_handler</td><td>Particle handler, used to know if a background cell holds at least one particle. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">filtered_background_cell_candidates</td><td>Vector of vector of pairs. One vector per solid surface. Each pair holds a triangle of that solid surface and its background cell candidates that contain at least one particle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00190">190</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
+
+</div>
+</div>
+<a id="a421bc795e624e7ff49aa39a9332eaf14" name="a421bc795e624e7ff49aa39a9332eaf14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a421bc795e624e7ff49aa39a9332eaf14">&#9670;&#160;</a></span>filter_background_cell_candidates() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim, typename PropertiesIndex&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void filter_background_cell_candidates </td>
+          <td>(</td>
+          <td class="paramtype">const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>background_cell_candidates_for_each_triangles</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; dim &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>filtered_background_cell_candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; dim, PropertiesIndex &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes the background cell candidates that do not hold any particle. </p>
+<p>Same as the version without adaptive sparse contacts, except that the background cell candidates that are not mobile are also removed, since their particles are not contact candidates.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions. </td></tr>
+    <tr><td class="paramname">PropertiesIndex</td><td>Index of the properties used within the ParticleHandler.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">background_cell_candidates_for_each_triangles</td><td>Vector of vector of pairs. One vector per solid surface. Each pair holds a triangle of that solid surface and its background cell candidates. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">particle_handler</td><td>Particle handler, used to know if a background cell holds at least one particle. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">filtered_background_cell_candidates</td><td>Vector of vector of pairs. One vector per solid surface. Each pair holds a triangle of that solid surface and its background cell candidates that contain at least one particle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sparse_contacts_object</td><td>Object that gives the mobility status of the background cells. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00375">375</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00307">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::check_cell_mobility()</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::mobile</a>.</p>
+
+</div>
+</div>
+<a id="a8e7c344a3efeddb4f5126dacc3eaeda7" name="a8e7c344a3efeddb4f5126dacc3eaeda7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e7c344a3efeddb4f5126dacc3eaeda7">&#9670;&#160;</a></span>filter_background_cell_candidates&lt; 2 &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">template void <a class="el" href="#a0105afcc80269d56eaf96d3d07f37cc8">filter_background_cell_candidates</a>&lt; 2 &gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_candidates</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a455f885505b464bcb703a0b6a893a914" name="a455f885505b464bcb703a0b6a893a914"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a455f885505b464bcb703a0b6a893a914">&#9670;&#160;</a></span>filter_background_cell_candidates&lt; 2, DEM::CFDDEMMPProperties::PropertiesIndex &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">template void <a class="el" href="#a0105afcc80269d56eaf96d3d07f37cc8">filter_background_cell_candidates</a>&lt; 2, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a403fbabe0e2cfd92be835935999eaabb" name="a403fbabe0e2cfd92be835935999eaabb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a403fbabe0e2cfd92be835935999eaabb">&#9670;&#160;</a></span>filter_background_cell_candidates&lt; 2, DEM::CFDDEMProperties::PropertiesIndex &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">template void <a class="el" href="#a0105afcc80269d56eaf96d3d07f37cc8">filter_background_cell_candidates</a>&lt; 2, <a class="el" href="namespaceDEM_1_1CFDDEMProperties.html#ae9734b9d29480269e4764c5092d87b2f">DEM::CFDDEMProperties::PropertiesIndex</a> &gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1CFDDEMProperties.html#ae9734b9d29480269e4764c5092d87b2f">DEM::CFDDEMProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7cf65d0898180e948d8f2d438f887990" name="a7cf65d0898180e948d8f2d438f887990"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cf65d0898180e948d8f2d438f887990">&#9670;&#160;</a></span>filter_background_cell_candidates&lt; 2, DEM::DEMMPProperties::PropertiesIndex &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">template void <a class="el" href="#a0105afcc80269d56eaf96d3d07f37cc8">filter_background_cell_candidates</a>&lt; 2, <a class="el" href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a> &gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac3986460211fb495d4b4f648054352e0" name="ac3986460211fb495d4b4f648054352e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3986460211fb495d4b4f648054352e0">&#9670;&#160;</a></span>filter_background_cell_candidates&lt; 2, DEM::DEMProperties::PropertiesIndex &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">template void <a class="el" href="#a0105afcc80269d56eaf96d3d07f37cc8">filter_background_cell_candidates</a>&lt; 2, <a class="el" href="namespaceDEM_1_1DEMProperties.html#ad4c9c6eeafe6423a5619617d6c8a5987">DEM::DEMProperties::PropertiesIndex</a> &gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1DEMProperties.html#ad4c9c6eeafe6423a5619617d6c8a5987">DEM::DEMProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1d9f8db66ba33d0d542e2f901edefbfa" name="a1d9f8db66ba33d0d542e2f901edefbfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d9f8db66ba33d0d542e2f901edefbfa">&#9670;&#160;</a></span>filter_background_cell_candidates&lt; 3 &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">template void <a class="el" href="#a0105afcc80269d56eaf96d3d07f37cc8">filter_background_cell_candidates</a>&lt; 3 &gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_candidates</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa2c2084c023aece3c4dbc555f514b8c0" name="aa2c2084c023aece3c4dbc555f514b8c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2c2084c023aece3c4dbc555f514b8c0">&#9670;&#160;</a></span>filter_background_cell_candidates&lt; 3, DEM::CFDDEMMPProperties::PropertiesIndex &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">template void <a class="el" href="#a0105afcc80269d56eaf96d3d07f37cc8">filter_background_cell_candidates</a>&lt; 3, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a361afd47cbb23fa2e8a6733e18a70ce0" name="a361afd47cbb23fa2e8a6733e18a70ce0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a361afd47cbb23fa2e8a6733e18a70ce0">&#9670;&#160;</a></span>filter_background_cell_candidates&lt; 3, DEM::CFDDEMProperties::PropertiesIndex &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">template void <a class="el" href="#a0105afcc80269d56eaf96d3d07f37cc8">filter_background_cell_candidates</a>&lt; 3, <a class="el" href="namespaceDEM_1_1CFDDEMProperties.html#ae9734b9d29480269e4764c5092d87b2f">DEM::CFDDEMProperties::PropertiesIndex</a> &gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1CFDDEMProperties.html#ae9734b9d29480269e4764c5092d87b2f">DEM::CFDDEMProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ada0957577306ffd7eec89d53807185c5" name="ada0957577306ffd7eec89d53807185c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada0957577306ffd7eec89d53807185c5">&#9670;&#160;</a></span>filter_background_cell_candidates&lt; 3, DEM::DEMMPProperties::PropertiesIndex &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">template void <a class="el" href="#a0105afcc80269d56eaf96d3d07f37cc8">filter_background_cell_candidates</a>&lt; 3, <a class="el" href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a> &gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4fd011ac5dc7a472cdda3590847822c0" name="a4fd011ac5dc7a472cdda3590847822c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fd011ac5dc7a472cdda3590847822c0">&#9670;&#160;</a></span>filter_background_cell_candidates&lt; 3, DEM::DEMProperties::PropertiesIndex &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">template void <a class="el" href="#a0105afcc80269d56eaf96d3d07f37cc8">filter_background_cell_candidates</a>&lt; 3, <a class="el" href="namespaceDEM_1_1DEMProperties.html#ad4c9c6eeafe6423a5619617d6c8a5987">DEM::DEMProperties::PropertiesIndex</a> &gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1DEMProperties.html#ad4c9c6eeafe6423a5619617d6c8a5987">DEM::DEMProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a10d103f04a7780e5249384ef4d1b1079" name="a10d103f04a7780e5249384ef4d1b1079"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a10d103f04a7780e5249384ef4d1b1079">&#9670;&#160;</a></span>find_particle_floating_wall_contact_pairs() <span class="overload">[1/2]</span></h2>
 
@@ -202,9 +609,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00060">60</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00121">121</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00430">store_candidates()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00768">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::time_end</a>, and <a class="el" href="parameters__lagrangian_8h_source.html#l00765">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::time_start</a>.</p>
+<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00439">store_candidates()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00768">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::time_end</a>, and <a class="el" href="parameters__lagrangian_8h_source.html#l00765">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::time_start</a>.</p>
 
 </div>
 </div>
@@ -270,9 +677,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00271">271</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00303">303</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00307">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::check_cell_mobility()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::mobile</a>, <a class="el" href="particle__wall__broad__search_8cc_source.html#l00430">store_candidates()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00768">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::time_end</a>, and <a class="el" href="parameters__lagrangian_8h_source.html#l00765">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::time_start</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00307">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::check_cell_mobility()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::mobile</a>, <a class="el" href="particle__wall__broad__search_8cc_source.html#l00439">store_candidates()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00768">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::time_end</a>, and <a class="el" href="parameters__lagrangian_8h_source.html#l00765">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::time_start</a>.</p>
 
 </div>
 </div>
@@ -351,7 +758,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00060">find_particle_floating_wall_contact_pairs()</a>.</p>
+<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00121">find_particle_floating_wall_contact_pairs()</a>.</p>
 
 </div>
 </div>
@@ -394,7 +801,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00060">find_particle_floating_wall_contact_pairs()</a>.</p>
+<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00121">find_particle_floating_wall_contact_pairs()</a>.</p>
 
 </div>
 </div>
@@ -437,7 +844,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00060">find_particle_floating_wall_contact_pairs()</a>.</p>
+<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00121">find_particle_floating_wall_contact_pairs()</a>.</p>
 
 </div>
 </div>
@@ -480,7 +887,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00060">find_particle_floating_wall_contact_pairs()</a>.</p>
+<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00121">find_particle_floating_wall_contact_pairs()</a>.</p>
 
 </div>
 </div>
@@ -559,7 +966,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00060">find_particle_floating_wall_contact_pairs()</a>.</p>
+<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00121">find_particle_floating_wall_contact_pairs()</a>.</p>
 
 </div>
 </div>
@@ -602,7 +1009,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00060">find_particle_floating_wall_contact_pairs()</a>.</p>
+<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00121">find_particle_floating_wall_contact_pairs()</a>.</p>
 
 </div>
 </div>
@@ -645,7 +1052,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00060">find_particle_floating_wall_contact_pairs()</a>.</p>
+<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00121">find_particle_floating_wall_contact_pairs()</a>.</p>
 
 </div>
 </div>
@@ -688,7 +1095,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00060">find_particle_floating_wall_contact_pairs()</a>.</p>
+<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00121">find_particle_floating_wall_contact_pairs()</a>.</p>
 
 </div>
 </div>
@@ -729,9 +1136,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00010">10</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00073">73</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00430">store_candidates()</a>.</p>
+<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00439">store_candidates()</a>.</p>
 
 </div>
 </div>
@@ -785,9 +1192,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00218">218</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00250">250</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00307">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::check_cell_mobility()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::mobile</a>, and <a class="el" href="particle__wall__broad__search_8cc_source.html#l00430">store_candidates()</a>.</p>
+<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00307">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::check_cell_mobility()</a>, <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::mobile</a>, and <a class="el" href="particle__wall__broad__search_8cc_source.html#l00439">store_candidates()</a>.</p>
 
 </div>
 </div>
@@ -1091,8 +1498,8 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 </div>
 </div>
-<a id="a6b91c2d51c44928bdd6119a44bc43709" name="a6b91c2d51c44928bdd6119a44bc43709"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6b91c2d51c44928bdd6119a44bc43709">&#9670;&#160;</a></span>particle_solid_surfaces_contact_search() <span class="overload">[1/2]</span></h2>
+<a id="a367cb8bbccd509335417b482a1866ddf" name="a367cb8bbccd509335417b482a1866ddf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a367cb8bbccd509335417b482a1866ddf">&#9670;&#160;</a></span>find_triangle_background_cell_candidates()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1100,462 +1507,89 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 template&lt;int dim&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">void particle_solid_surfaces_contact_search </td>
+          <td class="memname">void find_triangle_background_cell_candidates </td>
           <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::solid_surfaces_mesh_information &amp;</td>          <td class="paramname"><span class="paramname"><em>solid_surfaces_mesh_information</em></span>, </td>
+          <td class="paramtype">const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>mapped_background_cells</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const Particles::ParticleHandler&lt; dim &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+          <td class="paramtype">const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>&#160;)</td>
+          <td class="paramtype">typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangles_background_cells_candidates</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Find a two-layered unordered map (particle_floating_mesh_contact_candidates) of particle iterators that shows the candidate particle-floating mesh collision candidates. </p>
-<p>These collision pairs will be investigated in the fine search to check if they are in contact or not</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">solid_surfaces_mesh_information</td><td>Information of the solid surfaces mapped in the background triangulation. </td></tr>
-    <tr><td class="paramname">particle_handler</td><td></td></tr>
-    <tr><td class="paramname">particle_floating_mesh_contact_candidates</td><td>Particle-floating mesh contact candidates. </td></tr>
-    <tr><td class="paramname">cells_total_neighbor_list</td><td>A container in which all the neighbor cells of the local cells are stored. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00129">129</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
-
-</div>
-</div>
-<a id="a2eeeb69a94761e790086699dd572a4a4" name="a2eeeb69a94761e790086699dd572a4a4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2eeeb69a94761e790086699dd572a4a4">&#9670;&#160;</a></span>particle_solid_surfaces_contact_search() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;int dim, typename PropertiesIndex&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">void particle_solid_surfaces_contact_search </td>
-          <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::solid_surfaces_mesh_information &amp;</td>          <td class="paramname"><span class="paramname"><em>solid_surfaces_mesh_information</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const Particles::ParticleHandler&lt; dim &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; dim, PropertiesIndex &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Find a two-layered unordered map (particle_floating_mesh_contact_candidates) of particle iterators that shows the candidate particle-floating mesh collision candidates. </p>
-<p>These collision pairs will be investigated in the fine search to check if they are in contact or not</p>
+<p>Find the background cell candidates of the triangles of a specific solid surface. A background cell candidate is a cell that got mapped onto that same triangle or that is a neighbor to a mapped cell. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions. </td></tr>
-    <tr><td class="paramname">PropertiesIndex</td><td>Index of the properties used within the ParticleHandler.</td></tr>
+    <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions.</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">solid_surfaces_mesh_information</td><td>Information of the solid surfaces mapped in the background triangulation. </td></tr>
-    <tr><td class="paramname">particle_handler</td><td></td></tr>
-    <tr><td class="paramname">particle_floating_mesh_contact_candidates</td><td>Particle-floating mesh contact candidates </td></tr>
-    <tr><td class="paramname">cells_total_neighbor_list</td><td>A container in which all the neighbor cells of the local cells are stored </td></tr>
-    <tr><td class="paramname">sparse_contacts_object</td><td>The object that contains the information about the mobility status of cells </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mapped_background_cells</td><td>Vector of pairs associated with a specific solid surface. Each pair holds a triangle of that solid surface and the locally owned background cells to which it is mapped. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cells_total_neighbor_list</td><td>For each locally owned cell, the cell itself and the locally owned cells that share a vertex with it. The key is the global active cell index of the cell, the value is a vector of the cell iterators. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">triangles_background_cells_candidates</td><td>ector of pairs associated with a specific solid surface. Each pair holds a triangle and its candidates background cells. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00343">343</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
-
-<p class="reference">References <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00307">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::check_cell_mobility()</a>, and <a class="el" href="adaptive__sparse__contacts_8h_source.html#l00160">AdaptiveSparseContacts&lt; dim, PropertiesIndex &gt;::mobile</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00012">12</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
 
 </div>
 </div>
-<a id="a0491072c99371d324517076c0c4dca24" name="a0491072c99371d324517076c0c4dca24"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0491072c99371d324517076c0c4dca24">&#9670;&#160;</a></span>particle_solid_surfaces_contact_search&lt; 2 &gt;()</h2>
+<a id="a80f70ee75534825f16afc89e630b5196" name="a80f70ee75534825f16afc89e630b5196"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80f70ee75534825f16afc89e630b5196">&#9670;&#160;</a></span>find_triangle_background_cell_candidates&lt; 2 &gt;()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">template void <a class="el" href="#a6b91c2d51c44928bdd6119a44bc43709">particle_solid_surfaces_contact_search</a>&lt; 2 &gt; </td>
+          <td class="memname">template void <a class="el" href="#a367cb8bbccd509335417b482a1866ddf">find_triangle_background_cell_candidates</a>&lt; 2 &gt; </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_mesh_information &amp;</td>          <td class="paramname"><span class="paramname"><em>solid_surfaces_mesh_information</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>mapped_triangles</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const Particles::ParticleHandler&lt; 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_pairs</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="abd087a98b5500ae587532b48f8020e55" name="abd087a98b5500ae587532b48f8020e55"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abd087a98b5500ae587532b48f8020e55">&#9670;&#160;</a></span>particle_solid_surfaces_contact_search&lt; 2, DEM::CFDDEMMPProperties::PropertiesIndex &gt;()</h2>
+<a id="ad9c1fdc3d8d201406b2ad6b015d4cd8b" name="ad9c1fdc3d8d201406b2ad6b015d4cd8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9c1fdc3d8d201406b2ad6b015d4cd8b">&#9670;&#160;</a></span>find_triangle_background_cell_candidates&lt; 3 &gt;()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">template void <a class="el" href="#a6b91c2d51c44928bdd6119a44bc43709">particle_solid_surfaces_contact_search</a>&lt; 2, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; </td>
+          <td class="memname">template void <a class="el" href="#a367cb8bbccd509335417b482a1866ddf">find_triangle_background_cell_candidates</a>&lt; 3 &gt; </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_mesh_information &amp;</td>          <td class="paramname"><span class="paramname"><em>solid_surfaces_mesh_information</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>mapped_triangles</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const Particles::ParticleHandler&lt; 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00129">particle_solid_surfaces_contact_search()</a>.</p>
-
-</div>
-</div>
-<a id="ab6b9d26c1af67e123f3bb67b59488628" name="ab6b9d26c1af67e123f3bb67b59488628"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab6b9d26c1af67e123f3bb67b59488628">&#9670;&#160;</a></span>particle_solid_surfaces_contact_search&lt; 2, DEM::CFDDEMProperties::PropertiesIndex &gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">template void <a class="el" href="#a6b91c2d51c44928bdd6119a44bc43709">particle_solid_surfaces_contact_search</a>&lt; 2, <a class="el" href="namespaceDEM_1_1CFDDEMProperties.html#ae9734b9d29480269e4764c5092d87b2f">DEM::CFDDEMProperties::PropertiesIndex</a> &gt; </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_mesh_information &amp;</td>          <td class="paramname"><span class="paramname"><em>solid_surfaces_mesh_information</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const Particles::ParticleHandler&lt; 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1CFDDEMProperties.html#ae9734b9d29480269e4764c5092d87b2f">DEM::CFDDEMProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00129">particle_solid_surfaces_contact_search()</a>.</p>
-
-</div>
-</div>
-<a id="a6ac9a014ffa7ac8d37140329a348e858" name="a6ac9a014ffa7ac8d37140329a348e858"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6ac9a014ffa7ac8d37140329a348e858">&#9670;&#160;</a></span>particle_solid_surfaces_contact_search&lt; 2, DEM::DEMMPProperties::PropertiesIndex &gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">template void <a class="el" href="#a6b91c2d51c44928bdd6119a44bc43709">particle_solid_surfaces_contact_search</a>&lt; 2, <a class="el" href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a> &gt; </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_mesh_information &amp;</td>          <td class="paramname"><span class="paramname"><em>solid_surfaces_mesh_information</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const Particles::ParticleHandler&lt; 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00129">particle_solid_surfaces_contact_search()</a>.</p>
-
-</div>
-</div>
-<a id="a71f87121a637d624278b2767464f4563" name="a71f87121a637d624278b2767464f4563"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a71f87121a637d624278b2767464f4563">&#9670;&#160;</a></span>particle_solid_surfaces_contact_search&lt; 2, DEM::DEMProperties::PropertiesIndex &gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">template void <a class="el" href="#a6b91c2d51c44928bdd6119a44bc43709">particle_solid_surfaces_contact_search</a>&lt; 2, <a class="el" href="namespaceDEM_1_1DEMProperties.html#ad4c9c6eeafe6423a5619617d6c8a5987">DEM::DEMProperties::PropertiesIndex</a> &gt; </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::solid_surfaces_mesh_information &amp;</td>          <td class="paramname"><span class="paramname"><em>solid_surfaces_mesh_information</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const Particles::ParticleHandler&lt; 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 2 &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 2, <a class="el" href="namespaceDEM_1_1DEMProperties.html#ad4c9c6eeafe6423a5619617d6c8a5987">DEM::DEMProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ae2dfaea619cdfc581d484ca2c691fadb" name="ae2dfaea619cdfc581d484ca2c691fadb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae2dfaea619cdfc581d484ca2c691fadb">&#9670;&#160;</a></span>particle_solid_surfaces_contact_search&lt; 3 &gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">template void <a class="el" href="#a6b91c2d51c44928bdd6119a44bc43709">particle_solid_surfaces_contact_search</a>&lt; 3 &gt; </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_mesh_information &amp;</td>          <td class="paramname"><span class="paramname"><em>solid_surfaces_mesh_information</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const Particles::ParticleHandler&lt; 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a9f988f2af2eda84470620ce5ce6b4179" name="a9f988f2af2eda84470620ce5ce6b4179"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9f988f2af2eda84470620ce5ce6b4179">&#9670;&#160;</a></span>particle_solid_surfaces_contact_search&lt; 3, DEM::CFDDEMMPProperties::PropertiesIndex &gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">template void <a class="el" href="#a6b91c2d51c44928bdd6119a44bc43709">particle_solid_surfaces_contact_search</a>&lt; 3, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_mesh_information &amp;</td>          <td class="paramname"><span class="paramname"><em>solid_surfaces_mesh_information</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const Particles::ParticleHandler&lt; 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1CFDDEMMPProperties.html#afd71079056676d61e8b23e4076174b3c">DEM::CFDDEMMPProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00129">particle_solid_surfaces_contact_search()</a>.</p>
-
-</div>
-</div>
-<a id="aa2e17a49f6bfe306b018742a28588cd9" name="aa2e17a49f6bfe306b018742a28588cd9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa2e17a49f6bfe306b018742a28588cd9">&#9670;&#160;</a></span>particle_solid_surfaces_contact_search&lt; 3, DEM::CFDDEMProperties::PropertiesIndex &gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">template void <a class="el" href="#a6b91c2d51c44928bdd6119a44bc43709">particle_solid_surfaces_contact_search</a>&lt; 3, <a class="el" href="namespaceDEM_1_1CFDDEMProperties.html#ae9734b9d29480269e4764c5092d87b2f">DEM::CFDDEMProperties::PropertiesIndex</a> &gt; </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_mesh_information &amp;</td>          <td class="paramname"><span class="paramname"><em>solid_surfaces_mesh_information</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const Particles::ParticleHandler&lt; 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1CFDDEMProperties.html#ae9734b9d29480269e4764c5092d87b2f">DEM::CFDDEMProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00129">particle_solid_surfaces_contact_search()</a>.</p>
-
-</div>
-</div>
-<a id="abf378c047f371a97002cce62ab5fd848" name="abf378c047f371a97002cce62ab5fd848"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abf378c047f371a97002cce62ab5fd848">&#9670;&#160;</a></span>particle_solid_surfaces_contact_search&lt; 3, DEM::DEMMPProperties::PropertiesIndex &gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">template void <a class="el" href="#a6b91c2d51c44928bdd6119a44bc43709">particle_solid_surfaces_contact_search</a>&lt; 3, <a class="el" href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a> &gt; </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_mesh_information &amp;</td>          <td class="paramname"><span class="paramname"><em>solid_surfaces_mesh_information</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const Particles::ParticleHandler&lt; 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1DEMMPProperties.html#aca0676848b97f3864735e524aac253f8">DEM::DEMMPProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="reference">References <a class="el" href="particle__wall__broad__search_8cc_source.html#l00129">particle_solid_surfaces_contact_search()</a>.</p>
-
-</div>
-</div>
-<a id="ad5f68310e818f0009c097774f9a31500" name="ad5f68310e818f0009c097774f9a31500"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad5f68310e818f0009c097774f9a31500">&#9670;&#160;</a></span>particle_solid_surfaces_contact_search&lt; 3, DEM::DEMProperties::PropertiesIndex &gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">template void <a class="el" href="#a6b91c2d51c44928bdd6119a44bc43709">particle_solid_surfaces_contact_search</a>&lt; 3, <a class="el" href="namespaceDEM_1_1DEMProperties.html#ad4c9c6eeafe6423a5619617d6c8a5987">DEM::DEMProperties::PropertiesIndex</a> &gt; </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::solid_surfaces_mesh_information &amp;</td>          <td class="paramname"><span class="paramname"><em>solid_surfaces_mesh_information</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const Particles::ParticleHandler&lt; 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::cells_total_neighbor_list &amp;</td>          <td class="paramname"><span class="paramname"><em>cells_total_neighbor_list</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="classAdaptiveSparseContacts.html">AdaptiveSparseContacts</a>&lt; 3, <a class="el" href="namespaceDEM_1_1DEMProperties.html#ad4c9c6eeafe6423a5619617d6c8a5987">DEM::DEMProperties::PropertiesIndex</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sparse_contacts_object</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; 3 &gt;::triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_pairs</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1606,7 +1640,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00430">430</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__wall__broad__search_8cc_source.html#l00439">439</a> of file <a class="el" href="particle__wall__broad__search_8cc_source.html">particle_wall_broad_search.cc</a>.</p>
 
 </div>
 </div>

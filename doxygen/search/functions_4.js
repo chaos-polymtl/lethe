@@ -72,11 +72,12 @@ var searchData=
   ['execute_5fcontact_5fdetection_5fand_5fsearch_69',['execute_contact_detection_and_search',['../classDEMSolver.html#a24ad2c2dfbf98580630db2e149f3d195',1,'DEMSolver']]],
   ['execute_5fparticle_5fparticle_5fbroad_5fsearch_70',['execute_particle_particle_broad_search',['../classDEMContactManager.html#a1a31a151fd5ba3630abd432ffc385a5a',1,'DEMContactManager']]],
   ['execute_5fparticle_5fparticle_5ffine_5fsearch_71',['execute_particle_particle_fine_search',['../classDEMContactManager.html#ad7ea1ccc7dcba07d91a5a0d94c687f94',1,'DEMContactManager']]],
-  ['execute_5fparticle_5fwall_5fbroad_5fsearch_72',['execute_particle_wall_broad_search',['../classDEMContactManager.html#a9e45f26c10e5560131cb633c36c43be7',1,'DEMContactManager']]],
-  ['execute_5fparticle_5fwall_5ffine_5fsearch_73',['execute_particle_wall_fine_search',['../classDEMContactManager.html#a63acfff5b61c976f709fb2fa7e4f0030',1,'DEMContactManager']]],
-  ['execute_5fparticles_5fdisplacement_74',['execute_particles_displacement',['../classPeriodicBoundariesManipulator.html#ae0a3b491c630334dd56e173e79a2811c',1,'PeriodicBoundariesManipulator']]],
-  ['expliciteulerintegrator_75',['ExplicitEulerIntegrator',['../classExplicitEulerIntegrator.html#a236659d4c9161a4a7bb1c7b1a08ab306',1,'ExplicitEulerIntegrator']]],
-  ['extract_5fkeys_5ffrom_5fmap_76',['extract_keys_from_map',['../core_2utilities_8h.html#aa7a3beaf194e7e21b6745c52b3695c4b',1,'utilities.h']]],
-  ['extract_5fparticle_5fproperties_77',['extract_particle_properties',['../classNavierStokesScratchData.html#a15effe6a494f51bcf9f8234b056577cd',1,'NavierStokesScratchData']]],
-  ['extract_5fvalues_5ffrom_5fmap_78',['extract_values_from_map',['../core_2utilities_8h.html#a4a392cd214e737c300c8f727e465a409',1,'utilities.h']]]
+  ['execute_5fparticle_5fsolid_5fsurface_5ffine_5fsearch_72',['execute_particle_solid_surface_fine_search',['../classDEMContactManager.html#a2f5b012152ad3a78440806063dbe6769',1,'DEMContactManager']]],
+  ['execute_5fparticle_5fwall_5fbroad_5fsearch_73',['execute_particle_wall_broad_search',['../classDEMContactManager.html#a13afe909e6fafa3b737a2c9ea52cb3df',1,'DEMContactManager']]],
+  ['execute_5fparticle_5fwall_5ffine_5fsearch_74',['execute_particle_wall_fine_search',['../classDEMContactManager.html#a63acfff5b61c976f709fb2fa7e4f0030',1,'DEMContactManager']]],
+  ['execute_5fparticles_5fdisplacement_75',['execute_particles_displacement',['../classPeriodicBoundariesManipulator.html#ae0a3b491c630334dd56e173e79a2811c',1,'PeriodicBoundariesManipulator']]],
+  ['expliciteulerintegrator_76',['ExplicitEulerIntegrator',['../classExplicitEulerIntegrator.html#a236659d4c9161a4a7bb1c7b1a08ab306',1,'ExplicitEulerIntegrator']]],
+  ['extract_5fkeys_5ffrom_5fmap_77',['extract_keys_from_map',['../core_2utilities_8h.html#aa7a3beaf194e7e21b6745c52b3695c4b',1,'utilities.h']]],
+  ['extract_5fparticle_5fproperties_78',['extract_particle_properties',['../classNavierStokesScratchData.html#a15effe6a494f51bcf9f8234b056577cd',1,'NavierStokesScratchData']]],
+  ['extract_5fvalues_5ffrom_5fmap_79',['extract_values_from_map',['../core_2utilities_8h.html#a4a392cd214e737c300c8f727e465a409',1,'utilities.h']]]
 ];

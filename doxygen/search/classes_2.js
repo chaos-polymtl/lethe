@@ -70,10 +70,9 @@ var searchData=
   ['couplingevaluationdata_67',['CouplingEvaluationData',['../structCouplingEvaluationData.html',1,'']]],
   ['couplingoperator_68',['CouplingOperator',['../classCouplingOperator.html',1,'']]],
   ['customdistribution_69',['CustomDistribution',['../classCustomDistribution.html',1,'']]],
-  ['cut_5fcell_5fcomparison_70',['cut_cell_comparison',['../structcut__cell__comparison.html',1,'']]],
-  ['cut_5fcell_5fhash_71',['cut_cell_hash',['../structcut__cell__hash.html',1,'']]],
-  ['cuthollowsphere_72',['CutHollowSphere',['../classCutHollowSphere.html',1,'']]],
-  ['cylinder_73',['Cylinder',['../classCylinder.html',1,'']]],
-  ['cylindricalhelix_74',['CylindricalHelix',['../classCylindricalHelix.html',1,'']]],
-  ['cylindricaltube_75',['CylindricalTube',['../classCylindricalTube.html',1,'']]]
+  ['cut_5fcell_5fhash_70',['cut_cell_hash',['../structcut__cell__hash.html',1,'']]],
+  ['cuthollowsphere_71',['CutHollowSphere',['../classCutHollowSphere.html',1,'']]],
+  ['cylinder_72',['Cylinder',['../classCylinder.html',1,'']]],
+  ['cylindricalhelix_73',['CylindricalHelix',['../classCylindricalHelix.html',1,'']]],
+  ['cylindricaltube_74',['CylindricalTube',['../classCylindricalTube.html',1,'']]]
 ];

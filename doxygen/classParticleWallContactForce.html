@@ -117,7 +117,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aa70ba8717c3957adfe5ead2df09f1a5d" id="r_aa70ba8717c3957adfe5ead2df09f1a5d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa70ba8717c3957adfe5ead2df09f1a5d">ParticleWallContactForce</a> (const <a class="el" href="classDEMSolverParameters.html">DEMSolverParameters</a>&lt; dim &gt; &amp;dem_parameters)</td></tr>
 <tr class="memitem:aa7dc243b22b7637750b18cab8b790f9d" id="r_aa7dc243b22b7637750b18cab8b790f9d"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7dc243b22b7637750b18cab8b790f9d">~ParticleWallContactForce</a> ()=default</td></tr>
 <tr class="memitem:ace4afc6041a0518bd068db875790a039" id="r_ace4afc6041a0518bd068db875790a039"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace4afc6041a0518bd068db875790a039">calculate_particle_wall_contact</a> (typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_wall_in_contact &amp;particle_wall_pairs_in_contact, const double dt, <a class="el" href="classParticleInteractionOutcomes.html">ParticleInteractionOutcomes</a>&lt; PropertiesIndex &gt; &amp;contact_outcome) override</td></tr>
-<tr class="memitem:a954e774361237dece6e1cad0856b4826" id="r_a954e774361237dece6e1cad0856b4826"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a954e774361237dece6e1cad0856b4826">calculate_particle_solid_object_contact</a> (typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_floating_mesh_potentially_in_contact &amp;particle_floating_mesh_potentially_in_contact, const double dt, const std::vector&lt; std::shared_ptr&lt; <a class="el" href="classSerialSolid.html">SerialSolid</a>&lt; dim - 1, dim &gt; &gt; &gt; &amp;solids, <a class="el" href="classParticleInteractionOutcomes.html">ParticleInteractionOutcomes</a>&lt; PropertiesIndex &gt; &amp;contact_outcome) override</td></tr>
+<tr class="memitem:af6bc6877df63c74e681789298c6af47b" id="r_af6bc6877df63c74e681789298c6af47b"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6bc6877df63c74e681789298c6af47b">calculate_particle_solid_object_contact</a> (typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::triangles_to_their_particles_potentially_in_contact &amp;triangles_to_their_particles_potentially_in_contact, const double dt, const std::vector&lt; std::shared_ptr&lt; <a class="el" href="classSerialSolid.html">SerialSolid</a>&lt; dim - 1, dim &gt; &gt; &gt; &amp;solids, <a class="el" href="classParticleInteractionOutcomes.html">ParticleInteractionOutcomes</a>&lt; PropertiesIndex &gt; &amp;contact_outcome) override</td></tr>
 <tr class="inherit_header pub_methods_classParticleWallContactForceBase"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classParticleWallContactForceBase')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classParticleWallContactForceBase.html">ParticleWallContactForceBase&lt; dim, PropertiesIndex &gt;</a></td></tr>
 <tr class="memitem:a1107dc0ed7f6897ebc804229f3183926 inherit pub_methods_classParticleWallContactForceBase" id="r_a1107dc0ed7f6897ebc804229f3183926"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classParticleWallContactForceBase.html#a1107dc0ed7f6897ebc804229f3183926">get_number_of_contacts</a> () const</td></tr>
 <tr class="memitem:af72a6f0022e9912ecfe91a1cad9c8c09 inherit pub_methods_classParticleWallContactForceBase" id="r_af72a6f0022e9912ecfe91a1cad9c8c09"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classParticleWallContactForceBase.html#af72a6f0022e9912ecfe91a1cad9c8c09">reset_number_of_contacts</a> ()</td></tr>
@@ -852,8 +852,8 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 
 </div>
 </div>
-<a id="a954e774361237dece6e1cad0856b4826" name="a954e774361237dece6e1cad0856b4826"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a954e774361237dece6e1cad0856b4826">&#9670;&#160;</a></span>calculate_particle_solid_object_contact()</h2>
+<a id="af6bc6877df63c74e681789298c6af47b" name="af6bc6877df63c74e681789298c6af47b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6bc6877df63c74e681789298c6af47b">&#9670;&#160;</a></span>calculate_particle_solid_object_contact()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -866,7 +866,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
         <tr>
           <td class="memname">void <a class="el" href="classParticleWallContactForce.html">ParticleWallContactForce</a>&lt; dim, PropertiesIndex, contact_model, rolling_friction_model &gt;::calculate_particle_solid_object_contact </td>
           <td>(</td>
-          <td class="paramtype">typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_floating_mesh_potentially_in_contact &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_potentially_in_contact</em></span>, </td>
+          <td class="paramtype">typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::triangles_to_their_particles_potentially_in_contact &amp;</td>          <td class="paramname"><span class="paramname"><em>triangles_to_their_particles_potentially_in_contact</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -894,7 +894,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 <p>Calculate the contact outcomes for particle-solid objects contacts using the contact pair information and physical properties. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">particle_floating_mesh_potentially_in_contact</td><td>A container that stores the information of particle-floating mesh contact. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">triangles_to_their_particles_potentially_in_contact</td><td>A container that stores the information of particle-solid surface contact. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> time step. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">solids</td><td>Floating solids. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">contact_outcome</td><td>Interaction outcomes. </td></tr>
@@ -902,7 +902,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p>Implements <a class="el" href="classParticleWallContactForceBase.html#adfdd9c3b25ad50e151eb2390ebf5510e">ParticleWallContactForceBase&lt; dim, PropertiesIndex &gt;</a>.</p>
+<p>Implements <a class="el" href="classParticleWallContactForceBase.html#a795c697578e1b48222eba5df6e06ad58">ParticleWallContactForceBase&lt; dim, PropertiesIndex &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="particle__wall__contact__force_8templates_8h_source.html#l00223">223</a> of file <a class="el" href="particle__wall__contact__force_8templates_8h_source.html">particle_wall_contact_force.templates.h</a>.</p>
 

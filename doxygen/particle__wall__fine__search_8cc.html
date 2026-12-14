@@ -100,12 +100,12 @@ $(function() {
 <code>#include &lt;<a class="el" href="contact__info_8h_source.html">dem/contact_info.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="particle__wall__fine__search_8h_source.html">dem/particle_wall_fine_search.h</a>&gt;</code><br />
 <code>#include &lt;deal.II/particles/particle_handler.h&gt;</code><br />
-<code>#include &lt;boost/math/special_functions/sign.hpp&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for particle_wall_fine_search.cc:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="particle__wall__fine__search_8cc__incl.svg" width="5071" height="687"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="particle__wall__fine__search_8cc__incl.svg" width="4759" height="704"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="particle__wall__fine__search_8cc_source.html">Go to the source code of this file.</a></p>
@@ -116,92 +116,16 @@ Functions</h2></td></tr>
 <tr class="memitem:aafbf878724a7c1cfb4adcfd18de76bfc template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aafbf878724a7c1cfb4adcfd18de76bfc">particle_wall_fine_search</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_wall_candidates &amp;particle_wall_contact_pair_candidates, typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_wall_in_contact &amp;particle_wall_pairs_in_contact)</td></tr>
 <tr class="memitem:a98dc1641d0c1d1ea11d7652c7dd4dbfa" id="r_a98dc1641d0c1d1ea11d7652c7dd4dbfa"><td class="memTemplParams" colspan="2">template&lt;int dim&gt; </td></tr>
 <tr class="memitem:a98dc1641d0c1d1ea11d7652c7dd4dbfa template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98dc1641d0c1d1ea11d7652c7dd4dbfa">particle_floating_wall_fine_search</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_floating_wall_candidates &amp;particle_floating_wall_candidates, const <a class="el" href="classParameters_1_1Lagrangian_1_1FloatingWalls.html">Parameters::Lagrangian::FloatingWalls</a>&lt; dim &gt; &amp;floating_wall_properties, const double simulation_time, typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_wall_in_contact &amp;particle_floating_wall_pairs_in_contact)</td></tr>
-<tr class="memitem:ae602adfd9280878fc7dabe4cd113b5dc" id="r_ae602adfd9280878fc7dabe4cd113b5dc"><td class="memTemplParams" colspan="2">template&lt;int dim&gt; </td></tr>
-<tr class="memitem:ae602adfd9280878fc7dabe4cd113b5dc template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae602adfd9280878fc7dabe4cd113b5dc">particle_floating_mesh_fine_search</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::particle_floating_mesh_potentially_in_contact &amp;particle_floating_mesh_potentially_in_contact)</td></tr>
+<tr class="memitem:a0f5e8c22086fa9ce6336ba92afcd7640" id="r_a0f5e8c22086fa9ce6336ba92afcd7640"><td class="memTemplParams" colspan="2">template&lt;int dim&gt; </td></tr>
+<tr class="memitem:a0f5e8c22086fa9ce6336ba92afcd7640 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f5e8c22086fa9ce6336ba92afcd7640">particle_solid_surface_fine_search</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::triangles_to_their_background_cells &amp;triangle_background_cell_candidates, const Particles::ParticleHandler&lt; dim &gt; &amp;particle_handler, typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; dim &gt;::triangle_to_particles_potentially_in_contact &amp;triangle_particles_potentially_in_contact_map)</td></tr>
 <tr class="memitem:ab14e3e9163551f3d48467da22916937d" id="r_ab14e3e9163551f3d48467da22916937d"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab14e3e9163551f3d48467da22916937d">particle_wall_fine_search&lt; 2 &gt;</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 2 &gt;::particle_wall_candidates &amp;particle_wall_contact_pair_candidates, typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 2 &gt;::particle_wall_in_contact &amp;particle_wall_pairs_in_contact)</td></tr>
 <tr class="memitem:aec0ee53586952bc9a3f7458893ca602a" id="r_aec0ee53586952bc9a3f7458893ca602a"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec0ee53586952bc9a3f7458893ca602a">particle_wall_fine_search&lt; 3 &gt;</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 3 &gt;::particle_wall_candidates &amp;particle_wall_contact_pair_candidates, typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 3 &gt;::particle_wall_in_contact &amp;particle_wall_pairs_in_contact)</td></tr>
 <tr class="memitem:ab6727f090745132467a8179e85f9a786" id="r_ab6727f090745132467a8179e85f9a786"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6727f090745132467a8179e85f9a786">particle_floating_wall_fine_search&lt; 2 &gt;</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 2 &gt;::particle_floating_wall_candidates &amp;particle_floating_wall_candidates, const <a class="el" href="classParameters_1_1Lagrangian_1_1FloatingWalls.html">Parameters::Lagrangian::FloatingWalls</a>&lt; 2 &gt; &amp;floating_wall_properties, const double simulation_time, typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 2 &gt;::particle_wall_in_contact &amp;particle_floating_wall_pairs_in_contact)</td></tr>
 <tr class="memitem:a64be1c938babf6cecfa746596e072cb4" id="r_a64be1c938babf6cecfa746596e072cb4"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64be1c938babf6cecfa746596e072cb4">particle_floating_wall_fine_search&lt; 3 &gt;</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 3 &gt;::particle_floating_wall_candidates &amp;particle_floating_wall_candidates, const <a class="el" href="classParameters_1_1Lagrangian_1_1FloatingWalls.html">Parameters::Lagrangian::FloatingWalls</a>&lt; 3 &gt; &amp;floating_wall_properties, const double simulation_time, typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 3 &gt;::particle_wall_in_contact &amp;particle_floating_wall_pairs_in_contact)</td></tr>
-<tr class="memitem:a073fa56b128834190edb81cff5517c8a" id="r_a073fa56b128834190edb81cff5517c8a"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a073fa56b128834190edb81cff5517c8a">particle_floating_mesh_fine_search&lt; 2 &gt;</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_potentially_in_contact &amp;particle_floating_mesh_potentially_in_contact)</td></tr>
-<tr class="memitem:a24857537045735df87a1dd9328ab5a2a" id="r_a24857537045735df87a1dd9328ab5a2a"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24857537045735df87a1dd9328ab5a2a">particle_floating_mesh_fine_search&lt; 3 &gt;</a> (const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_candidates &amp;particle_floating_mesh_contact_candidates, typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_potentially_in_contact &amp;particle_floating_mesh_potentially_in_contact)</td></tr>
+<tr class="memitem:aa60301ff8ca92ccbbc3c356a3a00aedb" id="r_aa60301ff8ca92ccbbc3c356a3a00aedb"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa60301ff8ca92ccbbc3c356a3a00aedb">particle_solid_surface_fine_search&lt; 2 &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 2 &gt;::triangles_to_their_background_cells &amp;triangle_background_cell_candidates, const Particles::ParticleHandler&lt; 2 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 2 &gt;::triangle_to_particles_potentially_in_contact &amp;triangle_particles_potentially_in_contact_map)</td></tr>
+<tr class="memitem:a6ca0cbbe290858045c84b688dc600f02" id="r_a6ca0cbbe290858045c84b688dc600f02"><td class="memItemLeft" align="right" valign="top">template void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ca0cbbe290858045c84b688dc600f02">particle_solid_surface_fine_search&lt; 3 &gt;</a> (const <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 3 &gt;::triangles_to_their_background_cells &amp;triangle_background_cell_candidates, const Particles::ParticleHandler&lt; 3 &gt; &amp;particle_handler, <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 3 &gt;::triangle_to_particles_potentially_in_contact &amp;triangle_particles_potentially_in_contact_map)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ae602adfd9280878fc7dabe4cd113b5dc" name="ae602adfd9280878fc7dabe4cd113b5dc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae602adfd9280878fc7dabe4cd113b5dc">&#9670;&#160;</a></span>particle_floating_mesh_fine_search()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;int dim&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">void particle_floating_mesh_fine_search </td>
-          <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::particle_floating_mesh_potentially_in_contact &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_potentially_in_contact</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Iterate over the contact candidates from particle-floating mesh broad search (particle_floating_mesh_contact_candidates) to add new contact pairs to the particle_floating_mesh_potentially_in_contact container. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">particle_floating_mesh_contact_candidates</td><td>The output of particle-floating mesh broad search which shows contact pair candidates </td></tr>
-    <tr><td class="paramname">particle_floating_mesh_potentially_in_contact</td><td>A map of maps which stores all the particle-floating mesh pairs which are potentially in contact </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definition at line <a class="el" href="particle__wall__fine__search_8cc_source.html#l00170">170</a> of file <a class="el" href="particle__wall__fine__search_8cc_source.html">particle_wall_fine_search.cc</a>.</p>
-
-</div>
-</div>
-<a id="a073fa56b128834190edb81cff5517c8a" name="a073fa56b128834190edb81cff5517c8a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a073fa56b128834190edb81cff5517c8a">&#9670;&#160;</a></span>particle_floating_mesh_fine_search&lt; 2 &gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">template void <a class="el" href="#ae602adfd9280878fc7dabe4cd113b5dc">particle_floating_mesh_fine_search</a>&lt; 2 &gt; </td>
-          <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 2 &gt;::particle_floating_mesh_potentially_in_contact &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_potentially_in_contact</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a24857537045735df87a1dd9328ab5a2a" name="a24857537045735df87a1dd9328ab5a2a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a24857537045735df87a1dd9328ab5a2a">&#9670;&#160;</a></span>particle_floating_mesh_fine_search&lt; 3 &gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">template void <a class="el" href="#ae602adfd9280878fc7dabe4cd113b5dc">particle_floating_mesh_fine_search</a>&lt; 3 &gt; </td>
-          <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_candidates &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_contact_candidates</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">typename <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 3 &gt;::particle_floating_mesh_potentially_in_contact &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_floating_mesh_potentially_in_contact</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a98dc1641d0c1d1ea11d7652c7dd4dbfa" name="a98dc1641d0c1d1ea11d7652c7dd4dbfa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a98dc1641d0c1d1ea11d7652c7dd4dbfa">&#9670;&#160;</a></span>particle_floating_wall_fine_search()</h2>
 
@@ -244,7 +168,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__wall__fine__search_8cc_source.html#l00075">75</a> of file <a class="el" href="particle__wall__fine__search_8cc_source.html">particle_wall_fine_search.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__wall__fine__search_8cc_source.html#l00074">74</a> of file <a class="el" href="particle__wall__fine__search_8cc_source.html">particle_wall_fine_search.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="parameters__lagrangian_8h_source.html#l00762">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::floating_walls_normal_vectors</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00759">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::points_on_walls</a>, <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00026">tensor_nd_to_3d()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00768">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::time_end</a>, and <a class="el" href="parameters__lagrangian_8h_source.html#l00765">Parameters::Lagrangian::FloatingWalls&lt; dim &gt;::time_start</a>.</p>
 
@@ -312,6 +236,108 @@ template&lt;int dim&gt; </div>
 
 </div>
 </div>
+<a id="a0f5e8c22086fa9ce6336ba92afcd7640" name="a0f5e8c22086fa9ce6336ba92afcd7640"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f5e8c22086fa9ce6336ba92afcd7640">&#9670;&#160;</a></span>particle_solid_surface_fine_search()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void particle_solid_surface_fine_search </td>
+          <td>(</td>
+          <td class="paramtype">const typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; dim &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">typename <a class="el" href="structDEM_1_1dem__data__structures.html">DEM::dem_data_structures</a>&lt; dim &gt;::triangle_to_particles_potentially_in_contact &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_particles_potentially_in_contact_map</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Find the contact candidates of the triangles of a solid surface and store them in triangle_particles_potentially_in_contact_map. A contact candidate of a triangle is a particle that is potentially in contact with it. </p>
+<p>The contact candidates of a triangle are the particles that are owned by the candidate background cells of that same triangle. Those candidate background cells are given by the broad search. Every contact candidate is stored inside a map specific to the triangle.</p>
+<p>A contact candidate found by the previous fine search of the solid surface keeps its contact information, which holds the history of the contact (tangential displacement and rolling resistance spring torque). The contact candidate that are not found again are removed.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">dim</td><td>An integer that denotes the number of spatial dimensions.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">triangle_background_cell_candidates</td><td>The (triangle, [background cell]) pairs of the solid surface found by the broad search, one per triangle. The particles of the background cells of a pair are the candidates of the triangle of the pair. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">particle_handler</td><td>Particle handler that gives the particles located in each background cell. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">triangle_particles_potentially_in_contact_map</td><td>The contact candidates of each triangle of the solid surface and their contact information. The contact candidates of the previous fine search are replaced by those found by this one. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="particle__wall__fine__search_8cc_source.html#l00169">169</a> of file <a class="el" href="particle__wall__fine__search_8cc_source.html">particle_wall_fine_search.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="contact__info_8h_source.html#l00062">particle_wall_contact_info&lt; dim &gt;::particle</a>.</p>
+
+</div>
+</div>
+<a id="aa60301ff8ca92ccbbc3c356a3a00aedb" name="aa60301ff8ca92ccbbc3c356a3a00aedb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa60301ff8ca92ccbbc3c356a3a00aedb">&#9670;&#160;</a></span>particle_solid_surface_fine_search&lt; 2 &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">template void <a class="el" href="#a0f5e8c22086fa9ce6336ba92afcd7640">particle_solid_surface_fine_search</a>&lt; 2 &gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 2 &gt;::triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 2 &gt;::triangle_to_particles_potentially_in_contact &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_particles_potentially_in_contact_map</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6ca0cbbe290858045c84b688dc600f02" name="a6ca0cbbe290858045c84b688dc600f02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ca0cbbe290858045c84b688dc600f02">&#9670;&#160;</a></span>particle_solid_surface_fine_search&lt; 3 &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">template void <a class="el" href="#a0f5e8c22086fa9ce6336ba92afcd7640">particle_solid_surface_fine_search</a>&lt; 3 &gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 3 &gt;::triangles_to_their_background_cells &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_background_cell_candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Particles::ParticleHandler&lt; 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>particle_handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structDEM_1_1dem__data__structures.html">dem_data_structures</a>&lt; 3 &gt;::triangle_to_particles_potentially_in_contact &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle_particles_potentially_in_contact_map</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="aafbf878724a7c1cfb4adcfd18de76bfc" name="aafbf878724a7c1cfb4adcfd18de76bfc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aafbf878724a7c1cfb4adcfd18de76bfc">&#9670;&#160;</a></span>particle_wall_fine_search()</h2>
 
@@ -342,7 +368,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__wall__fine__search_8cc_source.html#l00020">20</a> of file <a class="el" href="particle__wall__fine__search_8cc_source.html">particle_wall_fine_search.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__wall__fine__search_8cc_source.html#l00019">19</a> of file <a class="el" href="particle__wall__fine__search_8cc_source.html">particle_wall_fine_search.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>, and <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00026">tensor_nd_to_3d()</a>.</p>
 
