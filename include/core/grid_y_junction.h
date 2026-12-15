@@ -12,7 +12,7 @@ using namespace dealii;
 
 /**
  * @brief Class that creates a 2D Y-junction: a stem along +y, and a left and a
- * right branch below it, symmetric about the axis -y.
+ * right branch below it, symmetric about the y axis.
  *
  * The axes of the three branches meet at the origin, and those of the left and
  * right branches are each at half the angle between them from the axis -y.

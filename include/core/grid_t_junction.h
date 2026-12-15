@@ -37,8 +37,8 @@ enum class TJunctionBranchAlignment : std::int8_t
  * length of the mixing zone along each axis, enlarged to fit the branches
  * wider than this length. The
  * walls meet at right angles. The lengths of the branches are measured from
- * the mixing zone. The boundary IDs are 0 for the left opening, 1 for the
- * right opening, 2 for the stem opening and 3 for the walls.
+ * the faces of the mixing zone. The boundary IDs are 0 for the left opening, 1
+ * for the right opening, 2 for the stem opening and 3 for the walls.
  *
  * @tparam dim The dimension of the mesh, must be 2.
  * @tparam spacedim The dimension of the space where the mesh is defined, must

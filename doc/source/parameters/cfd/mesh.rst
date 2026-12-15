@@ -393,19 +393,19 @@ T-Junction
 This 2D mesh is a T-junction: a main channel along :math:`x`, made of a left and a right branch, and a stem along :math:`+y`, centered on :math:`x = 0`. The branches attach perpendicularly to a rectangular mixing zone centered at the origin. The following ``grid arguments`` must be prescribed, all positive:
 
 * ``d_left``, ``d_right`` and ``d_stem``: widths of the left and right branches and of the stem;
-* ``L_left``, ``L_right`` and ``L_stem``: their lengths, measured from the mixing zone;
+* ``L_left``, ``L_right`` and ``L_stem``: their lengths, measured from the faces of the mixing zone;
 * ``L_mix``: length of the sides of the mixing zone, enlarged to fit wider branches. Its size is :math:`\max(L_{mix}, d_{stem})` along :math:`x` and :math:`H = \max(L_{mix}, d_{left}, d_{right})` along :math:`y`.
 
 The optional last argument, ``alignment``, positions the left and right branches:
 
 * ``centered`` (default): centered on :math:`y = 0`;
-* ``flush``: flush with the face of the mixing zone opposite the stem, which leaves no wall step where the fluid could recirculate. The axis of a branch of width :math:`d` is then at :math:`y = (d - H)/2`: center a velocity profile prescribed at its opening on this axis.
+* ``flush``: flush with the face of the mixing zone opposite the stem. The axis of a branch of width :math:`d` is then at :math:`y = (d - H)/2`.
 
 Boundary IDs are assigned as follows:
 
-* ``0``: opening of the left branch
-* ``1``: opening of the right branch
-* ``2``: opening of the stem
+* ``0``: opening of the left branch at :math:`-x`
+* ``1``: opening of the right branch at :math:`+x`
+* ``2``: opening of the stem at :math:`+y`
 * ``3``: walls
 
 .. _y-junction:
@@ -421,17 +421,19 @@ Y-Junction
     set grid arguments  = d_left : d_right : d_stem : L_left : L_right : L_stem : angle
   end
 
-This 2D mesh is a Y-junction: a stem along :math:`+y`, and a left and a right branch below it, symmetric about :math:`-y`. The axes of the three branches meet at the origin. The following ``grid arguments`` must be prescribed, all positive:
+This 2D mesh is a Y-junction: a stem along :math:`+y`, and a left and a right branch below it, symmetric about the :math:`y` axis. The axes of the three branches meet at the origin. The following ``grid arguments`` must be prescribed, all positive:
 
 * ``d_left``, ``d_right`` and ``d_stem``: widths of the left and right branches and of the stem;
 * ``L_left``, ``L_right`` and ``L_stem``: their lengths, measured along their axes from the corner of the junction farthest along these axes;
-* ``angle``: angle between the axes of the left and right branches, in degrees, strictly between 0 and 180. Each axis is at half this angle from :math:`-y`. For 180 degrees, use the :ref:`T-junction <t-junction>`.
+* ``angle``: angle between the axes of the left and right branches, strictly between 0° and 180°. Each axis is at half this angle from :math:`-y`. For 180°, use the :ref:`T-junction <t-junction>`.
 
-The walls of neighboring branches meet at three corners, which delimit a triangular junction. The branches must not overlap: the walls of the left and right branches facing each other must meet below the line through the two other corners. With left and right branches of width :math:`d` at an angle :math:`\theta`, this excludes a stem wider than :math:`2d / \cos(\theta / 2)`.
+.. warning::
+
+    The stem must be narrow enough for the walls of neighboring branches to meet at three corners, or the generator stops with an error. With left and right branches of width :math:`d` at an angle :math:`\theta`, the stem must be narrower than :math:`2d / \cos(\theta / 2)`.
 
 Boundary IDs are assigned as follows:
 
-* ``0``: opening of the left branch
-* ``1``: opening of the right branch
-* ``2``: opening of the stem
+* ``0``: opening of the left branch at :math:`-x`
+* ``1``: opening of the right branch at :math:`+x`
+* ``2``: opening of the stem at :math:`+y`
 * ``3``: walls
