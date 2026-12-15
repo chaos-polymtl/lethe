@@ -262,9 +262,9 @@ TimeHarmonicMaxwellScratchData<dim>::allocate()
 
   // Imposed electric and magnetic current densities at the cell quadrature
   // points
-  this->current_density_function_values =
+  this->electric_current_density_function_values =
     std::vector<Vector<double>>(n_q_points, Vector<double>(2 * dim));
-  this->current_density_values =
+  this->electric_current_density_values =
     std::vector<Tensor<1, dim, std::complex<double>>>(n_q_points);
   this->magnetic_current_density_function_values =
     std::vector<Vector<double>>(n_q_points, Vector<double>(2 * dim));
@@ -508,7 +508,7 @@ TimeHarmonicMaxwellScratchData<dim>::reinit(
   [[maybe_unused]] const typename DoFHandler<dim>::active_cell_iterator &cell,
   [[maybe_unused]] const typename DoFHandler<dim>::active_cell_iterator
                                        &cell_test,
-  [[maybe_unused]] const Function<dim> &current_density_function,
+  [[maybe_unused]] const Function<dim> &electric_current_density_function,
   [[maybe_unused]] const Function<dim> &magnetic_current_density_function)
 {
   // The curl of the test functions and the cross products are only defined in
@@ -543,8 +543,9 @@ TimeHarmonicMaxwellScratchData<dim>::reinit(
       // Imposed electric and magnetic current densities. The first dim
       // components of each function are the real part of the phasor and the
       // last dim components are its imaginary part.
-      current_density_function.vector_value_list(
-        this->quadrature_points, this->current_density_function_values);
+      electric_current_density_function.vector_value_list(
+        this->quadrature_points,
+        this->electric_current_density_function_values);
       magnetic_current_density_function.vector_value_list(
         this->quadrature_points,
         this->magnetic_current_density_function_values);
@@ -555,9 +556,9 @@ TimeHarmonicMaxwellScratchData<dim>::reinit(
 
           for (int d = 0; d < dim; ++d)
             {
-              this->current_density_values[q][d] = {
-                this->current_density_function_values[q][d],
-                this->current_density_function_values[q][d + dim]};
+              this->electric_current_density_values[q][d] = {
+                this->electric_current_density_function_values[q][d],
+                this->electric_current_density_function_values[q][d + dim]};
               this->magnetic_current_density_values[q][d] = {
                 this->magnetic_current_density_function_values[q][d],
                 this->magnetic_current_density_function_values[q][d + dim]};

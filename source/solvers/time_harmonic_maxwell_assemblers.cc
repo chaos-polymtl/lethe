@@ -729,7 +729,7 @@ TimeHarmonicMaxwellAssemblerCore<dim>::assemble_rhs(
 
   Vector<double> &l_vector = copy_data.l_vector;
 
-  // The imposed current densities in the DPG formulation are l = (J, F) - (M,
+  // The imposed current densities in the DPG formulation are l = (F, J) - (I,M)
   // I), with J the electric current density and M the magnetic current density.
   for (unsigned int i = 0; i < scratch_data.n_base_functions_test; ++i)
     {
@@ -739,9 +739,10 @@ TimeHarmonicMaxwellAssemblerCore<dim>::assemble_rhs(
       std::complex<double> value_M(0.);
       for (unsigned int q = 0; q < n_q_points; ++q)
         {
-          value_J += scratch_data.current_density_values[q] * phi_i[q] * JxW[q];
+          value_J +=
+            phi_i[q] * scratch_data.electric_current_density_values[q] * JxW[q];
           value_M +=
-            scratch_data.magnetic_current_density_values[q] * phi_i[q] * JxW[q];
+            phi_i[q] * scratch_data.magnetic_current_density_values[q] * JxW[q];
         }
 
       l_vector[test_dofs_F_real[i]] += value_J.real();

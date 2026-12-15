@@ -41,7 +41,7 @@ namespace SourceTerms
       tracer_source = std::make_shared<Functions::ParsedFunction<dim>>(1);
       cahn_hilliard_source =
         std::make_shared<Functions::ParsedFunction<dim>>(2);
-      electromagnetics_current_density =
+      electromagnetics_electric_current_density =
         std::make_shared<Functions::ParsedFunction<dim>>(2 * dim);
       electromagnetics_magnetic_current_density =
         std::make_shared<Functions::ParsedFunction<dim>>(2 * dim);
@@ -85,7 +85,7 @@ namespace SourceTerms
     /// (phasor) with components (J_x_real, J_y_real, J_z_real, J_x_imag,
     /// J_y_imag, J_z_imag)
     std::shared_ptr<Functions::ParsedFunction<dim>>
-      electromagnetics_current_density;
+      electromagnetics_electric_current_density;
 
     /// Time-harmonic Maxwell source: imposed magnetic current density
     /// (phasor) with components (M_x_real, M_y_real, M_z_real, M_x_imag,
@@ -125,8 +125,8 @@ namespace SourceTerms
     prm.leave_subsection();
 
     prm.enter_subsection("electromagnetics");
-    prm.enter_subsection("current density");
-    electromagnetics_current_density->declare_parameters(prm, 2 * dim);
+    prm.enter_subsection("electric current density");
+    electromagnetics_electric_current_density->declare_parameters(prm, 2 * dim);
     prm.leave_subsection();
     prm.enter_subsection("magnetic current density");
     electromagnetics_magnetic_current_density->declare_parameters(prm, 2 * dim);
@@ -164,8 +164,8 @@ namespace SourceTerms
     prm.leave_subsection();
 
     prm.enter_subsection("electromagnetics");
-    prm.enter_subsection("current density");
-    electromagnetics_current_density->parse_parameters(prm);
+    prm.enter_subsection("electric current density");
+    electromagnetics_electric_current_density->parse_parameters(prm);
     prm.leave_subsection();
     prm.enter_subsection("magnetic current density");
     electromagnetics_magnetic_current_density->parse_parameters(prm);

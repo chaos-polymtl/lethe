@@ -368,7 +368,7 @@ For Time-Harmonic Maxwell boundary conditions, the possible ``types`` are ``pec`
       .. math::
         \mathbf{n} \times \mathbf{H} = \mathbf{n} \times \mathbf{H}^{\mathrm{inc}} - \mathbf{J}_\mathrm{s}
 
-    where :math:`\mathbf{J}_\mathrm{s}` is the surface current density. 
+    where :math:`\mathbf{J}_\mathrm{s}` is the surface electric current density. 
 
       Example:
 

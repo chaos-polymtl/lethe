@@ -287,9 +287,9 @@ public:
    *
    * @param[in] cell_test The same cell, but for the test space DoFHandler.
    *
-   * @param[in] current_density_function Function of the imposed current
-   * density phasor with components (J_x_real, J_y_real, J_z_real, J_x_imag,
-   * J_y_imag, J_z_imag).
+   * @param[in] electric_current_density_function Function of the imposed
+   * electric current density phasor with components (J_x_real, J_y_real,
+   * J_z_real, J_x_imag, J_y_imag, J_z_imag).
    *
    * @param[in] magnetic_current_density_function Function of the imposed
    * magnetic current density phasor with components (M_x_real, M_y_real,
@@ -298,7 +298,7 @@ public:
   void
   reinit(const typename DoFHandler<dim>::active_cell_iterator &cell,
          const typename DoFHandler<dim>::active_cell_iterator &cell_test,
-         const Function<dim> &current_density_function,
+         const Function<dim> &electric_current_density_function,
          const Function<dim> &magnetic_current_density_function);
 
   /**
@@ -501,12 +501,14 @@ public:
   // Cell container for the quadrature points
   std::vector<Point<dim>> quadrature_points;
 
-  // Imposed current density function values at the cell quadrature points,
-  // with components (J_x_real, J_y_real, J_z_real, J_x_imag, J_y_imag,
-  // J_z_imag)
-  std::vector<Vector<double>> current_density_function_values;
-  // Imposed current density (J_real + i J_imag) at the cell quadrature points
-  std::vector<Tensor<1, dim, std::complex<double>>> current_density_values;
+  // Imposed electric current density function values at the cell quadrature
+  // points, with components (J_x_real, J_y_real, J_z_real, J_x_imag,
+  // J_y_imag, J_z_imag)
+  std::vector<Vector<double>> electric_current_density_function_values;
+  // Imposed electric current density (J_real + i J_imag) at the cell
+  // quadrature points
+  std::vector<Tensor<1, dim, std::complex<double>>>
+    electric_current_density_values;
   // Imposed magnetic current density function values at the cell quadrature
   // points, with components (M_x_real, M_y_real, M_z_real, M_x_imag,
   // M_y_imag, M_z_imag)
