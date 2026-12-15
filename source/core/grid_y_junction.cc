@@ -284,6 +284,11 @@ GridYJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
   std::vector<unsigned int> considered_vertices;
   GridTools::delete_duplicated_vertices(
     vertices, cells, subcell_data, considered_vertices, tolerance);
+
+  // The junction cells do not see the lines they share with the branches in
+  // the same orientation as the branch cells, and their children would not be
+  // connected after a refinement
+  GridTools::consistently_order_cells(cells);
   triangulation.create_triangulation(vertices, cells, subcell_data);
 
   for (const auto &cell : triangulation.active_cell_iterators())
