@@ -55,6 +55,7 @@
 #include <cmath>
 #include <fstream>
 #include <iomanip>
+#include <limits>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -165,6 +166,12 @@ QMOM<dim>::QMOM(
   // Growth, nucleation and coalescence of the particles in phase space
   this->phase_space_source_terms =
     std::make_unique<QMOMSourceTerms>(qmom_parameters);
+
+  // Transport matrices: the advection matrix, shared by all the moments, then
+  // the advection-diffusion matrix of each scalar
+  system_matrices.resize(1 + n_scalars);
+  ilu_preconditioners.resize(1 + n_scalars);
+  amg_preconditioners.resize(1 + n_scalars);
 
   this->pcout << std::setprecision(simulation_control->get_log_precision())
               << std::scientific;
@@ -346,6 +353,24 @@ QMOM<dim>::postprocess(bool first_iteration)
                       << this->component_names[component] << ": "
                       << errors[component] << std::endl;
     }
+
+  if (simulation_parameters.post_processing.calculate_qmom_statistics)
+    {
+      calculate_statistics();
+
+      if (simulation_control->get_iteration_number() %
+              simulation_parameters.post_processing.output_frequency ==
+            0 &&
+          Utilities::MPI::this_mpi_process(
+            triangulation->get_mpi_communicator()) == 0)
+        {
+          const std::string filename =
+            simulation_parameters.simulation_control.output_folder +
+            simulation_parameters.post_processing.qmom_statistics_name + ".dat";
+          std::ofstream output(filename.c_str());
+          statistics_table.write_text(output);
+        }
+    }
 }
 
 template <int dim>
@@ -520,10 +545,19 @@ QMOM<dim>::setup_dofs()
                                              locally_owned_dofs,
                                              mpi_communicator,
                                              locally_relevant_dofs);
-  system_matrix.reinit(locally_owned_dofs,
-                       locally_owned_dofs,
-                       dsp,
-                       mpi_communicator);
+  // The diffusion couples the same degrees of freedom as the upwind fluxes,
+  // so all the matrices share the flux sparsity pattern
+  for (TrilinosWrappers::SparseMatrix &system_matrix : system_matrices)
+    system_matrix.reinit(locally_owned_dofs,
+                         locally_owned_dofs,
+                         dsp,
+                         mpi_communicator);
+  if (n_scalars > 0)
+    diffusion_matrix.reinit(locally_owned_dofs,
+                            locally_owned_dofs,
+                            dsp,
+                            mpi_communicator);
+  diffusion_matrix_is_assembled = false;
 
   this->pcout << "   Number of QMOM degrees of freedom: "
               << this->n_components * dof_handler->n_dofs() << " ("
@@ -619,7 +653,10 @@ QMOM<dim>::assemble_system_matrix()
 {
   TimerOutput::Scope t(computing_timer, "Assemble matrix");
 
-  system_matrix = 0.;
+  // The advection matrix is assembled first. The matrices of the scalars are
+  // built from it at the end.
+  TrilinosWrappers::SparseMatrix &advection_matrix = system_matrices[0];
+  advection_matrix                                 = 0.;
 
   const DoFHandler<dim> &dof_handler_fluid =
     multiphysics->get_dof_handler(PhysicsID::fluid_dynamics);
@@ -801,39 +838,8 @@ QMOM<dim>::assemble_system_matrix()
         }
     };
 
-  // A face between a locally owned and a ghost cell is assembled by the two
-  // processes that own its cells. Each process only adds the rows that it
-  // owns, so that every row receives the flux of each of its faces exactly
-  // once.
-  std::vector<types::global_dof_index> row_columns;
-  std::vector<double>                  row_values;
   const auto copier = [&](const QMOMCopyData &copy_data) {
-    if (copy_data.cell_is_local)
-      constraints.distribute_local_to_global(copy_data.local_matrix,
-                                             copy_data.local_dof_indices,
-                                             system_matrix);
-
-    for (const QMOMCopyData::FaceData &copy_data_face : copy_data.face_data)
-      {
-        const unsigned int n_interface_dofs =
-          copy_data_face.joint_dof_indices.size();
-        for (unsigned int i = 0; i < n_interface_dofs; ++i)
-          {
-            const types::global_dof_index row =
-              copy_data_face.joint_dof_indices[i];
-            if (!locally_owned_dofs.is_element(row))
-              continue;
-
-            row_columns.clear();
-            row_values.clear();
-            for (unsigned int j = 0; j < n_interface_dofs; ++j)
-              {
-                row_columns.push_back(copy_data_face.joint_dof_indices[j]);
-                row_values.push_back(copy_data_face.face_matrix(i, j));
-              }
-            system_matrix.add(row, row_columns, row_values);
-          }
-      }
+    copy_local_to_global_matrix(copy_data, advection_matrix);
   };
 
   MeshWorker::mesh_loop(dof_handler->begin_active(),
@@ -850,7 +856,223 @@ QMOM<dim>::assemble_system_matrix()
                         boundary_worker,
                         face_worker);
 
-  system_matrix.compress(VectorOperation::add);
+  advection_matrix.compress(VectorOperation::add);
+
+  // Matrix of each scalar: advection matrix plus the diffusion matrix scaled
+  // by the diffusivity of the scalar. The diffusion matrix does not depend on
+  // the velocity or on the time step.
+  if (n_scalars > 0 && !diffusion_matrix_is_assembled)
+    assemble_diffusion_matrix();
+  const std::vector<double> &scalar_diffusivities =
+    simulation_parameters.multiphysics.qmom_parameters.scalar_diffusivities;
+  for (unsigned int i_scalar = 0; i_scalar < n_scalars; ++i_scalar)
+    {
+      TrilinosWrappers::SparseMatrix &scalar_matrix =
+        system_matrices[1 + i_scalar];
+      scalar_matrix.copy_from(advection_matrix);
+      scalar_matrix.add(scalar_diffusivities[i_scalar], diffusion_matrix);
+    }
+}
+
+template <int dim>
+void
+QMOM<dim>::assemble_diffusion_matrix()
+{
+  diffusion_matrix = 0.;
+
+  QMOMScratchData<dim> scratch_data(
+    *fe,
+    *cell_quadrature,
+    *face_quadrature,
+    *mapping,
+    multiphysics->get_dof_handler(PhysicsID::fluid_dynamics).get_fe(),
+    n_components);
+  QMOMCopyData copy_data(fe->n_dofs_per_cell(), n_components);
+
+  const auto cell_worker =
+    [&](const typename DoFHandler<dim>::active_cell_iterator &cell,
+        QMOMScratchData<dim>                                 &scratch_data,
+        QMOMCopyData                                         &copy_data) {
+      // The copy data is reset for every cell, including ghost cells, whose
+      // faces are assembled when they are finer than an owned neighbor
+      copy_data.local_matrix = 0.;
+      copy_data.face_data.clear();
+      copy_data.cell_is_local = cell->is_locally_owned();
+      if (!copy_data.cell_is_local)
+        return;
+
+      cell->get_dof_indices(copy_data.local_dof_indices);
+      scratch_data.reinit(cell);
+
+      for (unsigned int q = 0; q < scratch_data.n_q_points; ++q)
+        {
+          const double JxW = scratch_data.JxW[q];
+          for (unsigned int i = 0; i < scratch_data.n_dofs; ++i)
+            {
+              const Tensor<1, dim> &grad_phi_i = scratch_data.grad_phi[q][i];
+              for (unsigned int j = 0; j < scratch_data.n_dofs; ++j)
+                {
+                  // Diffusion integrated by parts: \nabla \phi_i . \nabla
+                  // \phi_j
+                  copy_data.local_matrix(i, j) +=
+                    grad_phi_i * scratch_data.grad_phi[q][j] * JxW;
+                }
+            }
+        }
+    };
+
+  const auto boundary_worker =
+    [&](const typename DoFHandler<dim>::active_cell_iterator &cell,
+        const unsigned int                                    face_no,
+        QMOMScratchData<dim>                                 &scratch_data,
+        QMOMCopyData                                         &copy_data) {
+      // The Dirichlet values are imposed weakly by the Nitsche method on the
+      // whole Dirichlet boundary. No diffusive flux crosses the outlet and
+      // noflux boundaries.
+      if (simulation_parameters.qmom_boundary_conditions.type.at(
+            cell->face(face_no)->boundary_id()) !=
+          BoundaryConditions::QMOMBoundaryType::dirichlet)
+        return;
+
+      scratch_data.reinit_boundary_face(cell, face_no);
+
+      const FEFaceValuesBase<dim> &fe_face =
+        scratch_data.fe_interface_values.get_fe_face_values(0);
+      const double penalty_factor = scratch_data.penalty_factor;
+
+      for (unsigned int q = 0; q < scratch_data.n_face_q_points; ++q)
+        {
+          const Tensor<1, dim> &normal = fe_face.normal_vector(q);
+          const double          JxW    = fe_face.JxW(q);
+
+          for (unsigned int i = 0; i < scratch_data.n_dofs; ++i)
+            {
+              const double phi_i            = fe_face.shape_value(i, q);
+              const double grad_phi_i_dot_n = fe_face.shape_grad(i, q) * normal;
+              for (unsigned int j = 0; j < scratch_data.n_dofs; ++j)
+                {
+                  const double phi_j = fe_face.shape_value(j, q);
+                  const double grad_phi_j_dot_n =
+                    fe_face.shape_grad(j, q) * normal;
+
+                  // Nitsche method:
+                  // - \phi_i (\nabla \phi_j . n) - \phi_j (\nabla \phi_i . n)
+                  // + penalty_factor * \phi_i \phi_j
+                  copy_data.local_matrix(i, j) +=
+                    (-phi_i * grad_phi_j_dot_n - phi_j * grad_phi_i_dot_n +
+                     penalty_factor * phi_i * phi_j) *
+                    JxW;
+                }
+            }
+        }
+    };
+
+  const auto face_worker =
+    [&](const typename DoFHandler<dim>::active_cell_iterator &cell,
+        const unsigned int                                    face_no,
+        const unsigned int                                    sub_face_no,
+        const typename DoFHandler<dim>::active_cell_iterator &neighbor_cell,
+        const unsigned int                                    neighbor_face_no,
+        const unsigned int    neighbor_sub_face_no,
+        QMOMScratchData<dim> &scratch_data,
+        QMOMCopyData         &copy_data) {
+      scratch_data.reinit_internal_face(cell,
+                                        face_no,
+                                        sub_face_no,
+                                        neighbor_cell,
+                                        neighbor_face_no,
+                                        neighbor_sub_face_no);
+
+      const unsigned int n_interface_dofs = scratch_data.n_interface_dofs;
+
+      QMOMCopyData::FaceData &copy_data_face =
+        copy_data.face_data.emplace_back();
+      copy_data_face.joint_dof_indices =
+        scratch_data.fe_interface_values.get_interface_dof_indices();
+      copy_data_face.face_matrix.reinit(n_interface_dofs, n_interface_dofs);
+
+      const std::vector<double> &JxW =
+        scratch_data.fe_interface_values.get_JxW_values();
+      const double penalty_factor = scratch_data.penalty_factor;
+
+      for (unsigned int q = 0; q < scratch_data.n_face_q_points; ++q)
+        {
+          const auto &jump_phi = scratch_data.face_jump_phi[q];
+          const auto &average_grad_phi_dot_n =
+            scratch_data.face_average_grad_phi_dot_n[q];
+
+          for (unsigned int i = 0; i < n_interface_dofs; ++i)
+            {
+              for (unsigned int j = 0; j < n_interface_dofs; ++j)
+                {
+                  // Symmetric interior penalty method (Larson and Bengzon,
+                  // chap. 14):
+                  // - {\nabla \phi_j . n} [\phi_i]
+                  // - {\nabla \phi_i . n} [\phi_j]
+                  // + penalty_factor * [\phi_i] [\phi_j]
+                  copy_data_face.face_matrix(i, j) +=
+                    (-average_grad_phi_dot_n[j] * jump_phi[i] -
+                     average_grad_phi_dot_n[i] * jump_phi[j] +
+                     penalty_factor * jump_phi[i] * jump_phi[j]) *
+                    JxW[q];
+                }
+            }
+        }
+    };
+
+  const auto copier = [&](const QMOMCopyData &copy_data) {
+    copy_local_to_global_matrix(copy_data, diffusion_matrix);
+  };
+
+  // Same cells and faces as the advection matrix
+  MeshWorker::mesh_loop(dof_handler->begin_active(),
+                        dof_handler->end(),
+                        cell_worker,
+                        copier,
+                        scratch_data,
+                        copy_data,
+                        MeshWorker::assemble_own_cells |
+                          MeshWorker::assemble_ghost_cells |
+                          MeshWorker::assemble_boundary_faces |
+                          MeshWorker::assemble_own_interior_faces_once |
+                          MeshWorker::assemble_ghost_faces_both,
+                        boundary_worker,
+                        face_worker);
+
+  diffusion_matrix.compress(VectorOperation::add);
+  diffusion_matrix_is_assembled = true;
+}
+
+template <int dim>
+void
+QMOM<dim>::copy_local_to_global_matrix(
+  const QMOMCopyData             &copy_data,
+  TrilinosWrappers::SparseMatrix &matrix) const
+{
+  if (copy_data.cell_is_local)
+    constraints.distribute_local_to_global(copy_data.local_matrix,
+                                           copy_data.local_dof_indices,
+                                           matrix);
+
+  // A face between a locally owned and a ghost cell is assembled by the two
+  // processes that own its cells. Each process only adds the rows that it
+  // owns, so that every row receives the flux of each of its faces exactly
+  // once. The rows of the full matrix are contiguous.
+  for (const QMOMCopyData::FaceData &copy_data_face : copy_data.face_data)
+    {
+      const unsigned int n_interface_dofs =
+        copy_data_face.joint_dof_indices.size();
+      for (unsigned int i = 0; i < n_interface_dofs; ++i)
+        {
+          const types::global_dof_index row =
+            copy_data_face.joint_dof_indices[i];
+          if (locally_owned_dofs.is_element(row))
+            matrix.add(row,
+                       n_interface_dofs,
+                       copy_data_face.joint_dof_indices.data(),
+                       &copy_data_face.face_matrix(i, 0));
+        }
+    }
 }
 
 template <int dim>
@@ -890,6 +1112,9 @@ QMOM<dim>::assemble_system_rhs()
                                     dof_handler_fluid.get_fe(),
                                     this->n_components);
   QMOMCopyData         copy_data(fe->n_dofs_per_cell(), this->n_components);
+
+  const std::vector<double> &scalar_diffusivities =
+    simulation_parameters.multiphysics.qmom_parameters.scalar_diffusivities;
 
   const auto cell_worker =
     [&](const typename DoFHandler<dim>::active_cell_iterator &cell,
@@ -931,7 +1156,7 @@ QMOM<dim>::assemble_system_rhs()
                   // - \phi_i * sum_{p >= 1} \alpha_p * \zeta_c^{n+1-p}
                   local_rhs(i) -= phi_i * previous_terms * JxW;
 
-                  // Source term: \phi_i * S_c
+                  // Source term: \phi_i * S_{\zeta_c}
                   local_rhs(i) += phi_i * source * JxW;
                 }
             }
@@ -943,8 +1168,8 @@ QMOM<dim>::assemble_system_rhs()
         const unsigned int                                    face_no,
         QMOMScratchData<dim>                                 &scratch_data,
         QMOMCopyData                                         &copy_data) {
-      // Only the inflow through the Dirichlet boundaries contributes to the
-      // right-hand side
+      // Only the Dirichlet boundaries contribute to the right-hand side: the
+      // inflow of all the components and the Nitsche terms of the scalars
       const types::boundary_id boundary_id = cell->face(face_no)->boundary_id();
       if (simulation_parameters.qmom_boundary_conditions.type.at(boundary_id) !=
           BoundaryConditions::QMOMBoundaryType::dirichlet)
@@ -964,31 +1189,51 @@ QMOM<dim>::assemble_system_rhs()
 
       for (unsigned int q = 0; q < scratch_data.n_face_q_points; ++q)
         {
-          const double velocity_dot_n =
-            scratch_data.face_velocity_values[q] * fe_face.normal_vector(q);
+          const Tensor<1, dim> &normal = fe_face.normal_vector(q);
+          const double          velocity_dot_n =
+            scratch_data.face_velocity_values[q] * normal;
 
           // The Dirichlet values only enter the domain through the inflow part
-          // of the boundary. The outflow is assembled in the matrix.
-          if (velocity_dot_n >= 0.)
-            continue;
+          // of the boundary, while the outflow is assembled in the matrix. The
+          // Nitsche terms of the diffusion of the scalars apply to the whole
+          // boundary.
+          const bool is_inflow = velocity_dot_n < 0.;
 
           // All the components are evaluated at once, since the moments are
           // computed together from the particle size distribution
           dirichlet_function.vector_value(fe_face.quadrature_point(q),
                                           dirichlet_values);
 
-          const double advection_factor = velocity_dot_n * fe_face.JxW(q);
+          const double JxW = fe_face.JxW(q);
 
           for (unsigned int i = 0; i < scratch_data.n_dofs; ++i)
             {
               const double phi_i = fe_face.shape_value(i, q);
-              for (unsigned int component = 0; component < this->n_components;
-                   ++component)
+
+              if (is_inflow)
+                for (unsigned int component = 0; component < this->n_components;
+                     ++component)
+                  {
+                    // Inflow of the Dirichlet values:
+                    // - \phi_i * \zeta_{c,D} * (u . n)
+                    copy_data.local_rhs[component](i) -=
+                      phi_i * dirichlet_values[component] * velocity_dot_n *
+                      JxW;
+                  }
+
+              const double nitsche_factor =
+                (scratch_data.penalty_factor * phi_i -
+                 fe_face.shape_grad(i, q) * normal) *
+                JxW;
+              for (unsigned int i_scalar = 0; i_scalar < this->n_scalars;
+                   ++i_scalar)
                 {
-                  // Inflow of the Dirichlet values:
-                  // - \phi_i * \zeta_{c,D} * (u . n)
-                  copy_data.local_rhs[component](i) -=
-                    phi_i * dirichlet_values[component] * advection_factor;
+                  // Nitsche terms of the Dirichlet values of the scalars:
+                  // \mathcal{D}_{\psi_c} * (penalty_factor * \phi_i
+                  // - \nabla \phi_i . n) * \zeta_{c,D}
+                  copy_data.local_rhs[i_scalar](i) +=
+                    scalar_diffusivities[i_scalar] *
+                    dirichlet_values[i_scalar] * nitsche_factor;
                 }
             }
         }
@@ -1005,8 +1250,9 @@ QMOM<dim>::assemble_system_rhs()
                                              system_rhs[component]);
   };
 
-  // The right-hand side has no interior face terms: the upwind fluxes between
-  // cells only involve the unknown solution, and are assembled in the matrix
+  // The right-hand side has no interior face terms: the upwind and SIPG fluxes
+  // between cells only involve the unknown solution, and are assembled in the
+  // matrix
   MeshWorker::mesh_loop(dof_handler->begin_active(),
                         dof_handler->end(),
                         cell_worker,
@@ -1054,8 +1300,13 @@ QMOM<dim>::setup_ilu()
                            linear_solver_parameters.ilu_precond_rtol,
                            0);
 
-  ilu_preconditioner = std::make_shared<TrilinosWrappers::PreconditionILU>();
-  ilu_preconditioner->initialize(system_matrix, preconditioner_options);
+  for (unsigned int i_matrix = 0; i_matrix < system_matrices.size(); ++i_matrix)
+    {
+      ilu_preconditioners[i_matrix] =
+        std::make_unique<TrilinosWrappers::PreconditionILU>();
+      ilu_preconditioners[i_matrix]->initialize(system_matrices[i_matrix],
+                                                preconditioner_options);
+    }
 }
 
 template <int dim>
@@ -1072,7 +1323,7 @@ QMOM<dim>::setup_amg()
   std::vector<std::vector<bool>> constant_modes =
     DoFTools::extract_constant_modes(*dof_handler, components);
 
-  // The transport operator is non-symmetric since the components are
+  // The transport operators are non-symmetric since the components are
   // advected by the fluid velocity
   const bool  elliptic              = false;
   const bool  higher_order_elements = fe->degree > 1;
@@ -1096,7 +1347,7 @@ QMOM<dim>::setup_amg()
   std::unique_ptr<Epetra_MultiVector> distributed_constant_modes;
   preconditioner_options.set_parameters(parameter_ml,
                                         distributed_constant_modes,
-                                        system_matrix);
+                                        system_matrices[0]);
   const double ilu_fill = linear_solver_parameters.amg_precond_ilu_fill;
   const double ilu_atol = linear_solver_parameters.amg_precond_ilu_atol;
   const double ilu_rtol = linear_solver_parameters.amg_precond_ilu_rtol;
@@ -1108,8 +1359,15 @@ QMOM<dim>::setup_amg()
   parameter_ml.set("coarse: ifpack absolute threshold", ilu_atol);
   parameter_ml.set("coarse: ifpack relative threshold", ilu_rtol);
 
-  amg_preconditioner = std::make_shared<TrilinosWrappers::PreconditionAMG>();
-  amg_preconditioner->initialize(system_matrix, parameter_ml);
+  // The matrices share their sparsity pattern, hence the parameters built
+  // from the advection matrix
+  for (unsigned int i_matrix = 0; i_matrix < system_matrices.size(); ++i_matrix)
+    {
+      amg_preconditioners[i_matrix] =
+        std::make_unique<TrilinosWrappers::PreconditionAMG>();
+      amg_preconditioners[i_matrix]->initialize(system_matrices[i_matrix],
+                                                parameter_ml);
+    }
 }
 
 template <int dim>
@@ -1159,11 +1417,10 @@ QMOM<dim>::advance_scalars_physical_space()
 
   TimerOutput::Scope t(computing_timer, "Solve scalars transport");
 
-  // Without diffusion (TODO), the scalars are transported by the same operator
-  // as the moments and reuse their matrix and preconditioner. Their source is
-  // the source term of the "QMOM" subsection of the source term subsection:
-  // the exchange of mass with the particles is applied by the phase-space
-  // evolution.
+  // Each scalar has its own advection-diffusion matrix and preconditioner.
+  // Their source is the source term of the "QMOM" subsection of the source term
+  // subsection: the exchange of mass with the particles is applied by the
+  // phase-space evolution.
   const double rescale_metric = this->get_residual_rescale_metric();
   for (unsigned int i_scalar = 0; i_scalar < this->n_scalars; ++i_scalar)
     this->solve_component_transport(i_scalar, rescale_metric);
@@ -1180,6 +1437,12 @@ QMOM<dim>::solve_component_transport(const unsigned int component,
     simulation_parameters.linear_solver.at(PhysicsID::qmom);
   const bool verbose =
     linear_solver_parameters.verbosity != Parameters::Verbosity::quiet;
+
+  // Transport matrix of the component: advection for the moments, and
+  // advection-diffusion for the scalars
+  const unsigned int i_matrix = component < n_scalars ? 1 + component : 0;
+  const TrilinosWrappers::SparseMatrix &system_matrix =
+    system_matrices[i_matrix];
 
   // present_solutions are ghosted, hence read-only: the solution is updated
   // in a locally owned copy
@@ -1219,13 +1482,13 @@ QMOM<dim>::solve_component_transport(const unsigned int component,
     solver.solve(system_matrix,
                  completely_distributed_solution,
                  residual,
-                 *ilu_preconditioner);
+                 *ilu_preconditioners[i_matrix]);
   else if (linear_solver_parameters.preconditioner ==
            Parameters::LinearSolver::PreconditionerType::amg)
     solver.solve(system_matrix,
                  completely_distributed_solution,
                  residual,
-                 *amg_preconditioner);
+                 *amg_preconditioners[i_matrix]);
   else
     AssertThrow(false,
                 ExcMessage("This linear solver does not support this "
@@ -1556,6 +1819,122 @@ QMOM<dim>::calculate_L2_errors()
                                     global_squared_exact_norms[component]) :
                           std::sqrt(global_squared_errors[component]);
   return errors;
+}
+
+template <int dim>
+void
+QMOM<dim>::calculate_statistics()
+{
+  TimerOutput::Scope t(computing_timer, "Calculate statistics");
+
+  const MPI_Comm mpi_communicator = triangulation->get_mpi_communicator();
+
+  FEValues<dim>       fe_values(*mapping,
+                          *fe,
+                          *cell_quadrature,
+                          update_values | update_JxW_values);
+  const unsigned int  n_q_points = cell_quadrature->size();
+  std::vector<double> values(n_q_points);
+
+  std::vector<double> local_minima(n_components,
+                                   std::numeric_limits<double>::max());
+  std::vector<double> local_maxima(n_components,
+                                   std::numeric_limits<double>::lowest());
+  std::vector<double> local_integrals(n_components, 0.);
+
+  for (const auto &cell : dof_handler->active_cell_iterators())
+    {
+      if (!cell->is_locally_owned())
+        continue;
+
+      fe_values.reinit(cell);
+      for (unsigned int component = 0; component < n_components; ++component)
+        {
+          fe_values.get_function_values(present_solutions[component], values);
+          for (unsigned int q = 0; q < n_q_points; ++q)
+            {
+              local_minima[component] =
+                std::min(local_minima[component], values[q]);
+              local_maxima[component] =
+                std::max(local_maxima[component], values[q]);
+              local_integrals[component] += values[q] * fe_values.JxW(q);
+            }
+        }
+    }
+
+  std::vector<double> minima(n_components);
+  std::vector<double> maxima(n_components);
+  std::vector<double> integrals(n_components);
+  Utilities::MPI::min(local_minima, mpi_communicator, minima);
+  Utilities::MPI::max(local_maxima, mpi_communicator, maxima);
+  Utilities::MPI::sum(local_integrals, mpi_communicator, integrals);
+
+  const double        volume = GridTools::volume(*triangulation, *mapping);
+  std::vector<double> averages(n_components);
+  for (unsigned int component = 0; component < n_components; ++component)
+    averages[component] = integrals[component] / volume;
+
+  // The variance is integrated in a second pass, around the average, to
+  // avoid the cancellation of the difference between the average of the
+  // squares and the square of the average
+  std::vector<double> local_variance_integrals(n_components, 0.);
+  for (const auto &cell : dof_handler->active_cell_iterators())
+    {
+      if (!cell->is_locally_owned())
+        continue;
+
+      fe_values.reinit(cell);
+      for (unsigned int component = 0; component < n_components; ++component)
+        {
+          fe_values.get_function_values(present_solutions[component], values);
+          for (unsigned int q = 0; q < n_q_points; ++q)
+            local_variance_integrals[component] +=
+              Utilities::fixed_power<2>(values[q] - averages[component]) *
+              fe_values.JxW(q);
+        }
+    }
+
+  std::vector<double> variance_integrals(n_components);
+  Utilities::MPI::sum(local_variance_integrals,
+                      mpi_communicator,
+                      variance_integrals);
+
+  const bool is_verbose = simulation_parameters.post_processing.verbosity ==
+                          Parameters::Verbosity::verbose;
+  if (is_verbose)
+    this->pcout << "QMOM statistics:" << std::endl;
+
+  // Number of significant digits of the statistics file
+  constexpr unsigned int table_precision = 12;
+
+  statistics_table.add_value("time", simulation_control->get_current_time());
+  statistics_table.set_scientific("time", true);
+  statistics_table.set_precision("time", table_precision);
+
+  for (unsigned int component = 0; component < n_components; ++component)
+    {
+      const double standard_deviation =
+        std::sqrt(variance_integrals[component] / volume);
+      const std::string &name = component_names[component];
+
+      if (is_verbose)
+        this->pcout << "  " << name << ": min = " << minima[component]
+                    << ", max = " << maxima[component]
+                    << ", average = " << averages[component]
+                    << ", std-dev = " << standard_deviation << std::endl;
+
+      const std::vector<std::pair<std::string, double>> statistics = {
+        {name + "_min", minima[component]},
+        {name + "_max", maxima[component]},
+        {name + "_average", averages[component]},
+        {name + "_std-dev", standard_deviation}};
+      for (const auto &[column, value] : statistics)
+        {
+          statistics_table.add_value(column, value);
+          statistics_table.set_scientific(column, true);
+          statistics_table.set_precision(column, table_precision);
+        }
+    }
 }
 
 template <int dim>

@@ -52,7 +52,9 @@ end
 subsection physical properties
   set number of fluids = 1
   subsection fluid 0
-    set kinematic viscosity = 1.0
+    set kinematic viscosity  = 1.0
+    set thermal conductivity = 1e-2
+    set specific heat        = 10
   end
 end
 
@@ -193,7 +195,7 @@ subsection source term
   end
 
   subsection heat transfer
-    set Function expression = x^3*(x - 1)*(2*y - 1) - 2*x*(x - 1) + y^3*(2*x - 1)*(y - 1) - 2*y*(y - 1) - 4*(x + y)^2
+    set Function expression = 10*(x^3*(x - 1)*(2*y - 1) + y^3*(2*x - 1)*(y - 1)) - 1e-2*(2*x*(x - 1) + 2*y*(y - 1)) - 4*(x + y)^2
   end
 end
 

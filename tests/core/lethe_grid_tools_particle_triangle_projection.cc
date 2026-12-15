@@ -66,6 +66,9 @@ test()
   triangle, on both sides of its plane. Particle centers farther than the
   cutoff distance from the plane must not pass the distance check, while all
   the other ones must be projected on the closest point of the triangle.
+  A second triangle, with an obtuse angle at vertex 0, checks the projection
+  and LetheGridTools::find_point_triangle_distance() for a particle center
+  in the vertex region of vertex 0 whose closest point lies on edge 0-2.
   */
 
   const std::vector<Point<3>> triangle = {Point<3>(0., 0., 0.),
@@ -114,6 +117,31 @@ test()
       deallog << "  Normal vector: " << format_vector(normal_vector)
               << std::endl;
     }
+
+  const std::vector<Point<3>> obtuse_triangle = {Point<3>(0., 0., 0.),
+                                                 Point<3>(1., 0., 0.),
+                                                 Point<3>(-1., 1., 0.)};
+  const Point<3>              particle_position(-0.5, -0.2, 0.05);
+
+  const auto [pass_distance_check,
+              projection_point,
+              normal_vector,
+              contact_indicator] =
+    LetheGridTools::find_particle_triangle_projection(
+      LetheGridTools::prepare_triangle_projection_data(obtuse_triangle),
+      particle_position,
+      cutoff_distance);
+
+  deallog << "  Obtuse triangle, vertex region of vertex 0" << std::endl;
+  deallog << "  Distance check: " << (pass_distance_check ? "pass" : "fail")
+          << ", contact type: " << contact_name(contact_indicator) << std::endl;
+  deallog << "  Projection point: " << format_vector(projection_point)
+          << std::endl;
+  deallog << "  Normal vector: " << format_vector(normal_vector) << std::endl;
+  deallog << "  Distance: "
+          << LetheGridTools::find_point_triangle_distance(obtuse_triangle,
+                                                          particle_position)
+          << std::endl;
 }
 
 int

@@ -521,7 +521,8 @@ HeatTransferAssemblerViscousDissipation<dim>::assemble_rhs(
     this->simulation_control->get_time_steps_vector();
 
   // Copy data elements
-  auto &local_rhs = copy_data.local_rhs;
+  auto &strong_residual_vec = copy_data.strong_residual;
+  auto &local_rhs           = copy_data.local_rhs;
 
   // assembling right hand side
   for (unsigned int q = 0; q < n_q_points; ++q)
@@ -536,15 +537,19 @@ HeatTransferAssemblerViscousDissipation<dim>::assemble_rhs(
       const auto velocity_gradient_fd =
         scratch_data.velocity_gradient_values[q];
 
+      const double viscous_heating =
+        dynamic_viscosity *
+        scalar_product(velocity_gradient_fd + transpose(velocity_gradient_fd),
+                       transpose(velocity_gradient_fd));
+
+      // Calculate the strong residual for GLS stabilization
+      strong_residual_vec[q] -= viscous_heating;
+
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
           const auto phi_T_i = scratch_data.phi_T[q][i];
 
-          local_rhs(i) -= (-dynamic_viscosity * phi_T_i *
-                           scalar_product(velocity_gradient_fd +
-                                            transpose(velocity_gradient_fd),
-                                          transpose(velocity_gradient_fd))) *
-                          JxW;
+          local_rhs(i) += viscous_heating * phi_T_i * JxW;
         }
     }
 }
@@ -580,7 +585,8 @@ HeatTransferAssemblerViscousDissipationCLS<dim>::assemble_rhs(
     this->simulation_control->get_time_steps_vector();
 
   // Copy data elements
-  auto &local_rhs = copy_data.local_rhs;
+  auto &strong_residual_vec = copy_data.strong_residual;
+  auto &local_rhs           = copy_data.local_rhs;
 
   // assembling right hand side
   for (unsigned int q = 0; q < n_q_points; ++q)
@@ -625,17 +631,20 @@ HeatTransferAssemblerViscousDissipationCLS<dim>::assemble_rhs(
                                "Options are 'fluid_0', 'fluid_1' or 'both'."));
         }
 
+      const double viscous_heating =
+        viscous_dissipation_coefficient * dynamic_viscosity *
+        scalar_product(velocity_gradient_fd + transpose(velocity_gradient_fd),
+                       transpose(velocity_gradient_fd));
+
+      // Calculate the strong residual for GLS stabilization
+      strong_residual_vec[q] -= viscous_heating;
+
       // assemble the rhs
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
           const auto phi_T_i = scratch_data.phi_T[q][i];
 
-          local_rhs(i) -= viscous_dissipation_coefficient *
-                          (-dynamic_viscosity * phi_T_i *
-                           scalar_product(velocity_gradient_fd +
-                                            transpose(velocity_gradient_fd),
-                                          transpose(velocity_gradient_fd))) *
-                          JxW;
+          local_rhs(i) += viscous_heating * phi_T_i * JxW;
         }
     }
 }
@@ -1377,7 +1386,8 @@ HeatTransferAssemblerFreeSurfaceRadiationCLS<dim>::assemble_matrix(
   const unsigned int n_dofs     = scratch_data.n_dofs;
 
   // Copy data elements
-  auto &local_matrix = copy_data.local_matrix;
+  auto &strong_jacobian_vec = copy_data.strong_jacobian;
+  auto &local_matrix        = copy_data.local_matrix;
 
   const double Stefan_Boltzmann_constant =
     laser_parameters->radiation.Stefan_Boltzmann_constant;
@@ -1393,6 +1403,14 @@ HeatTransferAssemblerFreeSurfaceRadiationCLS<dim>::assemble_matrix(
         scratch_data.filtered_phase_gradient_values[q];
       // Store JxW in local variable for faster access
       const double JxW = scratch_data.fe_values_T.JxW(q);
+
+      // Update the strong Jacobian with the radiation sink contribution
+      for (unsigned int j = 0; j < n_dofs; ++j)
+        strong_jacobian_vec[q][j] +=
+          filtered_phase_gradient_q.norm() *
+          (4.0 * Stefan_Boltzmann_constant * emissivity * temperature *
+           temperature * temperature) *
+          scratch_data.phi_T[q][j];
 
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
@@ -1430,7 +1448,8 @@ HeatTransferAssemblerFreeSurfaceRadiationCLS<dim>::assemble_rhs(
   const unsigned int n_dofs     = scratch_data.n_dofs;
 
   // Copy data elements
-  auto &local_rhs = copy_data.local_rhs;
+  auto &strong_residual_vec = copy_data.strong_residual;
+  auto &local_rhs           = copy_data.local_rhs;
 
   const double Stefan_Boltzmann_constant =
     laser_parameters->radiation.Stefan_Boltzmann_constant;
@@ -1448,6 +1467,15 @@ HeatTransferAssemblerFreeSurfaceRadiationCLS<dim>::assemble_rhs(
       // Store JxW in local variable for faster access
       const double JxW = scratch_data.fe_values_T.JxW(q);
 
+      const double radiation_sink =
+        filtered_phase_gradient_q.norm() * Stefan_Boltzmann_constant *
+        emissivity *
+        (temperature * temperature * temperature * temperature -
+         T_inf * T_inf * T_inf * T_inf);
+
+      // Calculate the strong residual for GLS stabilization
+      strong_residual_vec[q] += radiation_sink;
+
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
           const auto phi_T_i = scratch_data.phi_T[q][i];
@@ -1459,12 +1487,7 @@ HeatTransferAssemblerFreeSurfaceRadiationCLS<dim>::assemble_rhs(
           // Stefan Boltzmann constant, epsilon is the emissivity of the free
           // surface, T is the current temperature and T_inf is the reference
           // (environment) temperature.
-          local_rhs(i) -=
-            filtered_phase_gradient_q.norm() * Stefan_Boltzmann_constant *
-            emissivity *
-            (temperature * temperature * temperature * temperature -
-             T_inf * T_inf * T_inf * T_inf) *
-            phi_T_i * JxW;
+          local_rhs(i) -= radiation_sink * phi_T_i * JxW;
         }
 
     } // end loop on quadrature points
@@ -1484,7 +1507,8 @@ HeatTransferAssemblerCLSEvaporation<dim>::assemble_matrix(
   const unsigned int n_dofs     = scratch_data.n_dofs;
 
   // Copy data elements
-  auto &local_matrix = copy_data.local_matrix;
+  auto &strong_jacobian_vec = copy_data.strong_jacobian;
+  auto &local_matrix        = copy_data.local_matrix;
 
   // assembling local matrix and right hand side
   for (unsigned int q = 0; q < n_q_points; ++q)
@@ -1503,6 +1527,12 @@ HeatTransferAssemblerCLSEvaporation<dim>::assemble_matrix(
 
       // Store JxW in local variable for faster access
       const double JxW = scratch_data.fe_values_T.JxW(q);
+
+      // Update the strong Jacobian with the evaporation sink contribution
+      for (unsigned int j = 0; j < n_dofs; ++j)
+        strong_jacobian_vec[q][j] += filtered_phase_gradient_q.norm() *
+                                     evaporative_heat_flux_jacobian *
+                                     scratch_data.phi_T[q][j];
 
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
@@ -1531,7 +1561,8 @@ HeatTransferAssemblerCLSEvaporation<dim>::assemble_rhs(
   const unsigned int n_dofs     = scratch_data.n_dofs;
 
   // Copy data elements
-  auto &local_rhs = copy_data.local_rhs;
+  auto &strong_residual_vec = copy_data.strong_residual;
+  auto &local_rhs           = copy_data.local_rhs;
 
   // assembling local matrix and right hand side
   for (unsigned int q = 0; q < n_q_points; ++q)
@@ -1549,12 +1580,17 @@ HeatTransferAssemblerCLSEvaporation<dim>::assemble_rhs(
       // Store JxW in local variable for faster access
       const double JxW = scratch_data.fe_values_T.JxW(q);
 
+      const double evaporation_sink =
+        filtered_phase_gradient_q.norm() * evaporative_heat_flux;
+
+      // Calculate the strong residual for GLS stabilization
+      strong_residual_vec[q] += evaporation_sink;
+
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
           const auto phi_T_i = scratch_data.phi_T[q][i];
 
-          local_rhs(i) -= filtered_phase_gradient_q.norm() *
-                          evaporative_heat_flux * phi_T_i * JxW;
+          local_rhs(i) -= evaporation_sink * phi_T_i * JxW;
         }
     } // end loop on quadrature points
 }
@@ -1581,7 +1617,8 @@ HeatTransferAssemblerMicrowaveHeatingTimeHarmonicMaxwell<dim>::assemble_rhs(
   const unsigned int n_dofs     = scratch_data.n_dofs;
 
   // Copy data elements
-  auto &local_rhs = copy_data.local_rhs;
+  auto &strong_residual_vec = copy_data.strong_residual;
+  auto &local_rhs           = copy_data.local_rhs;
 
   // Right hand side
   for (unsigned int q = 0; q < n_q_points; ++q)
@@ -1620,13 +1657,17 @@ HeatTransferAssemblerMicrowaveHeatingTimeHarmonicMaxwell<dim>::assemble_rhs(
         0.5 * angular_frequency * vacuum_permeability *
         magnetic_permeability_imag * magnetic_field_squared_amplitude;
 
+      const double microwave_heating =
+        joule_heating + dielectric_loss_heating + magnetic_loss_heating;
+
+      // Calculate the strong residual for GLS stabilization
+      strong_residual_vec[q] -= microwave_heating;
+
       const double JxW = scratch_data.JxW[q];
 
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
-          local_rhs(i) +=
-            (joule_heating + dielectric_loss_heating + magnetic_loss_heating) *
-            scratch_data.phi_T[q][i] * JxW;
+          local_rhs(i) += microwave_heating * scratch_data.phi_T[q][i] * JxW;
         }
     } // end loop on quadrature points
 }

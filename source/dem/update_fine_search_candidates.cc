@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <dem/data_containers.h>
@@ -161,8 +161,7 @@ update_fine_search_candidates(pairs_structure      &pairs_in_contact,
             }
 
           if constexpr (contact_type == ContactType::particle_wall ||
-                        contact_type == ContactType::particle_floating_wall ||
-                        contact_type == ContactType::particle_floating_mesh)
+                        contact_type == ContactType::particle_floating_wall)
             {
               if (contact_candidate_element != contact_candidates.end())
                 {
@@ -362,29 +361,4 @@ update_fine_search_candidates<
   ContactType::particle_floating_wall>(
   DEM::dem_data_structures<3>::particle_wall_in_contact &adjacent_particles,
   DEM::dem_data_structures<3>::particle_floating_wall_candidates
-    &contact_pair_candidates);
-
-// Particle-floating mesh contacts
-template void
-update_fine_search_candidates<
-  2,
-  DEM::dem_data_structures<
-    2>::particle_triangle_cell_from_mesh_potentially_in_contact,
-  DEM::dem_data_structures<2>::particle_floating_wall_from_mesh_candidates,
-  ContactType::particle_floating_mesh>(
-  DEM::dem_data_structures<2>::
-    particle_triangle_cell_from_mesh_potentially_in_contact &adjacent_particles,
-  DEM::dem_data_structures<2>::particle_floating_wall_from_mesh_candidates
-    &contact_pair_candidates);
-
-template void
-update_fine_search_candidates<
-  3,
-  DEM::dem_data_structures<
-    3>::particle_triangle_cell_from_mesh_potentially_in_contact,
-  DEM::dem_data_structures<3>::particle_floating_wall_from_mesh_candidates,
-  ContactType::particle_floating_mesh>(
-  DEM::dem_data_structures<3>::
-    particle_triangle_cell_from_mesh_potentially_in_contact &adjacent_particles,
-  DEM::dem_data_structures<3>::particle_floating_wall_from_mesh_candidates
     &contact_pair_candidates);

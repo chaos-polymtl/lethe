@@ -255,15 +255,14 @@ CFDDEMSolver<dim, PropertiesIndex>::initialize_dem_parameters()
     *parallel_triangulation, periodic_boundaries_cells_information);
 
   // Find boundary cells with faces
-  boundary_cell_object.build(
-    *parallel_triangulation,
-    dem_parameters.floating_walls,
-    dem_parameters.boundary_conditions.outlet_boundaries,
-    this->cfd_dem_simulation_parameters.cfd_parameters.mesh
-      .check_for_diamond_cells,
-    this->cfd_dem_simulation_parameters.cfd_parameters.mesh
-      .expand_particle_wall_contact_search,
-    this->pcout);
+  boundary_cell_object.build(*parallel_triangulation,
+                             dem_parameters.floating_walls,
+                             dem_parameters.boundary_conditions.open_boundaries,
+                             this->cfd_dem_simulation_parameters.cfd_parameters
+                               .mesh.check_for_diamond_cells,
+                             this->cfd_dem_simulation_parameters.cfd_parameters
+                               .mesh.expand_particle_wall_contact_search,
+                             this->pcout);
 
   sort_particles_into_subdomains_and_cells();
 
@@ -708,13 +707,11 @@ CFDDEMSolver<dim, PropertiesIndex>::check_contact_detection_method(
         }
       case ModelParameters<dim>::ContactDetectionMethod::dynamic:
         {
-          double dt =
-            this->simulation_control->get_time_step() /
-            this->cfd_dem_simulation_parameters.cfd_dem.coupling_frequency;
+          const double dem_time_step = dem_simulation_control->get_time_step();
 
           find_particle_contact_detection_step<dim, PropertiesIndex>(
             this->particle_handler,
-            dt,
+            dem_time_step,
             smallest_contact_search_criterion,
             this->mpi_communicator,
             displacement);
@@ -792,15 +789,14 @@ CFDDEMSolver<dim, PropertiesIndex>::load_balance()
   contact_manager.update_cell_neighbors(*parallel_triangulation,
                                         periodic_boundaries_cells_information);
 
-  boundary_cell_object.build(
-    *parallel_triangulation,
-    dem_parameters.floating_walls,
-    dem_parameters.boundary_conditions.outlet_boundaries,
-    this->cfd_dem_simulation_parameters.cfd_parameters.mesh
-      .check_for_diamond_cells,
-    this->cfd_dem_simulation_parameters.cfd_parameters.mesh
-      .expand_particle_wall_contact_search,
-    this->pcout);
+  boundary_cell_object.build(*parallel_triangulation,
+                             dem_parameters.floating_walls,
+                             dem_parameters.boundary_conditions.open_boundaries,
+                             this->cfd_dem_simulation_parameters.cfd_parameters
+                               .mesh.check_for_diamond_cells,
+                             this->cfd_dem_simulation_parameters.cfd_parameters
+                               .mesh.expand_particle_wall_contact_search,
+                             this->pcout);
 
   const auto average_minimum_maximum_cells =
     Utilities::MPI::min_max_avg(parallel_triangulation->n_active_cells(),
@@ -1764,7 +1760,6 @@ CFDDEMSolver<dim, PropertiesIndex>::dem_contact_build()
       contact_manager.execute_particle_wall_broad_search(
         this->particle_handler,
         boundary_cell_object,
-        solid_surfaces_mesh_info,
         dem_parameters.floating_walls,
         this->simulation_control->get_current_time(),
         sparse_contacts_object);

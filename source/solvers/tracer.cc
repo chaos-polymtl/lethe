@@ -29,6 +29,7 @@
 #include <deal.II/numerics/error_estimator.h>
 #include <deal.II/numerics/vector_tools.h>
 
+#include <limits>
 #include <map>
 
 template <int dim>
@@ -899,8 +900,8 @@ Tracer<dim>::calculate_tracer_statistics()
   std::vector<double> q_tracer_values(n_q_points);
 
   double volume_integral  = 0;
-  double max_tracer_value = DBL_MIN;
-  double min_tracer_value = DBL_MAX;
+  double max_tracer_value = std::numeric_limits<double>::lowest();
+  double min_tracer_value = std::numeric_limits<double>::max();
 
   for (const auto &cell : dof_handler->active_cell_iterators())
     {
@@ -917,6 +918,9 @@ Tracer<dim>::calculate_tracer_statistics()
             }
         }
     }
+  max_tracer_value = Utilities::MPI::max(max_tracer_value, mpi_communicator);
+  min_tracer_value = Utilities::MPI::min(min_tracer_value, mpi_communicator);
+
   volume_integral = Utilities::MPI::sum(volume_integral, mpi_communicator);
   double global_volume =
     GridTools::volume(*triangulation, *this->get_mapping());

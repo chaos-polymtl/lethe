@@ -1543,6 +1543,12 @@ namespace Parameters
     /// Prefix for the temperature output
     std::string temperature_output_name = "temperature_statistics";
 
+    /// Enable the statistics of the scalars and moments of the QMOM physics
+    bool calculate_qmom_statistics = false;
+
+    /// Prefix for the QMOM statistics output
+    std::string qmom_statistics_name = "qmom_statistics";
+
     /// Enable calculation of algebraic melt volume in phase change problems
     bool calculate_algebraic_melt_volume = false;
 

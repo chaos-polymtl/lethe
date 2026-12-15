@@ -13,9 +13,13 @@
  * components are discretized with the same scalar discontinuous Galerkin
  * element, on a single DoFHandler, and each component is stored in its own
  * vector. Since all the components are advected by the same fluid velocity,
- * the matrix of their transport is the same: it is assembled and
+ * the matrix of their advection is the same: it is assembled and
  * preconditioned once per time step, then solved with one right-hand side per
- * component.
+ * moment. The scalars are also diffused, with the "scalar diffusivities" of
+ * the QMOM subsection (zero by default). The diffusion is discretized with the
+ * symmetric interior penalty (SIPG) method, and the Dirichlet boundary
+ * conditions are imposed weakly by the Nitsche method. Each scalar has its own
+ * transport matrix and its own preconditioner.
  *
  * Each time step of the fluid dynamics, from \f$t^n\f$ to \f$t^{n+1}\f$, is
  * split (Lie splitting) into the following steps, run by solve_linear_system()
@@ -62,6 +66,7 @@
 #include <core/vector.h>
 
 #include <solvers/auxiliary_physics.h>
+#include <solvers/copy_data.h>
 #include <solvers/multiphysics_interface.h>
 #include <solvers/qmom_field_function.h>
 #include <solvers/qmom_scratch_data.h>
@@ -72,6 +77,7 @@
 #include <deal.II/base/exceptions.h>
 #include <deal.II/base/index_set.h>
 #include <deal.II/base/quadrature.h>
+#include <deal.II/base/table_handler.h>
 #include <deal.II/base/timer.h>
 #include <deal.II/base/types.h>
 
@@ -128,6 +134,10 @@ DeclExceptionMsg(
  * QMOMFieldFunction of the initial conditions, boundary conditions, source
  * term and analytical solution.
  *
+ * In the assembly comments, \f$\zeta_c\f$ is the field of component c (see the
+ * layout above), \f$\zeta_{c,D}\f$ its Dirichlet value, \f$S_{\zeta_c}\f$ its
+ * source term and \f$\mathcal{D}_{\psi_c}\f$ the diffusivity of scalar c.
+ *
  * @tparam dim Number of spatial dimensions.
  */
 template <int dim>
@@ -174,11 +184,10 @@ public:
 
   /**
    * @brief Calculate the L2 error of every component, if an analytical
-   * solution is given.
+   * solution is given, and the statistics of every component, if enabled.
    *
-   * The errors are written to a file and, if the analytical solution is
-   * verbose, printed. The output of the solution itself is done by
-   * attach_solution_to_output().
+   * The errors and statistics are written to files and, if verbose, printed.
+   * The output of the solution itself is done by gather_output_hook().
    *
    * @param[in] first_iteration Whether this is the first call, in which case
    * the errors are not calculated.
@@ -275,8 +284,8 @@ public:
   update_boundary_conditions() override;
 
   /**
-   * @brief Build the preconditioner (ILU or AMG) of the transport matrix,
-   * shared by all the components.
+   * @brief Build the preconditioner (ILU or AMG) of every transport matrix:
+   * the advection matrix of the moments and the matrix of each scalar.
    */
   void
   setup_preconditioner() override;
@@ -400,11 +409,14 @@ public:
 
 private:
   /**
-   * @brief Assemble the transport matrix shared by all the components.
+   * @brief Assemble the transport matrices of the components.
    *
-   * It contains the BDF time derivative, the upwind discontinuous Galerkin
-   * advection and the outflow through the boundaries, with the present
-   * velocity of the fluid dynamics.
+   * The advection matrix contains the BDF time derivative, the upwind
+   * discontinuous Galerkin advection and the outflow through the boundaries,
+   * with the present velocity of the fluid dynamics. It transports the
+   * moments. The matrix of each scalar is the advection matrix plus the
+   * diffusion matrix scaled by the diffusivity of the scalar. The diffusion
+   * matrix is assembled at the first call after setup_dofs().
    */
   void
   assemble_system_matrix() override;
@@ -413,7 +425,8 @@ private:
    * @brief Assemble the right-hand side of every component.
    *
    * It contains the previous solutions of the BDF time derivative, the source
-   * term and the inflow through the Dirichlet boundaries.
+   * term and the inflow through the Dirichlet boundaries, and, for the
+   * scalars, the Nitsche terms of the Dirichlet boundaries.
    */
   void
   assemble_system_rhs() override;
@@ -448,6 +461,35 @@ private:
     QMOMScratchData<dim>                                 &scratch_data);
 
   /**
+   * @brief Assemble diffusion_matrix, the discontinuous Galerkin diffusion
+   * operator with a unit diffusivity.
+   *
+   * It contains the cell term, the symmetric interior penalty (SIPG) terms of
+   * the interior faces and the Nitsche terms of the Dirichlet boundaries. The
+   * outlet and noflux boundaries have no diffusive flux. It does not depend on
+   * the velocity or on the time step, and is only assembled when the degrees
+   * of freedom change.
+   */
+  void
+  assemble_diffusion_matrix();
+
+  /**
+   * @brief Add the contributions of a cell and of its interior faces to a
+   * global matrix.
+   *
+   * A face between a locally owned and a ghost cell is assembled by the two
+   * processes that own its cells. Each process only adds the rows that it
+   * owns, so that every row receives the flux of each of its faces exactly
+   * once.
+   *
+   * @param[in] copy_data Contributions of the cell and of its interior faces.
+   * @param[in,out] matrix Global matrix to which the contributions are added.
+   */
+  void
+  copy_local_to_global_matrix(const QMOMCopyData             &copy_data,
+                              TrilinosWrappers::SparseMatrix &matrix) const;
+
+  /**
    * @brief Define the (empty) constraints of the discontinuous Galerkin
    * discretization.
    */
@@ -455,13 +497,15 @@ private:
   define_constraints();
 
   /**
-   * @brief Set up the ILU preconditioner stored in ilu_preconditioner.
+   * @brief Set up the ILU preconditioner of every transport matrix, stored in
+   * ilu_preconditioners.
    */
   void
   setup_ilu();
 
   /**
-   * @brief Set up the AMG preconditioner stored in amg_preconditioner.
+   * @brief Set up the AMG preconditioner of every transport matrix, stored in
+   * amg_preconditioners.
    */
   void
   setup_amg();
@@ -475,13 +519,11 @@ private:
   /**
    * @brief Transport the scalars in physical space over the time step.
    *
-   * The scalars are only advected for now, so they share the matrix and the
-   * preconditioner of the moments. They are separated from the moments so
-   * that terms that only apply to the scalars (e.g. diffusion) can be added.
-   * Their source in physical space is the source term of the "QMOM"
-   * subsection of the source term subsection: the exchange of mass with the
-   * particles is applied at the end of the phase-space step (see
-   * advance_phase_space()).
+   * Each scalar is solved with its own advection-diffusion matrix and
+   * preconditioner. Their source in physical space
+   * is the source term of the "QMOM" subsection of the source term subsection:
+   * the exchange of mass with the particles is applied at the end of the
+   * phase-space step (see advance_phase_space()).
    */
   void
   advance_scalars_physical_space();
@@ -538,6 +580,14 @@ private:
    */
   std::vector<double>
   calculate_L2_errors();
+
+  /**
+   * @brief Calculate the minimum, maximum, average and standard deviation of
+   * every component over the domain, add them to the statistics table and,
+   * if the post-processing is verbose, print them.
+   */
+  void
+  calculate_statistics();
 
   /// Number of user-defined scalars
   const unsigned int n_scalars;
@@ -605,14 +655,25 @@ private:
   /// Empty constraints of the discontinuous Galerkin discretization
   AffineConstraints<double> constraints;
 
-  /// Transport matrix, shared by all the components
-  TrilinosWrappers::SparseMatrix system_matrix;
+  /// Transport matrices: system_matrices[0] is the advection matrix, shared
+  /// by all the moments, and system_matrices[1 + i_scalar] is the
+  /// advection-diffusion matrix of the scalar i_scalar
+  std::vector<TrilinosWrappers::SparseMatrix> system_matrices;
 
-  /// ILU preconditioner of the transport matrix
-  std::shared_ptr<TrilinosWrappers::PreconditionILU> ilu_preconditioner;
+  /// Diffusion matrix with a unit diffusivity, used to build the matrices of
+  /// the scalars
+  TrilinosWrappers::SparseMatrix diffusion_matrix;
 
-  /// AMG preconditioner of the transport matrix
-  std::shared_ptr<TrilinosWrappers::PreconditionAMG> amg_preconditioner;
+  /// Whether diffusion_matrix is assembled for the present degrees of freedom
+  bool diffusion_matrix_is_assembled = false;
+
+  /// ILU preconditioner of each transport matrix
+  std::vector<std::unique_ptr<TrilinosWrappers::PreconditionILU>>
+    ilu_preconditioners;
+
+  /// AMG preconditioner of each transport matrix
+  std::vector<std::unique_ptr<TrilinosWrappers::PreconditionAMG>>
+    amg_preconditioners;
 
   /// Ghosted present solution of each component:
   /// present_solutions[component]
@@ -632,6 +693,9 @@ private:
   /// Relative L2 errors of the components with respect to the analytical
   /// solution
   ConvergenceTable error_table;
+
+  /// Minimum, maximum, average and standard deviation of the components
+  TableHandler statistics_table;
 };
 
 #endif

@@ -122,10 +122,10 @@ test(double coefficient_of_restitution)
 
   // Finding boundary cells
   BoundaryCellsInformation<dim> boundary_cells_object;
-  std::set<types::boundary_id>  outlet_boundaries;
+  std::set<types::boundary_id>  open_boundaries;
   boundary_cells_object.build(
     tr,
-    outlet_boundaries,
+    open_boundaries,
     false,
     ConditionalOStream(std::cout,
                        Utilities::MPI::this_mpi_process(MPI_COMM_WORLD) == 0));

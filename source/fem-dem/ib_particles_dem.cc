@@ -45,7 +45,7 @@ IBParticlesDEM<dim>::is_boundary_excluded(
   if (!boundary_conditions_parameters)
     return false;
 
-  if (boundary_conditions_parameters->outlet_boundaries.contains(boundary_id))
+  if (boundary_conditions_parameters->open_boundaries.contains(boundary_id))
     return true;
 
   // A boundary is periodic if it is a principal periodic boundary (a key of

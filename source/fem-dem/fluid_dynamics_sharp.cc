@@ -4475,6 +4475,23 @@ FluidDynamicsSharp<dim>::write_checkpoint()
 }
 
 template <int dim>
+std::vector<OutputStructTableHandler>
+FluidDynamicsSharp<dim>::gather_tables()
+{
+  std::vector<OutputStructTableHandler> table_output_structs =
+    this->FluidDynamicsMatrixBased<dim>::gather_tables();
+
+  for (unsigned int p = 0; p < particles.size(); ++p)
+    table_output_structs.emplace_back(
+      table_p[p],
+      this->simulation_parameters.simulation_control.output_folder +
+        this->simulation_parameters.particlesParameters->ib_force_output_file +
+        "." + Utilities::int_to_string(p, 2));
+
+  return table_output_structs;
+}
+
+template <int dim>
 void
 FluidDynamicsSharp<dim>::read_checkpoint()
 {
@@ -4488,15 +4505,6 @@ FluidDynamicsSharp<dim>::read_checkpoint()
   std::string filename = prefix + ".ib_particles";
 
   ib_particles_pvdhandler.read(prefix + ".ib_particles");
-  // refill the table from checkpoint
-  for (unsigned int p_i = 0; p_i < particles.size(); ++p_i)
-    {
-      std::string filename_table =
-        this->simulation_parameters.simulation_control.output_folder +
-        this->simulation_parameters.particlesParameters->ib_force_output_file +
-        "." + Utilities::int_to_string(p_i, 2) + ".dat";
-      fill_table_from_file(table_p[p_i], filename_table);
-    }
 
   // Read the data of each particle and put the relevant information in a
   // vector.
