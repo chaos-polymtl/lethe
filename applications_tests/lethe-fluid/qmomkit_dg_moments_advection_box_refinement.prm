@@ -106,7 +106,7 @@ end
 
 subsection post-processing
   set verbosity                = verbose
-  set calculate QMOM flow rate = true
+  set calculate qmom flow rate = true
 end
 
 #---------------------------------------------------

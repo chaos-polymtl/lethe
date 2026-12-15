@@ -596,7 +596,7 @@ public:
     AssertThrow(
       !post_processing.calculate_qmom_flow_rate || multiphysics.qmom,
       ExcMessage(
-        "You are attempting to calculate the QMOM flow rates ('calculate QMOM flow rate = true' in the 'post-processing' subsection), but 'qmom = false' in the 'multiphysics' subsection."));
+        "You are attempting to calculate the QMOM flow rates ('calculate qmom flow rate = true' in the 'post-processing' subsection), but 'qmom = false' in the 'multiphysics' subsection."));
   }
 
   inline bool

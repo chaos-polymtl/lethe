@@ -434,8 +434,9 @@ QMOM<dim>::postprocess_qmom_flow_rate(
   // Volumetric flux through the face at each quadrature point: (u . n) JxW
   std::vector<double> volumetric_fluxes(n_q_points_face);
 
-  // Every rank holds the flow rates of every boundary, so that they are all
-  // summed by every rank. The last entry is the volumetric flow rate.
+  // Every rank creates an entry for every boundary, so that all ranks call the
+  // MPI sum below for the same boundaries. The last entry is the volumetric
+  // flow rate.
   std::map<types::boundary_id, std::vector<double>> qmom_flow_rates;
   for (const auto &[boundary_id, boundary_type] :
        simulation_parameters.qmom_boundary_conditions.type)

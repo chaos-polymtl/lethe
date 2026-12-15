@@ -2731,7 +2731,7 @@ namespace Parameters
         Patterns::Bool(),
         "Enable calculation of tracer flow rate at boundaries.");
 
-      prm.declare_entry("calculate QMOM flow rate",
+      prm.declare_entry("calculate qmom flow rate",
                         Patterns::Tools::Convert<bool>::to_string(
                           calculate_qmom_flow_rate),
                         Patterns::Bool(),
@@ -2771,7 +2771,7 @@ namespace Parameters
                         Patterns::FileName(),
                         "Output file name for tracer flow rate");
 
-      prm.declare_entry("QMOM flow rate name",
+      prm.declare_entry("qmom flow rate name",
                         qmom_flow_rate_output_name,
                         Patterns::FileName(),
                         "Output file name for QMOM flow rate");
@@ -3023,7 +3023,7 @@ namespace Parameters
       outlet_boundary_id         = prm.get_integer("outlet boundary id");
       calculate_flow_rate        = prm.get_bool("calculate flow rate");
       calculate_tracer_flow_rate = prm.get_bool("calculate tracer flow rate");
-      calculate_qmom_flow_rate   = prm.get_bool("calculate QMOM flow rate");
+      calculate_qmom_flow_rate   = prm.get_bool("calculate qmom flow rate");
       initial_time_for_average_velocities =
         prm.get_double("initial time for average velocity");
       initial_time_for_average_temp_and_hf =
@@ -3032,7 +3032,7 @@ namespace Parameters
       pressure_drop_output_name       = prm.get("pressure drop name");
       flow_rate_output_name           = prm.get("flow rate name");
       tracer_flow_rate_output_name    = prm.get("tracer flow rate name");
-      qmom_flow_rate_output_name      = prm.get("QMOM flow rate name");
+      qmom_flow_rate_output_name      = prm.get("qmom flow rate name");
       enstrophy_output_name           = prm.get("enstrophy name");
       pressure_power_output_name      = prm.get("pressure power name");
       viscous_dissipation_output_name = prm.get("viscous dissipation name");
