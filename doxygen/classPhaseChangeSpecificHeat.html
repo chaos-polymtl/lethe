@@ -89,6 +89,8 @@ $(function() {
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="#pri-methods">Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="classPhaseChangeSpecificHeat-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">PhaseChangeSpecificHeat Class Reference</div></div>
@@ -107,6 +109,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a877c3a9fc362aba7f3d29ba9b0f53f8d" id="r_a877c3a9fc362aba7f3d29ba9b0f53f8d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a877c3a9fc362aba7f3d29ba9b0f53f8d">PhaseChangeSpecificHeat</a> (const <a class="el" href="structParameters_1_1PhaseChange.html">Parameters::PhaseChange</a> p_phase_change_parameters)</td></tr>
 <tr class="memitem:aff7aaef95aa8bd1f50af84bd385a82a4" id="r_aff7aaef95aa8bd1f50af84bd385a82a4"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff7aaef95aa8bd1f50af84bd385a82a4">value</a> (const std::map&lt; <a class="el" href="physical__property__model_8h.html#a0b2c854385812ebfac83689a5c3ead58">field</a>, double &gt; &amp;field_values) override</td></tr>
 <tr class="memitem:a62ba2d6e422e519a626b93fd70101012" id="r_a62ba2d6e422e519a626b93fd70101012"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62ba2d6e422e519a626b93fd70101012">vector_value</a> (const std::map&lt; <a class="el" href="physical__property__model_8h.html#a0b2c854385812ebfac83689a5c3ead58">field</a>, std::vector&lt; double &gt; &gt; &amp;field_vectors, std::vector&lt; double &gt; &amp;property_vector) override</td></tr>
+<tr class="memitem:ad5de9a0dea727062d2e95e329ea10eba" id="r_ad5de9a0dea727062d2e95e329ea10eba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad5de9a0dea727062d2e95e329ea10eba">vector_enthalpy</a> (const std::vector&lt; double &gt; &amp;temperature, std::vector&lt; double &gt; &amp;enthalpy_values) override</td></tr>
+<tr class="memitem:a7d1080d71eaed1be99b94bab1adb716c" id="r_a7d1080d71eaed1be99b94bab1adb716c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d1080d71eaed1be99b94bab1adb716c">vector_enthalpy_derivative_with_temperature</a> (const std::vector&lt; double &gt; &amp;temperature, std::vector&lt; double &gt; &amp;enthalpy_derivative_with_temperature) override</td></tr>
 <tr class="memitem:afbfa380b43a7d47233363c41abb1009b" id="r_afbfa380b43a7d47233363c41abb1009b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbfa380b43a7d47233363c41abb1009b">jacobian</a> (const std::map&lt; <a class="el" href="physical__property__model_8h.html#a0b2c854385812ebfac83689a5c3ead58">field</a>, double &gt; &amp;field_values, <a class="el" href="physical__property__model_8h.html#a0b2c854385812ebfac83689a5c3ead58">field</a> id) override</td></tr>
 <tr class="memitem:a9b796606e825f6e187674bd91ddddfd2" id="r_a9b796606e825f6e187674bd91ddddfd2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b796606e825f6e187674bd91ddddfd2">vector_jacobian</a> (const std::map&lt; <a class="el" href="physical__property__model_8h.html#a0b2c854385812ebfac83689a5c3ead58">field</a>, std::vector&lt; double &gt; &gt; &amp;field_vectors, const <a class="el" href="physical__property__model_8h.html#a0b2c854385812ebfac83689a5c3ead58">field</a> id, std::vector&lt; double &gt; &amp;jacobian_vector) override</td></tr>
 <tr class="memitem:a8db0c85702ecfeb176fbd570e411835a" id="r_a8db0c85702ecfeb176fbd570e411835a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8db0c85702ecfeb176fbd570e411835a">enthalpy</a> (const double T)</td></tr>
@@ -117,6 +121,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a5498f882d9e5425f853d6457667b7035 inherit pub_methods_classPhysicalPropertyModel" id="r_a5498f882d9e5425f853d6457667b7035"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPhysicalPropertyModel.html#a5498f882d9e5425f853d6457667b7035">provide_simulation_control</a> (std::shared_ptr&lt; <a class="el" href="classSimulationControl.html">SimulationControl</a> &gt; &amp;p_simulation_control)</td></tr>
 <tr class="memitem:a6be82a7f56166add6af232ac511194d4 inherit pub_methods_classPhysicalPropertyModel" id="r_a6be82a7f56166add6af232ac511194d4"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPhysicalPropertyModel.html#a6be82a7f56166add6af232ac511194d4">numerical_jacobian</a> (const std::map&lt; <a class="el" href="physical__property__model_8h.html#a0b2c854385812ebfac83689a5c3ead58">field</a>, double &gt; &amp;field_values, const <a class="el" href="physical__property__model_8h.html#a0b2c854385812ebfac83689a5c3ead58">field</a> id)</td></tr>
 <tr class="memitem:a6a1ac6f51bca0334ba605b3a556ec473 inherit pub_methods_classPhysicalPropertyModel" id="r_a6a1ac6f51bca0334ba605b3a556ec473"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPhysicalPropertyModel.html#a6a1ac6f51bca0334ba605b3a556ec473">vector_numerical_jacobian</a> (const std::map&lt; <a class="el" href="physical__property__model_8h.html#a0b2c854385812ebfac83689a5c3ead58">field</a>, std::vector&lt; double &gt; &gt; &amp;field_vectors, const <a class="el" href="physical__property__model_8h.html#a0b2c854385812ebfac83689a5c3ead58">field</a> id, std::vector&lt; double &gt; &amp;jacobian_vector)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:acccf76e8e93d8ab858fb6607607e972e" id="r_acccf76e8e93d8ab858fb6607607e972e"><td class="memItemLeft" align="right" valign="top">static constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acccf76e8e93d8ab858fb6607607e972e">minimum_secant_temperature_difference</a> = 1e-6</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Private Member Functions</h2></td></tr>
+<tr class="memitem:a685e79803adbaef5a45ec6aeafbbb0f8" id="r_a685e79803adbaef5a45ec6aeafbbb0f8"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a685e79803adbaef5a45ec6aeafbbb0f8">secant_specific_heat</a> (const double temperature, const double temperature_p1)</td></tr>
+<tr class="memitem:a0e09115ec9b5f957c5a525ba3f6266b0" id="r_a0e09115ec9b5f957c5a525ba3f6266b0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e09115ec9b5f957c5a525ba3f6266b0">check_time_stepping_method</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -146,9 +159,10 @@ Additional Inherited Members</h2></td></tr>
        {T_\mathrm{l}-T_\mathrm{s}} &amp; \text{if} \;
 T\in[T_\mathrm{s},T_\mathrm{l}]\\ C_\mathrm{p,l} &amp; \text{if} \;
 T&gt;T_\mathrm{l} \end{cases} \)</p>
-<p>where \(C_\mathrm{p,s}\) and \(C_\mathrm{p,l}\) are the solid and liquid specific heat, respectively, and \(h_\mathrm{l}\) is the latent enthalpy (enthalpy related to the phase change). </p>
+<p>where \(C_\mathrm{p,s}\) and \(C_\mathrm{p,l}\) are the solid and liquid specific heat, respectively, and \(h_\mathrm{l}\) is the latent enthalpy (enthalpy related to the phase change).</p>
+<p>The time term of the energy equation is assembled in enthalpy form, as \(\rho \sum_{p} b_p H(T_p)\) (see <a class="el" href="#ad5de9a0dea727062d2e95e329ea10eba" title="Compute the enthalpy of the phase change material at each point.">vector_enthalpy()</a>), and its Jacobian uses \(dH/dT\) (see <a class="el" href="#a7d1080d71eaed1be99b94bab1adb716c" title="Compute the derivative of the enthalpy with respect to the temperature at each point,...">vector_enthalpy_derivative_with_temperature()</a>). The specific heat returned by <a class="el" href="#aff7aaef95aa8bd1f50af84bd385a82a4" title="Compute the secant specific heat of the phase change material.">value()</a> and <a class="el" href="#a62ba2d6e422e519a626b93fd70101012" title="Compute a vector of secant specific heat values of the phase change material.">vector_value()</a>, which is used in the other terms (advection and stabilization), is the secant of the enthalpy between the current and the previous time: \( c_\mathrm{p} = \frac{H(T)-H(T^n)}{T-T^n} \). It is the mean of \(c^{*}_\mathrm{p}\) over \([T^n, T]\) and therefore always lies between the smallest and the largest value of \(c^{*}_\mathrm{p}\), whatever the BDF scheme. When \(|T-T^n|\) is smaller than \(\delta T\) = minimum_secant_temperature_difference, the secant is taken over \([T_\mathrm{min}, T_\mathrm{min}+\delta T]\) with \(T_\mathrm{min}=\min(T,T^n)\). See Blais and Ilinca, Computers &amp; Fluids 172 (2018). </p>
 
-<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00169">169</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00258">258</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a877c3a9fc362aba7f3d29ba9b0f53f8d" name="a877c3a9fc362aba7f3d29ba9b0f53f8d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a877c3a9fc362aba7f3d29ba9b0f53f8d">&#9670;&#160;</a></span>PhaseChangeSpecificHeat()</h2>
@@ -181,13 +195,44 @@ T&gt;T_\mathrm{l} \end{cases} \)</p>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00178">178</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00267">267</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00253">PhysicalPropertyModel::model_depends_on</a>, <a class="el" href="specific__heat__model_8h_source.html#l00473">param</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, <a class="el" href="physical__property__model_8h_source.html#l00042">temperature_p1</a>, and <a class="el" href="physical__property__model_8h_source.html#l00043">temperature_p2</a>.</p>
+<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00250">PhysicalPropertyModel::model_depends_on</a>, <a class="el" href="specific__heat__model_8h_source.html#l00546">param</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">temperature</a>, and <a class="el" href="physical__property__model_8h_source.html#l00041">temperature_p1</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a0e09115ec9b5f957c5a525ba3f6266b0" name="a0e09115ec9b5f957c5a525ba3f6266b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e09115ec9b5f957c5a525ba3f6266b0">&#9670;&#160;</a></span>check_time_stepping_method()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PhaseChangeSpecificHeat::check_time_stepping_method </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Throw if the time-stepping method is not supported by the model. </p>
+
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00532">532</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l00094">Parameters::SimulationControl::bdf1</a>, <a class="el" href="parameters_8h_source.html#l00095">Parameters::SimulationControl::bdf2</a>, and <a class="el" href="physical__property__model_8h_source.html#l00243">PhysicalPropertyModel::get_simulation_control()</a>.</p>
+
+</div>
+</div>
 <a id="a8db0c85702ecfeb176fbd570e411835a" name="a8db0c85702ecfeb176fbd570e411835a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8db0c85702ecfeb176fbd570e411835a">&#9670;&#160;</a></span>enthalpy()</h2>
 
@@ -238,9 +283,9 @@ T&gt;T_\mathrm{l} \end{cases} \)</p>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Value of the enthalpy evaluated at \(T\). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00454">454</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00473">473</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
 
-<p class="reference">References <a class="el" href="phase__change_8h_source.html#l00021">calculate_liquid_fraction()</a>, <a class="el" href="specific__heat__model_8h_source.html#l00474">liquid_fraction</a>, and <a class="el" href="specific__heat__model_8h_source.html#l00473">param</a>.</p>
+<p class="reference">References <a class="el" href="phase__change_8h_source.html#l00021">calculate_liquid_fraction()</a>, <a class="el" href="specific__heat__model_8h_source.html#l00547">liquid_fraction</a>, and <a class="el" href="specific__heat__model_8h_source.html#l00546">param</a>.</p>
 
 </div>
 </div>
@@ -283,9 +328,52 @@ T&gt;T_\mathrm{l} \end{cases} \)</p>
 
 <p>Implements <a class="el" href="classPhysicalPropertyModel.html#a3fc51243a48832ed3c6e3b4ee797c6b2">PhysicalPropertyModel</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00390">390</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00409">409</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00189">PhysicalPropertyModel::numerical_jacobian()</a>, and <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>.</p>
+<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00186">PhysicalPropertyModel::numerical_jacobian()</a>, and <a class="el" href="physical__property__model_8h_source.html#l00040">temperature</a>.</p>
+
+</div>
+</div>
+<a id="a685e79803adbaef5a45ec6aeafbbb0f8" name="a685e79803adbaef5a45ec6aeafbbb0f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a685e79803adbaef5a45ec6aeafbbb0f8">&#9670;&#160;</a></span>secant_specific_heat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PhaseChangeSpecificHeat::secant_specific_heat </td>
+          <td>(</td>
+          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>temperature</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>temperature_p1</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute the secant specific heat between two temperatures. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">temperature</td><td>Temperature at the current time.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">temperature_p1</td><td>Temperature at the previous time.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>\(\frac{H(T)-H(T^n)}{T-T^n}\) if \(|T-T^n|\geq\delta T\), and \(\frac{H(T_\mathrm{min}+\delta T)-H(T_\mathrm{min})}{\delta T}\) with \(T_\mathrm{min}=\min(T,T^n)\) otherwise, where \(\delta T\) is minimum_secant_temperature_difference. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00510">510</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+
+<p class="reference">References <a class="el" href="specific__heat__model_8h_source.html#l00473">enthalpy()</a>, <a class="el" href="specific__heat__model_8h_source.html#l00494">minimum_secant_temperature_difference</a>, <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>, and <a class="el" href="physical__property__model_8h_source.html#l00041">temperature_p1</a>.</p>
 
 </div>
 </div>
@@ -312,10 +400,10 @@ T&gt;T_\mathrm{l} \end{cases} \)</p>
 </table>
 </div><div class="memdoc">
 
-<p>Compute the specific heat of the isothermal ideal gas. </p>
+<p>Compute the secant specific heat of the phase change material. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">field_values</td><td>Values of the various fields on which the property may depend. In this case, the specific heat depends on temperature. The map stores a single value per field.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">field_values</td><td>Values of the various fields on which the property may depend. In this case, the specific heat depends on the temperature at the current and at the previous time. The map stores a single value per field.</td></tr>
   </table>
   </dd>
 </dl>
@@ -323,9 +411,99 @@ T&gt;T_\mathrm{l} \end{cases} \)</p>
 
 <p>Implements <a class="el" href="classPhysicalPropertyModel.html#a23d2b90f4f05ee9de4be96f6f9989a37">PhysicalPropertyModel</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00197">197</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00286">286</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l00094">Parameters::SimulationControl::bdf1</a>, <a class="el" href="parameters_8h_source.html#l00095">Parameters::SimulationControl::bdf2</a>, <a class="el" href="specific__heat__model_8h_source.html#l00454">enthalpy()</a>, <a class="el" href="physical__property__model_8h_source.html#l00246">PhysicalPropertyModel::get_simulation_control()</a>, <a class="el" href="physical__property__model_8h_source.html#l00260">PhysicalPropertyModel::simulation_control</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, <a class="el" href="physical__property__model_8h_source.html#l00042">temperature_p1</a>, and <a class="el" href="physical__property__model_8h_source.html#l00043">temperature_p2</a>.</p>
+<p class="reference">References <a class="el" href="specific__heat__model_8h_source.html#l00532">check_time_stepping_method()</a>, <a class="el" href="specific__heat__model_8h_source.html#l00510">secant_specific_heat()</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">temperature</a>, and <a class="el" href="physical__property__model_8h_source.html#l00041">temperature_p1</a>.</p>
+
+</div>
+</div>
+<a id="ad5de9a0dea727062d2e95e329ea10eba" name="ad5de9a0dea727062d2e95e329ea10eba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5de9a0dea727062d2e95e329ea10eba">&#9670;&#160;</a></span>vector_enthalpy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PhaseChangeSpecificHeat::vector_enthalpy </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>temperature</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>enthalpy_values</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute the enthalpy of the phase change material at each point. </p>
+<p>It is called with the present temperature and with the temperature of each previous time step, to assemble the BDF derivative of the enthalpy, \(\sum_{p} b_p H(T_p)\), in the time term of the residual.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">temperature</td><td>Temperature at each point.</td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">enthalpy_values</td><td>Enthalpy \(H(T)\) at each point, as given by <a class="el" href="#a8db0c85702ecfeb176fbd570e411835a" title="Compute the enthalpy of a phase change material for a temperature .">enthalpy()</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implements <a class="el" href="classSpecificHeatModel.html#ab72a842aab751cc77504f04cddf4f463">SpecificHeatModel</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00353">353</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+
+<p class="reference">References <a class="el" href="specific__heat__model_8h_source.html#l00473">enthalpy()</a>, and <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>.</p>
+
+</div>
+</div>
+<a id="a7d1080d71eaed1be99b94bab1adb716c" name="a7d1080d71eaed1be99b94bab1adb716c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d1080d71eaed1be99b94bab1adb716c">&#9670;&#160;</a></span>vector_enthalpy_derivative_with_temperature()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PhaseChangeSpecificHeat::vector_enthalpy_derivative_with_temperature </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>temperature</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>enthalpy_derivative_with_temperature</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute the derivative of the enthalpy with respect to the temperature at each point, consistently with <a class="el" href="#a8db0c85702ecfeb176fbd570e411835a" title="Compute the enthalpy of a phase change material for a temperature .">enthalpy()</a>. </p>
+<p>It is only used in the Jacobian of the time term, \(\rho b_0 \frac{dH}{dT}\), in its Galerkin and SUPG parts. At the solidus and liquidus temperatures, it is the derivative from the right.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">temperature</td><td>Temperature at each point.</td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">enthalpy_derivative_with_temperature</td><td>Value of \(dH/dT\) at each point. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implements <a class="el" href="classSpecificHeatModel.html#a0fbc4a60d6c67f4a178cbafe56aef577">SpecificHeatModel</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00375">375</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+
+<p class="reference">References <a class="el" href="specific__heat__model_8h_source.html#l00546">param</a>, and <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>.</p>
 
 </div>
 </div>
@@ -373,9 +551,9 @@ T&gt;T_\mathrm{l} \end{cases} \)</p>
 
 <p>Implements <a class="el" href="classPhysicalPropertyModel.html#a522b52d0f3353ebb4eecb353f5130adc">PhysicalPropertyModel</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00417">417</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00436">436</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
 
-<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, and <a class="el" href="physical__property__model_8h_source.html#l00211">PhysicalPropertyModel::vector_numerical_jacobian()</a>.</p>
+<p class="reference">References <a class="el" href="physical__property__model_8h_source.html#l00040">temperature</a>, and <a class="el" href="physical__property__model_8h_source.html#l00208">PhysicalPropertyModel::vector_numerical_jacobian()</a>.</p>
 
 </div>
 </div>
@@ -406,10 +584,10 @@ T&gt;T_\mathrm{l} \end{cases} \)</p>
 </table>
 </div><div class="memdoc">
 
-<p>Compute a vector of specific heat values for an isothermal ideal gas. </p>
+<p>Compute a vector of secant specific heat values of the phase change material. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">field_vectors</td><td>Vectors of the fields on which the specific heat may depend. In this case, the specific heat depends on temperature. The map stores a vector of values per field.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">field_vectors</td><td>Vectors of the fields on which the specific heat may depend. In this case, the specific heat depends on the temperature at the current and at the previous time. The map stores a vector of values per field.</td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">property_vector</td><td>Vectors of computed specific heat values. </td></tr>
   </table>
   </dd>
@@ -417,9 +595,9 @@ T&gt;T_\mathrm{l} \end{cases} \)</p>
 
 <p>Implements <a class="el" href="classPhysicalPropertyModel.html#abd11737cff6dd346fc7bd238e59ceac6">PhysicalPropertyModel</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00279">279</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00312">312</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l00094">Parameters::SimulationControl::bdf1</a>, <a class="el" href="parameters_8h_source.html#l00095">Parameters::SimulationControl::bdf2</a>, <a class="el" href="specific__heat__model_8h_source.html#l00454">enthalpy()</a>, <a class="el" href="physical__property__model_8h_source.html#l00246">PhysicalPropertyModel::get_simulation_control()</a>, <a class="el" href="physical__property__model_8h_source.html#l00260">PhysicalPropertyModel::simulation_control</a>, <a class="el" href="physical__property__model_8h_source.html#l00041">temperature</a>, <a class="el" href="physical__property__model_8h_source.html#l00042">temperature_p1</a>, and <a class="el" href="physical__property__model_8h_source.html#l00043">temperature_p2</a>.</p>
+<p class="reference">References <a class="el" href="specific__heat__model_8h_source.html#l00532">check_time_stepping_method()</a>, <a class="el" href="specific__heat__model_8h_source.html#l00510">secant_specific_heat()</a>, <a class="el" href="physical__property__model_8h_source.html#l00040">temperature</a>, and <a class="el" href="physical__property__model_8h_source.html#l00041">temperature_p1</a>.</p>
 
 </div>
 </div>
@@ -444,7 +622,32 @@ T&gt;T_\mathrm{l} \end{cases} \)</p>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00474">474</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00547">547</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+
+</div>
+</div>
+<a id="acccf76e8e93d8ab858fb6607607e972e" name="acccf76e8e93d8ab858fb6607607e972e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acccf76e8e93d8ab858fb6607607e972e">&#9670;&#160;</a></span>minimum_secant_temperature_difference</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PhaseChangeSpecificHeat::minimum_secant_temperature_difference = 1e-6</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Temperature difference between the current and the previous time below which the secant specific heat is taken over an interval of this width starting at the lower of the two temperatures. </p>
+
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00494">494</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
 
 </div>
 </div>
@@ -468,7 +671,7 @@ T&gt;T_\mathrm{l} \end{cases} \)</p>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00473">473</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="specific__heat__model_8h_source.html#l00546">546</a> of file <a class="el" href="specific__heat__model_8h_source.html">specific_heat_model.h</a>.</p>
 
 </div>
 </div>
