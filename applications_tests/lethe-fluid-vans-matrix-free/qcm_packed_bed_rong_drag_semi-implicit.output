@@ -14,86 +14,86 @@ Transient iteration: 1        Time: 0.0001   Time step: 0.0001   CFL: 0.00337154
 --------------
 Void Fraction
 --------------
-Pressure drop: 4.930676e+02 Pa
-Total pressure drop: 4.930676e+02 Pa
+Pressure drop: 4.930102e+02 Pa
+Total pressure drop: 4.930102e+02 Pa
 
 ********************************************************************************
-Transient iteration: 2        Time: 0.0002   Time step: 0.0001   CFL: 0.0107302
+Transient iteration: 2        Time: 0.0002   Time step: 0.0001   CFL: 0.0110402
 ********************************************************************************
 --------------
 Void Fraction
 --------------
-Pressure drop: 4.927277e+01 Pa
-Total pressure drop: 4.927278e+01 Pa
+Pressure drop: 4.912280e+01 Pa
+Total pressure drop: 4.912281e+01 Pa
+
+*******************************************************************************
+Transient iteration: 3        Time: 0.0003   Time step: 0.0001   CFL: 0.011424
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+Pressure drop: 4.791331e+01 Pa
+Total pressure drop: 4.791332e+01 Pa
 
 ********************************************************************************
-Transient iteration: 3        Time: 0.0003   Time step: 0.0001   CFL: 0.0106039
+Transient iteration: 4        Time: 0.0004   Time step: 0.0001   CFL: 0.0116371
 ********************************************************************************
 --------------
 Void Fraction
 --------------
-Pressure drop: 4.803374e+01 Pa
-Total pressure drop: 4.803375e+01 Pa
+Pressure drop: 4.785123e+01 Pa
+Total pressure drop: 4.785124e+01 Pa
 
 ********************************************************************************
-Transient iteration: 4        Time: 0.0004   Time step: 0.0001   CFL: 0.0104905
+Transient iteration: 5        Time: 0.0005   Time step: 0.0001   CFL: 0.0117777
 ********************************************************************************
 --------------
 Void Fraction
 --------------
-Pressure drop: 4.795031e+01 Pa
-Total pressure drop: 4.795031e+01 Pa
+Pressure drop: 4.783689e+01 Pa
+Total pressure drop: 4.783690e+01 Pa
 
 ********************************************************************************
-Transient iteration: 5        Time: 0.0005   Time step: 0.0001   CFL: 0.0104212
+Transient iteration: 6        Time: 0.0006   Time step: 0.0001   CFL: 0.0118717
 ********************************************************************************
 --------------
 Void Fraction
 --------------
-Pressure drop: 4.792081e+01 Pa
-Total pressure drop: 4.792082e+01 Pa
+Pressure drop: 4.782875e+01 Pa
+Total pressure drop: 4.782876e+01 Pa
 
 ********************************************************************************
-Transient iteration: 6        Time: 0.0006   Time step: 0.0001   CFL: 0.0103798
+Transient iteration: 7        Time: 0.0007   Time step: 0.0001   CFL: 0.0119356
 ********************************************************************************
 --------------
 Void Fraction
 --------------
-Pressure drop: 4.790171e+01 Pa
-Total pressure drop: 4.790172e+01 Pa
+Pressure drop: 4.782302e+01 Pa
+Total pressure drop: 4.782303e+01 Pa
 
 ********************************************************************************
-Transient iteration: 7        Time: 0.0007   Time step: 0.0001   CFL: 0.0103559
+Transient iteration: 8        Time: 0.0008   Time step: 0.0001   CFL: 0.0119796
 ********************************************************************************
 --------------
 Void Fraction
 --------------
-Pressure drop: 4.788792e+01 Pa
-Total pressure drop: 4.788793e+01 Pa
+Pressure drop: 4.781881e+01 Pa
+Total pressure drop: 4.781881e+01 Pa
 
 ********************************************************************************
-Transient iteration: 8        Time: 0.0008   Time step: 0.0001   CFL: 0.0103428
+Transient iteration: 9        Time: 0.0009   Time step: 0.0001   CFL: 0.0120102
 ********************************************************************************
 --------------
 Void Fraction
 --------------
-Pressure drop: 4.787766e+01 Pa
-Total pressure drop: 4.787767e+01 Pa
+Pressure drop: 4.781557e+01 Pa
+Total pressure drop: 4.781557e+01 Pa
 
 ********************************************************************************
-Transient iteration: 9        Time: 0.0009   Time step: 0.0001   CFL: 0.0103363
+Transient iteration: 10       Time: 0.001    Time step: 0.0001   CFL: 0.0120318
 ********************************************************************************
 --------------
 Void Fraction
 --------------
-Pressure drop: 4.786983e+01 Pa
-Total pressure drop: 4.786984e+01 Pa
-
-********************************************************************************
-Transient iteration: 10       Time: 0.001    Time step: 0.0001   CFL: 0.0103338
-********************************************************************************
---------------
-Void Fraction
---------------
-Pressure drop: 4.786377e+01 Pa
-Total pressure drop: 4.786377e+01 Pa
+Pressure drop: 4.781308e+01 Pa
+Total pressure drop: 4.781308e+01 Pa

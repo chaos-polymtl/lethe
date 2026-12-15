@@ -313,9 +313,9 @@ A sphere is constructed around each quadrature point. All particles lying in the
 The resulting kernel is a smoothed top-hat kernel defined by the intersection of the particles with the sphere centered at the quadrature point, as follows:
 
 .. math::
-      k_r \left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )  = \frac{1}{\sum_{q}{V_{p\cap S_q}}}V_{p\cap S_q}\frac{1}{w_q|J|}
+      k_r \left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )  = \frac{V_{p\cap S_q}}{\sum_{q'}{V_{p\cap S_{q'}} w_{q'}|J_{q'}|}}
 
-where :math:`S_q` is the sphere centered at :math:`\mathbf{x}_q`, and :math:`V_{p\cap S_q}` is the intersection volume of the particle with the sphere. The division by the product of the latter term and :math:`\sum_{q}{V_{\mathrm{p}\cap S_q}}` is done to ensure mass conservation over the whole domain.
+where :math:`S_q` is the sphere centered at :math:`\mathbf{x}_q`, :math:`V_{p\cap S_q}` is the intersection volume of the particle with the sphere, and the sum runs over the quadrature points :math:`\mathbf{x}_{q'}` of the cells neighboring the particle. The normalization ensures mass conservation over the whole domain: :math:`\sum_{q} k_r w_q|J| = 1` for each particle. Weighting the sum by :math:`w_{q'}|J_{q'}|` gives each quadrature point a share of the particle proportional to the volume it represents, so a uniform distribution of particles gives a uniform void fraction even with a quadrature rule whose weights are unequal (Gauss rules with three points or more per direction, Gauss-Lobatto rules). Since the sum approximates :math:`V_p V_{S}`, with :math:`V_{S}` the volume of the sphere, the void fraction is close to one minus the volume of particles in the sphere divided by the volume of the sphere.
 
 Since the sphere-sphere (particle-averaging sphere) intersection is analytically easier to calculate than sphere-polyhedron (particle-mesh cell), this method is less expensive than other analytical methods as the intersection does not involve the calculation of trigonometric functions at each CFD time step.
 
@@ -324,7 +324,7 @@ The Gaussian Kernel
 The Gaussian kernel is defined as a smooth function that assigns weights to particles based on their distance from the quadrature point, as follows:
 
 .. math::
-      k_r \left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )  = \frac{G\left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )}{\sum_{q}G\left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )}\frac{1}{w_q|J|}
+      k_r \left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )  = \frac{G\left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )}{\sum_{q'}G\left (\lVert \mathbf{x}_{q'} - \mathbf{x}_i \rVert \right ) w_{q'}|J_{q'}|}
 
 where :math:`G\left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )` is the Gaussian function defined as:
 

@@ -61,21 +61,21 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -1.663116e-27 s^-1
-Max local continuity error: 7.963236e-13 s^-1
+Global continuity equation error: -3.518320e-27 s^-1
+Max local continuity error: 6.168240e-13 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.000000e+00 | 
-| Velocity magnitude           | 8.802222e-03 | 8.802222e-03  | 8.802222e-03 | 8.802222e-03 | 
+| Velocity magnitude           | 8.802230e-03 | 8.802230e-03  | 8.802230e-03 | 8.802230e-03 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 3.486310e-10 | 3.486310e-10  | 3.486310e-10 | 3.486310e-10 | 
+| Translational kinetic energy | 3.486316e-10 | 3.486316e-10  | 3.486316e-10 | 3.486316e-10 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-*********************************************************************************
-Transient iteration: 3        Time: 0.015    Time step: 0.005    CFL: 1.4192e-08
-*********************************************************************************
+**********************************************************************************
+Transient iteration: 3        Time: 0.015    Time step: 0.005    CFL: 1.21972e-08
+**********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -88,21 +88,21 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -4.035812e-27 s^-1
-Max local continuity error: 2.661037e-12 s^-1
+Global continuity equation error: 2.653728e-27 s^-1
+Max local continuity error: 2.039092e-12 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.000000e+00 | 
-| Velocity magnitude           | 1.297244e-02 | 1.297244e-02  | 1.297244e-02 | 1.297244e-02 | 
+| Velocity magnitude           | 1.297246e-02 | 1.297246e-02  | 1.297246e-02 | 1.297246e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 7.572247e-10 | 7.572247e-10  | 7.572247e-10 | 7.572247e-10 | 
+| Translational kinetic energy | 7.572272e-10 | 7.572272e-10  | 7.572272e-10 | 7.572272e-10 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-*********************************************************************************
-Transient iteration: 4        Time: 0.02     Time step: 0.005    CFL: 4.8581e-08
-*********************************************************************************
+**********************************************************************************
+Transient iteration: 4        Time: 0.02     Time step: 0.005    CFL: 4.03342e-08
+**********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -115,21 +115,21 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 9.655657e-28 s^-1
-Max local continuity error: 5.729589e-12 s^-1
+Global continuity equation error: 1.221157e-26 s^-1
+Max local continuity error: 4.379759e-12 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 4.000000e+00 | 
-| Velocity magnitude           | 1.693356e-02 | 1.693356e-02  | 1.693356e-02 | 1.693356e-02 | 
+| Velocity magnitude           | 1.693360e-02 | 1.693360e-02  | 1.693360e-02 | 1.693360e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.290262e-09 | 1.290262e-09  | 1.290262e-09 | 1.290262e-09 | 
+| Translational kinetic energy | 1.290268e-09 | 1.290268e-09  | 1.290268e-09 | 1.290268e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-*********************************************************************************
-Transient iteration: 5        Time: 0.025    Time step: 0.005    CFL: 1.0693e-07
-*********************************************************************************
+**********************************************************************************
+Transient iteration: 5        Time: 0.025    Time step: 0.005    CFL: 8.88841e-08
+**********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -142,21 +142,21 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 1.115765e-26 s^-1
-Max local continuity error: 1.008912e-11 s^-1
+Global continuity equation error: -1.148581e-27 s^-1
+Max local continuity error: 7.709588e-12 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 5.000000e+00 | 
-| Velocity magnitude           | 2.066098e-02 | 2.066098e-02  | 2.066098e-02 | 2.066098e-02 | 
+| Velocity magnitude           | 2.066105e-02 | 2.066105e-02  | 2.066105e-02 | 2.066105e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.920804e-09 | 1.920804e-09  | 1.920804e-09 | 1.920804e-09 | 
+| Translational kinetic energy | 1.920817e-09 | 1.920817e-09  | 1.920817e-09 | 1.920817e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-**********************************************************************************
-Transient iteration: 6        Time: 0.03     Time step: 0.005    CFL: 1.91741e-07
-**********************************************************************************
+*********************************************************************************
+Transient iteration: 6        Time: 0.03     Time step: 0.005    CFL: 1.5953e-07
+*********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -169,20 +169,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 2.890386e-27 s^-1
-Max local continuity error: 1.579971e-11 s^-1
+Global continuity equation error: -1.011635e-26 s^-1
+Max local continuity error: 1.208792e-11 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 6.000000e+00 | 
-| Velocity magnitude           | 2.413929e-02 | 2.413929e-02  | 2.413929e-02 | 2.413929e-02 | 
+| Velocity magnitude           | 2.413939e-02 | 2.413939e-02  | 2.413939e-02 | 2.413939e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 2.621986e-09 | 2.621986e-09  | 2.621986e-09 | 2.621986e-09 | 
+| Translational kinetic energy | 2.622006e-09 | 2.622006e-09  | 2.622006e-09 | 2.622006e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 7        Time: 0.035    Time step: 0.005    CFL: 3.04677e-07
+Transient iteration: 7        Time: 0.035    Time step: 0.005    CFL: 2.53829e-07
 **********************************************************************************
 --------------
 Void Fraction
@@ -196,20 +196,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -4.137418e-26 s^-1
-Max local continuity error: 2.290350e-11 s^-1
+Global continuity equation error: -3.155444e-28 s^-1
+Max local continuity error: 1.755624e-11 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 7.000000e+00 | 
-| Velocity magnitude           | 2.736077e-02 | 2.736077e-02  | 2.736077e-02 | 2.736077e-02 | 
+| Velocity magnitude           | 2.736089e-02 | 2.736089e-02  | 2.736089e-02 | 2.736089e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 3.368510e-09 | 3.368510e-09  | 3.368510e-09 | 3.368510e-09 | 
+| Translational kinetic energy | 3.368539e-09 | 3.368539e-09  | 3.368539e-09 | 3.368539e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 8        Time: 0.04     Time step: 0.005    CFL: 4.46708e-07
+Transient iteration: 8        Time: 0.04     Time step: 0.005    CFL: 3.72681e-07
 **********************************************************************************
 --------------
 Void Fraction
@@ -223,20 +223,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 3.161123e-26 s^-1
-Max local continuity error: 3.144599e-11 s^-1
+Global continuity equation error: -5.430518e-26 s^-1
+Max local continuity error: 2.414821e-11 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 8.000000e+00 | 
-| Velocity magnitude           | 3.032409e-02 | 3.032409e-02  | 3.032409e-02 | 3.032409e-02 | 
+| Velocity magnitude           | 3.032423e-02 | 3.032423e-02  | 3.032423e-02 | 3.032423e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 4.137679e-09 | 4.137679e-09  | 4.137679e-09 | 4.137679e-09 | 
+| Translational kinetic energy | 4.137717e-09 | 4.137717e-09  | 4.137717e-09 | 4.137717e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 9        Time: 0.045    Time step: 0.005    CFL: 6.18412e-07
+Transient iteration: 9        Time: 0.045    Time step: 0.005    CFL: 5.16482e-07
 **********************************************************************************
 --------------
 Void Fraction
@@ -250,20 +250,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -1.060418e-25 s^-1
-Max local continuity error: 4.151612e-11 s^-1
+Global continuity equation error: -4.673212e-26 s^-1
+Max local continuity error: 3.189764e-11 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 9.000000e+00 | 
-| Velocity magnitude           | 3.303317e-02 | 3.303317e-02  | 3.303317e-02 | 3.303317e-02 | 
+| Velocity magnitude           | 3.303332e-02 | 3.303332e-02  | 3.303332e-02 | 3.303332e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 4.910004e-09 | 4.910004e-09  | 4.910004e-09 | 4.910004e-09 | 
+| Translational kinetic energy | 4.910049e-09 | 4.910049e-09  | 4.910049e-09 | 4.910049e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 10       Time: 0.05     Time step: 0.005    CFL: 8.20353e-07
+Transient iteration: 10       Time: 0.05     Time step: 0.005    CFL: 6.85309e-07
 **********************************************************************************
 --------------
 Void Fraction
@@ -277,21 +277,21 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 4.585491e-26 s^-1
-Max local continuity error: 5.324002e-11 s^-1
+Global continuity equation error: -6.738765e-26 s^-1
+Max local continuity error: 4.084086e-11 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.000000e+01 | 
-| Velocity magnitude           | 3.549607e-02 | 3.549607e-02  | 3.549607e-02 | 3.549607e-02 | 
+| Velocity magnitude           | 3.549622e-02 | 3.549622e-02  | 3.549622e-02 | 3.549622e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 5.669462e-09 | 5.669462e-09  | 5.669462e-09 | 5.669462e-09 | 
+| Translational kinetic energy | 5.669511e-09 | 5.669511e-09  | 5.669511e-09 | 5.669511e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-*********************************************************************************
-Transient iteration: 11       Time: 0.055    Time step: 0.005    CFL: 1.0531e-06
-*********************************************************************************
+**********************************************************************************
+Transient iteration: 11       Time: 0.055    Time step: 0.005    CFL: 8.78981e-07
+**********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -304,20 +304,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -2.158323e-26 s^-1
-Max local continuity error: 6.674301e-11 s^-1
+Global continuity equation error: 3.221077e-26 s^-1
+Max local continuity error: 5.101546e-11 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.100000e+01 | 
-| Velocity magnitude           | 3.772394e-02 | 3.772394e-02  | 3.772394e-02 | 3.772394e-02 | 
+| Velocity magnitude           | 3.772409e-02 | 3.772409e-02  | 3.772409e-02 | 3.772409e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 6.403471e-09 | 6.403471e-09  | 6.403471e-09 | 6.403471e-09 | 
+| Translational kinetic energy | 6.403521e-09 | 6.403521e-09  | 6.403521e-09 | 6.403521e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 12       Time: 0.06     Time step: 0.005    CFL: 1.31697e-06
+Transient iteration: 12       Time: 0.06     Time step: 0.005    CFL: 1.09712e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -331,20 +331,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 5.508142e-26 s^-1
-Max local continuity error: 8.212772e-11 s^-1
+Global continuity equation error: 5.800968e-26 s^-1
+Max local continuity error: 6.246656e-11 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.200000e+01 | 
-| Velocity magnitude           | 3.973015e-02 | 3.973015e-02  | 3.973015e-02 | 3.973015e-02 | 
+| Velocity magnitude           | 3.973028e-02 | 3.973028e-02  | 3.973028e-02 | 3.973028e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 7.102673e-09 | 7.102673e-09  | 7.102673e-09 | 7.102673e-09 | 
+| Translational kinetic energy | 7.102718e-09 | 7.102718e-09  | 7.102718e-09 | 7.102718e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 13       Time: 0.065    Time step: 0.005    CFL: 1.61192e-06
+Transient iteration: 13       Time: 0.065    Time step: 0.005    CFL: 1.33925e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -358,20 +358,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -5.856503e-26 s^-1
-Max local continuity error: 9.946362e-11 s^-1
+Global continuity equation error: 1.469679e-25 s^-1
+Max local continuity error: 7.526052e-11 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.300000e+01 | 
-| Velocity magnitude           | 4.152949e-02 | 4.152949e-02  | 4.152949e-02 | 4.152949e-02 | 
+| Velocity magnitude           | 4.152958e-02 | 4.152958e-02  | 4.152958e-02 | 4.152958e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 7.760585e-09 | 7.760585e-09  | 7.760585e-09 | 7.760585e-09 | 
+| Translational kinetic energy | 7.760619e-09 | 7.760619e-09  | 7.760619e-09 | 7.760619e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 14       Time: 0.07     Time step: 0.005    CFL: 1.93738e-06
+Transient iteration: 14       Time: 0.07     Time step: 0.005    CFL: 1.60489e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -385,20 +385,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -8.481832e-27 s^-1
-Max local continuity error: 1.187962e-10 s^-1
+Global continuity equation error: 2.834346e-25 s^-1
+Max local continuity error: 8.946577e-11 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.400000e+01 | 
-| Velocity magnitude           | 4.313748e-02 | 4.313748e-02  | 4.313748e-02 | 4.313748e-02 | 
+| Velocity magnitude           | 4.313751e-02 | 4.313751e-02  | 4.313751e-02 | 4.313751e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 8.373189e-09 | 8.373189e-09  | 8.373189e-09 | 8.373189e-09 | 
+| Translational kinetic energy | 8.373201e-09 | 8.373201e-09  | 8.373201e-09 | 8.373201e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 15       Time: 0.075    Time step: 0.005    CFL: 2.29237e-06
+Transient iteration: 15       Time: 0.075    Time step: 0.005    CFL: 1.89348e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -412,20 +412,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -1.051141e-25 s^-1
-Max local continuity error: 1.400940e-10 s^-1
+Global continuity equation error: -2.481946e-25 s^-1
+Max local continuity error: 1.051459e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.500000e+01 | 
-| Velocity magnitude           | 4.456989e-02 | 4.456989e-02  | 4.456989e-02 | 4.456989e-02 | 
+| Velocity magnitude           | 4.456984e-02 | 4.456984e-02  | 4.456984e-02 | 4.456984e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 8.938496e-09 | 8.938496e-09  | 8.938496e-09 | 8.938496e-09 | 
+| Translational kinetic energy | 8.938475e-09 | 8.938475e-09  | 8.938475e-09 | 8.938475e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 16       Time: 0.08     Time step: 0.005    CFL: 2.67524e-06
+Transient iteration: 16       Time: 0.08     Time step: 0.005    CFL: 2.20435e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -439,21 +439,21 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 2.311299e-25 s^-1
-Max local continuity error: 1.632221e-10 s^-1
+Global continuity equation error: -1.772097e-25 s^-1
+Max local continuity error: 1.223319e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.600000e+01 | 
-| Velocity magnitude           | 4.584228e-02 | 4.584228e-02  | 4.584228e-02 | 4.584228e-02 | 
+| Velocity magnitude           | 4.584211e-02 | 4.584211e-02  | 4.584211e-02 | 4.584211e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 9.456136e-09 | 9.456136e-09  | 9.456136e-09 | 9.456136e-09 | 
+| Translational kinetic energy | 9.456068e-09 | 9.456068e-09  | 9.456068e-09 | 9.456068e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-**********************************************************************************
-Transient iteration: 17       Time: 0.085    Time step: 0.005    CFL: 3.08348e-06
-**********************************************************************************
+*********************************************************************************
+Transient iteration: 17       Time: 0.085    Time step: 0.005    CFL: 2.5366e-06
+*********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -466,20 +466,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 4.577160e-25 s^-1
-Max local continuity error: 1.879406e-10 s^-1
+Global continuity equation error: -5.452607e-26 s^-1
+Max local continuity error: 1.409642e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.700000e+01 | 
-| Velocity magnitude           | 4.696970e-02 | 4.696970e-02  | 4.696970e-02 | 4.696970e-02 | 
+| Velocity magnitude           | 4.696939e-02 | 4.696939e-02  | 4.696939e-02 | 4.696939e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 9.926976e-09 | 9.926976e-09  | 9.926976e-09 | 9.926976e-09 | 
+| Translational kinetic energy | 9.926843e-09 | 9.926843e-09  | 9.926843e-09 | 9.926843e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 18       Time: 0.09     Time step: 0.005    CFL: 3.51375e-06
+Transient iteration: 18       Time: 0.09     Time step: 0.005    CFL: 2.88863e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -493,20 +493,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -8.339459e-25 s^-1
-Max local continuity error: 2.139003e-10 s^-1
+Global continuity equation error: 4.887151e-26 s^-1
+Max local continuity error: 1.608443e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.800000e+01 | 
-| Velocity magnitude           | 4.796649e-02 | 4.796649e-02  | 4.796649e-02 | 4.796649e-02 | 
+| Velocity magnitude           | 4.796599e-02 | 4.796599e-02  | 4.796599e-02 | 4.796599e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.035278e-08 | 1.035278e-08  | 1.035278e-08 | 1.035278e-08 | 
+| Translational kinetic energy | 1.035257e-08 | 1.035257e-08  | 1.035257e-08 | 1.035257e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 19       Time: 0.095    Time step: 0.005    CFL: 3.96199e-06
+Transient iteration: 19       Time: 0.095    Time step: 0.005    CFL: 3.25781e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -520,20 +520,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -6.337141e-25 s^-1
-Max local continuity error: 2.407160e-10 s^-1
+Global continuity equation error: -8.219300e-26 s^-1
+Max local continuity error: 1.815964e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.900000e+01 | 
-| Velocity magnitude           | 4.884607e-02 | 4.884607e-02  | 4.884607e-02 | 4.884607e-02 | 
+| Velocity magnitude           | 4.884535e-02 | 4.884535e-02  | 4.884535e-02 | 4.884535e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.073595e-08 | 1.073595e-08  | 1.073595e-08 | 1.073595e-08 | 
+| Translational kinetic energy | 1.073564e-08 | 1.073564e-08  | 1.073564e-08 | 1.073564e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 20       Time: 0.1      Time step: 0.005    CFL: 4.42396e-06
+Transient iteration: 20       Time: 0.1      Time step: 0.005    CFL: 3.64023e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -547,20 +547,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -5.257222e-25 s^-1
-Max local continuity error: 2.680654e-10 s^-1
+Global continuity equation error: -3.891041e-25 s^-1
+Max local continuity error: 2.028483e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.000000e+01 | 
-| Velocity magnitude           | 4.962095e-02 | 4.962095e-02  | 4.962095e-02 | 4.962095e-02 | 
+| Velocity magnitude           | 4.961996e-02 | 4.961996e-02  | 4.961996e-02 | 4.961996e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.107928e-08 | 1.107928e-08  | 1.107928e-08 | 1.107928e-08 | 
+| Translational kinetic energy | 1.107884e-08 | 1.107884e-08  | 1.107884e-08 | 1.107884e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 21       Time: 0.105    Time step: 0.005    CFL: 4.89644e-06
+Transient iteration: 21       Time: 0.105    Time step: 0.005    CFL: 4.03245e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -574,20 +574,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 5.045807e-25 s^-1
-Max local continuity error: 2.956268e-10 s^-1
+Global continuity equation error: 2.340077e-25 s^-1
+Max local continuity error: 2.244047e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.100000e+01 | 
-| Velocity magnitude           | 5.030258e-02 | 5.030258e-02  | 5.030258e-02 | 5.030258e-02 | 
+| Velocity magnitude           | 5.030130e-02 | 5.030130e-02  | 5.030130e-02 | 5.030130e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.138576e-08 | 1.138576e-08  | 1.138576e-08 | 1.138576e-08 | 
+| Translational kinetic energy | 1.138518e-08 | 1.138518e-08  | 1.138518e-08 | 1.138518e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 22       Time: 0.11     Time step: 0.005    CFL: 5.37634e-06
+Transient iteration: 22       Time: 0.11     Time step: 0.005    CFL: 4.43285e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -601,20 +601,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 4.465079e-25 s^-1
-Max local continuity error: 3.231043e-10 s^-1
+Global continuity equation error: 1.635782e-26 s^-1
+Max local continuity error: 2.460251e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.200000e+01 | 
-| Velocity magnitude           | 5.090145e-02 | 5.090145e-02  | 5.090145e-02 | 5.090145e-02 | 
+| Velocity magnitude           | 5.089983e-02 | 5.089983e-02  | 5.089983e-02 | 5.089983e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.165847e-08 | 1.165847e-08  | 1.165847e-08 | 1.165847e-08 | 
+| Translational kinetic energy | 1.165773e-08 | 1.165773e-08  | 1.165773e-08 | 1.165773e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 23       Time: 0.115    Time step: 0.005    CFL: 5.86085e-06
+Transient iteration: 23       Time: 0.115    Time step: 0.005    CFL: 4.83973e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -628,21 +628,21 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -4.947736e-27 s^-1
-Max local continuity error: 3.503318e-10 s^-1
+Global continuity equation error: 1.024636e-25 s^-1
+Max local continuity error: 2.675476e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.300000e+01 | 
-| Velocity magnitude           | 5.142703e-02 | 5.142703e-02  | 5.142703e-02 | 5.142703e-02 | 
+| Velocity magnitude           | 5.142504e-02 | 5.142504e-02  | 5.142504e-02 | 5.142504e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.190047e-08 | 1.190047e-08  | 1.190047e-08 | 1.190047e-08 | 
+| Translational kinetic energy | 1.189955e-08 | 1.189955e-08  | 1.189955e-08 | 1.189955e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-*********************************************************************************
-Transient iteration: 24       Time: 0.12     Time step: 0.005    CFL: 6.3486e-06
-*********************************************************************************
+**********************************************************************************
+Transient iteration: 24       Time: 0.12     Time step: 0.005    CFL: 5.25015e-06
+**********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -655,20 +655,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -2.710147e-25 s^-1
-Max local continuity error: 3.772248e-10 s^-1
+Global continuity equation error: -9.229042e-26 s^-1
+Max local continuity error: 2.888761e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.400000e+01 | 
-| Velocity magnitude           | 5.188789e-02 | 5.188789e-02  | 5.188789e-02 | 5.188789e-02 | 
+| Velocity magnitude           | 5.188549e-02 | 5.188549e-02  | 5.188549e-02 | 5.188549e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.211472e-08 | 1.211472e-08  | 1.211472e-08 | 1.211472e-08 | 
+| Translational kinetic energy | 1.211360e-08 | 1.211360e-08  | 1.211360e-08 | 1.211360e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 25       Time: 0.125    Time step: 0.005    CFL: 6.83729e-06
+Transient iteration: 25       Time: 0.125    Time step: 0.005    CFL: 5.66436e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -682,20 +682,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 8.300079e-26 s^-1
-Max local continuity error: 4.037932e-10 s^-1
+Global continuity equation error: 4.795265e-25 s^-1
+Max local continuity error: 3.100044e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.500000e+01 | 
-| Velocity magnitude           | 5.229169e-02 | 5.229169e-02  | 5.229169e-02 | 5.229169e-02 | 
+| Velocity magnitude           | 5.228885e-02 | 5.228885e-02  | 5.228885e-02 | 5.228885e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.230401e-08 | 1.230401e-08  | 1.230401e-08 | 1.230401e-08 | 
+| Translational kinetic energy | 1.230268e-08 | 1.230268e-08  | 1.230268e-08 | 1.230268e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 26       Time: 0.13     Time step: 0.005    CFL: 7.32785e-06
+Transient iteration: 26       Time: 0.13     Time step: 0.005    CFL: 6.08028e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -709,20 +709,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 3.047401e-25 s^-1
-Max local continuity error: 4.301023e-10 s^-1
+Global continuity equation error: -8.584826e-25 s^-1
+Max local continuity error: 3.309028e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.600000e+01 | 
-| Velocity magnitude           | 5.264527e-02 | 5.264527e-02  | 5.264527e-02 | 5.264527e-02 | 
+| Velocity magnitude           | 5.264197e-02 | 5.264197e-02  | 5.264197e-02 | 5.264197e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.247097e-08 | 1.247097e-08  | 1.247097e-08 | 1.247097e-08 | 
+| Translational kinetic energy | 1.246940e-08 | 1.246940e-08  | 1.246940e-08 | 1.246940e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 *********************************************************************************
-Transient iteration: 27       Time: 0.135    Time step: 0.005    CFL: 7.8194e-06
+Transient iteration: 27       Time: 0.135    Time step: 0.005    CFL: 6.4982e-06
 *********************************************************************************
 --------------
 Void Fraction
@@ -736,20 +736,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -1.647899e-25 s^-1
-Max local continuity error: 4.562313e-10 s^-1
+Global continuity equation error: -4.786177e-25 s^-1
+Max local continuity error: 3.515832e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.700000e+01 | 
-| Velocity magnitude           | 5.295474e-02 | 5.295474e-02  | 5.295474e-02 | 5.295474e-02 | 
+| Velocity magnitude           | 5.295094e-02 | 5.295094e-02  | 5.295094e-02 | 5.295094e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.261802e-08 | 1.261802e-08  | 1.261802e-08 | 1.261802e-08 | 
+| Translational kinetic energy | 1.261621e-08 | 1.261621e-08  | 1.261621e-08 | 1.261621e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 28       Time: 0.14     Time step: 0.005    CFL: 8.31192e-06
+Transient iteration: 28       Time: 0.14     Time step: 0.005    CFL: 6.91676e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -763,20 +763,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -2.419342e-25 s^-1
-Max local continuity error: 4.822396e-10 s^-1
+Global continuity equation error: -5.325379e-25 s^-1
+Max local continuity error: 3.720584e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.800000e+01 | 
-| Velocity magnitude           | 5.322550e-02 | 5.322550e-02  | 5.322550e-02 | 5.322550e-02 | 
+| Velocity magnitude           | 5.322119e-02 | 5.322119e-02  | 5.322119e-02 | 5.322119e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.274738e-08 | 1.274738e-08  | 1.274738e-08 | 1.274738e-08 | 
+| Translational kinetic energy | 1.274531e-08 | 1.274531e-08  | 1.274531e-08 | 1.274531e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 29       Time: 0.145    Time step: 0.005    CFL: 8.80564e-06
+Transient iteration: 29       Time: 0.145    Time step: 0.005    CFL: 7.33504e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -790,20 +790,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 6.502738e-26 s^-1
-Max local continuity error: 5.081818e-10 s^-1
+Global continuity equation error: -5.654555e-26 s^-1
+Max local continuity error: 3.923088e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.900000e+01 | 
-| Velocity magnitude           | 5.346234e-02 | 5.346234e-02  | 5.346234e-02 | 5.346234e-02 | 
+| Velocity magnitude           | 5.345748e-02 | 5.345748e-02  | 5.345748e-02 | 5.345748e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.286108e-08 | 1.286108e-08  | 1.286108e-08 | 1.286108e-08 | 
+| Translational kinetic energy | 1.285874e-08 | 1.285874e-08  | 1.285874e-08 | 1.285874e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 30       Time: 0.15     Time step: 0.005    CFL: 9.30081e-06
+Transient iteration: 30       Time: 0.15     Time step: 0.005    CFL: 7.75362e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -817,20 +817,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 1.277929e-24 s^-1
-Max local continuity error: 5.341135e-10 s^-1
+Global continuity equation error: 5.573776e-25 s^-1
+Max local continuity error: 4.123658e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.000000e+01 | 
-| Velocity magnitude           | 5.366930e-02 | 5.366930e-02  | 5.366930e-02 | 5.366930e-02 | 
+| Velocity magnitude           | 5.366392e-02 | 5.366392e-02  | 5.366392e-02 | 5.366392e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.296084e-08 | 1.296084e-08  | 1.296084e-08 | 1.296084e-08 | 
+| Translational kinetic energy | 1.295824e-08 | 1.295824e-08  | 1.295824e-08 | 1.295824e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 31       Time: 0.155    Time step: 0.005    CFL: 9.79766e-06
+Transient iteration: 31       Time: 0.155    Time step: 0.005    CFL: 8.17181e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -844,20 +844,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -1.005703e-24 s^-1
-Max local continuity error: 5.600807e-10 s^-1
+Global continuity equation error: -6.325024e-25 s^-1
+Max local continuity error: 4.322186e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.100000e+01 | 
-| Velocity magnitude           | 5.385008e-02 | 5.385008e-02  | 5.385008e-02 | 5.385008e-02 | 
+| Velocity magnitude           | 5.384421e-02 | 5.384421e-02  | 5.384421e-02 | 5.384421e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.304830e-08 | 1.304830e-08  | 1.304830e-08 | 1.304830e-08 | 
+| Translational kinetic energy | 1.304546e-08 | 1.304546e-08  | 1.304546e-08 | 1.304546e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 32       Time: 0.16     Time step: 0.005    CFL: 1.02962e-05
+Transient iteration: 32       Time: 0.16     Time step: 0.005    CFL: 8.58879e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -871,20 +871,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 3.231174e-26 s^-1
-Max local continuity error: 5.861228e-10 s^-1
+Global continuity equation error: -1.822786e-24 s^-1
+Max local continuity error: 4.518545e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.200000e+01 | 
-| Velocity magnitude           | 5.400796e-02 | 5.400796e-02  | 5.400796e-02 | 5.400796e-02 | 
+| Velocity magnitude           | 5.400162e-02 | 5.400162e-02  | 5.400162e-02 | 5.400162e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.312492e-08 | 1.312492e-08  | 1.312492e-08 | 1.312492e-08 | 
+| Translational kinetic energy | 1.312185e-08 | 1.312185e-08  | 1.312185e-08 | 1.312185e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 33       Time: 0.165    Time step: 0.005    CFL: 1.07965e-05
+Transient iteration: 33       Time: 0.165    Time step: 0.005    CFL: 9.00407e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -898,20 +898,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -2.609173e-25 s^-1
-Max local continuity error: 6.122292e-10 s^-1
+Global continuity equation error: 8.942275e-25 s^-1
+Max local continuity error: 4.712573e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.300000e+01 | 
-| Velocity magnitude           | 5.414581e-02 | 5.414581e-02  | 5.414581e-02 | 5.414581e-02 | 
+| Velocity magnitude           | 5.413903e-02 | 5.413903e-02  | 5.413903e-02 | 5.413903e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.319201e-08 | 1.319201e-08  | 1.319201e-08 | 1.319201e-08 | 
+| Translational kinetic energy | 1.318871e-08 | 1.318871e-08  | 1.318871e-08 | 1.318871e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 34       Time: 0.17     Time step: 0.005    CFL: 1.12982e-05
+Transient iteration: 34       Time: 0.17     Time step: 0.005    CFL: 9.41737e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -925,20 +925,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 1.202805e-24 s^-1
-Max local continuity error: 6.382135e-10 s^-1
+Global continuity equation error: -7.892143e-25 s^-1
+Max local continuity error: 4.903598e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.400000e+01 | 
-| Velocity magnitude           | 5.426616e-02 | 5.426616e-02  | 5.426616e-02 | 5.426616e-02 | 
+| Velocity magnitude           | 5.425897e-02 | 5.425897e-02  | 5.425897e-02 | 5.425897e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.325072e-08 | 1.325072e-08  | 1.325072e-08 | 1.325072e-08 | 
+| Translational kinetic energy | 1.324721e-08 | 1.324721e-08  | 1.324721e-08 | 1.324721e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 35       Time: 0.175    Time step: 0.005    CFL: 1.18002e-05
+Transient iteration: 35       Time: 0.175    Time step: 0.005    CFL: 9.82801e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -952,21 +952,21 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 1.075981e-24 s^-1
-Max local continuity error: 6.637894e-10 s^-1
+Global continuity equation error: 2.673797e-25 s^-1
+Max local continuity error: 5.090447e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.500000e+01 | 
-| Velocity magnitude           | 5.437122e-02 | 5.437122e-02  | 5.437122e-02 | 5.437122e-02 | 
+| Velocity magnitude           | 5.436365e-02 | 5.436365e-02  | 5.436365e-02 | 5.436365e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.330208e-08 | 1.330208e-08  | 1.330208e-08 | 1.330208e-08 | 
+| Translational kinetic energy | 1.329837e-08 | 1.329837e-08  | 1.329837e-08 | 1.329837e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-**********************************************************************************
-Transient iteration: 36       Time: 0.18     Time step: 0.005    CFL: 1.23006e-05
-**********************************************************************************
+*********************************************************************************
+Transient iteration: 36       Time: 0.18     Time step: 0.005    CFL: 1.0235e-05
+*********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -979,20 +979,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 2.043718e-24 s^-1
-Max local continuity error: 6.884571e-10 s^-1
+Global continuity equation error: 2.350679e-25 s^-1
+Max local continuity error: 5.269499e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.600000e+01 | 
-| Velocity magnitude           | 5.446294e-02 | 5.446294e-02  | 5.446294e-02 | 5.446294e-02 | 
+| Velocity magnitude           | 5.445500e-02 | 5.445500e-02  | 5.445500e-02 | 5.445500e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.334700e-08 | 1.334700e-08  | 1.334700e-08 | 1.334700e-08 | 
+| Translational kinetic energy | 1.334310e-08 | 1.334310e-08  | 1.334310e-08 | 1.334310e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 37       Time: 0.185    Time step: 0.005    CFL: 1.27959e-05
+Transient iteration: 37       Time: 0.185    Time step: 0.005    CFL: 1.06362e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -1006,20 +1006,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -3.828942e-25 s^-1
-Max local continuity error: 7.117511e-10 s^-1
+Global continuity equation error: 1.477454e-24 s^-1
+Max local continuity error: 5.437484e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.700000e+01 | 
-| Velocity magnitude           | 5.454301e-02 | 5.454301e-02  | 5.454301e-02 | 5.454301e-02 | 
+| Velocity magnitude           | 5.453472e-02 | 5.453472e-02  | 5.453472e-02 | 5.453472e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.338627e-08 | 1.338627e-08  | 1.338627e-08 | 1.338627e-08 | 
+| Translational kinetic energy | 1.338220e-08 | 1.338220e-08  | 1.338220e-08 | 1.338220e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 38       Time: 0.19     Time step: 0.005    CFL: 1.32828e-05
+Transient iteration: 38       Time: 0.19     Time step: 0.005    CFL: 1.10301e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -1033,20 +1033,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -8.869573e-25 s^-1
-Max local continuity error: 7.331733e-10 s^-1
+Global continuity equation error: 1.072750e-24 s^-1
+Max local continuity error: 5.586513e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.800000e+01 | 
-| Velocity magnitude           | 5.461291e-02 | 5.461291e-02  | 5.461291e-02 | 5.461291e-02 | 
+| Velocity magnitude           | 5.460429e-02 | 5.460429e-02  | 5.460429e-02 | 5.460429e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.342060e-08 | 1.342060e-08  | 1.342060e-08 | 1.342060e-08 | 
+| Translational kinetic energy | 1.341636e-08 | 1.341636e-08  | 1.341636e-08 | 1.341636e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 39       Time: 0.195    Time step: 0.005    CFL: 1.37575e-05
+Transient iteration: 39       Time: 0.195    Time step: 0.005    CFL: 1.14105e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -1060,20 +1060,20 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 7.108583e-25 s^-1
-Max local continuity error: 7.521060e-10 s^-1
+Global continuity equation error: 6.664297e-25 s^-1
+Max local continuity error: 5.712272e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.900000e+01 | 
-| Velocity magnitude           | 5.467393e-02 | 5.467393e-02  | 5.467393e-02 | 5.467393e-02 | 
+| Velocity magnitude           | 5.466500e-02 | 5.466500e-02  | 5.466500e-02 | 5.466500e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.345061e-08 | 1.345061e-08  | 1.345061e-08 | 1.345061e-08 | 
+| Translational kinetic energy | 1.344622e-08 | 1.344622e-08  | 1.344622e-08 | 1.344622e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 40       Time: 0.2      Time step: 0.005    CFL: 1.42145e-05
+Transient iteration: 40       Time: 0.2      Time step: 0.005    CFL: 1.17739e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -1087,14 +1087,14 @@ DEM
 DEM contact search at dem step 1
 Finished 1 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 1.295701e-24 s^-1
-Max local continuity error: 7.681207e-10 s^-1
+Global continuity equation error: 7.350921e-25 s^-1
+Max local continuity error: 5.814678e-10 s^-1
 --------------------
 Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 4.000000e+01 | 
-| Velocity magnitude           | 5.472720e-02 | 5.472720e-02  | 5.472720e-02 | 5.472720e-02 | 
+| Velocity magnitude           | 5.471798e-02 | 5.471798e-02  | 5.471798e-02 | 5.471798e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.347683e-08 | 1.347683e-08  | 1.347683e-08 | 1.347683e-08 | 
+| Translational kinetic energy | 1.347229e-08 | 1.347229e-08  | 1.347229e-08 | 1.347229e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 

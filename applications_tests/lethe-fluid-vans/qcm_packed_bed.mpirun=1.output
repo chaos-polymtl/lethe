@@ -14,21 +14,21 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Pressure drop: 3.1380044390e+01 Pa
-Total pressure drop: 3.1380122258e+01 Pa
-Global continuity equation error: -1.1188394188e-07 s^-1
-Max local continuity error: 2.7437462347e-07 s^-1
+Pressure drop: 3.1012173268e+01 Pa
+Total pressure drop: 3.1012171841e+01 Pa
+Global continuity equation error: -3.2194737137e-10 s^-1
+Max local continuity error: 3.0290306117e-07 s^-1
 
-**********************************************************************************
-Transient iteration: 2        Time: 0.004    Time step: 0.002    CFL: 0.282146385
-**********************************************************************************
+***********************************************************************************
+Transient iteration: 2        Time: 0.004    Time step: 0.002    CFL: 0.3070703722
+***********************************************************************************
 --------------
 Void Fraction
 --------------
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Pressure drop: 2.9870389019e+01 Pa
-Total pressure drop: 2.9870386834e+01 Pa
-Global continuity equation error: 9.6192628772e-10 s^-1
-Max local continuity error: 2.3988444628e-07 s^-1
+Pressure drop: 2.9093696922e+01 Pa
+Total pressure drop: 2.9093695547e+01 Pa
+Global continuity equation error: -4.3638528583e-10 s^-1
+Max local continuity error: 2.7783946209e-07 s^-1

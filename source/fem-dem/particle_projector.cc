@@ -780,7 +780,7 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
   // deviation sigma. The same parameter (qcm_smoothing_length) supplies it in
   // both cases.
   double filter_length = 0.0;
-  double particles_volume_in_kernel;
+  double solid_fraction_in_kernel;
   double quadrature_void_fraction;
   double qcm_smoothing_length = void_fraction_parameters->qcm_smoothing_length;
 
@@ -829,10 +829,13 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
             LetheGridTools::find_cells_around_cell<dim>(
               vertices_to_periodic_cell, cell);
 
-          // Array of real locations for the quadrature points
+          // Arrays of real locations and of JxW values for the quadrature
+          // points
           std::vector<std::vector<Point<dim>>>
             neighbor_quadrature_point_location(
               active_neighbors.size(), std::vector<Point<dim>>(n_q_points));
+          std::vector<std::vector<double>> neighbor_JxW(
+            active_neighbors.size(), std::vector<double>(n_q_points));
 
           for (unsigned int m = 0; m < active_neighbors.size(); m++)
             {
@@ -840,14 +843,17 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
 
               neighbor_quadrature_point_location[m] =
                 fe_values_void_fraction.get_quadrature_points();
+              neighbor_JxW[m] = fe_values_void_fraction.get_JxW_values();
             }
 
-          // Array of real locations for the periodic neighbor quadrature
-          // points
+          // Arrays of real locations and of JxW values for the periodic
+          // neighbor quadrature points
           std::vector<std::vector<Point<dim>>>
             periodic_neighbor_quadrature_point_location(
               active_periodic_neighbors.size(),
               std::vector<Point<dim>>(n_q_points));
+          std::vector<std::vector<double>> periodic_neighbor_JxW(
+            active_periodic_neighbors.size(), std::vector<double>(n_q_points));
 
           for (unsigned int m = 0; m < active_periodic_neighbors.size(); m++)
             {
@@ -855,6 +861,8 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
 
               periodic_neighbor_quadrature_point_location[m] =
                 fe_values_void_fraction.get_quadrature_points();
+              periodic_neighbor_JxW[m] =
+                fe_values_void_fraction.get_JxW_values();
             }
 
           // Loop over the particles in the current cell
@@ -891,9 +899,15 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
                           neighbor_quadrature_point_location[m][k]);
 
                       // Add the filter kernel contribution to the particle's
-                      // volumetric contribution.
+                      // volumetric contribution, weighted by the volume the
+                      // quadrature point represents (JxW). The share of the
+                      // particle given to each quadrature point is then
+                      // proportional to that volume, which keeps the void
+                      // fraction of a uniform particle distribution uniform
+                      // when the quadrature weights are unequal.
                       particle_properties
                         [PropertiesIndex::volumetric_contribution] +=
+                        neighbor_JxW[m][k] *
                         evaluate_filter<filter_type>(r_particle,
                                                      filter_length,
                                                      neighbor_distance);
@@ -948,9 +962,11 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
                           periodic_neighbor_quadrature_point_location[m][k]);
 
                       // Add the filter kernel contribution to the particle's
-                      // volumetric contribution.
+                      // volumetric contribution, weighted by the volume the
+                      // quadrature point represents (JxW).
                       particle_properties
                         [PropertiesIndex::volumetric_contribution] +=
+                        periodic_neighbor_JxW[m][k] *
                         evaluate_filter<filter_type>(
                           r_particle,
                           filter_length,
@@ -973,18 +989,6 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
 
           local_matrix_void_fraction = 0;
           local_rhs_void_fraction    = 0;
-
-          double sum_quadrature_weights = 0;
-
-          for (unsigned int q = 0; q < n_q_points; ++q)
-            {
-              sum_quadrature_weights += fe_values_void_fraction.JxW(q);
-            }
-
-          Assert(
-            sum_quadrature_weights > 0,
-            ExcMessage(
-              "The sum of the quadrature weight should be strictly positive."));
 
           // Define the QCM filter characteristic length for this cell.
           if (calculate_filter_length_from_cell)
@@ -1010,8 +1014,8 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
 
           for (unsigned int q = 0; q < n_q_points; ++q)
             {
-              particles_volume_in_kernel = 0;
-              quadrature_void_fraction   = 0;
+              solid_fraction_in_kernel = 0;
+              quadrature_void_fraction = 0;
 
               for (unsigned int m = 0; m < active_neighbors.size(); m++)
                 {
@@ -1026,7 +1030,7 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
                         particle_properties[PropertiesIndex::dp] * 0.5;
 
                       // Calculate the ratio between the particle volume and the
-                      // total volume it contributes to all kernels
+                      // JxW-weighted sum of its filter values over all kernels
                       const double particle_volume_ratio =
                         (M_PI * Utilities::fixed_power<dim>(r_particle * 2.0) /
                          (2 * dim)) /
@@ -1039,7 +1043,7 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
                         quadrature_point_location[q]);
 
                       // Calculate the normalized particle contribution
-                      particles_volume_in_kernel +=
+                      solid_fraction_in_kernel +=
                         particle_volume_ratio *
                         evaluate_filter<filter_type>(r_particle,
                                                      filter_length,
@@ -1099,7 +1103,7 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
                         quadrature_point_location[q]);
 
                       // Calculate the ratio between the particle volume and the
-                      // total volume it contributes to all kernels
+                      // JxW-weighted sum of its filter values over all kernels
                       const double particle_volume_ratio =
                         (M_PI * Utilities::fixed_power<dim>(r_particle * 2.0) /
                          (2 * dim)) /
@@ -1107,28 +1111,21 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
                           [PropertiesIndex::volumetric_contribution];
 
                       // Calculate the normalized particle contribution
-                      particles_volume_in_kernel +=
+                      solid_fraction_in_kernel +=
                         particle_volume_ratio *
                         evaluate_filter<filter_type>(r_particle,
                                                      filter_length,
                                                      distance);
                     }
-                  if (particles_volume_in_kernel > 1.001)
-                    {
-                      std::cout << "WARNING: particles_volume_in_kernel = "
-                                << particles_volume_in_kernel << " at cell "
-                                << cell->center() << std::endl;
-                    }
                 }
 
-              // We use the volume of the cell as it is equal to the volume
-              // of the sphere
-              quadrature_void_fraction =
-                ((fe_values_void_fraction.JxW(q) * cell->measure() /
-                  sum_quadrature_weights) -
-                 particles_volume_in_kernel) /
-                (fe_values_void_fraction.JxW(q) * cell->measure() /
-                 sum_quadrature_weights);
+              // Since the volumetric contribution of each particle is weighted
+              // by JxW, the sum over the particles is already the solid
+              // fraction at the quadrature point. The void fraction remains
+              // conservative: the sum over all quadrature points of
+              // JxW * (1 - void fraction) is equal to the total particle
+              // volume.
+              quadrature_void_fraction = 1. - solid_fraction_in_kernel;
 
               for (unsigned int k = 0; k < dofs_per_cell; ++k)
                 {
@@ -1330,14 +1327,19 @@ ParticleProjector<dim, PropertiesIndex>::calculate_field_projection_impl(
 
                       // If the projection is to be conservative, then the
                       // volumetric distribution is equal to the volume of the
-                      // sphere divided by the volumetric contribution of the
-                      // particle. Otherwise, the contribution is just the
-                      // volume of the sphere which will be later divided by the
-                      // total volume of particles in the QCM sphere.
+                      // sphere times the JxW of the quadrature point, divided
+                      // by the volumetric contribution of the particle (the
+                      // JxW-weighted sum of the same product over all
+                      // spheres). Each quadrature point then receives a share
+                      // proportional to the volume it represents, and the
+                      // shares of a particle sum to one. Otherwise, the
+                      // contribution is just the volume of the sphere which
+                      // will be later divided by the total volume of particles
+                      // in the QCM sphere.
 
                       const double volumetric_contribution =
                         field_qcm.conservative_projection ?
-                          particle_volume_in_sphere /
+                          particle_volume_in_sphere * fe_values_field.JxW(q) /
                             (particle_properties
                                [PropertiesIndex::volumetric_contribution]) :
                           particle_volume_in_sphere;
@@ -1420,16 +1422,16 @@ ParticleProjector<dim, PropertiesIndex>::calculate_field_projection_impl(
 
                       // If the projection is to be conservative, then the
                       // volumetric contribution is equal to the volume of the
-                      // particle in the sphere divided by the sum of the
-                      // volumetric contribution of the particle in all spheres
-                      // in the domain. Otherwise, the contribution is just the
-                      // volume of the particle in the sphere which will be
-                      // later divided by the total volume of particles in the
-                      // QCM sphere.
+                      // particle in the sphere times the JxW of the quadrature
+                      // point, divided by the JxW-weighted sum of the volumes
+                      // of the particle in all spheres in the domain.
+                      // Otherwise, the contribution is just the volume of the
+                      // particle in the sphere which will be later divided by
+                      // the total volume of particles in the QCM sphere.
 
                       const double volumetric_contribution =
                         field_qcm.conservative_projection ?
-                          particle_volume_in_sphere /
+                          particle_volume_in_sphere * fe_values_field.JxW(q) /
                             (particle_properties
                                [PropertiesIndex::volumetric_contribution]) :
                           particle_volume_in_sphere;

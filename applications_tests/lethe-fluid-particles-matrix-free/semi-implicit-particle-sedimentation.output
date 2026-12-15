@@ -58,13 +58,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.000000e+00 | 
-| Velocity magnitude           | 8.802220e-03 | 8.802220e-03  | 8.802220e-03 | 8.802220e-03 | 
+| Velocity magnitude           | 8.802228e-03 | 8.802228e-03  | 8.802228e-03 | 8.802228e-03 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 3.486308e-10 | 3.486308e-10  | 3.486308e-10 | 3.486308e-10 | 
+| Translational kinetic energy | 3.486314e-10 | 3.486314e-10  | 3.486314e-10 | 3.486314e-10 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 3        Time: 0.015    Time step: 0.005    CFL: 1.41858e-08
+Transient iteration: 3        Time: 0.015    Time step: 0.005    CFL: 1.22018e-08
 **********************************************************************************
 --------------
 Void Fraction
@@ -80,13 +80,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.000000e+00 | 
-| Velocity magnitude           | 1.297243e-02 | 1.297243e-02  | 1.297243e-02 | 1.297243e-02 | 
+| Velocity magnitude           | 1.297245e-02 | 1.297245e-02  | 1.297245e-02 | 1.297245e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 7.572236e-10 | 7.572236e-10  | 7.572236e-10 | 7.572236e-10 | 
+| Translational kinetic energy | 7.572263e-10 | 7.572263e-10  | 7.572263e-10 | 7.572263e-10 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 4        Time: 0.02     Time step: 0.005    CFL: 4.85639e-08
+Transient iteration: 4        Time: 0.02     Time step: 0.005    CFL: 4.03195e-08
 **********************************************************************************
 --------------
 Void Fraction
@@ -102,14 +102,14 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 4.000000e+00 | 
-| Velocity magnitude           | 1.693353e-02 | 1.693353e-02  | 1.693353e-02 | 1.693353e-02 | 
+| Velocity magnitude           | 1.693358e-02 | 1.693358e-02  | 1.693358e-02 | 1.693358e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.290258e-09 | 1.290258e-09  | 1.290258e-09 | 1.290258e-09 | 
+| Translational kinetic energy | 1.290265e-09 | 1.290265e-09  | 1.290265e-09 | 1.290265e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-**********************************************************************************
-Transient iteration: 5        Time: 0.025    Time step: 0.005    CFL: 1.06904e-07
-**********************************************************************************
+*********************************************************************************
+Transient iteration: 5        Time: 0.025    Time step: 0.005    CFL: 8.8864e-08
+*********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -124,13 +124,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 5.000000e+00 | 
-| Velocity magnitude           | 2.066093e-02 | 2.066093e-02  | 2.066093e-02 | 2.066093e-02 | 
+| Velocity magnitude           | 2.066101e-02 | 2.066101e-02  | 2.066101e-02 | 2.066101e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.920795e-09 | 1.920795e-09  | 1.920795e-09 | 1.920795e-09 | 
+| Translational kinetic energy | 1.920809e-09 | 1.920809e-09  | 1.920809e-09 | 1.920809e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 6        Time: 0.03     Time step: 0.005    CFL: 1.91708e-07
+Transient iteration: 6        Time: 0.03     Time step: 0.005    CFL: 1.59502e-07
 **********************************************************************************
 --------------
 Void Fraction
@@ -146,13 +146,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 6.000000e+00 | 
-| Velocity magnitude           | 2.413921e-02 | 2.413921e-02  | 2.413921e-02 | 2.413921e-02 | 
+| Velocity magnitude           | 2.413932e-02 | 2.413932e-02  | 2.413932e-02 | 2.413932e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 2.621968e-09 | 2.621968e-09  | 2.621968e-09 | 2.621968e-09 | 
+| Translational kinetic energy | 2.621992e-09 | 2.621992e-09  | 2.621992e-09 | 2.621992e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 7        Time: 0.035    Time step: 0.005    CFL: 3.04635e-07
+Transient iteration: 7        Time: 0.035    Time step: 0.005    CFL: 2.53792e-07
 **********************************************************************************
 --------------
 Void Fraction
@@ -168,14 +168,14 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 7.000000e+00 | 
-| Velocity magnitude           | 2.736064e-02 | 2.736064e-02  | 2.736064e-02 | 2.736064e-02 | 
+| Velocity magnitude           | 2.736078e-02 | 2.736078e-02  | 2.736078e-02 | 2.736078e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 3.368479e-09 | 3.368479e-09  | 3.368479e-09 | 3.368479e-09 | 
+| Translational kinetic energy | 3.368513e-09 | 3.368513e-09  | 3.368513e-09 | 3.368513e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-*********************************************************************************
-Transient iteration: 8        Time: 0.04     Time step: 0.005    CFL: 4.4666e-07
-*********************************************************************************
+**********************************************************************************
+Transient iteration: 8        Time: 0.04     Time step: 0.005    CFL: 3.72637e-07
+**********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -190,13 +190,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 8.000000e+00 | 
-| Velocity magnitude           | 3.032390e-02 | 3.032390e-02  | 3.032390e-02 | 3.032390e-02 | 
+| Velocity magnitude           | 3.032407e-02 | 3.032407e-02  | 3.032407e-02 | 3.032407e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 4.137629e-09 | 4.137629e-09  | 4.137629e-09 | 4.137629e-09 | 
+| Translational kinetic energy | 4.137675e-09 | 4.137675e-09  | 4.137675e-09 | 4.137675e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 9        Time: 0.045    Time step: 0.005    CFL: 6.18298e-07
+Transient iteration: 9        Time: 0.045    Time step: 0.005    CFL: 5.16432e-07
 **********************************************************************************
 --------------
 Void Fraction
@@ -212,13 +212,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 9.000000e+00 | 
-| Velocity magnitude           | 3.303292e-02 | 3.303292e-02  | 3.303292e-02 | 3.303292e-02 | 
+| Velocity magnitude           | 3.303311e-02 | 3.303311e-02  | 3.303311e-02 | 3.303311e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 4.909930e-09 | 4.909930e-09  | 4.909930e-09 | 4.909930e-09 | 
+| Translational kinetic energy | 4.909987e-09 | 4.909987e-09  | 4.909987e-09 | 4.909987e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 10       Time: 0.05     Time step: 0.005    CFL: 8.20356e-07
+Transient iteration: 10       Time: 0.05     Time step: 0.005    CFL: 6.85253e-07
 **********************************************************************************
 --------------
 Void Fraction
@@ -234,14 +234,14 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.000000e+01 | 
-| Velocity magnitude           | 3.549574e-02 | 3.549574e-02  | 3.549574e-02 | 3.549574e-02 | 
+| Velocity magnitude           | 3.549595e-02 | 3.549595e-02  | 3.549595e-02 | 3.549595e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 5.669357e-09 | 5.669357e-09  | 5.669357e-09 | 5.669357e-09 | 
+| Translational kinetic energy | 5.669424e-09 | 5.669424e-09  | 5.669424e-09 | 5.669424e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-**********************************************************************************
-Transient iteration: 11       Time: 0.055    Time step: 0.005    CFL: 1.05297e-06
-**********************************************************************************
+*********************************************************************************
+Transient iteration: 11       Time: 0.055    Time step: 0.005    CFL: 8.7892e-07
+*********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -256,13 +256,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.100000e+01 | 
-| Velocity magnitude           | 3.772352e-02 | 3.772352e-02  | 3.772352e-02 | 3.772352e-02 | 
+| Velocity magnitude           | 3.772374e-02 | 3.772374e-02  | 3.772374e-02 | 3.772374e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 6.403329e-09 | 6.403329e-09  | 6.403329e-09 | 6.403329e-09 | 
+| Translational kinetic energy | 6.403403e-09 | 6.403403e-09  | 6.403403e-09 | 6.403403e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 12       Time: 0.06     Time step: 0.005    CFL: 1.31688e-06
+Transient iteration: 12       Time: 0.06     Time step: 0.005    CFL: 1.09705e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -278,13 +278,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.200000e+01 | 
-| Velocity magnitude           | 3.972963e-02 | 3.972963e-02  | 3.972963e-02 | 3.972963e-02 | 
+| Velocity magnitude           | 3.972985e-02 | 3.972985e-02  | 3.972985e-02 | 3.972985e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 7.102488e-09 | 7.102488e-09  | 7.102488e-09 | 7.102488e-09 | 
+| Translational kinetic energy | 7.102565e-09 | 7.102565e-09  | 7.102565e-09 | 7.102565e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 13       Time: 0.065    Time step: 0.005    CFL: 1.61182e-06
+Transient iteration: 13       Time: 0.065    Time step: 0.005    CFL: 1.33917e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -300,13 +300,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.300000e+01 | 
-| Velocity magnitude           | 4.152886e-02 | 4.152886e-02  | 4.152886e-02 | 4.152886e-02 | 
+| Velocity magnitude           | 4.152906e-02 | 4.152906e-02  | 4.152906e-02 | 4.152906e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 7.760351e-09 | 7.760351e-09  | 7.760351e-09 | 7.760351e-09 | 
+| Translational kinetic energy | 7.760426e-09 | 7.760426e-09  | 7.760426e-09 | 7.760426e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 14       Time: 0.07     Time step: 0.005    CFL: 1.93728e-06
+Transient iteration: 14       Time: 0.07     Time step: 0.005    CFL: 1.60482e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -322,14 +322,14 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.400000e+01 | 
-| Velocity magnitude           | 4.313674e-02 | 4.313674e-02  | 4.313674e-02 | 4.313674e-02 | 
+| Velocity magnitude           | 4.313690e-02 | 4.313690e-02  | 4.313690e-02 | 4.313690e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 8.372900e-09 | 8.372900e-09  | 8.372900e-09 | 8.372900e-09 | 
+| Translational kinetic energy | 8.372965e-09 | 8.372965e-09  | 8.372965e-09 | 8.372965e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-**********************************************************************************
-Transient iteration: 15       Time: 0.075    Time step: 0.005    CFL: 2.29227e-06
-**********************************************************************************
+*********************************************************************************
+Transient iteration: 15       Time: 0.075    Time step: 0.005    CFL: 1.8934e-06
+*********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -344,13 +344,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.500000e+01 | 
-| Velocity magnitude           | 4.456902e-02 | 4.456902e-02  | 4.456902e-02 | 4.456902e-02 | 
+| Velocity magnitude           | 4.456913e-02 | 4.456913e-02  | 4.456913e-02 | 4.456913e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 8.938148e-09 | 8.938148e-09  | 8.938148e-09 | 8.938148e-09 | 
+| Translational kinetic energy | 8.938192e-09 | 8.938192e-09  | 8.938192e-09 | 8.938192e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 16       Time: 0.08     Time step: 0.005    CFL: 2.67514e-06
+Transient iteration: 16       Time: 0.08     Time step: 0.005    CFL: 2.20427e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -366,13 +366,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.600000e+01 | 
-| Velocity magnitude           | 4.584128e-02 | 4.584128e-02  | 4.584128e-02 | 4.584128e-02 | 
+| Velocity magnitude           | 4.584130e-02 | 4.584130e-02  | 4.584130e-02 | 4.584130e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 9.455725e-09 | 9.455725e-09  | 9.455725e-09 | 9.455725e-09 | 
+| Translational kinetic energy | 9.455734e-09 | 9.455734e-09  | 9.455734e-09 | 9.455734e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 17       Time: 0.085    Time step: 0.005    CFL: 3.08337e-06
+Transient iteration: 17       Time: 0.085    Time step: 0.005    CFL: 2.53651e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -388,13 +388,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.700000e+01 | 
-| Velocity magnitude           | 4.696857e-02 | 4.696857e-02  | 4.696857e-02 | 4.696857e-02 | 
+| Velocity magnitude           | 4.696847e-02 | 4.696847e-02  | 4.696847e-02 | 4.696847e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 9.926498e-09 | 9.926498e-09  | 9.926498e-09 | 9.926498e-09 | 
+| Translational kinetic energy | 9.926456e-09 | 9.926456e-09  | 9.926456e-09 | 9.926456e-09 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 18       Time: 0.09     Time step: 0.005    CFL: 3.51363e-06
+Transient iteration: 18       Time: 0.09     Time step: 0.005    CFL: 2.88853e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -410,14 +410,14 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.800000e+01 | 
-| Velocity magnitude           | 4.796522e-02 | 4.796522e-02  | 4.796522e-02 | 4.796522e-02 | 
+| Velocity magnitude           | 4.796496e-02 | 4.796496e-02  | 4.796496e-02 | 4.796496e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.035224e-08 | 1.035224e-08  | 1.035224e-08 | 1.035224e-08 | 
+| Translational kinetic energy | 1.035213e-08 | 1.035213e-08  | 1.035213e-08 | 1.035213e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-**********************************************************************************
-Transient iteration: 19       Time: 0.095    Time step: 0.005    CFL: 3.96185e-06
-**********************************************************************************
+*********************************************************************************
+Transient iteration: 19       Time: 0.095    Time step: 0.005    CFL: 3.2577e-06
+*********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -432,13 +432,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.900000e+01 | 
-| Velocity magnitude           | 4.884467e-02 | 4.884467e-02  | 4.884467e-02 | 4.884467e-02 | 
+| Velocity magnitude           | 4.884422e-02 | 4.884422e-02  | 4.884422e-02 | 4.884422e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.073534e-08 | 1.073534e-08  | 1.073534e-08 | 1.073534e-08 | 
+| Translational kinetic energy | 1.073514e-08 | 1.073514e-08  | 1.073514e-08 | 1.073514e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 *********************************************************************************
-Transient iteration: 20       Time: 0.1      Time step: 0.005    CFL: 4.4238e-06
+Transient iteration: 20       Time: 0.1      Time step: 0.005    CFL: 3.6401e-06
 *********************************************************************************
 --------------
 Void Fraction
@@ -454,13 +454,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.000000e+01 | 
-| Velocity magnitude           | 4.961941e-02 | 4.961941e-02  | 4.961941e-02 | 4.961941e-02 | 
+| Velocity magnitude           | 4.961872e-02 | 4.961872e-02  | 4.961872e-02 | 4.961872e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.107859e-08 | 1.107859e-08  | 1.107859e-08 | 1.107859e-08 | 
+| Translational kinetic energy | 1.107828e-08 | 1.107828e-08  | 1.107828e-08 | 1.107828e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 21       Time: 0.105    Time step: 0.005    CFL: 4.89626e-06
+Transient iteration: 21       Time: 0.105    Time step: 0.005    CFL: 4.03231e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -476,13 +476,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.100000e+01 | 
-| Velocity magnitude           | 5.030092e-02 | 5.030092e-02  | 5.030092e-02 | 5.030092e-02 | 
+| Velocity magnitude           | 5.029995e-02 | 5.029995e-02  | 5.029995e-02 | 5.029995e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.138500e-08 | 1.138500e-08  | 1.138500e-08 | 1.138500e-08 | 
+| Translational kinetic energy | 1.138457e-08 | 1.138457e-08  | 1.138457e-08 | 1.138457e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 22       Time: 0.11     Time step: 0.005    CFL: 5.37614e-06
+Transient iteration: 22       Time: 0.11     Time step: 0.005    CFL: 4.43269e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -498,13 +498,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.200000e+01 | 
-| Velocity magnitude           | 5.089966e-02 | 5.089966e-02  | 5.089966e-02 | 5.089966e-02 | 
+| Velocity magnitude           | 5.089838e-02 | 5.089838e-02  | 5.089838e-02 | 5.089838e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.165765e-08 | 1.165765e-08  | 1.165765e-08 | 1.165765e-08 | 
+| Translational kinetic energy | 1.165707e-08 | 1.165707e-08  | 1.165707e-08 | 1.165707e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 23       Time: 0.115    Time step: 0.005    CFL: 5.86062e-06
+Transient iteration: 23       Time: 0.115    Time step: 0.005    CFL: 4.83956e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -520,13 +520,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.300000e+01 | 
-| Velocity magnitude           | 5.142513e-02 | 5.142513e-02  | 5.142513e-02 | 5.142513e-02 | 
+| Velocity magnitude           | 5.142350e-02 | 5.142350e-02  | 5.142350e-02 | 5.142350e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.189959e-08 | 1.189959e-08  | 1.189959e-08 | 1.189959e-08 | 
+| Translational kinetic energy | 1.189884e-08 | 1.189884e-08  | 1.189884e-08 | 1.189884e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 24       Time: 0.12     Time step: 0.005    CFL: 6.34836e-06
+Transient iteration: 24       Time: 0.12     Time step: 0.005    CFL: 5.24995e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -542,14 +542,14 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.400000e+01 | 
-| Velocity magnitude           | 5.188588e-02 | 5.188588e-02  | 5.188588e-02 | 5.188588e-02 | 
+| Velocity magnitude           | 5.188385e-02 | 5.188385e-02  | 5.188385e-02 | 5.188385e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.211378e-08 | 1.211378e-08  | 1.211378e-08 | 1.211378e-08 | 
+| Translational kinetic energy | 1.211283e-08 | 1.211283e-08  | 1.211283e-08 | 1.211283e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-********************************************************************************
-Transient iteration: 25       Time: 0.125    Time step: 0.005    CFL: 6.837e-06
-********************************************************************************
+**********************************************************************************
+Transient iteration: 25       Time: 0.125    Time step: 0.005    CFL: 5.66415e-06
+**********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -564,13 +564,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.500000e+01 | 
-| Velocity magnitude           | 5.228957e-02 | 5.228957e-02  | 5.228957e-02 | 5.228957e-02 | 
+| Velocity magnitude           | 5.228712e-02 | 5.228712e-02  | 5.228712e-02 | 5.228712e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.230302e-08 | 1.230302e-08  | 1.230302e-08 | 1.230302e-08 | 
+| Translational kinetic energy | 1.230186e-08 | 1.230186e-08  | 1.230186e-08 | 1.230186e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 26       Time: 0.13     Time step: 0.005    CFL: 7.32754e-06
+Transient iteration: 26       Time: 0.13     Time step: 0.005    CFL: 6.08004e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -586,13 +586,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.600000e+01 | 
-| Velocity magnitude           | 5.264306e-02 | 5.264306e-02  | 5.264306e-02 | 5.264306e-02 | 
+| Velocity magnitude           | 5.264016e-02 | 5.264016e-02  | 5.264016e-02 | 5.264016e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.246992e-08 | 1.246992e-08  | 1.246992e-08 | 1.246992e-08 | 
+| Translational kinetic energy | 1.246854e-08 | 1.246854e-08  | 1.246854e-08 | 1.246854e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 27       Time: 0.135    Time step: 0.005    CFL: 7.81906e-06
+Transient iteration: 27       Time: 0.135    Time step: 0.005    CFL: 6.49794e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -608,13 +608,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.700000e+01 | 
-| Velocity magnitude           | 5.295244e-02 | 5.295244e-02  | 5.295244e-02 | 5.295244e-02 | 
+| Velocity magnitude           | 5.294905e-02 | 5.294905e-02  | 5.294905e-02 | 5.294905e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.261692e-08 | 1.261692e-08  | 1.261692e-08 | 1.261692e-08 | 
+| Translational kinetic energy | 1.261530e-08 | 1.261530e-08  | 1.261530e-08 | 1.261530e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 28       Time: 0.14     Time step: 0.005    CFL: 8.31155e-06
+Transient iteration: 28       Time: 0.14     Time step: 0.005    CFL: 6.91608e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -630,14 +630,14 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.800000e+01 | 
-| Velocity magnitude           | 5.322311e-02 | 5.322311e-02  | 5.322311e-02 | 5.322311e-02 | 
+| Velocity magnitude           | 5.321921e-02 | 5.321921e-02  | 5.321921e-02 | 5.321921e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.274623e-08 | 1.274623e-08  | 1.274623e-08 | 1.274623e-08 | 
+| Translational kinetic energy | 1.274437e-08 | 1.274437e-08  | 1.274437e-08 | 1.274437e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-**********************************************************************************
-Transient iteration: 29       Time: 0.145    Time step: 0.005    CFL: 8.80522e-06
-**********************************************************************************
+*********************************************************************************
+Transient iteration: 29       Time: 0.145    Time step: 0.005    CFL: 7.3349e-06
+*********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -652,13 +652,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.900000e+01 | 
-| Velocity magnitude           | 5.345986e-02 | 5.345986e-02  | 5.345986e-02 | 5.345986e-02 | 
+| Velocity magnitude           | 5.345544e-02 | 5.345544e-02  | 5.345544e-02 | 5.345544e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.285988e-08 | 1.285988e-08  | 1.285988e-08 | 1.285988e-08 | 
+| Translational kinetic energy | 1.285775e-08 | 1.285775e-08  | 1.285775e-08 | 1.285775e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 30       Time: 0.15     Time step: 0.005    CFL: 9.30035e-06
+Transient iteration: 30       Time: 0.15     Time step: 0.005    CFL: 7.75357e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -674,13 +674,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.000000e+01 | 
-| Velocity magnitude           | 5.366675e-02 | 5.366675e-02  | 5.366675e-02 | 5.366675e-02 | 
+| Velocity magnitude           | 5.366182e-02 | 5.366182e-02  | 5.366182e-02 | 5.366182e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.295961e-08 | 1.295961e-08  | 1.295961e-08 | 1.295961e-08 | 
+| Translational kinetic energy | 1.295723e-08 | 1.295723e-08  | 1.295723e-08 | 1.295723e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 31       Time: 0.155    Time step: 0.005    CFL: 9.79715e-06
+Transient iteration: 31       Time: 0.155    Time step: 0.005    CFL: 8.17155e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -696,13 +696,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.100000e+01 | 
-| Velocity magnitude           | 5.384747e-02 | 5.384747e-02  | 5.384747e-02 | 5.384747e-02 | 
+| Velocity magnitude           | 5.384206e-02 | 5.384206e-02  | 5.384206e-02 | 5.384206e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.304704e-08 | 1.304704e-08  | 1.304704e-08 | 1.304704e-08 | 
+| Translational kinetic energy | 1.304442e-08 | 1.304442e-08  | 1.304442e-08 | 1.304442e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 32       Time: 0.16     Time step: 0.005    CFL: 1.02956e-05
+Transient iteration: 32       Time: 0.16     Time step: 0.005    CFL: 8.58837e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -718,13 +718,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.200000e+01 | 
-| Velocity magnitude           | 5.400531e-02 | 5.400531e-02  | 5.400531e-02 | 5.400531e-02 | 
+| Velocity magnitude           | 5.399944e-02 | 5.399944e-02  | 5.399944e-02 | 5.399944e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.312364e-08 | 1.312364e-08  | 1.312364e-08 | 1.312364e-08 | 
+| Translational kinetic energy | 1.312079e-08 | 1.312079e-08  | 1.312079e-08 | 1.312079e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 33       Time: 0.165    Time step: 0.005    CFL: 1.07959e-05
+Transient iteration: 33       Time: 0.165    Time step: 0.005    CFL: 9.00362e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -740,13 +740,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.300000e+01 | 
-| Velocity magnitude           | 5.414313e-02 | 5.414313e-02  | 5.414313e-02 | 5.414313e-02 | 
+| Velocity magnitude           | 5.413683e-02 | 5.413683e-02  | 5.413683e-02 | 5.413683e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.319071e-08 | 1.319071e-08  | 1.319071e-08 | 1.319071e-08 | 
+| Translational kinetic energy | 1.318764e-08 | 1.318764e-08  | 1.318764e-08 | 1.318764e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 34       Time: 0.17     Time step: 0.005    CFL: 1.12976e-05
+Transient iteration: 34       Time: 0.17     Time step: 0.005    CFL: 9.41691e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -762,13 +762,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.400000e+01 | 
-| Velocity magnitude           | 5.426346e-02 | 5.426346e-02  | 5.426346e-02 | 5.426346e-02 | 
+| Velocity magnitude           | 5.425676e-02 | 5.425676e-02  | 5.425676e-02 | 5.425676e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.324940e-08 | 1.324940e-08  | 1.324940e-08 | 1.324940e-08 | 
+| Translational kinetic energy | 1.324613e-08 | 1.324613e-08  | 1.324613e-08 | 1.324613e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 35       Time: 0.175    Time step: 0.005    CFL: 1.17995e-05
+Transient iteration: 35       Time: 0.175    Time step: 0.005    CFL: 9.82753e-06
 **********************************************************************************
 --------------
 Void Fraction
@@ -784,13 +784,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.500000e+01 | 
-| Velocity magnitude           | 5.436851e-02 | 5.436851e-02  | 5.436851e-02 | 5.436851e-02 | 
+| Velocity magnitude           | 5.436143e-02 | 5.436143e-02  | 5.436143e-02 | 5.436143e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.330075e-08 | 1.330075e-08  | 1.330075e-08 | 1.330075e-08 | 
+| Translational kinetic energy | 1.329729e-08 | 1.329729e-08  | 1.329729e-08 | 1.329729e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 36       Time: 0.18     Time step: 0.005    CFL: 1.22998e-05
+Transient iteration: 36       Time: 0.18     Time step: 0.005    CFL: 1.02344e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -806,13 +806,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.600000e+01 | 
-| Velocity magnitude           | 5.446023e-02 | 5.446023e-02  | 5.446023e-02 | 5.446023e-02 | 
+| Velocity magnitude           | 5.445278e-02 | 5.445278e-02  | 5.445278e-02 | 5.445278e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.334567e-08 | 1.334567e-08  | 1.334567e-08 | 1.334567e-08 | 
+| Translational kinetic energy | 1.334202e-08 | 1.334202e-08  | 1.334202e-08 | 1.334202e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 37       Time: 0.185    Time step: 0.005    CFL: 1.27951e-05
+Transient iteration: 37       Time: 0.185    Time step: 0.005    CFL: 1.06357e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -828,14 +828,14 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.700000e+01 | 
-| Velocity magnitude           | 5.454031e-02 | 5.454031e-02  | 5.454031e-02 | 5.454031e-02 | 
+| Velocity magnitude           | 5.453252e-02 | 5.453252e-02  | 5.453252e-02 | 5.453252e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.338495e-08 | 1.338495e-08  | 1.338495e-08 | 1.338495e-08 | 
+| Translational kinetic energy | 1.338112e-08 | 1.338112e-08  | 1.338112e-08 | 1.338112e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
-*********************************************************************************
-Transient iteration: 38       Time: 0.19     Time step: 0.005    CFL: 1.3282e-05
-*********************************************************************************
+**********************************************************************************
+Transient iteration: 38       Time: 0.19     Time step: 0.005    CFL: 1.10294e-05
+**********************************************************************************
 --------------
 Void Fraction
 --------------
@@ -850,13 +850,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.800000e+01 | 
-| Velocity magnitude           | 5.461023e-02 | 5.461023e-02  | 5.461023e-02 | 5.461023e-02 | 
+| Velocity magnitude           | 5.460211e-02 | 5.460211e-02  | 5.460211e-02 | 5.460211e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.341929e-08 | 1.341929e-08  | 1.341929e-08 | 1.341929e-08 | 
+| Translational kinetic energy | 1.341529e-08 | 1.341529e-08  | 1.341529e-08 | 1.341529e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 39       Time: 0.195    Time step: 0.005    CFL: 1.37567e-05
+Transient iteration: 39       Time: 0.195    Time step: 0.005    CFL: 1.14099e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -872,13 +872,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 3.900000e+01 | 
-| Velocity magnitude           | 5.467129e-02 | 5.467129e-02  | 5.467129e-02 | 5.467129e-02 | 
+| Velocity magnitude           | 5.466285e-02 | 5.466285e-02  | 5.466285e-02 | 5.466285e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.344931e-08 | 1.344931e-08  | 1.344931e-08 | 1.344931e-08 | 
+| Translational kinetic energy | 1.344516e-08 | 1.344516e-08  | 1.344516e-08 | 1.344516e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 40       Time: 0.2      Time step: 0.005    CFL: 1.42137e-05
+Transient iteration: 40       Time: 0.2      Time step: 0.005    CFL: 1.17733e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -894,13 +894,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 4.000000e+01 | 
-| Velocity magnitude           | 5.472460e-02 | 5.472460e-02  | 5.472460e-02 | 5.472460e-02 | 
+| Velocity magnitude           | 5.471587e-02 | 5.471587e-02  | 5.471587e-02 | 5.471587e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.347555e-08 | 1.347555e-08  | 1.347555e-08 | 1.347555e-08 | 
+| Translational kinetic energy | 1.347125e-08 | 1.347125e-08  | 1.347125e-08 | 1.347125e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 41       Time: 0.205    Time step: 0.005    CFL: 1.46487e-05
+Transient iteration: 41       Time: 0.205    Time step: 0.005    CFL: 1.21188e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -916,13 +916,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 4.100000e+01 | 
-| Velocity magnitude           | 5.477115e-02 | 5.477115e-02  | 5.477115e-02 | 5.477115e-02 | 
+| Velocity magnitude           | 5.476214e-02 | 5.476214e-02  | 5.476214e-02 | 5.476214e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.349849e-08 | 1.349849e-08  | 1.349849e-08 | 1.349849e-08 | 
+| Translational kinetic energy | 1.349405e-08 | 1.349405e-08  | 1.349405e-08 | 1.349405e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 42       Time: 0.21     Time step: 0.005    CFL: 1.50594e-05
+Transient iteration: 42       Time: 0.21     Time step: 0.005    CFL: 1.24477e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -938,13 +938,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 4.200000e+01 | 
-| Velocity magnitude           | 5.481179e-02 | 5.481179e-02  | 5.481179e-02 | 5.481179e-02 | 
+| Velocity magnitude           | 5.480252e-02 | 5.480252e-02  | 5.480252e-02 | 5.480252e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.351852e-08 | 1.351852e-08  | 1.351852e-08 | 1.351852e-08 | 
+| Translational kinetic energy | 1.351395e-08 | 1.351395e-08  | 1.351395e-08 | 1.351395e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 43       Time: 0.215    Time step: 0.005    CFL: 1.54455e-05
+Transient iteration: 43       Time: 0.215    Time step: 0.005    CFL: 1.27616e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -960,13 +960,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 4.300000e+01 | 
-| Velocity magnitude           | 5.484725e-02 | 5.484725e-02  | 5.484725e-02 | 5.484725e-02 | 
+| Velocity magnitude           | 5.483774e-02 | 5.483774e-02  | 5.483774e-02 | 5.483774e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.353602e-08 | 1.353602e-08  | 1.353602e-08 | 1.353602e-08 | 
+| Translational kinetic energy | 1.353133e-08 | 1.353133e-08  | 1.353133e-08 | 1.353133e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 44       Time: 0.22     Time step: 0.005    CFL: 1.58085e-05
+Transient iteration: 44       Time: 0.22     Time step: 0.005    CFL: 1.30628e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -982,13 +982,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 4.400000e+01 | 
-| Velocity magnitude           | 5.487819e-02 | 5.487819e-02  | 5.487819e-02 | 5.487819e-02 | 
+| Velocity magnitude           | 5.486846e-02 | 5.486846e-02  | 5.486846e-02 | 5.486846e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.355130e-08 | 1.355130e-08  | 1.355130e-08 | 1.355130e-08 | 
+| Translational kinetic energy | 1.354649e-08 | 1.354649e-08  | 1.354649e-08 | 1.354649e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 45       Time: 0.225    Time step: 0.005    CFL: 1.61518e-05
+Transient iteration: 45       Time: 0.225    Time step: 0.005    CFL: 1.33687e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -1004,13 +1004,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 4.500000e+01 | 
-| Velocity magnitude           | 5.490516e-02 | 5.490516e-02  | 5.490516e-02 | 5.490516e-02 | 
+| Velocity magnitude           | 5.489526e-02 | 5.489526e-02  | 5.489526e-02 | 5.489526e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.356462e-08 | 1.356462e-08  | 1.356462e-08 | 1.356462e-08 | 
+| Translational kinetic energy | 1.355973e-08 | 1.355973e-08  | 1.355973e-08 | 1.355973e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 46       Time: 0.23     Time step: 0.005    CFL: 1.64988e-05
+Transient iteration: 46       Time: 0.23     Time step: 0.005    CFL: 1.36962e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -1026,13 +1026,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 4.600000e+01 | 
-| Velocity magnitude           | 5.492866e-02 | 5.492866e-02  | 5.492866e-02 | 5.492866e-02 | 
+| Velocity magnitude           | 5.491863e-02 | 5.491863e-02  | 5.491863e-02 | 5.491863e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.357624e-08 | 1.357624e-08  | 1.357624e-08 | 1.357624e-08 | 
+| Translational kinetic energy | 1.357128e-08 | 1.357128e-08  | 1.357128e-08 | 1.357128e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 47       Time: 0.235    Time step: 0.005    CFL: 1.68731e-05
+Transient iteration: 47       Time: 0.235    Time step: 0.005    CFL: 1.40161e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -1048,13 +1048,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 4.700000e+01 | 
-| Velocity magnitude           | 5.494914e-02 | 5.494914e-02  | 5.494914e-02 | 5.494914e-02 | 
+| Velocity magnitude           | 5.493902e-02 | 5.493902e-02  | 5.493902e-02 | 5.493902e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.358636e-08 | 1.358636e-08  | 1.358636e-08 | 1.358636e-08 | 
+| Translational kinetic energy | 1.358136e-08 | 1.358136e-08  | 1.358136e-08 | 1.358136e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 48       Time: 0.24     Time step: 0.005    CFL: 1.72424e-05
+Transient iteration: 48       Time: 0.24     Time step: 0.005    CFL: 1.43282e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -1070,13 +1070,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 4.800000e+01 | 
-| Velocity magnitude           | 5.496698e-02 | 5.496698e-02  | 5.496698e-02 | 5.496698e-02 | 
+| Velocity magnitude           | 5.495680e-02 | 5.495680e-02  | 5.495680e-02 | 5.495680e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.359518e-08 | 1.359518e-08  | 1.359518e-08 | 1.359518e-08 | 
+| Translational kinetic energy | 1.359015e-08 | 1.359015e-08  | 1.359015e-08 | 1.359015e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 49       Time: 0.245    Time step: 0.005    CFL: 1.76042e-05
+Transient iteration: 49       Time: 0.245    Time step: 0.005    CFL: 1.46326e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -1092,13 +1092,13 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 4.900000e+01 | 
-| Velocity magnitude           | 5.498251e-02 | 5.498251e-02  | 5.498251e-02 | 5.498251e-02 | 
+| Velocity magnitude           | 5.497231e-02 | 5.497231e-02  | 5.497231e-02 | 5.497231e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.360287e-08 | 1.360287e-08  | 1.360287e-08 | 1.360287e-08 | 
+| Translational kinetic energy | 1.359782e-08 | 1.359782e-08  | 1.359782e-08 | 1.359782e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
 
 **********************************************************************************
-Transient iteration: 50       Time: 0.25     Time step: 0.005    CFL: 1.79548e-05
+Transient iteration: 50       Time: 0.25     Time step: 0.005    CFL: 1.49303e-05
 **********************************************************************************
 --------------
 Void Fraction
@@ -1114,7 +1114,7 @@ Particle statistics
 --------------------
 | Variable                     | Min          | Max           | Average      | Total        | 
 | Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 5.000000e+01 | 
-| Velocity magnitude           | 5.499605e-02 | 5.499605e-02  | 5.499605e-02 | 5.499605e-02 | 
+| Velocity magnitude           | 5.498584e-02 | 5.498584e-02  | 5.498584e-02 | 5.498584e-02 | 
 | Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
-| Translational kinetic energy | 1.360957e-08 | 1.360957e-08  | 1.360957e-08 | 1.360957e-08 | 
+| Translational kinetic energy | 1.360451e-08 | 1.360451e-08  | 1.360451e-08 | 1.360451e-08 | 
 | Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
