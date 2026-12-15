@@ -63,7 +63,7 @@ This simulation computes the stationary electromagnetic field in the waveguide f
 with the parameters of the problem:
 
 - Dielectric characteristics of the medium : :math:`\mu_{\mathrm{r}}` the relative permeability and :math:`\varepsilon_{\mathrm{r,eff}}` the effective relative permittivity. This characteristic is noted "effective" because it takes into account the electric conductivity.   
-- Excitation: :math:`\mathbf{J}` the current density and :math:`\omega = \frac{L2\pi f}{c}` the angular frequency of the electromagnetic wave normalized by the speed of light in the void :math:`c`.
+- Excitation: :math:`\mathbf{J}` the electric current density and :math:`\omega = \frac{L2\pi f}{c}` the angular frequency of the electromagnetic wave normalized by the speed of light in the void :math:`c`.
 
 
 When solving a time-harmonic electromagnetic problem with Lethe, there are 12 unknowns: six for :math:`\mathbf{E}` and :math:`\mathbf{H}` fields (the real and imaginary parts in each of the three spatial directions). 

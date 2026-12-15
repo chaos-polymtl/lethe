@@ -21,7 +21,7 @@ where:
 * :math:`\mathbf{E}` is the electric field intensity;
 * :math:`\mathbf{H}` is the magnetic field intensity;
 * :math:`\rho_f` is the free electric charge density;
-* :math:`\mathbf{J}_f` is the free current density, and :math:`t` is time.
+* :math:`\mathbf{J}_f` is the free electric current density, and :math:`t` is time.
 
 For linear medium, the electromagnetic fluxes and current can be related to their intensity with the following constitutive relations:
 
@@ -32,7 +32,7 @@ For linear medium, the electromagnetic fluxes and current can be related to thei
     \mathbf{J}_f &= \sigma_e \mathbf{E} + \mathbf{J}_{\mathrm{ext}}
     \end{align*}
     
-where :math:`\varepsilon_{\mathrm{em}}` is the permittivity, :math:`\mu_{\mathrm{em}}` is the permeability, :math:`\sigma_e` is the conductivity of the medium and :math:`\mathbf{J}_{\mathrm{ext}}` is the externally applied current density. When one is confronted with oscillating electromagnetic fields, a simplification that is commonly made is to consider the fields and exciting currents as time harmonic, `i.e.` they can be expressed as [1]_:
+where :math:`\varepsilon_{\mathrm{em}}` is the permittivity, :math:`\mu_{\mathrm{em}}` is the permeability, :math:`\sigma_e` is the conductivity of the medium and :math:`\mathbf{J}_{\mathrm{ext}}` is the externally applied electric current density. When one is confronted with oscillating electromagnetic fields, a simplification that is commonly made is to consider the fields and exciting currents as time harmonic, `i.e.` they can be expressed as [1]_:
 
 .. math::
     \begin{align*}
@@ -60,10 +60,10 @@ For numerical purposes, in Lethe, the time-harmonic Maxwell's equations are solv
 
 .. math::
     \begin{align*}
-    \nabla \times \mathbf{E} -i\omega \mu_r \mathbf{H} &= 0,\\
+    \nabla \times \mathbf{E} -i\omega \mu_r \mathbf{H} &= -\mathbf{M},\\
     \nabla \times \mathbf{H} + i\omega \varepsilon_{r,\mathrm{eff}} \mathbf{E} &=  \mathbf{J}_{\mathrm{ext}},
     \end{align*}
-    
-where :math:`\mu_r` is the relative permeability and :math:`\varepsilon_{r,\mathrm{eff}}` is the effective relative permittivity of the medium. 
+
+where :math:`\mu_r` is the relative permeability and :math:`\varepsilon_{r,\mathrm{eff}}` is the effective relative permittivity of the medium. :math:`\mathbf{M}` is an imposed magnetic current density. It is zero in physical problems, since no magnetic charges, and therefore no magnetic currents, have been observed. It is nevertheless a useful mathematical tool: it acts as an equivalent source, and it allows the electric and magnetic fields to be imposed independently, for example to verify the solver with manufactured solutions.
 
 .. [1] Lethe uses the physicist convention for the wave propagation, which describes a traveling wave as :math:`e^{i (\mathbf{k}\cdot \mathbf{x} - \omega t)}`. This has some implications on the sign at multiple places in the equations, and the user should be aware of this when comparing with other references.
