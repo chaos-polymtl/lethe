@@ -5,8 +5,8 @@ Mortar Interface
 Rotor grid angle:    1.000000e+00 rad 
 Rotor grid velocity: 0.000000e+00 rad/time 
 
-   Number of active cells:       1280
-   Number of degrees of freedom: 6691
+   Number of active cells:       320
+   Number of degrees of freedom: 4131
    Volume of triangulation:      4.000000e+00
 
 *****************************
@@ -24,8 +24,8 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: 5.407567e-05 s^-1
-Max local continuity error: 1.866414e-04 s^-1
+Global continuity equation error: 1.448351e-04 s^-1
+Max local continuity error: 3.139188e-04 s^-1
 
 *****************************
 Steady iteration:        2/3
@@ -36,8 +36,8 @@ Mortar Interface
 Rotor grid angle:    1.000000e+00 rad 
 Rotor grid velocity: 0.000000e+00 rad/time 
 
-   Number of active cells:       5120
-   Number of degrees of freedom: 26179
+   Number of active cells:       1280
+   Number of degrees of freedom: 15939
    Volume of triangulation:      4.000000e+00
 --------------
 Void Fraction
@@ -45,8 +45,8 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: 1.527385e-05 s^-1
-Max local continuity error: 4.900275e-05 s^-1
+Global continuity equation error: 3.993277e-05 s^-1
+Max local continuity error: 5.804139e-05 s^-1
 
 *****************************
 Steady iteration:        3/3
@@ -57,8 +57,8 @@ Mortar Interface
 Rotor grid angle:    1.000000e+00 rad 
 Rotor grid velocity: 0.000000e+00 rad/time 
 
-   Number of active cells:       20480
-   Number of degrees of freedom: 103555
+   Number of active cells:       5120
+   Number of degrees of freedom: 62595
    Volume of triangulation:      4.000000e+00
 --------------
 Void Fraction
@@ -66,9 +66,9 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: 4.016065e-06 s^-1
-Max local continuity error: 1.251011e-05 s^-1
+Global continuity equation error: 1.026524e-05 s^-1
+Max local continuity error: 1.509502e-05 s^-1
 cells  error_velocity    error_pressure   
- 1280 1.098575e-02    - 1.633499e-01    - 
- 5120 2.761316e-03 1.99 5.634582e-02 1.54 
-20480 6.895071e-04 2.00 1.953348e-02 1.53 
+  320 3.969675e-02    - 5.361771e-01    - 
+ 1280 1.020582e-02 1.96 1.679481e-01 1.67 
+ 5120 2.566101e-03 1.99 5.370024e-02 1.65 
