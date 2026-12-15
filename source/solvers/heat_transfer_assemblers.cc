@@ -247,14 +247,11 @@ HeatTransferAssemblerBDF<dim>::assemble_matrix(
           bdf_coefs[p] * previous_enthalpy_values[p - 1][q];
       strong_residual[q] += rho * enthalpy_time_derivative;
 
-      // The derivative of the time term with respect to T is rho * b_0 * dH/dT
-      const double rho_enthalpy_derivative_with_temperature =
-        rho * scratch_data.enthalpy_derivative_with_temperature[q];
-
       for (unsigned int j = 0; j < n_dofs; ++j)
         {
-          strong_jacobian[q][j] += rho_enthalpy_derivative_with_temperature *
-                                   bdf_coefs[0] * scratch_data.phi_T[q][j];
+          strong_jacobian[q][j] +=
+            rho * scratch_data.enthalpy_derivative_with_temperature[q] *
+            bdf_coefs[0] * scratch_data.phi_T[q][j];
         }
 
       const double tau_ggls =
@@ -271,8 +268,9 @@ HeatTransferAssemblerBDF<dim>::assemble_matrix(
               const double phi_T_j      = scratch_data.phi_T[q][j];
               const auto   grad_phi_T_j = scratch_data.grad_phi_T[q][j];
 
-              local_matrix(i, j) += rho_enthalpy_derivative_with_temperature *
-                                    phi_T_j * phi_T_i * bdf_coefs[0] * JxW[q];
+              local_matrix(i, j) +=
+                rho * scratch_data.enthalpy_derivative_with_temperature[q] *
+                phi_T_j * phi_T_i * bdf_coefs[0] * JxW[q];
 
               if (GGLS)
                 {
