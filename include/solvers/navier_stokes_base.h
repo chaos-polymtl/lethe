@@ -463,6 +463,35 @@ protected:
   refine_mesh_adaptive();
 
   /**
+   * @brief Estimate the velocity error from the strong residual of the steady
+   * Navier-Stokes equations.
+   *
+   * The momentum and continuity residuals are
+   * \f$\mathbf{R}_M = (\mathbf{u}_h \cdot \nabla)\mathbf{u}_h + \nabla p_h -
+   * \nu \Delta \mathbf{u}_h - \mathbf{f} + m \mathbf{u}_h\f$ and
+   * \f$R_C = \nabla \cdot \mathbf{u}_h - m\f$, with \f$m\f$ the mass source.
+   * The residual estimator is
+   * \f[
+   * \eta_K^2 = \frac{1}{\nu} \left( h_K^2 \|\mathbf{R}_M\|_K^2 + \nu^2
+   * \eta_{\mathrm{Kelly},K}^2 \right) + \nu \|R_C\|_K^2,
+   * \f]
+   * where \f$\eta_{\mathrm{Kelly},K}\f$ holds the jumps of the normal
+   * derivative of the velocity. The VMS estimator is the norm of the
+   * subgrid-scale velocity, \f$\eta_K = \|\tau \mathbf{R}_M\|_K\f$, with the
+   * steady stabilization parameter \f$\tau\f$.
+   *
+   * @param[in] error_estimator Estimator to use, residual or vms.
+   * @param[in] locally_relevant_solution Present solution with ghost values.
+   * @param[out] estimated_error_per_cell Error estimate of each active cell.
+   */
+  void
+  estimate_velocity_error_from_residual(
+    const Parameters::MultipleAdaptationParameters::ErrorEstimator
+                      error_estimator,
+    const VectorType &locally_relevant_solution,
+    Vector<float>    &estimated_error_per_cell);
+
+  /**
    * @brief Allow the uniform refinement of all the mesh.
    */
   void

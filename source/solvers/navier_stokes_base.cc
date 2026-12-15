@@ -16,6 +16,7 @@
 #include <solvers/postprocessing_velocities.h>
 #include <solvers/postprocessors.h>
 #include <solvers/solid_constraints.h>
+#include <solvers/stabilization.h>
 
 #include <deal.II/distributed/fully_distributed_tria.h>
 #include <deal.II/distributed/grid_refinement.h>
@@ -25,6 +26,7 @@
 #include <deal.II/fe/fe_q.h>
 #include <deal.II/fe/fe_q_bubbles.h>
 #include <deal.II/fe/fe_simplex_p.h>
+#include <deal.II/fe/fe_values.h>
 
 #include <deal.II/grid/tria_iterator.h>
 
@@ -1022,22 +1024,28 @@ NavierStokesBase<dim, VectorType, DofsType>::refine_mesh_adaptive()
         }
       else if (ivar.first == Variable::velocity)
         {
-          AssertThrow(
-            error_indicator_type ==
-              Parameters::MultipleAdaptationParameters::ErrorEstimator::kelly,
-            ExcMessage(
-              "For the velocity variable, only the Kelly error estimator is "
-              "available."));
-
-          KellyErrorEstimator<dim>::estimate(
-            *this->get_mapping(),
-            *this->dof_handler,
-            *this->face_quadrature,
-            typename std::map<types::boundary_id,
-                              const Function<dim, double> *>(),
-            locally_relevant_solution,
-            estimated_error_per_cell,
-            this->fe->component_mask(velocity));
+          using ErrorEstimator =
+            Parameters::MultipleAdaptationParameters::ErrorEstimator;
+          if (error_indicator_type == ErrorEstimator::kelly)
+            KellyErrorEstimator<dim>::estimate(
+              *this->get_mapping(),
+              *this->dof_handler,
+              *this->face_quadrature,
+              typename std::map<types::boundary_id,
+                                const Function<dim, double> *>(),
+              locally_relevant_solution,
+              estimated_error_per_cell,
+              this->fe->component_mask(velocity));
+          else if (error_indicator_type == ErrorEstimator::residual ||
+                   error_indicator_type == ErrorEstimator::vms)
+            estimate_velocity_error_from_residual(error_indicator_type,
+                                                  locally_relevant_solution,
+                                                  estimated_error_per_cell);
+          else
+            AssertThrow(false,
+                        ExcMessage(
+                          "For the velocity variable, only the kelly, "
+                          "residual and vms error estimators are available."));
         }
       else
         {
@@ -1190,6 +1198,161 @@ NavierStokesBase<dim, VectorType, DofsType>::refine_mesh_adaptive()
 
   // Transfer solution
   transfer_solution(solution_transfer, previous_solutions_transfer);
+}
+
+template <int dim, typename VectorType, typename DofsType>
+void
+NavierStokesBase<dim, VectorType, DofsType>::
+  estimate_velocity_error_from_residual(
+    const Parameters::MultipleAdaptationParameters::ErrorEstimator
+                      error_estimator,
+    const VectorType &locally_relevant_solution,
+    Vector<float>    &estimated_error_per_cell)
+{
+  using ErrorEstimator =
+    Parameters::MultipleAdaptationParameters::ErrorEstimator;
+  using TimeSteppingMethod = Parameters::SimulationControl::TimeSteppingMethod;
+
+  // The residual below only holds the steady Navier-Stokes terms of a single
+  // Newtonian fluid of constant density.
+  const auto &properties_manager =
+    this->simulation_parameters.physical_properties_manager;
+  const auto &multiphysics_parameters =
+    this->simulation_parameters.multiphysics;
+  const auto &velocity_sources = this->simulation_parameters.velocity_sources;
+  const TimeSteppingMethod time_stepping_method =
+    this->simulation_parameters.simulation_control.method;
+  const bool residual_is_supported =
+    (time_stepping_method == TimeSteppingMethod::steady ||
+     time_stepping_method == TimeSteppingMethod::steady_bdf) &&
+    properties_manager.get_number_of_fluids() == 1 &&
+    !properties_manager.is_non_newtonian() &&
+    properties_manager.density_is_constant() && !multiphysics_parameters.CLS &&
+    !multiphysics_parameters.cahn_hilliard &&
+    !multiphysics_parameters.thermal_buoyancy_force &&
+    velocity_sources.rotating_frame_type ==
+      Parameters::VelocitySource::RotatingFrameType::none &&
+    velocity_sources.permeability_model ==
+      Parameters::VelocitySource::PermeabilityModel::none &&
+    !this->simulation_parameters.flow_control.enable_flow_control;
+  AssertThrow(
+    residual_is_supported,
+    ExcMessage(
+      "The residual and vms error estimators of the velocity require a steady "
+      "or steady_bdf simulation of a single Newtonian fluid of constant "
+      "density, without CLS, Cahn-Hilliard, thermal buoyancy, velocity "
+      "source or flow control. Use the kelly error estimator otherwise."));
+
+  const double kinematic_viscosity =
+    properties_manager.get_kinematic_viscosity_scale();
+  const FEValuesExtractors::Vector velocity(0);
+  const FEValuesExtractors::Scalar pressure(dim);
+
+  // Face term of the residual estimator: jumps of the normal derivative of the
+  // velocity. The pressure is continuous, so it has no jump.
+  if (error_estimator == ErrorEstimator::residual)
+    KellyErrorEstimator<dim>::estimate(
+      *this->get_mapping(),
+      *this->dof_handler,
+      *this->face_quadrature,
+      typename std::map<types::boundary_id, const Function<dim, double> *>(),
+      locally_relevant_solution,
+      estimated_error_per_cell,
+      this->fe->component_mask(velocity),
+      nullptr,
+      numbers::invalid_unsigned_int,
+      numbers::invalid_subdomain_id,
+      numbers::invalid_material_id,
+      KellyErrorEstimator<dim>::Strategy::face_diameter_over_twice_max_degree);
+  else
+    estimated_error_per_cell = 0.;
+
+  FEValues<dim>      fe_values(*this->get_mapping(),
+                          *this->fe,
+                          *this->cell_quadrature,
+                          update_values | update_gradients | update_hessians |
+                            update_quadrature_points | update_JxW_values);
+  const unsigned int n_q_points = this->cell_quadrature->size();
+
+  std::vector<Tensor<1, dim>> velocity_values(n_q_points);
+  std::vector<Tensor<2, dim>> velocity_gradients(n_q_points);
+  std::vector<Tensor<1, dim>> velocity_laplacians(n_q_points);
+  std::vector<double>         velocity_divergences(n_q_points);
+  std::vector<Tensor<1, dim>> pressure_gradients(n_q_points);
+  std::vector<Vector<double>> source_values(n_q_points,
+                                            Vector<double>(dim + 1));
+
+  for (const auto &cell : this->dof_handler->active_cell_iterators())
+    {
+      if (!cell->is_locally_owned())
+        continue;
+
+      fe_values.reinit(cell);
+      fe_values[velocity].get_function_values(locally_relevant_solution,
+                                              velocity_values);
+      fe_values[velocity].get_function_gradients(locally_relevant_solution,
+                                                 velocity_gradients);
+      fe_values[velocity].get_function_laplacians(locally_relevant_solution,
+                                                  velocity_laplacians);
+      fe_values[velocity].get_function_divergences(locally_relevant_solution,
+                                                   velocity_divergences);
+      fe_values[pressure].get_function_gradients(locally_relevant_solution,
+                                                 pressure_gradients);
+      // The matrix-free solver has no forcing function when the source term is
+      // disabled: the source values then stay zero.
+      if (this->forcing_function)
+        this->forcing_function->vector_value_list(
+          fe_values.get_quadrature_points(), source_values);
+
+      const double h = compute_cell_diameter<dim>(compute_cell_measure_with_JxW(
+                                                    fe_values.get_JxW_values()),
+                                                  this->velocity_fem_degree);
+
+      double momentum_residual_norm_square   = 0.;
+      double continuity_residual_norm_square = 0.;
+      for (unsigned int q = 0; q < n_q_points; ++q)
+        {
+          Tensor<1, dim> force;
+          for (unsigned int d = 0; d < dim; ++d)
+            force[d] = source_values[q](d);
+          const double mass_source = source_values[q](dim);
+
+          const Tensor<1, dim> momentum_residual =
+            velocity_gradients[q] * velocity_values[q] + pressure_gradients[q] -
+            kinematic_viscosity * velocity_laplacians[q] - force +
+            mass_source * velocity_values[q];
+          const double continuity_residual =
+            velocity_divergences[q] - mass_source;
+
+          // The VMS subgrid-scale velocity is -tau R_M. The steady tau is
+          // used, since the transient one tends to the time step.
+          const double momentum_weight =
+            error_estimator == ErrorEstimator::vms ?
+              Utilities::fixed_power<2>(calculate_navier_stokes_gls_tau_steady(
+                velocity_values[q].norm(), kinematic_viscosity, h)) :
+              1.;
+
+          momentum_residual_norm_square += momentum_weight *
+                                           momentum_residual.norm_square() *
+                                           fe_values.JxW(q);
+          continuity_residual_norm_square +=
+            Utilities::fixed_power<2>(continuity_residual) * fe_values.JxW(q);
+        }
+
+      const unsigned int cell_index = cell->active_cell_index();
+      if (error_estimator == ErrorEstimator::residual)
+        {
+          const double face_estimate_square = Utilities::fixed_power<2>(
+            kinematic_viscosity * estimated_error_per_cell[cell_index]);
+          estimated_error_per_cell[cell_index] = std::sqrt(
+            (h * h * momentum_residual_norm_square + face_estimate_square) /
+              kinematic_viscosity +
+            kinematic_viscosity * continuity_residual_norm_square);
+        }
+      else
+        estimated_error_per_cell[cell_index] =
+          std::sqrt(momentum_residual_norm_square);
+    }
 }
 
 template <int dim, typename VectorType, typename DofsType>

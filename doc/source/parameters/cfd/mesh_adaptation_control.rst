@@ -14,7 +14,7 @@ This subsection controls the mesh adaptation method, with default values given b
     # For multi-variables refinement, separate the different variables with a comma.
     set variable                 = velocity
 
-    # Choice of error estimator for adaptive refinement. Choices are <kelly|dpg>. For multi-variables refinement, separate the different error estimators with a comma. The order of the error estimators should be the same as the order of the variables defined in the "set variable" parameter.
+    # Choice of error estimator for adaptive refinement. Choices are <kelly|dpg|residual|vms>. For multi-variables refinement, separate the different error estimators with a comma. The order of the error estimators should be the same as the order of the variables defined in the "set variable" parameter.
     set error estimator            = kelly
 
     # Frequency of the mesh refinement
@@ -71,6 +71,13 @@ This subsection controls the mesh adaptation method, with default values given b
 		* coarsened if coarsening is necessary for *all* variables
 
 * The error estimator for adaptive mesh refinement is specified with the ``set error estimator`` parameter. The main available error estimator at the moment is ``kelly`` which uses a `kelly error estimator <https://www.dealii.org/current/doxygen/deal.II/classKellyErrorEstimator.html>`_ to decide which cell are refined, by estimating the error per cell for a given variable. This estimator is available for all physics. The second error estimator is the ``dpg`` error estimator, which is only available for the electromagnetics physics, and uses the built-in error estimator of the `DPG method <https://www.cambridge.org/core/journals/acta-numerica/article/discontinuous-petrovgalerkin-method/71BCF32CDE92B0924051FA31E8F54DC2>`_ to decide which cell are refined. In case of multiple variables, the user can also choose to use different error estimators for each variables (e.g. ``set error estimator = kelly,dpg``). 
+
+* For the ``velocity`` variable, two estimators based on the strong residual of the Navier-Stokes equations are also available. With the momentum residual :math:`\mathbf{R}_M = (\mathbf{u}_h \cdot \nabla)\mathbf{u}_h + \nabla p_h - \nu \Delta \mathbf{u}_h - \mathbf{f}` and the continuity residual :math:`R_C = \nabla \cdot \mathbf{u}_h`:
+
+  * ``residual`` is the explicit residual estimator `(Verfürth, 2013) <https://doi.org/10.1093/acprof:oso/9780199679423.001.0001>`_, :math:`\eta_K^2 = \frac{1}{\nu} \left( h_K^2 \|\mathbf{R}_M\|_K^2 + \nu^2 \eta_{\mathrm{Kelly},K}^2 \right) + \nu \|R_C\|_K^2`, where :math:`\eta_{\mathrm{Kelly},K}` holds the jumps of the normal derivative of the velocity across the faces of cell :math:`K`. It adds the cell residual to the ``kelly`` estimator.
+  * ``vms`` is the norm of the subgrid-scale velocity of the variational multiscale method `(Hauke et al., 2006) <https://doi.org/10.1016/j.cma.2005.05.029>`_, :math:`\eta_K = \|\tau \mathbf{R}_M\|_K`, with :math:`\tau` the steady stabilization parameter. It weighs the residual according to the local cell Reynolds number.
+
+  Both require a ``steady`` or ``steady_bdf`` simulation of a single Newtonian fluid of constant density, without CLS, Cahn-Hilliard, thermal buoyancy, velocity source, flow control or VANS.
 
 * The frequency at which the mesh is refined is controlled with the ``frequency`` parameter. If ``set frequency = 1``, the mesh is refined at every iteration. 
 	* For transient simulation, this means at every time step.

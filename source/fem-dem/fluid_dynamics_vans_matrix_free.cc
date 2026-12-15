@@ -593,6 +593,18 @@ FluidDynamicsVANSMatrixFree<dim, PropertiesIndex>::FluidDynamicsVANSMatrixFree(
     !this->cfd_dem_simulation_parameters.cfd_parameters.mesh.simplex,
     ExcMessage("The VANS matrix-free solver does not support simplex meshes."));
 
+  // The residual and vms error estimators use the residual of the
+  // Navier-Stokes equations, not that of the VANS equations.
+  for (const auto &adaptation_variable :
+       param.cfd_parameters.mesh_adaptation.variables)
+    AssertThrow(
+      adaptation_variable.second.error_estimator !=
+          Parameters::MultipleAdaptationParameters::ErrorEstimator::residual &&
+        adaptation_variable.second.error_estimator !=
+          Parameters::MultipleAdaptationParameters::ErrorEstimator::vms,
+      ExcMessage("The residual and vms error estimators are not available "
+                 "for the VANS equations. Use the kelly error estimator."));
+
   // The VANS operator only implements the BDF time integration.
   AssertThrow(
     !time_stepping_is_sdirk(param.cfd_parameters.simulation_control.method),

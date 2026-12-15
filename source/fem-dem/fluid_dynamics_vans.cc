@@ -47,6 +47,18 @@ FluidDynamicsVANS<dim, PropertiesIndex>::FluidDynamicsVANS(
                   Parameters::SimulationControl::TimeSteppingMethod::steady,
               NotSupportedMeshAdaptationMethod());
 
+  // The residual and vms error estimators use the residual of the
+  // Navier-Stokes equations, not that of the VANS equations.
+  for (const auto &adaptation_variable :
+       nsparam.cfd_parameters.mesh_adaptation.variables)
+    AssertThrow(
+      adaptation_variable.second.error_estimator !=
+          Parameters::MultipleAdaptationParameters::ErrorEstimator::residual &&
+        adaptation_variable.second.error_estimator !=
+          Parameters::MultipleAdaptationParameters::ErrorEstimator::vms,
+      ExcMessage("The residual and vms error estimators are not available "
+                 "for the VANS equations. Use the kelly error estimator."));
+
   // Make the projected particle fields available to the other physics through
   // the multiphysics interface.
   this->multiphysics->enable_projected_particle_fields(

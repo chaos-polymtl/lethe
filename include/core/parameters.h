@@ -2110,7 +2110,9 @@ namespace Parameters
     enum class ErrorEstimator : std::int8_t
     {
       kelly,
-      dpg
+      dpg,
+      residual,
+      vms
     } error_estimator = ErrorEstimator::kelly;
 
     // Coarsening fraction
