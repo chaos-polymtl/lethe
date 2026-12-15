@@ -12,8 +12,8 @@
 #   3. the mean and standard deviation of the particle temperature against the
 #      radial position r / R, where r is the distance to the axis of the drum
 #      and R its radius, and against the axial position l / H, where l is the
-#      distance to the bottom end cap and H the length of the drum, at a few
-#      times.
+#      distance to the middle of the drum along its axis and H the length of
+#      the drum, so that l / H goes from -0.5 to 0.5, at a few times.
 # The figures and the time evolution (heating-time-series.dat) are written in
 # the folder where the script is launched.
 #
@@ -263,8 +263,10 @@ drum_length = z_top - z_bottom
 n_radial_bins = round(drum_radius / radial_bin_width)
 radial_edges = np.linspace(0.0, drum_radius, n_radial_bins + 1)
 radial_centers = 0.5 * (radial_edges[1:] + radial_edges[:-1])
+drum_middle = 0.5 * (z_bottom + z_top)
 n_axial_bins = round(drum_length / axial_bin_width)
-axial_edges = np.linspace(0.0, drum_length, n_axial_bins + 1)
+axial_edges = np.linspace(-0.5 * drum_length, 0.5 * drum_length,
+                          n_axial_bins + 1)
 axial_centers = 0.5 * (axial_edges[1:] + axial_edges[:-1])
 
 # One color per time, from the palette, the lightest color excluded
@@ -300,8 +302,8 @@ for column, profile_time in enumerate(profile_times):
     ax_radial.set_xlabel("$r/R$")
     ax_radial.grid()
 
-    # Axial position l, measured from the bottom end cap
-    mean, std = binned_mean_and_std(z - z_bottom, temperature, axial_edges)
+    # Axial position l, measured from the middle of the drum
+    mean, std = binned_mean_and_std(z - drum_middle, temperature, axial_edges)
     ax_axial = axes[1, column]
     plot_mean_and_std(ax_axial, axial_centers / drum_length, mean, std, color)
     ax_axial.set_xlabel("$l/H$")
