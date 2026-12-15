@@ -131,6 +131,7 @@ end
 subsection post-processing
   set calculate algebraic melt volume = true
   set calculate geometric melt volume = true
+  set melting temperature             = 29.8
   set verbosity                       = verbose
 end
 
