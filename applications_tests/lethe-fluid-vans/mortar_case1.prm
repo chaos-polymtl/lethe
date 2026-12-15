@@ -18,7 +18,7 @@ set dimension = 2
 
 subsection simulation control
   set method            = steady
-  set number mesh adapt = 5
+  set number mesh adapt = 2
   set output frequency  = 0
 end
 
