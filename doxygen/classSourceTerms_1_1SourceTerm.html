@@ -115,6 +115,8 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a11361ed93adec8f0625a1dfddc00fff3" id="r_a11361ed93adec8f0625a1dfddc00fff3"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; Functions::ParsedFunction&lt; dim &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11361ed93adec8f0625a1dfddc00fff3">tracer_source</a></td></tr>
 <tr class="memitem:a2e8de0e3a9ed2d5fb0cca282e358cbb6" id="r_a2e8de0e3a9ed2d5fb0cca282e358cbb6"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; Functions::ParsedFunction&lt; dim &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e8de0e3a9ed2d5fb0cca282e358cbb6">cahn_hilliard_source</a></td></tr>
 <tr class="memitem:a6f2c43f47aef68d1e7ea21ae2578439d" id="r_a6f2c43f47aef68d1e7ea21ae2578439d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structParameters_1_1QMOMFunctions.html">Parameters::QMOMFunctions</a>&lt; dim &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f2c43f47aef68d1e7ea21ae2578439d">qmom_source</a></td></tr>
+<tr class="memitem:aeaf3d28be08c66214796b551d3189013" id="r_aeaf3d28be08c66214796b551d3189013"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; Functions::ParsedFunction&lt; dim &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeaf3d28be08c66214796b551d3189013">electromagnetics_electric_current_density</a></td></tr>
+<tr class="memitem:a1541fd28be18e502670d2bde551e984b" id="r_a1541fd28be18e502670d2bde551e984b"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; Functions::ParsedFunction&lt; dim &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1541fd28be18e502670d2bde551e984b">electromagnetics_magnetic_current_density</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim&gt;<br />
@@ -148,7 +150,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00035">35</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
 
-<p class="reference">References <a class="el" href="source__terms_8h_source.html#l00075">cahn_hilliard_source</a>, <a class="el" href="source__terms_8h_source.html#l00069">heat_transfer_source</a>, <a class="el" href="source__terms_8h_source.html#l00066">navier_stokes_source</a>, and <a class="el" href="source__terms_8h_source.html#l00072">tracer_source</a>.</p>
+<p class="reference">References <a class="el" href="source__terms_8h_source.html#l00079">cahn_hilliard_source</a>, <a class="el" href="source__terms_8h_source.html#l00088">electromagnetics_electric_current_density</a>, <a class="el" href="source__terms_8h_source.html#l00094">electromagnetics_magnetic_current_density</a>, <a class="el" href="source__terms_8h_source.html#l00073">heat_transfer_source</a>, <a class="el" href="source__terms_8h_source.html#l00070">navier_stokes_source</a>, and <a class="el" href="source__terms_8h_source.html#l00076">tracer_source</a>.</p>
 
 </div>
 </div>
@@ -186,9 +188,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00083">83</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00099">99</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
 
-<p class="reference">References <a class="el" href="source__terms_8h_source.html#l00075">cahn_hilliard_source</a>, <a class="el" href="parameters__multiphysics_8cc_source.html#l01450">Parameters::QMOMFunctions&lt; dim &gt;::declare_parameters()</a>, <a class="el" href="source__terms_8h_source.html#l00063">enable</a>, <a class="el" href="source__terms_8h_source.html#l00069">heat_transfer_source</a>, <a class="el" href="source__terms_8h_source.html#l00066">navier_stokes_source</a>, and <a class="el" href="source__terms_8h_source.html#l00072">tracer_source</a>.</p>
+<p class="reference">References <a class="el" href="source__terms_8h_source.html#l00079">cahn_hilliard_source</a>, <a class="el" href="parameters__multiphysics_8cc_source.html#l01450">Parameters::QMOMFunctions&lt; dim &gt;::declare_parameters()</a>, <a class="el" href="source__terms_8h_source.html#l00088">electromagnetics_electric_current_density</a>, <a class="el" href="source__terms_8h_source.html#l00094">electromagnetics_magnetic_current_density</a>, <a class="el" href="source__terms_8h_source.html#l00067">enable</a>, <a class="el" href="source__terms_8h_source.html#l00073">heat_transfer_source</a>, <a class="el" href="source__terms_8h_source.html#l00070">navier_stokes_source</a>, and <a class="el" href="source__terms_8h_source.html#l00076">tracer_source</a>.</p>
 
 </div>
 </div>
@@ -225,9 +227,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00116">116</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00141">141</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
 
-<p class="reference">References <a class="el" href="source__terms_8h_source.html#l00075">cahn_hilliard_source</a>, <a class="el" href="source__terms_8h_source.html#l00063">enable</a>, <a class="el" href="source__terms_8h_source.html#l00069">heat_transfer_source</a>, <a class="el" href="source__terms_8h_source.html#l00066">navier_stokes_source</a>, <a class="el" href="source__terms_8h_source.html#l00078">qmom_source</a>, and <a class="el" href="source__terms_8h_source.html#l00072">tracer_source</a>.</p>
+<p class="reference">References <a class="el" href="source__terms_8h_source.html#l00079">cahn_hilliard_source</a>, <a class="el" href="source__terms_8h_source.html#l00088">electromagnetics_electric_current_density</a>, <a class="el" href="source__terms_8h_source.html#l00094">electromagnetics_magnetic_current_density</a>, <a class="el" href="source__terms_8h_source.html#l00067">enable</a>, <a class="el" href="source__terms_8h_source.html#l00073">heat_transfer_source</a>, <a class="el" href="source__terms_8h_source.html#l00070">navier_stokes_source</a>, <a class="el" href="source__terms_8h_source.html#l00082">qmom_source</a>, and <a class="el" href="source__terms_8h_source.html#l00076">tracer_source</a>.</p>
 
 </div>
 </div>
@@ -248,7 +250,45 @@ template&lt;int dim&gt; </div>
 
 <p>Cahn-Hilliard source. </p>
 
-<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00075">75</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00079">79</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
+
+</div>
+</div>
+<a id="aeaf3d28be08c66214796b551d3189013" name="aeaf3d28be08c66214796b551d3189013"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeaf3d28be08c66214796b551d3189013">&#9670;&#160;</a></span>electromagnetics_electric_current_density</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;Functions::ParsedFunction&lt;dim&gt; &gt; <a class="el" href="classSourceTerms_1_1SourceTerm.html">SourceTerms::SourceTerm</a>&lt; dim &gt;::electromagnetics_electric_current_density</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time-harmonic Maxwell source: imposed electric current density (phasor) with components (J_x_real, J_y_real, J_z_real, J_x_imag, J_y_imag, J_z_imag) </p>
+
+<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00088">88</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
+
+</div>
+</div>
+<a id="a1541fd28be18e502670d2bde551e984b" name="a1541fd28be18e502670d2bde551e984b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1541fd28be18e502670d2bde551e984b">&#9670;&#160;</a></span>electromagnetics_magnetic_current_density</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;Functions::ParsedFunction&lt;dim&gt; &gt; <a class="el" href="classSourceTerms_1_1SourceTerm.html">SourceTerms::SourceTerm</a>&lt; dim &gt;::electromagnetics_magnetic_current_density</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time-harmonic Maxwell source: imposed magnetic current density (phasor) with components (M_x_real, M_y_real, M_z_real, M_x_imag, M_y_imag, M_z_imag) </p>
+
+<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00094">94</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
 
 </div>
 </div>
@@ -268,7 +308,7 @@ template&lt;int dim&gt; </div>
 
 <p>Enable the Navier-Stokes source term. </p>
 
-<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00063">63</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00067">67</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
 
 </div>
 </div>
@@ -288,7 +328,7 @@ template&lt;int dim&gt; </div>
 
 <p>Heat transfer source. </p>
 
-<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00069">69</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00073">73</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
 
 </div>
 </div>
@@ -308,7 +348,7 @@ template&lt;int dim&gt; </div>
 
 <p>Velocity-pressure components. </p>
 
-<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00066">66</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00070">70</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
 
 </div>
 </div>
@@ -328,7 +368,7 @@ template&lt;int dim&gt; </div>
 
 <p><a class="el" href="classQMOM.html" title="Quadrature method of moments (QMOM), solved as an auxiliary physics coupled to the fluid dynamics sol...">QMOM</a> source: scalars and particle size distribution of the moments. </p>
 
-<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00078">78</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00082">82</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
 
 </div>
 </div>
@@ -348,7 +388,7 @@ template&lt;int dim&gt; </div>
 
 <p><a class="el" href="classTracer.html">Tracer</a> source. </p>
 
-<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00072">72</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="source__terms_8h_source.html#l00076">76</a> of file <a class="el" href="source__terms_8h_source.html">source_terms.h</a>.</p>
 
 </div>
 </div>

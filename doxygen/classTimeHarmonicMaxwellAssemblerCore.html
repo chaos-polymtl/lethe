@@ -120,7 +120,8 @@ class TimeHarmonicMaxwellAssemblerCore&lt; dim &gt;</div><p>Class that assembles
 <li>the interior bilinear form in the matrix \(B\):   \((i\omega\varepsilon \mathbf{E}, \mathbf{F}) + (\mathbf{H}, \nabla
   \times \mathbf{F}) + (\mathbf{E}, \nabla \times \mathbf{I}) -
   (i\omega\mu \mathbf{H}, \mathbf{I})\);</li>
-<li>the interior load vector \(l\), which is zero since no volume source term is considered at the moment.</li>
+<li>the imposed electric and magnetic current densities in the interior load vector \(l\):  \((\mathbf{J}, \mathbf{F}) - (\mathbf{M},
+  \mathbf{I})\).</li>
 </ul>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
@@ -129,7 +130,7 @@ class TimeHarmonicMaxwellAssemblerCore&lt; dim &gt;</div><p>Class that assembles
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="time__harmonic__maxwell__assemblers_8h_source.html#l00285">285</a> of file <a class="el" href="time__harmonic__maxwell__assemblers_8h_source.html">time_harmonic_maxwell_assemblers.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="time__harmonic__maxwell__assemblers_8h_source.html#l00286">286</a> of file <a class="el" href="time__harmonic__maxwell__assemblers_8h_source.html">time_harmonic_maxwell_assemblers.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad89297b7d6da0e4b123d7ae347f6e35d" name="ad89297b7d6da0e4b123d7ae347f6e35d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad89297b7d6da0e4b123d7ae347f6e35d">&#9670;&#160;</a></span>TimeHarmonicMaxwellAssemblerCore()</h2>
@@ -203,7 +204,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="time__harmonic__maxwell__assemblers_8cc_source.html#l00506">506</a> of file <a class="el" href="time__harmonic__maxwell__assemblers_8cc_source.html">time_harmonic_maxwell_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00353">DPGCopyData::B_matrix</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00503">TimeHarmonicMaxwellScratchData&lt; dim &gt;::curl_phi_test</a>, <a class="el" href="copy__data_8h_source.html#l00351">DPGCopyData::G_matrix</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00483">TimeHarmonicMaxwellScratchData&lt; dim &gt;::iweps_JxW_container</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00485">TimeHarmonicMaxwellScratchData&lt; dim &gt;::iwmu_JxW_container</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00477">TimeHarmonicMaxwellScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00479">TimeHarmonicMaxwellScratchData&lt; dim &gt;::JxW_FF_container</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00481">TimeHarmonicMaxwellScratchData&lt; dim &gt;::JxW_II_container</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00446">TimeHarmonicMaxwellScratchData&lt; dim &gt;::n_base_functions_test</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00448">TimeHarmonicMaxwellScratchData&lt; dim &gt;::n_base_functions_trial_interior</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00442">TimeHarmonicMaxwellScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00501">TimeHarmonicMaxwellScratchData&lt; dim &gt;::phi_test</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00505">TimeHarmonicMaxwellScratchData&lt; dim &gt;::phi_trial_interior</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00457">TimeHarmonicMaxwellScratchData&lt; dim &gt;::test_local_dof_index_map</a>, and <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00461">TimeHarmonicMaxwellScratchData&lt; dim &gt;::trial_interior_local_dof_index_map</a>.</p>
+<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00353">DPGCopyData::B_matrix</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00535">TimeHarmonicMaxwellScratchData&lt; dim &gt;::curl_phi_test</a>, <a class="el" href="copy__data_8h_source.html#l00351">DPGCopyData::G_matrix</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00498">TimeHarmonicMaxwellScratchData&lt; dim &gt;::iweps_JxW_container</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00500">TimeHarmonicMaxwellScratchData&lt; dim &gt;::iwmu_JxW_container</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00492">TimeHarmonicMaxwellScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00494">TimeHarmonicMaxwellScratchData&lt; dim &gt;::JxW_FF_container</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00496">TimeHarmonicMaxwellScratchData&lt; dim &gt;::JxW_II_container</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00461">TimeHarmonicMaxwellScratchData&lt; dim &gt;::n_base_functions_test</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00463">TimeHarmonicMaxwellScratchData&lt; dim &gt;::n_base_functions_trial_interior</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00457">TimeHarmonicMaxwellScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00533">TimeHarmonicMaxwellScratchData&lt; dim &gt;::phi_test</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00537">TimeHarmonicMaxwellScratchData&lt; dim &gt;::phi_trial_interior</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00472">TimeHarmonicMaxwellScratchData&lt; dim &gt;::test_local_dof_index_map</a>, and <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00476">TimeHarmonicMaxwellScratchData&lt; dim &gt;::trial_interior_local_dof_index_map</a>.</p>
 
 </div>
 </div>
@@ -236,7 +237,7 @@ template&lt;int dim&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Assemble the interior load vector, which is zero since no volume source term is considered at the moment. </p>
+<p>Assemble the imposed electric and magnetic current densities in the interior load vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">scratch_data</td><td>(see base class)</td></tr>
@@ -249,7 +250,7 @@ template&lt;int dim&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="time__harmonic__maxwell__assemblers_8cc_source.html#l00709">709</a> of file <a class="el" href="time__harmonic__maxwell__assemblers_8cc_source.html">time_harmonic_maxwell_assemblers.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="copy__data_8h_source.html#l00357">DPGCopyData::l_vector</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00446">TimeHarmonicMaxwellScratchData&lt; dim &gt;::n_base_functions_test</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00442">TimeHarmonicMaxwellScratchData&lt; dim &gt;::n_q_points</a>, and <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00457">TimeHarmonicMaxwellScratchData&lt; dim &gt;::test_local_dof_index_map</a>.</p>
+<p class="reference">References <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00511">TimeHarmonicMaxwellScratchData&lt; dim &gt;::electric_current_density_values</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00492">TimeHarmonicMaxwellScratchData&lt; dim &gt;::JxW</a>, <a class="el" href="copy__data_8h_source.html#l00357">DPGCopyData::l_vector</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00519">TimeHarmonicMaxwellScratchData&lt; dim &gt;::magnetic_current_density_values</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00461">TimeHarmonicMaxwellScratchData&lt; dim &gt;::n_base_functions_test</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00457">TimeHarmonicMaxwellScratchData&lt; dim &gt;::n_q_points</a>, <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00533">TimeHarmonicMaxwellScratchData&lt; dim &gt;::phi_test</a>, and <a class="el" href="time__harmonic__maxwell__scratch__data_8h_source.html#l00472">TimeHarmonicMaxwellScratchData&lt; dim &gt;::test_local_dof_index_map</a>.</p>
 
 </div>
 </div>

@@ -487,7 +487,8 @@ using the following conventions:</p>
    &amp; \tilde{\mathbf{E}} = \frac{1}{E_0}\mathbf{E}_\mathrm{spatial}, &amp;                                                     &amp; \tilde{\mathbf{H}} = \frac{Z_0}{E_0} \mathbf{H}_\mathrm{spatial},
    &amp;                                                                &amp; \varepsilon_r = \frac{1}{\varepsilon_0}\varepsilon, &amp;                                                                                 &amp; \mu_r = \frac{1}{\mu_0}\mu, \nonumber \\
    &amp; \tilde{\nabla} = L \nabla,                                     &amp;                                                     &amp; \sigma_r = \frac{1}{\omega \varepsilon_0}\sigma,                                &amp;
-   &amp; \tilde{\omega} =  \frac{ L}{c_0}\omega,                        &amp;                                                     &amp; \tilde{ \mathbf{J} } = \frac{L Z_0}{E_0} \mathbf{J}_\mathrm{spatial}. \nonumber
+   &amp; \tilde{\omega} =  \frac{ L}{c_0}\omega,                        &amp;                                                     &amp; \tilde{ \mathbf{J} } = \frac{L Z_0}{E_0} \mathbf{J}_\mathrm{spatial}, \nonumber \\
+   &amp; \tilde{\mathbf{M}} = \frac{L}{E_0} \mathbf{M}_\mathrm{spatial}. \nonumber
 \end{align}\end{split}\]</div>
 </div>
 <p>where</p>
@@ -509,15 +510,17 @@ dimensionless form (using the time-harmonic ansatz <span class="math notranslate
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{align}
-  \nabla \times \tilde{\mathbf{E}} - i \tilde{\omega} \mu_r \tilde{\mathbf{H}}                      &amp; = 0,                  \\
+  \nabla \times \tilde{\mathbf{E}} - i \tilde{\omega} \mu_r \tilde{\mathbf{H}}                      &amp; = -\tilde{\mathbf{M}}, \\
   \nabla \times \tilde{\mathbf{H}} + i \tilde{\omega} \varepsilon_{r,\text{eff}} \tilde{\mathbf{E}} &amp; = \tilde{\mathbf{J}},
 \end{align}\end{split}\]</div>
 </div>
 <p>where <span class="math notranslate nohighlight">\(\tilde{\mathbf{E}}\)</span> and <span class="math notranslate nohighlight">\(\tilde{\mathbf{H}}\)</span> are the
 dimensionless electric and magnetic fields, <span class="math notranslate nohighlight">\(\tilde{\omega}\)</span> is the
 dimensionless angular frequency, <span class="math notranslate nohighlight">\(\mu_r\)</span> is the relative magnetic
-permeability, and <span class="math notranslate nohighlight">\(\tilde{\mathbf{J}}\)</span> is the dimensionless current
-density.</p>
+permeability, and <span class="math notranslate nohighlight">\(\tilde{\mathbf{J}}\)</span> and <span class="math notranslate nohighlight">\(\tilde{\mathbf{M}}\)</span>
+are the dimensionless electric and magnetic current densities, imposed with the
+<code class="docutils literal notranslate"><span class="pre">electric</span> <span class="pre">current</span> <span class="pre">density</span></code> and <code class="docutils literal notranslate"><span class="pre">magnetic</span> <span class="pre">current</span> <span class="pre">density</span></code> of the
+<code class="docutils literal notranslate"><span class="pre">electromagnetics</span></code> subsection of the <a class="reference internal" href="source_term.html"><span class="doc">Source Term</span></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The effective relative permittivity <span class="math notranslate nohighlight">\(\varepsilon_{r,\text{eff}}\)</span>

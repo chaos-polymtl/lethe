@@ -563,11 +563,11 @@ DPG method.</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{align}
-\nabla \times \mathbf{E} - i\omega \mu_{r} \mathbf{H}       &amp;= 0, \\
+\nabla \times \mathbf{E} - i\omega \mu_{r} \mathbf{H}       &amp;= -\mathbf{M}, \\
 \nabla \times \mathbf{H} + i\omega \varepsilon_{r,\mathrm{eff}} \mathbf{E} &amp;= \mathbf{J},
 \end{align}\end{split}\]</div>
 </div>
-<p>where <span class="math notranslate nohighlight">\(\varepsilon_{r,\mathrm{eff}} = \varepsilon_r + i \frac{\sigma_e}{\omega \varepsilon_0}\)</span>. The system is supplemented with boundary conditions of three kinds:</p>
+<p>where <span class="math notranslate nohighlight">\(\varepsilon_{r,\mathrm{eff}} = \varepsilon_r + i \frac{\sigma_e}{\omega \varepsilon_0}\)</span>, and <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{M}\)</span> are imposed electric and magnetic current densities. The system is supplemented with boundary conditions of three kinds:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{align}
@@ -582,7 +582,7 @@ respectively, and integrated by parts over the mesh <span class="math notranslat
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{align}
    (\nabla \times\mathbf{I},\mathbf{E})_{\Omega_h} - ( \mathbf{I}, i\omega \mu_r\mathbf{H})_{\Omega_h} + \langle \mathbf{I}, \mathbf{n}\times \hat{\mathbf{E}} \rangle_{\partial \Omega_h}
-     &amp;= 0 , \\
+     &amp;= -(\mathbf{I},\mathbf{M})_{\Omega_h} , \\
    (\nabla \times \mathbf{F},\mathbf{H})_{\Omega_h} + (\mathbf{F}, i \omega \varepsilon_{r,\text{eff}} \mathbf{E})_{\Omega_h}
    + \langle \mathbf{F} , \mathbf{n}\times \hat{\mathbf{H}}\rangle_{\partial \Omega_h \backslash \Gamma_R }
    - \langle \mathbf{F} ,Y_\mathrm{s} \mathbf{n} \times ( \mathbf{E} \times \mathbf{n})\rangle_{ \Gamma_R }
@@ -648,7 +648,7 @@ conditions commonly used in practice.</p>
 <li><p><strong>Perfect electric conductor (PEC)</strong>: <span class="math notranslate nohighlight">\(\mathbf{n} \times \mathbf{E} = 0\)</span>.</p></li>
 <li><p><strong>Perfect magnetic conductor (PMC)</strong>: <span class="math notranslate nohighlight">\(\mathbf{n} \times \mathbf{H} = 0\)</span>.</p></li>
 <li><p><strong>Prescribed electric field (Dirichlet)</strong>: <span class="math notranslate nohighlight">\(\mathbf{n} \times \mathbf{E} = \mathbf{n} \times \mathbf{E}_D\)</span>.</p></li>
-<li><p><strong>Prescribed magnetic field (Neumann)</strong>: <span class="math notranslate nohighlight">\(\mathbf{n} \times \mathbf{H} = \mathbf{n} \times \mathbf{H}_N - \mathbf{J}_{\mathrm{s}}\)</span>, with <span class="math notranslate nohighlight">\(\mathbf{J}_{\mathrm{s}}\)</span> a prescribed surface current density.</p></li>
+<li><p><strong>Prescribed magnetic field (Neumann)</strong>: <span class="math notranslate nohighlight">\(\mathbf{n} \times \mathbf{H} = \mathbf{n} \times \mathbf{H}_N - \mathbf{J}_{\mathrm{s}}\)</span>, with <span class="math notranslate nohighlight">\(\mathbf{J}_{\mathrm{s}}\)</span> a prescribed surface electric current density.</p></li>
 <li><p><strong>Impedance condition (Robin)</strong>: <span class="math notranslate nohighlight">\(\mathbf{n} \times \mathbf{H} + Y_\mathrm{s} \mathbf{E}_\parallel = \mathbf{E_\mathrm{R}}\)</span>, with <span class="math notranslate nohighlight">\(Y_\mathrm{s}\)</span> the surface admittance of the boundary.</p></li>
 <li><p><strong>Absorbing / radiation condition (Silver–Müller)</strong>: <span class="math notranslate nohighlight">\(\mathbf{n} \times \mathbf{H} + \sqrt{\varepsilon_{r,\mathrm{eff}}/\mu_r}\, \mathbf{E}_\parallel = 0\)</span>. This is the impedance condition above with <span class="math notranslate nohighlight">\(Y_\mathrm{s} = \sqrt{\varepsilon_{r,\mathrm{eff}}/\mu_r}\)</span> (the admittance of the exterior medium) and no source term.</p></li>
 <li><p><strong>Lossy / imperfect conductor</strong>: <span class="math notranslate nohighlight">\(\mathbf{n} \times \mathbf{H} + \sqrt{\varepsilon_{r,\mathrm{eff},2}/\mu_{r,2}}\, \mathbf{E}_\parallel = 0\)</span>, the same form as the radiation condition above, using the (possibly complex) effective properties <span class="math notranslate nohighlight">\(\varepsilon_{r,\mathrm{eff},2}\)</span>, <span class="math notranslate nohighlight">\(\mu_{r,2}\)</span> of the adjacent conducting medium.</p></li>

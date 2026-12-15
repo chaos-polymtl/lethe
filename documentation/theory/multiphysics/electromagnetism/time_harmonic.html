@@ -481,7 +481,7 @@
 <li><p><span class="math notranslate nohighlight">\(\mathbf{E}\)</span> is the electric field intensity;</p></li>
 <li><p><span class="math notranslate nohighlight">\(\mathbf{H}\)</span> is the magnetic field intensity;</p></li>
 <li><p><span class="math notranslate nohighlight">\(\rho_f\)</span> is the free electric charge density;</p></li>
-<li><p><span class="math notranslate nohighlight">\(\mathbf{J}_f\)</span> is the free current density, and <span class="math notranslate nohighlight">\(t\)</span> is time.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{J}_f\)</span> is the free electric current density, and <span class="math notranslate nohighlight">\(t\)</span> is time.</p></li>
 </ul>
 <p>For linear medium, the electromagnetic fluxes and current can be related to their intensity with the following constitutive relations:</p>
 <div class="math-wrapper docutils container">
@@ -492,7 +492,7 @@
 \mathbf{J}_f &amp;= \sigma_e \mathbf{E} + \mathbf{J}_{\mathrm{ext}}
 \end{align*}\end{split}\]</div>
 </div>
-<p>where <span class="math notranslate nohighlight">\(\varepsilon_{\mathrm{em}}\)</span> is the permittivity, <span class="math notranslate nohighlight">\(\mu_{\mathrm{em}}\)</span> is the permeability, <span class="math notranslate nohighlight">\(\sigma_e\)</span> is the conductivity of the medium and <span class="math notranslate nohighlight">\(\mathbf{J}_{\mathrm{ext}}\)</span> is the externally applied current density. When one is confronted with oscillating electromagnetic fields, a simplification that is commonly made is to consider the fields and exciting currents as time harmonic, <cite>i.e.</cite> they can be expressed as <a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>:</p>
+<p>where <span class="math notranslate nohighlight">\(\varepsilon_{\mathrm{em}}\)</span> is the permittivity, <span class="math notranslate nohighlight">\(\mu_{\mathrm{em}}\)</span> is the permeability, <span class="math notranslate nohighlight">\(\sigma_e\)</span> is the conductivity of the medium and <span class="math notranslate nohighlight">\(\mathbf{J}_{\mathrm{ext}}\)</span> is the externally applied electric current density. When one is confronted with oscillating electromagnetic fields, a simplification that is commonly made is to consider the fields and exciting currents as time harmonic, <cite>i.e.</cite> they can be expressed as <a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{align*}
@@ -519,11 +519,11 @@
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{align*}
-\nabla \times \mathbf{E} -i\omega \mu_r \mathbf{H} &amp;= 0,\\
+\nabla \times \mathbf{E} -i\omega \mu_r \mathbf{H} &amp;= -\mathbf{M},\\
 \nabla \times \mathbf{H} + i\omega \varepsilon_{r,\mathrm{eff}} \mathbf{E} &amp;=  \mathbf{J}_{\mathrm{ext}},
 \end{align*}\end{split}\]</div>
 </div>
-<p>where <span class="math notranslate nohighlight">\(\mu_r\)</span> is the relative permeability and <span class="math notranslate nohighlight">\(\varepsilon_{r,\mathrm{eff}}\)</span> is the effective relative permittivity of the medium.</p>
+<p>where <span class="math notranslate nohighlight">\(\mu_r\)</span> is the relative permeability and <span class="math notranslate nohighlight">\(\varepsilon_{r,\mathrm{eff}}\)</span> is the effective relative permittivity of the medium. <span class="math notranslate nohighlight">\(\mathbf{M}\)</span> is an imposed magnetic current density. It is zero in physical problems, since no magnetic charges, and therefore no magnetic currents, have been observed. It is nevertheless a useful mathematical tool: it acts as an equivalent source, and it allows the electric and magnetic fields to be imposed independently, for example to verify the solver with manufactured solutions.</p>
 <aside class="footnote-list brackets">
 <aside class="footnote brackets" id="id2" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
