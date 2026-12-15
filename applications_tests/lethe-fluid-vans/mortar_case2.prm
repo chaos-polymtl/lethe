@@ -50,7 +50,7 @@ subsection mortar
   subsection rotor rotation angle
     set Function expression = 1
   end
-  set verbosity = quiet
+  set verbosity = verbose
 end
 
 #---------------------------------------------------

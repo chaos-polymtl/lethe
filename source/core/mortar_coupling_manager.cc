@@ -2167,11 +2167,14 @@ VANSCouplingEvaluationSIPG<dim, Number>::local_evaluate(
                          EvaluationFlags::values | EvaluationFlags::gradients);
   this->phi_p_m.evaluate(buffer_p, EvaluationFlags::values);
 
-  Vector<double> local_void_fraction_dofs(
+  Vector<Number> local_void_fraction_dofs(
     this->void_fraction_cell->get_fe().n_dofs_per_cell());
   this->void_fraction_cell->get_dof_values(*this->void_fraction_solution,
                                            local_void_fraction_dofs);
-  this->phi_eps_m.evaluate(local_void_fraction_dofs, EvaluationFlags::values);
+  ArrayView<const Number> buffer_eps(local_void_fraction_dofs.data(),
+                                     local_void_fraction_dofs.size());
+
+  this->phi_eps_m.evaluate(buffer_eps, EvaluationFlags::values);
 
   for (const auto q : this->phi_u_m.quadrature_point_indices())
     {
