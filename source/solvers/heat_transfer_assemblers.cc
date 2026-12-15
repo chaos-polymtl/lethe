@@ -217,8 +217,10 @@ HeatTransferAssemblerBDF<dim>::assemble_matrix(
 
   const std::vector<double> &density       = scratch_data.density;
   const std::vector<double> &specific_heat = scratch_data.specific_heat;
-  const std::vector<double> &grad_specific_heat_temperature =
-    scratch_data.grad_specific_heat_temperature;
+  const std::vector<double> &present_enthalpy_values =
+    scratch_data.present_enthalpy_values;
+  const std::vector<std::vector<double>> &previous_enthalpy_values =
+    scratch_data.previous_enthalpy_values;
 
   // Copy data elements
   auto &strong_residual = copy_data.strong_residual;
@@ -227,35 +229,29 @@ HeatTransferAssemblerBDF<dim>::assemble_matrix(
 
   const double h = scratch_data.cell_size;
 
-  // Time stepping information
-  const auto method = this->simulation_control->get_assembly_method();
   // Vector for the BDF coefficients
   const Vector<double> &bdf_coefs =
     this->simulation_control->get_bdf_coefficients();
-  std::vector<double> temperature(1 + number_of_previous_solutions(method));
 
   // Loop over the quadrature points
   for (unsigned int q = 0; q < n_q_points; ++q)
     {
       const double rho    = density[q];
       const double rho_cp = rho * specific_heat[q];
-      double       dT_dt  = 0;
 
-      temperature[0] = scratch_data.present_temperature_values[q];
-      for (unsigned int p = 0; p < number_of_previous_solutions(method); ++p)
-        temperature[p + 1] = scratch_data.previous_temperature_values[p][q];
-
-      for (unsigned int p = 0; p < number_of_previous_solutions(method) + 1;
-           ++p)
-        {
-          strong_residual[q] += rho_cp * bdf_coefs[p] * temperature[p];
-          dT_dt += bdf_coefs[p] * temperature[p];
-        }
+      // The time term is assembled in enthalpy form: rho * sum_p b_p H(T_p)
+      double enthalpy_time_derivative =
+        bdf_coefs[0] * present_enthalpy_values[q];
+      for (unsigned int p = 1; p < bdf_coefs.size(); ++p)
+        enthalpy_time_derivative +=
+          bdf_coefs[p] * previous_enthalpy_values[p - 1][q];
+      strong_residual[q] += rho * enthalpy_time_derivative;
 
       for (unsigned int j = 0; j < n_dofs; ++j)
         {
           strong_jacobian[q][j] +=
-            rho_cp * bdf_coefs[0] * scratch_data.phi_T[q][j];
+            rho * scratch_data.enthalpy_derivative_with_temperature[q] *
+            bdf_coefs[0] * scratch_data.phi_T[q][j];
         }
 
       const double tau_ggls =
@@ -273,10 +269,8 @@ HeatTransferAssemblerBDF<dim>::assemble_matrix(
               const auto   grad_phi_T_j = scratch_data.grad_phi_T[q][j];
 
               local_matrix(i, j) +=
-                rho_cp * phi_T_j * phi_T_i * bdf_coefs[0] * JxW[q];
-
-              local_matrix(i, j) += rho * grad_specific_heat_temperature[q] *
-                                    phi_T_j * phi_T_i * dT_dt * JxW[q];
+                rho * scratch_data.enthalpy_derivative_with_temperature[q] *
+                phi_T_j * phi_T_i * bdf_coefs[0] * JxW[q];
 
               if (GGLS)
                 {
@@ -299,6 +293,10 @@ HeatTransferAssemblerBDF<dim>::assemble_rhs(
   // modified by cell in case of multiple fluids simulations)
   const std::vector<double> &density       = scratch_data.density;
   const std::vector<double> &specific_heat = scratch_data.specific_heat;
+  const std::vector<double> &present_enthalpy_values =
+    scratch_data.present_enthalpy_values;
+  const std::vector<std::vector<double>> &previous_enthalpy_values =
+    scratch_data.previous_enthalpy_values;
 
   // Loop and quadrature information
   const auto        &JxW        = scratch_data.JxW;
@@ -315,45 +313,45 @@ HeatTransferAssemblerBDF<dim>::assemble_rhs(
   // Vector for the BDF coefficients
   const Vector<double> &bdf_coefs =
     this->simulation_control->get_bdf_coefficients();
-  std::vector<double> temperature(1 + number_of_previous_solutions(method));
   std::vector<Tensor<1, dim>> temperature_gradient(
     1 + number_of_previous_solutions(method));
 
   // Loop over the quadrature points
   for (unsigned int q = 0; q < n_q_points; ++q)
     {
-      const double rho_cp = density[q] * specific_heat[q];
+      const double rho    = density[q];
+      const double rho_cp = rho * specific_heat[q];
 
       const double tau_ggls =
         std::pow(h, scratch_data.fe_values_T.get_fe().degree + 1) / 6. /
         (rho_cp + DBL_MIN);
 
-      temperature[0]          = scratch_data.present_temperature_values[q];
       temperature_gradient[0] = scratch_data.temperature_gradients[q];
 
       for (unsigned int p = 0; p < number_of_previous_solutions(method); ++p)
         {
-          temperature[p + 1] = scratch_data.previous_temperature_values[p][q];
           temperature_gradient[p + 1] =
             scratch_data.previous_temperature_gradients[p][q];
         }
 
-      for (unsigned int p = 0; p < number_of_previous_solutions(method) + 1;
-           ++p)
-        {
-          strong_residual[q] += rho_cp * bdf_coefs[p] * temperature[p];
-        }
+      // The time term is assembled in enthalpy form: rho * sum_p b_p H(T_p)
+      double enthalpy_time_derivative =
+        bdf_coefs[0] * present_enthalpy_values[q];
+      for (unsigned int p = 1; p < bdf_coefs.size(); ++p)
+        enthalpy_time_derivative +=
+          bdf_coefs[p] * previous_enthalpy_values[p - 1][q];
+      const double rho_enthalpy_time_derivative =
+        rho * enthalpy_time_derivative;
+      strong_residual[q] += rho_enthalpy_time_derivative;
 
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
           const double phi_T_i      = scratch_data.phi_T[q][i];
           const auto   grad_phi_T_i = scratch_data.grad_phi_T[q][i];
-          double       local_rhs_i  = 0;
+          double       local_rhs_i  = -rho_enthalpy_time_derivative * phi_T_i;
           for (unsigned int p = 0; p < number_of_previous_solutions(method) + 1;
                ++p)
             {
-              local_rhs_i -= rho_cp * bdf_coefs[p] * (temperature[p] * phi_T_i);
-
               if (GGLS)
                 {
                   // ?? why rho_cp * rho_cp

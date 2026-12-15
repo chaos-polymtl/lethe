@@ -1,0 +1,24 @@
+
+DEAL::Former negative or singular BDF2 histories
+DEAL:: T = 0.000100000 , T_p1 = -0.00200000 , T_p2 = -0.0200000 , secant Cp = 5.76190
+DEAL::  BDF2 : sum b_p T_p = -0.00585000 , sum b_p H(T_p) = 0.00915000
+DEAL:: T = 0.00133333 , T_p1 = -0.00400000 , T_p2 = -0.0200000 , secant Cp = 26.0000
+DEAL::  BDF2 : sum b_p T_p = 0.00000 , sum b_p H(T_p) = 0.200000
+DEAL::Bounds of the secant for random histories
+DEAL:: cp_s = 1.00000 , cp_l = 1.00000 , mushy Cp = 101.000 : 0 of 10000 secants out of [1.00000, 101.000]
+DEAL:: cp_s = 1.00000 , cp_l = 3.00000 , mushy Cp = 102.000 : 0 of 10000 secants out of [1.00000, 102.000]
+DEAL::Fallback when |T - T_p1| < 1e-6
+DEAL:: T = 0.500000 , T_p1 = 0.500000 , secant Cp = 1.00000 , one-sided secant = 1.00000
+DEAL:: T = 1.50000 , T_p1 = 1.50000 , secant Cp = 102.000 , one-sided secant = 102.000
+DEAL:: T = 2.50000 , T_p1 = 2.50000 , secant Cp = 3.00000 , one-sided secant = 3.00000
+DEAL:: T = 1.00000 , T_p1 = 1.00000 , secant Cp = 102.000 , one-sided secant = 102.000
+DEAL::Enthalpy and its derivative
+DEAL:: T = 0.500000 , H = 0.500000 , H match = true , dH/dT = 1.00000 , right derivative of H = 1.00000 , dH/dT match = true
+DEAL:: T = 1.00000 , H = 1.00000 , H match = true , dH/dT = 102.000 , right derivative of H = 102.000 , dH/dT match = true
+DEAL:: T = 1.50000 , H = 52.0000 , H match = true , dH/dT = 102.000 , right derivative of H = 102.000 , dH/dT match = true
+DEAL:: T = 2.00000 , H = 103.000 , H match = true , dH/dT = 3.00000 , right derivative of H = 3.00000 , dH/dT match = true
+DEAL:: T = 2.50000 , H = 104.500 , H match = true , dH/dT = 3.00000 , right derivative of H = 3.00000 , dH/dT match = true
+DEAL::Constant specific heat
+DEAL:: T = 2.20000 , H = 11.0000 , Cp T = 11.0000 , dH/dT = 5.00000
+DEAL:: T = -1.00000 , H = -5.00000 , Cp T = -5.00000 , dH/dT = 5.00000
+DEAL::OK
