@@ -7,7 +7,7 @@
  * each boundary ID and the extent along y of the left and right openings are
  * reported.
  *
- * The arguments are d_left : d_right : d_side : L_left : L_right : L_side :
+ * The arguments are d_left : d_right : d_stem : L_left : L_right : L_stem :
  * L_mix, optionally followed by the alignment of the left and right branches.
  *
  * With all widths equal to the length of the mixing zone,
@@ -28,7 +28,7 @@
  * The left and right openings span y in [-0.25, 0.25] and [-0.5, 0.5].
  *
  * With the same branches flush with the face of the mixing zone opposite the
- * side branch, "0.5 : 1 : 1 : 3 : 3 : 2 : 1.5 : flush", the area and the
+ * stem, "0.5 : 1 : 1 : 3 : 3 : 2 : 1.5 : flush", the area and the
  * lengths of the boundaries are the same, but the left and right openings
  * span y in [-0.75, -0.25] and [-0.75, 0.25].
  *

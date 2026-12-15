@@ -387,27 +387,25 @@ T-Junction
   subsection mesh
     set type            = lethe
     set grid type       = t_junction
-    set grid arguments  = d_left : d_right : d_side : L_left : L_right : L_side : L_mix : alignment
+    set grid arguments  = d_left : d_right : d_stem : L_left : L_right : L_stem : L_mix : alignment
   end
 
-This two-dimensional mesh is a T-junction: a main channel along :math:`x`, made of a left and a right branch, and a side branch along :math:`+y`. The side branch is centered on the axis :math:`x = 0`. The branches attach perpendicularly to the faces of a rectangular mixing zone, centered at the origin. The following ``grid arguments`` must be prescribed, all positive:
+This 2D mesh is a T-junction: a main channel along :math:`x`, made of a left and a right branch, and a stem along :math:`+y`, centered on :math:`x = 0`. The branches attach perpendicularly to a rectangular mixing zone centered at the origin. The following ``grid arguments`` must be prescribed, all positive:
 
-* ``d_left``, ``d_right`` and ``d_side`` are the widths of the left, right and side branches;
-* ``L_left``, ``L_right`` and ``L_side`` are the lengths of the left, right and side branches, measured from the mixing zone;
-* ``L_mix`` is the length of the sides of the mixing zone. The mixing zone is enlarged to fit the branches wider than ``L_mix``: its size is :math:`\max(L_{mix}, d_{side})` along :math:`x` and :math:`\max(L_{mix}, d_{left}, d_{right})` along :math:`y`.
+* ``d_left``, ``d_right`` and ``d_stem``: widths of the left and right branches and of the stem;
+* ``L_left``, ``L_right`` and ``L_stem``: their lengths, measured from the mixing zone;
+* ``L_mix``: length of the sides of the mixing zone, enlarged to fit wider branches. Its size is :math:`\max(L_{mix}, d_{stem})` along :math:`x` and :math:`H = \max(L_{mix}, d_{left}, d_{right})` along :math:`y`.
 
-The last argument, ``alignment``, is optional and sets the position of the left and right branches along the faces of the mixing zone:
+The optional last argument, ``alignment``, positions the left and right branches:
 
-* ``centered`` (default): the left and right branches are centered on the axis :math:`y = 0`;
-* ``flush``: the left and right branches are flush with the face of the mixing zone opposite the side branch. A branch narrower than the mixing zone then leaves no wall between its opening and this face, where the fluid could recirculate. The axis of such a branch is at :math:`y = (d - H)/2`, with :math:`d` its width and :math:`H = \max(L_{mix}, d_{left}, d_{right})`: a velocity profile prescribed at its opening must be centered on this axis.
-
-The walls meet at right angles. The cells are quadrilaterals, about square in the branches. Along the faces of the mixing zone where the left and right branches attach, the cells are about as large as the narrowest branch, with at least one cell along each wall. The face with fewer cells gets more, so that each row of cells of the mixing zone joins the two faces, sloped where they are not divided alike. The columns of the mixing zone are about as wide as its rows are high. A branch slightly narrower than the face of the mixing zone it attaches to leaves a short wall, next to which the cells of the mixing zone are thin.
+* ``centered`` (default): centered on :math:`y = 0`;
+* ``flush``: flush with the face of the mixing zone opposite the stem, which leaves no wall step where the fluid could recirculate. The axis of a branch of width :math:`d` is then at :math:`y = (d - H)/2`: center a velocity profile prescribed at its opening on this axis.
 
 Boundary IDs are assigned as follows:
 
 * ``0``: opening of the left branch
 * ``1``: opening of the right branch
-* ``2``: opening of the side branch
+* ``2``: opening of the stem
 * ``3``: walls
 
 .. _y-junction:
@@ -423,15 +421,13 @@ Y-Junction
     set grid arguments  = d_left : d_right : d_stem : L_left : L_right : L_stem : angle
   end
 
-This two-dimensional mesh is a Y-junction: a stem along :math:`+y`, and a left and a right branch below it, symmetric about the axis :math:`-y`. The axes of the three branches meet at the origin. The following ``grid arguments`` must be prescribed, all positive:
+This 2D mesh is a Y-junction: a stem along :math:`+y`, and a left and a right branch below it, symmetric about :math:`-y`. The axes of the three branches meet at the origin. The following ``grid arguments`` must be prescribed, all positive:
 
-* ``d_left``, ``d_right`` and ``d_stem`` are the widths of the left and right branches and of the stem;
-* ``L_left``, ``L_right`` and ``L_stem`` are the lengths of the left and right branches and of the stem, measured along their axes from the corner of the junction farthest along these axes;
-* ``angle`` is the angle between the axes of the left and right branches, in degrees, strictly between 0 and 180. Each of these axes is at half this angle from the axis :math:`-y`. For an angle of 180 degrees, use the :ref:`T-junction <t-junction>`.
+* ``d_left``, ``d_right`` and ``d_stem``: widths of the left and right branches and of the stem;
+* ``L_left``, ``L_right`` and ``L_stem``: their lengths, measured along their axes from the corner of the junction farthest along these axes;
+* ``angle``: angle between the axes of the left and right branches, in degrees, strictly between 0 and 180. Each axis is at half this angle from :math:`-y`. For 180 degrees, use the :ref:`T-junction <t-junction>`.
 
-The walls of two neighboring branches meet at a corner, and the three corners delimit a triangular junction. The branches must not overlap: the walls of the left and right branches facing each other must meet below the line through the two other corners, which excludes, for example, a stem wider than :math:`2d / \cos(\theta / 2)` when the left and right branches have the same width :math:`d` and the angle between them is :math:`\theta`.
-
-The cells are quadrilaterals. The junction is divided into three quadrilaterals, which meet at its centroid. Each branch has two cells across its width, so the cells are larger in the wider branches, and cells about half as long as its width along its axis.
+The walls of neighboring branches meet at three corners, which delimit a triangular junction. The branches must not overlap: the walls of the left and right branches facing each other must meet below the line through the two other corners. With left and right branches of width :math:`d` at an angle :math:`\theta`, this excludes a stem wider than :math:`2d / \cos(\theta / 2)`.
 
 Boundary IDs are assigned as follows:
 

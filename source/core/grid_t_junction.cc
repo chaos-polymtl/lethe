@@ -149,8 +149,8 @@ GridTJunction<dim, spacedim>::GridTJunction(const std::string &grid_arguments)
     Utilities::split_string_list(grid_arguments, ':');
   AssertThrow(arguments.size() == 7 || arguments.size() == 8,
               ExcMessage("The t_junction mesh needs 7 grid arguments, "
-                         "d_left : d_right : d_side : L_left : L_right : "
-                         "L_side : L_mix, optionally followed by the "
+                         "d_left : d_right : d_stem : L_left : L_right : "
+                         "L_stem : L_mix, optionally followed by the "
                          "alignment of the left and right branches, but " +
                          std::to_string(arguments.size()) + " were given."));
 
@@ -164,10 +164,10 @@ GridTJunction<dim, spacedim>::GridTJunction(const std::string &grid_arguments)
 
   left_width         = values[0];
   right_width        = values[1];
-  side_width         = values[2];
+  stem_width         = values[2];
   left_length        = values[3];
   right_length       = values[4];
-  side_length        = values[5];
+  stem_length        = values[5];
   mixing_zone_length = values[6];
 
   if (arguments.size() == 8)
@@ -182,17 +182,17 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
   // are considered equal
   constexpr double relative_tolerance = 1e-10;
 
-  const double smallest_width = std::min({left_width, right_width, side_width});
+  const double smallest_width = std::min({left_width, right_width, stem_width});
   const double tolerance      = relative_tolerance * smallest_width;
 
   // The mixing zone is enlarged to fit the branches wider than its length
-  const double mixing_zone_width = std::max(mixing_zone_length, side_width);
+  const double mixing_zone_width = std::max(mixing_zone_length, stem_width);
   const double mixing_zone_height =
     std::max({mixing_zone_length, left_width, right_width});
 
   const double x_min = -0.5 * mixing_zone_width - left_length;
   const double x_max = 0.5 * mixing_zone_width + right_length;
-  const double y_max = 0.5 * mixing_zone_height + side_length;
+  const double y_max = 0.5 * mixing_zone_height + stem_length;
 
   // Coordinates along y of the walls of a left or right branch
   const auto compute_branch_walls =
@@ -218,13 +218,13 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
   // Partitions of the faces of the mixing zone at the walls of the branches,
   // and index of the segment of each partition where its branch attaches: the
   // second, unless the lower wall of the branch is at the end of the face
-  const std::array<double, 2> side_walls{{-0.5 * side_width, 0.5 * side_width}};
+  const std::array<double, 2> stem_walls{{-0.5 * stem_width, 0.5 * stem_width}};
   const std::vector<double>   left_partition =
     compute_face_partition(mixing_zone_height, left_walls, tolerance);
   const std::vector<double> right_partition =
     compute_face_partition(mixing_zone_height, right_walls, tolerance);
   const std::vector<double> top_partition =
-    compute_face_partition(mixing_zone_width, side_walls, tolerance);
+    compute_face_partition(mixing_zone_width, stem_walls, tolerance);
   const auto find_branch_segment = [&](const std::vector<double>   &partition,
                                        const std::array<double, 2> &walls) {
     return std::abs(partition[1] - walls[0]) < tolerance ? 1U : 0U;
@@ -233,8 +233,8 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
     find_branch_segment(left_partition, left_walls);
   const unsigned int right_segment =
     find_branch_segment(right_partition, right_walls);
-  const unsigned int side_segment =
-    find_branch_segment(top_partition, side_walls);
+  const unsigned int stem_segment =
+    find_branch_segment(top_partition, stem_walls);
 
   // Along the left and right faces, the cells are about as large as the
   // narrowest branch. Each row of cells of the mixing zone joins the two
@@ -293,7 +293,7 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
   // width, and cells about as long as wide along their length
   const unsigned int n_left_cells  = left_segment_n_cells[left_segment];
   const unsigned int n_right_cells = right_segment_n_cells[right_segment];
-  const unsigned int n_side_cells  = top_segment_n_cells[side_segment];
+  const unsigned int n_stem_cells  = top_segment_n_cells[stem_segment];
   LetheGridTools::add_quadrilateral_block(
     {{Point<2>(x_min, left_walls[0]),
       Point<2>(top_partition.front(), left_walls[0]),
@@ -313,12 +313,12 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
     vertices,
     cells);
   LetheGridTools::add_quadrilateral_block(
-    {{Point<2>(side_walls[0], 0.5 * mixing_zone_height),
-      Point<2>(side_walls[1], 0.5 * mixing_zone_height),
-      Point<2>(side_walls[0], y_max),
-      Point<2>(side_walls[1], y_max)}},
-    n_side_cells,
-    LetheGridTools::compute_n_cells(side_length, side_width / n_side_cells),
+    {{Point<2>(stem_walls[0], 0.5 * mixing_zone_height),
+      Point<2>(stem_walls[1], 0.5 * mixing_zone_height),
+      Point<2>(stem_walls[0], y_max),
+      Point<2>(stem_walls[1], y_max)}},
+    n_stem_cells,
+    LetheGridTools::compute_n_cells(stem_length, stem_width / n_stem_cells),
     vertices,
     cells);
 
@@ -331,7 +331,7 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
 
   constexpr types::boundary_id left_opening_id  = 0;
   constexpr types::boundary_id right_opening_id = 1;
-  constexpr types::boundary_id side_opening_id  = 2;
+  constexpr types::boundary_id stem_opening_id  = 2;
   constexpr types::boundary_id wall_id          = 3;
   for (const auto &cell : triangulation.active_cell_iterators())
     for (const auto &face : cell->face_iterators())
@@ -345,7 +345,7 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
         else if (std::abs(face_center[0] - x_max) < tolerance)
           face->set_boundary_id(right_opening_id);
         else if (std::abs(face_center[1] - y_max) < tolerance)
-          face->set_boundary_id(side_opening_id);
+          face->set_boundary_id(stem_opening_id);
         else
           face->set_boundary_id(wall_id);
       }
