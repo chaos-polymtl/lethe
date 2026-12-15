@@ -450,10 +450,6 @@ protected:
   /// Information about boundary cells for contact detection
   BoundaryCellsInformation<dim> boundary_cell_object;
 
-  /// Mesh information for solid surfaces in contact with particles
-  typename dem_data_structures<dim>::solid_surfaces_mesh_information
-    solid_surfaces_mesh_info;
-
   /// Updated boundary points and their corresponding normal vectors
   typename dem_data_structures<dim>::boundary_points_and_normal_vectors
     updated_boundary_points_and_normal_vectors;

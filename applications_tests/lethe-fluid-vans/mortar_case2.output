@@ -12,8 +12,8 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: 6.034920e-05 s^-1
-Max local continuity error: 1.909607e-04 s^-1
+Global continuity equation error: 5.407567e-05 s^-1
+Max local continuity error: 1.866414e-04 s^-1
 
 *****************************
 Steady iteration:        2/3
@@ -27,8 +27,8 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: 1.843410e-05 s^-1
-Max local continuity error: 4.999945e-05 s^-1
+Global continuity equation error: 1.527385e-05 s^-1
+Max local continuity error: 4.900275e-05 s^-1
 
 *****************************
 Steady iteration:        3/3
@@ -42,9 +42,9 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: 5.732764e-06 s^-1
-Max local continuity error: 1.275566e-05 s^-1
+Global continuity equation error: 4.016065e-06 s^-1
+Max local continuity error: 1.251011e-05 s^-1
 cells  error_velocity    error_pressure   
- 1280 1.092839e-02    - 1.793901e-01    - 
- 5120 2.734569e-03 2.00 7.324331e-02 1.29 
-20480 6.799503e-04 2.01 3.495076e-02 1.07 
+ 1280 1.098575e-02    - 1.633499e-01    - 
+ 5120 2.761316e-03 1.99 5.634582e-02 1.54 
+20480 6.895071e-04 2.00 1.953348e-02 1.53 

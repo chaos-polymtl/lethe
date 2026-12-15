@@ -556,7 +556,7 @@ BoundaryCellsInformation<dim>::add_cells_with_boundary_lines_to_boundary_cells(
                                     cell_two->face_iterator_to_index(face_two);
 
                                   // Check if faces are on a wall boundary
-                                  // (not outlet nor periodic)
+                                  // (not outlet, none nor periodic)
                                   const bool face_one_is_wall =
                                     (!open_boundaries.contains(
                                        face_one->boundary_id()) &&
@@ -761,7 +761,7 @@ BoundaryCellsInformation<dim>::add_boundary_neighbors_of_boundary_cells(
                   if (!neighboring_face->at_boundary())
                     continue;
 
-                  // Check if the neighboring face is a wall (not outlet nor
+                  // Check if the neighboring face is a wall (not outlet, none nor
                   // periodic)
                   const unsigned int face_id =
                     neighboring_cell->face_iterator_to_index(neighboring_face);

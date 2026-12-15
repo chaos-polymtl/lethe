@@ -1601,9 +1601,9 @@ namespace Parameters
         "type",
         "fixed_wall",
         Patterns::Selection(
-          "fixed_wall|outlet|translational|rotational|periodic"),
+          "fixed_wall|outlet|translational|rotational|periodic|none"),
         "Type of boundary condition. "
-        "Choices are <fixed_wall|outlet|translational|rotational|periodic>.");
+        "Choices are <fixed_wall|outlet|translational|rotational|periodic|none>.");
 
       prm.declare_entry("speed x",
                         "0.",
