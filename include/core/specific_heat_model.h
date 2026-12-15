@@ -244,7 +244,7 @@ private:
  * \f$\rho \sum_{p} b_p H(T_p)\f$ (see vector_enthalpy()), and its Jacobian
  * uses \f$dH/dT\f$ (see vector_enthalpy_derivative_with_temperature()). The
  * specific heat returned by value() and vector_value(), which is used in the
- * other terms (convection and stabilization), is the secant of the
+ * other terms (advection and stabilization), is the secant of the
  * enthalpy between the current and the previous time:
  * \f$ c_\mathrm{p} = \frac{H(T)-H(T^n)}{T-T^n} \f$. It is the mean of
  * \f$c^{*}_\mathrm{p}\f$ over \f$[T^n, T]\f$ and therefore always lies between
