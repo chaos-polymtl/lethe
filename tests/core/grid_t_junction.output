@@ -18,7 +18,7 @@ DEAL::Length of boundary 3: 21.5000
 DEAL::Opening 0 spans y in [-0.500000, 0.500000]
 DEAL::Opening 1 spans y in [-1.00000, 1.00000]
 DEAL::Grid arguments: "0.5 : 1 : 1 : 3 : 3 : 2 : 1.5"
-DEAL::Number of active cells: 48
+DEAL::Number of active cells: 74
 DEAL::Area: 8.75000
 DEAL::Length of boundary 0: 0.500000
 DEAL::Length of boundary 1: 1.00000
@@ -27,7 +27,7 @@ DEAL::Length of boundary 3: 19.5000
 DEAL::Opening 0 spans y in [-0.250000, 0.250000]
 DEAL::Opening 1 spans y in [-0.500000, 0.500000]
 DEAL::Grid arguments: "0.5 : 1 : 1 : 3 : 3 : 2 : 1.5 : flush"
-DEAL::Number of active cells: 48
+DEAL::Number of active cells: 38
 DEAL::Area: 8.75000
 DEAL::Length of boundary 0: 0.500000
 DEAL::Length of boundary 1: 1.00000

@@ -401,7 +401,7 @@ The last argument, ``alignment``, is optional and sets the position of the left 
 * ``centered`` (default): the left and right branches are centered on the axis :math:`y = 0`;
 * ``flush``: the left and right branches are flush with the face of the mixing zone opposite the side branch. A branch narrower than the mixing zone then leaves no wall between its opening and this face, where the fluid could recirculate. The axis of such a branch is at :math:`y = (d - H)/2`, with :math:`d` its width and :math:`H = \max(L_{mix}, d_{left}, d_{right})`: a velocity profile prescribed at its opening must be centered on this axis.
 
-The walls meet at right angles. The cells are quadrilaterals, about as large as the narrowest branch. When the left and right branches have different widths, the cells of the mixing zone are deformed to connect them. A branch slightly narrower than the face of the mixing zone it attaches to leaves a short wall, along which the cells are thin.
+The walls meet at right angles. The cells are quadrilaterals, about square in the branches. Along the faces of the mixing zone where the left and right branches attach, the cells are about as large as the narrowest branch, with at least one cell along each wall. The face with fewer cells gets more, so that each row of cells of the mixing zone joins the two faces, sloped where they are not divided alike. The columns of the mixing zone are about as wide as its rows are high. A branch slightly narrower than the face of the mixing zone it attaches to leaves a short wall, next to which the cells of the mixing zone are thin.
 
 Boundary IDs are assigned as follows:
 
