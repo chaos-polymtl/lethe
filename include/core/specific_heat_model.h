@@ -340,6 +340,10 @@ public:
   /**
    * @brief Compute the enthalpy of the phase change material at each point.
    *
+   * It is called with the present temperature and with the temperature of
+   * each previous time step, to assemble the BDF derivative of the enthalpy,
+   * \f$\sum_{p} b_p H(T_p)\f$, in the time term of the residual.
+   *
    * @param[in] temperature Temperature at each point.
    *
    * @param[out] enthalpy_values Enthalpy \f$H(T)\f$ at each point, as given by
@@ -357,6 +361,10 @@ public:
   /**
    * @brief Compute the derivative of the enthalpy with respect to the
    * temperature at each point, consistently with enthalpy().
+   *
+   * It is only used in the Jacobian of the time term,
+   * \f$\rho b_0 \frac{dH}{dT}\f$, in its Galerkin and SUPG parts. At the
+   * solidus and liquidus temperatures, it is the derivative from the right.
    *
    * @param[in] temperature Temperature at each point.
    *
