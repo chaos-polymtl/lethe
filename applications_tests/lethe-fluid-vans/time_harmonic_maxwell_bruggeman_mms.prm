@@ -18,7 +18,7 @@
 #   phi = phimin + (phimax - phimin) sin^2(pi x) sin^2(pi y) sin^2(pi z),
 # where eps_eff and mu_eff are the Bruggeman effective properties of the fluid
 # (epsfr + i epsfi, mu) and of the dispersed phase (epssr + i epssi,
-# musr + i musi). The epsfi and epssi directly take into account the electric 
+# musr + i musi). The epsfi and epssi directly take into account the electric
 # conductivity in there value.
 
 set dimension = 3
