@@ -54,6 +54,8 @@
 #include <../tests/tests.h>
 #include <../tests/tests_utilities.h>
 
+#include <utility>
+
 using namespace dealii;
 
 
@@ -104,7 +106,7 @@ cell_is_in_box(const CellIteratorType &cell,
 {
   constexpr double tolerance = 1e-12;
   for (const unsigned int v : cell->vertex_indices())
-    for (unsigned int d = 0; d < dim; ++d)
+    for (unsigned int d = 0; std::cmp_less(d, dim); ++d)
       if (cell->vertex(v)[d] < lower - tolerance ||
           cell->vertex(v)[d] > upper + tolerance)
         return false;
