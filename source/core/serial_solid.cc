@@ -7,6 +7,7 @@
 
 #include <deal.II/base/bounding_box.h>
 #include <deal.II/base/point.h>
+#include <deal.II/base/utilities.h>
 
 #include <deal.II/fe/fe_q.h>
 #include <deal.II/fe/fe_simplex_p.h>
@@ -19,6 +20,8 @@
 #include <deal.II/numerics/data_out.h>
 #include <deal.II/numerics/rtree.h>
 
+#include <algorithm>
+#include <cmath>
 #include <fstream>
 
 template <int dim, int spacedim>
@@ -30,6 +33,7 @@ SerialSolid<dim, spacedim>::SerialSolid(
   , this_mpi_process(Utilities::MPI::this_mpi_process(mpi_communicator))
   , param(param)
   , id(id)
+  , vertex_max_displacement_since_fine_search(0)
   , output_bool(param->output_bool)
   , translational_velocity(param->translational_velocity)
   , angular_velocity(param->angular_velocity)
@@ -355,6 +359,13 @@ SerialSolid<dim, spacedim>::get_max_displacement_since_mapped() const
 }
 
 template <int dim, int spacedim>
+double
+SerialSolid<dim, spacedim>::get_vertex_max_displacement_since_fine_search() const
+{
+  return vertex_max_displacement_since_fine_search;
+}
+
+template <int dim, int spacedim>
 std::shared_ptr<Triangulation<dim, spacedim>>
 SerialSolid<dim, spacedim>::get_triangulation()
 {
@@ -418,6 +429,9 @@ SerialSolid<dim, spacedim>::move_solid_triangulation(const double time_step,
         angular_velocity->value(center_of_rotation, comp_i);
     }
 
+  // Recomputed below from the displacement of every vertex moved in this call
+  vertex_max_displacement_since_fine_search = 0.;
+
   for (const auto &cell : displacement_dh.active_cell_iterators())
     {
       if (cell->is_locally_owned())
@@ -455,13 +469,25 @@ SerialSolid<dim, spacedim>::move_solid_triangulation(const double time_step,
 
               vertex_position += vertex_displacement;
 
+              double displacement_since_fine_search_norm_square = 0.;
               for (int d = 0; d < spacedim; ++d)
                 {
                   displacement[dof_index + d] =
                     displacement[dof_index + d] + vertex_displacement[d];
                   displacement_since_mapped[dof_index + d] +=
                     vertex_displacement[d];
+                  displacement_since_fine_search[dof_index + d] +=
+                    vertex_displacement[d];
+                  displacement_since_fine_search_norm_square +=
+                    Utilities::fixed_power<2>(
+                      displacement_since_fine_search[dof_index + d]);
                 }
+
+              // Distance between the vertex and its position at the last fine
+              // search
+              vertex_max_displacement_since_fine_search =
+                std::max(vertex_max_displacement_since_fine_search,
+                         std::sqrt(displacement_since_fine_search_norm_square));
 
               vertex_moved[global_vertex_no] = true;
             }
@@ -680,9 +706,11 @@ SerialSolid<dim, spacedim>::setup_dof_handler()
   displacement_dh.distribute_dofs(*this->displacement_fe);
   displacement.reinit(displacement_dh.n_locally_owned_dofs());
   displacement_since_mapped.reinit(displacement_dh.n_locally_owned_dofs());
+  displacement_since_fine_search.reinit(displacement_dh.n_locally_owned_dofs());
 
   displacement              = 0;
   displacement_since_mapped = 0;
+  reset_fine_search_displacement_monitoring();
 }
 
 template <int dim, int spacedim>

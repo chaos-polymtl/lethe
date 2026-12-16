@@ -75,6 +75,8 @@ Particle-particle contact search is a costly operation in DEM simulations. Conta
 
 -  ``neighborhood threshold``  defines the spherical region around each particle which is used to generate the contact list. This parameter should generally be set between 1.3 and 1.5. It must be larger than 1 for contacts to be adequately taken into account.
 
+   The ``neighborhood threshold`` also sets the contact list of the solid surfaces. A particle and a triangle of a solid surface are added to this list when the gap between them is smaller than twice the largest of :math:`\phi` (defined below) and :math:`(\alpha-1)r_p^{max}`, which is the distance that a particle and the solid surface may each travel before the list is rebuilt, plus the range of the non-contact force of the ``DMT`` model. Since a solid surface may move while the particles around it stay at rest, the list of a solid surface is also rebuilt when the solid surface travels farther than this distance.
+
 Lethe defines two contact detection methods: ``dynamic`` and ``constant``
 
 ``contact detection method = dynamic``
