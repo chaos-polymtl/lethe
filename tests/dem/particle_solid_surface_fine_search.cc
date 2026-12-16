@@ -4,29 +4,34 @@
 /**
  * @brief Test the particle-solid surface fine search.
  *
- * The background mesh is the cube [-1, 1]^3, made of 4 x 4 x 4 cells. The
- * solid surface is a single triangle in the plane z = 0, with vertices
- * (-0.5, -0.5, 0), (0.5, -0.5, 0) and (-0.5, 0.5, 0). Its long side lies on
- * the line x + y = 0.
+ * The background mesh is the cube [-1, 1]^3, made of 4 x 4 x 4 cells of side
+ * 0.5. The solid surface is a single triangle in the plane z = -0.5, with
+ * vertices (-0.75, -0.75, -0.5), (0.25, -0.75, -0.5) and (-0.75, 0.25, -0.5).
+ *
+ * A background cell is mapped to the triangle if the distance between its
+ * center and the triangle is smaller than its diameter. The candidate
+ * background cells of the triangle are the mapped cells and the cells that
+ * share a vertex with them. With this triangle, every background cell is a
+ * candidate except the corner cell [0.5, 1]^3.
  *
  * Four particles of diameter 0.1 are placed, each in a different background
  * cell. The gap between a particle and the triangle is the distance between
  * the center of the particle and the triangle minus the radius of the
  * particle. The gap threshold is 0.1.
- * - Particle 0, at (-0.25, -0.25, 0.04), is in contact with the triangle: it
+ * - Particle 0, at (-0.6, -0.6, -0.46), is in contact with the triangle: it
  *   overlaps it by 0.01.
- * - Particle 1, at (0.1, -0.25, 0.1), is above the triangle with a gap of
+ * - Particle 1, at (-0.2, -0.6, -0.4), is above the triangle with a gap of
  *   0.05, inside the gap threshold.
- * - Particle 2, at (-0.1, 0.4, 0.05), is beside the long side of the triangle
- *   with a gap of about 0.168, outside the gap threshold. It is closer than
+ * - Particle 2, at (-0.91, 0.1, -0.38), is beside the edge x = -0.75 of the
+ *   triangle with a gap of 0.15, outside the gap threshold. It is closer than
  *   the gap threshold to the plane of the triangle, so the fine search
  *   discards it with its distance to the triangle itself.
- * - Particle 3, at (-0.25, -0.25, -0.1), is below the triangle with a gap of
- *   0.05, inside the gap threshold.
+ * - Particle 3, at (0.7, 0.7, 0.7), is in the corner cell [0.5, 1]^3, which is
+ *   not a candidate background cell of the triangle.
  *
- * The candidate background cells of the triangle are set by hand: the cells of
- * particles 0, 1 and 2, as if the broad search had not listed the cell of
- * particle 3.
+ * The broad search keeps the candidate background cells that hold a particle,
+ * so the candidate background cells given to the fine search are the cells of
+ * particles 0, 1 and 2.
  *
  * First fine search: particles 0 and 1 must be contact candidates of the
  * triangle. Particle 2 must not, since its gap is larger than the gap
@@ -34,8 +39,8 @@
  * a candidate of the triangle.
  *
  * A tangential displacement of (1, 2, 3) is then stored in the contact history
- * of particle 0, and particle 1 is moved to (0.1, -0.25, 0.3), with a gap of
- * 0.25. The particles are not sorted into the background cells again, as
+ * of particle 0, and particle 1 is moved to (-0.2, -0.6, -0.2), with a gap
+ * of 0.25. The particles are not sorted into the background cells again, as
  * between two broad searches.
  *
  * Second fine search: particle 0 must stay a contact candidate and keep its
@@ -145,21 +150,21 @@ test_particle_solid_surface_fine_search()
   background_triangulation.refine_global(2);
   MappingQ<3> mapping(1);
 
-  // Solid surface made of a single triangle in the plane z = 0
+  // Solid surface made of a single triangle in the plane z = -0.5
   Triangulation<2, 3> solid_triangulation;
   create_triangle(solid_triangulation,
-                  {Point<3>(-0.5, -0.5, 0.),
-                   Point<3>(0.5, -0.5, 0.),
-                   Point<3>(-0.5, 0.5, 0.)});
+                  {Point<3>(-0.75, -0.75, -0.5),
+                   Point<3>(0.25, -0.75, -0.5),
+                   Point<3>(-0.75, 0.25, -0.5)});
   const auto triangle_cell = solid_triangulation.begin_active();
 
   // One particle in each of four different background cells, with a
   // description of its position
   std::vector<std::pair<Point<3>, std::string>> particles = {
-    {Point<3>(-0.25, -0.25, 0.04), "in contact"},
-    {Point<3>(0.1, -0.25, 0.1), "inside the gap threshold"},
-    {Point<3>(-0.1, 0.4, 0.05), "outside the gap threshold"},
-    {Point<3>(-0.25, -0.25, -0.1), "not in a candidate background cell"}};
+    {Point<3>(-0.6, -0.6, -0.46), "in contact"},
+    {Point<3>(-0.2, -0.6, -0.4), "inside the gap threshold"},
+    {Point<3>(-0.91, 0.1, -0.38), "outside the gap threshold"},
+    {Point<3>(0.7, 0.7, 0.7), "not in a candidate background cell"}};
 
   Particles::ParticleHandler<3> particle_handler(background_triangulation,
                                                  mapping,
@@ -169,8 +174,9 @@ test_particle_solid_surface_fine_search()
                                     0.1,
                                     particle_handler);
 
-  // The candidate background cells of the triangle are the cells of particles
-  // 0, 1 and 2, as if the broad search had not listed the cell of particle 3
+  // Candidate background cells of the triangle that hold a particle, as the
+  // broad search gives them: the cells of particles 0, 1 and 2. The cell of
+  // particle 3 is not a candidate.
   const typename DEM::dem_data_structures<
     3>::triangles_to_their_background_cells background_cell_candidates = {
     {triangle_cell,
@@ -204,7 +210,8 @@ test_particle_solid_surface_fine_search()
   contact_candidates.at(triangle_cell).at(0).tangential_displacement =
     tangential_displacement;
 
-  particles[1] = {Point<3>(0.1, -0.25, 0.3), "moved outside the gap threshold"};
+  particles[1] = {Point<3>(-0.2, -0.6, -0.2),
+                  "moved outside the gap threshold"};
   for (auto &particle : particle_handler)
     if (particle.get_id() == 1)
       particle.set_location(particles[1].first);
