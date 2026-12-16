@@ -19,8 +19,10 @@ add_library(lethe-core
   grid_impinging_jet_mixer.cc
   grid_pipe_and_waveguide.cc
   grid_periodic_hills.cc
+  grid_t_junction.cc
   grid_uniform_channel_with_meshed_cylinder.cc
   grid_uniform_channel_with_meshed_square_prism.cc
+  grid_y_junction.cc
   grids.cc
   heat_transfer_boundary_conditions.cc
   ib_particle.cc
@@ -81,8 +83,10 @@ add_library(lethe-core
   ../../include/core/grid_fichera_oven.h
   ../../include/core/grid_impinging_jet_mixer.h
   ../../include/core/grid_periodic_hills.h
+  ../../include/core/grid_t_junction.h
   ../../include/core/grid_uniform_channel_with_meshed_cylinder.h
   ../../include/core/grid_uniform_channel_with_meshed_square_prism.h
+  ../../include/core/grid_y_junction.h
   ../../include/core/grids.h
   ../../include/core/heat_transfer_boundary_conditions.h
   ../../include/core/ib_particle.h
