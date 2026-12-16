@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020-2022, 2024, 2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
+#include <core/dem_properties.h>
+#include <core/lethe_grid_tools.h>
 #include <core/tensors_and_points_dimension_manipulation.h>
 
 #include <dem/contact_info.h>
@@ -164,12 +166,13 @@ particle_floating_wall_fine_search(
     }
 }
 
-template <int dim>
+template <int dim, typename PropertiesIndex>
 void
 particle_solid_surface_fine_search(
   const typename dem_data_structures<dim>::triangles_to_their_background_cells
                                         &triangle_background_cell_candidates,
   const Particles::ParticleHandler<dim> &particle_handler,
+  const double                           gap_threshold,
   typename dem_data_structures<
     dim>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map)
@@ -185,6 +188,10 @@ particle_solid_surface_fine_search(
     dim>::triangle_to_particles_potentially_in_contact
     previous_triangle_particle_potentially_in_contact_map =
       std::exchange(triangle_particles_potentially_in_contact_map, {});
+
+  // Vertices of the current triangle. It is declared outside of the loop to
+  // reuse its memory.
+  std::vector<Point<dim>> triangle_vertices(3);
 
   // Loop on the triangles and their background cell candidates
   for (const auto &[triangle_cell, candidate_background_cells] :
@@ -203,9 +210,9 @@ particle_solid_surface_fine_search(
       // contact info needs to get pass to the new map.
       //
       // find will return end() when the previous fine search found no particle
-      // potentially in contact with this triangle, either because this triangle
-      // was close to at least one background cell with no particle inside or
-      // because the triangle was outside of the background triangulation.
+      // potentially in contact with this triangle. This will happen when no
+      // particle in the background cells candidates of this triangle is
+      // close enough to the triangle itself.
       const auto previous_triangle_map_iterator =
         previous_triangle_particle_potentially_in_contact_map.find(
           triangle_cell);
@@ -216,13 +223,21 @@ particle_solid_surface_fine_search(
         previous_triangle_particle_potentially_in_contact_map.end();
 
       // Contact candidates of the triangle found by this fine search. It is
-      // nullptr until the first particle of the triangle is reached.
-      // The map of the triangle is created only then, so that a triangle whose
-      // background cells hold no particle has no entry in
+      // nullptr until the first particle of the triangle is kept.
+      // The map of the triangle is created only then, so that a triangle
+      // without any contact candidate has no entry in
       // triangle_particles_potentially_in_contact_map.
       ankerl::unordered_dense::map<types::particle_index,
                                    particle_wall_contact_info<dim>>
         *current_triangle_contact_candidates_map = nullptr;
+
+      // Data of the triangle used to compute its distance to the particles. It
+      // is computed once and reused for every particle in the background cell
+      // candidates.
+      for (unsigned int vertex = 0; vertex < 3; ++vertex)
+        triangle_vertices[vertex] = triangle_cell->vertex(vertex);
+      const auto triangle_data =
+        LetheGridTools::prepare_triangle_projection_data(triangle_vertices);
 
       // Loop on the background cell candidates
       for (const auto &candidate_cell : candidate_background_cells)
@@ -239,8 +254,36 @@ particle_solid_surface_fine_search(
                particle != particles_in_cell.end();
                ++particle)
             {
-              // If this is its first particle, the current triangle map will be
-              // a nullptr, thus we need to create the map.
+              // Discard the particle if its gap with the triangle is larger
+              // than the threshold, that is, if its center is farther from the
+              // triangle than the radius of the particle plus the threshold
+              const Point<dim> particle_location = particle->get_location();
+              const double     largest_distance =
+                0.5 * particle->get_properties()[PropertiesIndex::dp] +
+                gap_threshold;
+
+              // Most candidates are far from the plane of the triangle, which
+              // is closer to them than the triangle itself. The projection
+              // returns right away, with is_close_to_plane set to false, if the
+              // particle is farther than largest_distance from the plane.
+              // Otherwise, it gives the point of the triangle closest to the
+              // particle.
+              const auto [is_close_to_plane,
+                          projection_point,
+                          normal_vector,
+                          contact_indicator] =
+                LetheGridTools::find_particle_triangle_projection(
+                  triangle_data, particle_location, largest_distance);
+
+              if (!is_close_to_plane)
+                continue;
+
+              if (point_nd_to_3d(particle_location)
+                    .distance(projection_point) >= largest_distance)
+                continue;
+
+              // If this is its first kept particle, the current triangle map
+              // will be a nullptr, thus we need to create the map.
               if (current_triangle_contact_candidates_map == nullptr)
                 current_triangle_contact_candidates_map =
                   &triangle_particles_potentially_in_contact_map[triangle_cell];
@@ -332,17 +375,73 @@ particle_floating_wall_fine_search<3>(
     &particle_floating_wall_pairs_in_contact);
 
 template void
-particle_solid_surface_fine_search<2>(
+particle_solid_surface_fine_search<2, DEM::DEMProperties::PropertiesIndex>(
   const dem_data_structures<2>::triangles_to_their_background_cells
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<2> &particle_handler,
+  const double                         gap_threshold,
   dem_data_structures<2>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);
 
 template void
-particle_solid_surface_fine_search<3>(
+particle_solid_surface_fine_search<2, DEM::CFDDEMProperties::PropertiesIndex>(
+  const dem_data_structures<2>::triangles_to_their_background_cells
+                                      &triangle_background_cell_candidates,
+  const Particles::ParticleHandler<2> &particle_handler,
+  const double                         gap_threshold,
+  dem_data_structures<2>::triangle_to_particles_potentially_in_contact
+    &triangle_particles_potentially_in_contact_map);
+
+template void
+particle_solid_surface_fine_search<2, DEM::DEMMPProperties::PropertiesIndex>(
+  const dem_data_structures<2>::triangles_to_their_background_cells
+                                      &triangle_background_cell_candidates,
+  const Particles::ParticleHandler<2> &particle_handler,
+  const double                         gap_threshold,
+  dem_data_structures<2>::triangle_to_particles_potentially_in_contact
+    &triangle_particles_potentially_in_contact_map);
+
+template void
+particle_solid_surface_fine_search<2, DEM::CFDDEMMPProperties::PropertiesIndex>(
+  const dem_data_structures<2>::triangles_to_their_background_cells
+                                      &triangle_background_cell_candidates,
+  const Particles::ParticleHandler<2> &particle_handler,
+  const double                         gap_threshold,
+  dem_data_structures<2>::triangle_to_particles_potentially_in_contact
+    &triangle_particles_potentially_in_contact_map);
+
+template void
+particle_solid_surface_fine_search<3, DEM::DEMProperties::PropertiesIndex>(
   const dem_data_structures<3>::triangles_to_their_background_cells
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<3> &particle_handler,
+  const double                         gap_threshold,
+  dem_data_structures<3>::triangle_to_particles_potentially_in_contact
+    &triangle_particles_potentially_in_contact_map);
+
+template void
+particle_solid_surface_fine_search<3, DEM::CFDDEMProperties::PropertiesIndex>(
+  const dem_data_structures<3>::triangles_to_their_background_cells
+                                      &triangle_background_cell_candidates,
+  const Particles::ParticleHandler<3> &particle_handler,
+  const double                         gap_threshold,
+  dem_data_structures<3>::triangle_to_particles_potentially_in_contact
+    &triangle_particles_potentially_in_contact_map);
+
+template void
+particle_solid_surface_fine_search<3, DEM::DEMMPProperties::PropertiesIndex>(
+  const dem_data_structures<3>::triangles_to_their_background_cells
+                                      &triangle_background_cell_candidates,
+  const Particles::ParticleHandler<3> &particle_handler,
+  const double                         gap_threshold,
+  dem_data_structures<3>::triangle_to_particles_potentially_in_contact
+    &triangle_particles_potentially_in_contact_map);
+
+template void
+particle_solid_surface_fine_search<3, DEM::CFDDEMMPProperties::PropertiesIndex>(
+  const dem_data_structures<3>::triangles_to_their_background_cells
+                                      &triangle_background_cell_candidates,
+  const Particles::ParticleHandler<3> &particle_handler,
+  const double                         gap_threshold,
   dem_data_structures<3>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);

@@ -400,10 +400,11 @@ DEMContactManager<dim, PropertiesIndex>::
   triangles_to_their_particles_potentially_in_contact.resize(
     background_cell_candidates_for_each_triangles_of_each_solid_surface.size());
 
-  particle_solid_surface_fine_search<dim>(
+  particle_solid_surface_fine_search<dim, PropertiesIndex>(
     background_cell_candidates_for_each_triangles_of_each_solid_surface
       [solid_index],
     particle_handler,
+    DBL_MAX,
     triangles_to_their_particles_potentially_in_contact[solid_index]);
 }
 
