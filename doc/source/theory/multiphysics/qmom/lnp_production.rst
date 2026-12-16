@@ -31,11 +31,11 @@ The capillary length is :math:`\alpha = 4 \gamma v_m / (k_B T)`, where :math:`\g
 Growth
 ------
 
-The growth includes Ostwald ripening: particles smaller than their equilibrium size dissolve. The growth rate is driven by the difference between the supersaturation and the equilibrium supersaturation of a particle of size :math:`\xi`, given by the Gibbs-Thomson relation:
+The growth rate is driven by the difference between the supersaturation and the equilibrium supersaturation of a particle of size :math:`\xi`, given by the Gibbs-Thomson relation. It is clipped at zero: particles smaller than their equilibrium size do not dissolve.
 
 .. math::
 
-  G = k_g \xi C_\infty \left(S - S^*\right), \quad S^* = \exp(\alpha / \xi)
+  G = \max\left(k_g \xi C_\infty \left(S - S^*\right), 0\right), \quad S^* = \exp(\alpha / \xi)
 
 where:
 
@@ -44,7 +44,7 @@ where:
 - :math:`\xi` is the particle size;
 - :math:`C_\infty` is the solubility of the lipid in the mixture;
 - :math:`S` is the supersaturation;
-- :math:`S^*` is the equilibrium supersaturation of a particle of size :math:`\xi`: particles grow when :math:`S > S^*` and dissolve when :math:`S < S^*`;
+- :math:`S^*` is the equilibrium supersaturation of a particle of size :math:`\xi`: particles grow when :math:`S > S^*`. Their dissolution when :math:`S < S^*` is not modeled: since :math:`S^*` diverges as :math:`\xi` goes to zero, the nuclei smaller than the critical size would shrink to zero in a finite time, which the moments cannot represent;
 - :math:`\alpha` is the capillary length.
 
 Nucleation

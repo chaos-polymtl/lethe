@@ -156,8 +156,8 @@ namespace
   }
 
   /**
-   * @brief Test the growth rates, including the dissolution of a particle
-   * smaller than its equilibrium size.
+   * @brief Test the growth rates, including the absence of dissolution of a
+   * particle smaller than its equilibrium size.
    */
   void
   test_growth()
@@ -176,8 +176,9 @@ namespace
                                 growth_rates);
     verify_close(growth_rates[0], 1.7285225935895732e-07, "growth at 5 nm");
     verify_close(growth_rates[1], 1.7372858203483693e-06, "growth at 50 nm");
-    // S*(0.5 nm) = exp(11.8) is larger than S = 424: Ostwald ripening
-    verify(growth_rates[2] < 0., "dissolution below the equilibrium size");
+    // S*(0.5 nm) = exp(11.8) is larger than S = 424: no growth, and no
+    // dissolution
+    verify(growth_rates[2] == 0., "no dissolution below the equilibrium size");
     verify(growth_rates[3] == 0., "no growth of a node of zero size");
 
     deallog << "Growth: passed" << std::endl;
