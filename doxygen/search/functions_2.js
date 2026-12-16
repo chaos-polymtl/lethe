@@ -427,13 +427,14 @@ var searchData=
   ['create_5fbool_5fdof_5fmask_424',['create_bool_dof_mask',['../fluid__dynamics__matrix__free__operators_8cc.html#a3b586bfd310632eb0c877a0042cae50f',1,'fluid_dynamics_matrix_free_operators.cc']]],
   ['create_5fgmg_425',['create_GMG',['../classFluidDynamicsVANSMatrixFree.html#a64273749e01976e042578f133a4d7657',1,'FluidDynamicsVANSMatrixFree::create_GMG()'],['../classFluidDynamicsMatrixFree.html#aa3eb3958aca07db73e8f6a4df2ddd6a8',1,'FluidDynamicsMatrixFree::create_GMG()']]],
   ['create_5flevel_5foperator_426',['create_level_operator',['../classMFNavierStokesVANSPreconditionGMG.html#a5e0afa1f8d6c5027f489ff988648fa62',1,'MFNavierStokesVANSPreconditionGMG::create_level_operator()'],['../classMFNavierStokesPreconditionGMGBase.html#af7665874c6bc00f8bd9dc52337439f26',1,'MFNavierStokesPreconditionGMGBase::create_level_operator()'],['../classMFNavierStokesPreconditionGMG.html#a7fcd5a378fe4e97a9319ac3b5474ec10',1,'MFNavierStokesPreconditionGMG::create_level_operator()']]],
-  ['create_5foutput_5ffolder_427',['create_output_folder',['../core_2utilities_8h.html#a4b182f49ed10ffa3d2d50a9a309cd2f0',1,'create_output_folder(const std::string &amp;dirname):&#160;utilities.cc'],['../utilities_8cc.html#a4b182f49ed10ffa3d2d50a9a309cd2f0',1,'create_output_folder(const std::string &amp;dirname):&#160;utilities.cc']]],
-  ['create_5fphase_5fmodels_428',['create_phase_models',['../classEffectiveMediumModel.html#acb53e7ea2c053d77f13e73ab53f57eeb',1,'EffectiveMediumModel']]],
-  ['create_5frandom_5fnumber_5fcontainer_429',['create_random_number_container',['../core_2utilities_8h.html#a0ca4ad74cfa4ff603d94d8f520df07a5',1,'utilities.h']]],
-  ['createnoslip_430',['createNoSlip',['../classBoundaryConditions_1_1FluidDynamicsBoundaryConditions.html#afcdbd6c33cc71b0e1e14e6645b3f5dc0',1,'BoundaryConditions::FluidDynamicsBoundaryConditions']]],
-  ['customdistribution_431',['CustomDistribution',['../classCustomDistribution.html#acd25f4400966025d2e33efe47327a59d',1,'CustomDistribution']]],
-  ['cuthollowsphere_432',['CutHollowSphere',['../classCutHollowSphere.html#a4d62e9ea2c814d671138b45a3f553acc',1,'CutHollowSphere']]],
-  ['cylinder_433',['Cylinder',['../classCylinder.html#af5615f77d1ad871f5c0497203c72215d',1,'Cylinder']]],
-  ['cylindricalhelix_434',['CylindricalHelix',['../classCylindricalHelix.html#af87be17821e9d0298d97736b814ab50c',1,'CylindricalHelix']]],
-  ['cylindricaltube_435',['CylindricalTube',['../classCylindricalTube.html#a38db0c36627f50c41841ca10af5e70f4',1,'CylindricalTube']]]
+  ['create_5fmortar_5fcoupling_5fevaluator_427',['create_mortar_coupling_evaluator',['../classFluidDynamicsVANS.html#ac26c40b0052574607966be79af6bfaba',1,'FluidDynamicsVANS::create_mortar_coupling_evaluator()'],['../classNavierStokesBase.html#af8d31101f9349e3bbf7e0e082e1b5b5a',1,'NavierStokesBase::create_mortar_coupling_evaluator()']]],
+  ['create_5foutput_5ffolder_428',['create_output_folder',['../core_2utilities_8h.html#a4b182f49ed10ffa3d2d50a9a309cd2f0',1,'create_output_folder(const std::string &amp;dirname):&#160;utilities.cc'],['../utilities_8cc.html#a4b182f49ed10ffa3d2d50a9a309cd2f0',1,'create_output_folder(const std::string &amp;dirname):&#160;utilities.cc']]],
+  ['create_5fphase_5fmodels_429',['create_phase_models',['../classEffectiveMediumModel.html#acb53e7ea2c053d77f13e73ab53f57eeb',1,'EffectiveMediumModel']]],
+  ['create_5frandom_5fnumber_5fcontainer_430',['create_random_number_container',['../core_2utilities_8h.html#a0ca4ad74cfa4ff603d94d8f520df07a5',1,'utilities.h']]],
+  ['createnoslip_431',['createNoSlip',['../classBoundaryConditions_1_1FluidDynamicsBoundaryConditions.html#afcdbd6c33cc71b0e1e14e6645b3f5dc0',1,'BoundaryConditions::FluidDynamicsBoundaryConditions']]],
+  ['customdistribution_432',['CustomDistribution',['../classCustomDistribution.html#acd25f4400966025d2e33efe47327a59d',1,'CustomDistribution']]],
+  ['cuthollowsphere_433',['CutHollowSphere',['../classCutHollowSphere.html#a4d62e9ea2c814d671138b45a3f553acc',1,'CutHollowSphere']]],
+  ['cylinder_434',['Cylinder',['../classCylinder.html#af5615f77d1ad871f5c0497203c72215d',1,'Cylinder']]],
+  ['cylindricalhelix_435',['CylindricalHelix',['../classCylindricalHelix.html#af87be17821e9d0298d97736b814ab50c',1,'CylindricalHelix']]],
+  ['cylindricaltube_436',['CylindricalTube',['../classCylindricalTube.html#a38db0c36627f50c41841ca10af5e70f4',1,'CylindricalTube']]]
 ];

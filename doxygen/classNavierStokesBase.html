@@ -154,6 +154,7 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:aeb87f64fdec14f17932119507195c5d4" id="r_aeb87f64fdec14f17932119507195c5d4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb87f64fdec14f17932119507195c5d4">set_nodal_values</a> ()</td></tr>
 <tr class="memitem:a59aa10c2999179c9384cb7bb33979078" id="r_a59aa10c2999179c9384cb7bb33979078"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59aa10c2999179c9384cb7bb33979078">define_non_zero_constraints</a> ()</td></tr>
 <tr class="memitem:a2cd0bbcce8693ac4e77f67976a16bbee" id="r_a2cd0bbcce8693ac4e77f67976a16bbee"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2cd0bbcce8693ac4e77f67976a16bbee">define_zero_constraints</a> ()</td></tr>
+<tr class="memitem:af8d31101f9349e3bbf7e0e082e1b5b5a" id="r_af8d31101f9349e3bbf7e0e082e1b5b5a"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8d31101f9349e3bbf7e0e082e1b5b5a">create_mortar_coupling_evaluator</a> ()</td></tr>
 <tr class="memitem:afa90a27f0f9f032a90a50ee3cda0b0c4" id="r_afa90a27f0f9f032a90a50ee3cda0b0c4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa90a27f0f9f032a90a50ee3cda0b0c4">reinit_mortar_operators</a> ()</td></tr>
 <tr class="memitem:a615f24a6a6c089eaacc715f1e8ef0a14" id="r_a615f24a6a6c089eaacc715f1e8ef0a14"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; Mapping&lt; dim &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a615f24a6a6c089eaacc715f1e8ef0a14">get_mapping</a> ()</td></tr>
 <tr class="memitem:a6ae1c9c8f8ed38e840684b0007ff8359" id="r_a6ae1c9c8f8ed38e840684b0007ff8359"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ae1c9c8f8ed38e840684b0007ff8359">rotate_rotor_mapping</a> (const bool is_first)</td></tr>
@@ -217,7 +218,7 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a490b6390dbe8b3ad9b045f6127e5406e" id="r_a490b6390dbe8b3ad9b045f6127e5406e"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; Quadrature&lt; dim - 1 &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a490b6390dbe8b3ad9b045f6127e5406e">face_quadrature</a></td></tr>
 <tr class="memitem:a0af8502fb83ae26868f38974bb8ebcf8" id="r_a0af8502fb83ae26868f38974bb8ebcf8"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classMortarManagerBase.html">MortarManagerBase</a>&lt; dim &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0af8502fb83ae26868f38974bb8ebcf8">mortar_manager</a></td></tr>
 <tr class="memitem:aa356f7784f1ecd151933cc06f17d36da" id="r_aa356f7784f1ecd151933cc06f17d36da"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classCouplingOperator.html">CouplingOperator</a>&lt; dim, double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa356f7784f1ecd151933cc06f17d36da">mortar_coupling_operator</a></td></tr>
-<tr class="memitem:a8270de071b4b57cabd0c004195d12737" id="r_a8270de071b4b57cabd0c004195d12737"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classNavierStokesCouplingEvaluationSIPG.html">NavierStokesCouplingEvaluationSIPG</a>&lt; dim, double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8270de071b4b57cabd0c004195d12737">mortar_coupling_evaluator</a></td></tr>
+<tr class="memitem:afcde22deac41aa51da9f7cf0e54f0657" id="r_afcde22deac41aa51da9f7cf0e54f0657"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classCouplingEvaluationBase.html">CouplingEvaluationBase</a>&lt; dim, double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcde22deac41aa51da9f7cf0e54f0657">mortar_coupling_evaluator</a></td></tr>
 <tr class="memitem:aac33d0877145807c53e32ddbc5802ce1" id="r_aac33d0877145807c53e32ddbc5802ce1"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; MappingQCache&lt; dim &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac33d0877145807c53e32ddbc5802ce1">mapping_cache</a></td></tr>
 <tr class="memitem:acc40827c7d61b7a25e4066d31a0a4274" id="r_acc40827c7d61b7a25e4066d31a0a4274"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::shared_ptr&lt; <a class="el" href="navier__stokes__assemblers_8h.html#aaab60cf57c48571dfb7a1bf86337e115">NavierStokesAssemblerBase</a>&lt; dim &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc40827c7d61b7a25e4066d31a0a4274">assemblers</a></td></tr>
 <tr class="memitem:accd6ec2d22ee6e6d789948d4ead4e681" id="r_accd6ec2d22ee6e6d789948d4ead4e681"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classMultiphysicsInterface.html">MultiphysicsInterface</a>&lt; dim &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#accd6ec2d22ee6e6d789948d4ead4e681">multiphysics</a></td></tr>
@@ -315,7 +316,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00050">50</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00930">checkpoint_controller</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00927">flow_control</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01017">mesh_controller</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00909">n_mpi_processes</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00979">number_quadrature_points</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, <a class="el" href="physics__solver_8h_source.html#l00185">PhysicsSolver&lt; VectorType &gt;::physics_solving_strategy</a>, <a class="el" href="physics__solver_8h_source.html#l00189">PhysicsSolver&lt; VectorType &gt;::PhysicsSolver()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00978">pressure_fem_degree</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00910">this_mpi_process</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00977">velocity_fem_degree</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00936">checkpoint_controller</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00933">flow_control</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01023">mesh_controller</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00915">n_mpi_processes</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00985">number_quadrature_points</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, <a class="el" href="physics__solver_8h_source.html#l00185">PhysicsSolver&lt; VectorType &gt;::physics_solving_strategy</a>, <a class="el" href="physics__solver_8h_source.html#l00189">PhysicsSolver&lt; VectorType &gt;::PhysicsSolver()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00984">pressure_fem_degree</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">this_mpi_process</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00983">velocity_fem_degree</a>.</p>
 
 </div>
 </div>
@@ -378,7 +379,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00499">499</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -416,8 +417,6 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00833">833</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
-
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -467,7 +466,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Boolean indicating if the cell is in the domain of interest (<code class="param">true</code>) or not (<code class="param">false</code>). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00672">672</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00678">678</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -506,7 +505,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00272">272</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -538,9 +537,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 <p>Connect weight signals for load balancing of mortar cells. </p>
 <p>Cells touching mortar boundaries can be assigned assigned higher weight for better load distribution across processors. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03229">3229</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03236">3236</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">triangulation</a>.</p>
 
 </div>
 </div>
@@ -578,9 +577,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02373">2373</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02380">2380</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00672">cell_in_constraining_domain()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00983">cell_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">fe</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00706">get_cell_temperature_values()</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02518">identify_cell_and_constrain_velocity()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l01035">stasis_constraint_structs</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00678">cell_in_constraining_domain()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00989">cell_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00920">fe</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00712">get_cell_temperature_values()</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02525">identify_cell_and_constrain_velocity()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l01041">stasis_constraint_structs</a>.</p>
 
 </div>
 </div>
@@ -622,9 +621,44 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02426">2426</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02433">2433</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00672">cell_in_constraining_domain()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00983">cell_quadrature</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">fe</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00736">get_cell_filtered_phase_indicator_values()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00706">get_cell_temperature_values()</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02518">identify_cell_and_constrain_velocity()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l01035">stasis_constraint_structs</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00678">cell_in_constraining_domain()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00989">cell_quadrature</a>, <a class="el" href="multiphysics_8h_source.html#l00038">CLS</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00920">fe</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00742">get_cell_filtered_phase_indicator_values()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00712">get_cell_temperature_values()</a>, <a class="el" href="multiphysics_8h_source.html#l00033">heat_transfer</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02525">identify_cell_and_constrain_velocity()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l01041">stasis_constraint_structs</a>.</p>
+
+</div>
+</div>
+<a id="af8d31101f9349e3bbf7e0e082e1b5b5a" name="af8d31101f9349e3bbf7e0e082e1b5b5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8d31101f9349e3bbf7e0e082e1b5b5a">&#9670;&#160;</a></span>create_mortar_coupling_evaluator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.html#a5114f84176ad5081553f88d2b5d2525e">VectorType</a>, typename DofsType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classNavierStokesBase.html">NavierStokesBase</a>&lt; dim, <a class="el" href="time__harmonic__maxwell_8h.html#a5114f84176ad5081553f88d2b5d2525e">VectorType</a>, DofsType &gt;::create_mortar_coupling_evaluator </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Creates the mortar coupling evaluator for the base Navier-Stokes class. </p>
+
+<p>Reimplemented in <a class="el" href="classFluidDynamicsVANS.html#ac26c40b0052574607966be79af6bfaba">FluidDynamicsVANS&lt; dim, PropertiesIndex &gt;</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02037">2037</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00568">get_mapping()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00996">mortar_coupling_evaluator</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -657,7 +691,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l01806">1806</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">fe</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00030">BoundaryConditions::function</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00562">get_mapping()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00168">get_nonzero_constraints()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00906">locally_relevant_dofs</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02353">make_solid_domain()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00934">nonzero_constraints</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00028">BoundaryConditions::noslip</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00036">BoundaryConditions::periodic</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00029">BoundaryConditions::slip</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00938">use_manifold_for_normal</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00920">fe</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00030">BoundaryConditions::function</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00568">get_mapping()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00168">get_nonzero_constraints()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">locally_relevant_dofs</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02360">make_solid_domain()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00940">nonzero_constraints</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00028">BoundaryConditions::noslip</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00036">BoundaryConditions::periodic</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00029">BoundaryConditions::slip</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00944">use_manifold_for_normal</a>.</p>
 
 </div>
 </div>
@@ -691,7 +725,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l01919">1919</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">fe</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00030">BoundaryConditions::function</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00031">BoundaryConditions::function_weak</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00562">get_mapping()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00906">locally_relevant_dofs</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02353">make_solid_domain()</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00034">BoundaryConditions::neumann_traction</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00027">BoundaryConditions::none</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00028">BoundaryConditions::noslip</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00035">BoundaryConditions::outlet</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00032">BoundaryConditions::partial_slip</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00036">BoundaryConditions::periodic</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00033">BoundaryConditions::pressure</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00029">BoundaryConditions::slip</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00938">use_manifold_for_normal</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00933">zero_constraints</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00920">fe</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00030">BoundaryConditions::function</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00031">BoundaryConditions::function_weak</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00568">get_mapping()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">locally_relevant_dofs</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02360">make_solid_domain()</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00034">BoundaryConditions::neumann_traction</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00027">BoundaryConditions::none</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00028">BoundaryConditions::noslip</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00035">BoundaryConditions::outlet</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00032">BoundaryConditions::partial_slip</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00036">BoundaryConditions::periodic</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00033">BoundaryConditions::pressure</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00029">BoundaryConditions::slip</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">use_manifold_for_normal</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00939">zero_constraints</a>.</p>
 
 </div>
 </div>
@@ -726,7 +760,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00233">233</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l01496">calculate_average_velocity()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00927">flow_control</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l01496">calculate_average_velocity()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00933">flow_control</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>
@@ -760,8 +794,6 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00767">767</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>.</p>
-
 </div>
 </div>
 <a id="ab80853df347a58fc01e89fe9b04a329f" name="ab80853df347a58fc01e89fe9b04a329f"></a>
@@ -794,7 +826,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00206">206</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8cc_source.html#l00506">finish_simulation_fd()</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8cc_source.html#l00506">finish_simulation_fd()</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>.</p>
 
 </div>
 </div>
@@ -827,7 +859,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00506">506</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01020">error_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02899">write_output_forces()</a>, and <a class="el" href="navier__stokes__base_8cc_source.html#l02920">write_output_torques()</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01026">error_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02906">write_output_forces()</a>, and <a class="el" href="navier__stokes__base_8cc_source.html#l02927">write_output_torques()</a>.</p>
 
 </div>
 </div>
@@ -861,7 +893,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00574">574</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, and <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady</a>.</p>
+<p class="reference">References <a class="el" href="postprocessing__cfd_8cc_source.html#l00233">calculate_CFL()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00562">percolate_time_vectors_fd()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, and <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady</a>.</p>
 
 </div>
 </div>
@@ -895,7 +927,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Reimplemented in <a class="el" href="classFluidDynamicsSharp.html#a494d80a2c737bf43e7816118321ba43d">FluidDynamicsSharp&lt; dim &gt;</a>, <a class="el" href="classFluidDynamicsVANS.html#a7bc9c130448d9d4cac8e6259450d81b8">FluidDynamicsVANS&lt; dim, PropertiesIndex &gt;</a>, and <a class="el" href="classFluidDynamicsVANSMatrixFree.html#accbfcc52568c3bfc4415bf38d225c2a2">FluidDynamicsVANSMatrixFree&lt; dim, PropertiesIndex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02538">2538</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02545">2545</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
 </div>
 </div>
@@ -937,9 +969,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02545">2545</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02552">2552</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01013">average_velocities</a>, <a class="el" href="initial__conditions_8h_source.html#l00024">Parameters::average_velocity_profile</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02538">gather_output_hook()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l02345">Parameters::VelocitySource::srf</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01019">average_velocities</a>, <a class="el" href="initial__conditions_8h_source.html#l00024">Parameters::average_velocity_profile</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02545">gather_output_hook()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l02345">Parameters::VelocitySource::srf</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">triangulation</a>.</p>
 
 </div>
 </div>
@@ -973,9 +1005,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Reimplemented in <a class="el" href="classCFDDEMMatrixFree.html#acf9af6876801be4a4959ccdeabf5c950">CFDDEMMatrixFree&lt; dim, PropertiesIndex &gt;</a>, <a class="el" href="classCFDDEMSolver.html#a1c8fbeba8df8aac737646aa4fa73fea2">CFDDEMSolver&lt; dim, PropertiesIndex &gt;</a>, <a class="el" href="classFluidDynamicsNitsche.html#a70db00a80d2713ea91311020ce472ca3">FluidDynamicsNitsche&lt; dim, spacedim &gt;</a>, and <a class="el" href="classFluidDynamicsSharp.html#a48dc9e09f19253148e147491cb1ba76c">FluidDynamicsSharp&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02941">2941</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02948">2948</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters_8h_source.html#l01532">Parameters::PostProcessing&lt; dim &gt;::apparent_viscosity_output_name</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01009">apparent_viscosity_table</a>, <a class="el" href="parameters_8h_source.html#l01474">Parameters::PostProcessing&lt; dim &gt;::calculate_apparent_viscosity</a>, <a class="el" href="parameters_8h_source.html#l01465">Parameters::PostProcessing&lt; dim &gt;::calculate_enstrophy</a>, <a class="el" href="parameters_8h_source.html#l01492">Parameters::PostProcessing&lt; dim &gt;::calculate_flow_rate</a>, <a class="el" href="parameters_8h_source.html#l01462">Parameters::PostProcessing&lt; dim &gt;::calculate_kinetic_energy</a>, <a class="el" href="parameters_8h_source.html#l01483">Parameters::PostProcessing&lt; dim &gt;::calculate_pressure_drop</a>, <a class="el" href="parameters_8h_source.html#l01468">Parameters::PostProcessing&lt; dim &gt;::calculate_pressure_power</a>, <a class="el" href="parameters_8h_source.html#l01471">Parameters::PostProcessing&lt; dim &gt;::calculate_viscous_dissipation</a>, <a class="el" href="parameters_8h_source.html#l01523">Parameters::PostProcessing&lt; dim &gt;::enstrophy_output_name</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01005">enstrophy_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01020">error_table</a>, <a class="el" href="parameters_8h_source.html#l01517">Parameters::PostProcessing&lt; dim &gt;::flow_rate_output_name</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01011">flow_rate_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01025">forces_tables</a>, <a class="el" href="parameters_8h_source.html#l01511">Parameters::PostProcessing&lt; dim &gt;::kinetic_energy_output_name</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">kinetic_energy_table</a>, <a class="el" href="parameters_8h_source.html#l01514">Parameters::PostProcessing&lt; dim &gt;::pressure_drop_output_name</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01010">pressure_drop_table</a>, <a class="el" href="parameters_8h_source.html#l01526">Parameters::PostProcessing&lt; dim &gt;::pressure_power_output_name</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01006">pressure_power_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01026">torques_tables</a>, <a class="el" href="parameters_8h_source.html#l01529">Parameters::PostProcessing&lt; dim &gt;::viscous_dissipation_output_name</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l01007">viscous_dissipation_table</a>.</p>
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l01532">Parameters::PostProcessing&lt; dim &gt;::apparent_viscosity_output_name</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01015">apparent_viscosity_table</a>, <a class="el" href="parameters_8h_source.html#l01474">Parameters::PostProcessing&lt; dim &gt;::calculate_apparent_viscosity</a>, <a class="el" href="parameters_8h_source.html#l01465">Parameters::PostProcessing&lt; dim &gt;::calculate_enstrophy</a>, <a class="el" href="parameters_8h_source.html#l01492">Parameters::PostProcessing&lt; dim &gt;::calculate_flow_rate</a>, <a class="el" href="parameters_8h_source.html#l01462">Parameters::PostProcessing&lt; dim &gt;::calculate_kinetic_energy</a>, <a class="el" href="parameters_8h_source.html#l01483">Parameters::PostProcessing&lt; dim &gt;::calculate_pressure_drop</a>, <a class="el" href="parameters_8h_source.html#l01468">Parameters::PostProcessing&lt; dim &gt;::calculate_pressure_power</a>, <a class="el" href="parameters_8h_source.html#l01471">Parameters::PostProcessing&lt; dim &gt;::calculate_viscous_dissipation</a>, <a class="el" href="parameters_8h_source.html#l01523">Parameters::PostProcessing&lt; dim &gt;::enstrophy_output_name</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01011">enstrophy_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01026">error_table</a>, <a class="el" href="parameters_8h_source.html#l01517">Parameters::PostProcessing&lt; dim &gt;::flow_rate_output_name</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01017">flow_rate_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01031">forces_tables</a>, <a class="el" href="parameters_8h_source.html#l01511">Parameters::PostProcessing&lt; dim &gt;::kinetic_energy_output_name</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01014">kinetic_energy_table</a>, <a class="el" href="parameters_8h_source.html#l01514">Parameters::PostProcessing&lt; dim &gt;::pressure_drop_output_name</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01016">pressure_drop_table</a>, <a class="el" href="parameters_8h_source.html#l01526">Parameters::PostProcessing&lt; dim &gt;::pressure_power_output_name</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01012">pressure_power_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01032">torques_tables</a>, <a class="el" href="parameters_8h_source.html#l01529">Parameters::PostProcessing&lt; dim &gt;::viscous_dissipation_output_name</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l01013">viscous_dissipation_table</a>.</p>
 
 </div>
 </div>
@@ -1029,9 +1061,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00736">736</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00742">742</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01032">fe_values_cls</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01038">fe_values_cls</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">triangulation</a>.</p>
 
 </div>
 </div>
@@ -1085,9 +1117,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00706">706</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00712">712</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01029">fe_values_temperature</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01035">fe_values_temperature</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">triangulation</a>.</p>
 
 </div>
 </div>
@@ -1118,9 +1150,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Return the prefix of the checkpoint files: the output path, the restart file name and the label of the checkpoint slot. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03068">3068</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03075">3075</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8cc_source.html#l03077">get_checkpoint_slot_label()</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8cc_source.html#l03084">get_checkpoint_slot_label()</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -1151,9 +1183,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Return the label of the checkpoint slot, "_" followed by the checkpoint id, which is appended to the restart file name in the prefix and to the name of the table checkpoints. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03077">3077</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03084">3084</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00930">checkpoint_controller</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00936">checkpoint_controller</a>.</p>
 
 </div>
 </div>
@@ -1194,7 +1226,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00143">143</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00941">evaluation_point</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00947">evaluation_point</a>.</p>
 
 </div>
 </div>
@@ -1227,7 +1259,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00148">148</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00942">local_evaluation_point</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00948">local_evaluation_point</a>.</p>
 
 </div>
 </div>
@@ -1258,9 +1290,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Returns the mapping shared pointer. A MappingQCache is necessary for prescribed rotation in rotor-stator configurations. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00562">562</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00568">568</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00982">mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00993">mapping_cache</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00988">mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">mapping_cache</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -1293,7 +1325,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00153">153</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00943">newton_update</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00949">newton_update</a>.</p>
 
 </div>
 </div>
@@ -1326,7 +1358,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00168">168</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00934">nonzero_constraints</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00940">nonzero_constraints</a>.</p>
 
 </div>
 </div>
@@ -1359,7 +1391,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00158">158</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>.</p>
 
 </div>
 </div>
@@ -1396,7 +1428,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00188">188</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00982">mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00988">mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">triangulation</a>.</p>
 
 </div>
 </div>
@@ -1429,7 +1461,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00163">163</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00945">system_rhs</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00951">system_rhs</a>.</p>
 
 </div>
 </div>
@@ -1477,9 +1509,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02517">2517</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02524">2524</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="solid__constraints_8h.html#afbe45b4981181e6abb8924429e627738">constrain_solid_cell_velocity_dofs()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01038">dynamic_zero_constraints</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">fe</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00092">StasisConstraintWithTemperature::max_solid_temperature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00090">StasisConstraintWithTemperature::min_solid_temperature</a>, and <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>.</p>
+<p class="reference">References <a class="el" href="solid__constraints_8h.html#afbe45b4981181e6abb8924429e627738">constrain_solid_cell_velocity_dofs()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01044">dynamic_zero_constraints</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00920">fe</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00092">StasisConstraintWithTemperature::max_solid_temperature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00090">StasisConstraintWithTemperature::min_solid_temperature</a>, and <a class="el" href="multiphysics_8h_source.html#l00085">temperature</a>.</p>
 
 </div>
 </div>
@@ -1510,9 +1542,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>This function initializes correctly a temporary vector depending on the vector type. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03210">3210</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03217">3217</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00905">locally_owned_dofs</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00906">locally_relevant_dofs</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00911">locally_owned_dofs</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">locally_relevant_dofs</a>.</p>
 
 </div>
 </div>
@@ -1547,7 +1579,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00665">665</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="sdirk__stage__data_8h_source.html#l00037">SDIRKTable::c</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="simulation__control_8cc_source.html#l00168">SimulationControl::get_number_of_stages()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00626">multi_stage_postresolution()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00618">multi_stage_preresolution()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, <a class="el" href="parameters_8h_source.html#l00063">Parameters::quiet</a>, <a class="el" href="sdirk__stage__data_8cc_source.html#l00019">sdirk_table()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00974">sdirk_vectors</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00640">set_specified_fluid_dynamics_solution()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="physics__solver_8h_source.html#l00225">PhysicsSolver&lt; VectorType &gt;::solve_governing_system()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00755">update_forcing_and_boundary_conditions()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00634">update_multi_stage_solution()</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00341">update_solutions_for_multiphysics()</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="sdirk__stage__data_8h_source.html#l00037">SDIRKTable::c</a>, <a class="el" href="multiphysics_8h_source.html#l00031">fluid_dynamics</a>, <a class="el" href="simulation__control_8cc_source.html#l00168">SimulationControl::get_number_of_stages()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00626">multi_stage_postresolution()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00618">multi_stage_preresolution()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, <a class="el" href="parameters_8h_source.html#l00063">Parameters::quiet</a>, <a class="el" href="sdirk__stage__data_8cc_source.html#l00019">sdirk_table()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00980">sdirk_vectors</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00640">set_specified_fluid_dynamics_solution()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="physics__solver_8h_source.html#l00225">PhysicsSolver&lt; VectorType &gt;::solve_governing_system()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00755">update_forcing_and_boundary_conditions()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00634">update_multi_stage_solution()</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00341">update_solutions_for_multiphysics()</a>.</p>
 
 </div>
 </div>
@@ -1596,9 +1628,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02353">2353</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02360">2360</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="solid__constraints_8h.html#a25b91b4918e765b79d007f78482eadb5">establish_solid_domain()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00905">locally_owned_dofs</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="solid__constraints_8h.html#a25b91b4918e765b79d007f78482eadb5">establish_solid_domain()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00911">locally_owned_dofs</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -1726,9 +1758,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Implements <a class="el" href="classPhysicsSolver.html#abfa7bc1385779d5c7175411f4c8e3264">PhysicsSolver&lt; VectorType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03133">3133</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03140">3140</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">fe</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00943">newton_update</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, and <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00920">fe</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00949">newton_update</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, and <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>.</p>
 
 </div>
 </div>
@@ -1762,7 +1794,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00562">562</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00948">previous_solutions</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00954">previous_solutions</a>.</p>
 
 </div>
 </div>
@@ -1801,7 +1833,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00218">218</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l01297">postprocess_fd()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">simulation_control</a>, and <a class="el" href="navier__stokes__base_8cc_source.html#l02735">write_output_results()</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l01297">postprocess_fd()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, and <a class="el" href="navier__stokes__base_8cc_source.html#l02742">write_output_results()</a>.</p>
 
 </div>
 </div>
@@ -1836,7 +1868,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l01297">1297</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01009">apparent_viscosity_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01013">average_velocities</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l00756">calculate_apparent_viscosity()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l00338">calculate_enstrophy()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l01391">calculate_flow_rate()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l00659">calculate_kinetic_energy()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l01232">calculate_L2_error()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l00040">calculate_pressure_drop()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l00447">calculate_pressure_power()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l00542">calculate_viscous_dissipation()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00983">cell_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01005">enstrophy_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01020">error_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00923">exact_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00984">face_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01011">flow_rate_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00562">get_mapping()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">kinetic_energy_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00942">local_evaluation_point</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00982">mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00291">postprocessing_forces()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00427">postprocessing_torques()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01010">pressure_drop_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01006">pressure_power_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">triangulation</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01007">viscous_dissipation_table</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02899">write_output_forces()</a>, and <a class="el" href="navier__stokes__base_8cc_source.html#l02920">write_output_torques()</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01015">apparent_viscosity_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01019">average_velocities</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l00756">calculate_apparent_viscosity()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l00338">calculate_enstrophy()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l01391">calculate_flow_rate()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l00659">calculate_kinetic_energy()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l01232">calculate_L2_error()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l00040">calculate_pressure_drop()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l00447">calculate_pressure_power()</a>, <a class="el" href="postprocessing__cfd_8cc_source.html#l00542">calculate_viscous_dissipation()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00989">cell_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01011">enstrophy_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01026">error_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00929">exact_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00990">face_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01017">flow_rate_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00568">get_mapping()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01014">kinetic_energy_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00948">local_evaluation_point</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00988">mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00291">postprocessing_forces()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00427">postprocessing_torques()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01016">pressure_drop_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01012">pressure_power_table</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="parameters_8h_source.html#l00092">Parameters::SimulationControl::steady</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">triangulation</a>, <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>, <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01013">viscous_dissipation_table</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02906">write_output_forces()</a>, and <a class="el" href="navier__stokes__base_8cc_source.html#l02927">write_output_torques()</a>.</p>
 
 </div>
 </div>
@@ -1870,7 +1902,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00291">291</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00941">evaluation_point</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00947">evaluation_point</a>.</p>
 
 </div>
 </div>
@@ -1903,7 +1935,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00427">427</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00941">evaluation_point</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00947">evaluation_point</a>.</p>
 
 </div>
 </div>
@@ -1936,9 +1968,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Reimplemented in <a class="el" href="classCFDDEMMatrixFree.html#a55f58da3f68ddb209f7232db6b007025">CFDDEMMatrixFree&lt; dim, PropertiesIndex &gt;</a>, <a class="el" href="classCFDDEMSolver.html#a61a5b832f19f68cfb8bb07ccb9cfd8ab">CFDDEMSolver&lt; dim, PropertiesIndex &gt;</a>, <a class="el" href="classFluidDynamicsNitsche.html#a88be8f986d3c498385efe4595c152bd4">FluidDynamicsNitsche&lt; dim, spacedim &gt;</a>, and <a class="el" href="classFluidDynamicsSharp.html#a0cf0af6991bf6050350de577b2ecd668">FluidDynamicsSharp&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02203">2203</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02210">2210</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="core_2utilities_8h_source.html#l00638">deserialize_tables_vector()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00927">flow_control</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02941">gather_tables()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03068">get_checkpoint_prefix()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03077">get_checkpoint_slot_label()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">pvdhandler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00920">pvdhandler_boundary</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02237">set_solution_from_checkpoint()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">simulation_control</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="core_2utilities_8h_source.html#l00638">deserialize_tables_vector()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00933">flow_control</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02948">gather_tables()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03075">get_checkpoint_prefix()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03084">get_checkpoint_slot_label()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00925">pvdhandler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00926">pvdhandler_boundary</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02244">set_solution_from_checkpoint()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -1973,6 +2005,8 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00816">816</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
+<p class="reference">References <a class="el" href="parameters_8h_source.html#l02139">Parameters::MeshAdaptation::adaptive</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>.</p>
+
 </div>
 </div>
 <a id="a18fd21d1aa9a731b2358d9def796ba2c" name="a18fd21d1aa9a731b2358d9def796ba2c"></a>
@@ -2004,7 +2038,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00950">950</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01013">average_velocities</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00499">average_velocities_are_enabled()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03229">connect_mortar_weight_signals()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00984">face_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">fe</a>, <a class="el" href="parameters_8h_source.html#l02149">Parameters::MeshAdaptation::fraction</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00562">get_mapping()</a>, <a class="el" href="parameters_8h_source.html#l02112">Parameters::MultipleAdaptationParameters::kelly</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00905">locally_owned_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00906">locally_relevant_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00982">mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00993">mapping_cache</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01017">mesh_controller</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>, <a class="el" href="parameters_8h_source.html#l02148">Parameters::MeshAdaptation::number</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00948">previous_solutions</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00237">setup_dofs()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l01260">transfer_solution()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">triangulation</a>, and <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01019">average_velocities</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00499">average_velocities_are_enabled()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03236">connect_mortar_weight_signals()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00990">face_quadrature</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00920">fe</a>, <a class="el" href="parameters_8h_source.html#l02149">Parameters::MeshAdaptation::fraction</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00568">get_mapping()</a>, <a class="el" href="parameters_8h_source.html#l02112">Parameters::MultipleAdaptationParameters::kelly</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00911">locally_owned_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">locally_relevant_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00988">mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">mapping_cache</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01023">mesh_controller</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>, <a class="el" href="parameters_8h_source.html#l02148">Parameters::MeshAdaptation::number</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00954">previous_solutions</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00237">setup_dofs()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l01260">transfer_solution()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">triangulation</a>, and <a class="el" href="multiphysics_8h_source.html#l00079">velocity</a>.</p>
 
 </div>
 </div>
@@ -2037,7 +2071,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l01197">1197</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01013">average_velocities</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00499">average_velocities_are_enabled()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03229">connect_mortar_weight_signals()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00982">mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00993">mapping_cache</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00948">previous_solutions</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00237">setup_dofs()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l01260">transfer_solution()</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01019">average_velocities</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00499">average_velocities_are_enabled()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03236">connect_mortar_weight_signals()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00988">mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">mapping_cache</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00954">previous_solutions</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00237">setup_dofs()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l01260">transfer_solution()</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">triangulation</a>.</p>
 
 </div>
 </div>
@@ -2068,9 +2102,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Initialize mortar coupling manager, operator, and evaluator. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02037">2037</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02049">2049</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00983">cell_quadrature</a>, <a class="el" href="parameters_8h_source.html#l02637">Parameters::Mortar&lt; dim &gt;::circular</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00562">get_mapping()</a>, <a class="el" href="parameters_8h_source.html#l02638">Parameters::Mortar&lt; dim &gt;::linear</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00990">mortar_coupling_evaluator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00988">mortar_coupling_operator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00987">mortar_manager</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00933">zero_constraints</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00989">cell_quadrature</a>, <a class="el" href="parameters_8h_source.html#l02637">Parameters::Mortar&lt; dim &gt;::circular</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02037">create_mortar_coupling_evaluator()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00568">get_mapping()</a>, <a class="el" href="parameters_8h_source.html#l02638">Parameters::Mortar&lt; dim &gt;::linear</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00996">mortar_coupling_evaluator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00994">mortar_coupling_operator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00993">mortar_manager</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00939">zero_constraints</a>.</p>
 
 </div>
 </div>
@@ -2101,9 +2135,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>This function is used to rescale pressure DOFs in the newton correction. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03085">3085</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03092">3092</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">fe</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00943">newton_update</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00920">fe</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00949">newton_update</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -2136,9 +2170,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 <p>The deserialization fills the vectors with locally_relevant (owned + ghost), since only those are serialized, whereas the averaging routines accumulate into the locally owned vectors. The locally owned vectors must therefore be reset from their locally_relevant version after a checkpoint, otherwise the averaging silently restarts from zero. The checkpointed average is also discarded here if the initial time for averaging has not been reached yet, which lets a simulation be restarted with a later averaging start time.</p>
 <p>This function must be called at the end of every <a class="el" href="#a582b5a5fd99b3e8e1c2b21c17bb1b21a" title="Restart a previous simulation from a checkpoint file.">read_checkpoint()</a> implementation that deserializes the average velocity vectors. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02322">2322</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02329">2329</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01013">average_velocities</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00499">average_velocities_are_enabled()</a>, <a class="el" href="initial__conditions_8h_source.html#l00024">Parameters::average_velocity_profile</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">simulation_control</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01019">average_velocities</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00499">average_velocities_are_enabled()</a>, <a class="el" href="initial__conditions_8h_source.html#l00024">Parameters::average_velocity_profile</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -2175,9 +2209,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02085">2085</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02092">2092</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="parameters_8h_source.html#l02637">Parameters::Mortar&lt; dim &gt;::circular</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="parameters_8h_source.html#l00065">Parameters::extra_verbose</a>, <a class="el" href="parameters_8h_source.html#l02638">Parameters::Mortar&lt; dim &gt;::linear</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00982">mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00993">mapping_cache</a>, <a class="el" href="mortar__coupling__manager_8cc_source.html#l00871">mortar_workload_imbalance()</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l01789">LetheGridTools::rotate_mapping()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l00501">announce_string()</a>, <a class="el" href="parameters_8h_source.html#l02637">Parameters::Mortar&lt; dim &gt;::circular</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="parameters_8h_source.html#l00065">Parameters::extra_verbose</a>, <a class="el" href="parameters_8h_source.html#l02638">Parameters::Mortar&lt; dim &gt;::linear</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00988">mapping</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">mapping_cache</a>, <a class="el" href="mortar__coupling__manager_8cc_source.html#l00871">mortar_workload_imbalance()</a>, <a class="el" href="physics__solver_8h_source.html#l00181">PhysicsSolver&lt; VectorType &gt;::pcout</a>, <a class="el" href="lethe__grid__tools_8cc_source.html#l01789">LetheGridTools::rotate_mapping()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">triangulation</a>, and <a class="el" href="parameters_8h_source.html#l00064">Parameters::verbose</a>.</p>
 
 </div>
 </div>
@@ -2223,7 +2257,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00254">254</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l01297">postprocess_fd()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00816">refine_mesh()</a>, <a class="el" href="#a9825835da426cc3063b62f3853a1150b">set_initial_condition_fd()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8cc_source.html#l02735">write_output_results()</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l01297">postprocess_fd()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00816">refine_mesh()</a>, <a class="el" href="#a9825835da426cc3063b62f3853a1150b">set_initial_condition_fd()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8cc_source.html#l02742">write_output_results()</a>.</p>
 
 </div>
 </div>
@@ -2258,7 +2292,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Implemented in <a class="el" href="classFluidDynamicsBlock.html#aaf97222f34bd87c6447983e543689ae2">FluidDynamicsBlock&lt; dim &gt;</a>, <a class="el" href="classFluidDynamicsMatrixBased.html#a5b99d84388d6bfb3a00fc8e981a472e9">FluidDynamicsMatrixBased&lt; dim &gt;</a>, and <a class="el" href="classFluidDynamicsMatrixFree.html#a4639e057f9cb0a084f11abd442cbabc4">FluidDynamicsMatrixFree&lt; dim &gt;</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00941">evaluation_point</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00947">evaluation_point</a>.</p>
 
 </div>
 </div>
@@ -2291,7 +2325,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l01760">1760</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00562">get_mapping()</a>, <a class="el" href="parameters_8h_source.html#l00204">Parameters::SimulationControl::initial_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00943">newton_update</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00934">nonzero_constraints</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00948">previous_solutions</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00568">get_mapping()</a>, <a class="el" href="parameters_8h_source.html#l00204">Parameters::SimulationControl::initial_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00949">newton_update</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00940">nonzero_constraints</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, <a class="el" href="multiphysics_8h_source.html#l00081">pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00954">previous_solutions</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -2322,9 +2356,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Read the solution from a checkpoint file and set it as the current solution. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02237">2237</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02244">2244</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01013">average_velocities</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00499">average_velocities_are_enabled()</a>, <a class="el" href="utilities_8cc_source.html#l00225">check_file_exists()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00768">enable_dynamic_zero_constraints_fd()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00905">locally_owned_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00906">locally_relevant_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00948">previous_solutions</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02323">restore_average_velocities_after_checkpoint()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00237">setup_dofs()</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01019">average_velocities</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00499">average_velocities_are_enabled()</a>, <a class="el" href="utilities_8cc_source.html#l00225">check_file_exists()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l00768">enable_dynamic_zero_constraints_fd()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00911">locally_owned_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00912">locally_relevant_dofs</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00954">previous_solutions</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02330">restore_average_velocities_after_checkpoint()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00237">setup_dofs()</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">triangulation</a>.</p>
 
 </div>
 </div>
@@ -2358,7 +2392,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00639">639</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="initial__conditions_8h_source.html#l00024">Parameters::average_velocity_profile</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00942">local_evaluation_point</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01019">average_velocities</a>, <a class="el" href="initial__conditions_8h_source.html#l00024">Parameters::average_velocity_profile</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00948">local_evaluation_point</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -2393,7 +2427,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00237">237</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>, <a class="el" href="#a34c629a49de72b06c8ff30192dd843af">setup_dofs_fd()</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00889">verify_consistency_of_boundary_conditions()</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>, <a class="el" href="#a34c629a49de72b06c8ff30192dd843af">setup_dofs_fd()</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00895">verify_consistency_of_boundary_conditions()</a>.</p>
 
 </div>
 </div>
@@ -2461,7 +2495,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l01260">1260</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01013">average_velocities</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00499">average_velocities_are_enabled()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03210">init_temporary_vector()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00934">nonzero_constraints</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00948">previous_solutions</a>, and <a class="el" href="#a85802a4d64ad89f9ff6593a1fab22b4f">update_multiphysics_time_average_solution()</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01019">average_velocities</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00499">average_velocities_are_enabled()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03217">init_temporary_vector()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00940">nonzero_constraints</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00954">previous_solutions</a>, and <a class="el" href="#a85802a4d64ad89f9ff6593a1fab22b4f">update_multiphysics_time_average_solution()</a>.</p>
 
 </div>
 </div>
@@ -2492,9 +2526,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Update non-zero constraints if the boundary is time dependent. Note: not implemented for the block fluid dynamics application. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02152">2152</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02159">2159</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8cc_source.html#l01806">define_non_zero_constraints()</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00030">BoundaryConditions::function</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00031">BoundaryConditions::function_weak</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00942">local_evaluation_point</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00034">BoundaryConditions::neumann_traction</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00934">nonzero_constraints</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00032">BoundaryConditions::partial_slip</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00033">BoundaryConditions::pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">simulation_control</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8cc_source.html#l01806">define_non_zero_constraints()</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00030">BoundaryConditions::function</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00031">BoundaryConditions::function_weak</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00948">local_evaluation_point</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00034">BoundaryConditions::neumann_traction</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00940">nonzero_constraints</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00032">BoundaryConditions::partial_slip</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, <a class="el" href="fluid__dynamics__boundary__conditions_8h_source.html#l00033">BoundaryConditions::pressure</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>.</p>
 
 </div>
 </div>
@@ -2530,7 +2564,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l00754">754</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00924">forcing_function</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">simulation_control</a>, and <a class="el" href="navier__stokes__base_8cc_source.html#l02152">update_boundary_conditions()</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00930">forcing_function</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, and <a class="el" href="navier__stokes__base_8cc_source.html#l02159">update_boundary_conditions()</a>.</p>
 
 </div>
 </div>
@@ -2731,9 +2765,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Verify consistency of the input parameters for boundary conditions to ensure that for every boundary condition within the triangulation, a boundary condition has been specified in the input file. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00889">889</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00895">895</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">triangulation</a>.</p>
 
 </div>
 </div>
@@ -2766,9 +2800,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Reimplemented in <a class="el" href="classCFDDEMMatrixFree.html#a0e590873da4dd07ade711db2fe810ccb">CFDDEMMatrixFree&lt; dim, PropertiesIndex &gt;</a>, <a class="el" href="classCFDDEMSolver.html#ae46440c2a8a1a13504eaf34abbcfbfdd">CFDDEMSolver&lt; dim, PropertiesIndex &gt;</a>, <a class="el" href="classFluidDynamicsNitsche.html#ae1d624e0643d99abd921cf3306df2f74">FluidDynamicsNitsche&lt; dim, spacedim &gt;</a>, and <a class="el" href="classFluidDynamicsSharp.html#a2114b03f4318546330da75b20dd566b3">FluidDynamicsSharp&lt; dim &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03008">3008</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l03015">3015</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01013">average_velocities</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00499">average_velocities_are_enabled()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00927">flow_control</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02941">gather_tables()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03068">get_checkpoint_prefix()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03077">get_checkpoint_slot_label()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00948">previous_solutions</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">pvdhandler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00920">pvdhandler_boundary</a>, <a class="el" href="core_2utilities_8h_source.html#l00609">serialize_tables_vector()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00912">triangulation</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l01019">average_velocities</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00499">average_velocities_are_enabled()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00933">flow_control</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02948">gather_tables()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03075">get_checkpoint_prefix()</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l03084">get_checkpoint_slot_label()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00954">previous_solutions</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00925">pvdhandler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00926">pvdhandler_boundary</a>, <a class="el" href="core_2utilities_8h_source.html#l00609">serialize_tables_vector()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00918">triangulation</a>.</p>
 
 </div>
 </div>
@@ -2799,9 +2833,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Writes the forces per boundary condition to a text file output. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02899">2899</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02906">2906</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01025">forces_tables</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00910">this_mpi_process</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01031">forces_tables</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l00916">this_mpi_process</a>.</p>
 
 </div>
 </div>
@@ -2838,9 +2872,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02735">2735</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02742">2742</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00913">dof_handler</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02545">gather_output_results()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00562">get_mapping()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00908">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00999">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00944">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">pvdhandler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00920">pvdhandler_boundary</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01002">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00977">velocity_fem_degree</a>, <a class="el" href="solutions__output_8cc_source.html#l00098">write_boundaries_vtu_and_pvd()</a>, and <a class="el" href="solutions__output_8cc_source.html#l00017">write_vtu_and_pvd()</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00919">dof_handler</a>, <a class="el" href="navier__stokes__base_8cc_source.html#l02552">gather_output_results()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00568">get_mapping()</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00914">mpi_communicator</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01005">multiphysics</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00950">present_solution</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00925">pvdhandler</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00926">pvdhandler_boundary</a>, <a class="el" href="navier__stokes__base_8h_source.html#l01008">simulation_control</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00983">velocity_fem_degree</a>, <a class="el" href="solutions__output_8cc_source.html#l00098">write_boundaries_vtu_and_pvd()</a>, and <a class="el" href="solutions__output_8cc_source.html#l00017">write_vtu_and_pvd()</a>.</p>
 
 </div>
 </div>
@@ -2871,9 +2905,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Writes the torques per boundary condition to a text file output. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02920">2920</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8cc_source.html#l02927">2927</a> of file <a class="el" href="navier__stokes__base_8cc_source.html">navier_stokes_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00916">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00918">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00910">this_mpi_process</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l01026">torques_tables</a>.</p>
+<p class="reference">References <a class="el" href="navier__stokes__base_8h_source.html#l00922">computing_timer</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00924">simulation_parameters</a>, <a class="el" href="navier__stokes__base_8h_source.html#l00916">this_mpi_process</a>, and <a class="el" href="navier__stokes__base_8h_source.html#l01032">torques_tables</a>.</p>
 
 </div>
 </div>
@@ -2900,7 +2934,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01009">1009</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01015">1015</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -2926,7 +2960,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00996">996</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01002">1002</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -2952,7 +2986,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01014">1014</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01020">1020</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -2978,7 +3012,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01013">1013</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01019">1019</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3004,7 +3038,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00983">983</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00989">989</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3030,7 +3064,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00930">930</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00936">936</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3056,7 +3090,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00916">916</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00922">922</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3082,7 +3116,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00913">913</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00919">919</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3109,7 +3143,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </div><div class="memdoc">
 <p>Dynamic homogeneous constraints used for temperature-dependent solid domain constraints </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01038">1038</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01044">1044</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3135,7 +3169,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01005">1005</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01011">1011</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3161,7 +3195,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01020">1020</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01026">1026</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3187,7 +3221,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00941">941</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00947">947</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3213,7 +3247,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00923">923</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00929">929</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3239,7 +3273,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00984">984</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00990">990</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3265,7 +3299,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00914">914</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00920">920</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3292,7 +3326,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </div><div class="memdoc">
 <p>FEValues object used for temperature-dependent solid domain constraints in CLS simulations </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01032">1032</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01038">1038</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3320,7 +3354,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>FEValues object used for temperature-dependent solid domain constraints. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01029">1029</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01035">1035</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3346,7 +3380,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00927">927</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00933">933</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3372,7 +3406,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01011">1011</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01017">1017</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3398,7 +3432,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01024">1024</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01030">1030</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3424,7 +3458,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01025">1025</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01031">1031</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3450,7 +3484,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00924">924</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00930">930</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3476,7 +3510,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01008">1008</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01014">1014</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3502,7 +3536,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00942">942</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00948">948</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3528,7 +3562,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00905">905</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00911">911</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3554,7 +3588,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00906">906</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00912">912</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3580,7 +3614,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00982">982</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00988">988</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3606,7 +3640,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00993">993</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00999">999</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3632,12 +3666,12 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01017">1017</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01023">1023</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
-<a id="a8270de071b4b57cabd0c004195d12737" name="a8270de071b4b57cabd0c004195d12737"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8270de071b4b57cabd0c004195d12737">&#9670;&#160;</a></span>mortar_coupling_evaluator</h2>
+<a id="afcde22deac41aa51da9f7cf0e54f0657" name="afcde22deac41aa51da9f7cf0e54f0657"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcde22deac41aa51da9f7cf0e54f0657">&#9670;&#160;</a></span>mortar_coupling_evaluator</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -3648,7 +3682,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::shared_ptr&lt;<a class="el" href="classNavierStokesCouplingEvaluationSIPG.html">NavierStokesCouplingEvaluationSIPG</a>&lt;dim, double&gt; &gt; <a class="el" href="classNavierStokesBase.html">NavierStokesBase</a>&lt; dim, <a class="el" href="time__harmonic__maxwell_8h.html#a5114f84176ad5081553f88d2b5d2525e">VectorType</a>, DofsType &gt;::mortar_coupling_evaluator</td>
+          <td class="memname">std::shared_ptr&lt;<a class="el" href="classCouplingEvaluationBase.html">CouplingEvaluationBase</a>&lt;dim, double&gt; &gt; <a class="el" href="classNavierStokesBase.html">NavierStokesBase</a>&lt; dim, <a class="el" href="time__harmonic__maxwell_8h.html#a5114f84176ad5081553f88d2b5d2525e">VectorType</a>, DofsType &gt;::mortar_coupling_evaluator</td>
         </tr>
       </table>
   </td>
@@ -3658,7 +3692,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00990">990</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00996">996</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3684,7 +3718,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00988">988</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00994">994</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3710,7 +3744,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00987">987</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00993">993</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3736,7 +3770,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00908">908</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00914">914</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3762,7 +3796,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00999">999</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01005">1005</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3788,7 +3822,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00909">909</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00915">915</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3814,7 +3848,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00943">943</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00949">949</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3840,7 +3874,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00934">934</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00940">940</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3866,7 +3900,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00979">979</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00985">985</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3892,7 +3926,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00944">944</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00950">950</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3918,7 +3952,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01010">1010</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01016">1016</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3944,7 +3978,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00978">978</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00984">984</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3970,7 +4004,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01006">1006</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01012">1012</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -3996,7 +4030,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00948">948</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00954">954</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4022,7 +4056,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00919">919</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00925">925</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4048,7 +4082,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00920">920</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00926">926</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4076,7 +4110,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 
 <p>Instance of SDIRK-related vectors. </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00974">974</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00980">980</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4102,7 +4136,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01002">1002</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01008">1008</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4128,7 +4162,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00918">918</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00924">924</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4155,7 +4189,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </div><div class="memdoc">
 <p>Vector containing solid domain constraint structs for temperature-dependent solid domain constraints in CLS simulations </p>
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01035">1035</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01041">1041</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4181,7 +4215,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00945">945</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00951">951</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4207,7 +4241,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00910">910</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00916">916</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4233,7 +4267,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01026">1026</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01032">1032</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4259,7 +4293,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00912">912</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00918">918</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4285,7 +4319,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00938">938</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00944">944</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4311,7 +4345,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00977">977</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00983">983</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4337,7 +4371,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01007">1007</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l01013">1013</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
@@ -4363,7 +4397,7 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00933">933</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="navier__stokes__base_8h_source.html#l00939">939</a> of file <a class="el" href="navier__stokes__base_8h_source.html">navier_stokes_base.h</a>.</p>
 
 </div>
 </div>
