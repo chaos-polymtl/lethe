@@ -5,12 +5,12 @@ Mortar Interface
 Rotor grid angle:    0.000000e+00 rad 
 Rotor grid velocity: 1.000000e+00 rad/time 
 
-   Number of active cells:       320
-   Number of degrees of freedom: 4131
+   Number of active cells:       1280
+   Number of degrees of freedom: 6691
    Volume of triangulation:      4.000000e+00
 
 *******************************************************************************
-Transient iteration: 1        Time: 0.1      Time step: 0.1      CFL: 3.75857 
+Transient iteration: 1        Time: 0.1      Time step: 0.1      CFL: 7.41637 
 *******************************************************************************
 -----------------
 Mortar Interface
@@ -24,11 +24,11 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: -4.881292e-05 s^-1
-Max local continuity error: 7.244303e-05 s^-1
+Global continuity equation error: -4.324439e-05 s^-1
+Max local continuity error: 1.914188e-04 s^-1
 
 *******************************************************************************
-Transient iteration: 2        Time: 0.2      Time step: 0.1      CFL: 3.02485 
+Transient iteration: 2        Time: 0.2      Time step: 0.1      CFL: 5.94013 
 *******************************************************************************
 -----------------
 Mortar Interface
@@ -42,11 +42,11 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: -3.526145e-06 s^-1
-Max local continuity error: 2.971923e-05 s^-1
+Global continuity equation error: 2.357459e-06 s^-1
+Max local continuity error: 7.200097e-05 s^-1
 
 *******************************************************************************
-Transient iteration: 3        Time: 0.3      Time step: 0.1      CFL: 1.09924 
+Transient iteration: 3        Time: 0.3      Time step: 0.1      CFL: 2.14734 
 *******************************************************************************
 -----------------
 Mortar Interface
@@ -60,11 +60,11 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: -1.653057e-05 s^-1
-Max local continuity error: 2.943227e-05 s^-1
+Global continuity equation error: -1.877560e-05 s^-1
+Max local continuity error: 7.518538e-05 s^-1
 
 *******************************************************************************
-Transient iteration: 4        Time: 0.4      Time step: 0.1      CFL: 1.18445 
+Transient iteration: 4        Time: 0.4      Time step: 0.1      CFL: 2.32975 
 *******************************************************************************
 -----------------
 Mortar Interface
@@ -78,11 +78,11 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: -1.588349e-04 s^-1
-Max local continuity error: 6.701764e-05 s^-1
+Global continuity equation error: -1.705141e-04 s^-1
+Max local continuity error: 2.059839e-04 s^-1
 
 *******************************************************************************
-Transient iteration: 5        Time: 0.5      Time step: 0.1      CFL: 2.98385 
+Transient iteration: 5        Time: 0.5      Time step: 0.1      CFL: 5.86477 
 *******************************************************************************
 -----------------
 Mortar Interface
@@ -96,11 +96,11 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: -3.702537e-04 s^-1
-Max local continuity error: 7.869674e-05 s^-1
+Global continuity equation error: -3.785819e-04 s^-1
+Max local continuity error: 2.586675e-04 s^-1
 
 *******************************************************************************
-Transient iteration: 6        Time: 0.6      Time step: 0.1      CFL: 3.64391 
+Transient iteration: 6        Time: 0.6      Time step: 0.1      CFL: 7.15375 
 *******************************************************************************
 -----------------
 Mortar Interface
@@ -114,11 +114,11 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: -3.726414e-04 s^-1
-Max local continuity error: 6.548257e-05 s^-1
+Global continuity equation error: -3.600390e-04 s^-1
+Max local continuity error: 2.062152e-04 s^-1
 
 *******************************************************************************
-Transient iteration: 7        Time: 0.7      Time step: 0.1      CFL: 2.91194 
+Transient iteration: 7        Time: 0.7      Time step: 0.1      CFL: 5.71048 
 *******************************************************************************
 -----------------
 Mortar Interface
@@ -132,11 +132,11 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: -1.015759e-04 s^-1
-Max local continuity error: 2.848463e-05 s^-1
+Global continuity equation error: -8.735590e-05 s^-1
+Max local continuity error: 7.565453e-05 s^-1
 
 *******************************************************************************
-Transient iteration: 8        Time: 0.8      Time step: 0.1      CFL: 1.07553 
+Transient iteration: 8        Time: 0.8      Time step: 0.1      CFL: 2.10237 
 *******************************************************************************
 -----------------
 Mortar Interface
@@ -150,11 +150,11 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: -3.423115e-05 s^-1
-Max local continuity error: 3.062437e-05 s^-1
+Global continuity equation error: -6.272327e-05 s^-1
+Max local continuity error: 7.149237e-05 s^-1
 
 *******************************************************************************
-Transient iteration: 9        Time: 0.9      Time step: 0.1      CFL: 1.1889  
+Transient iteration: 9        Time: 0.9      Time step: 0.1      CFL: 2.34119 
 *******************************************************************************
 -----------------
 Mortar Interface
@@ -168,11 +168,11 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: -6.365012e-04 s^-1
-Max local continuity error: 7.544751e-05 s^-1
+Global continuity equation error: -7.134840e-04 s^-1
+Max local continuity error: 1.907312e-04 s^-1
 
 *******************************************************************************
-Transient iteration: 10       Time: 1        Time step: 0.1      CFL: 2.99127 
+Transient iteration: 10       Time: 1        Time step: 0.1      CFL: 5.88054 
 *******************************************************************************
 -----------------
 Mortar Interface
@@ -186,16 +186,16 @@ Void Fraction
 -------------------------------
 Volume-Averaged Fluid Dynamics
 -------------------------------
-Global continuity equation error: -1.420081e-03 s^-1
-Max local continuity error: 9.184497e-05 s^-1
+Global continuity equation error: -1.482844e-03 s^-1
+Max local continuity error: 2.386304e-04 s^-1
  time  error_velocity 
-0.1000   1.428501e-01 
-0.2000   5.464170e-02 
-0.3000   7.993013e-03 
-0.4000   4.920276e-02 
-0.5000   8.386591e-02 
-0.6000   8.665261e-02 
-0.7000   5.662641e-02 
-0.8000   8.896282e-03 
-0.9000   4.857487e-02 
-1.0000   8.297471e-02 
+0.1000   1.448753e-01 
+0.2000   5.217903e-02 
+0.3000   9.885238e-03 
+0.4000   5.785409e-02 
+0.5000   9.077377e-02 
+0.6000   8.944456e-02 
+0.7000   5.459546e-02 
+0.8000   1.073529e-02 
+0.9000   5.753833e-02 
+1.0000   9.041733e-02 
