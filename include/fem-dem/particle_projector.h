@@ -400,6 +400,17 @@ public:
   setup_dofs() override;
 
   /**
+   * @brief Set the mapping of the particle projector as the one given in input. Used to pass the rotated mapping when mortar is enabled.
+   *
+   * @param[in] mapping_cache New mapping to be used by the particle projector.
+   */
+  void
+  set_mapping(std::shared_ptr<Mapping<dim>> mapping_cache)
+  {
+    this->mapping = std::move(mapping_cache);
+  }
+
+  /**
    * @brief Request that all DoFHandlers managed by this projector also
    * distribute multigrid level DoFs the next time setup_dofs() is called.
    *

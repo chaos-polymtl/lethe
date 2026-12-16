@@ -45,7 +45,7 @@ DEM contact search at dem step 1
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -2.258203e-22 s^-1
+Global continuity equation error: -5.155196e-21 s^-1
 Max local continuity error: 6.910614e-09 s^-1
 
 *********************************************************************************
@@ -65,16 +65,16 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.199005e-01  4.995740e-03  1.900000e-02  9.303521e-04  2.767236e-05  0.000000e+00  
-1             2.399005e-01  4.995740e-03  1.900000e-02  9.303521e-04  2.767236e-05  0.000000e+00  
+0             1.199005e-01  4.995740e-03  1.900000e-02  9.302378e-04  2.767003e-05  0.000000e+00  
+1             2.399005e-01  4.995740e-03  1.900000e-02  9.302378e-04  2.767003e-05  0.000000e+00  
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 5.272863e-21 s^-1
-Max local continuity error: 1.148159e-08 s^-1
+Global continuity equation error: 9.156062e-21 s^-1
+Max local continuity error: 1.148120e-08 s^-1
 
 *********************************************************************************
 Transient iteration: 3        Time: 0.003    Time step: 0.001    CFL: 0.00946787
@@ -93,16 +93,16 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.199018e-01  4.995749e-03  1.900000e-02  1.729647e-03  -1.451394e-05 -1.050214e-10 
-1             2.399018e-01  4.995749e-03  1.900000e-02  1.729647e-03  -1.451394e-05 -1.050195e-10 
+0             1.199018e-01  4.995749e-03  1.900000e-02  1.729618e-03  -1.451259e-05 -1.050210e-10 
+1             2.399018e-01  4.995749e-03  1.900000e-02  1.729618e-03  -1.451259e-05 -1.050190e-10 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -1.383625e-20 s^-1
-Max local continuity error: 2.632949e-08 s^-1
+Global continuity equation error: -6.802733e-21 s^-1
+Max local continuity error: 2.632909e-08 s^-1
 
 ********************************************************************************
 Transient iteration: 4        Time: 0.004    Time step: 0.001    CFL: 0.0205151
@@ -121,16 +121,16 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.199047e-01  4.995726e-03  1.900000e-02  3.802493e-03  -1.712957e-05 -6.584939e-08 
-1             2.399047e-01  4.995726e-03  1.900000e-02  3.802493e-03  -1.712956e-05 -6.584997e-08 
+0             1.199047e-01  4.995726e-03  1.900000e-02  3.802417e-03  -1.712826e-05 -6.585104e-08 
+1             2.399047e-01  4.995726e-03  1.900000e-02  3.802417e-03  -1.712826e-05 -6.585104e-08 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 1.789853e-20 s^-1
-Max local continuity error: 4.644447e-08 s^-1
+Global continuity equation error: 9.587023e-21 s^-1
+Max local continuity error: 4.644416e-08 s^-1
 
 ********************************************************************************
 Transient iteration: 5        Time: 0.005    Time step: 0.001    CFL: 0.0337781
@@ -149,16 +149,16 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.199097e-01  4.995730e-03  1.900000e-02  6.264491e-03  2.187037e-05  -2.927901e-07 
-1             2.399097e-01  4.995730e-03  1.900000e-02  6.264491e-03  2.187037e-05  -2.928090e-07 
+0             1.199097e-01  4.995730e-03  1.900000e-02  6.264410e-03  2.186841e-05  -2.928141e-07 
+1             2.399097e-01  4.995730e-03  1.900000e-02  6.264410e-03  2.186841e-05  -2.928141e-07 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -7.594511e-20 s^-1
-Max local continuity error: 7.019210e-08 s^-1
+Global continuity equation error: 3.402690e-20 s^-1
+Max local continuity error: 7.019541e-08 s^-1
 
 ********************************************************************************
 Transient iteration: 6        Time: 0.006    Time step: 0.001    CFL: 0.0453942
@@ -177,16 +177,16 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.199172e-01  4.995748e-03  1.900000e-02  8.555681e-03  3.589887e-06  -9.981360e-07 
-1             2.399172e-01  4.995748e-03  1.900000e-02  8.555681e-03  3.589895e-06  -9.983204e-07 
+0             1.199171e-01  4.995748e-03  1.900000e-02  8.555674e-03  3.589882e-06  -9.983533e-07 
+1             2.399171e-01  4.995748e-03  1.900000e-02  8.555674e-03  3.589882e-06  -9.983533e-07 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 5.121902e-21 s^-1
-Max local continuity error: 1.060417e-07 s^-1
+Global continuity equation error: -2.736313e-20 s^-1
+Max local continuity error: 1.060345e-07 s^-1
 
 ********************************************************************************
 Transient iteration: 7        Time: 0.007    Time step: 0.001    CFL: 0.0528785
@@ -205,16 +205,16 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.199264e-01  4.995735e-03  1.900000e-02  1.008607e-02  -2.173506e-05 -2.418036e-06 
-1             2.399264e-01  4.995735e-03  1.900000e-02  1.008607e-02  -2.173512e-05 -2.419121e-06 
+0             1.199263e-01  4.995735e-03  1.900000e-02  1.008590e-02  -2.173341e-05 -2.419263e-06 
+1             2.399263e-01  4.995735e-03  1.900000e-02  1.008590e-02  -2.173341e-05 -2.419263e-06 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 8.839583e-20 s^-1
-Max local continuity error: 1.486909e-07 s^-1
+Global continuity equation error: 1.131318e-19 s^-1
+Max local continuity error: 1.486705e-07 s^-1
 
 ********************************************************************************
 Transient iteration: 8        Time: 0.008    Time step: 0.001    CFL: 0.0553992
@@ -233,25 +233,25 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.199369e-01  4.995725e-03  1.899999e-02  1.083946e-02  7.904943e-06  -4.482818e-06 
-1             2.399369e-01  4.995725e-03  1.899999e-02  1.083946e-02  7.904695e-06  -4.486812e-06 
+0             1.199368e-01  4.995725e-03  1.899999e-02  1.083955e-02  7.903418e-06  -4.487303e-06 
+1             2.399368e-01  4.995725e-03  1.899999e-02  1.083955e-02  7.903418e-06  -4.487303e-06 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -2.823664e-20 s^-1
-Max local continuity error: 1.869111e-07 s^-1
+Global continuity equation error: -7.945566e-20 s^-1
+Max local continuity error: 1.868707e-07 s^-1
 
 ********************************************************************************
-Transient iteration: 9        Time: 0.009    Time step: 0.001    CFL: 0.0535727
+Transient iteration: 9        Time: 0.009    Time step: 0.001    CFL: 0.0535726
 ********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
 Fluid space-average velocity: 1.322805e+00
-Fluid beta force: -1.151071e+02
+Fluid beta force: -1.151072e+02
 Particle beta force: -1.208625e+00
 --------------
 Void Fraction
@@ -261,19 +261,19 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.199476e-01  4.995742e-03  1.899999e-02  1.072926e-02  1.511686e-05  -6.819675e-06 
-1             2.399476e-01  4.995742e-03  1.899999e-02  1.072926e-02  1.511646e-05  -6.829948e-06 
+0             1.199475e-01  4.995742e-03  1.899999e-02  1.072899e-02  1.511509e-05  -6.831241e-06 
+1             2.399475e-01  4.995742e-03  1.899999e-02  1.072899e-02  1.511509e-05  -6.831241e-06 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 5.368071e-20 s^-1
-Max local continuity error: 2.164853e-07 s^-1
+Global continuity equation error: -6.323630e-20 s^-1
+Max local continuity error: 2.164218e-07 s^-1
 
 ********************************************************************************
-Transient iteration: 10       Time: 0.01     Time step: 0.001    CFL: 0.0489475
+Transient iteration: 10       Time: 0.01     Time step: 0.001    CFL: 0.0489474
 ********************************************************************************
 ---------------------
 Flow control summary
@@ -289,16 +289,16 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.199581e-01  4.995741e-03  1.899998e-02  1.015841e-02  -1.492421e-05 -8.996409e-06 
-1             2.399581e-01  4.995741e-03  1.899998e-02  1.015841e-02  -1.492453e-05 -9.016689e-06 
+0             1.199580e-01  4.995742e-03  1.899998e-02  1.015859e-02  -1.492327e-05 -9.019507e-06 
+1             2.399580e-01  4.995742e-03  1.899998e-02  1.015859e-02  -1.492327e-05 -9.019507e-06 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 8.949432e-20 s^-1
-Max local continuity error: 2.369252e-07 s^-1
+Global continuity equation error: 2.854766e-20 s^-1
+Max local continuity error: 2.368394e-07 s^-1
 
 ********************************************************************************
 Transient iteration: 11       Time: 0.011    Time step: 0.001    CFL: 0.0433848
@@ -317,26 +317,26 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.199677e-01  4.995727e-03  1.899997e-02  9.297743e-03  -5.476024e-06 -1.072719e-05 
-1             2.399677e-01  4.995727e-03  1.899997e-02  9.297746e-03  -5.476144e-06 -1.076023e-05 
+0             1.199677e-01  4.995727e-03  1.899997e-02  9.297371e-03  -5.476165e-06 -1.076541e-05 
+1             2.399677e-01  4.995727e-03  1.899997e-02  9.297371e-03  -5.476165e-06 -1.076541e-05 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -2.464336e-20 s^-1
-Max local continuity error: 2.506514e-07 s^-1
+Global continuity equation error: 2.133464e-20 s^-1
+Max local continuity error: 2.505490e-07 s^-1
 
 ********************************************************************************
-Transient iteration: 12       Time: 0.012    Time step: 0.001    CFL: 0.0385148
+Transient iteration: 12       Time: 0.012    Time step: 0.001    CFL: 0.0385147
 ********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
 Fluid space-average velocity: 9.482257e-01
-Fluid beta force: -7.771290e+01
-Particle beta force: -8.159855e-01
+Fluid beta force: -7.771292e+01
+Particle beta force: -8.159856e-01
 --------------
 Void Fraction
 --------------
@@ -345,26 +345,26 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.199767e-01  4.995735e-03  1.899996e-02  8.587472e-03  1.642064e-05  -1.195035e-05 
-1             2.399767e-01  4.995735e-03  1.899996e-02  8.587478e-03  1.642062e-05  -1.199726e-05 
+0             1.199767e-01  4.995735e-03  1.899996e-02  8.587742e-03  1.641928e-05  -1.200568e-05 
+1             2.399767e-01  4.995735e-03  1.899996e-02  8.587742e-03  1.641928e-05  -1.200568e-05 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 1.531277e-20 s^-1
-Max local continuity error: 2.610080e-07 s^-1
+Global continuity equation error: 3.778561e-20 s^-1
+Max local continuity error: 2.608954e-07 s^-1
 
 ********************************************************************************
-Transient iteration: 13       Time: 0.013    Time step: 0.001    CFL: 0.0353865
+Transient iteration: 13       Time: 0.013    Time step: 0.001    CFL: 0.0353864
 ********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
 Fluid space-average velocity: 8.704293e-01
-Fluid beta force: -2.587111e+01
-Particle beta force: -2.716467e-01
+Fluid beta force: -2.587113e+01
+Particle beta force: -2.716469e-01
 --------------
 Void Fraction
 --------------
@@ -373,26 +373,26 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.199851e-01  4.995744e-03  1.899995e-02  8.102049e-03  -3.543533e-06 -1.275722e-05 
-1             2.399851e-01  4.995744e-03  1.899995e-02  8.102059e-03  -3.543519e-06 -1.281779e-05 
+0             1.199850e-01  4.995744e-03  1.899995e-02  8.101595e-03  -3.542679e-06 -1.283017e-05 
+1             2.399850e-01  4.995744e-03  1.899995e-02  8.101595e-03  -3.542679e-06 -1.283017e-05 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 4.191490e-20 s^-1
-Max local continuity error: 2.709720e-07 s^-1
+Global continuity equation error: 3.494011e-21 s^-1
+Max local continuity error: 2.708558e-07 s^-1
 
-*******************************************************************************
-Transient iteration: 14       Time: 0.014    Time step: 0.001    CFL: 0.034351
-*******************************************************************************
+********************************************************************************
+Transient iteration: 14       Time: 0.014    Time step: 0.001    CFL: 0.0343508
+********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
 Fluid space-average velocity: 8.444831e-01
-Fluid beta force: 1.949467e+01
-Particle beta force: 2.046940e-01
+Fluid beta force: 1.949465e+01
+Particle beta force: 2.046938e-01
 --------------
 Void Fraction
 --------------
@@ -401,26 +401,26 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.199932e-01  4.995732e-03  1.899993e-02  8.041328e-03  -1.268230e-05 -1.330319e-05 
-1             2.399932e-01  4.995732e-03  1.899993e-02  8.041342e-03  -1.268225e-05 -1.337675e-05 
+0             1.199931e-01  4.995732e-03  1.899993e-02  8.041665e-03  -1.268137e-05 -1.339369e-05 
+1             2.399931e-01  4.995732e-03  1.899993e-02  8.041665e-03  -1.268137e-05 -1.339369e-05 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 2.875942e-20 s^-1
-Max local continuity error: 2.824511e-07 s^-1
+Global continuity equation error: 7.582268e-20 s^-1
+Max local continuity error: 2.823345e-07 s^-1
 
-*******************************************************************************
-Transient iteration: 15       Time: 0.015    Time step: 0.001    CFL: 0.035148
-*******************************************************************************
+********************************************************************************
+Transient iteration: 15       Time: 0.015    Time step: 0.001    CFL: 0.0351477
+********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
 Fluid space-average velocity: 8.639029e-01
-Fluid beta force: 4.866397e+01
-Particle beta force: 5.109717e-01
+Fluid beta force: 4.866396e+01
+Particle beta force: 5.109715e-01
 --------------
 Void Fraction
 --------------
@@ -429,26 +429,26 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.200013e-01  4.995731e-03  1.899992e-02  8.263350e-03  9.873235e-06  -1.372542e-05 
-1             1.307451e-06  4.995731e-03  1.899992e-02  8.263369e-03  9.873216e-06  -1.381166e-05 
+0             1.200013e-01  4.995731e-03  1.899992e-02  8.263297e-03  9.872049e-06  -1.383453e-05 
+1             1.264367e-06  4.995731e-03  1.899992e-02  8.263297e-03  9.872049e-06  -1.383453e-05 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 7.723882e-20 s^-1
-Max local continuity error: 2.769296e-07 s^-1
+Global continuity equation error: 3.981055e-20 s^-1
+Max local continuity error: 2.768955e-07 s^-1
 
 ********************************************************************************
-Transient iteration: 16       Time: 0.016    Time step: 0.001    CFL: 0.0371185
+Transient iteration: 16       Time: 0.016    Time step: 0.001    CFL: 0.0371182
 ********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
 Fluid space-average velocity: 9.124861e-01
-Fluid beta force: 5.839664e+01
-Particle beta force: 6.131647e-01
+Fluid beta force: 5.839662e+01
+Particle beta force: 6.131646e-01
 --------------
 Void Fraction
 --------------
@@ -457,26 +457,26 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.200099e-01  4.995742e-03  1.899991e-02  8.750996e-03  6.129097e-06  -1.425537e-05 
-1             9.855890e-06  4.995742e-03  1.899991e-02  8.751021e-03  6.128950e-06  -1.435463e-05 
+0             1.200098e-01  4.995742e-03  1.899991e-02  8.750917e-03  6.128794e-06  -1.438134e-05 
+1             9.810572e-06  4.995742e-03  1.899991e-02  8.750917e-03  6.128794e-06  -1.438134e-05 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -8.271806e-21 s^-1
-Max local continuity error: 2.787066e-07 s^-1
+Global continuity equation error: -2.575510e-20 s^-1
+Max local continuity error: 2.787458e-07 s^-1
 
 ********************************************************************************
-Transient iteration: 17       Time: 0.017    Time step: 0.001    CFL: 0.0394841
+Transient iteration: 17       Time: 0.017    Time step: 0.001    CFL: 0.0394839
 ********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
 Fluid space-average velocity: 9.707925e-01
-Fluid beta force: 5.112191e+01
-Particle beta force: 5.367801e-01
+Fluid beta force: 5.112190e+01
+Particle beta force: 5.367799e-01
 --------------
 Void Fraction
 --------------
@@ -485,26 +485,26 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.200189e-01  4.995738e-03  1.899989e-02  9.285234e-03  -1.106887e-05 -1.224880e-05 
-1             1.885099e-05  4.995738e-03  1.899989e-02  9.285261e-03  -1.106579e-05 -1.234691e-05 
+0             1.200188e-01  4.995738e-03  1.899989e-02  9.285134e-03  -1.106723e-05 -1.239081e-05 
+1             1.880244e-05  4.995738e-03  1.899989e-02  9.285134e-03  -1.106723e-05 -1.239081e-05 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 4.367514e-20 s^-1
-Max local continuity error: 2.796985e-07 s^-1
+Global continuity equation error: 3.725621e-20 s^-1
+Max local continuity error: 2.798052e-07 s^-1
 
 ********************************************************************************
-Transient iteration: 18       Time: 0.018    Time step: 0.001    CFL: 0.0415584
+Transient iteration: 18       Time: 0.018    Time step: 0.001    CFL: 0.0415582
 ********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
 Fluid space-average velocity: 1.021814e+00
-Fluid beta force: 3.291297e+01
-Particle beta force: 3.455862e-01
+Fluid beta force: 3.291296e+01
+Particle beta force: 3.455861e-01
 --------------
 Void Fraction
 --------------
@@ -513,25 +513,25 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.200284e-01  4.995731e-03  1.899988e-02  9.823113e-03  3.474754e-07  -1.016641e-05 
-1             2.842641e-05  4.995731e-03  1.899988e-02  9.823142e-03  3.458857e-07  -1.026480e-05 
+0             1.200284e-01  4.995731e-03  1.899988e-02  9.823093e-03  3.457612e-07  -1.032539e-05 
+1             2.837565e-05  4.995731e-03  1.899988e-02  9.823093e-03  3.457612e-07  -1.032539e-05 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -1.012601e-19 s^-1
-Max local continuity error: 2.801252e-07 s^-1
+Global continuity equation error: 1.282328e-19 s^-1
+Max local continuity error: 2.802943e-07 s^-1
 
 ********************************************************************************
-Transient iteration: 19       Time: 0.019    Time step: 0.001    CFL: 0.0429017
+Transient iteration: 19       Time: 0.019    Time step: 0.001    CFL: 0.0429014
 ********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
 Fluid space-average velocity: 1.054619e+00
-Fluid beta force: 1.105706e+01
+Fluid beta force: 1.105707e+01
 Particle beta force: 1.160992e-01
 --------------
 Void Fraction
@@ -541,26 +541,26 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.200384e-01  4.995738e-03  1.899987e-02  1.019911e-02  9.729002e-06  -7.782337e-06 
-1             3.841507e-05  4.995738e-03  1.899987e-02  1.019914e-02  9.727030e-06  -7.880824e-06 
+0             1.200384e-01  4.995738e-03  1.899987e-02  1.019896e-02  9.727339e-06  -7.962849e-06 
+1             3.836166e-05  4.995738e-03  1.899987e-02  1.019896e-02  9.727339e-06  -7.962849e-06 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -2.244637e-20 s^-1
-Max local continuity error: 2.796102e-07 s^-1
+Global continuity equation error: -5.027935e-20 s^-1
+Max local continuity error: 2.798377e-07 s^-1
 
 ********************************************************************************
-Transient iteration: 20       Time: 0.02     Time step: 0.001    CFL: 0.0433609
+Transient iteration: 20       Time: 0.02     Time step: 0.001    CFL: 0.0433607
 ********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
 Fluid space-average velocity: 1.065564e+00
-Fluid beta force: -8.070031e+00
-Particle beta force: -8.473532e-02
+Fluid beta force: -8.070015e+00
+Particle beta force: -8.473515e-02
 --------------
 Void Fraction
 --------------
@@ -569,26 +569,26 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.200488e-01  4.995741e-03  1.899987e-02  1.045846e-02  -5.385699e-06 -5.294837e-06 
-1             4.875399e-05  4.995741e-03  1.899987e-02  1.045849e-02  -5.383284e-06 -5.394815e-06 
+0             1.200487e-01  4.995741e-03  1.899987e-02  1.045850e-02  -5.384318e-06 -5.499200e-06 
+1             4.869992e-05  4.995741e-03  1.899987e-02  1.045850e-02  -5.384317e-06 -5.499200e-06 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 1.191802e-19 s^-1
-Max local continuity error: 2.779559e-07 s^-1
+Global continuity equation error: 2.934175e-20 s^-1
+Max local continuity error: 2.782374e-07 s^-1
 
 ********************************************************************************
-Transient iteration: 21       Time: 0.021    Time step: 0.001    CFL: 0.0430458
+Transient iteration: 21       Time: 0.021    Time step: 0.001    CFL: 0.0430456
 ********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
 Fluid space-average velocity: 1.057381e+00
-Fluid beta force: -2.036978e+01
-Particle beta force: -2.138827e-01
+Fluid beta force: -2.036975e+01
+Particle beta force: -2.138823e-01
 --------------
 Void Fraction
 --------------
@@ -597,26 +597,26 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.200592e-01  4.995733e-03  1.899986e-02  1.054259e-02  -5.851163e-06 -2.523997e-06 
-1             5.923737e-05  4.995733e-03  1.899986e-02  1.054263e-02  -5.850696e-06 -2.624712e-06 
+0             1.200592e-01  4.995733e-03  1.899986e-02  1.054238e-02  -5.851329e-06 -2.755178e-06 
+1             5.918201e-05  4.995733e-03  1.899986e-02  1.054238e-02  -5.851329e-06 -2.755178e-06 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: -2.664183e-20 s^-1
-Max local continuity error: 2.751866e-07 s^-1
+Global continuity equation error: 1.131451e-19 s^-1
+Max local continuity error: 2.755183e-07 s^-1
 
 ********************************************************************************
-Transient iteration: 22       Time: 0.022    Time step: 0.001    CFL: 0.0422319
+Transient iteration: 22       Time: 0.022    Time step: 0.001    CFL: 0.0422317
 ********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
 Fluid space-average velocity: 1.036902e+00
-Fluid beta force: -2.447564e+01
-Particle beta force: -2.569942e-01
+Fluid beta force: -2.447559e+01
+Particle beta force: -2.569937e-01
 --------------
 Void Fraction
 --------------
@@ -625,26 +625,26 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.200698e-01  4.995735e-03  1.899986e-02  1.056360e-02  7.866444e-06  2.065006e-07  
-1             6.979818e-05  4.995735e-03  1.899986e-02  1.056364e-02  7.864022e-06  1.037342e-07  
+0             1.200697e-01  4.995735e-03  1.899986e-02  1.056369e-02  7.864614e-06  -5.414779e-08 
+1             6.974339e-05  4.995735e-03  1.899986e-02  1.056369e-02  7.864614e-06  -5.414750e-08 
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 1.025042e-19 s^-1
-Max local continuity error: 2.752906e-07 s^-1
+Global continuity equation error: -5.798205e-20 s^-1
+Max local continuity error: 2.760048e-07 s^-1
 
-*******************************************************************************
-Transient iteration: 23       Time: 0.023    Time step: 0.001    CFL: 0.04125 
-*******************************************************************************
+********************************************************************************
+Transient iteration: 23       Time: 0.023    Time step: 0.001    CFL: 0.0412499
+********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
 Fluid space-average velocity: 1.012322e+00
-Fluid beta force: -2.141115e+01
-Particle beta force: -2.248171e-01
+Fluid beta force: -2.141109e+01
+Particle beta force: -2.248165e-01
 --------------
 Void Fraction
 --------------
@@ -653,26 +653,26 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.200803e-01  4.995741e-03  1.899986e-02  1.051817e-02  1.069635e-06  3.088028e-06  
-1             8.032993e-05  4.995741e-03  1.899986e-02  1.051821e-02  1.070473e-06  2.984170e-06  
+0             1.200803e-01  4.995741e-03  1.899986e-02  1.051793e-02  1.070372e-06  2.797166e-06  
+1             8.027446e-05  4.995741e-03  1.899986e-02  1.051793e-02  1.070372e-06  2.797167e-06  
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 2.547716e-20 s^-1
-Max local continuity error: 2.773944e-07 s^-1
+Global continuity equation error: -2.952704e-20 s^-1
+Max local continuity error: 2.782073e-07 s^-1
 
 ********************************************************************************
-Transient iteration: 24       Time: 0.024    Time step: 0.001    CFL: 0.0403902
+Transient iteration: 24       Time: 0.024    Time step: 0.001    CFL: 0.0403901
 ********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
-Fluid space-average velocity: 9.908111e-01
-Fluid beta force: -1.373615e+01
-Particle beta force: -1.442295e-01
+Fluid space-average velocity: 9.908110e-01
+Fluid beta force: -1.373607e+01
+Particle beta force: -1.442287e-01
 --------------
 Void Fraction
 --------------
@@ -681,26 +681,26 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.200909e-01  4.995736e-03  1.899987e-02  1.051442e-02  -7.615122e-06 5.840381e-06  
-1             9.085475e-05  4.995736e-03  1.899987e-02  1.051446e-02  -7.613413e-06 5.734268e-06  
+0             1.200908e-01  4.995736e-03  1.899987e-02  1.051454e-02  -7.614054e-06 5.516929e-06  
+1             9.079997e-05  4.995736e-03  1.899987e-02  1.051454e-02  -7.614054e-06 5.516929e-06  
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 5.377336e-20 s^-1
-Max local continuity error: 2.762155e-07 s^-1
+Global continuity equation error: 1.076129e-19 s^-1
+Max local continuity error: 2.771192e-07 s^-1
 
 ********************************************************************************
-Transient iteration: 25       Time: 0.025    Time step: 0.001    CFL: 0.0398388
+Transient iteration: 25       Time: 0.025    Time step: 0.001    CFL: 0.0398387
 ********************************************************************************
 ---------------------
 Flow control summary
 ---------------------
-Fluid space-average velocity: 9.769784e-01
-Fluid beta force: -4.522562e+00
-Particle beta force: -4.748690e-02
+Fluid space-average velocity: 9.769783e-01
+Fluid beta force: -4.522474e+00
+Particle beta force: -4.748598e-02
 --------------
 Void Fraction
 --------------
@@ -709,13 +709,13 @@ Volume-Averaged Fluid Dynamics
 -------------------------------
 Particle Summary
 id,           x,            y,            z,            v_x,          v_y,          v_z           
-0             1.201014e-01  4.995733e-03  1.899987e-02  1.053813e-02  3.011822e-06  8.706329e-06  
-1             1.013780e-04  4.995733e-03  1.899987e-02  1.053818e-02  3.010164e-06  8.598901e-06  
+0             1.201013e-01  4.995733e-03  1.899987e-02  1.053786e-02  3.010534e-06  8.351435e-06  
+1             1.013222e-04  4.995733e-03  1.899987e-02  1.053786e-02  3.010534e-06  8.351435e-06  
 ----
 DEM
 ----
 DEM contact search at dem step 100
 Finished 100 DEM iterations
 ---------------------------------------------------------------
-Global continuity equation error: 2.609920e-20 s^-1
-Max local continuity error: 2.928632e-07 s^-1
+Global continuity equation error: -1.029277e-19 s^-1
+Max local continuity error: 2.927408e-07 s^-1

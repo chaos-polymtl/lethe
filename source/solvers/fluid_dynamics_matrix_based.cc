@@ -1049,6 +1049,9 @@ FluidDynamicsMatrixBased<dim>::assemble_system_rhs()
     {
       this->computing_timer.enter_subsection("Assemble RHS (mortar)");
       // Change sign of RHS to be compatible with mortar coupling terms
+      // vmult_add computes the positive contribution of the mortar coupling
+      // terms, but the RHS takes the opposite of the residual, hence the sign
+      // change
       this->system_rhs.compress(VectorOperation::add);
       this->system_rhs *= -1.0;
       this->mortar_coupling_operator->vmult_add(this->system_rhs,

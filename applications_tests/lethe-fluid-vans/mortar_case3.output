@@ -1,0 +1,201 @@
+Running on 1 MPI rank(s)...
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    0.000000e+00 rad 
+Rotor grid velocity: 1.000000e+00 rad/time 
+
+   Number of active cells:       1280
+   Number of degrees of freedom: 6691
+   Volume of triangulation:      4.000000e+00
+
+*******************************************************************************
+Transient iteration: 1        Time: 0.1      Time step: 0.1      CFL: 7.41637 
+*******************************************************************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    1.000000e-01 rad 
+Rotor grid velocity: 1.000000e+00 rad/time 
+
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: -4.324439e-05 s^-1
+Max local continuity error: 1.914188e-04 s^-1
+
+*******************************************************************************
+Transient iteration: 2        Time: 0.2      Time step: 0.1      CFL: 5.94013 
+*******************************************************************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    2.000000e-01 rad 
+Rotor grid velocity: 1.000000e+00 rad/time 
+
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: 2.357459e-06 s^-1
+Max local continuity error: 7.200097e-05 s^-1
+
+*******************************************************************************
+Transient iteration: 3        Time: 0.3      Time step: 0.1      CFL: 2.14734 
+*******************************************************************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    3.000000e-01 rad 
+Rotor grid velocity: 1.000000e+00 rad/time 
+
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: -1.877560e-05 s^-1
+Max local continuity error: 7.518538e-05 s^-1
+
+*******************************************************************************
+Transient iteration: 4        Time: 0.4      Time step: 0.1      CFL: 2.32975 
+*******************************************************************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    4.000000e-01 rad 
+Rotor grid velocity: 1.000000e+00 rad/time 
+
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: -1.705141e-04 s^-1
+Max local continuity error: 2.059839e-04 s^-1
+
+*******************************************************************************
+Transient iteration: 5        Time: 0.5      Time step: 0.1      CFL: 5.86477 
+*******************************************************************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    5.000000e-01 rad 
+Rotor grid velocity: 1.000000e+00 rad/time 
+
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: -3.785819e-04 s^-1
+Max local continuity error: 2.586675e-04 s^-1
+
+*******************************************************************************
+Transient iteration: 6        Time: 0.6      Time step: 0.1      CFL: 7.15375 
+*******************************************************************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    6.000000e-01 rad 
+Rotor grid velocity: 1.000000e+00 rad/time 
+
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: -3.600390e-04 s^-1
+Max local continuity error: 2.062152e-04 s^-1
+
+*******************************************************************************
+Transient iteration: 7        Time: 0.7      Time step: 0.1      CFL: 5.71048 
+*******************************************************************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    7.000000e-01 rad 
+Rotor grid velocity: 1.000000e+00 rad/time 
+
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: -8.735590e-05 s^-1
+Max local continuity error: 7.565453e-05 s^-1
+
+*******************************************************************************
+Transient iteration: 8        Time: 0.8      Time step: 0.1      CFL: 2.10237 
+*******************************************************************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    8.000000e-01 rad 
+Rotor grid velocity: 1.000000e+00 rad/time 
+
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: -6.272327e-05 s^-1
+Max local continuity error: 7.149237e-05 s^-1
+
+*******************************************************************************
+Transient iteration: 9        Time: 0.9      Time step: 0.1      CFL: 2.34119 
+*******************************************************************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    9.000000e-01 rad 
+Rotor grid velocity: 1.000000e+00 rad/time 
+
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: -7.134840e-04 s^-1
+Max local continuity error: 1.907312e-04 s^-1
+
+*******************************************************************************
+Transient iteration: 10       Time: 1        Time step: 0.1      CFL: 5.88054 
+*******************************************************************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    1.000000e+00 rad 
+Rotor grid velocity: 1.000000e+00 rad/time 
+
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: -1.482844e-03 s^-1
+Max local continuity error: 2.386304e-04 s^-1
+ time  error_velocity 
+0.1000   1.448753e-01 
+0.2000   5.217903e-02 
+0.3000   9.885238e-03 
+0.4000   5.785409e-02 
+0.5000   9.077377e-02 
+0.6000   8.944456e-02 
+0.7000   5.459546e-02 
+0.8000   1.073529e-02 
+0.9000   5.753833e-02 
+1.0000   9.041733e-02 

@@ -1,0 +1,74 @@
+Running on 1 MPI rank(s)...
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    1.000000e+00 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+   Number of active cells:       1280
+   Number of degrees of freedom: 6691
+   Volume of triangulation:      4.000000e+00
+
+*****************************
+Steady iteration:        1/3
+*****************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    1.000000e+00 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: 5.407567e-05 s^-1
+Max local continuity error: 1.866414e-04 s^-1
+
+*****************************
+Steady iteration:        2/3
+*****************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    1.000000e+00 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+   Number of active cells:       5120
+   Number of degrees of freedom: 26179
+   Volume of triangulation:      4.000000e+00
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: 1.527385e-05 s^-1
+Max local continuity error: 4.900275e-05 s^-1
+
+*****************************
+Steady iteration:        3/3
+*****************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    1.000000e+00 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+   Number of active cells:       20480
+   Number of degrees of freedom: 103555
+   Volume of triangulation:      4.000000e+00
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+Global continuity equation error: 4.016065e-06 s^-1
+Max local continuity error: 1.251011e-05 s^-1
+cells  error_velocity    error_pressure   
+ 1280 1.098575e-02    - 1.633499e-01    - 
+ 5120 2.761316e-03 1.99 5.634582e-02 1.54 
+20480 6.895071e-04 2.00 1.953348e-02 1.53 

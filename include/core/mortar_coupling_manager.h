@@ -7,6 +7,8 @@
 #include <deal.II/base/config.h>
 
 #include <core/parameters.h>
+#include <core/utilities.h>
+#include <core/vector.h>
 
 #include <deal.II/base/mpi_noncontiguous_partitioner.h>
 
@@ -729,6 +731,21 @@ public:
   data_size() const = 0;
 
   /**
+   * @brief Number of field variables entries stored at the end of the data of each
+   * quadrature point. This is a known field (e.g. the void fraction)
+   * that multiplies the unknowns: it is not linear in the unknowns and must
+   * not be zeroed when the matrix is assembled one side at a time (see
+   * CouplingOperator::add_system_matrix_entries).
+   *
+   * @return Number of field variable entries per quadrature point, zero by default.
+   */
+  virtual unsigned int
+  n_field_variables() const
+  {
+    return 0;
+  }
+
+  /**
    * @brief Return relevant dof indices.
    */
   virtual const std::vector<unsigned int> &
@@ -1154,6 +1171,78 @@ public:
 
   /// Kinematic viscosity
   const double kinematic_viscosity;
+};
+
+template <int dim, typename Number>
+class VANSCouplingEvaluationSIPG
+  : public NavierStokesCouplingEvaluationSIPG<dim, Number>
+{
+public:
+  using FEPointIntegratorU   = FEPointEvaluation<dim, dim, dim, Number>;
+  using FEPointIntegratorP   = FEPointEvaluation<1, dim, dim, Number>;
+  using FEPointIntegratorEps = FEPointEvaluation<1, dim, dim, Number>;
+
+  using u_value_type = typename FEPointIntegratorU::value_type;
+
+  /**
+   * @brief Class constructor
+   * @param[in] mapping Mapping associated to the domain
+   * @param[in] dof_handler DoFHandler associated to the triangulation
+   * @param[in] kinematic_vicosity Kinematic viscosity
+   */
+  VANSCouplingEvaluationSIPG(const Mapping<dim>     &mapping,
+                             const DoFHandler<dim>  &dof_handler_fd,
+                             const DoFHandler<dim>  &void_fraction_dof_handler,
+                             const GlobalVectorType &void_fraction_solution,
+                             const double            kinematic_viscosity)
+    : NavierStokesCouplingEvaluationSIPG<dim, Number>(mapping,
+                                                      dof_handler_fd,
+                                                      kinematic_viscosity)
+    , void_fraction_dof_handler(&void_fraction_dof_handler)
+    , void_fraction_solution(&void_fraction_solution)
+    , phi_eps_m(mapping, void_fraction_dof_handler.get_fe(), update_values)
+  {}
+
+  unsigned int
+  data_size() const override;
+
+  /**
+   * @brief Number of field variable entries per quadrature point: in the case of VANS, there is only the void fraction, stored last in the data vector.
+   *
+   * @return One.
+   */
+  unsigned int
+  n_field_variables() const override;
+
+  void
+  local_reinit(
+    const typename Triangulation<dim>::cell_iterator &cell,
+    const ArrayView<const Point<dim, Number>>        &points) const override;
+
+  void
+  local_evaluate(const CouplingEvaluationData<dim, Number> &data,
+                 const Vector<Number>                      &buffer,
+                 const unsigned int                         ptr_q,
+                 const unsigned int                         q_stride,
+                 Number *all_values_local) const override;
+
+  void
+  local_integrate(const CouplingEvaluationData<dim, Number> &data,
+                  Vector<Number>                            &buffer,
+                  const unsigned int                         ptr_q,
+                  const unsigned int                         q_stride,
+                  Number                                    *all_values_m,
+                  Number *all_values_p) const override;
+
+
+
+  const DoFHandler<dim>  *void_fraction_dof_handler;
+  const GlobalVectorType *void_fraction_solution;
+
+  /// Cell iterator for void fraction calculation
+  mutable typename DoFHandler<dim>::active_cell_iterator void_fraction_cell;
+  /// Interface to the evaluation of mortar coupling interpolated void fraction
+  mutable FEPointIntegratorEps phi_eps_m;
 };
 
 #endif

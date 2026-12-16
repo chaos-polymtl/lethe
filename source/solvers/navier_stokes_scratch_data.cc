@@ -1384,6 +1384,11 @@ template <typename PropertiesIndex>
 void
 NavierStokesScratchData<dim>::reinit_particle_fluid_forces()
 {
+  // Reset the cell-wise drag quantities: the drag assemblers accumulate into
+  // them, and nothing sets them when the drag force is disabled.
+  beta_drag                                          = 0.;
+  explicit_particle_volumetric_acceleration_on_fluid = 0.;
+
   for (auto &particle : pic)
     {
       auto particle_properties = particle.get_properties();
@@ -1396,7 +1401,6 @@ NavierStokesScratchData<dim>::reinit_particle_fluid_forces()
                               d]                                 = 0.;
           particle_properties[PropertiesIndex::fem_drag_x + d]   = 0.;
           particle_properties[PropertiesIndex::fem_torque_x + d] = 0.;
-          explicit_particle_volumetric_acceleration_on_fluid[d]  = 0.;
         }
     }
 }
