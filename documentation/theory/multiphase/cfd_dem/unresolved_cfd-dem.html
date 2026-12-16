@@ -722,7 +722,7 @@ R_c &amp;= \partial_t \varepsilon_f + \varepsilon_f \partial_l u_l + u_l \partia
 <div class="math notranslate nohighlight">
 \[\int_{\Omega} \mathbf{f}_{\mathrm{pf}}  d\mathbf{x} = \sum_{q} \sum_{i}{-\left(\mathbf{F}_{\mathrm{fp},i} - \mathbf{F}_{\mathrm{Ar},i} \right) k_r \left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )} \times w_q|J| = \sum_{i} -\left(\mathbf{F}_{\mathrm{fp},i} - \mathbf{F}_{\mathrm{Ar},i} \right)\]</div>
 </div>
-<p>where <span class="math notranslate nohighlight">\(w_q|J|\)</span> is the weight at the quadrature point located at <span class="math notranslate nohighlight">\(\mathbf{x}_q\)</span>, multiplied by the volume of the cell containing the quadrature point.</p>
+<p>where <span class="math notranslate nohighlight">\(w_q|J|\)</span> is the quadrature weight of the point located at <span class="math notranslate nohighlight">\(\mathbf{x}_q\)</span>, multiplied by the Jacobian determinant of the mapping at this point, i.e. the volume this point represents.</p>
 <p>Two types of weighting kernels centered on the quadrature points can be used in Lethe: a top hat kernel defined using the intersection of the particles with a sphere and a Gaussian kernel.</p>
 <section id="the-particle-sphere-intersection-kernel">
 <h4>The Particle-Sphere Intersection Kernel<a class="headerlink" href="#the-particle-sphere-intersection-kernel" title="Link to this heading">#</a></h4>
@@ -731,9 +731,9 @@ R_c &amp;= \partial_t \varepsilon_f + \varepsilon_f \partial_l u_l + u_l \partia
 <p>The resulting kernel is a smoothed top-hat kernel defined by the intersection of the particles with the sphere centered at the quadrature point, as follows:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
-\[k_r \left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )  = \frac{1}{\sum_{q}{V_{p\cap S_q}}}V_{p\cap S_q}\frac{1}{w_q|J|}\]</div>
+\[k_r \left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )  = \frac{V_{p\cap S_q}}{\sum_{q'}{V_{p\cap S_{q'}} w_{q'}|J_{q'}|}}\]</div>
 </div>
-<p>where <span class="math notranslate nohighlight">\(S_q\)</span> is the sphere centered at <span class="math notranslate nohighlight">\(\mathbf{x}_q\)</span>, and <span class="math notranslate nohighlight">\(V_{p\cap S_q}\)</span> is the intersection volume of the particle with the sphere. The division by the product of the latter term and <span class="math notranslate nohighlight">\(\sum_{q}{V_{\mathrm{p}\cap S_q}}\)</span> is done to ensure mass conservation over the whole domain.</p>
+<p>where <span class="math notranslate nohighlight">\(S_q\)</span> is the sphere centered at <span class="math notranslate nohighlight">\(\mathbf{x}_q\)</span>, <span class="math notranslate nohighlight">\(V_{p\cap S_q}\)</span> is the intersection volume of the particle with the sphere, and the sum runs over the quadrature points <span class="math notranslate nohighlight">\(\mathbf{x}_{q'}\)</span> of the cell containing the particle and of the cells sharing a vertex with it. The normalization ensures mass conservation over the whole domain: <span class="math notranslate nohighlight">\(\sum_{q} k_r w_q|J| = 1\)</span> for each particle. Weighting the sum by <span class="math notranslate nohighlight">\(w_{q'}|J_{q'}|\)</span> gives each quadrature point a share of the particle proportional to the volume it represents, so a uniform distribution of particles gives a uniform void fraction even with a quadrature rule whose weights are unequal (Gauss rules with three points or more per direction, Gauss-Lobatto rules). Since the sum approximates <span class="math notranslate nohighlight">\(V_p V_{S}\)</span>, with <span class="math notranslate nohighlight">\(V_{S}\)</span> the volume of the sphere, the void fraction is close to one minus the volume of particles in the sphere divided by the volume of the sphere.</p>
 <p>Since the sphere-sphere (particle-averaging sphere) intersection is analytically easier to calculate than sphere-polyhedron (particle-mesh cell), this method is less expensive than other analytical methods as the intersection does not involve the calculation of trigonometric functions at each CFD time step.</p>
 </section>
 <section id="the-gaussian-kernel">
@@ -741,7 +741,7 @@ R_c &amp;= \partial_t \varepsilon_f + \varepsilon_f \partial_l u_l + u_l \partia
 <p>The Gaussian kernel is defined as a smooth function that assigns weights to particles based on their distance from the quadrature point, as follows:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
-\[k_r \left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )  = \frac{G\left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )}{\sum_{q}G\left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )}\frac{1}{w_q|J|}\]</div>
+\[k_r \left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )  = \frac{G\left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )}{\sum_{q'}G\left (\lVert \mathbf{x}_{q'} - \mathbf{x}_i \rVert \right ) w_{q'}|J_{q'}|}\]</div>
 </div>
 <p>where <span class="math notranslate nohighlight">\(G\left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )\)</span> is the Gaussian function defined as:</p>
 <div class="math-wrapper docutils container">
