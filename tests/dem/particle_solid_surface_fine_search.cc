@@ -9,10 +9,8 @@
  * vertices (-0.75, -0.75, -0.5), (0.25, -0.75, -0.5) and (-0.75, 0.25, -0.5).
  *
  * A background cell is mapped to the triangle if the distance between its
- * center and the triangle is smaller than its diameter. The candidate
- * background cells of the triangle are the mapped cells and the cells that
- * share a vertex with them. With this triangle, every background cell is a
- * candidate except the corner cell [0.5, 1]^3.
+ * center and the triangle is smaller than cell diameter. The background cells
+ * candidates of the triangle are the mapped cells and their neighbord.
  *
  * Four particles of diameter 0.1 are placed, each in a different background
  * cell. The gap between a particle and the triangle is the distance between
@@ -27,10 +25,10 @@
  *   the gap threshold to the plane of the triangle, so the fine search
  *   discards it with its distance to the triangle itself.
  * - Particle 3, at (0.7, 0.7, 0.7), is in the corner cell [0.5, 1]^3, which is
- *   not a candidate background cell of the triangle.
+ *   not a background cell candidate of the triangle.
  *
- * The broad search keeps the candidate background cells that hold a particle,
- * so the candidate background cells given to the fine search are the cells of
+ * The broad search keeps the background cell candidates that hold a particle,
+ * so the background cell candidate given to the fine search are the cells of
  * particles 0, 1 and 2.
  *
  * First fine search: particles 0 and 1 must be contact candidates of the
@@ -40,8 +38,8 @@
  *
  * A tangential displacement of (1, 2, 3) is then stored in the contact history
  * of particle 0, and particle 1 is moved to (-0.2, -0.6, -0.2), with a gap
- * of 0.25. The particles are not sorted into the background cells again, as
- * between two broad searches.
+ * of 0.25, bigger then the gap threshold. The particles are not sorted between
+ * the background cells.
  *
  * Second fine search: particle 0 must stay a contact candidate and keep its
  * contact history, and particle 1 must no longer be a contact candidate.
