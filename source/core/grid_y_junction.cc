@@ -272,9 +272,9 @@ GridYJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
           opening_center + half_opening,
           opening_center - half_opening}},
         n_cells_across_branch,
-        LetheGridTools::compute_n_cells(opening_distances[i_branch] -
-                                          junction_side_distance,
-                                        branch.width / n_cells_across_branch),
+        LetheGridTools::compute_n_subdivisions(
+          opening_distances[i_branch] - junction_side_distance,
+          branch.width / n_cells_across_branch),
         vertices,
         cells);
     }

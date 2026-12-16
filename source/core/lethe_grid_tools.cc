@@ -2009,8 +2009,8 @@ LetheGridTools::flag_cells_in_refinement_box(
   const Triangulation<3> &box_triangulation);
 
 unsigned int
-LetheGridTools::compute_n_cells(const double length,
-                                const double target_cell_size)
+LetheGridTools::compute_n_subdivisions(const double length,
+                                       const double target_cell_size)
 {
   return static_cast<unsigned int>(
     std::max(1L, std::lround(length / target_cell_size)));

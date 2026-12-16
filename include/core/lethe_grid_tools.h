@@ -599,7 +599,7 @@ namespace LetheGridTools
    * @return Number of cells.
    */
   unsigned int
-  compute_n_cells(const double length, const double target_cell_size);
+  compute_n_subdivisions(const double length, const double target_cell_size);
 
   /**
    * @brief Append a structured block of quadrilaterals to the vertices and

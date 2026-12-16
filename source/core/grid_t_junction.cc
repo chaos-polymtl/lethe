@@ -65,7 +65,7 @@ namespace
     std::vector<unsigned int> segment_n_cells;
     for (unsigned int i_segment = 0; i_segment + 1 < partition.size();
          ++i_segment)
-      segment_n_cells.emplace_back(LetheGridTools::compute_n_cells(
+      segment_n_cells.emplace_back(LetheGridTools::compute_n_subdivisions(
         partition[i_segment + 1] - partition[i_segment], target_cell_size));
     return segment_n_cells;
   }
@@ -299,7 +299,8 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
       Point<2>(top_partition.front(), left_walls[0]),
       Point<2>(x_min, left_walls[1]),
       Point<2>(top_partition.front(), left_walls[1])}},
-    LetheGridTools::compute_n_cells(left_length, left_width / n_left_cells),
+    LetheGridTools::compute_n_subdivisions(left_length,
+                                           left_width / n_left_cells),
     n_left_cells,
     vertices,
     cells);
@@ -308,7 +309,8 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
       Point<2>(x_max, right_walls[0]),
       Point<2>(top_partition.back(), right_walls[1]),
       Point<2>(x_max, right_walls[1])}},
-    LetheGridTools::compute_n_cells(right_length, right_width / n_right_cells),
+    LetheGridTools::compute_n_subdivisions(right_length,
+                                           right_width / n_right_cells),
     n_right_cells,
     vertices,
     cells);
@@ -318,7 +320,8 @@ GridTJunction<2, 2>::make_grid(Triangulation<2, 2> &triangulation)
       Point<2>(stem_walls[0], y_max),
       Point<2>(stem_walls[1], y_max)}},
     n_stem_cells,
-    LetheGridTools::compute_n_cells(stem_length, stem_width / n_stem_cells),
+    LetheGridTools::compute_n_subdivisions(stem_length,
+                                           stem_width / n_stem_cells),
     vertices,
     cells);
 

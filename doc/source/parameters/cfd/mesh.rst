@@ -429,7 +429,7 @@ This 2D mesh is a Y-junction: a stem along :math:`+y`, and a left and a right br
 
 .. warning::
 
-    The stem must be narrow enough for the walls of neighboring branches to meet at three corners, or the generator stops with an error. With left and right branches of width :math:`d` at an angle :math:`\theta`, the stem must be narrower than :math:`2d / \cos(\theta / 2)`.
+    The walls of neighboring branches meet at three corners, which delimit the triangular junction of the branches. If the stem is too wide, this triangle is inverted, the branches overlap, and the generator stops with an error. With left and right branches of width :math:`d` at an angle :math:`\theta`, the stem must be narrower than :math:`2d / \cos(\theta / 2)`.
 
 Boundary IDs are assigned as follows:
 
