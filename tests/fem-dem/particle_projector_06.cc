@@ -16,12 +16,12 @@
  * near the cell vertices and high at the ones near the cell centers. The total
  * solid volume and force were still conserved.
  *
- * The test fills the unit cube with a lattice of particles (solid fraction of
- * 0.3) and prints the minimum and maximum, at the quadrature points of the
- * interior cells, of the projected void fraction and of the projected force
- * density divided by its uniform value. The interior cells are far enough from
- * the walls not to see the truncation of the filters there. It also prints the
- * solid volume and the force obtained by integrating the projected fields,
+ * The test fills a cube of side 0.75 with a lattice of particles (solid
+ * fraction of 0.3) and prints the minimum and maximum, at the quadrature points
+ * of the interior cells, of the projected void fraction and of the projected
+ * force density divided by its uniform value. The interior cells are far enough
+ * from the walls not to see the truncation of the filters there. It also prints
+ * the solid volume and the force obtained by integrating the projected fields,
  * divided by those of the particles.
  */
 
@@ -59,12 +59,13 @@
 using namespace dealii;
 
 
-// Fill an empty particle handler that is ready for CFD-DEM simulation using a
-// list of points
+// Fill an empty particle handler that is ready for CFD-DEM simulation with a
+// lattice of particles, one at the center of each cell of a subdivided and
+// refined cube
 template <int dim>
 void
-generate_particle_grid(const Point<dim>          pt1,
-                       const Point<dim>          pt2,
+generate_particle_grid(const double              domain_size,
+                       const unsigned int        n_subdivisions,
                        const unsigned int        n_refinements,
                        const Triangulation<dim> &background_triangulation,
                        Particles::ParticleHandler<dim> &particle_handler)
@@ -72,7 +73,10 @@ generate_particle_grid(const Point<dim>          pt1,
   parallel::distributed::Triangulation<dim> particle_triangulation(
     MPI_COMM_WORLD);
 
-  GridGenerator::hyper_rectangle(particle_triangulation, pt1, pt2, false);
+  GridGenerator::subdivided_hyper_cube(particle_triangulation,
+                                       n_subdivisions,
+                                       0.,
+                                       domain_size);
   particle_triangulation.refine_global(n_refinements);
 
   const auto my_bounding_box = GridTools::compute_mesh_predicate_bounding_box(
@@ -130,22 +134,29 @@ test_uniform_lattice(
 {
   deallog << label << std::endl;
 
-  // 8^3 cells of size h = 0.125
-  constexpr unsigned int n_refinements = 3;
-  // Lattice of 32^3 particles
-  constexpr unsigned int n_particle_refinements = 5;
+  // Cube of side 0.75 split into 3^3 coarse cells, refined once into 6^3 cells
+  // of size h = 0.125
+  constexpr double domain_size   = 0.75;
+  constexpr double domain_volume = domain_size * domain_size * domain_size;
+  constexpr unsigned int n_subdivisions = 3;
+  constexpr unsigned int n_refinements  = 1;
+  // Lattice of 24^3 particles (the 3^3 coarse cells refined 3 times), 4 per
+  // cell in each direction
+  constexpr unsigned int n_particle_refinements = 3;
   constexpr double       target_solid_fraction  = 0.3;
   // Filter radius of 0.1, smaller than the cell size as QCM requires
   constexpr double qcm_smoothing_length = 0.2;
-  // The interior cells lie in [0.25, 0.75]^3: their quadrature points are at
+  // The interior cells lie in [0.25, 0.5]^3: their quadrature points are at
   // least 0.25 from the walls, more than twice the reach of a filter (filter
   // radius + particle radius = 0.113)
   constexpr double interior_lower = 0.25;
-  constexpr double interior_upper = 0.75;
+  constexpr double interior_upper = 0.5;
 
-  // We make a background triangulation which consists in a 1x1x1 cube
   parallel::distributed::Triangulation<3> triangulation(MPI_COMM_WORLD);
-  GridGenerator::hyper_cube(triangulation, 0, 1, false);
+  GridGenerator::subdivided_hyper_cube(triangulation,
+                                       n_subdivisions,
+                                       0.,
+                                       domain_size);
   triangulation.refine_global(n_refinements);
 
   const MappingQ1<3>            mapping;
@@ -154,17 +165,19 @@ test_uniform_lattice(
                               mapping,
                               DEM::CFDDEMProperties::n_properties);
 
-  generate_particle_grid(Point<3>({0, 0, 0}),
-                         Point<3>({1, 1, 1}),
+  generate_particle_grid(domain_size,
+                         n_subdivisions,
                          n_particle_refinements,
                          triangulation,
                          particle_handler);
 
-  // The domain volume is 1, so the particle volume is the solid fraction
+  // The particles fill the domain, so the particle volume is the solid volume
   // divided by the number of particles. Every particle carries the same force,
-  // so the uniform force density is equal to the total force.
-  const unsigned int n_particles     = particle_handler.n_global_particles();
-  const double       particle_volume = target_solid_fraction / n_particles;
+  // so the uniform force density is the total force divided by the domain
+  // volume.
+  const unsigned int n_particles = particle_handler.n_global_particles();
+  const double       particle_volume =
+    target_solid_fraction * domain_volume / n_particles;
   const double       dp = std::cbrt(6. * particle_volume / numbers::PI);
   const Tensor<1, 3> total_force({1., 2., 3.});
 
@@ -291,9 +304,10 @@ test_uniform_lattice(
           if (interior)
             for (unsigned int d = 0; d < 3; ++d)
               {
-                const double ratio = force_values[q][d] / total_force[d];
-                min_force_ratio    = std::min(min_force_ratio, ratio);
-                max_force_ratio    = std::max(max_force_ratio, ratio);
+                const double ratio =
+                  force_values[q][d] * domain_volume / total_force[d];
+                min_force_ratio = std::min(min_force_ratio, ratio);
+                max_force_ratio = std::max(max_force_ratio, ratio);
               }
         }
     }
