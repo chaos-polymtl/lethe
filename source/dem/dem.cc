@@ -671,7 +671,6 @@ DEMSolver<dim, PropertiesIndex>::move_solid_objects()
     solid_object->move_solid_triangulation(
       simulation_control->get_time_step(),
       simulation_control->get_previous_time());
-
 }
 
 template <int dim, typename PropertiesIndex>
@@ -679,13 +678,13 @@ void
 DEMSolver<dim, PropertiesIndex>::execute_particle_solid_surface_fine_search(
   const unsigned int solid_index)
 {
-  const double min_distance_threshold = 2. * maximum_displacement_between_fine_searches -
-                               particle_wall_contact_force_object
-                                 ->get_force_calculation_threshold_distance();
+  const double min_distance_threshold =
+    2. * maximum_displacement_between_fine_searches -
+    particle_wall_contact_force_object
+      ->get_force_calculation_threshold_distance();
 
-  contact_manager.execute_particle_solid_surface_fine_search(particle_handler,
-                                                             solid_index,
-                                                             min_distance_threshold);
+  contact_manager.execute_particle_solid_surface_fine_search(
+    particle_handler, solid_index, min_distance_threshold);
 
   // The contact candidates were found at the current position of the solid
   // surface
