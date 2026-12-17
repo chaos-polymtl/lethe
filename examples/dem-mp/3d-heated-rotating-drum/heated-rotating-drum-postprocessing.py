@@ -6,7 +6,8 @@
 #   1. the heating power P(t) = dE/dt, where E(t) = sum of m cp (T - T0) is the
 #      energy received by the particles, and the time-averaged power from the
 #      start of the heating, E(t) / t. Both are divided by the mean power during
-#      the first second of the heating, P_1s;
+#      the first second of the heating, P_1s. E(t) is plotted on a second axis,
+#      on the right;
 #   2. the mean, minimum, maximum, and 10th and 90th percentiles of the particle
 #      temperature;
 #   3. the mean and standard deviation of the particle temperature against the
@@ -99,6 +100,10 @@ maximum_velocity = 0.15
 # Color of the curves of the heating power and of the temperature statistics
 # (green of ColorBrewer Dark2, as in other Lethe examples)
 line_color = "#1b9e77"
+
+# Color of the energy received by the particles, on the right axis of the
+# heating power figure
+energy_color = "#4d4d4d"
 
 # Colors of the temperature, from cold to hot (ColorBrewer Oranges): one color
 # per time for the temperature profiles, and the color scale of the cross
@@ -255,19 +260,34 @@ np.savetxt("heating-time-series.dat",
 # Figure 1: heating power
 
 fig, ax = plt.subplots(figsize=(8, 5))
-ax.plot(heating_time, power / reference_power, color=line_color,
-        label="Heating power, $P(t)$")
+power_line, = ax.plot(heating_time, power / reference_power, color=line_color,
+                      label="Heating power, $P(t)$")
 # The time-averaged power is not defined at t = 0
-ax.plot(heating_time[1:], energy[1:] / heating_time[1:] / reference_power,
-        "--", color=line_color,
-        label=r"Time-averaged power, $\bar{P}(t) = E(t)/t$")
+average_power_line, = ax.plot(
+    heating_time[1:], energy[1:] / heating_time[1:] / reference_power, "--",
+    color=line_color, label=r"Time-averaged power, $\bar{P}(t) = E(t)/t$")
 ax.set_xlim(0, round(heating_time[-1]))
 ax.set_ylim(0, 1.4)
 ax.set_xlabel("Heating time (s)")
 ax.set_ylabel(r"Power / $P_\mathrm{1s}$")
-ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2,
-          frameon=False)
 ax.grid()
+
+# Energy received by the particles, on a second axis on the right
+ax_energy = ax.twinx()
+energy_line, = ax_energy.plot(heating_time, energy / 1000.0, "-.",
+                              color=energy_color,
+                              label="Energy received, $E(t)$")
+# The right axis has the same 7 intervals as the left one (0 to 1.4 by 0.2),
+# so that its ticks fall on the grid lines
+n_intervals = 7
+energy_step = np.ceil(energy[-1] / 1000.0 / n_intervals)
+ax_energy.set_ylim(0, n_intervals * energy_step)
+ax_energy.set_yticks(energy_step * np.arange(n_intervals + 1))
+ax_energy.set_ylabel("Energy received (kJ)")
+
+ax.legend(handles=[power_line, average_power_line, energy_line],
+          loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2,
+          frameon=False)
 fig.savefig("heating-power.png")
 
 ######################################################################
