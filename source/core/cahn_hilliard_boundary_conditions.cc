@@ -31,7 +31,6 @@ namespace BoundaryConditions
       "type",
       CahnHilliardBoundaryType::none,
       "Type of boundary condition for the Cahn-Hilliard equations.",
-      {},
       cahn_hilliard_boundary_types);
 
     prm.declare_entry("id",

@@ -19,21 +19,6 @@ namespace Parameters
   {
     namespace
     {
-      /// Deprecated strings of the "distribution weighting basis" parameter
-      const DeprecatedEnumNames<DistributionWeightingType>
-        deprecated_distribution_weighting_type_names = {
-          {"number", DistributionWeightingType::number_based},
-          {"volume", DistributionWeightingType::volume_based}};
-
-      /// Deprecated strings of the "rolling resistance torque method"
-      /// parameter
-      const DeprecatedEnumNames<RollingResistanceMethod>
-        deprecated_rolling_resistance_method_names = {
-          {"no_resistance", RollingResistanceMethod::none},
-          {"constant_resistance", RollingResistanceMethod::constant},
-          {"viscous_resistance", RollingResistanceMethod::viscous},
-          {"epsd_resistance", RollingResistanceMethod::epsd}};
-
       /// Particle-particle contact force models which can be selected with
       /// the "particle particle contact force method" parameter. The shift
       /// model is left out, since it is only used internally by the packed
@@ -320,9 +305,6 @@ namespace Parameters
                         "0.001 , 0.0005",
                         Patterns::List(Patterns::Double(0.)),
                         "Diameter values for a custom distribution");
-      prm.declare_alias("custom distribution diameters values",
-                        "custom diameters",
-                        false);
       prm.declare_entry(
         "custom distribution diameters probabilities",
         "0.6 , 0.4",
@@ -334,16 +316,12 @@ namespace Parameters
       declare_enum_entry(prm,
                          "distribution weighting basis",
                          DistributionWeightingType::number_based,
-                         "Weighting basis for the size distribution.",
-                         deprecated_distribution_weighting_type_names);
+                         "Weighting basis for the size distribution.");
       prm.declare_entry("distribution prn seed",
                         "1",
                         Patterns::Integer(),
                         "Seed for generation of random numbers"
                         " for the size distribution");
-      prm.declare_alias("distribution prn seed",
-                        "random seed distribution",
-                        false);
       prm.declare_entry("minimum diameter cutoff",
                         "-1.",
                         Patterns::Double(),
@@ -465,9 +443,7 @@ namespace Parameters
       // Normal, lognormal and custom distributions
       distribution_weighting_type.push_back(
         string_to_enum<DistributionWeightingType>(
-          prm.get("distribution weighting basis"),
-          deprecated_distribution_weighting_type_names,
-          "distribution weighting basis"));
+          prm.get("distribution weighting basis")));
 
       seed_for_distributions.push_back(
         prm.get_integer("distribution prn seed"));
@@ -1113,14 +1089,12 @@ namespace Parameters
                            "particle particle contact force method",
                            defaults.particle_particle_contact_force_model,
                            "Choosing particle-particle contact force model.",
-                           {},
                            allowed_particle_particle_contact_force_models);
 
         declare_enum_entry(prm,
                            "particle wall contact force method",
                            defaults.particle_wall_contact_force_method,
                            "Choosing particle-wall contact force model.",
-                           {},
                            allowed_particle_wall_contact_force_models);
 
         prm.declare_entry(
@@ -1134,8 +1108,7 @@ namespace Parameters
         declare_enum_entry(prm,
                            "rolling resistance torque method",
                            defaults.rolling_resistance_method,
-                           "Choosing rolling resistance torque model.",
-                           deprecated_rolling_resistance_method_names);
+                           "Choosing rolling resistance torque model.");
 
         prm.declare_entry(
           "f coefficient",
@@ -1281,9 +1254,7 @@ namespace Parameters
         dmt_cut_off_threshold = prm.get_double("dmt cut-off threshold");
 
         rolling_resistance_method = string_to_enum<RollingResistanceMethod>(
-          prm.get("rolling resistance torque method"),
-          deprecated_rolling_resistance_method_names,
-          "rolling resistance torque method");
+          prm.get("rolling resistance torque method"));
 
 
         // Model parameter for the EPSD rolling resistance model
@@ -1315,7 +1286,6 @@ namespace Parameters
         "verbosity",
         defaults.force_torque_verbosity,
         "State whether output from solver runs should be printed.",
-        deprecated_verbosity_names(),
         quiet_or_verbose());
       prm.declare_entry("filename",
                         defaults.force_torque_output_name,
@@ -1353,10 +1323,7 @@ namespace Parameters
     {
       prm.enter_subsection("boundary forces");
       calculate_force_torque = prm.get_bool("calculation");
-      force_torque_verbosity =
-        string_to_enum<Verbosity>(prm.get("verbosity"),
-                                  deprecated_verbosity_names(),
-                                  "verbosity");
+      force_torque_verbosity = string_to_enum<Verbosity>(prm.get("verbosity"));
       force_torque_output_name = prm.get("filename");
       output_frequency         = prm.get_integer("output frequency");
       prm.enter_subsection("center of mass coordinate");
@@ -1497,24 +1464,6 @@ namespace Parameters
                         "1., 0., 0.",
                         Patterns::List(Patterns::Double(), 2, 3),
                         "Normal vector of the wall");
-
-      prm.enter_subsection("point on wall");
-      prm.declare_entry("x", "0.", Patterns::Double(), "X Point on wall");
-      prm.declare_entry("y", "0.", Patterns::Double(), "Y Point on wall");
-      prm.declare_entry("z", "0.", Patterns::Double(), "Z Point on wall");
-      prm.mark_as_deprecated("x");
-      prm.mark_as_deprecated("y");
-      prm.mark_as_deprecated("z");
-      prm.leave_subsection();
-
-      prm.enter_subsection("normal vector");
-      prm.declare_entry("nx", "0.", Patterns::Double(), "X Normal vector wall");
-      prm.declare_entry("ny", "0.", Patterns::Double(), "Y Normal vector wall");
-      prm.declare_entry("nz", "0.", Patterns::Double(), "Z Normal vector wall");
-      prm.mark_as_deprecated("nx");
-      prm.mark_as_deprecated("ny");
-      prm.mark_as_deprecated("nz");
-      prm.leave_subsection();
 
       prm.declare_entry("start time", "0.", Patterns::Double(), "Start time");
 
@@ -1894,7 +1843,6 @@ namespace Parameters
             "verbosity",
             defaults.collision_verbosity,
             "State whether collision starts and ends should be printed.",
-            deprecated_verbosity_names(),
             quiet_or_verbose());
         }
         prm.leave_subsection();
@@ -1919,10 +1867,7 @@ namespace Parameters
           particle_wall_collision_boundary_ids =
             convert_string_to_vector<int>(prm, "wall boundary ids");
           collision_stats_file_name = prm.get("collision statistics file");
-          collision_verbosity =
-            string_to_enum<Verbosity>(prm.get("verbosity"),
-                                      deprecated_verbosity_names(),
-                                      "verbosity");
+          collision_verbosity = string_to_enum<Verbosity>(prm.get("verbosity"));
         }
         prm.leave_subsection();
       }

@@ -8,30 +8,6 @@
 
 namespace Parameters
 {
-  namespace
-  {
-    /// Deprecated strings of the void fraction "quadrature rule" parameter
-    const DeprecatedEnumNames<VoidFractionQuadratureRule>
-      deprecated_quadrature_rule_names = {
-        {"gauss-lobatto", VoidFractionQuadratureRule::gauss_lobatto}};
-
-    /// Deprecated strings of the "drag coupling" parameter
-    const DeprecatedEnumNames<DragCoupling> deprecated_drag_coupling_names = {
-      {"implicit", DragCoupling::fully_implicit},
-      {"semi-implicit", DragCoupling::semi_implicit},
-      {"explicit", DragCoupling::fully_explicit}};
-
-    /// Deprecated strings of the "dem iteration control" parameter
-    const DeprecatedEnumNames<SubSimulationControlDEM::DEMSubIterationLogic>
-      deprecated_dem_iteration_control_names = {
-        {"number of iterations",
-         SubSimulationControlDEM::DEMSubIterationLogic::
-           fixed_number_of_iterations},
-        {"fraction of rayleigh time",
-         SubSimulationControlDEM::DEMSubIterationLogic::
-           fixed_fraction_of_rayleigh_time_step}};
-  } // namespace
-
   template <int dim>
   void
   VoidFractionParameters<dim>::declare_parameters(ParameterHandler &prm)
@@ -92,8 +68,7 @@ namespace Parameters
       prm,
       "quadrature rule",
       quadrature_rule,
-      "Choose which quadrature rule to follow when distributing quadrature points for the QCM void fraction scheme.",
-      deprecated_quadrature_rule_names);
+      "Choose which quadrature rule to follow when distributing quadrature points for the QCM void fraction scheme.");
 
     prm.declare_entry(
       "n quadrature points",
@@ -137,9 +112,7 @@ namespace Parameters
       string_to_enum<Parameters::QCMFilterType>(prm.get("qcm filter type"));
 
     quadrature_rule = string_to_enum<Parameters::VoidFractionQuadratureRule>(
-      prm.get("quadrature rule"),
-      deprecated_quadrature_rule_names,
-      "quadrature rule");
+      prm.get("quadrature rule"));
 
     n_quadrature_points = prm.get_integer("n quadrature points");
 
@@ -227,8 +200,7 @@ namespace Parameters
       prm,
       "dem iteration control",
       defaults.dem_iteration_control,
-      "The strategy used to control the DEM iterations in CFD-DEM simulations.",
-      deprecated_dem_iteration_control_names);
+      "The strategy used to control the DEM iterations in CFD-DEM simulations.");
     prm.declare_entry("coupling frequency",
                       Patterns::Tools::Convert<unsigned int>::to_string(
                         defaults.coupling_frequency),
@@ -266,8 +238,7 @@ namespace Parameters
       prm,
       "drag coupling",
       defaults.drag_coupling,
-      "Formulation for the drag force. The default value is semi_implicit, which represents the legacy coupling method.",
-      deprecated_drag_coupling_names);
+      "Formulation for the drag force. The default value is semi_implicit, which represents the legacy coupling method.");
 
     prm.declare_entry(
       "project particle forces",
@@ -304,16 +275,12 @@ namespace Parameters
 
     dem_iteration_control =
       string_to_enum<SubSimulationControlDEM::DEMSubIterationLogic>(
-        prm.get("dem iteration control"),
-        deprecated_dem_iteration_control_names,
-        "dem iteration control");
+        prm.get("dem iteration control"));
 
     drag_model = string_to_enum<Parameters::DragModel>(prm.get("drag model"));
 
     drag_coupling =
-      string_to_enum<Parameters::DragCoupling>(prm.get("drag coupling"),
-                                               deprecated_drag_coupling_names,
-                                               "drag coupling");
+      string_to_enum<Parameters::DragCoupling>(prm.get("drag coupling"));
 
     vans_model = string_to_enum<Parameters::VANSModel>(prm.get("vans model"));
     prm.leave_subsection();

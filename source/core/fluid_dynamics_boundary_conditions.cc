@@ -31,7 +31,6 @@ namespace BoundaryConditions
                        "type",
                        FluidDynamicsBoundaryType::none,
                        "Type of boundary condition.",
-                       deprecated_fluid_dynamics_boundary_type_names,
                        fluid_dynamics_boundary_types);
 
     prm.declare_entry("id",
@@ -199,10 +198,7 @@ namespace BoundaryConditions
 
         // Establish the type of boundary condition
         const FluidDynamicsBoundaryType boundary_type =
-          string_to_enum<FluidDynamicsBoundaryType>(
-            prm.get("type"),
-            deprecated_fluid_dynamics_boundary_type_names,
-            "type");
+          string_to_enum<FluidDynamicsBoundaryType>(prm.get("type"));
         this->type[boundary_id] = boundary_type;
         if (boundary_type == FluidDynamicsBoundaryType::periodic)
           {

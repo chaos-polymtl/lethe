@@ -31,8 +31,7 @@ namespace BoundaryConditions
       prm,
       "type",
       TimeHarmonicMaxwellBoundaryType::silver_muller,
-      "Type of boundary condition for Time Harmonic Maxwell equations.",
-      deprecated_time_harmonic_maxwell_boundary_type_names);
+      "Type of boundary condition for Time Harmonic Maxwell equations.");
 
     prm.declare_entry("id",
                       Utilities::int_to_string(default_boundary_id, 2),
@@ -298,10 +297,7 @@ namespace BoundaryConditions
 
         // Establish the type of boundary condition
         this->type[boundary_id] =
-          string_to_enum<TimeHarmonicMaxwellBoundaryType>(
-            prm.get("type"),
-            deprecated_time_harmonic_maxwell_boundary_type_names,
-            "type");
+          string_to_enum<TimeHarmonicMaxwellBoundaryType>(prm.get("type"));
       }
   }
 

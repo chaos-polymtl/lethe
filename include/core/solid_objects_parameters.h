@@ -312,7 +312,6 @@ namespace Parameters
         "verbosity",
         Verbosity::quiet,
         "State whether the force on the solid should be printed.",
-        deprecated_verbosity_names(),
         quiet_or_verbose());
 
       prm.declare_entry("number of solids",
@@ -335,9 +334,7 @@ namespace Parameters
   {
     prm.enter_subsection("nitsche");
     {
-      verbosity = string_to_enum<Verbosity>(prm.get("verbosity"),
-                                            deprecated_verbosity_names(),
-                                            "verbosity");
+      verbosity = string_to_enum<Verbosity>(prm.get("verbosity"));
 
       number_solids = prm.get_integer("number of solids");
       nitsche_solids.resize(number_solids);

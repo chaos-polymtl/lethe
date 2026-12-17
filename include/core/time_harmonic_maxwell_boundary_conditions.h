@@ -5,7 +5,6 @@
 #define lethe_time_harmonic_maxwell_boundary_conditions_h
 
 #include <core/boundary_conditions.h>
-#include <core/utilities.h>
 
 #include <deal.II/base/function.h>
 #include <deal.II/base/parameter_handler.h>
@@ -29,17 +28,6 @@ namespace BoundaryConditions
     impedance_boundary,
     waveguide_port
   };
-
-  /// Deprecated strings of the time-harmonic Maxwell boundary condition "type"
-  /// parameter, which remain accepted in parameter files
-  inline const DeprecatedEnumNames<TimeHarmonicMaxwellBoundaryType>
-    deprecated_time_harmonic_maxwell_boundary_type_names = {
-      {"silver muller", TimeHarmonicMaxwellBoundaryType::silver_muller},
-      {"electric field", TimeHarmonicMaxwellBoundaryType::electric_field},
-      {"magnetic field", TimeHarmonicMaxwellBoundaryType::magnetic_field},
-      {"impedance boundary",
-       TimeHarmonicMaxwellBoundaryType::impedance_boundary},
-      {"waveguide port", TimeHarmonicMaxwellBoundaryType::waveguide_port}};
 
   /**
    * @brief This class manages the functions associated with both imposed electric

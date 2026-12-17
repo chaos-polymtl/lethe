@@ -31,7 +31,6 @@ namespace BoundaryConditions
                        "type",
                        HeatTransferBoundaryType::noflux,
                        "Type of boundary condition for heat transfer.",
-                       deprecated_heat_transfer_boundary_type_names,
                        heat_transfer_boundary_types);
 
     prm.declare_entry("id",
@@ -137,10 +136,7 @@ namespace BoundaryConditions
 
 
         const HeatTransferBoundaryType boundary_type =
-          string_to_enum<HeatTransferBoundaryType>(
-            prm.get("type"),
-            deprecated_heat_transfer_boundary_type_names,
-            "type");
+          string_to_enum<HeatTransferBoundaryType>(prm.get("type"));
         this->type[boundary_id] = boundary_type;
         if (boundary_type == HeatTransferBoundaryType::convection_radiation)
           {

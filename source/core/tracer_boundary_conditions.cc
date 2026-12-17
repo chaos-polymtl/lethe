@@ -31,7 +31,6 @@ namespace BoundaryConditions
                        "type",
                        TracerBoundaryType::outlet,
                        "Type of boundary condition for the tracer.",
-                       {},
                        tracer_boundary_types);
 
     prm.declare_entry("id",
