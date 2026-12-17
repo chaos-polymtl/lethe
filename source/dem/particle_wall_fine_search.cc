@@ -172,7 +172,7 @@ particle_solid_surface_fine_search(
   const typename dem_data_structures<dim>::triangles_to_their_background_cells
                                         &triangle_background_cell_candidates,
   const Particles::ParticleHandler<dim> &particle_handler,
-  const double                           gap_threshold,
+  const double                           distance_threshold,
   typename dem_data_structures<
     dim>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map)
@@ -260,7 +260,7 @@ particle_solid_surface_fine_search(
               const Point<dim> particle_location = particle->get_location();
               const double     largest_distance =
                 0.5 * particle->get_properties()[PropertiesIndex::dp] +
-                gap_threshold;
+                distance_threshold;
 
               // Most candidates are far from the plane of the triangle, which
               // is closer to them than the triangle itself. The projection
@@ -379,7 +379,7 @@ particle_solid_surface_fine_search<2, DEM::DEMProperties::PropertiesIndex>(
   const dem_data_structures<2>::triangles_to_their_background_cells
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<2> &particle_handler,
-  const double                         gap_threshold,
+  const double                         distance_threshold,
   dem_data_structures<2>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);
 
@@ -388,7 +388,7 @@ particle_solid_surface_fine_search<2, DEM::CFDDEMProperties::PropertiesIndex>(
   const dem_data_structures<2>::triangles_to_their_background_cells
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<2> &particle_handler,
-  const double                         gap_threshold,
+  const double                         distance_threshold,
   dem_data_structures<2>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);
 
@@ -397,7 +397,7 @@ particle_solid_surface_fine_search<2, DEM::DEMMPProperties::PropertiesIndex>(
   const dem_data_structures<2>::triangles_to_their_background_cells
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<2> &particle_handler,
-  const double                         gap_threshold,
+  const double                         distance_threshold,
   dem_data_structures<2>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);
 
@@ -406,7 +406,7 @@ particle_solid_surface_fine_search<2, DEM::CFDDEMMPProperties::PropertiesIndex>(
   const dem_data_structures<2>::triangles_to_their_background_cells
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<2> &particle_handler,
-  const double                         gap_threshold,
+  const double                         distance_threshold,
   dem_data_structures<2>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);
 
@@ -415,7 +415,7 @@ particle_solid_surface_fine_search<3, DEM::DEMProperties::PropertiesIndex>(
   const dem_data_structures<3>::triangles_to_their_background_cells
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<3> &particle_handler,
-  const double                         gap_threshold,
+  const double                         distance_threshold,
   dem_data_structures<3>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);
 
@@ -424,7 +424,7 @@ particle_solid_surface_fine_search<3, DEM::CFDDEMProperties::PropertiesIndex>(
   const dem_data_structures<3>::triangles_to_their_background_cells
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<3> &particle_handler,
-  const double                         gap_threshold,
+  const double                         distance_threshold,
   dem_data_structures<3>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);
 
@@ -433,7 +433,7 @@ particle_solid_surface_fine_search<3, DEM::DEMMPProperties::PropertiesIndex>(
   const dem_data_structures<3>::triangles_to_their_background_cells
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<3> &particle_handler,
-  const double                         gap_threshold,
+  const double                         distance_threshold,
   dem_data_structures<3>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);
 
@@ -442,6 +442,6 @@ particle_solid_surface_fine_search<3, DEM::CFDDEMMPProperties::PropertiesIndex>(
   const dem_data_structures<3>::triangles_to_their_background_cells
                                       &triangle_background_cell_candidates,
   const Particles::ParticleHandler<3> &particle_handler,
-  const double                         gap_threshold,
+  const double                         distance_threshold,
   dem_data_structures<3>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);

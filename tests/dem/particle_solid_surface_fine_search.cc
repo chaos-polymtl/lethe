@@ -185,14 +185,14 @@ test_particle_solid_surface_fine_search()
       GridTools::find_active_cell_around_point(background_triangulation,
                                                particles[2].first)}}};
 
-  const double gap_threshold = 0.1;
+  const double distance_threshold = 0.1;
 
   typename DEM::dem_data_structures<
     3>::triangle_to_particles_potentially_in_contact contact_candidates;
   particle_solid_surface_fine_search<3, PropertiesIndex>(
     background_cell_candidates,
     particle_handler,
-    gap_threshold,
+    distance_threshold,
     contact_candidates);
 
   deallog << "First fine search" << std::endl;
@@ -217,7 +217,7 @@ test_particle_solid_surface_fine_search()
   particle_solid_surface_fine_search<3, PropertiesIndex>(
     background_cell_candidates,
     particle_handler,
-    gap_threshold,
+    distance_threshold,
     contact_candidates);
 
   deallog << "Second fine search" << std::endl;

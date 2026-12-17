@@ -82,7 +82,7 @@ particle_floating_wall_fine_search(
  * candidates of the triangle of the pair.
  * @param[in] particle_handler Particle handler that gives the particles located
  * in each background cell.
- * @param[in] gap_threshold Largest gap between a particle and a triangle for
+ * @param[in] distance_threshold Largest gap between a particle and a triangle for
  * which the particle is kept as a contact candidate of the triangle. It must be
  * larger than the largest gap at which a force is computed, plus the largest
  * distance the particle and the solid surface can travel toward each other
@@ -98,7 +98,7 @@ particle_solid_surface_fine_search(
   const typename DEM::dem_data_structures<dim>::
     triangles_to_their_background_cells &triangle_background_cell_candidates,
   const Particles::ParticleHandler<dim> &particle_handler,
-  const double                           gap_threshold,
+  const double                           distance_threshold,
   typename DEM::dem_data_structures<
     dim>::triangle_to_particles_potentially_in_contact
     &triangle_particles_potentially_in_contact_map);
