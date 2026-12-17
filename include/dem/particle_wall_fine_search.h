@@ -67,10 +67,9 @@ particle_floating_wall_fine_search(
  * search. Every contact candidate is stored inside a map specific to the
  * triangle.
  *
- * A contact candidate found by the previous fine search of the solid surface
- * keeps its contact information, which holds the history of the contact
- * (tangential displacement and rolling resistance spring torque). The contact
- * candidate that are not found again are removed.
+ * A contact candidate that was in the previous fine search of the solid
+ * surface keeps its contact information, which holds the history of the contact
+ * (tangential displacement and rolling resistance spring torque).
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the
