@@ -237,7 +237,10 @@ public:
    * the last reset, as computed by the last call to move_solid_triangulation().
    */
   inline double
-  get_vertex_max_displacement_since_fine_search() const;
+  get_vertex_max_displacement_since_fine_search() const
+  {
+    return vertex_max_displacement_since_fine_search;
+  }
 
   /**
    * @brief Restart the monitoring of get_vertex_max_displacement_since_fine_search()
