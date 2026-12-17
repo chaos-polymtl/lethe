@@ -359,13 +359,6 @@ SerialSolid<dim, spacedim>::get_max_displacement_since_mapped() const
 }
 
 template <int dim, int spacedim>
-double
-SerialSolid<dim, spacedim>::get_vertex_max_displacement_since_fine_search() const
-{
-  return vertex_max_displacement_since_fine_search;
-}
-
-template <int dim, int spacedim>
 std::shared_ptr<Triangulation<dim, spacedim>>
 SerialSolid<dim, spacedim>::get_triangulation()
 {
