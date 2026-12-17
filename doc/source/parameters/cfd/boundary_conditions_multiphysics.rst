@@ -498,8 +498,8 @@ For the continuum solid dynamics (solid phase of the Euler-Euler model), an exam
 * ``id`` is the number associated with the boundary condition. By default, Lethe assumes that the id is equivalent to the number ``#`` of the bc. The parameter also accepts a list of boundary ids, to which the same boundary condition will be applied. In this case, id numbers should be separated by commas, for example: ``set id = 0,1,2``.
 
 * ``type``: This is the type of boundary condition being imposed:
-    * ``noslip`` (default) imposes a zero solid velocity. The solid volume fraction is not constrained;
-    * ``slip`` imposes a zero normal solid velocity;
+    * ``noslip`` (default) imposes a zero solid velocity. The solid volume fraction is not constrained: its boundary condition comes naturally from the weak form, and since the normal solid velocity is zero, there is no solid mass flux through the boundary;
+    * ``slip`` imposes a zero normal solid velocity. As for ``noslip``, the solid volume fraction is not constrained and there is no solid mass flux through the boundary;
     * ``function`` imposes the solid velocity and the solid volume fraction. The ``function`` subsection has ``dim + 1`` components: the components of the solid velocity followed by the solid volume fraction;
     * ``none`` imposes no constraint on the solid velocity. The boundary remains impermeable to the solid phase, as the continuity equation has no boundary flux there. This can be used, for example, on the distributor plate of a fluidized bed, so that the particles resting on it can lift off when the drag exceeds their weight;
     * ``outlet`` lets the solid phase leave the domain: unlike ``none``, the boundary flux of the continuity equation will be kept on this boundary. It imposes no constraint on the solid velocity and the solid volume fraction. Until the equations are solved, ``outlet`` behaves like ``none`` (see the note below);

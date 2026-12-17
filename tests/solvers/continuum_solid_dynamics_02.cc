@@ -4,10 +4,10 @@
 /**
  * @brief This code tests the initial and boundary conditions of the continuum
  * solid dynamics. A constant initial condition is set on the unit hyper cube
- * and the solution is evaluated:
+ * and the solution is evaluated (no system is solved):
  * - inside the domain, where it equals the initial condition;
  * - on a noslip boundary, where the solid velocity is zero and the solid
- *   volume fraction is free;
+ *   volume fraction is keeps its initial value;
  * - on a function boundary, where the solid velocity and the solid volume
  *   fraction are imposed;
  * - on a slip boundary, where only the normal solid velocity is zero.

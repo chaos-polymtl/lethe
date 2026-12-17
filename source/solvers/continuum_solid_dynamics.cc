@@ -281,7 +281,7 @@ ContinuumSolidDynamics<dim>::build_constraints(
       else if (type ==
                BoundaryConditions::ContinuumSolidDynamicsBoundaryType::slip)
         {
-          // Zero normal solid velocity
+          // Zero normal solid velocity, the solid volume fraction is free
           const std::set<types::boundary_id> slip_boundaries = {id};
           VectorTools::compute_no_normal_flux_constraints(
             *dof_handler, 0, slip_boundaries, constraints, *mapping);
