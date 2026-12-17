@@ -213,8 +213,9 @@ public:
    * @param[in] particle_handler Storage of particles and their accessor
    * functions.
    * @param[in] solid_index Index of the solid surface.
-   * @param[in] min_distance_threshold Largest gap between a particle and a triangle for
-   * which the particle is kept as a contact candidate of the triangle.
+   * @param[in] min_distance_threshold Largest gap between a particle and a
+   * triangle for which the particle is kept as a contact candidate of the
+   * triangle.
    */
   void
   execute_particle_solid_surface_fine_search(

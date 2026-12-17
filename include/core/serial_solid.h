@@ -249,7 +249,7 @@ public:
   inline void
   reset_fine_search_displacement_monitoring()
   {
-    displacement_since_fine_search     = 0;
+    displacement_since_fine_search            = 0;
     vertex_max_displacement_since_fine_search = 0;
   }
 
