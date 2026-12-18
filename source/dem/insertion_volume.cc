@@ -89,22 +89,24 @@ InsertionVolume<dim, PropertiesIndex>::insert(
       const auto global_bounding_boxes =
         Utilities::MPI::all_gather(communicator, my_bounding_box);
 
-      // The engine is seeded at every insertion step from the insertion seed,
-      // the particle type being inserted and the number of particles of that
-      // type remaining. The type and the number remaining change at every
-      // insertion step, so each batch gets new offsets. They are also stored
-      // in the checkpoint, so a restarted simulation draws the same offsets
-      // as an uninterrupted one. std::seed_seq combines the three integers
-      // into the seed of the engine.
+      // Every process use the same seed for the generator. This seed is defined
+      // by the seed used in the parameter file, the particle type being
+      // inserted and the remaining number of particle to insert of the
+      // current type.
       std::seed_seq seed_sequence{
         static_cast<unsigned int>(
           dem_parameters.insertion_info.seed_for_insertion),
         current_inserting_particle_type,
         particles_of_each_type_remaining};
+
       std::mt19937 generator(seed_sequence);
 
-      // Call the random number generator for the offsets, generating a random
-      // number for each axis of dim
+      // Generate the insertion offsets using the random number generator.
+      // Each process generates an identical random_number_vector.
+      // The length of that vector is equal to the total number of particles to
+      // insert during this insertion time step.
+      // Only the section of the vector associated with the particles being
+      // inserted on this proc will be used by this proc.
       std::vector<double> random_number_vector;
       create_random_number_container(
         random_number_vector,
@@ -116,16 +118,18 @@ InsertionVolume<dim, PropertiesIndex>::insert(
       std::vector<Point<dim>> insertion_points_on_proc;
       insertion_points_on_proc.reserve(filted_box_index.size());
 
-      // Looping through the particles on each process and finding their
-      // insertion location
+      // Each insertion point has an id, called an insertion point id. We only
+      // loop on the ids that need to be filled by this process.
       unsigned int particle_counter = 0;
       for (unsigned int global_index = first_index_this_proc;
            global_index < last_index_this_proc &&
            global_index < inserted_this_step;
            ++global_index, ++particle_counter)
         {
-          // The random numbers are identical on every process, so each particle
-          // uses the offsets associated with its global index
+          // Create the offset using the random_number_vector.
+          // We only use the section of the random_number_vector that is
+          // associated with the insertion indexes that this process will
+          // insert at.
           Tensor<1, dim> offsets;
           for (int d = 0; d < dim; ++d)
             offsets[d] = random_number_vector.at(dim * global_index + d);
