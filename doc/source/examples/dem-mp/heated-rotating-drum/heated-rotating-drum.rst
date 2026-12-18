@@ -354,7 +354,7 @@ It requires NumPy, Matplotlib and PyVista. The parameters at the top of the scri
 Results
 -------
 
-The following animation shows the temperature of the particles in the drum cut at mid-length during the heating.
+The following animation shows what to expect for the temperature of the particles in the drum cut at mid-length during the heating.
 
 .. raw:: html
 
@@ -363,7 +363,8 @@ The following animation shows the temperature of the particles in the drum cut a
     </div>
 
 
-The following figure shows a cross section of the bed at mid-length of the drum: the particles of a slab one diameter thick, drawn to scale, at a few heating times :math:`t`.
+
+From the simulation, we also extracted slice data that shows a cross section of the bed at mid-length of the drum: the particles of a slab one diameter thick, drawn to scale, at a few heating times :math:`t`.
 
 .. figure:: images/cross-section.png
     :width: 800
@@ -393,9 +394,9 @@ The last figure shows the mean particle temperature, and the mean plus or minus 
     :width: 800
     :align: center
 
-Against the radial position (top), the mean temperature decreases from the heated layer along the lateral wall, at :math:`r/R = 1`, to the cold core of the bed, at about :math:`r/R = 0.53`. It increases again closer to the axis: the particles closest to the axis, at :math:`r/R \approx 0.3`, are those of the free surface, which are heated by the hot particles that the flowing layer brings from the wall. At the end of the heating, the standard deviation grows from about :math:`6°C` near the wall to about :math:`15°C` in the core: the particles at the same distance from the axis can be in the cold core or in the hot flowing layer. At the beginning of the heating, most particles are still at :math:`T_0` while a few are much hotter, so that the mean minus the standard deviation is below :math:`T_0`.
+Against the radial position (top plots), the mean temperature decreases from the heated layer along the lateral wall, at :math:`r/R = 1`, to the cold core of the bed, at about :math:`r/R = 0.53`. It increases again closer to the axis: the particles closest to the axis, at :math:`r/R \approx 0.3`, are those of the free surface, which are heated by the hot particles that the flowing layer brings from the wall. At the end of the heating, the standard deviation grows from about :math:`6°C` near the wall to about :math:`15°C` in the core. Note that at the beginning of the heating, most particles are still at :math:`T_0` while a few are much hotter, so that the mean minus the standard deviation is below :math:`T_0`.
 
-Along the axis of the drum (bottom), the end caps heat the particles close to them. At about :math:`l/H = \pm 0.37`, the mean temperature is lower than in the middle of the drum, although the lateral wall heats every slice of the drum in the same way: the number of particles per unit length, and the number of particles touching the lateral wall, do not depend on the axial position. This lower temperature comes from an axial circulation of the particles of the flowing layer near the end caps (not shown): the particles move toward the middle of the drum in the upper part of the free surface, and toward the end caps in its lower part. Since the particles that move toward the middle of the drum are hotter than those that move toward the end caps, this circulation carries heat toward the middle of the drum. This heat flux is the largest at about :math:`l/H = \pm 0.3`, and smaller closer to the end caps, where the two streams have almost the same temperature. The slices in between therefore lose more heat toward the middle of the drum than they receive from the end caps, and heat up about :math:`20\%` more slowly. This heat goes to the slices between :math:`l/H = \pm 0.1` and :math:`\pm 0.3`, which are about :math:`2°C` hotter than the middle of the drum. In each slice of the drum, the standard deviation, about :math:`17°C` at the end of the heating, comes from the difference between the heated layers and the cold core of the bed, seen in the cross sections above.
+Along the axis of the drum (bottom plots), the end caps heat the particles close to them. At about :math:`l/H = \pm 0.37`, the mean temperature is lower than in the middle of the drum, although the lateral wall heats every slice of the drum in the same way: the number of particles per unit length, and the number of particles touching the lateral wall, do not depend on the axial position. This lower temperature comes from an axial circulation of the particles of the flowing layer near the end caps (not shown): the particles move toward the middle of the drum in the upper part of the free surface, and toward the end caps in its lower part. Since the particles that move toward the middle of the drum are hotter than those that move toward the end caps, this circulation carries heat toward the middle of the drum. This heat flux is the largest at about :math:`l/H = \pm 0.3`. The slices in between therefore lose more heat toward the middle of the drum than they receive from the end caps, and heat up about :math:`20\%` more slowly. This heat goes to the slices between :math:`l/H = \pm 0.1` and :math:`\pm 0.3`, which are about :math:`2°C` hotter than the middle of the drum. In each slice of the drum, the standard deviation, about :math:`17°C` at the end of the heating, comes from the difference between the heated layers and the cold core of the bed, seen in the cross sections above.
 
 
 ----------------------------
