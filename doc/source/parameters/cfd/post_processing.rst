@@ -261,9 +261,6 @@ Multiphysics Post-processing
 
   with :math:`\phi` the tracer concentration inside the domain, :math:`D` the tracer diffusivity, :math:`\mathbf{u}` the velocity and :math:`\mathbf{n}` the outward normal vector, so that the flow rate is positive where the tracer enters the domain.
 
-.. warning::
-    Do not forget to ``set tracer = true`` in the :doc:`multiphysics` subsection of the ``.prm``.
-
     * ``tracer flow rate name``: output filename for tracer flow rate calculations.
 
 * ``calculate qmom statistics``: controls if calculation of the statistics of the scalars and moments of the QMOM physics is enabled. Statistics include: minimum, maximum, average and standard-deviation of each scalar and moment. The output table has one column per statistic and per field, named after the field, for example ``moment_0_average``.
@@ -279,9 +276,6 @@ Multiphysics Post-processing
       Q = \int_{\Gamma} \mathbf{u} \cdot \mathbf{n} \, d \Gamma, \qquad F_c = \int_{\Gamma} \zeta_c \, \mathbf{u} \cdot \mathbf{n} \, d \Gamma
 
   with :math:`\mathbf{u}` the velocity and :math:`\mathbf{n}` the outward normal vector, so that the flow rates are positive where the flow leaves the domain. :math:`\zeta_c` is the value of the scalar or moment inside the domain.
-
-.. warning::
-    Do not forget to ``set qmom = true`` in the :doc:`multiphysics` subsection of the ``.prm``.
 
   * ``qmom flow rate name``: output filename for QMOM flow rates calculations.
 
