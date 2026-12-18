@@ -1494,6 +1494,9 @@ namespace Parameters
     /// Enable tracer flow rate post-processing
     bool calculate_tracer_flow_rate = false;
 
+    /// Enable QMOM flow rate post-processing
+    bool calculate_qmom_flow_rate = false;
+
     /// Set initial time to start calculations for velocities
     double initial_time_for_average_velocities = 0.0;
 
@@ -1518,6 +1521,9 @@ namespace Parameters
 
     /// Prefix for tracer flow rate output
     std::string tracer_flow_rate_output_name = "tracer_flow_rate";
+
+    /// Prefix for QMOM flow rate output
+    std::string qmom_flow_rate_output_name = "qmom_flow_rate";
 
     /// Prefix for the enstrophy output
     std::string enstrophy_output_name = "enstrophy";
