@@ -140,7 +140,7 @@ The complete geometry through which the fluid flows contains the helix static mi
 
     shapes
     0; rbf             ; RBF_helix.output;   -76.201:-20.0098:+15.6051;    0:+1.57079632679:0
-    1; hyper rectangle ;         75:25:25;                       0:0:0;                 0:0:0
+    1; hyper_rectangle ;         75:25:25;                       0:0:0;                 0:0:0
     2; cylinder        ;         15:10000;                       0:0:0;    0:+1.57079632679:0
     operations
     15; difference     ; 2:1

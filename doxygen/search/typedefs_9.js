@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['navierstokesassemblerbase_0',['NavierStokesAssemblerBase',['../navier__stokes__assemblers_8h.html#aaab60cf57c48571dfb7a1bf86337e115',1,'navier_stokes_assemblers.h']]],
-  ['number_1',['Number',['../classMFNavierStokesPreconditionGMGBase.html#a0c23d4127c886664f507183375dca3e2',1,'MFNavierStokesPreconditionGMGBase::Number'],['../classPreconditionASM.html#a6a4a0386b137b1419b8d0430ae21706f',1,'PreconditionASM::Number']]]
+  ['operatortype_0',['OperatorType',['../classMFNavierStokesPreconditionGMGBase.html#a9f9732358468a055aa6d38c0d547fef5',1,'MFNavierStokesPreconditionGMGBase']]],
+  ['outputstruct_1',['OutputStruct',['../output__struct_8h.html#a7e1753d700e4ffd4b8adbfb95532c075',1,'output_struct.h']]]
 ];

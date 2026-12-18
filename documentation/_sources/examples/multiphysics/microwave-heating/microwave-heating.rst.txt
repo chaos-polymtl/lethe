@@ -218,7 +218,7 @@ Boundary Conditions
         end
         subsection bc 2
             set id   = 1
-            set type = impedance boundary
+            set type = impedance_boundary
             subsection excitation x real part
                 set Function expression = 0
             end

@@ -24,7 +24,7 @@ var searchData=
   ['end_5fstages_21',['end_stages',['../classSimulationControl.html#a93d9ea98e682dbe484c57c96132786b6',1,'SimulationControl']]],
   ['enthalpy_22',['enthalpy',['../classPhaseChangeSpecificHeat.html#a8db0c85702ecfeb176fbd570e411835a',1,'PhaseChangeSpecificHeat']]],
   ['enum_5fto_5fchoices_23',['enum_to_choices',['../core_2utilities_8h.html#add6863c544d993d8b9bd8ac8e4318b1a',1,'utilities.h']]],
-  ['enum_5fto_5fselection_24',['enum_to_selection',['../core_2utilities_8h.html#aae5388f334aebe6bdfc45b28c4cf5c89',1,'utilities.h']]],
+  ['enum_5fto_5fselection_24',['enum_to_selection',['../core_2utilities_8h.html#aaed4ee050273728ce8b33dd3c5975987',1,'utilities.h']]],
   ['enum_5fto_5fstring_25',['enum_to_string',['../core_2utilities_8h.html#a54eb781396dbcdc912f634cb49143aa6',1,'utilities.h']]],
   ['epsd_5frolling_5fresistance_5ftorque_26',['epsd_rolling_resistance_torque',['../rolling__resistance__torque__models_8h.html#a6b4af1cd08cc482e8e85947043f9e8db',1,'rolling_resistance_torque_models.h']]],
   ['epsd_5frolling_5ftorque_27',['epsd_rolling_torque',['../particle__wall__rolling__resistance__torque_8h.html#ac95593345eb1d485057596a33cb13d01',1,'particle_wall_rolling_resistance_torque.h']]],

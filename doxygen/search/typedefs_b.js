@@ -1,21 +1,9 @@
 var searchData=
 [
-  ['particle_5fcontact_5finfo_0',['particle_contact_info',['../structDEM_1_1dem__data__structures.html#a2b3d49d034a827150bd56f2ec470d7ba',1,'DEM::dem_data_structures']]],
-  ['particle_5ffloating_5fwall_5fcandidates_1',['particle_floating_wall_candidates',['../structDEM_1_1dem__data__structures.html#a164379abb26a4bddb9c4f9d7216b000b',1,'DEM::dem_data_structures']]],
-  ['particle_5findex_5fiterator_5fmap_2',['particle_index_iterator_map',['../structDEM_1_1dem__data__structures.html#a17491ec51c8444964c3548cbce2218ca',1,'DEM::dem_data_structures']]],
-  ['particle_5fline_5fcandidates_3',['particle_line_candidates',['../structDEM_1_1dem__data__structures.html#a582f15a96830af4daf870207e0dc3693',1,'DEM::dem_data_structures']]],
-  ['particle_5fline_5fin_5fcontact_4',['particle_line_in_contact',['../structDEM_1_1dem__data__structures.html#a5c21d0ac802f3dfdaa7776aa54ab1209',1,'DEM::dem_data_structures']]],
-  ['particle_5fparticle_5fcandidates_5',['particle_particle_candidates',['../structDEM_1_1dem__data__structures.html#a61b696fb934e2196f74c9fc85b306a9d',1,'DEM::dem_data_structures']]],
-  ['particle_5fpoint_5fcandidates_6',['particle_point_candidates',['../structDEM_1_1dem__data__structures.html#aa7d68de5a6e017e876d3906ef8be6288',1,'DEM::dem_data_structures']]],
-  ['particle_5fpoint_5fin_5fcontact_7',['particle_point_in_contact',['../structDEM_1_1dem__data__structures.html#ac7a06744c34d82b3df07b2b0f6ad954a',1,'DEM::dem_data_structures']]],
-  ['particle_5ftriangle_5fcontact_5fdescription_8',['particle_triangle_contact_description',['../classParticleWallContactForce.html#a854ed2a718ce62f92204d225fbf23486',1,'ParticleWallContactForce']]],
-  ['particle_5ftriangle_5fcontact_5frecord_9',['particle_triangle_contact_record',['../classParticleWallContactForce.html#a66db96804039203bc4e5a596181c9964',1,'ParticleWallContactForce']]],
-  ['particle_5fwall_5fcandidates_10',['particle_wall_candidates',['../structDEM_1_1dem__data__structures.html#aa3e60a31a86e31748a479b708e1dc8d0',1,'DEM::dem_data_structures']]],
-  ['particle_5fwall_5fin_5fcontact_11',['particle_wall_in_contact',['../structDEM_1_1dem__data__structures.html#a0c1e142fc493e41e8131f7af09fdd6bd',1,'DEM::dem_data_structures']]],
-  ['periodic_5fadjacent_5fparticle_5fpairs_12',['periodic_adjacent_particle_pairs',['../structDEM_1_1dem__data__structures.html#a3c86a2742f4c04ce1865d2596b844938',1,'DEM::dem_data_structures']]],
-  ['periodic_5fboundaries_5fcells_5finfo_13',['periodic_boundaries_cells_info',['../structDEM_1_1dem__data__structures.html#a580a7dbd03bd03437ab103e531190708',1,'DEM::dem_data_structures']]],
-  ['periodic_5fparticle_5fcontact_5finfo_14',['periodic_particle_contact_info',['../structDEM_1_1dem__data__structures.html#a49ca515f7e1494609f0e13a342e782ea',1,'DEM::dem_data_structures']]],
-  ['periodicboundaries_15',['PeriodicBoundaries',['../namespaceParameters.html#a97a7a352935ccab65d5e92cde70d2d2a',1,'Parameters']]],
-  ['preconditionertypegc_16',['PreconditionerTypeGC',['../classMFNavierStokesPreconditionGMGBase.html#a0d847f8c4be0d87bc863658290821663',1,'MFNavierStokesPreconditionGMGBase']]],
-  ['preconditionertypels_17',['PreconditionerTypeLS',['../classMFNavierStokesPreconditionGMGBase.html#aa2264ff461349eb213a81cb348236f72',1,'MFNavierStokesPreconditionGMGBase']]]
+  ['size_5ftype_0',['size_type',['../classNavierStokesOperatorBase.html#aa0d0fe7fb5be752191599bb308f52df0',1,'NavierStokesOperatorBase']]],
+  ['smootherpreconditionertype_1',['SmootherPreconditionerType',['../classMFNavierStokesPreconditionGMGBase.html#a7b3203e280f8d5dfa56f1a573a96eb97',1,'MFNavierStokesPreconditionGMGBase']]],
+  ['smoothertype_2',['SmootherType',['../classMFNavierStokesPreconditionGMGBase.html#a126da1fec514982341204d8ceaea363c',1,'MFNavierStokesPreconditionGMGBase']]],
+  ['solid_5fsurfaces_5ftriangles_5fto_5ftheir_5fbackground_5fcells_3',['solid_surfaces_triangles_to_their_background_cells',['../structDEM_1_1dem__data__structures.html#a3a278c080e54a0aa071c84637e54d54e',1,'DEM::dem_data_structures']]],
+  ['solid_5fvolumes_5fmesh_5finfo_4',['solid_volumes_mesh_info',['../structDEM_1_1dem__data__structures.html#a0b2ff4c3656e3f55b9cbbbec6f1ffa3b',1,'DEM::dem_data_structures']]],
+  ['stabilizationtype_5',['StabilizationType',['../classNavierStokesOperatorBase.html#a9ca3c3f12b5498e6626bae81f93c859b',1,'NavierStokesOperatorBase']]]
 ];

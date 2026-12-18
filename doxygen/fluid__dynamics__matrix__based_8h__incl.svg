@@ -834,19 +834,19 @@
 </a>
 </g>
 </g>
-<!-- Node52 -->
-<g id="Node000052" class="node">
-<title>Node52</title>
-<g id="a_Node000052"><a xlink:title=" ">
+<!-- Node51 -->
+<g id="Node000051" class="node">
+<title>Node51</title>
+<g id="a_Node000051"><a xlink:title=" ">
 <polygon fill="#e0e0e0" stroke="#999999" points="2165.75,-279.62 2041.75,-279.62 2041.75,-258.88 2165.75,-258.88 2165.75,-279.62"/>
 <text xml:space="preserve" text-anchor="middle" x="2103.75" y="-266.12" font-family="Helvetica,sans-Serif" font-size="10.00">deal.II/base/function.h</text>
 </a>
 </g>
 </g>
-<!-- Node18&#45;&gt;Node52 -->
-<g id="edge69_Node000018_Node000052" class="edge">
-<title>Node18&#45;&gt;Node52</title>
-<g id="a_edge69_Node000018_Node000052"><a xlink:title=" ">
+<!-- Node18&#45;&gt;Node51 -->
+<g id="edge69_Node000018_Node000051" class="edge">
+<title>Node18&#45;&gt;Node51</title>
+<g id="a_edge69_Node000018_Node000051"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1608.04,-324.26C1612.67,-323.43 1617.28,-322.66 1621.75,-322 1803.13,-295.11 1851.52,-313.92 2032.75,-286 2039.23,-285 2045.99,-283.76 2052.67,-282.42"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2053.2,-285.88 2062.27,-280.4 2051.76,-279.03 2053.2,-285.88"/>
 </a>
