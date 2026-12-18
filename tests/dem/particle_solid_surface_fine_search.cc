@@ -4,41 +4,45 @@
 /**
  * @brief Test the particle-solid surface fine search.
  *
- * The background mesh is the cube [-1, 1]^3, made of 4 x 4 x 4 cells. The
- * solid surface used here is a single horizontal triangle, in the
- * plane z = 0, with vertices:
- * (-0.5, -0.5, 0),
- *  (0.5, -0.5, 0) and
- * (-0.5, 0.5, 0).
- * Its long side lies on the line x + y = 0. The initial candidate
- * background cells of the triangle are set by hand: the cells of particles 0,
- * 1 and 3. Four particles of diameter 0.1 are placed, each in a different
- * background cell:
- * - particle 0 at (-0.2, -0.2, 0.04), 0.04 above the triangle;
- * - particle 1 at (0.2, -0.2, 0.3), 0.3 above the long side of the triangle;
- * - particle 2 at (-0.7, -0.7, -0.7), in the corner cell [-1, -0.5]^3, which
- *   is not a candidate of the triangle;
- * - particle 3 at (0.7, 0.7, 0.7), in the opposite corner cell [0.5, 1]^3,
- *   far from the triangle.
+ * The background mesh is the cube [-1, 1]^3, made of 4 x 4 x 4 cells of side
+ * 0.5. The solid surface is a single triangle in the plane z = -0.5, with
+ * vertices (-0.75, -0.75, -0.5), (0.25, -0.75, -0.5) and (-0.75, 0.25, -0.5).
  *
- * First fine search: particles 0, 1 and 3 must be contact candidates of the
- * triangle, and particle 2 must not. Particle 3 is a contact candidate
- * although it is far from the triangle, because the fine search keeps every
- * particle stored in the candidate background cells, whatever its distance to
- * the triangle.
+ * A background cell is mapped to the triangle if the distance between its
+ * center and the triangle is smaller than cell diameter. The background cells
+ * candidates of the triangle are the mapped cells and their neighbord.
+ *
+ * Four particles of diameter 0.1 are placed, each in a different background
+ * cell. The gap between a particle and the triangle is the distance between
+ * the center of the particle and the triangle minus the radius of the
+ * particle. The gap threshold is 0.1.
+ * - Particle 0, at (-0.6, -0.6, -0.46), is in contact with the triangle: it
+ *   overlaps it by 0.01.
+ * - Particle 1, at (-0.2, -0.6, -0.4), is above the triangle with a gap of
+ *   0.05, inside the gap threshold.
+ * - Particle 2, at (-0.91, 0.1, -0.38), is beside the edge x = -0.75 of the
+ *   triangle with a gap of 0.15, outside the gap threshold. It is closer than
+ *   the gap threshold to the plane of the triangle, so the fine search
+ *   discards it with its distance to the triangle itself.
+ * - Particle 3, at (0.7, 0.7, 0.7), is in the corner cell [0.5, 1]^3, which is
+ *   not a background cell candidate of the triangle.
+ *
+ * The broad search keeps the background cell candidates that hold a particle,
+ * so the background cell candidate given to the fine search are the cells of
+ * particles 0, 1 and 2.
+ *
+ * First fine search: particles 0 and 1 must be contact candidates of the
+ * triangle. Particle 2 must not, since its gap is larger than the gap
+ * threshold, and particle 3 must not either, since its background cell is not
+ * a candidate of the triangle.
  *
  * A tangential displacement of (1, 2, 3) is then stored in the contact history
- * of particle 0, and the cell of particle 1 is removed from the candidates, as
- * a new broad search would if the cell were no longer near the triangle.
+ * of particle 0, and particle 1 is moved to (-0.2, -0.6, -0.2), with a gap
+ * of 0.25, bigger then the gap threshold. The particles are not sorted between
+ * the background cells.
  *
- * Second fine search:
- * - particle 0 must stay a contact candidate, since it is in a candidate
- *   background cell, and must keep its old contact history (a tangential
- *   displacement of (1, 2, 3));
- * - particle 1 must no longer be a contact candidate;
- * - particle 2 must still not be a contact candidate;
- * - particle 3 must stay a contact candidate, without contact history (a zero
- *   tangential displacement).
+ * Second fine search: particle 0 must stay a contact candidate and keep its
+ * contact history, and particle 1 must no longer be a contact candidate.
  */
 
 // Deal.II
@@ -66,8 +70,8 @@
 // Tests (with common definitions)
 #include <../tests/tests.h>
 
-#include <algorithm>
 #include <string>
+#include <utility>
 #include <vector>
 
 using namespace dealii;
@@ -87,13 +91,13 @@ create_triangle(Triangulation<2, 3>         &solid_triangulation,
 template <typename PropertiesIndex>
 void
 insert_particles(const parallel::distributed::Triangulation<3> &background_tria,
-                 const std::vector<std::pair<Point<3>, std::string>> &locations,
+                 const std::vector<std::pair<Point<3>, std::string>> &particles,
                  const double                   particle_diameter,
                  Particles::ParticleHandler<3> &particle_handler)
 {
-  for (unsigned int id = 0; id < locations.size(); ++id)
+  for (unsigned int id = 0; id < particles.size(); ++id)
     {
-      const Point<3>        &location = locations[id].first;
+      const Point<3>        &location = particles[id].first;
       Particles::Particle<3> particle(location, location, id);
       const auto             cell =
         GridTools::find_active_cell_around_point(background_tria, location);
@@ -109,27 +113,33 @@ insert_particles(const parallel::distributed::Triangulation<3> &background_tria,
     }
 }
 
-// Print the ids of the contact candidates of the triangles, sorted
+// Print, for each particle, whether it is a contact candidate of a triangle
 void
 print_contact_candidates(
   const typename DEM::dem_data_structures<
     3>::triangle_to_particles_potentially_in_contact  &contact_candidates,
-  const std::vector<std::pair<Point<3>, std::string>> &locations)
+  const std::vector<std::pair<Point<3>, std::string>> &particles)
 {
-  std::vector<types::particle_index> candidate_particles;
-  for (const auto &[triangle, triangle_contact_candidates] : contact_candidates)
-    for (const auto &[particle_id, contact_info] : triangle_contact_candidates)
-      candidate_particles.push_back(particle_id);
-  std::ranges::sort(candidate_particles);
-  for (const auto particle_id : candidate_particles)
-    deallog << "Particle " << particle_id << " ("
-            << locations[particle_id].second << ") is a contact candidate"
-            << std::endl;
+  for (types::particle_index particle_id = 0; particle_id < particles.size();
+       ++particle_id)
+    {
+      bool is_contact_candidate = false;
+      for (const auto &[triangle, triangle_contact_candidates] :
+           contact_candidates)
+        if (triangle_contact_candidates.find(particle_id) !=
+            triangle_contact_candidates.end())
+          is_contact_candidate = true;
+
+      deallog << "Particle " << particle_id << " ("
+              << particles[particle_id].second << ") is "
+              << (is_contact_candidate ? "" : "not ") << "a contact candidate"
+              << std::endl;
+    }
 }
 
 template <typename PropertiesIndex>
 void
-test_contact_candidates_and_history()
+test_particle_solid_surface_fine_search()
 {
   // Background mesh of 4 x 4 x 4 cells
   parallel::distributed::Triangulation<3> background_triangulation(
@@ -138,86 +148,82 @@ test_contact_candidates_and_history()
   background_triangulation.refine_global(2);
   MappingQ<3> mapping(1);
 
-  // Solid surface made of a single horizontal triangle
+  // Solid surface made of a single triangle in the plane z = -0.5
   Triangulation<2, 3> solid_triangulation;
   create_triangle(solid_triangulation,
-                  {Point<3>(-0.5, -0.5, 0.),
-                   Point<3>(0.5, -0.5, 0.),
-                   Point<3>(-0.5, 0.5, 0.)});
+                  {Point<3>(-0.75, -0.75, -0.5),
+                   Point<3>(0.25, -0.75, -0.5),
+                   Point<3>(-0.75, 0.25, -0.5)});
   const auto triangle_cell = solid_triangulation.begin_active();
 
-  // One particle in each of four different background cells
-  const std::vector<std::pair<Point<3>, std::string>> particle_locations = {
-    {Point<3>(-0.2, -0.2, 0.04), "near the triangle"},
-    {Point<3>(0.2, -0.2, 0.3), "above the triangle"},
-    {Point<3>(-0.7, -0.7, -0.7), "in a cell that is not a candidate"},
-    {Point<3>(0.7, 0.7, 0.7), "far from the triangle"}};
+  // One particle in each of four different background cells, with a
+  // description of its position
+  std::vector<std::pair<Point<3>, std::string>> particles = {
+    {Point<3>(-0.6, -0.6, -0.46), "in contact"},
+    {Point<3>(-0.2, -0.6, -0.4), "inside the gap threshold"},
+    {Point<3>(-0.91, 0.1, -0.38), "outside the gap threshold"},
+    {Point<3>(0.7, 0.7, 0.7), "not in a candidate background cell"}};
 
   Particles::ParticleHandler<3> particle_handler(background_triangulation,
                                                  mapping,
                                                  PropertiesIndex::n_properties);
   insert_particles<PropertiesIndex>(background_triangulation,
-                                    particle_locations,
+                                    particles,
                                     0.1,
                                     particle_handler);
 
-  // Background cell of each particle
-  std::vector<typename Triangulation<3>::active_cell_iterator> particle_cells;
-  particle_cells.reserve(particle_locations.size());
-  for (const auto &[location, description] : particle_locations)
-    particle_cells.push_back(
+  // Candidate background cells of the triangle that hold a particle, as the
+  // broad search gives them: the cells of particles 0, 1 and 2. The cell of
+  // particle 3 is not a candidate.
+  const typename DEM::dem_data_structures<
+    3>::triangles_to_their_background_cells background_cell_candidates = {
+    {triangle_cell,
+     {GridTools::find_active_cell_around_point(background_triangulation,
+                                               particles[0].first),
       GridTools::find_active_cell_around_point(background_triangulation,
-                                               location));
+                                               particles[1].first),
+      GridTools::find_active_cell_around_point(background_triangulation,
+                                               particles[2].first)}}};
 
-  // The candidate background cells of the triangle are the cells of particles
-  // 0, 1 and 3
-  typename DEM::dem_data_structures<3>::triangles_to_their_background_cells
-    background_cell_candidates = {
-      {triangle_cell,
-       {particle_cells[0], particle_cells[1], particle_cells[3]}}};
+  const double distance_threshold = 0.1;
 
   typename DEM::dem_data_structures<
     3>::triangle_to_particles_potentially_in_contact contact_candidates;
-  particle_solid_surface_fine_search<3>(background_cell_candidates,
-                                        particle_handler,
-                                        contact_candidates);
+  particle_solid_surface_fine_search<3, PropertiesIndex>(
+    background_cell_candidates,
+    particle_handler,
+    distance_threshold,
+    contact_candidates);
 
-  deallog << "Fine search" << std::endl;
-  print_contact_candidates(contact_candidates, particle_locations);
+  deallog << "First fine search" << std::endl;
+  print_contact_candidates(contact_candidates, particles);
 
-  // Store a contact history in the contact candidate particle 0, then remove
-  // the cell of particle 1 from the candidates, as a new broad search would if
-  // the cell were no longer near the triangle
+  // Store a contact history in particle 0, then move particle 1 outside the
+  // gap threshold. The particles are not sorted into the background cells
+  // again, as between two broad searches.
   Tensor<1, 3> tangential_displacement;
   tangential_displacement[0] = 1.;
   tangential_displacement[1] = 2.;
   tangential_displacement[2] = 3.;
-  contact_candidates.begin()->second.at(0).tangential_displacement =
+  contact_candidates.at(triangle_cell).at(0).tangential_displacement =
     tangential_displacement;
 
-  auto &background_cells_of_triangle =
-    background_cell_candidates.front().second;
-  background_cells_of_triangle.erase(
-    std::remove_if(background_cells_of_triangle.begin(),
-                   background_cells_of_triangle.end(),
-                   [&](const auto &background_cell) {
-                     return background_cell == particle_cells[1];
-                   }),
-    background_cells_of_triangle.end());
+  particles[1] = {Point<3>(-0.2, -0.6, -0.2),
+                  "moved outside the gap threshold"};
+  for (auto &particle : particle_handler)
+    if (particle.get_id() == 1)
+      particle.set_location(particles[1].first);
 
-  particle_solid_surface_fine_search<3>(background_cell_candidates,
-                                        particle_handler,
-                                        contact_candidates);
+  particle_solid_surface_fine_search<3, PropertiesIndex>(
+    background_cell_candidates,
+    particle_handler,
+    distance_threshold,
+    contact_candidates);
 
-  deallog << "Fine search after the cell of particle 1 is removed from the "
-             "candidates"
-          << std::endl;
-  print_contact_candidates(contact_candidates, particle_locations);
+  deallog << "Second fine search" << std::endl;
+  print_contact_candidates(contact_candidates, particles);
   deallog << "Tangential displacement kept by particle 0: "
-          << contact_candidates.begin()->second.at(0).tangential_displacement
-          << std::endl;
-  deallog << "Tangential displacement of particle 3: "
-          << contact_candidates.begin()->second.at(3).tangential_displacement
+          << contact_candidates.at(triangle_cell).at(0).tangential_displacement
           << std::endl;
 }
 
@@ -229,7 +235,7 @@ main(int argc, char **argv)
       Utilities::MPI::MPI_InitFinalize mpi_initialization(argc, argv, 1);
 
       initlog();
-      test_contact_candidates_and_history<
+      test_particle_solid_surface_fine_search<
         DEM::DEMProperties::PropertiesIndex>();
     }
   catch (std::exception &exc)
