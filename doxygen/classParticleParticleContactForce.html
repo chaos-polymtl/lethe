@@ -154,6 +154,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a4d2fbb8f13e09874898a499c6689782a" id="r_a4d2fbb8f13e09874898a499c6689782a"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d2fbb8f13e09874898a499c6689782a">effective_surface_energy</a></td></tr>
 <tr class="memitem:aa30edc61f26680397f9b1b7b44cbd01c" id="r_aa30edc61f26680397f9b1b7b44cbd01c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa30edc61f26680397f9b1b7b44cbd01c">effective_hamaker_constant</a></td></tr>
 <tr class="memitem:a6a136d522c1736d47dc72af3a0205d86" id="r_a6a136d522c1736d47dc72af3a0205d86"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a136d522c1736d47dc72af3a0205d86">model_parameter_beta</a></td></tr>
+<tr class="memitem:ad210ec584968be6d06f7f035da64cf94" id="r_ad210ec584968be6d06f7f035da64cf94"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad210ec584968be6d06f7f035da64cf94">tangential_to_normal_damping_ratio</a></td></tr>
 <tr class="memitem:accd5162835ca4eaed212a6ef05b9ef0e" id="r_accd5162835ca4eaed212a6ef05b9ef0e"><td class="memItemLeft" align="right" valign="top">const double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#accd5162835ca4eaed212a6ef05b9ef0e">dmt_cut_off_threshold</a></td></tr>
 <tr class="memitem:a5bf0507c0f704a4c4392799ea54273a2" id="r_a5bf0507c0f704a4c4392799ea54273a2"><td class="memItemLeft" align="right" valign="top">const double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5bf0507c0f704a4c4392799ea54273a2">f_coefficient_epsd</a></td></tr>
 <tr class="memitem:a4ce895c77862987d3e150d33cb33867f" id="r_a4ce895c77862987d3e150d33cb33867f"><td class="memItemLeft" align="right" valign="top">const double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ce895c77862987d3e150d33cb33867f">packed_particle_particle_overlap_factor</a></td></tr>
@@ -184,7 +185,7 @@ class ParticleParticleContactForce&lt; dim, PropertiesIndex, contact_model, roll
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00148">148</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00149">149</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a983abcf787d264d0f10f65108883dbd9" name="a983abcf787d264d0f10f65108883dbd9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a983abcf787d264d0f10f65108883dbd9">&#9670;&#160;</a></span>ParticleParticleContactForce()</h2>
@@ -205,7 +206,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 
 <p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8templates_8h_source.html#l00028">28</a> of file <a class="el" href="particle__particle__contact__force_8templates_8h_source.html">particle_particle_contact_force.templates.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l02129">dmt_cut_off_threshold</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02130">f_coefficient_epsd</a>, <a class="el" href="dem__properties_8h_source.html#l00355">DEM::has_thermal_properties</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02132">packed_clearance_ratio</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02131">packed_particle_particle_overlap_factor</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l01600">set_effective_properties()</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01716">set_multiphysic_properties()</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l02193">dmt_cut_off_threshold</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02194">f_coefficient_epsd</a>, <a class="el" href="dem__properties_8h_source.html#l00355">DEM::has_thermal_properties</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02196">packed_clearance_ratio</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02195">packed_particle_particle_overlap_factor</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l01633">set_effective_properties()</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01758">set_multiphysic_properties()</a>.</p>
 
 </div>
 </div>
@@ -317,7 +318,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00531">531</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00532">532</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -383,7 +384,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00566">566</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00567">567</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -491,9 +492,9 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00346">346</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00347">347</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l01463">calculate_DMT_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l01170">calculate_hertz_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l01300">calculate_hertz_JKR_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l01027">calculate_hertz_mindlin_limit_force_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00866">calculate_hertz_mindlin_limit_overlap_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00706">calculate_linear_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l01560">calculate_shift_displacement()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00047">Parameters::Lagrangian::DMT</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00043">Parameters::Lagrangian::hertz</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00045">Parameters::Lagrangian::hertz_JKR</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00039">Parameters::Lagrangian::hertz_mindlin_limit_force</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00037">Parameters::Lagrangian::linear</a>, and <a class="el" href="parameters__lagrangian_8h_source.html#l00051">Parameters::Lagrangian::shift</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l01496">calculate_DMT_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l01189">calculate_hertz_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l01325">calculate_hertz_JKR_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l01040">calculate_hertz_mindlin_limit_force_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00873">calculate_hertz_mindlin_limit_overlap_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00707">calculate_linear_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l01593">calculate_shift_displacement()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00047">Parameters::Lagrangian::DMT</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00043">Parameters::Lagrangian::hertz</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00045">Parameters::Lagrangian::hertz_JKR</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00039">Parameters::Lagrangian::hertz_mindlin_limit_force</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00037">Parameters::Lagrangian::linear</a>, and <a class="el" href="parameters__lagrangian_8h_source.html#l00051">Parameters::Lagrangian::shift</a>.</p>
 
 </div>
 </div>
@@ -601,9 +602,9 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01463">1463</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01496">1496</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00866">calculate_hertz_mindlin_limit_overlap_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02127">effective_hamaker_constant</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02126">effective_surface_energy</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00588">find_effective_radius_and_mass()</a>, <a class="el" href="contact__info_8h_source.html#l00032">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01588">vec_particle_type_index()</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00873">calculate_hertz_mindlin_limit_overlap_contact()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02190">effective_hamaker_constant</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02189">effective_surface_energy</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00589">find_effective_radius_and_mass()</a>, <a class="el" href="contact__info_8h_source.html#l00032">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01621">vec_particle_type_index()</a>.</p>
 
 </div>
 </div>
@@ -711,9 +712,9 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01170">1170</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01189">1189</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00626">calculate_rolling_resistance_torque()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02123">effective_coefficient_of_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02125">effective_coefficient_of_rolling_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02124">effective_rolling_viscous_damping_coefficient</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02121">effective_shear_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02119">effective_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00588">find_effective_radius_and_mass()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02128">model_parameter_beta</a>, <a class="el" href="contact__info_8h_source.html#l00032">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01588">vec_particle_type_index()</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00627">calculate_rolling_resistance_torque()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02186">effective_coefficient_of_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02188">effective_coefficient_of_rolling_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02187">effective_rolling_viscous_damping_coefficient</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02184">effective_shear_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02182">effective_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00589">find_effective_radius_and_mass()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02191">model_parameter_beta</a>, <a class="el" href="contact__info_8h_source.html#l00032">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01621">vec_particle_type_index()</a>.</p>
 
 </div>
 </div>
@@ -821,9 +822,9 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01300">1300</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01325">1325</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00626">calculate_rolling_resistance_torque()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02123">effective_coefficient_of_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02125">effective_coefficient_of_rolling_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02124">effective_rolling_viscous_damping_coefficient</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02121">effective_shear_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02126">effective_surface_energy</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02119">effective_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00588">find_effective_radius_and_mass()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02128">model_parameter_beta</a>, <a class="el" href="contact__info_8h_source.html#l00032">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01588">vec_particle_type_index()</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00627">calculate_rolling_resistance_torque()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02186">effective_coefficient_of_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02188">effective_coefficient_of_rolling_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02187">effective_rolling_viscous_damping_coefficient</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02184">effective_shear_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02189">effective_surface_energy</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02182">effective_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00589">find_effective_radius_and_mass()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02191">model_parameter_beta</a>, <a class="el" href="contact__info_8h_source.html#l00032">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02192">tangential_to_normal_damping_ratio</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01621">vec_particle_type_index()</a>.</p>
 
 </div>
 </div>
@@ -932,9 +933,9 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01027">1027</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01040">1040</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00626">calculate_rolling_resistance_torque()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02123">effective_coefficient_of_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02125">effective_coefficient_of_rolling_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02124">effective_rolling_viscous_damping_coefficient</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02121">effective_shear_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02119">effective_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00588">find_effective_radius_and_mass()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02128">model_parameter_beta</a>, <a class="el" href="contact__info_8h_source.html#l00032">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01588">vec_particle_type_index()</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00627">calculate_rolling_resistance_torque()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02186">effective_coefficient_of_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02188">effective_coefficient_of_rolling_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02187">effective_rolling_viscous_damping_coefficient</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02184">effective_shear_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02182">effective_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00589">find_effective_radius_and_mass()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02191">model_parameter_beta</a>, <a class="el" href="contact__info_8h_source.html#l00032">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02192">tangential_to_normal_damping_ratio</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01621">vec_particle_type_index()</a>.</p>
 
 </div>
 </div>
@@ -1043,9 +1044,9 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00866">866</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00873">873</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00626">calculate_rolling_resistance_torque()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02123">effective_coefficient_of_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02125">effective_coefficient_of_rolling_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02124">effective_rolling_viscous_damping_coefficient</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02121">effective_shear_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02119">effective_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00588">find_effective_radius_and_mass()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02128">model_parameter_beta</a>, <a class="el" href="contact__info_8h_source.html#l00032">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01588">vec_particle_type_index()</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00627">calculate_rolling_resistance_torque()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02186">effective_coefficient_of_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02188">effective_coefficient_of_rolling_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02187">effective_rolling_viscous_damping_coefficient</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02184">effective_shear_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02182">effective_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00589">find_effective_radius_and_mass()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02191">model_parameter_beta</a>, <a class="el" href="contact__info_8h_source.html#l00032">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02192">tangential_to_normal_damping_ratio</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01621">vec_particle_type_index()</a>.</p>
 
 </div>
 </div>
@@ -1153,9 +1154,9 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00706">706</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00707">707</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00626">calculate_rolling_resistance_torque()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02123">effective_coefficient_of_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02125">effective_coefficient_of_rolling_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02124">effective_rolling_viscous_damping_coefficient</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02119">effective_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00588">find_effective_radius_and_mass()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02128">model_parameter_beta</a>, <a class="el" href="contact__info_8h_source.html#l00032">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01588">vec_particle_type_index()</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00627">calculate_rolling_resistance_torque()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02186">effective_coefficient_of_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02188">effective_coefficient_of_rolling_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02187">effective_rolling_viscous_damping_coefficient</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02182">effective_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00589">find_effective_radius_and_mass()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02191">model_parameter_beta</a>, <a class="el" href="contact__info_8h_source.html#l00032">particle_particle_contact_info&lt; dim &gt;::rolling_resistance_spring_torque</a>, <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01621">vec_particle_type_index()</a>.</p>
 
 </div>
 </div>
@@ -1231,7 +1232,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 
 <p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8templates_8h_source.html#l00052">52</a> of file <a class="el" href="particle__particle__contact__force_8templates_8h_source.html">particle_particle_contact_force.templates.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l01802">execute_contact_calculation()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00489">get_force_calculation_threshold_distance()</a>, <a class="el" href="contact__type_8h_source.html#l00016">ghost_local_periodic_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00015">ghost_periodic_particle_particle</a>, and <a class="el" href="contact__type_8h_source.html#l00014">local_periodic_particle_particle</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l01844">execute_contact_calculation()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00490">get_force_calculation_threshold_distance()</a>, <a class="el" href="contact__type_8h_source.html#l00016">ghost_local_periodic_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00015">ghost_periodic_particle_particle</a>, and <a class="el" href="contact__type_8h_source.html#l00014">local_periodic_particle_particle</a>.</p>
 
 </div>
 </div>
@@ -1321,9 +1322,9 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00626">626</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00627">627</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters__lagrangian_8h_source.html#l00082">Parameters::Lagrangian::constant</a>, <a class="el" href="rolling__resistance__torque__models_8h_source.html#l00043">constant_rolling_resistance_torque()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00086">Parameters::Lagrangian::epsd</a>, <a class="el" href="rolling__resistance__torque__models_8h_source.html#l00156">epsd_rolling_resistance_torque()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02130">f_coefficient_epsd</a>, <a class="el" href="rolling__resistance__torque__models_8h_source.html#l00013">no_rolling_resistance_torque()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00080">Parameters::Lagrangian::none</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00084">Parameters::Lagrangian::viscous</a>, and <a class="el" href="rolling__resistance__torque__models_8h_source.html#l00093">viscous_rolling_resistance_torque()</a>.</p>
+<p class="reference">References <a class="el" href="parameters__lagrangian_8h_source.html#l00082">Parameters::Lagrangian::constant</a>, <a class="el" href="rolling__resistance__torque__models_8h_source.html#l00043">constant_rolling_resistance_torque()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00086">Parameters::Lagrangian::epsd</a>, <a class="el" href="rolling__resistance__torque__models_8h_source.html#l00156">epsd_rolling_resistance_torque()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02194">f_coefficient_epsd</a>, <a class="el" href="rolling__resistance__torque__models_8h_source.html#l00013">no_rolling_resistance_torque()</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00080">Parameters::Lagrangian::none</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00084">Parameters::Lagrangian::viscous</a>, and <a class="el" href="rolling__resistance__torque__models_8h_source.html#l00093">viscous_rolling_resistance_torque()</a>.</p>
 
 </div>
 </div>
@@ -1384,9 +1385,9 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01560">1560</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01593">1593</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00117">ParticleParticleContactForceBase&lt; dim, PropertiesIndex &gt;::n_contacts</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02132">packed_clearance_ratio</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l02131">packed_particle_particle_overlap_factor</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00118">ParticleParticleContactForceBase&lt; dim, PropertiesIndex &gt;::n_contacts</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02196">packed_clearance_ratio</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l02195">packed_particle_particle_overlap_factor</a>.</p>
 
 </div>
 </div>
@@ -1442,9 +1443,9 @@ template&lt;<a class="el" href="contact__type_8h.html#a280ac7ff91d81eba6f834d2de
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01802">1802</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01844">1844</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00531">apply_force_and_torque_on_local_particles()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00566">apply_force_and_torque_on_single_local_particle()</a>, <a class="el" href="particle__heat__transfer_8cc_source.html#l00269">apply_heat_transfer_on_local_particles()</a>, <a class="el" href="particle__heat__transfer_8cc_source.html#l00282">apply_heat_transfer_on_single_local_particle()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00346">calculate_contact()</a>, <a class="el" href="particle__heat__transfer_8cc_source.html#l00138">calculate_contact_thermal_conductance()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02135">effective_microhardness</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02120">effective_real_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02119">effective_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02133">equivalent_surface_roughness</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02134">equivalent_surface_slope</a>, <a class="el" href="particle__interaction__outcomes_8h_source.html#l00025">ParticleInteractionOutcomes&lt; PropertiesIndex &gt;::force</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02137">gas_parameter_m</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00293">get_location()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00312">get_periodic_location()</a>, <a class="el" href="contact__type_8h_source.html#l00016">ghost_local_periodic_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00013">ghost_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00015">ghost_periodic_particle_particle</a>, <a class="el" href="dem__properties_8h_source.html#l00355">DEM::has_thermal_properties</a>, <a class="el" href="particle__interaction__outcomes_8h_source.html#l00026">ParticleInteractionOutcomes&lt; PropertiesIndex &gt;::heat_transfer_rate</a>, <a class="el" href="contact__type_8h_source.html#l00012">local_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00014">local_periodic_particle_particle</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02138">thermal_conductivity_gas</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02136">thermal_conductivity_particle</a>, <a class="el" href="particle__interaction__outcomes_8h_source.html#l00024">ParticleInteractionOutcomes&lt; PropertiesIndex &gt;::torque</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00212">update_contact_information()</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01588">vec_particle_type_index()</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l00532">apply_force_and_torque_on_local_particles()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00567">apply_force_and_torque_on_single_local_particle()</a>, <a class="el" href="particle__heat__transfer_8cc_source.html#l00269">apply_heat_transfer_on_local_particles()</a>, <a class="el" href="particle__heat__transfer_8cc_source.html#l00282">apply_heat_transfer_on_single_local_particle()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00347">calculate_contact()</a>, <a class="el" href="particle__heat__transfer_8cc_source.html#l00138">calculate_contact_thermal_conductance()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02199">effective_microhardness</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02183">effective_real_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02182">effective_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02197">equivalent_surface_roughness</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02198">equivalent_surface_slope</a>, <a class="el" href="particle__interaction__outcomes_8h_source.html#l00025">ParticleInteractionOutcomes&lt; PropertiesIndex &gt;::force</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02201">gas_parameter_m</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00294">get_location()</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00313">get_periodic_location()</a>, <a class="el" href="contact__type_8h_source.html#l00016">ghost_local_periodic_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00013">ghost_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00015">ghost_periodic_particle_particle</a>, <a class="el" href="dem__properties_8h_source.html#l00355">DEM::has_thermal_properties</a>, <a class="el" href="particle__interaction__outcomes_8h_source.html#l00026">ParticleInteractionOutcomes&lt; PropertiesIndex &gt;::heat_transfer_rate</a>, <a class="el" href="contact__type_8h_source.html#l00012">local_particle_particle</a>, <a class="el" href="contact__type_8h_source.html#l00014">local_periodic_particle_particle</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02202">thermal_conductivity_gas</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02200">thermal_conductivity_particle</a>, <a class="el" href="particle__interaction__outcomes_8h_source.html#l00024">ParticleInteractionOutcomes&lt; PropertiesIndex &gt;::torque</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l00213">update_contact_information()</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l01621">vec_particle_type_index()</a>.</p>
 
 </div>
 </div>
@@ -1486,7 +1487,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00588">588</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00589">589</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -1518,9 +1519,9 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 <p>Calculate the minimum overlap at which particle-particle forces are computed. </p>
 <dl class="section return"><dt>Returns</dt><dd>minimum overlap for the force calculation. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00489">489</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00490">490</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l02129">dmt_cut_off_threshold</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02127">effective_hamaker_constant</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l02126">effective_surface_energy</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l02193">dmt_cut_off_threshold</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02190">effective_hamaker_constant</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l02189">effective_surface_energy</a>.</p>
 
 </div>
 </div>
@@ -1558,7 +1559,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The location of the particle. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00293">293</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00294">294</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 <p class="reference">References <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>.</p>
 
@@ -1603,7 +1604,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The offset periodic location of the particle. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00312">312</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00313">313</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 <p class="reference">References <a class="el" href="tensors__and__points__dimension__manipulation_8h_source.html#l00071">point_nd_to_3d()</a>.</p>
 
@@ -1642,9 +1643,9 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01600">1600</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01633">1633</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l02123">effective_coefficient_of_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02122">effective_coefficient_of_restitution</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02125">effective_coefficient_of_rolling_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02127">effective_hamaker_constant</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02124">effective_rolling_viscous_damping_coefficient</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02121">effective_shear_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02126">effective_surface_energy</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02119">effective_youngs_modulus</a>, <a class="el" href="auxiliary__math__functions_8h_source.html#l00018">harmonic_mean()</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00028">DEMSolverParameters&lt; dim &gt;::lagrangian_physical_properties</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02128">model_parameter_beta</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l02118">n_particle_types</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l02186">effective_coefficient_of_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02185">effective_coefficient_of_restitution</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02188">effective_coefficient_of_rolling_friction</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02190">effective_hamaker_constant</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02187">effective_rolling_viscous_damping_coefficient</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02184">effective_shear_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02189">effective_surface_energy</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02182">effective_youngs_modulus</a>, <a class="el" href="auxiliary__math__functions_8h_source.html#l00018">harmonic_mean()</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00028">DEMSolverParameters&lt; dim &gt;::lagrangian_physical_properties</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02191">model_parameter_beta</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02181">n_particle_types</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l02192">tangential_to_normal_damping_ratio</a>.</p>
 
 </div>
 </div>
@@ -1681,9 +1682,9 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01716">1716</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01758">1758</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l02135">effective_microhardness</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02120">effective_real_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02133">equivalent_surface_roughness</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02134">equivalent_surface_slope</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02137">gas_parameter_m</a>, <a class="el" href="auxiliary__math__functions_8h_source.html#l00018">harmonic_mean()</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00028">DEMSolverParameters&lt; dim &gt;::lagrangian_physical_properties</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02118">n_particle_types</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02138">thermal_conductivity_gas</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l02136">thermal_conductivity_particle</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l02199">effective_microhardness</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02183">effective_real_youngs_modulus</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02197">equivalent_surface_roughness</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02198">equivalent_surface_slope</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02201">gas_parameter_m</a>, <a class="el" href="auxiliary__math__functions_8h_source.html#l00018">harmonic_mean()</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00028">DEMSolverParameters&lt; dim &gt;::lagrangian_physical_properties</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02181">n_particle_types</a>, <a class="el" href="particle__particle__contact__force_8h_source.html#l02202">thermal_conductivity_gas</a>, and <a class="el" href="particle__particle__contact__force_8h_source.html#l02200">thermal_conductivity_particle</a>.</p>
 
 </div>
 </div>
@@ -1767,7 +1768,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00212">212</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l00213">213</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 <p class="reference">References <a class="el" href="contact__info_8h_source.html#l00031">particle_particle_contact_info&lt; dim &gt;::tangential_displacement</a>.</p>
 
@@ -1812,9 +1813,9 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>index associated with the combinations of particle types. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01588">1588</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l01621">1621</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
-<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l02118">n_particle_types</a>.</p>
+<p class="reference">References <a class="el" href="particle__particle__contact__force_8h_source.html#l02181">n_particle_types</a>.</p>
 
 </div>
 </div>
@@ -1841,7 +1842,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02129">2129</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02193">2193</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -1867,7 +1868,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02123">2123</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02186">2186</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -1893,7 +1894,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02122">2122</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02185">2185</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -1919,7 +1920,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02125">2125</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02188">2188</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -1945,7 +1946,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02127">2127</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02190">2190</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -1971,7 +1972,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02135">2135</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02199">2199</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -1997,7 +1998,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02120">2120</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02183">2183</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2023,7 +2024,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02124">2124</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02187">2187</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2049,7 +2050,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02121">2121</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02184">2184</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2075,7 +2076,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02126">2126</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02189">2189</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2101,7 +2102,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02119">2119</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02182">2182</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2127,7 +2128,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02133">2133</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02197">2197</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2153,7 +2154,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02134">2134</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02198">2198</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2179,7 +2180,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02130">2130</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02194">2194</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2205,7 +2206,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02137">2137</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02201">2201</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2231,7 +2232,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02128">2128</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02191">2191</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2257,7 +2258,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02118">2118</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02181">2181</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2283,7 +2284,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02132">2132</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02196">2196</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2309,7 +2310,33 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02131">2131</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02195">2195</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+
+</div>
+</div>
+<a id="ad210ec584968be6d06f7f035da64cf94" name="ad210ec584968be6d06f7f035da64cf94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad210ec584968be6d06f7f035da64cf94">&#9670;&#160;</a></span>tangential_to_normal_damping_ratio</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespaceParameters_1_1Lagrangian.html#a2d003242b66f27f8c1fae956bd3c958a">Parameters::Lagrangian::ParticleParticleContactForceModel</a> contact_model, <a class="el" href="namespaceParameters_1_1Lagrangian.html#ac41aed1853eee7a1933daa560973327b">Parameters::Lagrangian::RollingResistanceMethod</a> rolling_friction_model&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;double&gt; <a class="el" href="classParticleParticleContactForce.html">ParticleParticleContactForce</a>&lt; dim, PropertiesIndex, contact_model, rolling_friction_model &gt;::tangential_to_normal_damping_ratio</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02192">2192</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2335,7 +2362,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02138">2138</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02202">2202</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
@@ -2361,7 +2388,7 @@ template&lt;int dim, typename PropertiesIndex, <a class="el" href="namespacePara
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02136">2136</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particle__particle__contact__force_8h_source.html#l02200">2200</a> of file <a class="el" href="particle__particle__contact__force_8h_source.html">particle_particle_contact_force.h</a>.</p>
 
 </div>
 </div>
