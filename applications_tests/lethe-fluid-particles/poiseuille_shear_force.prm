@@ -1,0 +1,169 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+
+# Listing of Parameters
+#----------------------
+
+# Test the pressure and shear forces on a neutrally buoyant particle in a plane
+# Poiseuille flow, without drag or gravity. The undisturbed flow force
+# V_p (-grad p + mu laplacian u) is zero, since mu laplacian u = grad p, so the
+# particle stays at rest. The flow is plane, with slip walls normal to z.
+
+set dimension = 3
+
+#---------------------------------------------------
+# Simulation Control
+#---------------------------------------------------
+
+subsection simulation control
+  set method           = bdf1
+  set output frequency = 0
+  set time end         = 0.015
+  set time step        = 0.005
+end
+
+#---------------------------------------------------
+# FEM
+#---------------------------------------------------
+
+subsection FEM
+  set velocity degree = 2
+  set pressure degree = 1
+end
+
+#---------------------------------------------------
+# Physical Properties
+#---------------------------------------------------
+
+subsection physical properties
+  subsection fluid 0
+    set kinematic viscosity = 1e-3
+    set density             = 1000
+  end
+end
+
+#---------------------------------------------------
+# Mesh
+#---------------------------------------------------
+
+subsection mesh
+  set grid type      = subdivided_hyper_rectangle
+  set grid arguments = 4,2,1:0,-0.025,-0.00625:0.1,0.025,0.00625:true
+end
+
+#---------------------------------------------------
+# Initial condition
+#---------------------------------------------------
+
+subsection initial conditions
+  set type = nodal
+  subsection uvwp
+    set Function expression = 0.01*(1-(y/0.025)^2); 0; 0; 0.032*(0.1-x)
+  end
+end
+
+#---------------------------------------------------
+# Void Fraction
+#---------------------------------------------------
+
+subsection void fraction
+  set mode = pcm
+end
+
+#---------------------------------------------------
+# CFD-DEM
+#---------------------------------------------------
+
+subsection cfd-dem
+  set void fraction time derivative = false
+  set drag force                    = false
+  set buoyancy force                = false
+  set coupling frequency            = 1
+  set grad-div length scale         = 0.005
+end
+
+#---------------------------------------------------
+# Boundary Conditions
+#---------------------------------------------------
+
+subsection boundary conditions
+  set number = 6
+  subsection bc 0
+    set id   = 0
+    set type = function
+    subsection u
+      set Function expression = 0.01*(1-(y/0.025)^2)
+    end
+  end
+  subsection bc 1
+    set id   = 1
+    set type = outlet
+  end
+  subsection bc 2
+    set id   = 2
+    set type = noslip
+  end
+  subsection bc 3
+    set id   = 3
+    set type = noslip
+  end
+  subsection bc 4
+    set id   = 4
+    set type = slip
+  end
+  subsection bc 5
+    set id   = 5
+    set type = slip
+  end
+end
+
+#---------------------------------------------------
+# Lagrangian Physical Properties
+#---------------------------------------------------
+
+subsection lagrangian physical properties
+  set g = 0.0, 0.0, 0.0
+  subsection particle type 0
+    set diameter            = 0.0025
+    set number of particles = 1
+    set density particles   = 1000
+  end
+end
+
+#---------------------------------------------------
+# Insertion Info
+#---------------------------------------------------
+
+subsection insertion info
+  set insertion frequency = 1
+  set insertion method    = list
+  set list x              = 0.0375
+  set list y              = 0.0125
+  set list z              = 0
+end
+
+#---------------------------------------------------
+# Non-Linear Solver Control
+#---------------------------------------------------
+
+subsection non-linear solver
+  subsection fluid dynamics
+    set tolerance = 1e-11
+    set verbosity = quiet
+  end
+end
+
+#---------------------------------------------------
+# Linear Solver Control
+#---------------------------------------------------
+
+subsection linear solver
+  subsection void fraction
+    set relative residual = 1e-13
+    set minimum residual  = 1e-13
+    set verbosity         = quiet
+  end
+  subsection fluid dynamics
+    set verbosity = quiet
+  end
+end

@@ -938,7 +938,7 @@ public:
  * The undisturbed shear (viscous stress) force applied to each particle is
  * computed as:
  * \f[
- * \mathbf{F}_s = -V_p \mu \nabla^2 \mathbf{u}
+ * \mathbf{F}_s = V_p \mu \nabla^2 \mathbf{u}
  * \f]
  *
  * where \f$ V_p = \frac{\pi}{6} d_p^3 \f$ is the particle volume, \f$ \mu =
