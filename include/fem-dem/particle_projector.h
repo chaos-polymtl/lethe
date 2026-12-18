@@ -132,6 +132,57 @@ gaussian_filter_kernel(const double r_particle,
 }
 
 /**
+ * @brief Evaluate a Wendland C2 filter kernel between a particle and a point.
+ *
+ * The kernel is the compactly supported Wendland C2 function of support
+ * radius \f$ H \f$:
+ * \f[
+ * K(d) = V_p \frac{C_{\mathrm{dim}}}{H^{\mathrm{dim}}}
+ *        \left(1 - \frac{d}{H}\right)^4 \left(1 + 4 \frac{d}{H}\right)
+ *        \quad \text{if } d < H, \qquad K(d) = 0 \quad \text{otherwise},
+ * \f]
+ * with \f$ C_2 = 7/\pi \f$ and \f$ C_3 = 21/(2\pi) \f$, so that its integral
+ * over \f$ \mathbb{R}^{\mathrm{dim}} \f$ equals the particle volume
+ * \f$ V_p \f$, as for gaussian_filter_kernel. The kernel is twice
+ * continuously differentiable and positive definite in up to three
+ * dimensions (H. Wendland, Adv. Comput. Math. 4, 389-396, 1995).
+ *
+ * Since its support is compact, no contribution is lost as long as \f$ H \f$
+ * does not exceed the reach of the QCM neighbor-cell stencil.
+ *
+ * @tparam dim Number of spatial dimensions.
+ *
+ * @param[in] r_particle Radius of the particle.
+ * @param[in] support_radius Support radius \f$ H \f$ of the kernel (the QCM
+ * filter length).
+ * @param[in] distance Distance between the particle center and the evaluation
+ * point.
+ *
+ * @return The value of the kernel at @p distance.
+ */
+template <int dim>
+inline double
+wendland_c2_filter_kernel(const double r_particle,
+                          const double support_radius,
+                          const double distance)
+{
+  if (distance >= support_radius)
+    return 0.0;
+
+  const double v_particle =
+    (dim == 3) ?
+      (4.0 / 3.0) * M_PI * Utilities::fixed_power<3, double>(r_particle) :
+      M_PI * Utilities::fixed_power<2, double>(r_particle);
+  const double normalization =
+    (dim == 3) ?
+      21.0 / (2.0 * M_PI * Utilities::fixed_power<3, double>(support_radius)) :
+      7.0 / (M_PI * Utilities::fixed_power<2, double>(support_radius));
+  const double q = distance / support_radius;
+  return v_particle * normalization *
+         Utilities::fixed_power<4, double>(1.0 - q) * (4.0 * q + 1.0);
+}
+
+/**
  * @brief Store the required
  * information for the calculation of a field or a particle-fluid interaction
  * onto a mesh.
@@ -642,9 +693,12 @@ private:
    * @brief Calculate the characteristic length of the QCM filter from a cell measure.
    *
    * The returned length is the averaging-sphere radius when the spherical
-   * filter is used, and the standard deviation sigma when the gaussian filter
-   * is used. The cell-measure-to-length mapping itself does not depend on the
-   * filter type.
+   * filter is used, the standard deviation sigma when the gaussian filter is
+   * used and the support radius H when the wendland_c2 filter is used. The
+   * cell-measure-to-length mapping itself does not depend on the filter type:
+   * the length is either the radius of the sphere (circle in 2D) whose measure
+   * is the cell measure, or the cell size \f$ h_{\Omega} = V_{\Omega}^{1/d}
+   * \f$, with \f$ d \f$ the number of spatial dimensions.
    *
    * @param cell_measure The measure of the cell in which QCM is calculated.
    *
@@ -661,9 +715,12 @@ private:
       }
     else
       {
-        // The radius is obtained from the volume of sphere based
-        // on R_s = h_omega
-        return std::cbrt(cell_measure);
+        // The length is the size of the cell, h_omega, obtained from the
+        // cell measure: an area in 2D and a volume in 3D.
+        if constexpr (dim == 2)
+          return std::sqrt(cell_measure);
+        else
+          return std::cbrt(cell_measure);
       }
   }
 
@@ -719,14 +776,16 @@ private:
    * @brief Evaluate the QCM filter kernel selected at compile time.
    *
    * Dispatches between the spherical indicator kernel
-   * (calculate_intersection_measure) and the Gaussian kernel
-   * (gaussian_filter_kernel) without runtime branching in the inner loop.
+   * (calculate_intersection_measure), the Gaussian kernel
+   * (gaussian_filter_kernel) and the Wendland C2 kernel
+   * (wendland_c2_filter_kernel) without runtime branching in the inner loop.
    *
    * @tparam filter_type The QCM filter type to evaluate.
    *
    * @param[in] r_particle Radius of the particle.
    * @param[in] filter_length Characteristic length of the filter (averaging
-   * sphere radius for spherical, standard deviation sigma for gaussian).
+   * sphere radius for spherical, standard deviation sigma for gaussian,
+   * support radius H for wendland_c2).
    * @param[in] distance Distance between the particle center and the evaluation
    * point.
    */
@@ -742,6 +801,10 @@ private:
                                             distance);
     else if constexpr (filter_type == Parameters::QCMFilterType::gaussian)
       return gaussian_filter_kernel<dim>(r_particle, filter_length, distance);
+    else if constexpr (filter_type == Parameters::QCMFilterType::wendland_c2)
+      return wendland_c2_filter_kernel<dim>(r_particle,
+                                            filter_length,
+                                            distance);
     else
       {
         // Defensive: a new QCMFilterType was added but not handled here.
