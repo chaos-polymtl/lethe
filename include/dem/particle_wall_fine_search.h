@@ -81,7 +81,7 @@ particle_floating_wall_fine_search(
  * candidates of the triangle of the pair.
  * @param[in] particle_handler Particle handler that gives the particles located
  * in each background cell.
- * @param[in] distance_threshold Largest gap between a particle and a triangle
+ * @param[in] distance_threshold Largest gap (center_distance >= radius + distance_threshold) between a particle and a triangle
  * for which the particle is kept as a contact candidate of the triangle. It
  * must be larger than the largest gap at which a force is computed, plus the
  * largest distance the particle and the solid surface can travel toward each
