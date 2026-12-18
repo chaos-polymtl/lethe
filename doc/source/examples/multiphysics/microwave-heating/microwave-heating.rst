@@ -674,6 +674,6 @@ References
 
 .. [#Peng2024] \Y. Peng, D. Zhou, H. Chen, M. Liu, Z. Tang, and T. Hong, "Resonance-Driven Microwave Heating of Low-Loss Cylindrical Substances in Waveguide Systems," *IEEE Transactions on Microwave Theory and Techniques*, vol. 72, no. 6, pp. 3722-3733, June 2024, doi: `10.1109/TMTT.2023.3327488 <https://doi.org/10.1109/TMTT.2023.3327488>`_\.
 
-.. [#Marquis2026] \O. Marquis, M. S. Maier, and B. Blais, "A discontinuous Petrov-Galerkin finite-element framework for the simulation of microwave-heated flows," *\*arXiv preprint arXiv:2609.03155\**, 2026, doi: \`10.48550/arXiv.2609.03155 <[https://doi.org/10.48550/arXiv.2609.03155](https://doi.org/10.48550/arXiv.2609.03155)>\`\_\\.
+.. [#Marquis2026] \O. Marquis, M. S. Maier, and B. Blais, "A discontinuous Petrov-Galerkin finite-element framework for the simulation of microwave-heated flows," *Computer Methods in Applied Mechanics and Engineering*, vol. 465, p. 119693, 2027, doi: `10.1016/j.cma.2026.119693 <https://doi.org/10.1016/j.cma.2026.119693>`_\.
 
 .. [#CRC2006] \Shackelford, J.F., CRC Press (Eds.), 2016. CRC Materials Science and Engineering Handbook. Fourth edition ed., CRC Press, Taylor & Francis Group, Boca Raton.
