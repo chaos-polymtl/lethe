@@ -27,12 +27,11 @@ paths:
 5. Update every `.prm` file that uses it, in `applications_tests/` and
    `examples/`, and the parameter blocks quoted in `doc/source/examples/`,
    which are copied rather than included.
-6. Keeping old names working: `prm.declare_alias(new_name, old_name, ...)` for
-   an entry (see `source/core/parameters_lagrangian.cc`), and a
-   `DeprecatedEnumNames` list passed to `declare_enum_entry` and
-   `string_to_enum` for enum strings, which prints a deprecation warning.
-   Example files must use the new names: `lethe-parameter-check` fails CI on
-   any deprecation message.
+6. Keeping an old entry name working:
+   `prm.declare_alias(new_name, old_name, true)`, which prints a deprecation
+   warning. The values of an enum entry have no such mechanism: only the
+   enumerator names are accepted. Example files must use the new names:
+   `lethe-parameter-check` fails CI on any deprecation message.
 7. Run `contrib/utilities/prmindent -i` on every `.prm` file you touched.
 8. Add a `MAJOR` release note for a new parameter, a renamed one, or a change
    of behavior.

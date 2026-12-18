@@ -31,7 +31,6 @@ namespace BoundaryConditions
                        "type",
                        CLSBoundaryType::none,
                        "Type of boundary condition for the CLS.",
-                       {},
                        cls_boundary_types);
 
     prm.declare_entry("id",

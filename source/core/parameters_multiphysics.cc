@@ -93,31 +93,6 @@ namespace Parameters
 {
   namespace
   {
-    /// Deprecated strings of the "transformation type" parameter
-    const DeprecatedEnumNames<Parameters::RedistanciationTransformationType>
-      deprecated_transformation_type_names = {
-        {"piecewise polynomial",
-         Parameters::RedistanciationTransformationType::piecewise_polynomial}};
-
-    /// Deprecated strings of the interface reinitialization method "type"
-    /// parameter
-    const DeprecatedEnumNames<Parameters::ReinitializationMethodType>
-      deprecated_reinitialization_method_type_names = {
-        {"projection-based interface sharpening",
-         Parameters::ReinitializationMethodType::projection_based_sharpening},
-        {"pde-based interface reinitialization",
-         Parameters::ReinitializationMethodType::pde_based},
-        {"geometric interface reinitialization",
-         Parameters::ReinitializationMethodType::geometric}};
-
-    /// Deprecated strings of the "electromagnetic scaling type" parameter
-    const DeprecatedEnumNames<Parameters::ElectromagneticScalingType>
-      deprecated_electromagnetic_scaling_type_names = {
-        {"electric field",
-         Parameters::ElectromagneticScalingType::electric_field},
-        {"magnetic field",
-         Parameters::ElectromagneticScalingType::magnetic_field}};
-
     /**
      * @brief Check whether a QMOM scalar name is valid.
      *
@@ -260,8 +235,7 @@ Parameters::CLS::declare_parameters(ParameterHandler &prm) const
                        "viscous dissipative fluid",
                        viscous_dissipative_fluid,
                        "Fluid to which the viscous dissipation is applied "
-                       "in the heat equation.",
-                       deprecated_fluid_indicator_names());
+                       "in the heat equation.");
 
     prm.declare_entry(
       "diffusivity",
@@ -291,9 +265,7 @@ Parameters::CLS::parse_parameters(ParameterHandler &prm)
 
     // Viscous dissipative fluid
     viscous_dissipative_fluid =
-      string_to_enum<FluidIndicator>(prm.get("viscous dissipative fluid"),
-                                     deprecated_fluid_indicator_names(),
-                                     "viscous dissipative fluid");
+      string_to_enum<FluidIndicator>(prm.get("viscous dissipative fluid"));
 
     diffusivity = prm.get_double("diffusivity");
 
@@ -311,8 +283,7 @@ Parameters::CLS_ReinitializationMethod::declare_parameters(
     declare_enum_entry(prm,
                        "type",
                        reinitialization_method_type,
-                       "CLS interface reinitialization method.",
-                       deprecated_reinitialization_method_type_names);
+                       "CLS interface reinitialization method.");
 
     prm.declare_entry(
       "frequency",
@@ -326,8 +297,7 @@ Parameters::CLS_ReinitializationMethod::declare_parameters(
       "verbosity",
       verbosity,
       "States whether the output from the interface reinitialization method "
-      "should be printed.",
-      deprecated_verbosity_names());
+      "should be printed.");
 
     sharpening.declare_parameters(prm);
     pde_based_interface_reinitialization.declare_parameters(prm);
@@ -342,8 +312,7 @@ Parameters::CLS_ReinitializationMethod::parse_parameters(ParameterHandler &prm)
   prm.enter_subsection("interface reinitialization method");
   {
     this->reinitialization_method_type =
-      string_to_enum<Parameters::ReinitializationMethodType>(
-        prm.get("type"), deprecated_reinitialization_method_type_names, "type");
+      string_to_enum<Parameters::ReinitializationMethodType>(prm.get("type"));
     if (this->reinitialization_method_type ==
         Parameters::ReinitializationMethodType::projection_based_sharpening)
       sharpening.enable = true;
@@ -358,9 +327,7 @@ Parameters::CLS_ReinitializationMethod::parse_parameters(ParameterHandler &prm)
     Assert(this->frequency > 0,
            ReinitializationMethodFrequencyError(this->frequency));
 
-    this->verbosity = string_to_enum<Verbosity>(prm.get("verbosity"),
-                                                deprecated_verbosity_names(),
-                                                "verbosity");
+    this->verbosity = string_to_enum<Verbosity>(prm.get("verbosity"));
 
     this->sharpening.parse_parameters(prm);
     this->pde_based_interface_reinitialization.parse_parameters(prm);
@@ -425,7 +392,6 @@ Parameters::CLS_InterfaceSharpening::declare_parameters(ParameterHandler &prm)
       "monitored fluid",
       defaults.monitored_fluid,
       "Fluid for which conservation is monitored, used with adaptive sharpening.",
-      deprecated_fluid_indicator_names(),
       single_fluid_indicators());
 
     // This parameter must be larger than 1 for interface sharpening. Choosing
@@ -460,9 +426,7 @@ Parameters::CLS_InterfaceSharpening::parse_parameters(ParameterHandler &prm)
 
     // Monitored fluid
     monitored_fluid =
-      string_to_enum<FluidIndicator>(prm.get("monitored fluid"),
-                                     deprecated_fluid_indicator_names(),
-                                     "monitored fluid");
+      string_to_enum<FluidIndicator>(prm.get("monitored fluid"));
 
     // Error definitions
     Assert(threshold > 0.0 && threshold < 1.0,
@@ -511,7 +475,6 @@ Parameters::CLS_SurfaceTensionForce::declare_parameters(ParameterHandler &prm)
       "verbosity",
       defaults.verbosity,
       "State whether the output from the surface tension force calculations should be printed.",
-      deprecated_verbosity_names(),
       quiet_or_verbose());
 
 
@@ -536,9 +499,7 @@ Parameters::CLS_SurfaceTensionForce::parse_parameters(ParameterHandler &prm)
 
     output_cls_auxiliary_fields = prm.get_bool("output auxiliary fields");
 
-    verbosity = string_to_enum<Verbosity>(prm.get("verbosity"),
-                                          deprecated_verbosity_names(),
-                                          "verbosity");
+    verbosity = string_to_enum<Verbosity>(prm.get("verbosity"));
 
     enable_marangoni_effect = prm.get_bool("enable marangoni effect");
   }
@@ -561,7 +522,6 @@ Parameters::CLS_PhaseFilter::declare_parameters(ParameterHandler &prm)
       "following function: \\alpha_f = 0.5 \\tanh(\\beta(\\alpha-0.5)) + 0.5; "
       "where \\beta is a parameter influencing the interface thickness that "
       "must be defined.",
-      {},
       {Parameters::FilterType::none, Parameters::FilterType::tanh});
     prm.declare_entry(
       "beta",
@@ -574,7 +534,6 @@ Parameters::CLS_PhaseFilter::declare_parameters(ParameterHandler &prm)
                        "verbosity",
                        defaults.verbosity,
                        "States whether the filtered data should be printed.",
-                       deprecated_verbosity_names(),
                        quiet_or_verbose());
   }
   prm.leave_subsection();
@@ -592,9 +551,7 @@ Parameters::CLS_PhaseFilter::parse_parameters(ParameterHandler &prm)
     beta = prm.get_double("beta");
 
     // Verbosity
-    verbosity = string_to_enum<Verbosity>(prm.get("verbosity"),
-                                          deprecated_verbosity_names(),
-                                          "verbosity");
+    verbosity = string_to_enum<Verbosity>(prm.get("verbosity"));
   }
   prm.leave_subsection();
 }
@@ -687,8 +644,7 @@ Parameters::CLS_GeometricInterfaceReinitialization::declare_parameters(
       "transformation type",
       defaults.transformation_type,
       "Transformation function used to get the phase indicator from the signed "
-      "distance.",
-      deprecated_transformation_type_names);
+      "distance.");
     prm.declare_entry("tanh thickness",
                       Patterns::Tools::Convert<double>::to_string(
                         defaults.tanh_thickness),
@@ -709,9 +665,7 @@ Parameters::CLS_GeometricInterfaceReinitialization::parse_parameters(
       prm.get_double("max reinitialization distance");
     this->transformation_type =
       string_to_enum<Parameters::RedistanciationTransformationType>(
-        prm.get("transformation type"),
-        deprecated_transformation_type_names,
-        "transformation type");
+        prm.get("transformation type"));
     this->tanh_thickness = prm.get_double("tanh thickness");
   }
   prm.leave_subsection();
@@ -745,7 +699,6 @@ Parameters::CahnHilliard_PhaseFilter::declare_parameters(ParameterHandler &prm)
                        "verbosity",
                        defaults.verbosity,
                        "States whether the filtered data should be printed.",
-                       deprecated_verbosity_names(),
                        quiet_or_verbose());
   }
   prm.leave_subsection();
@@ -763,9 +716,7 @@ Parameters::CahnHilliard_PhaseFilter::parse_parameters(ParameterHandler &prm)
     beta = prm.get_double("beta");
 
     // Verbosity
-    verbosity = string_to_enum<Verbosity>(prm.get("verbosity"),
-                                          deprecated_verbosity_names(),
-                                          "verbosity");
+    verbosity = string_to_enum<Verbosity>(prm.get("verbosity"));
   }
   prm.leave_subsection();
 }
@@ -1569,8 +1520,7 @@ Parameters::TimeHarmonicMaxwell<dim>::declare_parameters(
       prm,
       "electromagnetic scaling type",
       electromagnetic_scaling_type,
-      "The type of electromagnetic scaling to apply to the solution of the time-harmonic Maxwell solver after solving the linear system. This is relevant when the user wants to recover the physical solution in dimensional units instead of the dimensionless solution used for better conditioning of the linear system.",
-      deprecated_electromagnetic_scaling_type_names);
+      "The type of electromagnetic scaling to apply to the solution of the time-harmonic Maxwell solver after solving the linear system. This is relevant when the user wants to recover the physical solution in dimensional units instead of the dimensionless solution used for better conditioning of the linear system.");
 
     prm.declare_entry(
       "electric field amplitude",
@@ -1690,9 +1640,7 @@ Parameters::TimeHarmonicMaxwell<dim>::parse_parameters(
 
     TimeHarmonicMaxwell::electromagnetic_scaling_type =
       string_to_enum<Parameters::ElectromagneticScalingType>(
-        prm.get("electromagnetic scaling type"),
-        deprecated_electromagnetic_scaling_type_names,
-        "electromagnetic scaling type");
+        prm.get("electromagnetic scaling type"));
 
     // The user always provides the electric and magnetic field amplitudes
     // in dimensional units (V/m and A/m respectively). The scaling factors

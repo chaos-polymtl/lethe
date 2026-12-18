@@ -57,9 +57,9 @@ The ``plane.composite`` file contains these instructions. The plane along the X-
 
     shapes
     0;    superquadric;   0.3:2.5:0.05:2:6:2;           0.1:0:0 ;      0:-0.05:0.25 # Full left wing
-    1; hyper rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
+    1; hyper_rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
     2;    superquadric;   0.3:2.5:0.05:2:6:2;           0.1:0:0 ;     0:-0.05:-0.25 # Full right wing
-    3; hyper rectangle;                5:5:5;             0:5:0 ;             0:0:0 # Cube to trim off the left side of the right wing
+    3; hyper_rectangle;                5:5:5;             0:5:0 ;             0:0:0 # Cube to trim off the left side of the right wing
     4;    superquadric;    1.5:0.3:0.3:3:2:2;         -0.25:0:0 ;             0:0:0 # Fuselage of the plane
     5;    superquadric;  0.15:0.05:0.5:2:2:6;       -1.75:0:0.4 ;          0:-0.5:0 # Tail wing vertical plan
     6;    superquadric;  0.15:0.5:0.05:2:6:2;       -1.85:0:0.6 ;             0:0:0 # Tail wing horizontal plan
@@ -94,7 +94,7 @@ Let us read this file step-by-step line-by-line:
 
     shapes
     0;    superquadric;   0.3:2.5:0.05:2:6:2;           0.1:0:0 ;      0:-0.05:0.25 # Full left wing
-    1; hyper rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
+    1; hyper_rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
     operations
     30; difference  ; 1:0   # Trim off the left wing
 
@@ -112,9 +112,9 @@ This step gives us the first wing of the plane.
 
     shapes
     0;    superquadric;   0.3:2.5:0.05:2:6:2;           0.1:0:0 ;      0:-0.05:0.25 # Full left wing
-    1; hyper rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
+    1; hyper_rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
     2;    superquadric;   0.3:2.5:0.05:2:6:2;           0.1:0:0 ;     0:-0.05:-0.25 # Full right wing
-    3; hyper rectangle;                5:5:5;             0:5:0 ;             0:0:0 # Cube to trim off the left side of the right wing
+    3; hyper_rectangle;                5:5:5;             0:5:0 ;             0:0:0 # Cube to trim off the left side of the right wing
     operations
     30; difference  ; 1:0   # Trim off the left wing
     31; difference  ; 3:2   # Trim off the right wing
@@ -134,9 +134,9 @@ This step gives us the first wing of the plane.
 
     shapes
     0;    superquadric;   0.3:2.5:0.05:2:6:2;           0.1:0:0 ;      0:-0.05:0.25 # Full left wing
-    1; hyper rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
+    1; hyper_rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
     2;    superquadric;   0.3:2.5:0.05:2:6:2;           0.1:0:0 ;     0:-0.05:-0.25 # Full right wing
-    3; hyper rectangle;                5:5:5;             0:5:0 ;             0:0:0 # Cube to trim off the left side of the right wing
+    3; hyper_rectangle;                5:5:5;             0:5:0 ;             0:0:0 # Cube to trim off the left side of the right wing
     4;    superquadric;    1.5:0.3:0.3:3:2:2;         -0.25:0:0 ;             0:0:0 # Fuselage of the plane
     operations
     30; difference  ; 1:0   # Trim off the left wing
@@ -158,9 +158,9 @@ This step gives us the following wings and fuselage of the plane.
 
     shapes
     0;    superquadric;   0.3:2.5:0.05:2:6:2;           0.1:0:0 ;      0:-0.05:0.25 # Full left wing
-    1; hyper rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
+    1; hyper_rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
     2;    superquadric;   0.3:2.5:0.05:2:6:2;           0.1:0:0 ;     0:-0.05:-0.25 # Full right wing
-    3; hyper rectangle;                5:5:5;             0:5:0 ;             0:0:0 # Cube to trim off the left side of the right wing
+    3; hyper_rectangle;                5:5:5;             0:5:0 ;             0:0:0 # Cube to trim off the left side of the right wing
     4;    superquadric;    1.5:0.3:0.3:3:2:2;         -0.25:0:0 ;             0:0:0 # Fuselage of the plane
     5;    superquadric;  0.15:0.05:0.5:2:2:6;       -1.75:0:0.4 ;          0:-0.5:0 # Tail wing vertical plan
     6;    superquadric;  0.15:0.5:0.05:2:6:2;       -1.85:0:0.6 ;             0:0:0 # Tail wing horizontal plan
@@ -187,9 +187,9 @@ This step gives us the following plane without engines.
 
     shapes
     0;    superquadric;   0.3:2.5:0.05:2:6:2;           0.1:0:0 ;      0:-0.05:0.25 # Full left wing
-    1; hyper rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
+    1; hyper_rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
     2;    superquadric;   0.3:2.5:0.05:2:6:2;           0.1:0:0 ;     0:-0.05:-0.25 # Full right wing
-    3; hyper rectangle;                5:5:5;             0:5:0 ;             0:0:0 # Cube to trim off the left side of the right wing
+    3; hyper_rectangle;                5:5:5;             0:5:0 ;             0:0:0 # Cube to trim off the left side of the right wing
     4;    superquadric;    1.5:0.3:0.3:3:2:2;         -0.25:0:0 ;             0:0:0 # Fuselage of the plane
     5;    superquadric;  0.15:0.05:0.5:2:2:6;       -1.75:0:0.4 ;          0:-0.5:0 # Tail wing vertical plan
     6;    superquadric;  0.15:0.5:0.05:2:6:2;       -1.85:0:0.6 ;             0:0:0 # Tail wing horizontal plan
@@ -220,9 +220,9 @@ This step gives us the following plane without engines.
 
     shapes
     0;    superquadric;   0.3:2.5:0.05:2:6:2;           0.1:0:0 ;      0:-0.05:0.25 # Full left wing
-    1; hyper rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
+    1; hyper_rectangle;                5:5:5;            0:-5:0 ;             0:0:0 # Cube to trim off the right side of the left wing
     2;    superquadric;   0.3:2.5:0.05:2:6:2;           0.1:0:0 ;     0:-0.05:-0.25 # Full right wing
-    3; hyper rectangle;                5:5:5;             0:5:0 ;             0:0:0 # Cube to trim off the left side of the right wing
+    3; hyper_rectangle;                5:5:5;             0:5:0 ;             0:0:0 # Cube to trim off the left side of the right wing
     4;    superquadric;    1.5:0.3:0.3:3:2:2;         -0.25:0:0 ;             0:0:0 # Fuselage of the plane
     5;    superquadric;  0.15:0.05:0.5:2:2:6;       -1.75:0:0.4 ;          0:-0.5:0 # Tail wing vertical plan
     6;    superquadric;  0.15:0.5:0.05:2:6:2;       -1.85:0:0.6 ;             0:0:0 # Tail wing horizontal plan

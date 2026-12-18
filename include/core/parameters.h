@@ -2680,15 +2680,6 @@ namespace Parameters
   };
 
   /**
-   * @brief Return the deprecated strings of the parameters parsed into a
-   * Verbosity, which remain accepted in parameter files.
-   *
-   * @return The deprecated strings, each paired with its Verbosity.
-   */
-  const DeprecatedEnumNames<Verbosity> &
-  deprecated_verbosity_names();
-
-  /**
    * @brief Return the verbosity levels accepted by the parameters which do
    * not support Verbosity::extra_verbose.
    *
@@ -2696,15 +2687,6 @@ namespace Parameters
    */
   const std::vector<Verbosity> &
   quiet_or_verbose();
-
-  /**
-   * @brief Return the deprecated strings of the parameters parsed into a
-   * FluidIndicator, which remain accepted in parameter files.
-   *
-   * @return The deprecated strings, each paired with its FluidIndicator.
-   */
-  const DeprecatedEnumNames<FluidIndicator> &
-  deprecated_fluid_indicator_names();
 
   /**
    * @brief Return the fluid indicators accepted by the parameters which

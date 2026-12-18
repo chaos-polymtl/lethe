@@ -8,31 +8,6 @@
 #include <algorithm>
 
 template <int dim>
-const DeprecatedEnumNames<typename Shape<dim>::ShapeType> &
-ShapeGenerator::deprecated_shape_type_names()
-{
-  using ShapeType = typename Shape<dim>::ShapeType;
-  static const DeprecatedEnumNames<ShapeType> names = {
-    {"hyper rectangle", ShapeType::hyper_rectangle},
-    {"cylindrical tube", ShapeType::cylindrical_tube},
-    {"cylindrical helix", ShapeType::cylindrical_helix},
-    {"cut hollow sphere", ShapeType::cut_hollow_sphere},
-    {"death star", ShapeType::death_star}};
-  return names;
-}
-
-template <int dim>
-typename Shape<dim>::ShapeType
-ShapeGenerator::string_to_shape_type(const std::string &type)
-{
-  for (const auto &[deprecated_name, shape_type] :
-       deprecated_shape_type_names<dim>())
-    if (type == deprecated_name)
-      return shape_type;
-  return string_to_enum<typename Shape<dim>::ShapeType>(type);
-}
-
-template <int dim>
 std::shared_ptr<Shape<dim>>
 ShapeGenerator::initialize_shape(const std::string  &type,
                                  const std::string  &shape_arguments_str,
@@ -40,7 +15,7 @@ ShapeGenerator::initialize_shape(const std::string  &type,
                                  const Tensor<1, 3> &orientation)
 {
   using ShapeType            = typename Shape<dim>::ShapeType;
-  const ShapeType shape_type = string_to_shape_type<dim>(type);
+  const ShapeType shape_type = string_to_enum<ShapeType>(type);
 
   std::shared_ptr<Shape<dim>> shape;
   std::vector<double>         shape_arguments;
@@ -74,7 +49,7 @@ ShapeGenerator::initialize_shape_from_vector(
   const Tensor<1, 3>        &orientation)
 {
   using ShapeType            = typename Shape<dim>::ShapeType;
-  const ShapeType shape_type = string_to_shape_type<dim>(type);
+  const ShapeType shape_type = string_to_enum<ShapeType>(type);
 
   std::shared_ptr<Shape<dim>> shape;
   if (shape_type == ShapeType::sphere)
@@ -198,7 +173,7 @@ ShapeGenerator::initialize_shape_from_file(const std::string  &type,
                                            const Tensor<1, 3> &orientation)
 {
   using ShapeType            = typename Shape<dim>::ShapeType;
-  const ShapeType shape_type = string_to_shape_type<dim>(type);
+  const ShapeType shape_type = string_to_enum<ShapeType>(type);
 
   std::shared_ptr<Shape<dim>> shape;
   std::vector<double>         shape_arguments;
@@ -350,14 +325,6 @@ ShapeGenerator::initialize_shape_from_file(const std::string  &type,
   return shape;
 }
 
-template const DeprecatedEnumNames<Shape<2>::ShapeType> &
-ShapeGenerator::deprecated_shape_type_names<2>();
-template const DeprecatedEnumNames<Shape<3>::ShapeType> &
-ShapeGenerator::deprecated_shape_type_names<3>();
-template Shape<2>::ShapeType
-ShapeGenerator::string_to_shape_type<2>(const std::string &type);
-template Shape<3>::ShapeType
-ShapeGenerator::string_to_shape_type<3>(const std::string &type);
 template std::shared_ptr<Shape<2>>
 ShapeGenerator::initialize_shape(const std::string  &type,
                                  const std::string  &arguments,

@@ -5,7 +5,6 @@
 #define lethe_fluid_dynamics_boundary_conditions_h
 
 #include <core/boundary_conditions.h>
-#include <core/utilities.h>
 
 #include <deal.II/base/function.h>
 #include <deal.II/base/parameter_handler.h>
@@ -36,14 +35,6 @@ namespace BoundaryConditions
     periodic,
     periodic_neighbor
   };
-
-  /// Deprecated strings of the fluid dynamics boundary condition "type"
-  /// parameter, which remain accepted in parameter files
-  inline const DeprecatedEnumNames<FluidDynamicsBoundaryType>
-    deprecated_fluid_dynamics_boundary_type_names = {
-      {"function weak", FluidDynamicsBoundaryType::function_weak},
-      {"partial slip", FluidDynamicsBoundaryType::partial_slip},
-      {"neumann traction", FluidDynamicsBoundaryType::neumann_traction}};
 
   /// Boundary condition types of the fluid dynamics which can be selected in
   /// the parameter file

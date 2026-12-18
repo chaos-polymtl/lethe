@@ -5,7 +5,6 @@
 #define lethe_heat_transfer_boundary_conditions_h
 
 #include <core/boundary_conditions.h>
-#include <core/utilities.h>
 
 #include <deal.II/base/parameter_handler.h>
 #include <deal.II/base/parsed_function.h>
@@ -28,13 +27,6 @@ namespace BoundaryConditions
     periodic,
     periodic_neighbor
   };
-
-  /// Deprecated strings of the heat transfer boundary condition "type"
-  /// parameter, which remain accepted in parameter files
-  inline const DeprecatedEnumNames<HeatTransferBoundaryType>
-    deprecated_heat_transfer_boundary_type_names = {
-      {"convection-radiation-flux",
-       HeatTransferBoundaryType::convection_radiation}};
 
   /// Boundary condition types of the heat transfer which can be selected in
   /// the parameter file

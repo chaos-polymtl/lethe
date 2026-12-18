@@ -22,7 +22,6 @@ namespace AnalyticalSolutions
       "verbosity",
       verbosity,
       "State whether from the post-processing values should be printed.",
-      Parameters::deprecated_verbosity_names(),
       Parameters::quiet_or_verbose());
 
     prm.declare_entry(
@@ -81,10 +80,7 @@ namespace AnalyticalSolutions
     prm.enter_subsection("analytical solution");
     enable    = prm.get_bool("enable");
     filename  = prm.get("filename");
-    verbosity = string_to_enum<Parameters::Verbosity>(
-      prm.get("verbosity"),
-      Parameters::deprecated_verbosity_names(),
-      "verbosity");
+    verbosity = string_to_enum<Parameters::Verbosity>(prm.get("verbosity"));
 
     {
       prm.enter_subsection("uvwp");

@@ -3,7 +3,6 @@
 
 #include <core/parameters.h>
 #include <core/shape.h>
-#include <core/shape_parsing.h>
 #include <core/utilities.h>
 
 #include <deal.II/base/exceptions.h>
@@ -96,29 +95,12 @@ DeclException4(ListsSizeMismatch,
 namespace Parameters
 {
 
-  const DeprecatedEnumNames<Verbosity> &
-  deprecated_verbosity_names()
-  {
-    static const DeprecatedEnumNames<Verbosity> names = {
-      {"extra verbose", Verbosity::extra_verbose}};
-    return names;
-  }
-
   const std::vector<Verbosity> &
   quiet_or_verbose()
   {
     static const std::vector<Verbosity> values = {Verbosity::quiet,
                                                   Verbosity::verbose};
     return values;
-  }
-
-  const DeprecatedEnumNames<FluidIndicator> &
-  deprecated_fluid_indicator_names()
-  {
-    static const DeprecatedEnumNames<FluidIndicator> names = {
-      {"fluid 0", FluidIndicator::fluid_0},
-      {"fluid 1", FluidIndicator::fluid_1}};
-    return names;
   }
 
   const std::vector<FluidIndicator> &
@@ -141,17 +123,6 @@ namespace Parameters
     return sizes;
   }
 
-  namespace
-  {
-    /// Deprecated strings of the "bdf startup method" parameter
-    const DeprecatedEnumNames<SimulationControl::BDFStartupMethods>
-      deprecated_bdf_startup_method_names = {
-        {"multiple step bdf",
-         SimulationControl::BDFStartupMethods::multiple_step_bdf},
-        {"initial solution",
-         SimulationControl::BDFStartupMethods::initial_solution}};
-  } // namespace
-
   void
   SimulationControl::declare_parameters(ParameterHandler &prm)
   {
@@ -167,8 +138,7 @@ namespace Parameters
         prm,
         "bdf startup method",
         defaults.bdf_startup_method,
-        "The kind of method used to startup high order bdf methods.",
-        deprecated_bdf_startup_method_names);
+        "The kind of method used to startup high order bdf methods.");
 
       prm.declare_entry("time step",
                         Patterns::Tools::Convert<double>::to_string(
@@ -343,9 +313,7 @@ namespace Parameters
     {
       method = string_to_enum<TimeSteppingMethod>(prm.get("method"));
       bdf_startup_method =
-        string_to_enum<BDFStartupMethods>(prm.get("bdf startup method"),
-                                          deprecated_bdf_startup_method_names,
-                                          "bdf startup method");
+        string_to_enum<BDFStartupMethods>(prm.get("bdf startup method"));
 
       end_control = string_to_enum<EndControl>(prm.get("end control"));
 
@@ -1319,30 +1287,6 @@ namespace Parameters
     prm.leave_subsection();
   }
 
-  namespace
-  {
-    /// Deprecated strings of the "rheological model" parameter
-    const DeprecatedEnumNames<Material::RheologicalModel>
-      deprecated_rheological_model_names = {
-        {"power-law", Material::RheologicalModel::powerlaw}};
-
-    /// Deprecated strings of the "tracer diffusivity model" parameter
-    const DeprecatedEnumNames<Material::TracerDiffusivityModel>
-      deprecated_tracer_diffusivity_model_names = {
-        {"immersed solid tanh",
-         Material::TracerDiffusivityModel::immersed_boundary_tanh},
-        {"immersed solid gaussian",
-         Material::TracerDiffusivityModel::immersed_boundary_gaussian}};
-
-    /// Deprecated strings of the "tracer reaction constant model" parameter
-    const DeprecatedEnumNames<Material::TracerReactionPrefactorModel>
-      deprecated_tracer_reaction_prefactor_model_names = {
-        {"immersed solid tanh",
-         Material::TracerReactionPrefactorModel::immersed_boundary_tanh},
-        {"immersed solid gaussian",
-         Material::TracerReactionPrefactorModel::immersed_boundary_gaussian}};
-  } // namespace
-
   void
   Material::declare_parameters(ParameterHandler  &prm,
                                const std::string &material_prefix,
@@ -1385,8 +1329,7 @@ namespace Parameters
         prm,
         "tracer diffusivity model",
         tracer_diffusivity_model,
-        "Model used for the calculation of the tracer diffusivity.",
-        deprecated_tracer_diffusivity_model_names);
+        "Model used for the calculation of the tracer diffusivity.");
 
       prm.declare_entry(
         "tracer diffusivity",
@@ -1399,8 +1342,7 @@ namespace Parameters
         prm,
         "tracer reaction constant model",
         tracer_reaction_prefactor_model,
-        "Model used for the calculation of the tracer reaction constant.",
-        deprecated_tracer_reaction_prefactor_model_names);
+        "Model used for the calculation of the tracer reaction constant.");
 
       prm.declare_entry(
         "tracer reaction constant",
@@ -1431,8 +1373,7 @@ namespace Parameters
       declare_enum_entry(prm,
                          "rheological model",
                          rheological_model,
-                         "Rheological model.",
-                         deprecated_rheological_model_names);
+                         "Rheological model.");
 
       non_newtonian_parameters.declare_parameters(prm);
 
@@ -1592,9 +1533,7 @@ namespace Parameters
       // Kinematic viscosity and Rheology
       //---------------------------------------------------
       rheological_model =
-        string_to_enum<RheologicalModel>(prm.get("rheological model"),
-                                         deprecated_rheological_model_names,
-                                         "rheological model");
+        string_to_enum<RheologicalModel>(prm.get("rheological model"));
 
       kinematic_viscosity = prm.get_double("kinematic viscosity");
       // Kinematic viscosity is in L^2 T^-1, rescale
@@ -1647,9 +1586,7 @@ namespace Parameters
       // Tracer diffusivity
       //-------------------
       tracer_diffusivity_model = string_to_enum<TracerDiffusivityModel>(
-        prm.get("tracer diffusivity model"),
-        deprecated_tracer_diffusivity_model_names,
-        "tracer diffusivity model");
+        prm.get("tracer diffusivity model"));
       tracer_diffusivity = prm.get_double("tracer diffusivity");
       // Diffusivity is in L^2 T^-1
       tracer_diffusivity *= dimensions.diffusivity_scaling;
@@ -1659,9 +1596,7 @@ namespace Parameters
       //-------------------
       tracer_reaction_prefactor_model =
         string_to_enum<TracerReactionPrefactorModel>(
-          prm.get("tracer reaction constant model"),
-          deprecated_tracer_reaction_prefactor_model_names,
-          "tracer reaction constant model");
+          prm.get("tracer reaction constant model"));
       tracer_reaction_constant  = prm.get_double("tracer reaction constant");
       tracer_reaction_order     = prm.get_double("tracer reaction order");
       tracer_reaction_threshold = prm.get_double("tracer reaction threshold");
@@ -1736,23 +1671,6 @@ namespace Parameters
     prm.leave_subsection();
   }
 
-  namespace
-  {
-    /// Deprecated strings of the material interaction "type" parameter
-    const DeprecatedEnumNames<MaterialInteractions::MaterialInteractionsType>
-      deprecated_material_interactions_type_names = {
-        {"fluid-fluid",
-         MaterialInteractions::MaterialInteractionsType::fluid_fluid},
-        {"fluid-solid",
-         MaterialInteractions::MaterialInteractionsType::fluid_solid}};
-
-    /// Deprecated strings of the "surface tension model" parameter
-    const DeprecatedEnumNames<MaterialInteractions::SurfaceTensionModel>
-      deprecated_surface_tension_model_names = {
-        {"phase change",
-         MaterialInteractions::SurfaceTensionModel::phase_change}};
-  } // namespace
-
   void
   MaterialInteractions::declare_parameters(ParameterHandler  &prm,
                                            const unsigned int id) const
@@ -1763,8 +1681,7 @@ namespace Parameters
       declare_enum_entry(prm,
                          "type",
                          material_interaction_type,
-                         "Type of materials interacting.",
-                         deprecated_material_interactions_type_names);
+                         "Type of materials interacting.");
 
       // Fluid-fluid interactions
       prm.enter_subsection("fluid-fluid interaction");
@@ -1785,8 +1702,7 @@ namespace Parameters
           prm,
           "surface tension model",
           surface_tension_model,
-          "Model used for the calculation of the surface tension coefficient.",
-          deprecated_surface_tension_model_names);
+          "Model used for the calculation of the surface tension coefficient.");
         surface_tension_parameters.declare_parameters(prm);
 
         // Cahn-Hilliard mobility
@@ -1816,8 +1732,7 @@ namespace Parameters
           prm,
           "surface tension model",
           surface_tension_model,
-          "Model used for the calculation of the surface tension coefficient.",
-          deprecated_surface_tension_model_names);
+          "Model used for the calculation of the surface tension coefficient.");
         surface_tension_parameters.declare_parameters(prm);
 
         // Cahn-Hilliard mobility
@@ -1870,8 +1785,8 @@ namespace Parameters
     prm.enter_subsection("material interaction " +
                          Utilities::int_to_string(id, 1));
     {
-      material_interaction_type = string_to_enum<MaterialInteractionsType>(
-        prm.get("type"), deprecated_material_interactions_type_names, "type");
+      material_interaction_type =
+        string_to_enum<MaterialInteractionsType>(prm.get("type"));
 
       if (material_interaction_type == MaterialInteractionsType::fluid_fluid)
         {
@@ -1890,9 +1805,7 @@ namespace Parameters
 
             // Surface tension
             surface_tension_model = string_to_enum<SurfaceTensionModel>(
-              prm.get("surface tension model"),
-              deprecated_surface_tension_model_names,
-              "surface tension model");
+              prm.get("surface tension model"));
             surface_tension_parameters.parse_parameters(prm, dimensions);
             // Cahn-Hilliard mobility
             mobility_cahn_hilliard_model =
@@ -1916,9 +1829,7 @@ namespace Parameters
 
           // Surface tension
           surface_tension_model = string_to_enum<SurfaceTensionModel>(
-            prm.get("surface tension model"),
-            deprecated_surface_tension_model_names,
-            "surface tension model");
+            prm.get("surface tension model"));
           surface_tension_parameters.parse_parameters(prm, dimensions);
 
           prm.leave_subsection();
@@ -2107,7 +2018,6 @@ namespace Parameters
         "verbosity",
         defaults.verbosity,
         "State whether from the non-linear solver should be printed.",
-        deprecated_verbosity_names(),
         quiet_or_verbose());
       prm.declare_entry("calculate force",
                         Patterns::Tools::Convert<bool>::to_string(
@@ -2151,9 +2061,7 @@ namespace Parameters
   {
     prm.enter_subsection("forces");
     {
-      verbosity             = string_to_enum<Verbosity>(prm.get("verbosity"),
-                                            deprecated_verbosity_names(),
-                                            "verbosity");
+      verbosity             = string_to_enum<Verbosity>(prm.get("verbosity"));
       calculate_force       = prm.get_bool("calculate force");
       calculate_torque      = prm.get_bool("calculate torque");
       force_output_name     = prm.get("force name");
@@ -2464,7 +2372,7 @@ namespace Parameters
         "variable",
         enum_to_string(Variable::temperature),
         Patterns::List(Patterns::Selection(
-          enum_to_selection<Variable>({}, isocontour_variables))),
+          enum_to_selection<Variable>(isocontour_variables))),
         "Variable(s) of monitored isocontour(s). " +
           enum_to_choices<Variable>(isocontour_variables) +
           " Each entry corresponds to a different isocontour. "
@@ -2583,7 +2491,7 @@ namespace Parameters
               "variable",
               enum_to_string(Variable::velocity),
               Patterns::List(Patterns::Selection(
-                enum_to_selection<Variable>({}, probing_point_variables))),
+                enum_to_selection<Variable>(probing_point_variables))),
               "Variable(s) evaluated at the probing point. " +
                 enum_to_choices<Variable>(probing_point_variables) +
                 " When multiple variables are defined, the different variables must "
@@ -2650,7 +2558,6 @@ namespace Parameters
         "verbosity",
         verbosity,
         "State whether from the post-processing values should be printed.",
-        deprecated_verbosity_names(),
         quiet_or_verbose());
 
       prm.declare_entry(
@@ -2846,7 +2753,6 @@ namespace Parameters
                          "monitored fluid with phase change",
                          monitored_fluid_with_phase_change,
                          "Fluid with phase change properties.",
-                         deprecated_fluid_indicator_names(),
                          single_fluid_indicators());
 
       prm.declare_entry(
@@ -2911,8 +2817,7 @@ namespace Parameters
                          "postprocessed fluid",
                          postprocessed_fluid,
                          "Fluid domain used for thermal postprocesses "
-                         "in the heat equation.",
-                         deprecated_fluid_indicator_names());
+                         "in the heat equation.");
 
       prm.declare_entry(
         "calculate barycenter",
@@ -2992,9 +2897,7 @@ namespace Parameters
   {
     prm.enter_subsection("post-processing");
     {
-      verbosity = string_to_enum<Verbosity>(prm.get("verbosity"),
-                                            deprecated_verbosity_names(),
-                                            "verbosity");
+      verbosity = string_to_enum<Verbosity>(prm.get("verbosity"));
 
       calculate_kinetic_energy = prm.get_bool("calculate kinetic energy");
       calculate_enstrophy      = prm.get_bool("calculate enstrophy");
@@ -3038,11 +2941,8 @@ namespace Parameters
       phase_output_name           = prm.get("phase statistics name");
       calculate_temperature_statistics =
         prm.get_bool("calculate temperature statistics");
-      monitored_fluid_with_phase_change =
-        string_to_enum<FluidIndicator>(prm.get(
-                                         "monitored fluid with phase change"),
-                                       deprecated_fluid_indicator_names(),
-                                       "monitored fluid with phase change");
+      monitored_fluid_with_phase_change = string_to_enum<FluidIndicator>(
+        prm.get("monitored fluid with phase change"));
       calculate_algebraic_melt_volume =
         prm.get_bool("calculate algebraic melt volume");
       algebraic_melt_volume_output_name = prm.get("algebraic melt volume name");
@@ -3074,9 +2974,7 @@ namespace Parameters
 
       // Viscous dissipative fluid
       postprocessed_fluid =
-        string_to_enum<FluidIndicator>(prm.get("postprocessed fluid"),
-                                       deprecated_fluid_indicator_names(),
-                                       "postprocessed fluid");
+        string_to_enum<FluidIndicator>(prm.get("postprocessed fluid"));
 
       isocontour_bounding_boxes.parse_parameters(prm);
       probing_points.parse_parameters(prm);
@@ -3098,7 +2996,6 @@ namespace Parameters
           "verbosity",
           defaults.verbosity,
           "State whether the outputs from the non-linear solver should be printed.",
-          deprecated_verbosity_names(),
           quiet_or_verbose());
 
         declare_enum_entry(
@@ -3190,9 +3087,7 @@ namespace Parameters
     {
       prm.enter_subsection(physics_name);
       {
-        verbosity = string_to_enum<Verbosity>(prm.get("verbosity"),
-                                              deprecated_verbosity_names(),
-                                              "verbosity");
+        verbosity = string_to_enum<Verbosity>(prm.get("verbosity"));
 
         solver = string_to_enum<SolverType>(prm.get("solver"));
 
@@ -3428,29 +3323,6 @@ namespace Parameters
     prm.leave_subsection();
   }
 
-  namespace
-  {
-    /// Deprecated strings of the "mg p coarsening type" parameter
-    const DeprecatedEnumNames<
-      MGTransferGlobalCoarseningTools::PolynomialCoarseningSequenceType>
-      deprecated_mg_p_coarsening_type_names = {
-        {"decrease by one",
-         MGTransferGlobalCoarseningTools::PolynomialCoarseningSequenceType::
-           decrease_by_one},
-        {"go to one",
-         MGTransferGlobalCoarseningTools::PolynomialCoarseningSequenceType::
-           go_to_one}};
-
-    /// Deprecated strings of the "mg smoother preconditioner type" parameter
-    const DeprecatedEnumNames<LinearSolver::MultigridSmootherPreconditionerType>
-      deprecated_mg_smoother_preconditioner_type_names = {
-        {"inverse diagonal",
-         LinearSolver::MultigridSmootherPreconditionerType::inverse_diagonal},
-        {"additive schwarz method",
-         LinearSolver::MultigridSmootherPreconditionerType::
-           additive_schwarz_method}};
-  } // namespace
-
   void
   LinearSolver::declare_parameters(ParameterHandler  &prm,
                                    const std::string &physics_name)
@@ -3464,8 +3336,7 @@ namespace Parameters
           prm,
           "verbosity",
           defaults.verbosity,
-          "State whether output from solver runs should be printed.",
-          deprecated_verbosity_names());
+          "State whether output from solver runs should be printed.");
         declare_enum_entry(
           prm,
           "method",
@@ -3629,8 +3500,7 @@ namespace Parameters
         declare_enum_entry(prm,
                            "mg smoother preconditioner type",
                            defaults.mg_smoother_preconditioner_type,
-                           "Preconditioner of smoother.",
-                           deprecated_mg_smoother_preconditioner_type_names);
+                           "Preconditioner of smoother.");
 
         prm.declare_entry("mg smoother chebyshev degree",
                           Patterns::Tools::Convert<unsigned int>::to_string(
@@ -3676,7 +3546,6 @@ namespace Parameters
           "eig estimation verbosity",
           defaults.eig_estimation_verbose,
           "State whether MG should print max and min eigenvalue.",
-          deprecated_verbosity_names(),
           quiet_or_verbose());
 
         declare_enum_entry(prm,
@@ -3699,8 +3568,7 @@ namespace Parameters
         declare_enum_entry(prm,
                            "mg p coarsening type",
                            defaults.mg_p_coarsening_type,
-                           "mg p coarsening type for gcmg.",
-                           deprecated_mg_p_coarsening_type_names);
+                           "mg p coarsening type for gcmg.");
 
         prm.declare_entry("mg p min coarsening degree",
                           Patterns::Tools::Convert<unsigned int>::to_string(
@@ -3736,7 +3604,6 @@ namespace Parameters
                            "mg gmres preconditioner",
                            defaults.mg_gmres_preconditioner,
                            "The preconditioner for the mg gmres solver.",
-                           {},
                            {PreconditionerType::amg, PreconditionerType::ilu});
 
         prm.declare_entry("mg amg use default parameters",
@@ -3749,8 +3616,7 @@ namespace Parameters
           prm,
           "mg verbosity",
           defaults.mg_verbosity,
-          "State whether LSMG or GCMG should print information about levels.",
-          deprecated_verbosity_names());
+          "State whether LSMG or GCMG should print information about levels.");
       }
       prm.leave_subsection();
     }
@@ -3766,9 +3632,7 @@ namespace Parameters
       {
         solver = string_to_enum<SolverType>(prm.get("method"));
 
-        verbosity = string_to_enum<Verbosity>(prm.get("verbosity"),
-                                              deprecated_verbosity_names(),
-                                              "verbosity");
+        verbosity = string_to_enum<Verbosity>(prm.get("verbosity"));
 
         rescale_residual_by_volume = prm.get_bool("rescale residual");
         relative_residual          = prm.get_double("relative residual");
@@ -3818,9 +3682,7 @@ namespace Parameters
 
         this->mg_smoother_preconditioner_type =
           string_to_enum<MultigridSmootherPreconditionerType>(
-            prm.get("mg smoother preconditioner type"),
-            deprecated_mg_smoother_preconditioner_type_names,
-            "mg smoother preconditioner type");
+            prm.get("mg smoother preconditioner type"));
 
         mg_smoother_chebyshev_degree =
           prm.get_integer("mg smoother chebyshev degree");
@@ -3836,9 +3698,7 @@ namespace Parameters
           prm.get_integer("eig estimation cg n iterations");
 
         eig_estimation_verbose =
-          string_to_enum<Verbosity>(prm.get("eig estimation verbosity"),
-                                    deprecated_verbosity_names(),
-                                    "eig estimation verbosity");
+          string_to_enum<Verbosity>(prm.get("eig estimation verbosity"));
 
         mg_coarse_grid_solver = string_to_enum<CoarseGridSolverType>(
           prm.get("mg coarse grid solver"));
@@ -3851,9 +3711,7 @@ namespace Parameters
 
         this->mg_p_coarsening_type = string_to_enum<
           MGTransferGlobalCoarseningTools::PolynomialCoarseningSequenceType>(
-          prm.get("mg p coarsening type"),
-          deprecated_mg_p_coarsening_type_names,
-          "mg p coarsening type");
+          prm.get("mg p coarsening type"));
 
         mg_p_min_coarsening_degree =
           prm.get_integer("mg p min coarsening degree");
@@ -3881,23 +3739,12 @@ namespace Parameters
         mg_amg_use_default_parameters =
           prm.get_bool("mg amg use default parameters");
 
-        mg_verbosity = string_to_enum<Verbosity>(prm.get("mg verbosity"),
-                                                 deprecated_verbosity_names(),
-                                                 "mg verbosity");
+        mg_verbosity = string_to_enum<Verbosity>(prm.get("mg verbosity"));
       }
       prm.leave_subsection();
     }
     prm.leave_subsection();
   }
-
-  namespace
-  {
-    /// Deprecated strings of the mesh adaptation "variable" parameter
-    const DeprecatedEnumNames<Variable> deprecated_adaptation_variable_names = {
-      {"electric field", Variable::electric_field},
-      {"magnetic field", Variable::magnetic_field},
-      {"electromagnetic fields", Variable::electromagnetic_fields}};
-  } // namespace
 
   void
   MeshAdaptation::declare_parameters(ParameterHandler &prm)
@@ -3946,8 +3793,7 @@ namespace Parameters
       prm.declare_entry(
         "variable",
         enum_to_string(Variable::velocity),
-        Patterns::List(Patterns::Selection(
-          enum_to_selection<Variable>(deprecated_adaptation_variable_names))),
+        Patterns::List(Patterns::Selection(enum_to_selection<Variable>())),
         "Variable(s) for error estimation. " + enum_to_choices<Variable>() +
           " For multi-variables refinement, separate the different variables with a comma "
           "(ex/ 'set variable = velocity,temperature')");
@@ -4036,10 +3882,7 @@ namespace Parameters
       for (std::vector<int>::size_type i = 0; i != var_vec.size(); ++i)
         {
           // Parsing variable for this index
-          const Variable variable =
-            string_to_enum<Variable>(var_vec[i],
-                                     deprecated_adaptation_variable_names,
-                                     "variable");
+          const Variable variable = string_to_enum<Variable>(var_vec[i]);
 
           // Parsing strategy for this variable
           MultipleAdaptationParameters adaptation_parameters;
@@ -4210,17 +4053,6 @@ namespace Parameters
     prm.leave_subsection();
   }
 
-  namespace
-  {
-    /// Deprecated strings of the "permeability model" parameter
-    const DeprecatedEnumNames<VelocitySource::PermeabilityModel>
-      deprecated_permeability_model_names = {
-        {"darcy phase change",
-         VelocitySource::PermeabilityModel::darcy_phase_change},
-        {"carman-kozeny phase change",
-         VelocitySource::PermeabilityModel::carman_kozeny_phase_change}};
-  } // namespace
-
   void
   VelocitySource::declare_parameters(ParameterHandler &prm)
   {
@@ -4264,14 +4096,12 @@ namespace Parameters
       declare_enum_entry(prm,
                          "permeability model",
                          defaults.permeability_model,
-                         "Permeability models for phase change modelling.",
-                         deprecated_permeability_model_names);
+                         "Permeability models for phase change modelling.");
 
       declare_enum_entry(prm,
                          "Carman-Kozeny fluid with phase change",
                          defaults.fluid_with_phase_change,
-                         "Select which fluids have phase change.",
-                         deprecated_fluid_indicator_names());
+                         "Select which fluids have phase change.");
 
       prm.declare_entry(
         "Carman-Kozeny division tolerance",
@@ -4299,14 +4129,10 @@ namespace Parameters
         string_to_enum<RotatingFrameType>(prm.get("rotating frame type"));
 
       permeability_model =
-        string_to_enum<PermeabilityModel>(prm.get("permeability model"),
-                                          deprecated_permeability_model_names,
-                                          "permeability model");
+        string_to_enum<PermeabilityModel>(prm.get("permeability model"));
 
       fluid_with_phase_change = string_to_enum<FluidIndicator>(
-        prm.get("Carman-Kozeny fluid with phase change"),
-        deprecated_fluid_indicator_names(),
-        "Carman-Kozeny fluid with phase change");
+        prm.get("Carman-Kozeny fluid with phase change"));
 
       const std::vector<double> permeability_area_values =
         convert_string_to_vector<double>(prm,
@@ -4445,8 +4271,7 @@ namespace Parameters
       "The next three are the blockiness in the x, y, and z directions. "
       "The last is the tolerance of the found surface. "
       "The parameter for an rbf is the file name. "
-      "The parameter for a composite is the file name.",
-      ShapeGenerator::deprecated_shape_type_names<dim>());
+      "The parameter for a composite is the file name.");
 
     prm.declare_entry("shape arguments",
                       "1",
@@ -4946,14 +4771,9 @@ namespace Parameters
               particles[i].pressure_location[2] = pressure_list[2];
             }
 
-          const typename Shape<dim>::ShapeType shape_type =
-            string_to_enum<typename Shape<dim>::ShapeType>(
-              prm.get("type"),
-              ShapeGenerator::deprecated_shape_type_names<dim>(),
-              "type");
+          std::string shape_type          = prm.get("type");
           std::string shape_arguments_str = prm.get("shape arguments");
-          particles[i].initialize_shape(enum_to_string(shape_type),
-                                        shape_arguments_str);
+          particles[i].initialize_shape(shape_type, shape_arguments_str);
 
           particles[i].set_layer_thickening(prm.get_double("layer thickening"));
 
@@ -5091,7 +4911,6 @@ namespace Parameters
         "verbosity",
         defaults.verbosity,
         "State whether from the flow control information should be printed.",
-        deprecated_verbosity_names(),
         quiet_or_verbose());
     }
     prm.leave_subsection();
@@ -5116,9 +4935,7 @@ namespace Parameters
       beta_threshold = prm.get_double("beta threshold");
 
       // Enable printing of flow control information
-      verbosity = string_to_enum<Verbosity>(prm.get("verbosity"),
-                                            deprecated_verbosity_names(),
-                                            "verbosity");
+      verbosity = string_to_enum<Verbosity>(prm.get("verbosity"));
 
       // Enable beta force for particles (CFD-DEM)
       enable_beta_particle = prm.get_bool("enable beta particle");
@@ -5306,8 +5123,7 @@ namespace Parameters
         prm,
         "verbosity",
         verbosity,
-        "State whether from the mortar information should be printed.",
-        deprecated_verbosity_names());
+        "State whether from the mortar information should be printed.");
     }
     prm.leave_subsection();
   }
@@ -5342,9 +5158,7 @@ namespace Parameters
       cell_weight         = prm.get_integer("cell weight");
 
       // Enable printing of mortar information
-      verbosity = string_to_enum<Verbosity>(prm.get("verbosity"),
-                                            deprecated_verbosity_names(),
-                                            "verbosity");
+      verbosity = string_to_enum<Verbosity>(prm.get("verbosity"));
     }
     prm.leave_subsection();
   }
