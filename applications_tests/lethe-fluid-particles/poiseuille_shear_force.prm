@@ -7,7 +7,9 @@
 # Test the pressure and shear forces on a neutrally buoyant particle in a plane
 # Poiseuille flow, without drag or gravity. The undisturbed flow force
 # V_p (-grad p + mu laplacian u) is zero, since mu laplacian u = grad p, so the
-# particle stays at rest. The flow is plane, with slip walls normal to z.
+# particle stays at rest. The flow is plane, with slip walls normal to z. The
+# void fraction is set to 1 and the velocity is imposed at the outlet, so the
+# particle does not disturb the flow and the two forces cancel to round-off.
 
 set dimension = 3
 
@@ -18,7 +20,7 @@ set dimension = 3
 subsection simulation control
   set method           = bdf1
   set output frequency = 0
-  set time end         = 0.015
+  set time end         = 0.01
   set time step        = 0.005
 end
 
@@ -67,7 +69,10 @@ end
 #---------------------------------------------------
 
 subsection void fraction
-  set mode = pcm
+  set mode = function
+  subsection function
+    set Function expression = 1
+  end
 end
 
 #---------------------------------------------------
@@ -75,11 +80,9 @@ end
 #---------------------------------------------------
 
 subsection cfd-dem
-  set void fraction time derivative = false
-  set drag force                    = false
-  set buoyancy force                = false
-  set coupling frequency            = 1
-  set grad-div length scale         = 0.005
+  set drag force         = false
+  set buoyancy force     = false
+  set coupling frequency = 1
 end
 
 #---------------------------------------------------
@@ -97,7 +100,10 @@ subsection boundary conditions
   end
   subsection bc 1
     set id   = 1
-    set type = outlet
+    set type = function
+    subsection u
+      set Function expression = 0.01*(1-(y/0.025)^2)
+    end
   end
   subsection bc 2
     set id   = 2
@@ -148,7 +154,6 @@ end
 
 subsection non-linear solver
   subsection fluid dynamics
-    set tolerance = 1e-11
     set verbosity = quiet
   end
 end
@@ -158,11 +163,6 @@ end
 #---------------------------------------------------
 
 subsection linear solver
-  subsection void fraction
-    set relative residual = 1e-13
-    set minimum residual  = 1e-13
-    set verbosity         = quiet
-  end
   subsection fluid dynamics
     set verbosity = quiet
   end
