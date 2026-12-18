@@ -1,0 +1,74 @@
+Running on 1 MPI rank(s)...
+The particle size distribution of particle type 0 is uniform.
+DEM time step is 2.311074e+03% of Rayleigh time step
+   Number of active cells:       8
+   Number of degrees of freedom: 435
+   Volume of triangulation:      6.250000e-05
+Minimum vertex distance between cell vertices: 1.250000e-02
+Minimum cell size to maximum particle diameter ratio: 5.000000e+00
+-------------------------------------------------------------------
+Initializing DEM parameters
+Warning: expansion of particle-wall contact list is disabled. 
+This feature is useful in geometries with convex boundaries. 
+Finished initializing DEM parameters
+DEM time step is 5.000000e-03 s
+--------------
+Void Fraction
+--------------
+
+*********************************************************************************
+Transient iteration: 1        Time: 0.005    Time step: 0.005    CFL: 0.00401037
+*********************************************************************************
+*********************************************************************
+1 particles of type 0 were inserted, 0 particles of type 0 remaining
+*********************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+----
+DEM
+----
+DEM contact search at dem step 1
+Finished 1 DEM iterations
+---------------------------------------------------------------
+Global continuity equation error: 1.471299e-22 s^-1
+Max local continuity error: 3.253350e-23 s^-1
+--------------------
+Particle statistics
+--------------------
+| Variable                     | Min          | Max           | Average      | Total        | 
+| Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 1.000000e+00 | 
+| Velocity magnitude           | 9.487898e-20 | 9.487898e-20  | 9.487898e-20 | 9.487898e-20 | 
+| Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
+| Translational kinetic energy | 3.682381e-44 | 3.682381e-44  | 3.682381e-44 | 3.682381e-44 | 
+| Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
+
+*********************************************************************************
+Transient iteration: 2        Time: 0.01     Time step: 0.005    CFL: 0.00401037
+*********************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+----
+DEM
+----
+DEM contact search at dem step 1
+Finished 1 DEM iterations
+---------------------------------------------------------------
+Global continuity equation error: 1.471299e-22 s^-1
+Max local continuity error: 3.253350e-23 s^-1
+--------------------
+Particle statistics
+--------------------
+| Variable                     | Min          | Max           | Average      | Total        | 
+| Contact list generation      | 0.000000e+00 | 1.000000e+00  | 1.000000e+00 | 2.000000e+00 | 
+| Velocity magnitude           | 1.897580e-19 | 1.897580e-19  | 1.897580e-19 | 1.897580e-19 | 
+| Angular velocity magnitude   | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 
+| Translational kinetic energy | 1.472952e-43 | 1.472952e-43  | 1.472952e-43 | 1.472952e-43 | 
+| Rotational kinetic energy    | 0.000000e+00 | 2.225074e-308 | 0.000000e+00 | 0.000000e+00 | 

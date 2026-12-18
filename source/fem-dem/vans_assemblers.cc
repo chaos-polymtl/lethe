@@ -2166,12 +2166,11 @@ VANSAssemblerShearForce<dim, PropertiesIndex>::
       auto particle_properties = particle.get_properties();
 
       // Shear Force
-      shear_force = -(M_PI *
-                      Utilities::fixed_power<dim>(
-                        particle_properties[PropertiesIndex::dp]) /
-                      (2 * dim)) *
-                    kinematic_viscosity[i_particle] *
-                    velocity_laplacians[i_particle];
+      shear_force =
+        (M_PI *
+         Utilities::fixed_power<dim>(particle_properties[PropertiesIndex::dp]) /
+         (2 * dim)) *
+        kinematic_viscosity[i_particle] * velocity_laplacians[i_particle];
 
       for (int d = 0; d < dim; ++d)
         {
