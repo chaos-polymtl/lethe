@@ -255,31 +255,26 @@ particle_solid_surface_fine_search(
                ++particle)
             {
               // Discard the particle if its gap with the triangle is larger
-              // than the threshold, that is, if its center is farther from the
-              // triangle than the radius of the particle plus the threshold
+              // than the threshold, that is, if the center of the particle is
+              // farther from the triangle than the radius of the particle plus
+              // the distance threshold
               const Point<dim> particle_location = particle->get_location();
-              const double     largest_distance =
+              const double     this_particle_threshold =
                 0.5 * particle->get_properties()[PropertiesIndex::dp] +
                 distance_threshold;
 
-              // Most candidates are far from the plane of the triangle, which
-              // is closer to them than the triangle itself. The projection
-              // returns right away, with is_close_to_plane set to false, if the
-              // particle is farther than largest_distance from the plane.
-              // Otherwise, it gives the point of the triangle closest to the
-              // particle.
-              const auto [is_close_to_plane,
+              const auto [under_threshold,
                           projection_point,
                           normal_vector,
                           contact_indicator] =
                 LetheGridTools::find_particle_triangle_projection(
-                  triangle_data, particle_location, largest_distance);
+                  triangle_data, particle_location, this_particle_threshold);
 
-              if (!is_close_to_plane)
+              if (!under_threshold)
                 continue;
 
-              if (point_nd_to_3d(particle_location)
-                    .distance(projection_point) >= largest_distance)
+              if (point_nd_to_3d(particle_location).distance(projection_point) >
+                  this_particle_threshold)
                 continue;
 
               // If this is its first kept particle, the current triangle map

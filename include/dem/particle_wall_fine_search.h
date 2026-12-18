@@ -67,9 +67,18 @@ particle_floating_wall_fine_search(
  * search. Every contact candidate is stored inside a map specific to the
  * triangle.
  *
- * A contact candidate that was in the previous fine search of the solid
- * surface keeps its contact information, which holds the history of the contact
- * (tangential displacement and rolling resistance spring torque).
+ * Once the triangle, or its contact candidates, have move too much, the
+ * contact candidates need to be updated. We do this for many reason :
+ *  - We do not want to check the overlap with particles that are now far from
+ *  the triangle.
+ *  - It is possible that a new particle should be considered as a contact
+ *  candidate and we do not want to miss a contact.
+ *
+ * When we update the contact candidates of a triangle, it is possible that
+ * some of its current contact candidates are actually in contact with that
+ * same triangle. Thus, we need to transfer the contact information
+ * (tangential displacement and rolling resistance spring torque, etc.) to the
+ * new contact candidate list.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the
@@ -81,11 +90,12 @@ particle_floating_wall_fine_search(
  * candidates of the triangle of the pair.
  * @param[in] particle_handler Particle handler that gives the particles located
  * in each background cell.
- * @param[in] distance_threshold Largest gap (center_distance >= radius + distance_threshold) between a particle and a triangle
- * for which the particle is kept as a contact candidate of the triangle. It
- * must be larger than the largest gap at which a force is computed, plus the
- * largest distance the particle and the solid surface can travel toward each
- * other before the next fine search.
+ * @param[in] distance_threshold Largest gap (center_distance >= radius +
+ * distance_threshold) between a particle and a triangle for which the particle
+ * is kept as a contact candidate of the triangle. It must be larger than the
+ * largest gap at which a force is computed, plus the largest distance the
+ * particle and the solid surface can travel toward each other before the next
+ * fine search.
  * @param[in,out] triangle_particles_potentially_in_contact_map The contact
  * candidates of each triangle of the solid surface and their contact
  * information. The contact candidates of the previous fine search are replaced
