@@ -177,6 +177,21 @@ private:
   move_solid_objects();
 
   /**
+   * @brief Execute the fine search of a solid surface, with the background
+   * cell candidates of the last broad search, and restart the monitoring of
+   * the displacement of the solid surface.
+   *
+   * A particle is kept as a contact candidate of a triangle if their gap is
+   * smaller than the gap at which the contact force model computes a force,
+   * plus the distance the particle and the solid surface may each travel
+   * before the next fine search, maximum_displacement_between_fine_searches.
+   *
+   * @param[in] solid_index Index of the solid surface.
+   */
+  void
+  execute_particle_solid_surface_fine_search(const unsigned int solid_index);
+
+  /**
    * @brief Update solid objects temperatures.
    */
   void
@@ -361,6 +376,12 @@ private:
    *        \f$(\text{neighborhood_threshold} * D_{p,max})^2\f$.
    */
   double neighborhood_threshold_squared;
+
+  /**
+   * @brief If a vertex move more than the distance, the particle -
+   * solid surface fine search is triggered.
+   */
+  double maximum_displacement_between_fine_searches;
 
   /**
    * @brief The maximum particle diameter.

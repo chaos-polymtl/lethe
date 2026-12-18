@@ -384,7 +384,8 @@ void
 DEMContactManager<dim, PropertiesIndex>::
   execute_particle_solid_surface_fine_search(
     const Particles::ParticleHandler<dim> &particle_handler,
-    const unsigned int                     solid_index)
+    const unsigned int                     solid_index,
+    const double                           min_distance_threshold)
 {
   // This is a vector of map.
   // Each solid surface has its own map.
@@ -400,10 +401,11 @@ DEMContactManager<dim, PropertiesIndex>::
   triangles_to_their_particles_potentially_in_contact.resize(
     background_cell_candidates_for_each_triangles_of_each_solid_surface.size());
 
-  particle_solid_surface_fine_search<dim>(
+  particle_solid_surface_fine_search<dim, PropertiesIndex>(
     background_cell_candidates_for_each_triangles_of_each_solid_surface
       [solid_index],
     particle_handler,
+    min_distance_threshold,
     triangles_to_their_particles_potentially_in_contact[solid_index]);
 }
 

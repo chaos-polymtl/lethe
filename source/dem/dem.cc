@@ -30,6 +30,7 @@
 
 #include <sys/stat.h>
 
+#include <algorithm>
 #include <numbers>
 #include <ranges>
 #include <sstream>
@@ -350,6 +351,13 @@ DEMSolver<dim, PropertiesIndex>::setup_triangulation_dependent_parameters()
               (parameters.model_parameters.neighborhood_threshold - 1) *
               maximum_particle_diameter * 0.5));
 
+  // Largest distance a particle may travel between two particle-solid surface
+  // fine searches.
+  maximum_displacement_between_fine_searches =
+    std::max(smallest_contact_search_criterion,
+             (parameters.model_parameters.neighborhood_threshold - 1) *
+               maximum_particle_diameter * 0.5);
+
   // Find the smallest cell size and use this as the floating mesh mapping
   // criterion. The edge case comes when the cells are completely square/cubic.
   // In that case, every side of a cell is 2^-0.5 or 3^-0.5 times the
@@ -644,15 +652,43 @@ DEMSolver<dim, PropertiesIndex>::move_solid_objects()
 
   // Move the solid triangulations, previous time must be used here
   // instead of current time.
-  for (auto &solid_object : solid_surfaces)
-    solid_object->move_solid_triangulation(
-      simulation_control->get_time_step(),
-      simulation_control->get_previous_time());
+  for (unsigned int solid_index = 0; solid_index < solid_surfaces.size();
+       ++solid_index)
+    {
+      solid_surfaces[solid_index]->move_solid_triangulation(
+        simulation_control->get_time_step(),
+        simulation_control->get_previous_time());
+
+      // If a solid surface has move too much since the last fine search, a new
+      // fine search is triggered.
+      if (solid_surfaces[solid_index]
+            ->get_vertex_max_displacement_since_fine_search() >
+          maximum_displacement_between_fine_searches)
+        execute_particle_solid_surface_fine_search(solid_index);
+    }
 
   for (auto &solid_object : solid_volumes)
     solid_object->move_solid_triangulation(
       simulation_control->get_time_step(),
       simulation_control->get_previous_time());
+}
+
+template <int dim, typename PropertiesIndex>
+void
+DEMSolver<dim, PropertiesIndex>::execute_particle_solid_surface_fine_search(
+  const unsigned int solid_index)
+{
+  const double min_distance_threshold =
+    2. * maximum_displacement_between_fine_searches -
+    particle_wall_contact_force_object
+      ->get_force_calculation_threshold_distance();
+
+  contact_manager.execute_particle_solid_surface_fine_search(
+    particle_handler, solid_index, min_distance_threshold);
+
+  // The contact candidates were found at the current position of the solid
+  // surface
+  solid_surfaces[solid_index]->reset_fine_search_displacement_monitoring();
 }
 
 template <int dim, typename PropertiesIndex>
@@ -780,12 +816,11 @@ DEMSolver<dim, PropertiesIndex>::execute_contact_detection_and_search()
         simulation_control->get_current_time(),
         neighborhood_threshold_squared);
 
-      // Execute the fine search of the particle-triangle pairs of the solid
-      // surfaces with the new candidates of the broad search
+      // Execute the fine search of the solid surfaces with the new background
+      // cell candidates of the broad search
       for (unsigned int solid_index = 0; solid_index < solid_surfaces.size();
            ++solid_index)
-        contact_manager.execute_particle_solid_surface_fine_search(
-          particle_handler, solid_index);
+        execute_particle_solid_surface_fine_search(solid_index);
 
       // Updating number of contact builds
       contact_build_number++;
