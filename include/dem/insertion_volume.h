@@ -64,7 +64,7 @@ public:
   virtual void
   serialize(boost::archive::text_oarchive &ar) override
   {
-    ar & particles_of_each_type_remaining & current_inserting_particle_type;
+    ar &particles_of_each_type_remaining &current_inserting_particle_type;
   }
 
   /**
@@ -76,7 +76,7 @@ public:
   virtual void
   deserialize(boost::archive::text_iarchive &ar) override
   {
-    ar & particles_of_each_type_remaining & current_inserting_particle_type;
+    ar &particles_of_each_type_remaining &current_inserting_particle_type;
   }
 
 private:
