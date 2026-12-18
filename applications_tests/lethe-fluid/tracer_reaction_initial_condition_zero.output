@@ -8,7 +8,7 @@ Running on 1 MPI rank(s)...
 Steady iteration:        1/3
 *****************************
 L2 error velocity: 3.808975e-03
-L2 error tracer: 1.519653e-06
+L2 error tracer: 1.518353e-06
 
 *****************************
 Steady iteration:        2/3
@@ -18,7 +18,7 @@ Steady iteration:        2/3
    Volume of triangulation:      1.000000e+00
    Number of tracer degrees of freedom: 1089
 L2 error velocity: 9.623156e-04
-L2 error tracer: 9.477930e-08
+L2 error tracer: 9.437058e-08
 
 *****************************
 Steady iteration:        3/3
@@ -28,12 +28,12 @@ Steady iteration:        3/3
    Volume of triangulation:      1.000000e+00
    Number of tracer degrees of freedom: 4225
 L2 error velocity: 2.415048e-04
-L2 error tracer: 5.913786e-09
+L2 error tracer: 5.888208e-09
 cells  error_velocity    error_pressure   
   256 3.808975e-03    - 1.772614e-02    - 
  1024 9.623156e-04 1.98 5.122861e-03 1.79 
  4096 2.415048e-04 1.99 1.490588e-03 1.78 
 cells   error_tracer    
-  256 1.519653e-06    - 
- 1024 9.477930e-08 4.00 
- 4096 5.913786e-09 4.00 
+  256 1.518353e-06    - 
+ 1024 9.437058e-08 4.01 
+ 4096 5.888208e-09 4.00 

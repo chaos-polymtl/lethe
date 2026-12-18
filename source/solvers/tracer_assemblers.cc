@@ -804,7 +804,10 @@ TracerAssemblerReaction<dim>::assemble_matrix(
             {
               const auto &phi_C_j = scratch_data.phi[q][j];
 
-              local_matrix(i, j) += reaction_coeff * phi_C_i * phi_C_j * JxW;
+              local_matrix(i, j) +=
+                (reaction_coeff +
+                 scratch_data.grad_tracer_reaction_prefactor[q] * C) *
+                phi_C_i * phi_C_j * JxW;
             }
         }
     } // end loop on quadrature points
