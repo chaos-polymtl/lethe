@@ -6,7 +6,7 @@
 Parameters Guide
 ##########################
 
-Launching an application requires an executable of the required solver, and a parameters file (with extension ``.prm``). The parameter file controls all aspects of Lethe and drives the simulation. The parameter file is structured with different subsections, as explained in the following: 
+Launching an application requires an executable of the required solver, and a parameters file (with extension ``.prm``). The parameter file controls all aspects of Lethe and drives the simulation. The parameter file is structured with different subsections, as explained in the following:
 
 .. toctree::
     :maxdepth: 1
@@ -69,7 +69,7 @@ Lethe also has a few head level parameters that are compatible with all applicat
       * ``\b``: Backspace
       * ``\v``: Vertical tab
 
-.. tip:: 
+.. tip::
 	The complete options for the parameters file, with information regarding the parameters that can be used, can be obtained by doing the following:
 
 	* Go to ``/lethe/build/applications/navier_stokes_parameter_template/``
@@ -81,9 +81,6 @@ Lethe also has a few head level parameters that are compatible with all applicat
 	* The parameters are established one by one using the following syntax: ``set parameter name = value``
 	* Comments are preceded by the sharp symbol (e.g. ``#comment``)
 	* The parameter file format has a sanity checking mechanism in place and will throw an error if an unknown parameter or an invalid value is entered.
-
-.. warning::
-  The parameters which select an option among a list take the name of the option as it is written in the code, without spaces or hyphens (e.g. ``set verbosity = extra_verbose``, ``set type = function_weak``, ``set rheological model = powerlaw``). The values used before version 1.3.0 (e.g. ``extra verbose``, ``function weak``, ``power-law``) were deprecated in version 1.3.0 and are no longer accepted. This also applies to the shape types given in composite shape files and particle files (e.g. ``hyper_rectangle``).
 
 .. warning::
   The radioactive particle-tracking (RPT) applications of Lethe has been migrated to a separate repository which is available `here <https://github.com/chaos-polymtl/lethe-rpt>`_.
