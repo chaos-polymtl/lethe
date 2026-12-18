@@ -533,6 +533,8 @@
   # QMOM postprocessing
   set calculate qmom statistics = false
   set qmom statistics name      = qmom_statistics
+  set calculate qmom flow rate  = false
+  set qmom flow rate name       = qmom_flow_rate
 
   # Thermal postprocessing
   set postprocessed fluid               = both
@@ -756,27 +758,44 @@ end
 <section id="multiphysics-post-processing">
 <h2>Multiphysics Post-processing<a class="headerlink" href="#multiphysics-post-processing" title="Link to this heading">#</a></h2>
 <ul>
-<li><dl>
-<dt><code class="docutils literal notranslate"><span class="pre">calculate</span> <span class="pre">tracer</span> <span class="pre">statistics</span></code>: controls if calculation of tracer statistics is enabled. Statistics include: minimum, maximum, average and standard-deviation.</dt><dd><div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Do not forget to <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">tracer</span> <span class="pre">=</span> <span class="pre">true</span></code> in the <a class="reference internal" href="multiphysics.html"><span class="doc">Multiphysics</span></a> subsection of the <code class="docutils literal notranslate"><span class="pre">.prm</span></code>.</p>
-</div>
-<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">calculate</span> <span class="pre">tracer</span> <span class="pre">statistics</span></code>: controls if calculation of tracer statistics is enabled. Statistics include: minimum, maximum, average and standard-deviation.</p>
+<blockquote>
+<div><ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">tracer</span> <span class="pre">statistics</span> <span class="pre">name</span></code>: output filename for tracer statistics calculations.</p></li>
 </ul>
-</dd>
-</dl>
+</div></blockquote>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calculate</span> <span class="pre">qmom</span> <span class="pre">statistics</span></code>: controls if calculation of the statistics of the scalars and moments of the QMOM physics is enabled. Statistics include: minimum, maximum, average and standard-deviation of each scalar and moment. The output table has one column per statistic and per field, named after the field, for example <code class="docutils literal notranslate"><span class="pre">moment_0_average</span></code>.</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">calculate</span> <span class="pre">tracer</span> <span class="pre">flow</span> <span class="pre">rate</span></code>: controls if the tracer flow rate through every boundary is calculated. For every boundary <span class="math notranslate nohighlight">\(\Gamma\)</span>, the tracer flow rate <span class="math notranslate nohighlight">\(F\)</span> is the sum of its diffusive and advective fluxes:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[F = \int_{\Gamma} \left( D \nabla \phi \cdot \mathbf{n} - \phi \, \mathbf{u} \cdot \mathbf{n} \right) d \Gamma\]</div>
+</div>
+<p>with <span class="math notranslate nohighlight">\(\phi\)</span> the tracer concentration inside the domain, <span class="math notranslate nohighlight">\(D\)</span> the tracer diffusivity, <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> the velocity and <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> the outward normal vector, so that the flow rate is positive where the tracer enters the domain.</p>
 <blockquote>
-<div><div class="admonition warning">
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tracer</span> <span class="pre">flow</span> <span class="pre">rate</span> <span class="pre">name</span></code>: output filename for tracer flow rate calculations.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">calculate</span> <span class="pre">qmom</span> <span class="pre">statistics</span></code>: controls if calculation of the statistics of the scalars and moments of the QMOM physics is enabled. Statistics include: minimum, maximum, average and standard-deviation of each scalar and moment. The output table has one column per statistic and per field, named after the field, for example <code class="docutils literal notranslate"><span class="pre">moment_0_average</span></code>.</p></li>
+</ul>
+<div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Do not forget to <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">qmom</span> <span class="pre">=</span> <span class="pre">true</span></code> in the <a class="reference internal" href="multiphysics.html"><span class="doc">Multiphysics</span></a> subsection of the <code class="docutils literal notranslate"><span class="pre">.prm</span></code>.</p>
-</div>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">qmom</span> <span class="pre">statistics</span> <span class="pre">name</span></code>: output filename for QMOM statistics calculations.</p></li>
 </ul>
-</div></blockquote>
+</div>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">calculate</span> <span class="pre">qmom</span> <span class="pre">flow</span> <span class="pre">rate</span></code>: controls if the flow rates of the QMOM scalars and moments through every boundary are calculated. For every boundary <span class="math notranslate nohighlight">\(\Gamma\)</span>, the output file has the volumetric flow rate <span class="math notranslate nohighlight">\(Q\)</span> and the flow rate <span class="math notranslate nohighlight">\(F_c\)</span> of every scalar and moment <span class="math notranslate nohighlight">\(\zeta_c\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[Q = \int_{\Gamma} \mathbf{u} \cdot \mathbf{n} \, d \Gamma, \qquad F_c = \int_{\Gamma} \zeta_c \, \mathbf{u} \cdot \mathbf{n} \, d \Gamma\]</div>
+</div>
+<p>with <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> the velocity and <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> the outward normal vector, so that the flow rates are positive where the flow leaves the domain. <span class="math notranslate nohighlight">\(\zeta_c\)</span> is the value of the scalar or moment inside the domain.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">qmom</span> <span class="pre">flow</span> <span class="pre">rate</span> <span class="pre">name</span></code>: output filename for QMOM flow rates calculations.</p></li>
+</ul>
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">postprocessed</span> <span class="pre">fluid</span></code>: fluid domain used for thermal postprocesses. Choices are<span class="classifier"><code class="docutils literal notranslate"><span class="pre">fluid_0</span></code>, <code class="docutils literal notranslate"><span class="pre">fluid_1</span></code>, or <code class="docutils literal notranslate"><span class="pre">both</span></code> (default).</span></dt><dd><ul class="simple">
