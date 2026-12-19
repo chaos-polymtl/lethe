@@ -15,3 +15,5 @@ Heat Transfer
     static-irradiation/static-irradiation
     concentric-heat-exchanger/concentric-heat-exchanger
     cylinder-cooling/cylinder-cooling
+
+.. example-gallery:: multiphysics/heat-transfer

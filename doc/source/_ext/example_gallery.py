@@ -6,9 +6,10 @@
 All the information comes from ``examples/examples.yaml``. The extension
 provides two directives:
 
-``.. example-gallery:: [category]``
+``.. example-gallery:: [category[/subcategory]]``
     A grid of cards (thumbnail, title, description and badges), optionally
-    restricted to one category. ``_static/example_gallery.js`` adds the filters.
+    restricted to one category or subcategory. ``_static/example_gallery.js``
+    adds the filters.
 
 ``.. example-overview::``
     A graphviz diagram of the categories and subcategories with the number of
@@ -68,6 +69,7 @@ def load_metadata(app):
 
     categories = {c["id"]: c for c in metadata["categories"]}
     topics = metadata["topics"]
+    solvers = metadata["solvers"]
     seen = set()
     # Entries that cannot be placed in the gallery are reported and dropped.
     valid_examples = []
@@ -104,6 +106,11 @@ def load_metadata(app):
                 logger.warning("%s: example %s has the unknown topic '%s'; "
                                "use one of: %s, or add it to 'topics'", path,
                                name, topic, ", ".join(topics))
+        for solver in example["solvers"]:
+            if solver not in solvers:
+                logger.warning("%s: example %s has the unknown solver '%s'; "
+                               "use one of: %s, or add it to 'solvers'", path,
+                               name, solver, ", ".join(solvers))
         thumbnail = example.get("thumbnail")
         if thumbnail and not (path.parent / thumbnail).is_file():
             logger.warning("%s: thumbnail %s of example %s does not exist",
@@ -177,7 +184,7 @@ def doc_reference(refdoc, target, text):
 
 
 class ExampleGallery(SphinxDirective):
-    """Grid of example cards, optionally restricted to one category."""
+    """Grid of example cards, optionally restricted to one (sub)category."""
 
     optional_arguments = 1
 
@@ -186,16 +193,28 @@ class ExampleGallery(SphinxDirective):
         metadata = load_metadata(app)
         self.env.note_dependency(str(metadata_path(app)))
         categories = {c["id"]: c for c in metadata["categories"]}
-        category = self.arguments[0] if self.arguments else None
-        if category is not None and category not in categories:
+        category, _, subcategory = (self.arguments[0] if self.arguments
+                                    else "").partition("/")
+        if category and category not in categories:
             raise self.error(f"Unknown example category '{category}'; use "
                              f"one of: {', '.join(categories)}")
+        if subcategory:
+            subcategories = [
+                s["id"] for s in categories[category].get("subcategories", [])
+            ]
+            if subcategory not in subcategories:
+                raise self.error(
+                    f"Unknown subcategory '{subcategory}' of example category "
+                    f"'{category}'; use one of: "
+                    f"{', '.join(subcategories) or 'none'}")
 
         gallery = nodes.container(classes=["example-gallery"])
-        if category is None:
+        if not category:
             gallery["classes"].append("example-gallery-all")
         for example in metadata["examples"]:
-            if category is not None and example["category"] != category:
+            if category and example["category"] != category:
+                continue
+            if subcategory and example.get("subcategory") != subcategory:
                 continue
             gallery += self.card(example, categories, metadata["topics"])
         return [gallery]

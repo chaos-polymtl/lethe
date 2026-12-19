@@ -17,3 +17,5 @@ CLS
     3d-dam-break/3d-dam-break
     water-injection-in-a-closed-cell/water-injection-in-a-closed-cell
     air-bubble-compression/air-bubble-compression
+
+.. example-gallery:: multiphysics/cls

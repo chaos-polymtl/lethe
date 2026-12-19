@@ -142,7 +142,7 @@ Throughout the documentation, you may notice that the different pages follow a c
 
     These subheadings can take the singular or plural form depending on the example. Feel free to adapt them and add more layers to structure your own examples.
 
-- Every example page is listed in the ``toctree`` of its category and has an entry in ``doc/source/examples/examples.yaml``, which generates the example gallery and the overview diagram of the :doc:`../examples/examples` page. The entry gives the title, a one-sentence description, the category, the dimension, the solvers, the topics and, optionally, a thumbnail image. The comments at the top of the file describe each field. The documentation build fails if an example page has no entry, or if an entry uses an unknown category or topic.
+- Every example page is listed in the ``toctree`` of its category and has an entry in ``doc/source/examples/examples.yaml``, which generates the example gallery and the overview diagram of the :doc:`../examples/examples` page. The entry gives the title, a one-sentence description, the category, the dimension, the solvers, the topics and, optionally, a thumbnail image. The comments at the top of the file describe each field. The documentation build fails if an example page has no entry, or if an entry uses an unknown category, topic or solver. To show the cards of a category or subcategory on its own page, add ``.. example-gallery:: <category>`` or ``.. example-gallery:: <category>/<subcategory>`` at the end of the page.
 
 Equations
 ---------

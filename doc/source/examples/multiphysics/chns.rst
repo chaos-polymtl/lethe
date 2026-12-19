@@ -10,3 +10,5 @@ CHNS
     jurins-law/jurins-law
     bubble-detachment-shear-flow/bubble-detachment-shear-flow
 
+
+.. example-gallery:: multiphysics/chns

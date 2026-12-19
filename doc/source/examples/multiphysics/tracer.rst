@@ -8,3 +8,5 @@ Tracer
     :titlesonly:
 
     tracer-in-static-mixer/tracer-in-static-mixer
+
+.. example-gallery:: multiphysics/tracer
