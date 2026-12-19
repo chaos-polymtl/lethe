@@ -266,9 +266,9 @@ public:
   std::array<const VectorType *, n_averaged_fields>
   get_averaged_fields()
   {
-    return {average_velocities.get_average_velocities().get(),
-            &average_velocities.get_reynolds_normal_stresses(),
-            &average_velocities.get_reynolds_shear_stresses()};
+    return {{average_velocities.get_average_velocities().get(),
+             &average_velocities.get_reynolds_normal_stresses(),
+             &average_velocities.get_reynolds_shear_stresses()}};
   }
 
   /// Communicator of the processes.
@@ -320,9 +320,9 @@ compare(AveragingProblem<dim, VectorType> &restarted,
         const std::string                 &label)
 {
   const std::array<std::string, n_averaged_fields> names = {
-    "average velocities and pressure",
-    "Reynolds normal stresses",
-    "Reynolds shear stresses"};
+    {"average velocities and pressure",
+     "Reynolds normal stresses",
+     "Reynolds shear stresses"}};
   const std::array<const VectorType *, n_averaged_fields> restarted_fields =
     restarted.get_averaged_fields();
   const std::array<const VectorType *, n_averaged_fields> uninterrupted_fields =
