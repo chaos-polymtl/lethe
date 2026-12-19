@@ -50,7 +50,7 @@ namespace Parameters
       "qcm smoothing length",
       Patterns::Tools::Convert<double>::to_string(qcm_smoothing_length),
       Patterns::Double(),
-      "The smoothing length of the QCM filter. With the spherical filter, half of this value is the averaging-sphere radius; with the gaussian filter, half of this value is the standard deviation sigma.");
+      "The smoothing length of the QCM filter. Half of this value is the averaging-sphere radius with the spherical filter, the standard deviation sigma with the gaussian filter and the support radius H with the wendland_c2 filter.");
 
     prm.declare_entry(
       "qcm sphere equal cell volume",
@@ -62,7 +62,7 @@ namespace Parameters
       prm,
       "qcm filter type",
       qcm_filter_type,
-      "Filter kernel used by the QCM to weigh particle contributions. With 'spherical' (default), half of 'qcm smoothing length' is the averaging-sphere radius. With 'gaussian', half of 'qcm smoothing length' is the standard deviation sigma of the Gaussian; sigma should be small compared to the QCM neighbor-cell stencil reach to avoid silent truncation bias.");
+      "Filter kernel used by the QCM to weigh particle contributions. With 'spherical' (default), half of 'qcm smoothing length' is the averaging-sphere radius. With 'gaussian', half of 'qcm smoothing length' is the standard deviation sigma of the Gaussian; sigma should be small compared to the QCM neighbor-cell stencil reach to avoid silent truncation bias. With 'wendland_c2', half of 'qcm smoothing length' is the support radius H of the compactly supported Wendland C2 kernel; H should not exceed the QCM neighbor-cell stencil reach.");
 
     declare_enum_entry(
       prm,

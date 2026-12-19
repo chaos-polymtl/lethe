@@ -41,22 +41,26 @@ namespace Parameters
    * @brief Filter kernel used by the Quadrature-Centered Method (QCM) to weigh
    * particle contributions onto the mesh.
    *
-   * The characteristic length of the filter is taken from
-   * VoidFractionParameters::qcm_smoothing_length and
-   * VoidFractionParameters::qcm_sphere_equal_cell_volume, with the
-   * interpretation depending on the filter:
-   * - spherical: half of qcm_smoothing_length is the averaging-sphere radius.
-   * - gaussian:  half of qcm_smoothing_length is the Gaussian standard
-   *   deviation sigma. Note that the Gaussian has non-compact support; sigma
-   *   should be small relative to the QCM neighbor-cell stencil reach to avoid
-   *   silent truncation bias.
+   * The characteristic length \f$ \ell \f$ of the filter is half of
+   * VoidFractionParameters::qcm_smoothing_length or, if no smoothing length
+   * is given, is calculated from the cell measure (see
+   * VoidFractionParameters::qcm_sphere_equal_cell_volume). Its meaning
+   * depends on the filter:
+   * - spherical: \f$ \ell \f$ is the averaging-sphere radius \f$ R \f$.
+   * - gaussian: \f$ \ell \f$ is the standard deviation \f$ \sigma \f$. The
+   *   Gaussian has non-compact support and is truncated by the QCM
+   *   neighbor-cell stencil.
+   * - wendland_c2: \f$ \ell \f$ is the support radius \f$ H \f$ beyond which
+   *   the kernel vanishes.
    */
   enum class QCMFilterType
   {
     /// Spherical indicator (heaviside) filter (default, original QCM).
     spherical,
     /// Gaussian filter parametrised by a standard deviation sigma.
-    gaussian
+    gaussian,
+    /// Wendland C2 filter with a compact support of radius H.
+    wendland_c2
   };
 
   /**
@@ -204,10 +208,10 @@ namespace Parameters
     /// Refinement factor applied to the particle radius for void fraction.
     unsigned int particle_refinement_factor = 0;
 
-    /// Smoothing length used in the quadrature centered method. For the
-    /// spherical filter, half of this value is the averaging-sphere radius;
-    /// for the gaussian filter, half of this value is the standard deviation
-    /// sigma.
+    /// Smoothing length used in the quadrature centered method. Half of this
+    /// value is the averaging-sphere radius for the spherical filter, the
+    /// standard deviation sigma for the gaussian filter and the support radius
+    /// H for the wendland_c2 filter.
     double qcm_smoothing_length = 0;
 
     /// Use a sphere volume equal to the cell volume in QCM.
@@ -217,7 +221,8 @@ namespace Parameters
     /// mesh. The characteristic length of the filter is taken from
     /// qcm_smoothing_length (and qcm_sphere_equal_cell_volume when no length
     /// is set). For spherical, the length is the averaging-sphere radius. For
-    /// gaussian, the length is the standard deviation sigma.
+    /// gaussian, the length is the standard deviation sigma. For wendland_c2,
+    /// the length is the support radius H.
     QCMFilterType qcm_filter_type = QCMFilterType::spherical;
 
     /// Quadrature rule used for void fraction integration.
