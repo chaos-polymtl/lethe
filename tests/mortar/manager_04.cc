@@ -188,7 +188,8 @@ main(int argc, char **argv)
       TrilinosWrappers::SparsityPattern dsp;
 
       dsp.reinit(dof_handler.locally_owned_dofs(),
-                 dof_handler.get_mpi_communicator());
+                 dof_handler.get_mpi_communicator(),
+                 0);
 
       DoFTools::make_flux_sparsity_pattern(dof_handler, dsp, constraints);
 
@@ -325,7 +326,8 @@ main(int argc, char **argv)
       TrilinosWrappers::SparsityPattern dsp;
 
       dsp.reinit(dof_handler.locally_owned_dofs(),
-                 dof_handler.get_mpi_communicator());
+                 dof_handler.get_mpi_communicator(),
+                 0);
 
       DoFTools::make_flux_sparsity_pattern(dof_handler, dsp, constraints);
       coupling_operator.add_sparsity_pattern_entries(dsp);

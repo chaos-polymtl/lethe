@@ -292,7 +292,11 @@ test(const unsigned int n_refinements, const unsigned int fe_degree_fine)
                                 constraints[l + 1],
                                 constraints[l]);
 
+#if DEAL_II_VERSION_GTE(9, 8, 0)
+      MGTransferMatrixFree<dim, Number> transfer(
+#else
       MGTransferGlobalCoarsening<dim, VectorType> transfer(
+#endif
         transfers, [&](const auto l, auto &vec) {
           operators[l].initialize_dof_vector(vec);
         });

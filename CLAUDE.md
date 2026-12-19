@@ -103,7 +103,8 @@ example check ignore `doc/`, `release_notes/` and `contrib/`.
 - Debug build + full `ctest`.
 - Release build + `ctest` against deal.II master **and v9.7.1**: guard newer
   deal.II APIs with `#if DEAL_II_VERSION_GTE(9, 8, 0)`.
-- GCC Debug with `-Werror -pedantic-errors`, **including `prototypes/`**.
+- GCC Debug with `-Werror -pedantic-errors`, **including `prototypes/` and the
+  unit tests in `tests/`** (`ninja all compile_test_executables`).
 - `-DLETHE_USE_LDV=ON`: use `GlobalVectorType` / `GlobalBlockVectorType`
   (`include/core/vector.h`), never a hard-coded Trilinos vector.
 - QMOMKit build with `-Werror` and the `qmomkit*` tests.

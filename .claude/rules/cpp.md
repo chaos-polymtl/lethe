@@ -91,7 +91,8 @@ checks and the reasons for each exclusion are in `.clang-tidy`. Common triggers:
 ## GCC `-Werror` builds
 
 The warnings build is Debug with `-Wall -Wextra -Wpedantic -pedantic-errors
--Werror`, **`prototypes/` included**; the QMOMKit build also uses `-Werror`.
+-Werror`, **`prototypes/` and the unit tests in `tests/` included**; the QMOMKit
+build also uses `-Werror`.
 
 - Unused parameter: comment out its name (`const unsigned int /*component*/`)
   or mark it `[[maybe_unused]]`, as the surrounding code does.
