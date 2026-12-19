@@ -116,7 +116,7 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:ae95c17802decf6e4f7ec7d49db9715ef" id="r_ae95c17802decf6e4f7ec7d49db9715ef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae95c17802decf6e4f7ec7d49db9715ef">adjust_insertion_count_by_insertion_box_capacity</a> (const <a class="el" href="classParameters_1_1Lagrangian_1_1InsertionInfo.html">InsertionInfo</a>&lt; dim &gt; &amp;insertion_information, const ConditionalOStream &amp;pcout, unsigned int &amp;inserted_this_step)</td></tr>
-<tr class="memitem:a5ef7c51731f0cf5f5dadb24b9b4ab98e" id="r_a5ef7c51731f0cf5f5dadb24b9b4ab98e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ef7c51731f0cf5f5dadb24b9b4ab98e">find_insertion_location</a> (Point&lt; dim &gt; &amp;insertion_location, const unsigned int id, const double random_number1, const double random_number2, const <a class="el" href="classParameters_1_1Lagrangian_1_1InsertionInfo.html">InsertionInfo</a>&lt; dim &gt; &amp;insertion_information)</td></tr>
+<tr class="memitem:a9b00e8fe2226d3f1a7dec759f8d28570" id="r_a9b00e8fe2226d3f1a7dec759f8d28570"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b00e8fe2226d3f1a7dec759f8d28570">find_insertion_location</a> (Point&lt; dim &gt; &amp;insertion_location, const unsigned int id, const Tensor&lt; 1, dim &gt; &amp;offsets, const <a class="el" href="classParameters_1_1Lagrangian_1_1InsertionInfo.html">InsertionInfo</a>&lt; dim &gt; &amp;insertion_information)</td></tr>
 <tr class="memitem:a02b037269488573f3ee3825ab3e047e1" id="r_a02b037269488573f3ee3825ab3e047e1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02b037269488573f3ee3825ab3e047e1">set_filtered_index</a> (const <a class="el" href="classParameters_1_1Lagrangian_1_1InsertionInfo.html">InsertionInfo</a>&lt; dim &gt; &amp;insertion_information)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
@@ -153,7 +153,7 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int dim, typename PropertiesIndex&gt;<br />
 class InsertionVolume&lt; dim, PropertiesIndex &gt;</div>
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00012">12</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00014">14</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aecc1435c892f914865b2f7ae5ca9307e" name="aecc1435c892f914865b2f7ae5ca9307e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aecc1435c892f914865b2f7ae5ca9307e">&#9670;&#160;</a></span>InsertionVolume()</h2>
@@ -198,9 +198,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8cc_source.html#l00016">16</a> of file <a class="el" href="insertion__volume_8cc_source.html">insertion_volume.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8cc_source.html#l00019">19</a> of file <a class="el" href="insertion__volume_8cc_source.html">insertion_volume.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="insertion__volume_8h_source.html#l00146">acceptance_fct</a>, <a class="el" href="insertion__volume_8h_source.html#l00131">current_inserting_particle_type</a>, <a class="el" href="insertion_8cc_source.html#l00010">Insertion&lt; dim, PropertiesIndex &gt;::Insertion()</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00029">DEMSolverParameters&lt; dim &gt;::insertion_info</a>, <a class="el" href="insertion__volume_8h_source.html#l00161">maximum_diameter</a>, <a class="el" href="insertion__volume_8h_source.html#l00135">particles_of_each_type_remaining</a>, and <a class="el" href="insertion__volume_8cc_source.html#l00209">set_filtered_index()</a>.</p>
+<p class="reference">References <a class="el" href="insertion__volume_8h_source.html#l00145">acceptance_fct</a>, <a class="el" href="insertion__volume_8h_source.html#l00130">current_inserting_particle_type</a>, <a class="el" href="insertion_8cc_source.html#l00010">Insertion&lt; dim, PropertiesIndex &gt;::Insertion()</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00029">DEMSolverParameters&lt; dim &gt;::insertion_info</a>, <a class="el" href="insertion__volume_8h_source.html#l00160">maximum_diameter</a>, <a class="el" href="insertion__volume_8h_source.html#l00134">particles_of_each_type_remaining</a>, and <a class="el" href="insertion__volume_8cc_source.html#l00215">set_filtered_index()</a>.</p>
 
 </div>
 </div>
@@ -249,9 +249,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8cc_source.html#l00355">355</a> of file <a class="el" href="insertion__volume_8cc_source.html">insertion_volume.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8cc_source.html#l00363">363</a> of file <a class="el" href="insertion__volume_8cc_source.html">insertion_volume.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="parameters__lagrangian_8h_source.html#l00442">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::inserted_this_step</a>, <a class="el" href="insertion__volume_8h_source.html#l00158">number_of_valid_insertion_point_global</a>, and <a class="el" href="insertion__volume_8h_source.html#l00135">particles_of_each_type_remaining</a>.</p>
+<p class="reference">References <a class="el" href="parameters__lagrangian_8h_source.html#l00442">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::inserted_this_step</a>, <a class="el" href="insertion__volume_8h_source.html#l00157">number_of_valid_insertion_point_global</a>, and <a class="el" href="insertion__volume_8h_source.html#l00134">particles_of_each_type_remaining</a>.</p>
 
 </div>
 </div>
@@ -290,14 +290,14 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Implements <a class="el" href="classInsertion.html#ae7c88428e0a6aaf1c41c5799f26a1896">Insertion&lt; dim, PropertiesIndex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00075">75</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00077">77</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 
-<p class="reference">References <a class="el" href="insertion__volume_8h_source.html#l00131">current_inserting_particle_type</a>, and <a class="el" href="insertion__volume_8h_source.html#l00135">particles_of_each_type_remaining</a>.</p>
+<p class="reference">References <a class="el" href="insertion__volume_8h_source.html#l00130">current_inserting_particle_type</a>, and <a class="el" href="insertion__volume_8h_source.html#l00134">particles_of_each_type_remaining</a>.</p>
 
 </div>
 </div>
-<a id="a5ef7c51731f0cf5f5dadb24b9b4ab98e" name="a5ef7c51731f0cf5f5dadb24b9b4ab98e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5ef7c51731f0cf5f5dadb24b9b4ab98e">&#9670;&#160;</a></span>find_insertion_location()</h2>
+<a id="a9b00e8fe2226d3f1a7dec759f8d28570" name="a9b00e8fe2226d3f1a7dec759f8d28570"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b00e8fe2226d3f1a7dec759f8d28570">&#9670;&#160;</a></span>find_insertion_location()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -320,12 +320,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>random_number1</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>random_number2</em></span>, </td>
+          <td class="paramtype">const Tensor&lt; 1, dim &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>offsets</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -340,21 +335,20 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Converts id of particles to volume insertion location. </p>
+<p>Converts the index of an insertion point to the insertion location of its particle, shifted by the random offsets. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[out]</td><td class="paramname">insertion_location</td><td><a class="el" href="classInsertion.html" title="Base interface for classes that carry out the insertion of particles in the system.">Insertion</a> location of the particle </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">id</td><td>Particle_id </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">random_number1</td><td>A random number to create randomness in volume insertion </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">random_number2</td><td>A random number to create randomness in volume insertion </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">id</td><td>Index of the insertion point in the insertion box </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">offsets</td><td>Random offsets applied to the insertion location. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">insertion_information</td><td><a class="el" href="namespaceDEM.html" title="Define all the data containers and required operations on these containers for the DEM solver.">DEM</a> insertion parameters declared in the .prm file </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8cc_source.html#l00149">149</a> of file <a class="el" href="insertion__volume_8cc_source.html">insertion_volume.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8cc_source.html#l00173">173</a> of file <a class="el" href="insertion__volume_8cc_source.html">insertion_volume.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="insertion__volume_8h_source.html#l00143">axis_min</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00479">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::direction_sequence</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00500">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::distance_threshold</a>, <a class="el" href="insertion__volume_8h_source.html#l00161">maximum_diameter</a>, and <a class="el" href="insertion__volume_8h_source.html#l00138">number_of_particles_directions</a>.</p>
+<p class="reference">References <a class="el" href="insertion__volume_8h_source.html#l00142">axis_min</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00479">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::direction_sequence</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00500">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::distance_threshold</a>, <a class="el" href="insertion__volume_8h_source.html#l00160">maximum_diameter</a>, and <a class="el" href="insertion__volume_8h_source.html#l00137">number_of_particles_directions</a>.</p>
 
 </div>
 </div>
@@ -404,9 +398,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Implements <a class="el" href="classInsertion.html#acc31a2b8a42ff47cd608039dd3c6e063">Insertion&lt; dim, PropertiesIndex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8cc_source.html#l00044">44</a> of file <a class="el" href="insertion__volume_8cc_source.html">insertion_volume.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8cc_source.html#l00047">47</a> of file <a class="el" href="insertion__volume_8cc_source.html">insertion_volume.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="insertion__volume_8cc_source.html#l00356">adjust_insertion_count_by_insertion_box_capacity()</a>, <a class="el" href="insertion_8cc_source.html#l00063">Insertion&lt; dim, PropertiesIndex &gt;::assign_particle_properties()</a>, <a class="el" href="core_2utilities_8h_source.html#l01245">create_random_number_container()</a>, <a class="el" href="insertion__volume_8h_source.html#l00131">current_inserting_particle_type</a>, <a class="el" href="insertion__volume_8h_source.html#l00150">filted_box_index</a>, <a class="el" href="insertion_8cc_source.html#l00134">Insertion&lt; dim, PropertiesIndex &gt;::find_cells_in_removing_box()</a>, <a class="el" href="insertion__volume_8cc_source.html#l00149">find_insertion_location()</a>, <a class="el" href="insertion__volume_8h_source.html#l00154">first_index_this_proc</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00029">DEMSolverParameters&lt; dim &gt;::insertion_info</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00028">DEMSolverParameters&lt; dim &gt;::lagrangian_physical_properties</a>, <a class="el" href="insertion__volume_8h_source.html#l00154">last_index_this_proc</a>, <a class="el" href="insertion_8h_source.html#l00185">Insertion&lt; dim, PropertiesIndex &gt;::mark_for_update</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00184">Parameters::Lagrangian::LagrangianPhysicalProperties::number</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00138">Parameters::Lagrangian::LagrangianPhysicalProperties::particle_type_number</a>, <a class="el" href="insertion__volume_8h_source.html#l00135">particles_of_each_type_remaining</a>, <a class="el" href="insertion_8cc_source.html#l00044">Insertion&lt; dim, PropertiesIndex &gt;::print_insertion_info()</a>, <a class="el" href="insertion_8cc_source.html#l00186">Insertion&lt; dim, PropertiesIndex &gt;::remove_particles_in_box()</a>, and <a class="el" href="insertion_8h_source.html#l00174">Insertion&lt; dim, PropertiesIndex &gt;::removing_particles_in_region</a>.</p>
+<p class="reference">References <a class="el" href="insertion__volume_8cc_source.html#l00364">adjust_insertion_count_by_insertion_box_capacity()</a>, <a class="el" href="insertion_8cc_source.html#l00063">Insertion&lt; dim, PropertiesIndex &gt;::assign_particle_properties()</a>, <a class="el" href="utilities_8cc_source.html#l00224">create_random_number_container()</a>, <a class="el" href="insertion__volume_8h_source.html#l00130">current_inserting_particle_type</a>, <a class="el" href="insertion__volume_8h_source.html#l00149">filted_box_index</a>, <a class="el" href="insertion_8cc_source.html#l00134">Insertion&lt; dim, PropertiesIndex &gt;::find_cells_in_removing_box()</a>, <a class="el" href="insertion__volume_8cc_source.html#l00173">find_insertion_location()</a>, <a class="el" href="insertion__volume_8h_source.html#l00153">first_index_this_proc</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00029">DEMSolverParameters&lt; dim &gt;::insertion_info</a>, <a class="el" href="dem__solver__parameters_8h_source.html#l00028">DEMSolverParameters&lt; dim &gt;::lagrangian_physical_properties</a>, <a class="el" href="insertion__volume_8h_source.html#l00153">last_index_this_proc</a>, <a class="el" href="insertion_8h_source.html#l00185">Insertion&lt; dim, PropertiesIndex &gt;::mark_for_update</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00184">Parameters::Lagrangian::LagrangianPhysicalProperties::number</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00138">Parameters::Lagrangian::LagrangianPhysicalProperties::particle_type_number</a>, <a class="el" href="insertion__volume_8h_source.html#l00134">particles_of_each_type_remaining</a>, <a class="el" href="insertion_8cc_source.html#l00044">Insertion&lt; dim, PropertiesIndex &gt;::print_insertion_info()</a>, <a class="el" href="insertion_8cc_source.html#l00186">Insertion&lt; dim, PropertiesIndex &gt;::remove_particles_in_box()</a>, and <a class="el" href="insertion_8h_source.html#l00174">Insertion&lt; dim, PropertiesIndex &gt;::removing_particles_in_region</a>.</p>
 
 </div>
 </div>
@@ -445,9 +439,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Implements <a class="el" href="classInsertion.html#addda914be05260ece7ad5c1f9b6e53ed">Insertion&lt; dim, PropertiesIndex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00063">63</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00065">65</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 
-<p class="reference">References <a class="el" href="insertion__volume_8h_source.html#l00131">current_inserting_particle_type</a>, and <a class="el" href="insertion__volume_8h_source.html#l00135">particles_of_each_type_remaining</a>.</p>
+<p class="reference">References <a class="el" href="insertion__volume_8h_source.html#l00130">current_inserting_particle_type</a>, and <a class="el" href="insertion__volume_8h_source.html#l00134">particles_of_each_type_remaining</a>.</p>
 
 </div>
 </div>
@@ -485,9 +479,9 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8cc_source.html#l00209">209</a> of file <a class="el" href="insertion__volume_8cc_source.html">insertion_volume.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8cc_source.html#l00215">215</a> of file <a class="el" href="insertion__volume_8cc_source.html">insertion_volume.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="insertion__volume_8h_source.html#l00146">acceptance_fct</a>, <a class="el" href="insertion__volume_8h_source.html#l00143">axis_max</a>, <a class="el" href="insertion__volume_8h_source.html#l00143">axis_min</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00479">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::direction_sequence</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00500">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::distance_threshold</a>, <a class="el" href="insertion__volume_8h_source.html#l00150">filted_box_index</a>, <a class="el" href="insertion__volume_8cc_source.html#l00149">find_insertion_location()</a>, <a class="el" href="insertion__volume_8h_source.html#l00154">first_index_this_proc</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00442">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::inserted_this_step</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00484">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::insertion_box_point_1</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00487">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::insertion_box_point_2</a>, <a class="el" href="insertion__volume_8h_source.html#l00154">last_index_this_proc</a>, <a class="el" href="insertion__volume_8h_source.html#l00161">maximum_diameter</a>, <a class="el" href="insertion__volume_8h_source.html#l00138">number_of_particles_directions</a>, and <a class="el" href="insertion__volume_8h_source.html#l00158">number_of_valid_insertion_point_global</a>.</p>
+<p class="reference">References <a class="el" href="insertion__volume_8h_source.html#l00145">acceptance_fct</a>, <a class="el" href="insertion__volume_8h_source.html#l00142">axis_max</a>, <a class="el" href="insertion__volume_8h_source.html#l00142">axis_min</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00479">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::direction_sequence</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00500">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::distance_threshold</a>, <a class="el" href="insertion__volume_8h_source.html#l00149">filted_box_index</a>, <a class="el" href="insertion__volume_8cc_source.html#l00173">find_insertion_location()</a>, <a class="el" href="insertion__volume_8h_source.html#l00153">first_index_this_proc</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00442">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::inserted_this_step</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00484">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::insertion_box_point_1</a>, <a class="el" href="parameters__lagrangian_8h_source.html#l00487">Parameters::Lagrangian::InsertionInfo&lt; dim &gt;::insertion_box_point_2</a>, <a class="el" href="insertion__volume_8h_source.html#l00153">last_index_this_proc</a>, <a class="el" href="insertion__volume_8h_source.html#l00160">maximum_diameter</a>, <a class="el" href="insertion__volume_8h_source.html#l00137">number_of_particles_directions</a>, and <a class="el" href="insertion__volume_8h_source.html#l00157">number_of_valid_insertion_point_global</a>.</p>
 
 </div>
 </div>
@@ -516,7 +510,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Function used to insert particle inside our outside an arbitrary shape. </p>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00146">146</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00145">145</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 
 </div>
 </div>
@@ -542,7 +536,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00143">143</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00142">142</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 
 </div>
 </div>
@@ -569,7 +563,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </div><div class="memdoc">
 <p>Minimum and maximum boundaries of the insertion box in the direction order It means that axis 0 is not necessarily x, since it depends on the order of the insertion direction. </p>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00143">143</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00142">142</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 
 </div>
 </div>
@@ -595,7 +589,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00131">131</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00130">130</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 
 </div>
 </div>
@@ -622,7 +616,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </div><div class="memdoc">
 <p>Map used to transfer from the filtered to the pre-filted numbering of the insertion point inside the insertion box. </p>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00150">150</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00149">149</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 
 </div>
 </div>
@@ -649,7 +643,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </div><div class="memdoc">
 <p>The first and last index that will get inserted by this process following the filtered numeration. </p>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00154">154</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00153">153</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 
 </div>
 </div>
@@ -675,7 +669,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00154">154</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00153">153</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 
 </div>
 </div>
@@ -703,7 +697,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 
 <p>Maximum particle diameter based on the values defined in the parameter. </p>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00161">161</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00160">160</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 
 </div>
 </div>
@@ -729,7 +723,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00138">138</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00137">137</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 
 </div>
 </div>
@@ -756,7 +750,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </div><div class="memdoc">
 <p>The total number of valid points inside the box on all processes after applying the acceptance function. </p>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00158">158</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00157">157</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 
 </div>
 </div>
@@ -783,7 +777,7 @@ template&lt;int dim, typename PropertiesIndex&gt; </div>
 </div><div class="memdoc">
 <p>Number of particles of each type that remain to be inserted in the upcoming insertion steps </p>
 
-<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00135">135</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="insertion__volume_8h_source.html#l00134">134</a> of file <a class="el" href="insertion__volume_8h_source.html">insertion_volume.h</a>.</p>
 
 </div>
 </div>

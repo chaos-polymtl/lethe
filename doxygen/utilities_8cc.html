@@ -111,7 +111,7 @@ $(function() {
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for utilities.cc:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="utilities_8cc__incl.svg" width="4864" height="334"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="utilities_8cc__incl.svg" width="4955" height="334"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="utilities_8cc_source.html">Go to the source code of this file.</a></p>
@@ -128,6 +128,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ab495e04b159f3399bb29fa081ff68d9a template"><td class="memItemLeft" align="right" valign="top">TableHandler&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab495e04b159f3399bb29fa081ff68d9a">make_table_tensors_tensors</a> (const std::vector&lt; Tensor&lt; 1, dim &gt; &gt; &amp;independent_vector, const std::vector&lt; std::string &gt; &amp;independent_column_names, const std::vector&lt; Tensor&lt; 1, dim &gt; &gt; &amp;dependent_vector, const std::vector&lt; std::string &gt; &amp;dependent_column_names, const unsigned int display_precision, const bool display_scientific_notation)</td></tr>
 <tr class="memitem:a3da00f7bc4b8457a3b104895cc393e9e" id="r_a3da00f7bc4b8457a3b104895cc393e9e"><td class="memTemplParams" colspan="2">template&lt;int dim&gt; </td></tr>
 <tr class="memitem:a3da00f7bc4b8457a3b104895cc393e9e template"><td class="memItemLeft" align="right" valign="top">TableHandler&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3da00f7bc4b8457a3b104895cc393e9e">make_table_tensors_scalars</a> (const std::vector&lt; Tensor&lt; 1, dim &gt; &gt; &amp;independent_vector, const std::vector&lt; std::string &gt; &amp;independent_column_names, const std::vector&lt; double &gt; &amp;dependent_vector, const std::string &amp;dependent_column_name, const unsigned int display_precision, const bool display_scientific_notation)</td></tr>
+<tr class="memitem:af986aca26c3f914f983bfee2942bcc03" id="r_af986aca26c3f914f983bfee2942bcc03"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af986aca26c3f914f983bfee2942bcc03">create_random_number_container</a> (std::vector&lt; double &gt; &amp;random_container, const unsigned int number_of_elements, const std::pair&lt; double, double &gt; &amp;range, std::mt19937 &amp;generator)</td></tr>
 <tr class="memitem:a1889a1173f8dafd76574024a7e779587" id="r_a1889a1173f8dafd76574024a7e779587"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1889a1173f8dafd76574024a7e779587">check_file_exists</a> (const std::string &amp;file_name, const std::string &amp;file_description)</td></tr>
 <tr class="memitem:a4a15c94c7b62291bc0451cfa1cb05449" id="r_a4a15c94c7b62291bc0451cfa1cb05449"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a15c94c7b62291bc0451cfa1cb05449">fill_table_from_file</a> (TableHandler &amp;table, const std::string &amp;file_name, const std::string &amp;delimiter)</td></tr>
 <tr class="memitem:a9f8ab927fc54de35560ce4d2734ea0b7" id="r_a9f8ab927fc54de35560ce4d2734ea0b7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f8ab927fc54de35560ce4d2734ea0b7">fill_vectors_from_file</a> (std::map&lt; std::string, std::vector&lt; double &gt; &gt; &amp;map, const std::string &amp;file, const std::string &amp;delimiter)</td></tr>
@@ -212,7 +213,7 @@ by 'subsection mesh' - 'set file name'". </td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00224">224</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00240">240</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
 </div>
 </div>
@@ -245,7 +246,7 @@ by 'subsection mesh' - 'set file name'". </td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00757">757</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00773">773</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
 </div>
 </div>
@@ -272,7 +273,52 @@ by 'subsection mesh' - 'set file name'". </td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00400">400</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00416">416</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+
+</div>
+</div>
+<a id="af986aca26c3f914f983bfee2942bcc03" name="af986aca26c3f914f983bfee2942bcc03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af986aca26c3f914f983bfee2942bcc03">&#9670;&#160;</a></span>create_random_number_container()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void create_random_number_container </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>random_container</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned int</td>          <td class="paramname"><span class="paramname"><em>number_of_elements</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::pair&lt; double, double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>range</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::mt19937 &amp;</td>          <td class="paramname"><span class="paramname"><em>generator</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fills a container with random doubles uniformly distributed in the closed interval [<code class="param">range.first</code>, <code class="param">range.second</code>], drawn from a pseudo-random number engine. </p>
+<p>Each double is range.first + (range.second - range.first) * g / g_max, where g is the next output of <code class="param">generator</code> and g_max is std::mt19937::max(), so both bounds can be drawn.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">random_container</td><td>Container in which the doubles are stored. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">number_of_elements</td><td>Number of random doubles to generate. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">range</td><td>Minimum and maximum values that the random doubles can have, both included. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">generator</td><td>Pseudo random number engine used to generate the doubles. Each successive number modifies its state, so successive calls produce different numbers. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00224">224</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
 </div>
 </div>
@@ -299,7 +345,7 @@ by 'subsection mesh' - 'set file name'". </td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00406">406</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00422">422</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
 </div>
 </div>
@@ -320,7 +366,7 @@ by 'subsection mesh' - 'set file name'". </td></tr>
 
 <p>Delete vtu and pvd files. </p>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00897">897</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00913">913</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
 </div>
 </div>
@@ -392,9 +438,9 @@ template&lt;int dim, typename <a class="el" href="time__harmonic__maxwell_8h.htm
 </dl>
 <dl class="section remark"><dt>Remarks</dt><dd>If a given evaluation point is not within the simulated domain, an exception is thrown. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00910">910</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00926">926</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l01457">points_are_in_domain()</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l01458">points_are_in_domain()</a>.</p>
 
 </div>
 </div>
@@ -467,9 +513,9 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
 </dl>
 <dl class="section remark"><dt>Remarks</dt><dd>If a given evaluation point is not within the simulated domain, an exception is thrown. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l01007">1007</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l01023">1023</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l01457">points_are_in_domain()</a>.</p>
+<p class="reference">References <a class="el" href="core_2utilities_8h_source.html#l01458">points_are_in_domain()</a>.</p>
 
 </div>
 </div>
@@ -609,7 +655,7 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
       </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00910">evaluate_values_at_points()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00926">evaluate_values_at_points()</a>.</p>
 
 </div>
 </div>
@@ -749,7 +795,7 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
       </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00910">evaluate_values_at_points()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00926">evaluate_values_at_points()</a>.</p>
 
 </div>
 </div>
@@ -889,7 +935,7 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
       </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00910">evaluate_values_at_points()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00926">evaluate_values_at_points()</a>.</p>
 
 </div>
 </div>
@@ -1029,7 +1075,7 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
       </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00910">evaluate_values_at_points()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00926">evaluate_values_at_points()</a>.</p>
 
 </div>
 </div>
@@ -1067,9 +1113,9 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00351">351</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00367">367</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00224">check_file_exists()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00240">check_file_exists()</a>.</p>
 
 </div>
 </div>
@@ -1108,9 +1154,9 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00252">252</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00268">268</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00224">check_file_exists()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00240">check_file_exists()</a>.</p>
 
 </div>
 </div>
@@ -1149,9 +1195,9 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00298">298</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00314">314</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00224">check_file_exists()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00240">check_file_exists()</a>.</p>
 
 </div>
 </div>
@@ -1179,9 +1225,9 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00669">669</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00685">685</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00584">get_last_value_of_parameter()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00600">get_last_value_of_parameter()</a>.</p>
 
 </div>
 </div>
@@ -1215,9 +1261,9 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>std::string Value of the parameter, or an empty string if not found. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00584">584</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00600">600</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00224">check_file_exists()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00240">check_file_exists()</a>.</p>
 
 </div>
 </div>
@@ -1251,9 +1297,9 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The maximum number of boundary conditions or manifolds. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00735">735</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00751">751</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00624">get_max_value_of_parameter()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00640">get_max_value_of_parameter()</a>.</p>
 
 </div>
 </div>
@@ -1276,9 +1322,9 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00624">624</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00640">640</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00224">check_file_exists()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00240">check_file_exists()</a>.</p>
 
 </div>
 </div>
@@ -1312,7 +1358,7 @@ template&lt;int n_component, int dim, typename <a class="el" href="time__harmoni
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00872">872</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00888">888</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
 </div>
 </div>
@@ -2451,7 +2497,7 @@ template&lt;int dim&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Tuple containing a map with the command line flags and a boolean set to 1 for the specific flag; and a vector of strings with the rest of the arguments that are not flags; in Lethe, this corresponds to the parameter file given to the application. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00799">799</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00815">815</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
 </div>
 </div>
@@ -2483,9 +2529,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00882">882</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00898">898</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00872">interpret_escape_sequences()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00888">interpret_escape_sequences()</a>.</p>
 
 </div>
 </div>
@@ -2522,9 +2568,9 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00845">845</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00861">861</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00584">get_last_value_of_parameter()</a>.</p>
+<p class="reference">References <a class="el" href="utilities_8cc_source.html#l00600">get_last_value_of_parameter()</a>.</p>
 
 </div>
 </div>
@@ -2551,7 +2597,7 @@ template&lt;int dim&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00774">774</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utilities_8cc_source.html#l00790">790</a> of file <a class="el" href="utilities_8cc_source.html">utilities.cc</a>.</p>
 
 </div>
 </div>
