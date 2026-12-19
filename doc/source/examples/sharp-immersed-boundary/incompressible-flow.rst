@@ -16,3 +16,5 @@ Incompressible Flow
     3d-rbf-static-mixer/3d-rbf-static-mixer
     cylindrical-particle-drag-evaluation-with-sharp-interface/cylindrical-particle-drag-evaluation-with-sharp-interface
     couette-2d-3d/couette-2d-3d
+
+.. example-gallery:: sharp-immersed-boundary/incompressible-flow

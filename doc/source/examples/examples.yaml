@@ -13,7 +13,7 @@
 #   category:    an ``id`` of ``categories``
 #   subcategory: an ``id`` of the category's ``subcategories`` (if it has any)
 #   dimension:   list of 2D and/or 3D
-#   solvers:     list of Lethe executables used by the example
+#   solvers:     list of Lethe executables used by the example, from ``solvers``
 #   topics:      list of keys of ``topics``
 #   thumbnail:   (optional) image relative to doc/source/examples/; a reduced
 #                copy is generated at build time. Without one, the card shows a
@@ -94,6 +94,18 @@ topics:
   pneumatic-conveying: Pneumatic conveying
   rheology: Rheology
   geometry-definition: Geometry definition
+
+# Solvers: Lethe executables that examples may list in ``solvers``.
+solvers:
+  - lethe-fluid
+  - lethe-fluid-block
+  - lethe-fluid-matrix-free
+  - lethe-fluid-nitsche
+  - lethe-fluid-sharp
+  - lethe-fluid-particles
+  - lethe-fluid-particles-matrix-free
+  - lethe-fluid-vans
+  - lethe-particles
 
 examples:
   # ---------------------------------------------------------------- Incompressible flow
