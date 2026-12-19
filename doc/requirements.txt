@@ -1,1 +1,3 @@
 furo==2023.9.10
+pillow
+pyyaml
