@@ -1386,7 +1386,7 @@ namespace Parameters
       unsigned int number_of_probing_points = 0;
 
       /// Maximum number of probing points
-      unsigned int max_number_of_probing_points = 25;
+      unsigned int max_number_of_probing_points = 100;
 
       /// Probing point output names ordered by ID
       std::vector<std::string> probing_points_output_names;
