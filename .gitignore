@@ -67,6 +67,7 @@ cmake-build-release/*
 
 # Doc
 doc/build/*
+doc/source/_gallery_thumbs/
 contrib/utilities/programs/*
 contrib/postprocessing/build
 contrib/postprocessing/dist
