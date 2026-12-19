@@ -558,7 +558,7 @@ The ``probing points`` subsection defines probes that can evaluate ``variable`` 
 * ``number of probing points``: number of probes defined.
 
   .. attention::
-    A maximum of 25 probes can be defined.
+    A maximum of 100 probes can be defined.
 
 * ``location``: location of the probing point. Separate components of the points with commas.
 
