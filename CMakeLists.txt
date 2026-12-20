@@ -27,7 +27,8 @@ CONFIGURE_FILE(
   ${CMAKE_CURRENT_BINARY_DIR}/include/core/revision.h
 )
 
-project(lethe VERSION 1.3.0 LANGUAGES CXX)
+# Development version leading to v1.4.0 (CMake only accepts numeric versions).
+project(lethe VERSION 1.4.0 LANGUAGES CXX)
 
 # Check for deal.II features after the PROJECT call — but still as close
 # as possible to the FIND_PACKAGE call — so that the messages appear
