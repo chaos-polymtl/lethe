@@ -84,7 +84,7 @@ The ``darcy_phase_change`` model uses the values of the ``Darcy penalty liquid``
 Carman-Kozeny Phase Change
 ++++++++++++++++++++++++++
 
-The ``carman_kozeny_phase_change`` uses the ``Carman-Kozeny permeability area``, the ``Carman-Kozeny division tolerance``, the ``kinematic viscosity`` specified in the the :doc:`physical_properties` and the liquid fraction (:math:`\alpha_\mathrm{l}`) to compute it's penalty. The added source term corresponds to [#zenz2024]_:
+The ``carman_kozeny_phase_change`` uses the ``Carman-Kozeny permeability area``, the ``Carman-Kozeny division tolerance``, the ``kinematic viscosity`` specified in the :doc:`physical_properties` and the liquid fraction (:math:`\alpha_\mathrm{l}`) to compute its penalty. The added source term corresponds to [#zenz2024]_:
 
   .. math::
      \boldsymbol{F}_\mathrm{Carman-Kozeny} = \frac{\nu}{A_\mathrm{perm}} \left[ \frac{(1-\alpha_\mathrm{l})^2}{(\alpha_\mathrm{l})^3 + \delta}\right] \boldsymbol{u}
