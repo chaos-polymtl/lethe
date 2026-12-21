@@ -2089,10 +2089,11 @@ MFNavierStokesPreconditionGMGBase<dim>::initialize()
           .mg_gmres_reduce;
       this->coarse_grid_solver_control = std::make_shared<ReductionControl>(
         max_iterations, tolerance, reduce, false, false);
-      SolverGMRES<TrilinosVectorType>::AdditionalData solver_parameters;
-      solver_parameters.max_n_tmp_vectors =
-        this->simulation_parameters.linear_solver.at(PhysicsID::fluid_dynamics)
-          .mg_gmres_max_krylov_vectors;
+      AssertThrow(
+        linear_solver_parameters.mg_gmres_max_krylov_vectors > 0,
+        ExcMessage("Set 'mg gmres max krylov vectors' to a positive integer."));
+      const SolverGMRES<TrilinosVectorType>::AdditionalData solver_parameters(
+        linear_solver_parameters.mg_gmres_max_krylov_vectors);
 
       this->coarse_grid_solver =
         std::make_shared<SolverGMRES<TrilinosVectorType>>(
@@ -3937,12 +3938,13 @@ FluidDynamicsMatrixFree<dim>::solve_system_GMRES(const double absolute_residual,
                                true,
                                true);
 
-  SolverGMRES<VectorType>::AdditionalData solver_parameters;
-
-  solver_parameters.max_n_tmp_vectors =
+  const int max_krylov_vectors =
     this->simulation_parameters.linear_solver.at(PhysicsID::fluid_dynamics)
       .max_krylov_vectors;
-  solver_parameters.right_preconditioning = true;
+  AssertThrow(max_krylov_vectors > 0,
+              ExcMessage("Set 'max krylov vectors' to a positive integer."));
+  const SolverGMRES<VectorType>::AdditionalData solver_parameters(
+    max_krylov_vectors, /*right_preconditioning=*/true);
 
   SolverGMRES<VectorType> solver(solver_control, solver_parameters);
 

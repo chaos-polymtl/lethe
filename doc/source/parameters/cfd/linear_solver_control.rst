@@ -139,7 +139,7 @@ where :math:`R` is the residual vector and :math:`V` is the volume of the entire
 .. warning::
 	With this mode on, errors on the linear solver convergence are not thrown. Forcing the solver to continue can be useful for debugging purposes if a given iteration is hard to pass, but use it with caution!
 
-* ``max krylov vectors`` sets the maximum number of krylov vectors for ``gmres`` solver with ``ilu`` and ``amg`` preconditioners.
+* ``max krylov vectors`` sets the size of the Krylov basis for GMRES. In the matrix-free fluid solver, this positive integer sets the number of iterations before the outer GMRES solver restarts. A larger basis can improve convergence but requires more memory. The total iteration limit is set separately by ``max iters``.
 
 .. tip::
 	Consider using ``set max krylov vectors = 200`` for complex simulations with convergence issues. 
@@ -371,6 +371,8 @@ Different parameters for the main components of the two geometric multigrid algo
 
 .. tip::
   The ``chebyshev`` smoother applies a single step of a Chebyshev polynomial of degree ``mg smoother chebyshev degree`` built on the inverse diagonal, which improves robustness on anisotropic/boundary-layer meshes at a comparable cost per V-cycle. The maximum eigenvalue is estimated internally (``mg smoother chebyshev eig cg n iterations`` iterations), so no relaxation parameter or manual eigenvalue estimation is needed. The polynomial acts on the spectral interval ``[lambda_max / smoothing_range, lambda_max]``, with ``mg smoother chebyshev smoothing range`` typically between 5 and 20. A degree of ``0`` recovers the damped inverse-diagonal (Jacobi) smoother. If the smoother diverges, the most likely cause is an underestimated maximum eigenvalue: increase ``mg smoother chebyshev eig cg n iterations`` before changing the degree.
+
+* When ``mg coarse grid solver`` is ``gmres``, ``mg gmres max krylov vectors`` sets the restart length of the coarse-grid solver independently of the outer solver. Its value must be positive.
 
 * Different coarse grid solvers are supported: ``direct``, ``amg``, ``ilu`` and ``gmres`` preconditioned by either ``amg`` or ``ilu``. For all of them with exception of the direct solver there are several parameters that can be set in the corresponding section.
 
