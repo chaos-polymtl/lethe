@@ -234,7 +234,7 @@ public:
    * end of each particle-solid surfaces fine search.
 
   * @return The largest Euclidean norm of the displacement of a vertex since
-   * the last reset, as computed by the last call to move_solid_triangulation().
+   * the last reset.
    */
   inline double
   get_vertex_max_displacement_since_fine_search() const
@@ -243,8 +243,8 @@ public:
   }
 
   /**
-   * @brief Restart the monitoring of get_vertex_max_displacement_since_fine_search()
-   * from the current position of the vertices of the solid object.
+   * @brief Restart the monitoring of vertex maximum displacement since the
+   * last fine search.
    */
   inline void
   reset_fine_search_displacement_monitoring()
@@ -470,12 +470,10 @@ private:
   Vector<double>                                displacement;
   Vector<double>                                displacement_since_mapped;
 
-  // Displacement of each vertex since the last call to
-  // reset_fine_search_displacement_monitoring(), indexed like displacement
+  // Displacement of each vertex since the last fine search
   Vector<double> displacement_since_fine_search;
 
-  // Largest Euclidean norm of the displacement of a vertex in
-  // displacement_since_fine_search, updated by move_solid_triangulation()
+  // Maximum value stored in displacement_since_fine_search.
   double vertex_max_displacement_since_fine_search;
 
   // Output management
