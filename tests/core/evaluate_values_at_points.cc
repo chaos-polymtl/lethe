@@ -271,9 +271,14 @@ test(const MPI_Comm      &mpi_communicator,
   std::vector<Point<dim>> evaluation_points;
   initialize_evaluation_points(evaluation_points);
 
-  // Initialize remote point evaluator
-  Utilities::MPI::RemotePointEvaluation<dim> remote_point_evaluator;
-  remote_point_evaluator.reinit(evaluation_points, triangulation, mapping);
+  // Count searches without restricting the set of candidate vertices.
+  unsigned int n_searches = 0;
+  typename Utilities::MPI::RemotePointEvaluation<dim>::AdditionalData data;
+  data.marked_vertices = [&n_searches]() {
+    ++n_searches;
+    return std::vector<bool>();
+  };
+  Utilities::MPI::RemotePointEvaluation<dim> remote_point_evaluator(data);
 
   // Initialize solution vectors
   std::vector<double>                 evaluated_scalar_values;
@@ -307,6 +312,41 @@ test(const MPI_Comm      &mpi_communicator,
                     evaluated_vector_values,
                     vector_function);
       deallog << std::endl;
+    }
+
+  // Reuse the locations, but evaluate the new solution.
+  solution_field_scalar_owned    = 0.;
+  solution_field_scalar_relevant = solution_field_scalar_owned;
+  evaluate_values_at_points(mapping,
+                            dof_handler,
+                            solution_field_scalar_relevant,
+                            evaluation_points,
+                            remote_point_evaluator,
+                            evaluated_scalar_values);
+  AssertThrow(n_searches == 1,
+              ExcMessage("Repeated point search on a fixed mesh."));
+  for (const double value : evaluated_scalar_values)
+    AssertThrow(value == 0., ExcMessage("Stale scalar probe value."));
+
+  if constexpr (dim == 2)
+    {
+      triangulation.refine_global(1);
+      AssertThrow(!remote_point_evaluator.is_ready(),
+                  ExcMessage("Stale probe locations after refinement."));
+      dof_handler.distribute_dofs(fe);
+      GlobalVectorType refined_field(dof_handler.locally_owned_dofs(),
+                                     DoFTools::extract_locally_relevant_dofs(
+                                       dof_handler),
+                                     mpi_communicator);
+      refined_field.update_ghost_values();
+      evaluate_values_at_points(mapping,
+                                dof_handler,
+                                refined_field,
+                                evaluation_points,
+                                remote_point_evaluator,
+                                evaluated_scalar_values);
+      AssertThrow(n_searches == 2,
+                  ExcMessage("Expected a new point search after refinement."));
     }
 }
 
