@@ -228,13 +228,11 @@ public:
   get_max_displacement_since_mapped() const;
 
   /**
-   * @brief For a solid object, return the maximum distance between all of its
-   * vertex their position at the last call of
-   * reset_fine_search_displacement_monitoring(), which is called at the
-   * end of each particle-solid surfaces fine search.
-
-  * @return The largest Euclidean norm of the displacement of a vertex since
-   * the last reset.
+   * @brief Return the maximum distance traveled by any vertex of a specific
+   * solid object since the last particle-solid surface fine search.
+   *
+   * @return The largest Euclidean norm of the displacement among all vertices
+   * of the solid object.
    */
   inline double
   get_vertex_max_displacement_since_fine_search() const
@@ -470,10 +468,10 @@ private:
   Vector<double>                                displacement;
   Vector<double>                                displacement_since_mapped;
 
-  // Displacement of each vertex since the last fine search
+  /// Displacement of each vertex since the last fine search
   Vector<double> displacement_since_fine_search;
 
-  // Maximum value stored in displacement_since_fine_search.
+  /// Maximum value stored in displacement_since_fine_search.
   double vertex_max_displacement_since_fine_search;
 
   // Output management

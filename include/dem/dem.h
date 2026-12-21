@@ -177,12 +177,17 @@ private:
   move_solid_objects();
 
   /**
-   * @brief Execute the fine search of a solid surface.
+   * @brief Execute the fine search of a solid surface
    *
-   * A particle is kept as a contact candidate of a triangle if their distance
-   * is smaller than the distance at which the contact force model computes a
-   * force, plus the distance the particle and the solid surface may each travel
-   * before the next fine search, maximum_displacement_between_fine_searches.
+   * A particle is kept as a contact candidate of a triangle if the distance
+   * between them satisfies
+   *
+   *   d_particle-triangle < d + t_particle + t_solid
+   *
+   * where d is the maximum distance at which the contact force model computes
+   * a force, t_particle is the maximum distance the particle may travel before
+   * the next fine search, and t_solid is the maximum distance any vertex of
+   * the solid surface may travel before the next fine search
    *
    * @param[in] solid_index Index of the solid surface.
    */
