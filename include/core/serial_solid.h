@@ -228,6 +228,30 @@ public:
   get_max_displacement_since_mapped() const;
 
   /**
+   * @brief Return the maximum distance traveled by any vertex of a specific
+   * solid object since the last particle-solid surface fine search.
+   *
+   * @return The largest Euclidean norm of the displacement among all vertices
+   * of the solid object.
+   */
+  inline double
+  get_vertex_max_displacement_since_fine_search() const
+  {
+    return vertex_max_displacement_since_fine_search;
+  }
+
+  /**
+   * @brief Restart the monitoring of vertex maximum displacement since the
+   * last fine search.
+   */
+  inline void
+  reset_fine_search_displacement_monitoring()
+  {
+    displacement_since_fine_search            = 0;
+    vertex_max_displacement_since_fine_search = 0;
+  }
+
+  /**
    * @brief Returns translational velocity of the center of mass of the solid object.
    *
    * @return The translational velocity of the solid object
@@ -443,6 +467,12 @@ private:
   std::shared_ptr<FESystem<dim, spacedim>>      displacement_fe;
   Vector<double>                                displacement;
   Vector<double>                                displacement_since_mapped;
+
+  /// Displacement of each vertex since the last fine search
+  Vector<double> displacement_since_fine_search;
+
+  /// Maximum value stored in displacement_since_fine_search.
+  double vertex_max_displacement_since_fine_search;
 
   // Output management
   PVDHandler pvdhandler;

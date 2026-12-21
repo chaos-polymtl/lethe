@@ -213,11 +213,15 @@ public:
    * @param[in] particle_handler Storage of particles and their accessor
    * functions.
    * @param[in] solid_index Index of the solid surface.
+   * @param[in] max_distance_threshold Largest distance between a particle and
+   * a triangle for which the particle is kept as a contact candidate of the
+   * triangle.
    */
   void
   execute_particle_solid_surface_fine_search(
     const Particles::ParticleHandler<dim> &particle_handler,
-    const unsigned int                     solid_index);
+    const unsigned int                     solid_index,
+    const double                           max_distance_threshold);
 
   /**
    * @brief Set the signed periodic offset for every direction.

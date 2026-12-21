@@ -72,6 +72,18 @@ public:
     ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome) = 0;
 
   /**
+   * @brief Return the smallest normal overlap at which the contact model
+   * computes a particle-wall force. It is zero for the contact models, which
+   * compute a force only when the particle touches the wall. It is negative
+   * for the non-contact cohesive models such as the DMT, which also compute a
+   * force when a small gap separates the particle and the wall.
+   *
+   * @return Smallest normal overlap for which a force is computed.
+   */
+  virtual double
+  get_force_calculation_threshold_distance() const = 0;
+
+  /**
    * @brief Return the number of contacts that occurred in the
    * present pseudo-time step when using the packed insertion method.
    */
@@ -469,7 +481,7 @@ protected:
    * @return minimum overlap for the force calculation.
    */
   inline double
-  get_force_calculation_threshold_distance()
+  get_force_calculation_threshold_distance() const override
   {
     if constexpr (contact_model ==
                   Parameters::Lagrangian::ParticleWallContactForceModel::DMT)
