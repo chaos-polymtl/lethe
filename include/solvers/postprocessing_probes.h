@@ -270,8 +270,8 @@ private:
    * multiple variables */
   std::set<unsigned int> probe_tables_with_current_time;
 
-  /** Tables of probe measures (1 table per probe). The table index in the
-   * vector corresponds to the probe ID. */
+  /** Tables of probe measures on rank zero (one per probe). The table index in
+   * the vector corresponds to the probe ID. */
   std::vector<TableHandler> probe_tables;
 
   /// Remote point evaluators (1 evaluator per variable)

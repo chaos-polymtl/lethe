@@ -301,9 +301,12 @@ NavierStokesBase<dim, VectorType, DofsType>::postprocessing_forces(
                      *this->face_quadrature,
                      *this->get_mapping());
 
+  // All ranks need the reduced forces. Only rank zero stores their history.
+  if (this->this_mpi_process != 0)
+    return;
+
   if (simulation_parameters.forces_parameters.verbosity ==
-        Parameters::Verbosity::verbose &&
-      this->this_mpi_process == 0)
+      Parameters::Verbosity::verbose)
     {
       std::cout << std::endl;
       std::string independent_column_names = "Boundary ID";
@@ -2981,7 +2984,8 @@ NavierStokesBase<dim, VectorType, DofsType>::gather_tables()
     table_output_structs.emplace_back(
       this->pressure_drop_table,
       prefix + post_processing.pressure_drop_output_name);
-  if (this->simulation_parameters.forces_parameters.calculate_force)
+  if (this->simulation_parameters.forces_parameters.calculate_force &&
+      this->this_mpi_process == 0)
     for (auto const &[boundary_id, type] :
          this->simulation_parameters.boundary_conditions.type)
       {

@@ -19,7 +19,9 @@ PostprocessingProbes<dim>::PostprocessingProbes(
   , output_frequency(output_frequency)
   , output_folder(simulation_control->get_output_path())
   , verbosity(verbosity)
-  , probe_tables(probing_points_parameters.number_of_probing_points)
+  , probe_tables(Utilities::MPI::this_mpi_process(MPI_COMM_WORLD) == 0 ?
+                   probing_points_parameters.number_of_probing_points :
+                   0)
 {
   // Initialize time column for all tables
   for (auto &current_table : probe_tables)
@@ -38,7 +40,8 @@ PostprocessingProbes<dim>::PostprocessingProbes(
   for (auto variable_it = keys_range.begin(); variable_it != keys_range.end();
        ++variable_it)
     {
-      prepare_probe_tables(*variable_it);
+      if (!probe_tables.empty())
+        prepare_probe_tables(*variable_it);
       remote_point_evaluators.try_emplace(*variable_it);
     }
 };
@@ -70,6 +73,10 @@ PostprocessingProbes<dim>::postprocess_probes(
                             remote_point_evaluators.at(variable),
                             evaluated_scalar_values,
                             first_selected_component);
+
+  // Point evaluation is collective, but only rank zero writes the history.
+  if (probe_tables.empty())
+    return;
 
   // Get variable strings
   const std::string variable_name = get_variable_string(variable);
@@ -196,6 +203,10 @@ PostprocessingProbes<dim>::postprocess_probes(
                                  remote_point_evaluators.at(variable),
                                  evaluated_vector_values,
                                  first_selected_component);
+
+  // Point evaluation is collective, but only rank zero writes the history.
+  if (probe_tables.empty())
+    return;
 
   // Get variable strings
   const std::string variable_name = get_variable_string(variable);

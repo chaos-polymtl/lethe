@@ -71,10 +71,13 @@
 
 #include <solvers/fluid_dynamics_matrix_free.h>
 #include <solvers/postprocessing_cfd.h>
+#include <solvers/postprocessing_probes.h>
 #include <solvers/simulation_parameters.h>
 
 // Tests
 #include <../tests/tests.h>
+
+#include <cmath>
 
 // Standard library
 #include <string>
@@ -333,6 +336,18 @@ FluidDynamicsMatrixFreeRestart<dim>::advance(
   const unsigned int flow_direction =
     this->simulation_parameters.flow_control.flow_direction;
 
+  // Exercise both probe overloads on a point shared by MPI partitions.
+  typename Parameters::PostProcessing<dim>::ProbingPoints points;
+  points.number_of_probing_points    = 1;
+  points.probing_points_output_names = {"center"};
+  for (const auto variable : {Variable::velocity, Variable::pressure})
+    points.probing_points_per_variable[variable] = {{0},
+                                                    {Point<dim>(0.5, 0.5)}};
+  PostprocessingProbes<dim> probes(this->simulation_control,
+                                   points,
+                                   1,
+                                   Parameters::Verbosity::quiet);
+
   for (unsigned int step = 0; step < number_of_time_steps; ++step)
     {
       this->simulation_control->integrate();
@@ -351,6 +366,41 @@ FluidDynamicsMatrixFreeRestart<dim>::advance(
               << std::endl;
 
       set_solution(this->simulation_control->get_current_time());
+
+      probes.reset_current_time_set();
+      std::vector<double>         pressures;
+      std::vector<Tensor<1, dim>> velocities;
+      probes.postprocess_probes(*this->get_mapping(),
+                                *this->dof_handler,
+                                *this->present_solution,
+                                Variable::velocity,
+                                this->pcout,
+                                velocities);
+      probes.postprocess_probes(*this->get_mapping(),
+                                *this->dof_handler,
+                                *this->present_solution,
+                                Variable::pressure,
+                                this->pcout,
+                                pressures);
+      this->postprocessing_forces(*this->present_solution);
+
+      const bool   is_root = this->this_mpi_process == 0;
+      const double scale =
+        1. + 0.5 * this->simulation_control->get_current_time();
+      constexpr double tolerance = 1.e-12;
+      const bool       has_expected_data =
+        velocities.size() == 1 && pressures.size() == 1 &&
+        std::abs(pressures[0] - 0.5 * scale) < tolerance &&
+        std::abs(velocities[0][0] - 2.5 * scale) < tolerance &&
+        std::abs(velocities[0][1] - scale) < tolerance &&
+        !this->forces_on_boundaries.empty() &&
+        !this->forces_on_boundaries.front().empty() &&
+        probes.gather_tables().size() == (is_root ? 1u : 0u) &&
+        (!this->forces_tables.empty()) == is_root;
+      AssertThrow(
+        Utilities::MPI::min(static_cast<unsigned int>(has_expected_data),
+                            this->mpi_communicator) == 1,
+        ExcMessage("Only rank zero should store probe and force histories."));
       this->finish_time_step();
     }
 }
@@ -443,6 +493,8 @@ setup_parameters(SimulationParameters<dim> &parameters, const bool restart)
   // solver requires an equal order interpolation.
   parameters.fem_parameters.velocity_degree = 2;
   parameters.fem_parameters.pressure_degree = 2;
+
+  parameters.forces_parameters.calculate_force = true;
 
   // The checkpointing of finish_time_step() is disabled: the test calls
   // write_checkpoint() itself at the time step of its choosing, which avoids

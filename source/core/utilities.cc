@@ -9,6 +9,8 @@
 #include <deal.II/base/mpi.h>
 #include <deal.II/base/revision.h>
 
+#include <deal.II/fe/mapping_q_cache.h>
+
 #include <deal.II/numerics/vector_tools.h>
 
 #include <boost/algorithm/string/replace.hpp>
@@ -937,21 +939,23 @@ evaluate_values_at_points(
     AssertThrow(solution_field.has_ghost_elements(),
                 GhostElementsRequired("evaluate_values_at_points"));
 
-  // Reinitialize remote point evaluator if needed
-  if (!remote_point_evaluator.is_ready())
+  // Triangulation changes invalidate the point locations. A cached mapping
+  // can also move in place without a triangulation change.
+  if (!remote_point_evaluator.is_ready() ||
+      &remote_point_evaluator.get_triangulation() !=
+        &dof_handler.get_triangulation() ||
+      &remote_point_evaluator.get_mapping() != &mapping ||
+      dynamic_cast<const MappingQCache<dim> *>(&mapping) != nullptr)
     remote_point_evaluator.reinit(evaluation_points,
                                   dof_handler.get_triangulation(),
                                   mapping);
 
-  // Evaluate scalar values at points using RemotePointEvaluation if they are
-  // found within the domain
+  // Passing the mapping and points to point_values would repeat the search.
   if (points_are_in_domain<dim>(evaluation_points, remote_point_evaluator))
     evaluated_scalar_values = VectorTools::point_values<1>(
-      mapping,
+      remote_point_evaluator,
       dof_handler,
       solution_field,
-      evaluation_points,
-      remote_point_evaluator,
       VectorTools::EvaluationFlags::EvaluationFlags::avg,
       first_selected_component);
 }
@@ -1034,20 +1038,23 @@ evaluate_values_at_points(
     AssertThrow(solution_field.has_ghost_elements(),
                 GhostElementsRequired("evaluate_values_at_points"));
 
-  // Reinitialize remote point evaluator if needed
-  if (!remote_point_evaluator.is_ready())
+  // Triangulation changes invalidate the point locations. A cached mapping
+  // can also move in place without a triangulation change.
+  if (!remote_point_evaluator.is_ready() ||
+      &remote_point_evaluator.get_triangulation() !=
+        &dof_handler.get_triangulation() ||
+      &remote_point_evaluator.get_mapping() != &mapping ||
+      dynamic_cast<const MappingQCache<dim> *>(&mapping) != nullptr)
     remote_point_evaluator.reinit(evaluation_points,
                                   dof_handler.get_triangulation(),
                                   mapping);
 
-  // Evaluate scalar values at points using RemotePointEvaluation
+  // Passing the mapping and points to point_values would repeat the search.
   if (points_are_in_domain<dim>(evaluation_points, remote_point_evaluator))
     evaluated_vector_values = VectorTools::point_values<n_component>(
-      mapping,
+      remote_point_evaluator,
       dof_handler,
       solution_field,
-      evaluation_points,
-      remote_point_evaluator,
       VectorTools::EvaluationFlags::EvaluationFlags::avg,
       first_selected_component);
 }

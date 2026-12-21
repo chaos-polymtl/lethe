@@ -1382,8 +1382,8 @@ struct cut_cell_hash
  * @param[in] evaluation_points Vector of points where the values of the
  * solution field are to be evaluated.
  * @param[in,out] remote_point_evaluator Utilities::MPI::RemotePointEvaluation
- * object used to evaluate values of the variable of interest at given points
- * of the domain.
+ * object caching point locations. Reinitialize it if the points change or
+ * if the mapping geometry changes without a triangulation signal.
  * @param[in,out] evaluated_scalar_values Vector of evaluated scalar values.
  * @param[in] first_selected_component First component of the solution to select
  * if the solution field is a vector field. This is used to extract the correct
@@ -1418,8 +1418,8 @@ evaluate_values_at_points(
  * @param[in] evaluation_points Vector of points where the values of the
  * solution field are to be evaluated.
  * @param[in,out] remote_point_evaluator Utilities::MPI::RemotePointEvaluation
- * object used to evaluate values of the variable of interest at given points
- * of the domain.
+ * object caching point locations. Reinitialize it if the points change or
+ * if the mapping geometry changes without a triangulation signal.
  * @param[in,out] evaluated_vector_values Vector of evaluated vector values.
  * @param[in] first_selected_component First component of the solution to
  * select. This is used to extract the correct fields when the solution vector
