@@ -528,6 +528,16 @@ VANSOperator<dim, number>::do_cell_integral_local(
   else
     integrator.evaluate(EvaluationFlags::values | EvaluationFlags::gradients);
 
+  this->do_quadrature_point_operations(integrator);
+
+  integrator.integrate(EvaluationFlags::values | EvaluationFlags::gradients);
+}
+
+template <int dim, typename number>
+void
+VANSOperator<dim, number>::do_quadrature_point_operations(
+  FECellIntegrator &integrator) const
+{
   const unsigned int cell = integrator.get_current_cell_index();
 
   // Solid-cell mask (1.0 for fluid lanes, 0.0 for solid lanes).
@@ -784,8 +794,6 @@ VANSOperator<dim, number>::do_cell_integral_local(
       integrator.submit_gradient(gradient_result, q);
       integrator.submit_value(value_result, q);
     }
-
-  integrator.integrate(EvaluationFlags::values | EvaluationFlags::gradients);
 }
 
 /**

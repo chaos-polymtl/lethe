@@ -21,6 +21,9 @@
 #include <deal.II/matrix_free/operators.h>
 #include <deal.II/matrix_free/tools.h>
 
+#include <array>
+#include <vector>
+
 using namespace dealii;
 
 /**
@@ -532,6 +535,54 @@ protected:
   do_cell_integral_local(FECellIntegrator &integrator) const = 0;
 
   /**
+   * @brief Interface to function that applies the Jacobian at the quadrature
+   * points of a cell batch: it reads the evaluated values, gradients and, if
+   * enabled, hessians of the integrator and submits the terms to integrate.
+   *
+   * @param[in,out] integrator FEEvaluation object that has already been
+   * evaluated and that is not integrated by this function.
+   */
+  virtual void
+  do_quadrature_point_operations(FECellIntegrator &integrator) const = 0;
+
+  /**
+   * @brief Find the cell batches on which compute_cell_diagonal() can be used
+   * and precompute the products of 1D shape functions it needs.
+   *
+   * These are the batches without any DoF constrained to other DoFs, such as at
+   * hanging nodes, nor any DoF that appears more than once in a cell, which
+   * happens on periodic meshes that are one cell wide.
+   */
+  void
+  setup_cell_diagonal();
+
+  /**
+   * @brief Compute the diagonal of the cell matrix with sum factorization.
+   *
+   * The generic algorithm applies the operator to every basis vector of the
+   * cell. Here, the quadrature point operations are only applied to a unit
+   * value and to the unit gradients of each component, which gives the
+   * coefficients \f$D_{ab}\f$ of the operator at the quadrature points, with
+   * \f$a\f$ and \f$b\f$ the value or a derivative of the test and trial
+   * functions. The entry of the shape function \f$\varphi_i\f$ is
+   * \f[
+   * \sum_q \sum_{a,b} \partial_a \varphi_i(x_q) D_{ab}(x_q)
+   * \partial_b \varphi_i(x_q),
+   * \f]
+   * where the products of the shape functions are products of 1D functions, so
+   * that the sum over the quadrature points is computed direction by direction.
+   *
+   * @param[in,out] integrator FEEvaluation object, already reinitialized on the
+   * cell batch. Its values and gradients are overwritten.
+   * @param[out] cell_diagonal Diagonal of the cell matrix, with the numbering
+   * of the DoF values of the integrator.
+   */
+  void
+  compute_cell_diagonal(
+    FECellIntegrator                       &integrator,
+    AlignedVector<VectorizedArray<number>> &cell_diagonal) const;
+
+  /**
    * @brief Loop over all cell batches within certain range and perform a cell
    * integral with access to global vectors, i.e., gathering and scattering
    * values.
@@ -807,6 +858,21 @@ protected:
   bool enable_hessians_residual;
 
   /**
+   * @brief Flag of each cell batch indicating whether its contribution to the
+   * diagonal can be computed by compute_cell_diagonal().
+   *
+   */
+  std::vector<bool> has_fast_cell_diagonal;
+
+  /**
+   * @brief Products of two 1D shape functions at the 1D quadrature points,
+   * value times value, value times derivative and derivative times derivative.
+   * The index of the quadrature point runs fastest.
+   *
+   */
+  std::array<std::vector<number>, 3> shape_products_1d;
+
+  /**
    * @brief Table with precomputed forcing term values.
    *
    */
@@ -1079,6 +1145,15 @@ protected:
   do_cell_integral_local(FECellIntegrator &integrator) const override;
 
   /**
+   * @brief Apply the Jacobian at the quadrature points of a cell batch.
+   *
+   * @param[in,out] integrator FEEvaluation object that has already been
+   * evaluated and that is not integrated by this function.
+   */
+  void
+  do_quadrature_point_operations(FECellIntegrator &integrator) const override;
+
+  /**
    * @brief Perform cell integral on a cell batch with gathering and scattering
    * the values, and according to the residual of the discretized
    * steady/transient Navier-Stokes equations with stabilization.
@@ -1124,6 +1199,15 @@ protected:
    */
   void
   do_cell_integral_local(FECellIntegrator &integrator) const override;
+
+  /**
+   * @brief Apply the Jacobian at the quadrature points of a cell batch.
+   *
+   * @param[in,out] integrator FEEvaluation object that has already been
+   * evaluated and that is not integrated by this function.
+   */
+  void
+  do_quadrature_point_operations(FECellIntegrator &integrator) const override;
 
   /**
    * @brief Perform cell integral on a cell batch with gathering and scattering

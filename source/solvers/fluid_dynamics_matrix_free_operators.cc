@@ -13,6 +13,9 @@
 
 #include <deal.II/multigrid/mg_tools.h>
 
+#include <algorithm>
+#include <utility>
+
 /**
  * @brief Creates and fills a table that works as bool dof mask object
  * needed for the sparsity pattern and computation of the system matrix
@@ -309,6 +312,8 @@ NavierStokesOperatorBase<dim, number>::reinit(
     this->solid_cell_mask.clear();
 
   this->compute_forcing_term();
+
+  this->setup_cell_diagonal();
 
   bool_dof_mask = create_bool_dof_mask(dof_handler.get_fe(), quadrature);
 
@@ -1516,14 +1521,36 @@ NavierStokesOperatorBase<dim, number>::compute_inverse_diagonal(
       this->do_boundary_face_integral_local<false>(integrator);
     };
 
+  // MatrixFreeTools::compute_diagonal() calls the cell operation once per DoF
+  // of the cell, in order, and reads all the entries of the resulting column
+  // only if the cell has constraints. On the other cells, the diagonal is
+  // computed at the first call and one of its entries is returned at each call.
+  unsigned int                           cell   = numbers::invalid_unsigned_int;
+  unsigned int                           column = 0;
+  AlignedVector<VectorizedArray<number>> cell_diagonal;
+
+  const auto cell_function = [&](FECellIntegrator &integrator) {
+    if (!has_fast_cell_diagonal[integrator.get_current_cell_index()])
+      {
+        this->do_cell_integral_local(integrator);
+        return;
+      }
+
+    if (cell != integrator.get_current_cell_index())
+      {
+        cell   = integrator.get_current_cell_index();
+        column = 0;
+        this->compute_cell_diagonal(integrator, cell_diagonal);
+      }
+
+    integrator.begin_dof_values()[column] = cell_diagonal[column];
+    ++column;
+  };
+
   matrix_free.initialize_dof_vector(diagonal);
   MatrixFreeTools::
     compute_diagonal<dim, -1, 0, dim + 1, number, VectorizedArray<number>>(
-      matrix_free,
-      diagonal,
-      [&](auto &integrator) { this->do_cell_integral_local(integrator); },
-      {},
-      boundary_function);
+      matrix_free, diagonal, cell_function, {}, boundary_function);
 
   // If mortar is enabled, add diagonal entries
   if (this->enable_mortar)
@@ -1540,6 +1567,169 @@ NavierStokesOperatorBase<dim, number>::compute_inverse_diagonal(
     i = (std::abs(i) > 1.0e-10) ? (1.0 / i) : 1.0;
 
   this->timer.leave_subsection("operator::compute_inverse_diagonal");
+}
+
+template <int dim, typename number>
+void
+NavierStokesOperatorBase<dim, number>::setup_cell_diagonal()
+{
+  // The hessians are not covered by the sum factorization of the diagonal
+  has_fast_cell_diagonal.assign(matrix_free.n_cell_batches(),
+                                !this->enable_hessians_jacobian);
+  if (this->enable_hessians_jacobian)
+    return;
+
+  const auto        &dof_info        = matrix_free.get_dof_info();
+  const unsigned int n_fe_components = dof_info.start_components.back();
+  const unsigned int n_lanes         = VectorizedArray<number>::size();
+
+  std::vector<unsigned int> cell_dofs;
+
+  for (unsigned int cell = 0; cell < matrix_free.n_cell_batches(); ++cell)
+    for (unsigned int lane = 0;
+         lane < matrix_free.n_active_entries_per_cell_batch(cell);
+         ++lane)
+      {
+        const unsigned int cell_index = cell * n_lanes + lane;
+        const auto        &row_start =
+          dof_info.row_starts[cell_index * n_fe_components];
+        const auto &row_end =
+          dof_info.row_starts[(cell_index + 1) * n_fe_components];
+
+        const bool has_constraints = row_start.second != row_end.second;
+        const bool has_hanging_nodes =
+          !dof_info.hanging_node_constraint_masks.empty() &&
+          dof_info.hanging_node_constraint_masks[cell_index] !=
+            internal::MatrixFreeFunctions::
+              unconstrained_compressed_constraint_kind;
+
+        cell_dofs.assign(dof_info.dof_indices.begin() + row_start.first,
+                         dof_info.dof_indices.begin() + row_end.first);
+        // DoFs with a homogeneous Dirichlet condition all have an invalid
+        // index. Their entries are ignored and those of the other DoFs of the
+        // cell are the same as without the condition.
+        std::erase(cell_dofs, numbers::invalid_unsigned_int);
+        std::ranges::sort(cell_dofs);
+        const bool has_repeated_dofs =
+          std::ranges::adjacent_find(cell_dofs) != cell_dofs.end();
+
+        if (has_constraints || has_hanging_nodes || has_repeated_dofs)
+          has_fast_cell_diagonal[cell] = false;
+      }
+
+  const auto &shape_data = matrix_free.get_shape_info().data.front();
+  const auto &values     = shape_data.shape_values;
+  const auto &gradients  = shape_data.shape_gradients;
+
+  for (auto &products : shape_products_1d)
+    products.resize(values.size());
+
+  for (unsigned int i = 0; i < values.size(); ++i)
+    {
+      shape_products_1d[0][i] = values[i] * values[i];
+      shape_products_1d[1][i] = values[i] * gradients[i];
+      shape_products_1d[2][i] = gradients[i] * gradients[i];
+    }
+}
+
+template <int dim, typename number>
+void
+NavierStokesOperatorBase<dim, number>::compute_cell_diagonal(
+  FECellIntegrator                       &integrator,
+  AlignedVector<VectorizedArray<number>> &cell_diagonal) const
+{
+  const auto        &shape_data    = integrator.get_shape_info().data.front();
+  const unsigned int n_q_points_1d = shape_data.n_q_points_1d;
+  const unsigned int n_dofs_1d     = shape_data.fe_degree + 1;
+  const unsigned int n_q_points    = integrator.n_q_points;
+  const unsigned int dofs_per_component = integrator.dofs_per_component;
+
+  // Index 0 is the value and index d + 1 the derivative in direction d, on the
+  // reference cell
+  constexpr unsigned int n_terms = dim + 1;
+
+  constexpr unsigned int n_components = dim + 1;
+
+  VectorizedArray<number> *values    = integrator.begin_values();
+  VectorizedArray<number> *gradients = integrator.begin_gradients();
+
+  // Coefficients of the products of the terms a and b, stored for a <= b
+  Table<3, VectorizedArray<number>> coefficients(n_terms, n_terms, n_q_points);
+
+  AlignedVector<VectorizedArray<number>> input, output;
+
+  cell_diagonal.resize_fast(n_components * dofs_per_component);
+  cell_diagonal.fill(VectorizedArray<number>(0.));
+
+  for (unsigned int component = 0; component < n_components; ++component)
+    {
+      coefficients.fill(VectorizedArray<number>(0.));
+
+      // 1. Coefficients of the operator at the quadrature points
+      for (unsigned int b = 0; b < n_terms; ++b)
+        {
+          std::fill_n(values,
+                      n_components * n_q_points,
+                      VectorizedArray<number>(0.));
+          std::fill_n(gradients,
+                      n_components * dim * n_q_points,
+                      VectorizedArray<number>(0.));
+
+          VectorizedArray<number> *component_values =
+            values + component * n_q_points;
+          VectorizedArray<number> *component_gradients =
+            gradients + component * n_q_points * dim;
+
+          for (unsigned int q = 0; q < n_q_points; ++q)
+            if (b == 0)
+              component_values[q] = 1.;
+            else
+              component_gradients[q * dim + b - 1] = 1.;
+
+          this->do_quadrature_point_operations(integrator);
+
+          for (unsigned int a = 0; a < n_terms; ++a)
+            for (unsigned int q = 0; q < n_q_points; ++q)
+              coefficients(std::min(a, b), std::max(a, b), q) +=
+                (a == 0) ? component_values[q] :
+                           component_gradients[q * dim + a - 1];
+        }
+
+      // 2. Sum over the quadrature points, direction by direction
+      for (unsigned int a = 0; a < n_terms; ++a)
+        for (unsigned int b = a; b < n_terms; ++b)
+          {
+            input.resize_fast(n_q_points);
+            for (unsigned int q = 0; q < n_q_points; ++q)
+              input[q] = coefficients(a, b, q);
+
+            for (unsigned int d = 0; std::cmp_less(d, dim); ++d)
+              {
+                // Number of derivatives in direction d
+                const unsigned int n_derivatives =
+                  (a == d + 1 ? 1 : 0) + (b == d + 1 ? 1 : 0);
+                const auto &shape_products = shape_products_1d[n_derivatives];
+
+                // Contract the fastest index, which becomes the slowest one:
+                // the directions are back in order after dim contractions
+                const unsigned int n_lines = input.size() / n_q_points_1d;
+                output.resize_fast(n_lines * n_dofs_1d);
+                for (unsigned int i = 0; i < n_dofs_1d; ++i)
+                  for (unsigned int line = 0; line < n_lines; ++line)
+                    {
+                      VectorizedArray<number> sum = 0.;
+                      for (unsigned int q = 0; q < n_q_points_1d; ++q)
+                        sum += shape_products[i * n_q_points_1d + q] *
+                               input[line * n_q_points_1d + q];
+                      output[i * n_lines + line] = sum;
+                    }
+                input.swap(output);
+              }
+
+            for (unsigned int i = 0; i < dofs_per_component; ++i)
+              cell_diagonal[component * dofs_per_component + i] += input[i];
+          }
+    }
 }
 
 template <int dim, typename number>
@@ -1862,6 +2052,26 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
   else
     integrator.evaluate(EvaluationFlags::values | EvaluationFlags::gradients);
 
+  this->do_quadrature_point_operations(integrator);
+
+  // The hessians of the test functions only appear in the GLS term
+  const bool integrate_hessians =
+    this->enable_hessians_jacobian &&
+    this->stabilization ==
+      Parameters::Stabilization::NavierStokesStabilization::gls;
+
+  if (integrate_hessians)
+    integrator.integrate(EvaluationFlags::values | EvaluationFlags::gradients |
+                         EvaluationFlags::hessians);
+  else
+    integrator.integrate(EvaluationFlags::values | EvaluationFlags::gradients);
+}
+
+template <int dim, typename number>
+void
+NavierStokesStabilizedOperator<dim, number>::do_quadrature_point_operations(
+  FECellIntegrator &integrator) const
+{
   const unsigned int cell = integrator.get_current_cell_index();
 
   // Solid-cell mask (1.0 for fluid lanes, 0.0 for solid lanes). Suppresses
@@ -2107,12 +2317,6 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
       if (integrate_hessians)
         integrator.submit_hessian(hessian_result, q);
     }
-
-  if (integrate_hessians)
-    integrator.integrate(EvaluationFlags::values | EvaluationFlags::gradients |
-                         EvaluationFlags::hessians);
-  else
-    integrator.integrate(EvaluationFlags::values | EvaluationFlags::gradients);
 }
 
 /**
@@ -2396,6 +2600,16 @@ NavierStokesNonNewtonianStabilizedOperator<dim, number>::do_cell_integral_local(
   else
     integrator.evaluate(EvaluationFlags::values | EvaluationFlags::gradients);
 
+  this->do_quadrature_point_operations(integrator);
+
+  integrator.integrate(EvaluationFlags::values | EvaluationFlags::gradients);
+}
+
+template <int dim, typename number>
+void
+NavierStokesNonNewtonianStabilizedOperator<dim, number>::
+  do_quadrature_point_operations(FECellIntegrator &integrator) const
+{
   const unsigned int cell = integrator.get_current_cell_index();
 
   // Solid-cell mask (1.0 for fluid lanes, 0.0 for solid lanes).
@@ -2654,8 +2868,6 @@ NavierStokesNonNewtonianStabilizedOperator<dim, number>::do_cell_integral_local(
       integrator.submit_gradient(gradient_result, q);
       integrator.submit_value(value_result, q);
     }
-
-  integrator.integrate(EvaluationFlags::values | EvaluationFlags::gradients);
 }
 
 /**

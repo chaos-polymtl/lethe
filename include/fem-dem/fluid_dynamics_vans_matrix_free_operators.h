@@ -146,6 +146,15 @@ protected:
   do_cell_integral_local(FECellIntegrator &integrator) const override;
 
   /**
+   * @brief Apply the Jacobian at the quadrature points of a cell batch.
+   *
+   * @param[in,out] integrator FEEvaluation object that has already been
+   * evaluated and that is not integrated by this function.
+   */
+  void
+  do_quadrature_point_operations(FECellIntegrator &integrator) const override;
+
+  /**
    * @brief Perform cell integral on a cell batch with gathering and scattering
    * the values, and according to the residual of the discretized
    * steady/transient VANS equations with stabilization.

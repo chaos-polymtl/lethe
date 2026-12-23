@@ -1,0 +1,8 @@
+
+DEAL::The inverse diagonal matches the operator
+DEAL::2D SUPG/PSPG: true
+DEAL::2D GLS: true
+DEAL::2D SUPG/PSPG, one periodic cell: true
+DEAL::3D SUPG/PSPG: true
+DEAL::3D GLS: true
+DEAL::3D SUPG/PSPG, one periodic cell: true
