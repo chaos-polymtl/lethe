@@ -1,0 +1,108 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       64
+   Number of degrees of freedom: 2916
+   Volume of triangulation:      8.000000e+00
+
+*****************************
+Steady iteration:        1/2
+*****************************
+
+  -Eigenvalue estimation level 0:
+    Relaxation parameter: 1.208562e+00
+    Minimum eigenvalue: 1.253681e+00
+    Maximum eigenvalue: 1.504418e+00
+
+
+  -Eigenvalue estimation level 1:
+    Relaxation parameter: 1.231917e+00
+    Minimum eigenvalue: 1.229913e+00
+    Maximum eigenvalue: 1.475896e+00
+
+
+  -Eigenvalue estimation level 0:
+    Relaxation parameter: 1.208569e+00
+    Minimum eigenvalue: 1.253674e+00
+    Maximum eigenvalue: 1.504408e+00
+
+
+  -Eigenvalue estimation level 1:
+    Relaxation parameter: 1.232387e+00
+    Minimum eigenvalue: 1.229444e+00
+    Maximum eigenvalue: 1.475333e+00
+
+
+  -Eigenvalue estimation level 0:
+    Relaxation parameter: 1.208571e+00
+    Minimum eigenvalue: 1.253672e+00
+    Maximum eigenvalue: 1.504407e+00
+
+
+  -Eigenvalue estimation level 1:
+    Relaxation parameter: 1.232389e+00
+    Minimum eigenvalue: 1.229443e+00
+    Maximum eigenvalue: 1.475331e+00
+
+
+*****************************
+Steady iteration:        2/2
+*****************************
+   Number of active cells:       512
+   Number of degrees of freedom: 19652
+   Volume of triangulation:      8.000000e+00
+
+  -Eigenvalue estimation level 0:
+    Relaxation parameter: 1.208571e+00
+    Minimum eigenvalue: 1.253672e+00
+    Maximum eigenvalue: 1.504407e+00
+
+
+  -Eigenvalue estimation level 1:
+    Relaxation parameter: 1.232389e+00
+    Minimum eigenvalue: 1.229443e+00
+    Maximum eigenvalue: 1.475331e+00
+
+
+  -Eigenvalue estimation level 2:
+    Relaxation parameter: 1.244588e+00
+    Minimum eigenvalue: 1.217392e+00
+    Maximum eigenvalue: 1.460870e+00
+
+
+  -Eigenvalue estimation level 0:
+    Relaxation parameter: 1.208562e+00
+    Minimum eigenvalue: 1.253681e+00
+    Maximum eigenvalue: 1.504418e+00
+
+
+  -Eigenvalue estimation level 1:
+    Relaxation parameter: 1.232371e+00
+    Minimum eigenvalue: 1.229460e+00
+    Maximum eigenvalue: 1.475352e+00
+
+
+  -Eigenvalue estimation level 2:
+    Relaxation parameter: 1.244598e+00
+    Minimum eigenvalue: 1.217382e+00
+    Maximum eigenvalue: 1.460859e+00
+
+
+  -Eigenvalue estimation level 0:
+    Relaxation parameter: 1.208562e+00
+    Minimum eigenvalue: 1.253682e+00
+    Maximum eigenvalue: 1.504418e+00
+
+
+  -Eigenvalue estimation level 1:
+    Relaxation parameter: 1.232371e+00
+    Minimum eigenvalue: 1.229460e+00
+    Maximum eigenvalue: 1.475352e+00
+
+
+  -Eigenvalue estimation level 2:
+    Relaxation parameter: 1.244598e+00
+    Minimum eigenvalue: 1.217382e+00
+    Maximum eigenvalue: 1.460859e+00
+
+cells  error_velocity    error_pressure   
+   64 5.486812e-02    - 2.848384e-01    - 
+  512 1.430989e-02 1.94 9.807594e-02 1.54 

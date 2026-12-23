@@ -1912,6 +1912,14 @@ namespace Parameters
     /// MG enable hessians in jacobian
     bool mg_enable_hessians_jacobian = true;
 
+    /// Floating-point precision of the multigrid preconditioner
+    enum class MultigridPrecision : std::int8_t
+    {
+      double_precision,
+      single_precision
+    };
+    MultigridPrecision mg_precision = MultigridPrecision::double_precision;
+
     /// Type of multigrid
     enum class MultigridCoarseningSequenceType : std::int8_t
     {

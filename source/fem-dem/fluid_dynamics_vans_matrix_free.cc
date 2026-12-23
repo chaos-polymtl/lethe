@@ -15,30 +15,31 @@
 
 #include <deal.II/grid/grid_tools.h>
 
-template <int dim>
-MFNavierStokesVANSPreconditionGMG<dim>::MFNavierStokesVANSPreconditionGMG(
-  const CFDDEMSimulationParameters<dim> &param,
-  const DoFHandler<dim>                 &dof_handler,
-  const DoFHandler<dim>                 &dof_handler_fe_q_iso_q1)
-  : MFNavierStokesPreconditionGMG<dim>(param.cfd_parameters,
-                                       dof_handler,
-                                       dof_handler_fe_q_iso_q1)
+template <int dim, typename MGNumber>
+MFNavierStokesVANSPreconditionGMG<dim, MGNumber>::
+  MFNavierStokesVANSPreconditionGMG(
+    const CFDDEMSimulationParameters<dim> &param,
+    const DoFHandler<dim>                 &dof_handler,
+    const DoFHandler<dim>                 &dof_handler_fe_q_iso_q1)
+  : MFNavierStokesPreconditionGMG<dim, MGNumber>(param.cfd_parameters,
+                                                 dof_handler,
+                                                 dof_handler_fe_q_iso_q1)
   , cfd_dem_simulation_parameters(param)
 {}
 
-template <int dim>
+template <int dim, typename MGNumber>
 void
-MFNavierStokesVANSPreconditionGMG<dim>::create_level_operator(
+MFNavierStokesVANSPreconditionGMG<dim, MGNumber>::create_level_operator(
   const unsigned int level)
 {
   this->mg_operators[level] = std::make_shared<VANSOperator<dim, MGNumber>>(
     cfd_dem_simulation_parameters.cfd_dem);
 }
 
-template <int dim>
+template <int dim, typename MGNumber>
 template <typename PropertiesIndex>
 void
-MFNavierStokesVANSPreconditionGMG<dim>::initialize(
+MFNavierStokesVANSPreconditionGMG<dim, MGNumber>::initialize(
   const std::shared_ptr<SimulationControl> &simulation_control,
   FlowControl<dim>                         &flow_control,
   const VectorType                         &present_solution,
@@ -254,25 +255,24 @@ MFNavierStokesVANSPreconditionGMG<dim>::initialize(
           mg_momentum_transfer_coefficient_solution[h_level]
             .update_ghost_values();
 
-          if (auto mf_operator = dynamic_cast<VANSOperator<dim, double> *>(
-                &(*this->mg_operators[l])))
-            {
-              mf_operator->compute_void_fraction(
-                *particle_projector.dof_handler,
-                mg_void_fraction_solution[h_level],
-                mg_time_derivative_void_fraction[h_level]);
+          auto &mf_operator =
+            dynamic_cast<VANSOperator<dim, MGNumber> &>(*this->mg_operators[l]);
 
-              mf_operator->compute_particle_fluid_interaction(
-                *particle_projector.fluid_force_on_particles_two_way_coupling
-                   .dof_handler,
-                mg_pf_forces_solution[h_level],
-                *particle_projector.fluid_drag_on_particles.dof_handler,
-                mg_pf_drag_solution[h_level],
-                *particle_projector.particle_velocity.dof_handler,
-                mg_particle_velocity_solution[h_level],
-                *particle_projector.momentum_transfer_coefficient.dof_handler,
-                mg_momentum_transfer_coefficient_solution[h_level]);
-            }
+          mf_operator.compute_void_fraction(
+            *particle_projector.dof_handler,
+            mg_void_fraction_solution[h_level],
+            mg_time_derivative_void_fraction[h_level]);
+
+          mf_operator.compute_particle_fluid_interaction(
+            *particle_projector.fluid_force_on_particles_two_way_coupling
+               .dof_handler,
+            mg_pf_forces_solution[h_level],
+            *particle_projector.fluid_drag_on_particles.dof_handler,
+            mg_pf_drag_solution[h_level],
+            *particle_projector.particle_velocity.dof_handler,
+            mg_particle_velocity_solution[h_level],
+            *particle_projector.momentum_transfer_coefficient.dof_handler,
+            mg_momentum_transfer_coefficient_solution[h_level]);
         }
     }
   else if (this->simulation_parameters.linear_solver
@@ -536,28 +536,27 @@ MFNavierStokesVANSPreconditionGMG<dim>::initialize(
           mg_particle_velocity_solution[l].update_ghost_values();
           mg_momentum_transfer_coefficient_solution[l].update_ghost_values();
 
-          if (auto mf_operator = dynamic_cast<VANSOperator<dim, double> *>(
-                &(*this->mg_operators[l])))
-            {
-              mf_operator->compute_void_fraction(
-                this->void_fraction_dof_handlers[l],
-                mg_void_fraction_solution[l],
-                mg_time_derivative_void_fraction[l]);
+          auto &mf_operator =
+            dynamic_cast<VANSOperator<dim, MGNumber> &>(*this->mg_operators[l]);
 
-              mf_operator->compute_particle_fluid_interaction(
-                this->pf_force_dof_handlers[l],
-                mg_pf_forces_solution[l],
-                this->pf_drag_dof_handlers[l],
-                mg_pf_drag_solution[l],
-                this->particle_velocity_dof_handlers[l],
-                mg_particle_velocity_solution[l],
-                this->momentum_transfer_coefficient_dof_handlers[l],
-                mg_momentum_transfer_coefficient_solution[l]);
-            }
+          mf_operator.compute_void_fraction(
+            this->void_fraction_dof_handlers[l],
+            mg_void_fraction_solution[l],
+            mg_time_derivative_void_fraction[l]);
+
+          mf_operator.compute_particle_fluid_interaction(
+            this->pf_force_dof_handlers[l],
+            mg_pf_forces_solution[l],
+            this->pf_drag_dof_handlers[l],
+            mg_pf_drag_solution[l],
+            this->particle_velocity_dof_handlers[l],
+            mg_particle_velocity_solution[l],
+            this->momentum_transfer_coefficient_dof_handlers[l],
+            mg_momentum_transfer_coefficient_solution[l]);
         }
     }
 
-  MFNavierStokesPreconditionGMG<dim>::initialize(
+  MFNavierStokesPreconditionGMG<dim, MGNumber>::initialize(
     simulation_control,
     flow_control,
     present_solution,
@@ -1197,11 +1196,20 @@ template <int dim, typename PropertiesIndex>
 void
 FluidDynamicsVANSMatrixFree<dim, PropertiesIndex>::create_GMG()
 {
-  this->gmg_preconditioner =
-    std::make_shared<MFNavierStokesVANSPreconditionGMG<dim>>(
-      this->cfd_dem_simulation_parameters,
-      *this->dof_handler,
-      this->dof_handler_fe_q_iso_q1);
+  if (this->simulation_parameters.linear_solver.at(PhysicsID::fluid_dynamics)
+        .mg_precision ==
+      Parameters::LinearSolver::MultigridPrecision::single_precision)
+    this->gmg_preconditioner =
+      std::make_shared<MFNavierStokesVANSPreconditionGMG<dim, float>>(
+        this->cfd_dem_simulation_parameters,
+        *this->dof_handler,
+        this->dof_handler_fe_q_iso_q1);
+  else
+    this->gmg_preconditioner =
+      std::make_shared<MFNavierStokesVANSPreconditionGMG<dim, double>>(
+        this->cfd_dem_simulation_parameters,
+        *this->dof_handler,
+        this->dof_handler_fe_q_iso_q1);
 
   this->gmg_preconditioner->reinit(this->mapping,
                                    this->cell_quadrature,
@@ -1215,15 +1223,26 @@ template <int dim, typename PropertiesIndex>
 void
 FluidDynamicsVANSMatrixFree<dim, PropertiesIndex>::initialize_GMG()
 {
-  dynamic_cast<MFNavierStokesVANSPreconditionGMG<dim> *>(
-    this->gmg_preconditioner.get())
-    ->template initialize<PropertiesIndex>(
-      this->simulation_control,
-      this->flow_control,
-      *this->present_solution,
-      this->time_derivative_previous_solutions,
-      this->time_derivative_void_fraction,
-      this->particle_projector);
+  // The projected particle fields are not part of the interface of the
+  // preconditioner, so its actual type is needed
+  const auto initialize_preconditioner = [&]<typename MGNumber>() {
+    dynamic_cast<MFNavierStokesVANSPreconditionGMG<dim, MGNumber> &>(
+      *this->gmg_preconditioner)
+      .template initialize<PropertiesIndex>(
+        this->simulation_control,
+        this->flow_control,
+        *this->present_solution,
+        this->time_derivative_previous_solutions,
+        this->time_derivative_void_fraction,
+        this->particle_projector);
+  };
+
+  if (this->simulation_parameters.linear_solver.at(PhysicsID::fluid_dynamics)
+        .mg_precision ==
+      Parameters::LinearSolver::MultigridPrecision::single_precision)
+    initialize_preconditioner.template operator()<float>();
+  else
+    initialize_preconditioner.template operator()<double>();
 }
 
 // Pre-compile the 2D and 3D solver to ensure that the

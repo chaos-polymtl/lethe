@@ -165,12 +165,6 @@ if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
     add_compile_definitions(LETHE_USE_LDV)
   endif()
 
-  option(LETHE_GMG_USE_FLOAT "Use single precision for the geometric multigrid preconditioner")
-  mark_as_advanced(LETHE_GMG_USE_FLOAT)
-  if(LETHE_GMG_USE_FLOAT)
-    add_compile_definitions(LETHE_GMG_USE_FLOAT)
-  endif()
-
   # QMOMKit (https://github.com/polycfd/QMOMKit) is an optional dependency of
   # the solvers library. It is found here, before the libraries are added,
   # so that its imported target is visible in every subdirectory.

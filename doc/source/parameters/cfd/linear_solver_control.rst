@@ -319,6 +319,7 @@ Different parameters for the main components of the two geometric multigrid algo
     set mg level min cells             = -1
     set mg int level                   = -1
     set mg enable hessians in jacobian = true
+    set mg precision                   = double_precision
 
     # Relaxation smoother parameters
     set mg smoother iterations          = 10
@@ -366,6 +367,11 @@ Different parameters for the main components of the two geometric multigrid algo
 * The ``mg verbosity`` parameters controls enables to display more information related to the multigrid algorithm. If it is set to ``verbose``, the information about the levels (cells and degrees of freedom) and the number of iterations of the coarse grid solver are displayed. If this parameter is set to ``extra_verbose``, apart from all the previous information, several additional tables with the times related to multigrid are also displayed. 
 
 * The default algorithms build and use ALL the multigrid levels. There are two ways to change the number of levels, either by setting the ``mg min level`` parameter OR the ``mg level min cells`` parameter. For ``lsmg`` the coarsest mesh should cover the whole domain, i.e., no hanging nodes are allowed.
+
+* The ``mg precision`` parameter sets the floating-point precision of the multigrid preconditioner. With ``single_precision``, the level operators, the smoothers and the transfers between the levels use single precision, which makes the preconditioner faster and reduces its memory usage. The linear system itself is always solved in double precision to the prescribed tolerance, so the accuracy of the solution is not affected, but the number of linear iterations can change slightly.
+
+  .. warning::
+    In single precision, the ``direct`` coarse-grid solver can amplify the round-off errors if the coarse-grid problem is singular, and the linear solver may then not converge. This was observed with a mortar interface on a very coarse mesh, for which ``set mg coarse grid solver = amg`` or ``ilu`` converges in as many iterations as in double precision.
 
 * The multigrid algorithms use a relaxation scheme as smoother. There are three types of smoothers supported: ``inverse_diagonal``, ``additive_schwarz_method`` and ``chebyshev``. The first is cheaper than the second one. In our experience, ``inverse_diagonal`` should work fine for transient problems, while ``additive_schwarz_method`` is more robust in the case of challenging steady-state problems. The ``chebyshev`` option is a Chebyshev-accelerated inverse-diagonal smoother. In terms of robustness, it is a compromise between the ``inverse_diagonal`` and ``additive_schwarz_method``. It is more robust than the ``inverse_diagonal``, but may be slightly more expensive and might require more tuning. However, it is significantly less expensive than the ``additive_schwarz_method`` since it does not require the assembly of the Jacobian matrix. For ``inverse_diagonal`` and ``additive_schwarz_method`` we recommend to always use eigenvalue estimation to calculate the relaxation parameter by setting ``set mg smoother eig estimation = true``.
 

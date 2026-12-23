@@ -751,11 +751,12 @@ private:
 #endif
 };
 
-template <int dim>
-MFNavierStokesPreconditionGMGBase<dim>::MFNavierStokesPreconditionGMGBase(
-  const SimulationParameters<dim> &simulation_parameters,
-  const DoFHandler<dim>           &dof_handler,
-  const DoFHandler<dim>           &dof_handler_fe_q_iso_q1)
+template <int dim, typename MGNumber>
+MFNavierStokesPreconditionGMGBase<dim, MGNumber>::
+  MFNavierStokesPreconditionGMGBase(
+    const SimulationParameters<dim> &simulation_parameters,
+    const DoFHandler<dim>           &dof_handler,
+    const DoFHandler<dim>           &dof_handler_fe_q_iso_q1)
   : pcout(std::cout, Utilities::MPI::this_mpi_process(MPI_COMM_WORLD) == 0)
   , simulation_parameters(simulation_parameters)
   , dof_handler(dof_handler)
@@ -782,9 +783,9 @@ MFNavierStokesPreconditionGMGBase<dim>::MFNavierStokesPreconditionGMGBase(
       "The prescribed minimum polynomial degree for the p-multigrid needs to be lower than the velocity/pressure interpolation order."));
 }
 
-template <int dim>
+template <int dim, typename MGNumber>
 void
-MFNavierStokesPreconditionGMGBase<dim>::reinit(
+MFNavierStokesPreconditionGMGBase<dim, MGNumber>::reinit(
   const std::shared_ptr<Mapping<dim>>              &mapping,
   const std::shared_ptr<Quadrature<dim>>           &cell_quadrature,
   const std::shared_ptr<Function<dim>>             &forcing_function,
@@ -1737,10 +1738,18 @@ MFNavierStokesPreconditionGMGBase<dim>::reinit(
           // multigrid
           if (simulation_parameters.physical_properties_manager
                 .get_number_of_solids() > 0)
-            establish_solid_domain(level_dof_handler,
-                                   level_dof_handler.locally_owned_dofs(),
-                                   false,
-                                   level_constraint);
+            {
+              AffineConstraints<double> solid_constraints;
+              solid_constraints.reinit(level_dof_handler.locally_owned_dofs(),
+                                       locally_relevant_dofs);
+              establish_solid_domain(level_dof_handler,
+                                     level_dof_handler.locally_owned_dofs(),
+                                     false,
+                                     solid_constraints);
+              level_constraint.merge(
+                solid_constraints,
+                AffineConstraints<MGNumber>::left_object_wins);
+            }
 
           // constraints
           level_constraint.close();
@@ -1844,12 +1853,15 @@ MFNavierStokesPreconditionGMGBase<dim>::reinit(
                   physical_properties_manager->get_rheology()
                     ->get_kinematic_viscosity());
 
-              // Coupling operator
+              // Coupling operator, which works in double precision and copies
+              // the constraints
+              AffineConstraints<double> mortar_constraints;
+              mortar_constraints.copy_from(level_constraint);
               this->mg_operators[level]->mortar_coupling_operator_mf =
                 std::make_shared<CouplingOperator<dim, double>>(
                   *level_mapping,
                   level_dof_handler,
-                  level_constraint,
+                  mortar_constraints,
                   this->mg_operators[level]->mortar_coupling_evaluator_mf,
                   this->mg_operators[level]->mortar_manager_mf,
                   this->simulation_parameters.mortar_parameters
@@ -1884,9 +1896,9 @@ MFNavierStokesPreconditionGMGBase<dim>::reinit(
   mg_smoother_preconditioners.resize(this->minlevel, this->maxlevel);
 }
 
-template <int dim>
+template <int dim, typename MGNumber>
 void
-MFNavierStokesPreconditionGMGBase<dim>::initialize()
+MFNavierStokesPreconditionGMGBase<dim, MGNumber>::initialize()
 {
   // Create smoother, fill parameters for each level and intialize it
   this->mg_setup_timer.enter_subsection("Set up and initialize smoother");
@@ -2421,10 +2433,11 @@ MFNavierStokesPreconditionGMGBase<dim>::initialize()
     }
 }
 
-template <int dim>
+template <int dim, typename MGNumber>
 void
-MFNavierStokesPreconditionGMGBase<dim>::vmult(VectorType       &dst,
-                                              const VectorType &src) const
+MFNavierStokesPreconditionGMGBase<dim, MGNumber>::vmult(
+  VectorType       &dst,
+  const VectorType &src) const
 {
   if (this->ls_multigrid_preconditioner)
     this->ls_multigrid_preconditioner->vmult(dst, src);
@@ -2442,9 +2455,9 @@ MFNavierStokesPreconditionGMGBase<dim>::vmult(VectorType       &dst,
       this->coarse_grid_solver_control_intermediate->last_step());
 }
 
-template <int dim>
+template <int dim, typename MGNumber>
 void
-MFNavierStokesPreconditionGMGBase<dim>::print_relevant_info() const
+MFNavierStokesPreconditionGMGBase<dim, MGNumber>::print_relevant_info() const
 {
   if (this->coarse_grid_solver_control ||
       this->coarse_grid_solver_control_intermediate)
@@ -2468,26 +2481,45 @@ MFNavierStokesPreconditionGMGBase<dim>::print_relevant_info() const
     }
 }
 
-template <int dim>
-const MGLevelObject<std::shared_ptr<NavierStokesOperatorBase<
-  dim,
-  typename MFNavierStokesPreconditionGMGBase<dim>::MGNumber>>> &
-MFNavierStokesPreconditionGMGBase<dim>::get_mg_operators() const
-{
-  return this->mg_operators;
-}
-
-template <int dim>
-const MGLevelObject<std::shared_ptr<PreconditionBase<
-  typename MFNavierStokesPreconditionGMGBase<dim>::MGVectorType>>> &
-MFNavierStokesPreconditionGMGBase<dim>::get_mg_smoother_preconditioners() const
-{
-  return this->mg_smoother_preconditioners;
-}
-
-template <int dim>
+template <int dim, typename MGNumber>
 void
-MFNavierStokesPreconditionGMGBase<dim>::setup_AMG(
+MFNavierStokesPreconditionGMGBase<dim, MGNumber>::print_times() const
+{
+  announce_string(this->pcout, "Multigrid setup times");
+  this->mg_setup_timer.print_wall_time_statistics(MPI_COMM_WORLD);
+
+  announce_string(this->pcout, "Multigrid vmult times");
+  this->mg_vmult_timer.print_wall_time_statistics(MPI_COMM_WORLD);
+
+  for (unsigned int level = this->minlevel; level <= this->maxlevel; ++level)
+    {
+      announce_string(this->pcout,
+                      "Operator level " + std::to_string(level) + " times");
+      this->mg_operators[level]->timer.print_wall_time_statistics(
+        MPI_COMM_WORLD);
+    }
+
+  for (unsigned int level = this->minlevel; level <= this->maxlevel; ++level)
+    {
+      announce_string(this->pcout,
+                      "Preconditioner level " + std::to_string(level) +
+                        " times");
+      this->mg_smoother_preconditioners[level]->timer_print();
+    }
+
+  // Reset timers if output is set to every iteration
+  for (unsigned int level = this->minlevel; level <= this->maxlevel; ++level)
+    {
+      this->mg_operators[level]->timer.reset();
+      this->mg_smoother_preconditioners[level]->timer_reset();
+    }
+  this->mg_setup_timer.reset();
+  this->mg_vmult_timer.reset();
+}
+
+template <int dim, typename MGNumber>
+void
+MFNavierStokesPreconditionGMGBase<dim, MGNumber>::setup_AMG(
   const TrilinosWrappers::SparseMatrix &min_level_matrix)
 {
   TrilinosWrappers::PreconditionAMG::AdditionalData amg_data;
@@ -2591,9 +2623,9 @@ MFNavierStokesPreconditionGMGBase<dim>::setup_AMG(
     }
 }
 
-template <int dim>
+template <int dim, typename MGNumber>
 void
-MFNavierStokesPreconditionGMGBase<dim>::setup_ILU(
+MFNavierStokesPreconditionGMGBase<dim, MGNumber>::setup_ILU(
   const TrilinosWrappers::SparseMatrix &min_level_matrix)
 {
   int current_preconditioner_fill_level =
@@ -2617,9 +2649,9 @@ MFNavierStokesPreconditionGMGBase<dim>::setup_ILU(
       precondition_ilu);
 }
 
-template <int dim>
+template <int dim, typename MGNumber>
 void
-MFNavierStokesPreconditionGMG<dim>::create_level_operator(
+MFNavierStokesPreconditionGMG<dim, MGNumber>::create_level_operator(
   const unsigned int level)
 {
   if (this->simulation_parameters.physical_properties_manager
@@ -2631,19 +2663,19 @@ MFNavierStokesPreconditionGMG<dim>::create_level_operator(
       std::make_shared<NavierStokesStabilizedOperator<dim, MGNumber>>();
 }
 
-template <int dim>
-MFNavierStokesPreconditionGMG<dim>::MFNavierStokesPreconditionGMG(
+template <int dim, typename MGNumber>
+MFNavierStokesPreconditionGMG<dim, MGNumber>::MFNavierStokesPreconditionGMG(
   const SimulationParameters<dim> &simulation_parameters,
   const DoFHandler<dim>           &dof_handler,
   const DoFHandler<dim>           &dof_handler_fe_q_iso_q1)
-  : MFNavierStokesPreconditionGMGBase<dim>(simulation_parameters,
-                                           dof_handler,
-                                           dof_handler_fe_q_iso_q1)
+  : MFNavierStokesPreconditionGMGBase<dim, MGNumber>(simulation_parameters,
+                                                     dof_handler,
+                                                     dof_handler_fe_q_iso_q1)
 {}
 
-template <int dim>
+template <int dim, typename MGNumber>
 void
-MFNavierStokesPreconditionGMG<dim>::initialize(
+MFNavierStokesPreconditionGMG<dim, MGNumber>::initialize(
   const std::shared_ptr<SimulationControl> &simulation_control,
   FlowControl<dim>                         &flow_control,
   const VectorType                         &present_solution,
@@ -2737,12 +2769,12 @@ MFNavierStokesPreconditionGMG<dim>::initialize(
         }
     }
 
-  MFNavierStokesPreconditionGMGBase<dim>::initialize();
+  MFNavierStokesPreconditionGMGBase<dim, MGNumber>::initialize();
 }
 
-template <int dim>
+template <int dim, typename MGNumber>
 void
-MFNavierStokesPreconditionGMG<dim>::initialize_auxiliary_physics(
+MFNavierStokesPreconditionGMG<dim, MGNumber>::initialize_auxiliary_physics(
   const DoFHandler<dim> &temperature_dof_handler,
   const VectorType      &temperature_present_solution)
 {
@@ -3611,10 +3643,20 @@ template <int dim>
 void
 FluidDynamicsMatrixFree<dim>::create_GMG()
 {
-  gmg_preconditioner = std::make_shared<MFNavierStokesPreconditionGMG<dim>>(
-    this->simulation_parameters,
-    *this->dof_handler,
-    this->dof_handler_fe_q_iso_q1);
+  if (this->simulation_parameters.linear_solver.at(PhysicsID::fluid_dynamics)
+        .mg_precision ==
+      Parameters::LinearSolver::MultigridPrecision::single_precision)
+    gmg_preconditioner =
+      std::make_shared<MFNavierStokesPreconditionGMG<dim, float>>(
+        this->simulation_parameters,
+        *this->dof_handler,
+        this->dof_handler_fe_q_iso_q1);
+  else
+    gmg_preconditioner =
+      std::make_shared<MFNavierStokesPreconditionGMG<dim, double>>(
+        this->simulation_parameters,
+        *this->dof_handler,
+        this->dof_handler_fe_q_iso_q1);
 
   gmg_preconditioner->reinit(this->mapping,
                              this->cell_quadrature,
@@ -3630,16 +3672,14 @@ FluidDynamicsMatrixFree<dim>::initialize_GMG()
 {
   // Initialize everything related to heat transfer within the MG algorithm
   if (this->simulation_parameters.multiphysics.thermal_buoyancy_force)
-    dynamic_cast<MFNavierStokesPreconditionGMG<dim> *>(gmg_preconditioner.get())
-      ->initialize_auxiliary_physics(this->multiphysics->get_dof_handler(
-                                       PhysicsID::heat_transfer),
-                                     this->temperature_present_solution);
+    gmg_preconditioner->initialize_auxiliary_physics(
+      this->multiphysics->get_dof_handler(PhysicsID::heat_transfer),
+      this->temperature_present_solution);
 
-  dynamic_cast<MFNavierStokesPreconditionGMG<dim> *>(gmg_preconditioner.get())
-    ->initialize(this->simulation_control,
-                 this->flow_control,
-                 *this->present_solution,
-                 this->time_derivative_previous_solutions);
+  gmg_preconditioner->initialize(this->simulation_control,
+                                 this->flow_control,
+                                 *this->present_solution,
+                                 this->time_derivative_previous_solutions);
 }
 
 template <int dim>
@@ -3688,48 +3728,10 @@ FluidDynamicsMatrixFree<dim>::print_mg_setup_times()
     {
       this->pcout << std::defaultfloat;
 
-      announce_string(this->pcout, "Multigrid setup times");
-      this->gmg_preconditioner->mg_setup_timer.print_wall_time_statistics(
-        MPI_COMM_WORLD);
-
-      announce_string(this->pcout, "Multigrid vmult times");
-      this->gmg_preconditioner->mg_vmult_timer.print_wall_time_statistics(
-        MPI_COMM_WORLD);
-
       announce_string(this->pcout, "System operator times");
       this->system_operator->timer.print_wall_time_statistics(MPI_COMM_WORLD);
 
-      auto mg_operators = this->gmg_preconditioner->get_mg_operators();
-      for (unsigned int level = mg_operators.min_level();
-           level <= mg_operators.max_level();
-           level++)
-        {
-          announce_string(this->pcout,
-                          "Operator level " + std::to_string(level) + " times");
-          mg_operators[level]->timer.print_wall_time_statistics(MPI_COMM_WORLD);
-
-          // Reset timer if output is set to every iteration
-          mg_operators[level]->timer.reset();
-        }
-
-      auto mg_smoother_preconditioners =
-        this->gmg_preconditioner->get_mg_smoother_preconditioners();
-      for (unsigned int level = mg_operators.min_level();
-           level <= mg_operators.max_level();
-           level++)
-        {
-          announce_string(this->pcout,
-                          "Preconditioner level " + std::to_string(level) +
-                            " times");
-          mg_smoother_preconditioners[level]->timer_print();
-
-          // Reset timer if output is set to every iteration
-          mg_smoother_preconditioners[level]->timer_reset();
-        }
-
-      // Reset timers if output is set to every iteration
-      this->gmg_preconditioner->mg_setup_timer.reset();
-      this->gmg_preconditioner->mg_vmult_timer.reset();
+      this->gmg_preconditioner->print_times();
 
       this->pcout << std::scientific;
     }
@@ -4226,8 +4228,11 @@ FluidDynamicsMatrixFree<dim>::solve_system_direct(
 template class FluidDynamicsMatrixFree<2>;
 template class FluidDynamicsMatrixFree<3>;
 
-template class MFNavierStokesPreconditionGMG<2>;
-template class MFNavierStokesPreconditionGMG<3>;
-
-template class MFNavierStokesPreconditionGMGBase<2>;
-template class MFNavierStokesPreconditionGMGBase<3>;
+template class MFNavierStokesPreconditionGMG<2, double>;
+template class MFNavierStokesPreconditionGMG<3, double>;
+template class MFNavierStokesPreconditionGMG<2, float>;
+template class MFNavierStokesPreconditionGMG<3, float>;
+template class MFNavierStokesPreconditionGMGBase<2, double>;
+template class MFNavierStokesPreconditionGMGBase<3, double>;
+template class MFNavierStokesPreconditionGMGBase<2, float>;
+template class MFNavierStokesPreconditionGMGBase<3, float>;
