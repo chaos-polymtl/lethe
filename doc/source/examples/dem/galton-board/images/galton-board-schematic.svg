@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors -->
+<!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 620" width="700" height="620" font-family="Helvetica, Arial, sans-serif" font-size="15">
+  <title>Schematic of the Galton board</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z"/>
+    </marker>
+  </defs>
+  <rect width="700" height="620" fill="white"/>
+
+  <!-- Domain -->
+  <rect x="150.0" y="36.3" width="360.0" height="548.7" fill="#f5f5f5" stroke="black" stroke-width="2"/>
+  <!-- Insertion box -->
+  <rect x="258.0" y="57.0" width="144" height="36" fill="#1b9e77" fill-opacity="0.25" stroke="#1b9e77" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Funnel -->
+  <g stroke="#d95f02" stroke-width="4">
+    <line x1="150.0" y1="108.3" x2="324.0" y2="204.3"/>
+    <line x1="510.0" y1="108.3" x2="336.0" y2="204.3"/>
+  </g>
+  <!-- Pegs -->
+  <g fill="#7570b3">
+    <circle cx="174.0" cy="405.0" r="7.2"/>
+    <circle cx="198.0" cy="405.0" r="7.2"/>
+    <circle cx="222.0" cy="405.0" r="7.2"/>
+    <circle cx="246.0" cy="405.0" r="7.2"/>
+    <circle cx="270.0" cy="405.0" r="7.2"/>
+    <circle cx="294.0" cy="405.0" r="7.2"/>
+    <circle cx="318.0" cy="405.0" r="7.2"/>
+    <circle cx="342.0" cy="405.0" r="7.2"/>
+    <circle cx="366.0" cy="405.0" r="7.2"/>
+    <circle cx="390.0" cy="405.0" r="7.2"/>
+    <circle cx="414.0" cy="405.0" r="7.2"/>
+    <circle cx="438.0" cy="405.0" r="7.2"/>
+    <circle cx="462.0" cy="405.0" r="7.2"/>
+    <circle cx="486.0" cy="405.0" r="7.2"/>
+    <circle cx="186.0" cy="384.2" r="7.2"/>
+    <circle cx="210.0" cy="384.2" r="7.2"/>
+    <circle cx="234.0" cy="384.2" r="7.2"/>
+    <circle cx="258.0" cy="384.2" r="7.2"/>
+    <circle cx="282.0" cy="384.2" r="7.2"/>
+    <circle cx="306.0" cy="384.2" r="7.2"/>
+    <circle cx="330.0" cy="384.2" r="7.2"/>
+    <circle cx="354.0" cy="384.2" r="7.2"/>
+    <circle cx="378.0" cy="384.2" r="7.2"/>
+    <circle cx="402.0" cy="384.2" r="7.2"/>
+    <circle cx="426.0" cy="384.2" r="7.2"/>
+    <circle cx="450.0" cy="384.2" r="7.2"/>
+    <circle cx="474.0" cy="384.2" r="7.2"/>
+    <circle cx="174.0" cy="363.4" r="7.2"/>
+    <circle cx="198.0" cy="363.4" r="7.2"/>
+    <circle cx="222.0" cy="363.4" r="7.2"/>
+    <circle cx="246.0" cy="363.4" r="7.2"/>
+    <circle cx="270.0" cy="363.4" r="7.2"/>
+    <circle cx="294.0" cy="363.4" r="7.2"/>
+    <circle cx="318.0" cy="363.4" r="7.2"/>
+    <circle cx="342.0" cy="363.4" r="7.2"/>
+    <circle cx="366.0" cy="363.4" r="7.2"/>
+    <circle cx="390.0" cy="363.4" r="7.2"/>
+    <circle cx="414.0" cy="363.4" r="7.2"/>
+    <circle cx="438.0" cy="363.4" r="7.2"/>
+    <circle cx="462.0" cy="363.4" r="7.2"/>
+    <circle cx="486.0" cy="363.4" r="7.2"/>
+    <circle cx="186.0" cy="342.6" r="7.2"/>
+    <circle cx="210.0" cy="342.6" r="7.2"/>
+    <circle cx="234.0" cy="342.6" r="7.2"/>
+    <circle cx="258.0" cy="342.6" r="7.2"/>
+    <circle cx="282.0" cy="342.6" r="7.2"/>
+    <circle cx="306.0" cy="342.6" r="7.2"/>
+    <circle cx="330.0" cy="342.6" r="7.2"/>
+    <circle cx="354.0" cy="342.6" r="7.2"/>
+    <circle cx="378.0" cy="342.6" r="7.2"/>
+    <circle cx="402.0" cy="342.6" r="7.2"/>
+    <circle cx="426.0" cy="342.6" r="7.2"/>
+    <circle cx="450.0" cy="342.6" r="7.2"/>
+    <circle cx="474.0" cy="342.6" r="7.2"/>
+    <circle cx="174.0" cy="321.9" r="7.2"/>
+    <circle cx="198.0" cy="321.9" r="7.2"/>
+    <circle cx="222.0" cy="321.9" r="7.2"/>
+    <circle cx="246.0" cy="321.9" r="7.2"/>
+    <circle cx="270.0" cy="321.9" r="7.2"/>
+    <circle cx="294.0" cy="321.9" r="7.2"/>
+    <circle cx="318.0" cy="321.9" r="7.2"/>
+    <circle cx="342.0" cy="321.9" r="7.2"/>
+    <circle cx="366.0" cy="321.9" r="7.2"/>
+    <circle cx="390.0" cy="321.9" r="7.2"/>
+    <circle cx="414.0" cy="321.9" r="7.2"/>
+    <circle cx="438.0" cy="321.9" r="7.2"/>
+    <circle cx="462.0" cy="321.9" r="7.2"/>
+    <circle cx="486.0" cy="321.9" r="7.2"/>
+    <circle cx="186.0" cy="301.1" r="7.2"/>
+    <circle cx="210.0" cy="301.1" r="7.2"/>
+    <circle cx="234.0" cy="301.1" r="7.2"/>
+    <circle cx="258.0" cy="301.1" r="7.2"/>
+    <circle cx="282.0" cy="301.1" r="7.2"/>
+    <circle cx="306.0" cy="301.1" r="7.2"/>
+    <circle cx="330.0" cy="301.1" r="7.2"/>
+    <circle cx="354.0" cy="301.1" r="7.2"/>
+    <circle cx="378.0" cy="301.1" r="7.2"/>
+    <circle cx="402.0" cy="301.1" r="7.2"/>
+    <circle cx="426.0" cy="301.1" r="7.2"/>
+    <circle cx="450.0" cy="301.1" r="7.2"/>
+    <circle cx="474.0" cy="301.1" r="7.2"/>
+    <circle cx="174.0" cy="280.3" r="7.2"/>
+    <circle cx="198.0" cy="280.3" r="7.2"/>
+    <circle cx="222.0" cy="280.3" r="7.2"/>
+    <circle cx="246.0" cy="280.3" r="7.2"/>
+    <circle cx="270.0" cy="280.3" r="7.2"/>
+    <circle cx="294.0" cy="280.3" r="7.2"/>
+    <circle cx="318.0" cy="280.3" r="7.2"/>
+    <circle cx="342.0" cy="280.3" r="7.2"/>
+    <circle cx="366.0" cy="280.3" r="7.2"/>
+    <circle cx="390.0" cy="280.3" r="7.2"/>
+    <circle cx="414.0" cy="280.3" r="7.2"/>
+    <circle cx="438.0" cy="280.3" r="7.2"/>
+    <circle cx="462.0" cy="280.3" r="7.2"/>
+    <circle cx="486.0" cy="280.3" r="7.2"/>
+    <circle cx="186.0" cy="259.5" r="7.2"/>
+    <circle cx="210.0" cy="259.5" r="7.2"/>
+    <circle cx="234.0" cy="259.5" r="7.2"/>
+    <circle cx="258.0" cy="259.5" r="7.2"/>
+    <circle cx="282.0" cy="259.5" r="7.2"/>
+    <circle cx="306.0" cy="259.5" r="7.2"/>
+    <circle cx="330.0" cy="259.5" r="7.2"/>
+    <circle cx="354.0" cy="259.5" r="7.2"/>
+    <circle cx="378.0" cy="259.5" r="7.2"/>
+    <circle cx="402.0" cy="259.5" r="7.2"/>
+    <circle cx="426.0" cy="259.5" r="7.2"/>
+    <circle cx="450.0" cy="259.5" r="7.2"/>
+    <circle cx="474.0" cy="259.5" r="7.2"/>
+    <circle cx="174.0" cy="238.7" r="7.2"/>
+    <circle cx="198.0" cy="238.7" r="7.2"/>
+    <circle cx="222.0" cy="238.7" r="7.2"/>
+    <circle cx="246.0" cy="238.7" r="7.2"/>
+    <circle cx="270.0" cy="238.7" r="7.2"/>
+    <circle cx="294.0" cy="238.7" r="7.2"/>
+    <circle cx="318.0" cy="238.7" r="7.2"/>
+    <circle cx="342.0" cy="238.7" r="7.2"/>
+    <circle cx="366.0" cy="238.7" r="7.2"/>
+    <circle cx="390.0" cy="238.7" r="7.2"/>
+    <circle cx="414.0" cy="238.7" r="7.2"/>
+    <circle cx="438.0" cy="238.7" r="7.2"/>
+    <circle cx="462.0" cy="238.7" r="7.2"/>
+    <circle cx="486.0" cy="238.7" r="7.2"/>
+  </g>
+  <!-- Dividers -->
+  <g stroke="#e7298a" stroke-width="3">
+    <line x1="174.0" y1="585" x2="174.0" y2="415.4"/>
+    <line x1="198.0" y1="585" x2="198.0" y2="415.4"/>
+    <line x1="222.0" y1="585" x2="222.0" y2="415.4"/>
+    <line x1="246.0" y1="585" x2="246.0" y2="415.4"/>
+    <line x1="270.0" y1="585" x2="270.0" y2="415.4"/>
+    <line x1="294.0" y1="585" x2="294.0" y2="415.4"/>
+    <line x1="318.0" y1="585" x2="318.0" y2="415.4"/>
+    <line x1="342.0" y1="585" x2="342.0" y2="415.4"/>
+    <line x1="366.0" y1="585" x2="366.0" y2="415.4"/>
+    <line x1="390.0" y1="585" x2="390.0" y2="415.4"/>
+    <line x1="414.0" y1="585" x2="414.0" y2="415.4"/>
+    <line x1="438.0" y1="585" x2="438.0" y2="415.4"/>
+    <line x1="462.0" y1="585" x2="462.0" y2="415.4"/>
+    <line x1="486.0" y1="585" x2="486.0" y2="415.4"/>
+  </g>
+  <!-- Labels -->
+  <text x="526.0" y="80.0" fill="#1b9e77" font-weight="bold">Insertion box</text>
+  <text x="526.0" y="161.6" fill="#d95f02" font-weight="bold">Funnel</text>
+  <text x="526.0" y="326.9" fill="#7570b3" font-weight="bold">Pegs (9 rows)</text>
+  <text x="526.0" y="505.2" fill="#e7298a" font-weight="bold">Dividers (15 bins)</text>
+  <!-- Dimensions -->
+  <g stroke="black" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <line x1="130.0" y1="585" x2="130.0" y2="405.0"/>
+    <line x1="130.0" y1="405.0" x2="130.0" y2="238.7"/>
+    <line x1="130.0" y1="204.3" x2="130.0" y2="108.3"/>
+    <line x1="150.0" y1="24.3" x2="510.0" y2="24.3"/>
+  </g>
+  <g stroke="#999" stroke-width="1">
+    <line x1="125.0" y1="405.0" x2="174.0" y2="405.0" stroke-dasharray="3 3"/>
+    <line x1="125.0" y1="238.7" x2="174.0" y2="238.7" stroke-dasharray="3 3"/>
+    <line x1="125.0" y1="204.3" x2="150.0" y2="204.3"/>
+    <line x1="125.0" y1="108.3" x2="150.0" y2="108.3"/>
+    <line x1="125.0" y1="585" x2="150.0" y2="585"/>
+  </g>
+  <g text-anchor="end">
+    <text x="122.0" y="500.0">150 mm</text>
+    <text x="122.0" y="326.9">139 mm</text>
+    <text x="122.0" y="161.3">80 mm</text>
+  </g>
+  <text x="330" y="18.3" text-anchor="middle">300 mm</text>
+  <!-- Gravity and axes -->
+  <line x1="626.0" y1="165.0" x2="626.0" y2="225.0" stroke="black" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="636.0" y="200.0" font-weight="bold" font-style="italic">g</text>
+  <g stroke="black" stroke-width="2">
+    <line x1="30" y1="585" x2="66" y2="585" marker-end="url(#arrow)"/>
+    <line x1="30" y1="585" x2="30" y2="549" marker-end="url(#arrow)"/>
+  </g>
+  <text x="70" y="590" font-style="italic">x</text>
+  <text x="26" y="543" font-style="italic">y</text>
+</svg>

@@ -23,6 +23,7 @@ We organize the DEM examples from the simplest to the most complicated example:
     granular-dam-break/granular-dam-break
     plate-discharge/plate-discharge
     bunny-drill/bunny-drill
+    galton-board/galton-board
     granular-mixer/granular-mixer
     granuheap/granuheap
 
