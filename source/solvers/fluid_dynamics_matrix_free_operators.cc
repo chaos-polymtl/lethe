@@ -477,6 +477,8 @@ template <int dim, typename number>
 void
 NavierStokesOperatorBase<dim, number>::compute_forcing_term()
 {
+  this->linearization_data_is_current = false;
+
   if (this->forcing_function)
     {
       const unsigned int n_cells =
@@ -507,6 +509,8 @@ NavierStokesOperatorBase<dim, number>::compute_thermal_buoyancy_term(
   const VectorType      &temperature_solution,
   const DoFHandler<dim> &temperature_dof_handler)
 {
+  this->linearization_data_is_current = false;
+
   const auto thermal_expansion_model =
     this->properties_manager->get_thermal_expansion();
 
@@ -1037,6 +1041,8 @@ NavierStokesOperatorBase<dim, number>::
 {
   this->timer.enter_subsection("operator::evaluate_non_linear_term");
 
+  this->update_kernel_data();
+
   const unsigned int n_cells          = matrix_free.n_cell_batches();
   const unsigned int n_inner_faces    = matrix_free.n_inner_face_batches();
   const unsigned int n_boundary_faces = matrix_free.n_boundary_face_batches();
@@ -1053,7 +1059,9 @@ NavierStokesOperatorBase<dim, number>::
   const bool is_non_newtonian = this->properties_manager->is_non_newtonian();
   const bool is_gls           = this->stabilization ==
                       Parameters::Stabilization::NavierStokesStabilization::gls;
-  const bool store_hessian_diagonal = this->enable_hessians_jacobian;
+  const bool store_linearization_point = !this->use_linearization_data;
+  const bool store_hessian_diagonal =
+    this->enable_hessians_jacobian && store_linearization_point;
   const bool store_hessian =
     this->enable_hessians_jacobian && this->store_previous_hessian;
 
@@ -1069,8 +1077,9 @@ NavierStokesOperatorBase<dim, number>::
       table.clear();
   };
 
-  nonlinear_previous_values.reinit(n_cells, integrator.n_q_points);
-  nonlinear_previous_gradient.reinit(n_cells, integrator.n_q_points);
+  reinit_if(linearization_data, this->use_linearization_data);
+  reinit_if(nonlinear_previous_values, store_linearization_point);
+  reinit_if(nonlinear_previous_gradient, store_linearization_point);
   stabilization_parameter.reinit(n_cells, integrator.n_q_points);
   reinit_if(nonlinear_previous_hessian_diagonal, store_hessian_diagonal);
   reinit_if(nonlinear_previous_hessian, store_hessian);
@@ -1080,7 +1089,8 @@ NavierStokesOperatorBase<dim, number>::
   reinit_if(kinematic_viscosity_gradient, is_non_newtonian);
   reinit_if(previous_shear_rate, is_non_newtonian);
   reinit_if(previous_shear_rate_magnitude, is_non_newtonian);
-  reinit_if(nonlinear_previous_advective_values, this->enable_mortar);
+  reinit_if(nonlinear_previous_advective_values,
+            this->enable_mortar && store_linearization_point);
 
   // Define 1/dt if the simulation is transient
   double sdt = 0.0;
@@ -1115,15 +1125,19 @@ NavierStokesOperatorBase<dim, number>::
 
       for (const auto q : integrator.quadrature_point_indices())
         {
-          nonlinear_previous_values(cell, q)   = integrator.get_value(q);
-          nonlinear_previous_gradient(cell, q) = integrator.get_gradient(q);
+          if (store_linearization_point)
+            {
+              nonlinear_previous_values(cell, q)   = integrator.get_value(q);
+              nonlinear_previous_gradient(cell, q) = integrator.get_gradient(q);
+            }
 
           // If mortar is enabled, subtract u_ALE from the advective velocity
           auto advective_value = integrator.get_value(q);
           if (this->enable_mortar)
             {
               advective_value -= this->velocity_ale(cell, q);
-              nonlinear_previous_advective_values(cell, q) = advective_value;
+              if (store_linearization_point)
+                nonlinear_previous_advective_values(cell, q) = advective_value;
             }
 
           if (store_hessian_diagonal)
@@ -1147,6 +1161,9 @@ NavierStokesOperatorBase<dim, number>::
             stabilization_parameter_lsic(cell, q) =
               std::sqrt(u_mag_squared) * h * 0.5;
         }
+
+      if (this->use_linearization_data)
+        this->compute_linearization_data(integrator);
 
       // Compute kinematic viscosity-related entries for non-Newtonian fluids
       // according to the rheological model
@@ -1248,6 +1265,8 @@ NavierStokesOperatorBase<dim, number>::
             }
         }
     }
+
+  this->linearization_data_is_current = true;
 
   // 2. Precompute values on faces if required
 
@@ -1372,6 +1391,8 @@ NavierStokesOperatorBase<dim, number>::
   evaluate_time_derivative_previous_solutions(
     const VectorType &time_derivative_previous_solutions)
 {
+  this->linearization_data_is_current = false;
+
   this->timer.enter_subsection(
     "operator::evaluate_time_derivative_previous_solutions");
 
@@ -1401,6 +1422,8 @@ NavierStokesOperatorBase<dim, number>::evaluate_velocity_ale(
   const unsigned int  rotation_axis_direction,
   const std::shared_ptr<Functions::ParsedFunction<dim>> &rotor_angular_velocity)
 {
+  this->linearization_data_is_current = false;
+
   this->timer.enter_subsection("operator::evaluate_velocity_ale");
 
   const unsigned int n_cells =
@@ -1468,6 +1491,8 @@ void
 NavierStokesOperatorBase<dim, number>::update_beta_force(
   const Tensor<1, dim> &beta_force)
 {
+  this->linearization_data_is_current = false;
+
   for (unsigned int v = 0; v < VectorizedArray<number>::size(); ++v)
     {
       for (int d = 0; d < dim; ++d)
@@ -1829,8 +1854,87 @@ template class NavierStokesOperatorBase<2, float>;
 template class NavierStokesOperatorBase<3, float>;
 
 template <int dim, typename number>
-NavierStokesStabilizedOperator<dim, number>::NavierStokesStabilizedOperator() =
-  default;
+NavierStokesStabilizedOperator<dim, number>::NavierStokesStabilizedOperator()
+{
+  this->use_linearization_data = true;
+}
+
+template <int dim, typename number>
+void
+NavierStokesStabilizedOperator<dim, number>::compute_linearization_data(
+  const FECellIntegrator &integrator)
+{
+  const unsigned int cell = integrator.get_current_cell_index();
+
+  const TimeSteppingData &time_stepping_data = this->kernel_time_stepping_data;
+  const bool              transient          = time_stepping_data.is_transient;
+
+  // Coefficient multiplying the present solution in the discrete time
+  // derivative: the first BDF coefficient or 1/(dt a_ii) for SDIRK methods.
+  double time_derivative_coefficient = 0.;
+  if (time_stepping_data.is_bdf)
+    time_derivative_coefficient = (*time_stepping_data.bdf_coefficients)[0];
+  else if (time_stepping_data.is_sdirk)
+    time_derivative_coefficient =
+      1.0 / (time_stepping_data.dt * time_stepping_data.a_ii);
+
+  const double kinematic_viscosity = this->kernel_kinematic_viscosity;
+
+  for (const auto q : integrator.quadrature_point_indices())
+    {
+      const auto value    = integrator.get_value(q);
+      const auto gradient = integrator.get_gradient(q);
+      const auto tau      = this->stabilization_parameter(cell, q);
+
+      typename FECellIntegrator::gradient_type hessian_diagonal;
+      if (this->enable_hessians_jacobian)
+        hessian_diagonal = integrator.get_hessian_diagonal(q);
+
+      // Source term, including the dynamic flow control force (zero if not
+      // enabled) and the accelerations of the single rotating frame
+      Tensor<1, dim, VectorizedArray<number>> source_value;
+      if (!this->thermal_buoyancy_term.empty())
+        source_value = this->thermal_buoyancy_term(cell, q);
+      else if (this->forcing_function)
+        source_value = this->forcing_terms(cell, q);
+
+      source_value += this->beta_force;
+
+      if (this->rotating_frame_type ==
+          Parameters::VelocitySource::RotatingFrameType::srf)
+        source_value -=
+          rotating_frame_acceleration(this->angular_velocity,
+                                      value,
+                                      integrator.quadrature_point(q));
+
+      auto &linearization_data = this->linearization_data(cell, q);
+
+      for (int k = 0; k < dim; ++k)
+        linearization_data[dim][k] =
+          this->enable_mortar ? value[k] - this->velocity_ale(cell, q)[k] :
+                                value[k];
+      linearization_data[dim][dim] = tau;
+
+      for (int i = 0; i < dim; ++i)
+        {
+          // Strong residual: (u_adv·∇)u - ν∆u + ∇p - f + ∂t u
+          VectorizedArray<number> strong_residual =
+            gradient[dim][i] - source_value[i];
+          for (int k = 0; k < dim; ++k)
+            {
+              linearization_data[i][k] = gradient[i][k];
+              strong_residual += gradient[i][k] * linearization_data[dim][k] -
+                                 kinematic_viscosity * hessian_diagonal[i][k];
+            }
+          if (transient)
+            strong_residual +=
+              time_derivative_coefficient * value[i] +
+              this->time_derivatives_previous_solutions(cell, q)[i];
+
+          linearization_data[i][dim] = tau * strong_residual;
+        }
+    }
+}
 
 /**
  * The expressions calculated in this cell integral are:
@@ -1862,6 +1966,11 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
   else
     integrator.evaluate(EvaluationFlags::values | EvaluationFlags::gradients);
 
+  Assert(
+    this->linearization_data_is_current,
+    ExcMessage(
+      "evaluate_non_linear_term_and_calculate_tau() must be called after the source terms and the time derivatives are updated."));
+
   const unsigned int cell = integrator.get_current_cell_index();
 
   // Solid-cell mask (1.0 for fluid lanes, 0.0 for solid lanes). Suppresses
@@ -1891,12 +2000,6 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
 
   const double kinematic_viscosity = this->kernel_kinematic_viscosity;
 
-  // Without mortar, the advective velocity is the velocity of the
-  // linearization point.
-  const auto &advective_values = this->enable_mortar ?
-                                   this->nonlinear_previous_advective_values :
-                                   this->nonlinear_previous_values;
-
   const bool is_gls = this->stabilization ==
                       Parameters::Stabilization::NavierStokesStabilization::gls;
 
@@ -1911,18 +2014,6 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
 
   for (const auto q : integrator.quadrature_point_indices())
     {
-      Tensor<1, dim, VectorizedArray<number>> source_value;
-
-      // Evaluate source term function if enabled
-      if (!this->thermal_buoyancy_term.empty())
-        source_value = this->thermal_buoyancy_term(cell, q);
-      else if (this->forcing_function)
-        source_value = this->forcing_terms(cell, q);
-
-      // Add to source term the dynamic flow control force (zero if not
-      // enabled)
-      source_value += this->beta_force;
-
       // Gather the original value/gradient
       typename FECellIntegrator::value_type    value = integrator.get_value(q);
       typename FECellIntegrator::gradient_type gradient =
@@ -1937,77 +2028,42 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
       typename FECellIntegrator::gradient_type gradient_result;
       typename FECellIntegrator::hessian_type  hessian_result;
 
-      // Gather previous values of the velocity and the pressure
-      auto previous_values   = this->nonlinear_previous_values(cell, q);
-      auto previous_gradient = this->nonlinear_previous_gradient(cell, q);
-      typename FECellIntegrator::gradient_type previous_hessian_diagonal;
-      if (this->enable_hessians_jacobian)
-        previous_hessian_diagonal =
-          this->nonlinear_previous_hessian_diagonal(cell, q);
-      auto previous_advective_values = advective_values(cell, q);
+      // Velocity gradient, advective velocity, stabilization parameter and tau
+      // times the strong residual of the linearization point
+      const auto &linearization_data        = this->linearization_data(cell, q);
+      const auto  previous_advective_values = linearization_data[dim];
+      const auto  tau                       = linearization_data[dim][dim];
 
-      // Coriolis and centrifugal accelerations at the linearization point,
-      // moved to the source term
-      if (is_srf)
-        source_value -=
-          rotating_frame_acceleration(this->angular_velocity,
-                                      previous_values,
-                                      integrator.quadrature_point(q));
-
-      Tensor<1, dim + 1, VectorizedArray<number>> previous_time_derivatives;
-      if (transient)
-        previous_time_derivatives =
-          this->time_derivatives_previous_solutions(cell, q);
-
-      // Get stabilization parameter
-      const auto tau = this->stabilization_parameter[cell][q];
-
-      // The SUPG, PSPG and GLS terms share two strong forms of the momentum
-      // equation, which are computed once per quadrature point. The laplacian
-      // terms are zero when the hessians are disabled.
+      // The SUPG, PSPG and GLS terms share the strong form of the momentum
+      // equation, which is computed once per quadrature point. The laplacian
+      // term is zero when the hessians are disabled.
 
       // Will contain the strong residual linearized around the previous Newton
       // iterate and applied to the increment (δu, δp):
       // (u_adv·∇)δu + (δu·∇)u - ν∆δu + ∇δp + ∂t δu
       Tensor<1, dim, VectorizedArray<number>> linearized_strong_residual;
-      // Will contain the strong residual of the previous Newton iterate:
-      // (u_adv·∇)u - ν∆u + ∇p - f + ∂t u
-      Tensor<1, dim, VectorizedArray<number>> previous_strong_residual;
 
       // Weak form Jacobian
       for (int i = 0; i < dim; ++i)
         {
           // Will contain (u_adv·∇)δu + (δu·∇)u
           VectorizedArray<number> linearized_advection = 0.;
-          // Will contain (u_adv·∇)u
-          VectorizedArray<number> previous_advection = 0.;
           // Will contain ∆δu
           VectorizedArray<number> laplacian = 0.;
-          // Will contain ∆u
-          VectorizedArray<number> previous_laplacian = 0.;
           for (int k = 0; k < dim; ++k)
             {
               // (u_adv·∇)δu + (δu·∇)u
               linearized_advection +=
                 gradient[i][k] * previous_advective_values[k] +
-                previous_gradient[i][k] * value[k];
-              // (u_adv·∇)u
-              previous_advection +=
-                previous_gradient[i][k] * previous_advective_values[k];
+                linearization_data[i][k] * value[k];
               // ∆δu
               laplacian += hessian_diagonal[i][k];
-              // ∆u
-              previous_laplacian += previous_hessian_diagonal[i][k];
             }
 
           // (u_adv·∇)δu + (δu·∇)u - ν∆δu + ∇δp
           linearized_strong_residual[i] = linearized_advection -
                                           kinematic_viscosity * laplacian +
                                           gradient[dim][i];
-          // (u_adv·∇)u - ν∆u + ∇p - f
-          previous_strong_residual[i] =
-            previous_advection - kinematic_viscosity * previous_laplacian +
-            previous_gradient[dim][i] - source_value[i];
 
           // +(v,(u_adv·∇)δu + (δu·∇)u)
           value_result[i] = linearized_advection;
@@ -2019,10 +2075,6 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
               // +∂t δu
               linearized_strong_residual[i] +=
                 time_derivative_coefficient * value[i];
-              // +∂t u
-              previous_strong_residual[i] +=
-                time_derivative_coefficient * previous_values[i] +
-                previous_time_derivatives[i];
             }
 
           // ν(∇v,∇δu)
@@ -2056,7 +2108,7 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
           const VectorizedArray<number> tau_linearized_strong_residual =
             tau * linearized_strong_residual[i];
           const VectorizedArray<number> tau_previous_strong_residual =
-            tau * previous_strong_residual[i];
+            linearization_data[i][dim];
           for (int k = 0; k < dim; ++k)
             {
               // Part 1
@@ -2142,12 +2194,6 @@ NavierStokesStabilizedOperator<dim, number>::local_evaluate_residual(
 
   const double kinematic_viscosity = this->kernel_kinematic_viscosity;
 
-  // Without mortar, the advective velocity is the velocity of the
-  // linearization point.
-  const auto &advective_values = this->enable_mortar ?
-                                   this->nonlinear_previous_advective_values :
-                                   this->nonlinear_previous_values;
-
   const bool is_gls = this->stabilization ==
                       Parameters::Stabilization::NavierStokesStabilization::gls;
 
@@ -2215,7 +2261,7 @@ NavierStokesStabilizedOperator<dim, number>::local_evaluate_residual(
           typename FECellIntegrator::gradient_type gradient =
             integrator.get_gradient(q);
           typename FECellIntegrator::gradient_type hessian_diagonal;
-          const auto advective_value = advective_values(cell, q);
+          const auto advective_value = this->linearization_data(cell, q)[dim];
 
           // Coriolis and centrifugal accelerations moved to the source term
           if (is_srf)
