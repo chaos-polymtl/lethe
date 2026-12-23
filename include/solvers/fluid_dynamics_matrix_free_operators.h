@@ -642,8 +642,11 @@ protected:
   update_kernel_data() const;
 
   /**
-   * @brief Fill linearization_data on a cell batch. Must be overridden by the
-   * derived operators that set use_linearization_data.
+   * @brief Compute the terms of the Jacobian that only depend on the
+   * linearization point and store them in linearization_data, on a cell batch.
+   *
+   * Must be overridden by the derived operators that set
+   * use_linearization_data.
    *
    * @param[in] integrator FEEvaluation object with the values, the gradients
    * and, if enabled in the Jacobian, the hessians of the linearization point.
@@ -754,16 +757,25 @@ protected:
   bool use_linearization_data = false;
 
   /**
-   * @brief Table with everything the Jacobian of the Newtonian operator reads
-   * at a quadrature point, gathered so that the vmult goes through a single
-   * array.
+   * @brief Table with the terms of the Newtonian Jacobian that only depend on
+   * the linearization point, at each quadrature point. They are gathered so
+   * that the vmult goes through a single array.
    *
-   * With i,k < dim, the entries are:
-   * [i][k]: velocity gradient of the linearization point;
-   * [i][dim]: stabilization parameter tau times the strong residual of the
-   * linearization point;
-   * [dim][k]: advective velocity;
-   * [dim][dim]: stabilization parameter tau.
+   * With \f$(\mathbf{u}, p)\f$ the linearization point and
+   * \f$\mathbf{u}_\mathrm{adv}\f$ the advective velocity, the entries at a
+   * quadrature point are, for i,k < dim:
+   * - [i][k]: \f$\partial_k u_i\f$, the velocity gradient;
+   * - [i][dim]: \f$\tau R_i\f$, the stabilization parameter times the strong
+   *   residual of the momentum equation;
+   * - [dim][k]: \f$u_{\mathrm{adv},k}\f$, the advective velocity;
+   * - [dim][dim]: \f$\tau\f$, the stabilization parameter;
+   *
+   * with
+   * \f[
+   * \mathbf{R} = \partial_t \mathbf{u}
+   * + (\mathbf{u}_\mathrm{adv} \cdot \nabla) \mathbf{u}
+   * + \nabla p - \nu \nabla^2 \mathbf{u} - \mathbf{f}.
+   * \f]
    *
    */
   Table<2, Tensor<2, dim + 1, VectorizedArray<number>>> linearization_data;
@@ -1114,7 +1126,31 @@ public:
 
 protected:
   /**
-   * @brief Fill linearization_data on a cell batch for the Newtonian Jacobian.
+   * @brief Compute the terms of the Newtonian Jacobian that only depend on the
+   * linearization point and store them in linearization_data, on a cell batch.
+   *
+   * The SUPG term of the residual is
+   * \f$(\tau \mathbf{R}, (\mathbf{u}_\mathrm{adv} \cdot \nabla)
+   * \mathbf{v})\f$, with \f$\mathbf{R}\f$ the strong residual of the momentum
+   * equation, given in the description of linearization_data. Its linearization
+   * for an increment \f$(\delta \mathbf{u}, \delta p)\f$, with \f$\tau\f$
+   * constant, is
+   * \f[
+   * (\tau \, \delta \mathbf{R},
+   * (\mathbf{u}_\mathrm{adv} \cdot \nabla) \mathbf{v})
+   * + (\tau \mathbf{R}, (\delta \mathbf{u} \cdot \nabla) \mathbf{v}),
+   * \f]
+   * with
+   * \f[
+   * \delta \mathbf{R} = \partial_t \delta \mathbf{u}
+   * + (\mathbf{u}_\mathrm{adv} \cdot \nabla) \delta \mathbf{u}
+   * + (\delta \mathbf{u} \cdot \nabla) \mathbf{u}
+   * + \nabla \delta p - \nu \nabla^2 \delta \mathbf{u}.
+   * \f]
+   * The first term depends on the increment and is computed at every
+   * application of the Jacobian. In the second one, \f$\tau \mathbf{R}\f$ only
+   * depends on the linearization point: it is computed here, once per
+   * linearization.
    *
    * @param[in] integrator FEEvaluation object with the values, the gradients
    * and, if enabled in the Jacobian, the hessians of the linearization point.
