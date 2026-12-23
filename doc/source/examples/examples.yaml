@@ -616,6 +616,14 @@ examples:
     dimension: [3D]
     solvers: [lethe-particles]
     topics: [mixing]
+  - doc: dem/galton-board/galton-board
+    title: Galton Board
+    description: Particles falling through rows of pegs and forming a bell-shaped distribution.
+    category: dem
+    dimension: [3D]
+    solvers: [lethe-particles]
+    topics: [granular-flows]
+    thumbnail: dem/galton-board/images/galton-board-frames.png
   - doc: dem/granular-mixer/granular-mixer
     title: Granular Mixer
     description: Mixing of two particle types by a rotating impeller.
