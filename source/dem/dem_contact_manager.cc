@@ -25,6 +25,8 @@ DEMContactManager<dim, PropertiesIndex>::execute_cell_neighbors_search(
   // Get action manager
   auto *action_manager = DEMActionManager::get_action_manager();
 
+  n_active_cells = triangulation.n_active_cells();
+
   // Find cell neighbors
   find_cell_neighbors<dim>(triangulation,
                            cells_local_neighbor_list,
@@ -208,6 +210,7 @@ DEMContactManager<dim, PropertiesIndex>::execute_particle_particle_broad_search(
   // local-local and local-ghost pairs in the fine search
   particles_by_cell.gather(
     particle_handler,
+    n_active_cells,
     action_manager->use_default_broad_search_functions() ?
       nullptr :
       &sparse_contacts_object);

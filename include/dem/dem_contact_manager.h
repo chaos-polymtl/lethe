@@ -330,6 +330,10 @@ private:
   // find the particle-particle pairs
   ParticlesByCell<dim> particles_by_cell;
 
+  // Number of active cells of the triangulation when the cell neighbors were
+  // last searched
+  unsigned int n_active_cells = 0;
+
   // Container with the iterators to all local and ghost particles
   typename dem_data_structures<dim>::particle_index_iterator_map
     particle_container;
