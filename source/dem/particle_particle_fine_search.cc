@@ -20,8 +20,9 @@ template <int dim, ContactType contact_type>
 void
 particle_particle_fine_search(
   const typename DEM::dem_data_structures<dim>::particle_index_iterator_map
-                                                  &particle_container,
-  adjacent_pairs_for_contact_t<dim, contact_type> &adjacent_particles,
+    &particle_container,
+  typename DEM::dem_data_structures<dim>::periodic_adjacent_particle_pairs
+    &adjacent_particles,
   const typename DEM::dem_data_structures<dim>::particle_particle_candidates
                                 &contact_pair_candidates,
   const double                   neighborhood_threshold,
@@ -42,37 +43,6 @@ particle_particle_fine_search(
       // shared by all its contacts and stored once in the adjacency value.
       auto              &particle_one = adjacent_particles_list.particle_one;
       Point<dim, double> particle_one_location = particle_one->get_location();
-
-      // For non-periodic contacts
-      if constexpr (contact_type == local_particle_particle ||
-                    contact_type == ghost_particle_particle)
-        {
-          // Iterating over each map which contains the contact information
-          for (auto adjacent_particles_list_iterator = second_particles.begin();
-               adjacent_particles_list_iterator != second_particles.end();)
-            {
-              // Getting contact information and particle 2 as local variables
-              auto &adjacent_pair_information =
-                adjacent_particles_list_iterator->second;
-              auto &particle_two = adjacent_pair_information.particle_two;
-
-              // Finding the properties of the particles in contact
-              Point<dim, double> particle_two_location =
-                particle_two->get_location();
-
-              const double square_distance =
-                particle_one_location.distance_square(particle_two_location);
-              if (square_distance > neighborhood_threshold)
-                {
-                  adjacent_particles_list_iterator =
-                    second_particles.erase(adjacent_particles_list_iterator);
-                }
-              else
-                {
-                  ++adjacent_particles_list_iterator;
-                }
-            }
-        }
 
       // For periodic contacts
       if constexpr (contact_type == local_periodic_particle_particle ||
@@ -174,30 +144,6 @@ particle_particle_fine_search(
         {
           auto particle_two = particle_container.at(particle_two_id);
 
-          // For non-periodic contacts
-          if constexpr (contact_type == local_particle_particle ||
-                        contact_type == ghost_particle_particle)
-            {
-              Point<dim, double> particle_two_location =
-                particle_two->get_location();
-
-              const double square_distance =
-                particle_one_location.distance_square(particle_two_location);
-
-              if (square_distance < neighborhood_threshold)
-                {
-                  auto &particle_one_contact_list =
-                    adjacent_particles[particle_one_id];
-                  particle_one_contact_list.particle_one = particle_one;
-
-                  particle_one_contact_list.second_particles.emplace(
-                    particle_two_id,
-                    particle_particle_contact_info<dim>{particle_two,
-                                                        Tensor<1, 3>(),
-                                                        Tensor<1, 3>()});
-                }
-            }
-
           // For periodic contacts
           if constexpr (contact_type == local_periodic_particle_particle ||
                         contact_type == ghost_periodic_particle_particle ||
@@ -238,7 +184,8 @@ particle_particle_fine_search(
                   particle_one_contact_list.second_particles.emplace(
                     particle_two_id,
                     periodic_particle_particle_contact_info<dim>{
-                      {particle_two, Tensor<1, 3>(), Tensor<1, 3>()},
+                      {Tensor<1, 3>(), Tensor<1, 3>()},
+                      particle_two,
                       nearest_translation});
                 }
             }
@@ -292,28 +239,6 @@ nearest_periodic_translation(
 
 // 2D templates
 template void
-particle_particle_fine_search<2, local_particle_particle>(
-  const typename DEM::dem_data_structures<2>::particle_index_iterator_map
-    &particle_container,
-  typename DEM::dem_data_structures<2>::adjacent_particle_pairs
-    &adjacent_particles,
-  const typename DEM::dem_data_structures<2>::particle_particle_candidates
-                              &contact_pair_candidates,
-  const double                 neighborhood_threshold,
-  const std::array<double, 2> &periodic_offset_per_direction);
-
-template void
-particle_particle_fine_search<2, ghost_particle_particle>(
-  const typename DEM::dem_data_structures<2>::particle_index_iterator_map
-    &particle_container,
-  typename DEM::dem_data_structures<2>::adjacent_particle_pairs
-    &adjacent_particles,
-  const typename DEM::dem_data_structures<2>::particle_particle_candidates
-                              &contact_pair_candidates,
-  const double                 neighborhood_threshold,
-  const std::array<double, 2> &periodic_offset_per_direction);
-
-template void
 particle_particle_fine_search<2, local_periodic_particle_particle>(
   const typename DEM::dem_data_structures<2>::particle_index_iterator_map
     &particle_container,
@@ -348,28 +273,6 @@ particle_particle_fine_search<2, ghost_local_periodic_particle_particle>(
 
 
 // 3D templates
-template void
-particle_particle_fine_search<3, local_particle_particle>(
-  const typename DEM::dem_data_structures<3>::particle_index_iterator_map
-    &particle_container,
-  typename DEM::dem_data_structures<3>::adjacent_particle_pairs
-    &adjacent_particles,
-  const typename DEM::dem_data_structures<3>::particle_particle_candidates
-                              &contact_pair_candidates,
-  const double                 neighborhood_threshold,
-  const std::array<double, 3> &periodic_offset_per_direction);
-
-template void
-particle_particle_fine_search<3, ghost_particle_particle>(
-  const typename DEM::dem_data_structures<3>::particle_index_iterator_map
-    &particle_container,
-  typename DEM::dem_data_structures<3>::adjacent_particle_pairs
-    &adjacent_particles,
-  const typename DEM::dem_data_structures<3>::particle_particle_candidates
-                              &contact_pair_candidates,
-  const double                 neighborhood_threshold,
-  const std::array<double, 3> &periodic_offset_per_direction);
-
 template void
 particle_particle_fine_search<3, local_periodic_particle_particle>(
   const typename DEM::dem_data_structures<3>::particle_index_iterator_map

@@ -211,47 +211,7 @@ update_fine_search_candidates(pairs_structure      &pairs_in_contact,
 }
 
 // Local particle-particle contacts
-template void
-update_fine_search_candidates<
-  2,
-  DEM::dem_data_structures<2>::adjacent_particle_pairs,
-  DEM::dem_data_structures<2>::particle_particle_candidates,
-  ContactType::local_particle_particle>(
-  DEM::dem_data_structures<2>::adjacent_particle_pairs &adjacent_particles,
-  DEM::dem_data_structures<2>::particle_particle_candidates
-    &contact_pair_candidates);
-
-template void
-update_fine_search_candidates<
-  3,
-  DEM::dem_data_structures<3>::adjacent_particle_pairs,
-  DEM::dem_data_structures<3>::particle_particle_candidates,
-  ContactType::local_particle_particle>(
-  DEM::dem_data_structures<3>::adjacent_particle_pairs &pairs_in_contact,
-  DEM::dem_data_structures<3>::particle_particle_candidates
-    &contact_candidates);
-
 // Ghost particle-particle contacts
-template void
-update_fine_search_candidates<
-  2,
-  DEM::dem_data_structures<2>::adjacent_particle_pairs,
-  DEM::dem_data_structures<2>::particle_particle_candidates,
-  ContactType::ghost_particle_particle>(
-  DEM::dem_data_structures<2>::adjacent_particle_pairs &adjacent_particles,
-  DEM::dem_data_structures<2>::particle_particle_candidates
-    &contact_pair_candidates);
-
-template void
-update_fine_search_candidates<
-  3,
-  DEM::dem_data_structures<3>::adjacent_particle_pairs,
-  DEM::dem_data_structures<3>::particle_particle_candidates,
-  ContactType::ghost_particle_particle>(
-  DEM::dem_data_structures<3>::adjacent_particle_pairs &pairs_in_contact,
-  DEM::dem_data_structures<3>::particle_particle_candidates
-    &contact_candidates);
-
 // Local periodic particle-particle contacts
 template void
 update_fine_search_candidates<

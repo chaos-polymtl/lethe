@@ -213,43 +213,7 @@ update_particle_container(
   const Particles::ParticleHandler<3>                      *particle_handler);
 
 // Local particle-particle contact container
-template void
-update_contact_container_iterators<
-  2,
-  DEM::dem_data_structures<2>::adjacent_particle_pairs,
-  ContactType::local_particle_particle>(
-  DEM::dem_data_structures<2>::adjacent_particle_pairs &pairs_in_contact,
-  const DEM::dem_data_structures<2>::particle_index_iterator_map
-    &particle_container);
-
-template void
-update_contact_container_iterators<
-  3,
-  DEM::dem_data_structures<3>::adjacent_particle_pairs,
-  ContactType::local_particle_particle>(
-  DEM::dem_data_structures<3>::adjacent_particle_pairs &pairs_in_contact,
-  const DEM::dem_data_structures<3>::particle_index_iterator_map
-    &particle_container);
-
 // Ghost particle-particle contact container
-template void
-update_contact_container_iterators<
-  2,
-  DEM::dem_data_structures<2>::adjacent_particle_pairs,
-  ContactType::ghost_particle_particle>(
-  DEM::dem_data_structures<2>::adjacent_particle_pairs &pairs_in_contact,
-  const DEM::dem_data_structures<2>::particle_index_iterator_map
-    &particle_container);
-
-template void
-update_contact_container_iterators<
-  3,
-  DEM::dem_data_structures<3>::adjacent_particle_pairs,
-  ContactType::ghost_particle_particle>(
-  DEM::dem_data_structures<3>::adjacent_particle_pairs &pairs_in_contact,
-  const DEM::dem_data_structures<3>::particle_index_iterator_map
-    &particle_container);
-
 // Local-local particle-particle periodic contact container
 template void
 update_contact_container_iterators<
