@@ -357,9 +357,20 @@ public:
   get_vector_partitioner() const;
 
   /**
-   * @brief Perform an operator evaluation dst = A*src by looping with the help of the
-   * MatrixFree object over all cells and evaluating the effect of cell
-   * integrals.
+   * @brief Perform an operator evaluation dst = A*src, where A is the Jacobian,
+   * by looping with the help of the MatrixFree object over all cells and
+   * evaluating the effect of cell integrals.
+   *
+   * With \f$(\mathbf{u}, p)\f$ the linearization point, src contains the
+   * increment \f$(\delta \mathbf{u}, \delta p)\f$ and dst the Jacobian at
+   * \f$(\mathbf{u}, p)\f$ applied to this increment. The boundary face
+   * integrals and the mortar coupling terms are added if they are enabled, and
+   * the constrained DoFs are copied from src to dst.
+   *
+   * The linearization point is not an argument of this function: the terms of
+   * the Jacobian that depend on it are read from the tables filled by
+   * evaluate_non_linear_term_and_calculate_tau(), which must be called every
+   * time the linearization point changes.
    *
    * @param[in,out] dst Destination vector holding the result.
    * @param[in] src Input source vector.
@@ -452,6 +463,13 @@ public:
   /**
    * @brief Store relevant values of the vector of the last newton step to use it
    * in the Jacobian and pre-calculate the stabilization parameter tau.
+   *
+   * The vector of the last newton step is the linearization point
+   * \f$(\mathbf{u}, p)\f$ of the Jacobian. The derived operators that set
+   * use_linearization_data also calculate here, with
+   * compute_linearization_data(), all the terms of the Jacobian that only
+   * depend on it. Since these terms contain the source terms and the time
+   * derivatives, this function must be called after they are updated.
    *
    * @param[in] newton_step Vector of the last newton step.
    */
@@ -748,10 +766,15 @@ protected:
   bool store_previous_hessian = false;
 
   /**
-   * @brief Flag set by the derived operators whose Jacobian only reads
-   * linearization_data. When true, the tables with the values, the gradients
-   * and the hessians of the linearization point are neither allocated nor
-   * filled.
+   * @brief Flag set by the derived operators whose Jacobian reads the
+   * linearization point from linearization_data. When true, this table is
+   * filled by compute_linearization_data(), and the tables with the values, the
+   * gradients and the hessians of the linearization point are neither allocated
+   * nor filled.
+   *
+   * The only term of the linearization point that these operators read from
+   * another table is the LSIC stabilization parameter
+   * (stabilization_parameter_lsic), used with the GLS stabilization.
    *
    */
   bool use_linearization_data = false;
@@ -759,7 +782,8 @@ protected:
   /**
    * @brief Table with the terms of the Newtonian Jacobian that only depend on
    * the linearization point, at each quadrature point. They are gathered so
-   * that the vmult goes through a single array.
+   * that the vmult goes through a single array. They are calculated by
+   * compute_linearization_data() and read by do_cell_integral_local().
    *
    * With \f$(\mathbf{u}, p)\f$ the linearization point and
    * \f$\mathbf{u}_\mathrm{adv}\f$ the advective velocity, the entries at a
@@ -1162,6 +1186,33 @@ protected:
    * @brief Perform cell integral on a cell batch without gathering and scattering
    * the values, and according to the Jacobian of the discretized
    * steady/transient Navier-Stokes equations with stabilization.
+   *
+   * For an increment \f$(\delta \mathbf{u}, \delta p)\f$ and the test functions
+   * \f$(\mathbf{v}, q)\f$, the Jacobian is
+   * \f[
+   * (q, \nabla \cdot \delta \mathbf{u})
+   * + (\mathbf{v}, \partial_t \delta \mathbf{u}
+   * + (\mathbf{u}_\mathrm{adv} \cdot \nabla) \delta \mathbf{u}
+   * + (\delta \mathbf{u} \cdot \nabla) \mathbf{u})
+   * - (\nabla \cdot \mathbf{v}, \delta p)
+   * + \nu (\nabla \mathbf{v}, \nabla \delta \mathbf{u}),
+   * \f]
+   * plus the PSPG term and the two SUPG terms
+   * \f[
+   * (\nabla q, \tau \, \delta \mathbf{R})
+   * + ((\mathbf{u}_\mathrm{adv} \cdot \nabla) \mathbf{v},
+   * \tau \, \delta \mathbf{R})
+   * + ((\delta \mathbf{u} \cdot \nabla) \mathbf{v}, \tau \mathbf{R}),
+   * \f]
+   * plus, with the GLS stabilization, the GLS and LSIC terms
+   * \f[
+   * - (\nu \nabla^2 \mathbf{v}, \tau \, \delta \mathbf{R})
+   * + (\nabla \cdot \mathbf{v}, \tau' \, \nabla \cdot \delta \mathbf{u}).
+   * \f]
+   * \f$\mathbf{R}\f$ and \f$\delta \mathbf{R}\f$ are given in the descriptions
+   * of linearization_data and compute_linearization_data(). The terms \f$\nabla
+   * \mathbf{u}\f$, \f$\mathbf{u}_\mathrm{adv}\f$, \f$\tau\f$ and \f$\tau
+   * \mathbf{R}\f$ are not calculated here, but read from linearization_data.
    *
    * @param[in] integrator FEEvaluation object that allows to evaluate functions
    * at quadrature points and perform cell integrations.

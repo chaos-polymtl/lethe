@@ -612,6 +612,8 @@ NavierStokesOperatorBase<dim, number>::vmult(VectorType       &dst,
 {
   this->timer.enter_subsection("operator::vmult");
 
+  // Gather the time stepping data and the kinematic viscosity, which are the
+  // same for all the cells and faces of this application of the operator
   this->update_kernel_data();
 
   // save values for edge constrained dofs and set them to 0 in src vector
@@ -629,6 +631,13 @@ NavierStokesOperatorBase<dim, number>::vmult(VectorType       &dst,
   if (this->enable_mortar)
     src.update_ghost_values();
 
+  // Apply the Jacobian to src, which contains the increment (δu,δp). The cell
+  // integrals are calculated by do_cell_integral_local() on each cell batch
+  // and, if enabled, the boundary face integrals by
+  // do_boundary_face_integral_local(). The linearization point (u,p) is not an
+  // argument: the terms that depend on it are read from the tables previously
+  // filled by evaluate_non_linear_term_and_calculate_tau(). dst is set to zero
+  // by the loop.
   if (this->enable_face_terms)
     this->matrix_free.loop(
       &NavierStokesOperatorBase::do_cell_integral_range,
@@ -1068,7 +1077,9 @@ NavierStokesOperatorBase<dim, number>::
   // Set appropriate size for tables. Only the tables read by the operator are
   // allocated and filled: they are rewritten at every Newton iteration on
   // every multigrid level, and an unused table costs both memory and memory
-  // bandwidth. Without mortar, the advective velocity is the velocity of the
+  // bandwidth. Operators that use linearization_data read the linearization
+  // point, including the advective velocity, from this table only. For the
+  // other ones, without mortar, the advective velocity is the velocity of the
   // linearization point, which is read from nonlinear_previous_values.
   const auto reinit_if = [&](auto &table, const bool is_used) {
     if (is_used)
@@ -1162,6 +1173,10 @@ NavierStokesOperatorBase<dim, number>::
               std::sqrt(u_mag_squared) * h * 0.5;
         }
 
+      // Compute the terms of the Jacobian that only depend on the linearization
+      // point and store them in linearization_data: ∇u, u_adv, τ and
+      // τ((u_adv·∇)u - ν∆u + ∇p - f + ∂t u). This is done after the loop above,
+      // which calculates τ.
       if (this->use_linearization_data)
         this->compute_linearization_data(integrator);
 
@@ -1581,10 +1596,13 @@ NavierStokesOperatorBase<dim, number>::do_cell_integral_range(
     {
       integrator.reinit(cell);
 
+      // Gather the DoF values of the increment (δu,δp) on the cell batch
       integrator.read_dof_values(src);
 
+      // Apply the Jacobian to the increment on the cell batch
       do_cell_integral_local(integrator);
 
+      // Add the result to the global vector
       integrator.distribute_local_to_global(dst);
     }
 }
@@ -1860,19 +1878,25 @@ NavierStokesStabilizedOperator<dim, number>::NavierStokesStabilizedOperator()
 }
 
 /**
- * The expressions calculated in this function are the terms of the Jacobian
- * that only depend on the linearization point (u,p), and not on the increment
- * (δu,δp):
+ * This function calculates the terms of the Jacobian that only depend on the
+ * linearization point (u,p), and not on the increment (δu,δp), and stores them
+ * in linearization_data. With i,k < dim, the entries calculated at each
+ * quadrature point are:
  *
- * - ∇u, which appears in (δu·∇)u;
- * - u_adv, which appears in (u_adv·∇)δu and in (u_adv·∇)v;
- * - τ, which multiplies the PSPG, SUPG and GLS Jacobians;
- * - τ(∂t u +(u_adv·∇)u + ∇p - ν∆u - f), which multiplies (δu·∇)v in the SUPG
- *   Jacobian Part 2.
+ * - linearization_data[i][k] = ∇u (derivative of the component i of u along k),
+ *   which appears in (δu·∇)u;
+ * - linearization_data[i][dim] = τ((u_adv·∇)u - ν∆u + ∇p - f + ∂t u), which is
+ *   τ times the component i of the strong residual of the linearization point,
+ *   and multiplies (δu·∇)v in the SUPG Jacobian Part 2;
+ * - linearization_data[dim][k] = u_adv, which appears in (u_adv·∇)δu and in
+ *   (u_adv·∇)v;
+ * - linearization_data[dim][dim] = τ, which multiplies the PSPG, SUPG and GLS
+ *   Jacobians.
  *
  * They are the same for all the applications of the Jacobian until the next
- * linearization. See do_cell_integral_local() for the complete Jacobian and for
- * the definitions of u_adv and f.
+ * linearization. This is why they are calculated here, once per linearization,
+ * and only read in do_cell_integral_local(). See this function for the complete
+ * Jacobian and for the definitions of u_adv and f.
  */
 template <int dim, typename number>
 void
@@ -1881,6 +1905,7 @@ NavierStokesStabilizedOperator<dim, number>::compute_linearization_data(
 {
   const unsigned int cell = integrator.get_current_cell_index();
 
+  // Time stepping data information structure, gathered by update_kernel_data().
   const TimeSteppingData &time_stepping_data = this->kernel_time_stepping_data;
   const bool              transient          = time_stepping_data.is_transient;
 
@@ -1900,11 +1925,18 @@ NavierStokesStabilizedOperator<dim, number>::compute_linearization_data(
       // Gather the values and gradients of the linearization point (u,p)
       const auto value    = integrator.get_value(q);
       const auto gradient = integrator.get_gradient(q);
-      const auto tau      = this->stabilization_parameter(cell, q);
 
+      // Get stabilization parameter τ, previously calculated by
+      // evaluate_non_linear_term_and_calculate_tau()
+      const auto tau = this->stabilization_parameter(cell, q);
+
+      // Gather the diagonal of the hessians of the linearization point, used to
+      // calculate ∆u. It is zero when the hessians are disabled.
       typename FECellIntegrator::gradient_type hessian_diagonal;
       if (this->enable_hessians_jacobian)
         hessian_diagonal = integrator.get_hessian_diagonal(q);
+
+      // Compute the source term f at the linearization point
 
       // Evaluate source term function if enabled
       Tensor<1, dim, VectorizedArray<number>> source_value;
@@ -1926,40 +1958,48 @@ NavierStokesStabilizedOperator<dim, number>::compute_linearization_data(
                                       value,
                                       integrator.quadrature_point(q));
 
+      // Table entry of this quadrature point, filled below
       auto &linearization_data = this->linearization_data(cell, q);
 
+      // Compute the advective velocity u_adv and store it in
+      // linearization_data[dim][k]:
       // u_adv = u - u_ALE with mortar, u_adv = u otherwise
       for (int k = 0; k < dim; ++k)
         linearization_data[dim][k] =
           this->enable_mortar ? value[k] - this->velocity_ale(cell, q)[k] :
                                 value[k];
-      // τ
+
+      // Store τ in linearization_data[dim][dim]
       linearization_data[dim][dim] = tau;
 
+      // Compute the strong residual of the linearization point, multiply it by
+      // τ and store it, one component of the momentum equation at a time
       for (int i = 0; i < dim; ++i)
         {
           // Will contain the strong residual of the linearization point:
           // (u_adv·∇)u - ν∆u + ∇p - f + ∂t u
-          // The laplacian term is zero when the hessians are disabled.
-
-          // +∇p - f
+          // It is initialized with ∇p - f
           VectorizedArray<number> strong_residual =
             gradient[dim][i] - source_value[i];
           for (int k = 0; k < dim; ++k)
             {
-              // ∇u
+              // Store ∇u in linearization_data[i][k]
               linearization_data[i][k] = gradient[i][k];
-              // +(u_adv·∇)u - ν∆u
+
+              // Add (u_adv·∇)u - ν∆u to the strong residual, where u_adv is
+              // linearization_data[dim][k], calculated above
               strong_residual += gradient[i][k] * linearization_data[dim][k] -
                                  kinematic_viscosity * hessian_diagonal[i][k];
             }
-          // +∂t u
+
+          // Add ∂t u to the strong residual
           if (transient)
             strong_residual +=
               time_derivative_coefficient * value[i] +
               this->time_derivatives_previous_solutions(cell, q)[i];
 
-          // τ((u_adv·∇)u - ν∆u + ∇p - f + ∂t u)
+          // Compute τ((u_adv·∇)u - ν∆u + ∇p - f + ∂t u) and store it in
+          // linearization_data[i][dim]
           linearization_data[i][dim] = tau * strong_residual;
         }
     }
@@ -1982,22 +2022,38 @@ NavierStokesStabilizedOperator<dim, number>::compute_linearization_data(
  * With a single rotating frame, f contains -(2ω×u + ω×(ω×r)) and 2ω×δu is
  * added wherever (δu·∇)u appears.
  *
- * The quantities that only depend on the linearization point (u,p) are ∇u,
- * u_adv, τ and τ(∂t u +(u_adv·∇)u + ∇p - ν∆u - f). They do not change between
- * two linearizations, and are read from linearization_data, in which they are
- * previously stored at the function compute_linearization_data().
+ * The terms that only depend on the linearization point (u,p) are not
+ * calculated here. They are read from linearization_data, in which they are
+ * previously stored at the function compute_linearization_data(). For i,k<dim:
+ *
+ * - linearization_data[i][k] = ∇u, used in (δu·∇)u, hence in the weak form and
+ *   in the PSPG, SUPG Part 1 and GLS Jacobians;
+ * - linearization_data[i][dim] = τ(∂t u +(u_adv·∇)u + ∇p - ν∆u - f), used in
+ *   the SUPG Jacobian Part 2;
+ * - linearization_data[dim][k] = u_adv, used in (u_adv·∇)δu, hence in the same
+ *   terms as ∇u, and in (u_adv·∇)v in the SUPG Jacobian Part 1;
+ * - linearization_data[dim][dim] = τ, used in the PSPG, SUPG Part 1 and GLS
+ *   Jacobians.
+ *
+ * The only other quantity of the linearization point is τ', used in the LSIC
+ * Jacobian and read from stabilization_parameter_lsic. All the terms that
+ * contain the increment (δu,δp) are calculated here, at every application of
+ * the Jacobian.
  */
 template <int dim, typename number>
 void
 NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
   FECellIntegrator &integrator) const
 {
+  // Evaluate the increment (δu,δp) at the quadrature points
   if (this->enable_hessians_jacobian)
     integrator.evaluate(EvaluationFlags::values | EvaluationFlags::gradients |
                         EvaluationFlags::hessians);
   else
     integrator.evaluate(EvaluationFlags::values | EvaluationFlags::gradients);
 
+  // linearization_data contains the source terms and the time derivatives,
+  // hence it must be recalculated after each of their updates
   Assert(
     this->linearization_data_is_current,
     ExcMessage(
@@ -2046,7 +2102,7 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
 
   for (const auto q : integrator.quadrature_point_indices())
     {
-      // Gather the original value/gradient
+      // Gather the value/gradient of the increment (δu,δp)
       typename FECellIntegrator::value_type    value = integrator.get_value(q);
       typename FECellIntegrator::gradient_type gradient =
         integrator.get_gradient(q);
@@ -2060,14 +2116,21 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
       typename FECellIntegrator::gradient_type gradient_result;
       typename FECellIntegrator::hessian_type  hessian_result;
 
-      // Gather the quantities of the linearization point (u,p), with i,k < dim:
+      // Gather the terms that only depend on the linearization point (u,p),
+      // calculated by compute_linearization_data(). For i,k < dim, they are:
+      //
       // linearization_data[i][k]     = ∇u
       // linearization_data[i][dim]   = τ((u_adv·∇)u - ν∆u + ∇p - f + ∂t u)
       // linearization_data[dim][k]   = u_adv
       // linearization_data[dim][dim] = τ
-      const auto &linearization_data        = this->linearization_data(cell, q);
-      const auto  previous_advective_values = linearization_data[dim];
-      const auto  tau                       = linearization_data[dim][dim];
+      const auto &linearization_data = this->linearization_data(cell, q);
+
+      // Advective velocity u_adv, in the components k < dim. The last component
+      // is τ and is not used through this variable.
+      const auto previous_advective_values = linearization_data[dim];
+
+      // Stabilization parameter τ
+      const auto tau = linearization_data[dim][dim];
 
       // The SUPG, PSPG and GLS terms share the strong form of the momentum
       // equation, which is computed once per quadrature point. The laplacian
@@ -2076,6 +2139,7 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
       // Will contain the strong residual linearized around the previous Newton
       // iterate and applied to the increment (δu, δp):
       // (u_adv·∇)δu + (δu·∇)u - ν∆δu + ∇δp + ∂t δu
+      // (+ 2ω×δu with a single rotating frame)
       Tensor<1, dim, VectorizedArray<number>> linearized_strong_residual;
 
       // Weak form Jacobian
@@ -2087,7 +2151,9 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
           VectorizedArray<number> laplacian = 0.;
           for (int k = 0; k < dim; ++k)
             {
-              // (u_adv·∇)δu + (δu·∇)u, where ∇u is linearization_data[i][k]
+              // (u_adv·∇)δu + (δu·∇)u, with:
+              // u_adv = previous_advective_values = linearization_data[dim][k]
+              // ∇u    = linearization_data[i][k]
               linearized_advection +=
                 gradient[i][k] * previous_advective_values[k] +
                 linearization_data[i][k] * value[k];
@@ -2095,12 +2161,14 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
               laplacian += hessian_diagonal[i][k];
             }
 
-          // (u_adv·∇)δu + (δu·∇)u - ν∆δu + ∇δp
+          // (u_adv·∇)δu + (δu·∇)u - ν∆δu + ∇δp, where linearized_advection
+          // contains (u_adv·∇)δu + (δu·∇)u
           linearized_strong_residual[i] = linearized_advection -
                                           kinematic_viscosity * laplacian +
                                           gradient[dim][i];
 
-          // +(v,(u_adv·∇)δu + (δu·∇)u)
+          // +(v,(u_adv·∇)δu + (δu·∇)u), where linearized_advection contains
+          // (u_adv·∇)δu + (δu·∇)u
           value_result[i] = linearized_advection;
 
           if (transient)
@@ -2122,7 +2190,12 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
 
       if (is_srf)
         {
-          // +(v,2ω×δu) and +2ω×δu
+          // Linearization of the Coriolis acceleration. It is added to:
+          // the weak form, +(v,2ω×δu)
+          // the linearized strong residual, +2ω×δu, hence to the PSPG, SUPG
+          // Part 1 and GLS Jacobians below.
+          // The accelerations at the linearization point are not needed here:
+          // they are in the term f of linearization_data[i][dim].
           const auto coriolis =
             2. *
             angular_velocity_cross_product<dim>(this->angular_velocity, value);
@@ -2134,25 +2207,31 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
         }
 
       // PSPG Jacobian
-      // ((u_adv·∇)δu + (δu·∇)u - ν∆δu + ∇δp + ∂t δu)·τ∇q
+      // ((u_adv·∇)δu + (δu·∇)u - ν∆δu + ∇δp + ∂t δu)·τ∇q, where
+      // linearized_strong_residual contains the term in parentheses
       gradient_result[dim] = tau * linearized_strong_residual;
 
       // SUPG Jacobian
       for (int i = 0; i < dim; ++i)
         {
           // τ((u_adv·∇)δu + (δu·∇)u - ν∆δu + ∇δp + ∂t δu)
+          // It depends on the increment: it is calculated here, at every
+          // application of the Jacobian
           const VectorizedArray<number> tau_linearized_strong_residual =
             tau * linearized_strong_residual[i];
-          // τ((u_adv·∇)u - ν∆u + ∇p - f + ∂t u), computed once per
-          // linearization
+          // τ((u_adv·∇)u - ν∆u + ∇p - f + ∂t u)
+          // It only depends on the linearization point: it is not calculated
+          // here, but read from linearization_data[i][dim], which includes τ
           const VectorizedArray<number> tau_previous_strong_residual =
             linearization_data[i][dim];
           for (int k = 0; k < dim; ++k)
             {
               // Part 1
-              // +((u_adv·∇)δu + (δu·∇)u - ν∆δu + ∇δp + ∂t δu)τ(u_adv·∇)v
+              // +((u_adv·∇)δu + (δu·∇)u - ν∆δu + ∇δp + ∂t δu)τ(u_adv·∇)v,
+              // where u_adv is previous_advective_values[k]
               // Part 2
-              // +((u_adv·∇)u - ν∆u + ∇p - f + ∂t u)τ(δu·∇)v
+              // +((u_adv·∇)u - ν∆u + ∇p - f + ∂t u)τ(δu·∇)v,
+              // where δu is value[k]
               gradient_result[i][k] +=
                 tau_linearized_strong_residual * previous_advective_values[k] +
                 tau_previous_strong_residual * value[k];
@@ -2161,10 +2240,13 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
 
       if (is_gls)
         {
+          // Get LSIC stabilization parameter τ'. It is not stored in
+          // linearization_data, since it is only needed with GLS.
           const auto tau_lsic = this->stabilization_parameter_lsic[cell][q];
 
           // GLS Jacobian
-          // +((u_adv·∇)δu + (δu·∇)u - ν∆δu + ∇δp + ∂t δu)τ(−ν∆v)
+          // +((u_adv·∇)δu + (δu·∇)u - ν∆δu + ∇δp + ∂t δu)τ(−ν∆v), where
+          // linearized_strong_residual contains the first term in parentheses
           if (this->enable_hessians_jacobian)
             for (int i = 0; i < dim; ++i)
               {
@@ -2299,7 +2381,10 @@ NavierStokesStabilizedOperator<dim, number>::local_evaluate_residual(
           typename FECellIntegrator::gradient_type gradient =
             integrator.get_gradient(q);
           typename FECellIntegrator::gradient_type hessian_diagonal;
-          // Advective velocity u_adv
+
+          // Advective velocity u_adv, stored in linearization_data[dim][k] with
+          // k < dim. This is the only term of linearization_data used in the
+          // residual: the strong residual is calculated below from src.
           const auto advective_value = this->linearization_data(cell, q)[dim];
 
           // Coriolis and centrifugal accelerations moved to the source term
