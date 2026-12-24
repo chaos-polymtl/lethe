@@ -13,14 +13,14 @@ template <int dim>
 template <typename PropertiesIndex>
 void
 ParticlesByCell<dim>::gather(
+  const Triangulation<dim>                           &triangulation,
   const Particles::ParticleHandler<dim>              &particle_handler,
-  const unsigned int                                  n_active_cells,
   const AdaptiveSparseContacts<dim, PropertiesIndex> *sparse_contacts_object)
 {
   using Status = AdaptiveSparseContacts<dim, PropertiesIndex>;
 
   particle_storage = &particle_handler.get_property_pool();
-  cells.assign(n_active_cells, Cell());
+  cells.assign(triangulation.n_active_cells(), Cell());
   locations.clear();
   local_indices.clear();
   ids.clear();
@@ -259,23 +259,23 @@ template struct ParticleParticleContactList<2>;
 template struct ParticleParticleContactList<3>;
 template void
 ParticlesByCell<2>::gather(
+  const Triangulation<2> &,
   const Particles::ParticleHandler<2> &,
-  const unsigned int,
   const AdaptiveSparseContacts<2, DEM::DEMProperties::PropertiesIndex> *);
 template void
 ParticlesByCell<2>::gather(
+  const Triangulation<2> &,
   const Particles::ParticleHandler<2> &,
-  const unsigned int,
   const AdaptiveSparseContacts<2, DEM::CFDDEMProperties::PropertiesIndex> *);
 template void
 ParticlesByCell<2>::gather(
+  const Triangulation<2> &,
   const Particles::ParticleHandler<2> &,
-  const unsigned int,
   const AdaptiveSparseContacts<2, DEM::DEMMPProperties::PropertiesIndex> *);
 template void
 ParticlesByCell<2>::gather(
+  const Triangulation<2> &,
   const Particles::ParticleHandler<2> &,
-  const unsigned int,
   const AdaptiveSparseContacts<2, DEM::CFDDEMMPProperties::PropertiesIndex> *);
 template void
 ParticleParticleContactList<2>::rebuild<true>(
@@ -291,23 +291,23 @@ ParticleParticleContactList<2>::rebuild<false>(
   const bool);
 template void
 ParticlesByCell<3>::gather(
+  const Triangulation<3> &,
   const Particles::ParticleHandler<3> &,
-  const unsigned int,
   const AdaptiveSparseContacts<3, DEM::DEMProperties::PropertiesIndex> *);
 template void
 ParticlesByCell<3>::gather(
+  const Triangulation<3> &,
   const Particles::ParticleHandler<3> &,
-  const unsigned int,
   const AdaptiveSparseContacts<3, DEM::CFDDEMProperties::PropertiesIndex> *);
 template void
 ParticlesByCell<3>::gather(
+  const Triangulation<3> &,
   const Particles::ParticleHandler<3> &,
-  const unsigned int,
   const AdaptiveSparseContacts<3, DEM::DEMMPProperties::PropertiesIndex> *);
 template void
 ParticlesByCell<3>::gather(
+  const Triangulation<3> &,
   const Particles::ParticleHandler<3> &,
-  const unsigned int,
   const AdaptiveSparseContacts<3, DEM::CFDDEMMPProperties::PropertiesIndex> *);
 template void
 ParticleParticleContactList<3>::rebuild<true>(

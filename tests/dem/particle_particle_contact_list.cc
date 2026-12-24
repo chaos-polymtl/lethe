@@ -89,7 +89,7 @@ test()
       particle_handler.sort_particles_into_subdomains_and_cells();
       contact_manager.update_local_particles_in_cells(particle_handler);
       contact_manager.execute_particle_particle_broad_search(
-        particle_handler, dummy_adaptive_sparse_contacts);
+        triangulation, particle_handler, dummy_adaptive_sparse_contacts);
       contact_manager.execute_particle_particle_fine_search(
         neighborhood_threshold_squared);
 
