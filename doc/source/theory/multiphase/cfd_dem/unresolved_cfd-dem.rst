@@ -304,7 +304,7 @@ Three types of weighting kernels centered on the quadrature points can be used i
 
 * ``spherical``: a top-hat kernel defined by the intersection of the particles with a sphere centered at the quadrature point;
 * ``gaussian``: a Gaussian kernel, which is smooth but has an infinite support;
-* ``wendland_c2``: a Wendland C2 kernel, which is smooth and has a compact support.
+* ``wendland_c2``: a Wendland C2 kernel, which is twice continuously differentiable and has a compact support.
 
 All three kernels are radial and have a single characteristic length :math:`\ell`, equal to half of the ``qcm smoothing length`` :math:`L`:
 
@@ -313,7 +313,7 @@ All three kernels are radial and have a single characteristic length :math:`\ell
 
 :math:`\ell` is the radius :math:`R` of the averaging sphere for the spherical kernel, the standard deviation :math:`\sigma` for the Gaussian kernel and the support radius :math:`H` for the Wendland C2 kernel. In other words, :math:`L` is the diameter of the averaging sphere, twice the standard deviation of the Gaussian, or the diameter of the support of the Wendland C2 kernel. When :math:`L` is not specified, :math:`\ell` is calculated from the measure of each cell (see `Kernel Length and Stencil Reach`_).
 
-The figures below show the footprint of a single particle for each kernel, with the default length :math:`\ell = h_{\Omega}`, where :math:`h_{\Omega}` is the size of the cells. The left panel shows the intensity of the kernel in the plane that contains the particle (pink dot). The dashed square is the cell that contains the particle and the thick square is the stencil formed by this cell and its neighbors; the white dots are the quadrature points (two per direction) and the hatched region lies outside the stencil. The right panel shows the kernel along a line through the particle, where the grey bands lie outside the stencil.
+The figures in the subsections below show the footprint of a single particle for each kernel, with the default length :math:`\ell = h_{\Omega}`, where :math:`h_{\Omega}` is the size of the cells. The left panel shows the intensity of the kernel in the plane that contains the particle (pink dot). The dashed square is the cell that contains the particle and the thick square is the stencil formed by this cell and its neighbors; the white dots are the quadrature points (two per direction) and the hatched region lies outside the stencil. The right panel shows the kernel along a line through the particle, as a function of the signed distance to the particle, where the grey bands lie outside the stencil. The particle is placed off-center in its cell, so the stencil is not symmetric around it.
 
 The Particle-Sphere Intersection Kernel
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -352,7 +352,7 @@ where :math:`G\left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )` is the 
 
 with :math:`n` the number of spatial dimensions and :math:`\sigma = \ell` the standard deviation of the Gaussian distribution, which controls the spread of the kernel. This kernel is also normalized to ensure mass conservation over the whole domain.
 
-The Gaussian is smooth, but its support is infinite: the contributions beyond the stencil are dropped. The normalization redistributes the missing part over the stencil, which conserves the particle volume, but the kernel effectively becomes a truncated Gaussian (shaded tail in the figure below). With the default length :math:`\sigma = h_{\Omega}`, this truncation is severe (see `Kernel Length and Stencil Reach`_).
+The Gaussian is smooth, but its support is infinite: the contributions beyond the stencil are dropped. The normalization redistributes the missing part over the stencil, which conserves the particle volume, but the kernel effectively becomes a truncated Gaussian (solid line in the figure below), without the shaded tails of the full Gaussian :math:`G` (dash-dotted line). For the particle position shown in the figure, the stencil contains 64% of the 3D Gaussian, so the truncated kernel is about 1.6 times higher than :math:`G`. With the default length :math:`\sigma = h_{\Omega}`, this truncation is severe (see `Kernel Length and Stencil Reach`_).
 
 .. image:: images/qcm_kernel_gaussian.svg
    :width: 100%
@@ -360,7 +360,7 @@ The Gaussian is smooth, but its support is infinite: the contributions beyond th
 
 The Wendland C2 Kernel
 ^^^^^^^^^^^^^^^^^^^^^^
-The Wendland C2 kernel [#wendland1995]_ is a smooth kernel with a compact support, defined as:
+The Wendland C2 kernel [#wendland1995]_ is a twice continuously differentiable kernel with a compact support, defined as:
 
 .. math::
       k_r \left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )  = \frac{W\left (\lVert \mathbf{x}_q - \mathbf{x}_i \rVert \right )}{\sum_{q'}W\left (\lVert \mathbf{x}_{q'} - \mathbf{x}_i \rVert \right ) w_{q'}|J_{q'}|}
@@ -374,7 +374,7 @@ with:
       0 & \text{otherwise}
     \end{cases}
 
-where :math:`H = \ell` is the support radius, :math:`n` is the number of spatial dimensions, and :math:`C_2 = 7/\pi` and :math:`C_3 = 21/(2\pi)` normalize :math:`W` to a unit integral. :math:`W` is a polynomial of :math:`d/H`; its value and its first two derivatives vanish at :math:`d = H`, so the kernel is twice continuously differentiable everywhere. It is also positive definite in up to three dimensions.
+where :math:`H = \ell` is the support radius, :math:`n` is the number of spatial dimensions, and :math:`C_2 = 7/\pi` and :math:`C_3 = 21/(2\pi)` normalize :math:`W` to a unit integral. :math:`W` is a polynomial of :math:`d/H` whose expansion at the origin has no linear term, and its value and its first two derivatives vanish at :math:`d = H`, so the kernel is twice continuously differentiable everywhere. It is also positive definite in up to three dimensions.
 
 Like the Gaussian, the Wendland C2 kernel decreases smoothly from the particle center, but like the spherical kernel, it vanishes beyond a finite distance. As long as :math:`H` does not exceed the reach of the stencil, no contribution is truncated. It is also cheaper to evaluate than the Gaussian kernel, which requires an exponential.
 
@@ -382,7 +382,9 @@ Like the Gaussian, the Wendland C2 kernel decreases smoothly from the particle c
    :width: 100%
    :align: center
 
-At the same smoothing length :math:`L`, the Wendland C2 kernel is much narrower than the Gaussian: its equivalent standard deviation is :math:`H/\sqrt{15} \approx 0.26\,H` in 3D (see the table below). A Wendland C2 kernel that smooths the particles as much as a Gaussian of standard deviation :math:`\sigma` requires :math:`H = \sqrt{15}\,\sigma \approx 3.9\,\sigma`.
+At the same smoothing length :math:`L`, the Wendland C2 kernel is much narrower than the Gaussian: its equivalent standard deviation is :math:`H/\sqrt{15} \approx 0.26\,H` in 3D (see the table below). A Wendland C2 kernel with the same equivalent standard deviation as a Gaussian of standard deviation :math:`\sigma` requires :math:`H = \sqrt{15}\,\sigma \approx 3.9\,\sigma`.
+
+.. _qcm-kernel-length:
 
 Kernel Length and Stencil Reach
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -417,26 +419,26 @@ The table below summarizes, for each kernel, the meaning of :math:`\ell`, the ra
      - :math:`\sqrt{5/72}\,H \approx 0.26\,H` / :math:`H/\sqrt{15} \approx 0.26\,H`
      - :math:`H \leq h_{\Omega}`
 
-The Gaussian kernel is always truncated. The fraction of its integral that lies within a distance :math:`k\sigma` of the particle is:
+The Gaussian kernel is always truncated. The table below gives the fraction of its integral that lies within the stencil on a mesh of uniform square (2D) or cubic (3D) cells. The lower value is for a particle at a corner of its cell and the upper value for a particle at the center of its cell. These are exact integrals over the stencil, which do not depend on the position of the quadrature points.
 
 .. list-table::
    :header-rows: 1
    :widths: 25 25 25 25
 
-   * - Distance
-     - :math:`\sigma`
-     - :math:`2\sigma`
-     - :math:`3\sigma`
+   * - Standard deviation
+     - :math:`\sigma = h_{\Omega}`
+     - :math:`\sigma = h_{\Omega}/2`
+     - :math:`\sigma = h_{\Omega}/3`
    * - 2D
-     - 0.393
-     - 0.865
-     - 0.989
+     - 0.67 to 0.75
+     - 0.95 to 0.99
+     - > 0.99
    * - 3D
-     - 0.199
-     - 0.739
-     - 0.971
+     - 0.55 to 0.65
+     - 0.93 to 0.99
+     - > 0.99
 
-With the default length :math:`\sigma = h_{\Omega}`, only 39% (2D) or 20% (3D) of the Gaussian is guaranteed to lie within the stencil. Since the stencil extends at least :math:`h_{\Omega}` around a particle, the Wendland C2 kernel with the default length :math:`H = h_{\Omega}` is never truncated.
+With the default length :math:`\sigma = h_{\Omega}`, the stencil contains only 67% to 75% (2D) or 55% to 65% (3D) of the Gaussian. With :math:`\sigma \leq h_{\Omega}/2`, it contains at least 93%. Since the stencil extends at least :math:`h_{\Omega}` around a particle, the Wendland C2 kernel with the default length :math:`H = h_{\Omega}` is never truncated.
 
 The figure below compares the three kernels at the same kernel length :math:`\ell` (left) and at the same equivalent standard deviation (right):
 

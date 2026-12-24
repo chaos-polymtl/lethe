@@ -38,7 +38,7 @@ namespace Parameters
   };
 
   /**
-   * @brief Filter kernel used by the Quadrature-Centered Method (QCM) to weigh
+   * @brief Filter kernel used by the Quadrature-Centered Method (QCM) to project
    * particle contributions onto the mesh.
    *
    * The characteristic length \f$ \ell \f$ of the filter is half of
@@ -217,7 +217,7 @@ namespace Parameters
     /// Use a sphere volume equal to the cell volume in QCM.
     bool qcm_sphere_equal_cell_volume = false;
 
-    /// Filter kernel used by the QCM to weigh particle contributions onto the
+    /// Filter kernel used by the QCM to project particle contributions onto the
     /// mesh. The characteristic length of the filter is taken from
     /// qcm_smoothing_length (and qcm_sphere_equal_cell_volume when no length
     /// is set). For spherical, the length is the averaging-sphere radius. For

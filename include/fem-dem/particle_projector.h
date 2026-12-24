@@ -33,6 +33,8 @@
 
 #include <deal.II/particles/particle_handler.h>
 
+#include <algorithm>
+#include <cmath>
 #include <utility>
 
 using namespace dealii;
@@ -56,19 +58,35 @@ particle_circle_intersection_2d(const double r_particle,
                                 const double r_circle,
                                 const double neighbor_distance)
 {
-  return pow(r_particle, 2) * Utilities::fixed_power<-1, double>(
-                                cos((pow(neighbor_distance, 2) +
-                                     pow(r_particle, 2) - pow(r_circle, 2)) /
-                                    (2 * neighbor_distance * r_particle))) +
-         Utilities::fixed_power<2, double>(r_circle) *
-           Utilities::fixed_power<-1, double>(
-             cos((pow(neighbor_distance, 2) - pow(r_particle, 2) +
-                  pow(r_circle, 2)) /
-                 (2 * neighbor_distance * r_circle))) -
-         0.5 * sqrt((-neighbor_distance + r_particle + r_circle) *
-                    (neighbor_distance + r_particle - r_circle) *
-                    (neighbor_distance - r_particle + r_circle) *
-                    (neighbor_distance + r_particle + r_circle));
+  const double distance_squared =
+    Utilities::fixed_power<2, double>(neighbor_distance);
+  const double r_particle_squared =
+    Utilities::fixed_power<2, double>(r_particle);
+  const double r_circle_squared = Utilities::fixed_power<2, double>(r_circle);
+
+  // Cosines of the half-angles of the two circular segments that form the
+  // intersection. When the circles are almost tangent, rounding errors can
+  // bring them slightly out of [-1, 1] and make the argument of the square root
+  // below slightly negative. Both are bounded to avoid NaN.
+  const double cos_half_angle_particle =
+    std::clamp((distance_squared + r_particle_squared - r_circle_squared) /
+                 (2 * neighbor_distance * r_particle),
+               -1.0,
+               1.0);
+  const double cos_half_angle_circle =
+    std::clamp((distance_squared - r_particle_squared + r_circle_squared) /
+                 (2 * neighbor_distance * r_circle),
+               -1.0,
+               1.0);
+
+  return r_particle_squared * std::acos(cos_half_angle_particle) +
+         r_circle_squared * std::acos(cos_half_angle_circle) -
+         0.5 *
+           std::sqrt(std::max(0.0,
+                              (-neighbor_distance + r_particle + r_circle) *
+                                (neighbor_distance + r_particle - r_circle) *
+                                (neighbor_distance - r_particle + r_circle) *
+                                (neighbor_distance + r_particle + r_circle)));
 }
 
 /**
@@ -146,6 +164,10 @@ gaussian_filter_kernel(const double r_particle,
  * \f$ V_p \f$, as for gaussian_filter_kernel. The kernel is twice
  * continuously differentiable and positive definite in up to three
  * dimensions (H. Wendland, Adv. Comput. Math. 4, 389-396, 1995).
+ *
+ * The factor \f$ V_p \f$ cancels out in the void fraction and in conservative
+ * projections. In non-conservative projections, it weights each particle by
+ * its volume, as the other QCM kernels do.
  *
  * Since its support is compact, no contribution is lost as long as \f$ H \f$
  * does not exceed the reach of the QCM neighbor-cell stencil.
@@ -700,6 +722,9 @@ private:
    * is the cell measure, or the cell size \f$ h_{\Omega} = V_{\Omega}^{1/d}
    * \f$, with \f$ d \f$ the number of spatial dimensions.
    *
+   * This length is a radius (or its equivalent for the filter), not a
+   * diameter: it corresponds to half of the qcm smoothing length.
+   *
    * @param cell_measure The measure of the cell in which QCM is calculated.
    *
    * @return The QCM filter characteristic length used in the calculations.
@@ -852,7 +877,7 @@ private:
   /**
    * @brief Templated implementation of the Quadrature-Centered Method (QCM).
    *
-   * @tparam filter_type The QCM filter type used to weigh particle
+   * @tparam filter_type The QCM filter type used to project particle
    * contributions. Selected at runtime by the public dispatcher.
    */
   template <Parameters::QCMFilterType filter_type>
@@ -862,7 +887,7 @@ private:
   /**
    * @brief Templated implementation of calculate_field_projection.
    *
-   * @tparam filter_type The QCM filter type used to weigh particle
+   * @tparam filter_type The QCM filter type used to project particle
    * contributions. Selected at runtime by the public dispatcher.
    */
   template <Parameters::QCMFilterType filter_type,

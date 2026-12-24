@@ -86,7 +86,7 @@ namespace Parameters
       prm,
       "qcm filter type",
       qcm_filter_type,
-      "Filter kernel used by the QCM to weigh particle contributions. With 'spherical' (default), half of 'qcm smoothing length' is the averaging-sphere radius. With 'gaussian', half of 'qcm smoothing length' is the standard deviation sigma of the Gaussian; sigma should be small compared to the QCM neighbor-cell stencil reach to avoid silent truncation bias. With 'wendland_c2', half of 'qcm smoothing length' is the support radius H of the compactly supported Wendland C2 kernel; H should not exceed the QCM neighbor-cell stencil reach.");
+      "Filter kernel used by the QCM to project particle contributions. With 'spherical' (default), half of 'qcm smoothing length' is the averaging-sphere radius. With 'gaussian', half of 'qcm smoothing length' is the standard deviation sigma of the Gaussian; sigma should be small compared to the QCM neighbor-cell stencil reach to avoid silent truncation bias. With 'wendland_c2', half of 'qcm smoothing length' is the support radius H of the compactly supported Wendland C2 kernel; H should not exceed the QCM neighbor-cell stencil reach.");
 
     declare_enum_entry(
       prm,

@@ -7,9 +7,10 @@
  *
  * The integral over R^dim of the Gaussian and of the Wendland C2 kernels must
  * be equal to the particle volume, in 2D and in 3D. The integral is computed
- * radially, with the shell measure 2 pi d in 2D and 4 pi d^2 in 3D. The
- * Wendland C2 kernel must vanish at and beyond its support radius H, and tend
- * continuously to zero as the distance tends to H.
+ * radially, with the shell measure 2 pi r in 2D and 4 pi r^2 in 3D, where r is
+ * the distance to the center of the kernel. The Wendland C2 kernel must vanish
+ * at and beyond its support radius H, and decay to zero at fourth order as the
+ * distance tends to H.
  */
 
 // Deal.II includes
@@ -18,6 +19,8 @@
 
 // Lethe
 #include <fem-dem/particle_projector.h>
+
+#include <cmath>
 
 // Tests
 #include <../tests/tests.h>
@@ -89,14 +92,20 @@ test_filter_kernels()
   // Compact support of the Wendland C2 kernel.
   const bool vanishes_beyond_support =
     wendland(filter_length) == 0. && wendland(1.5 * filter_length) == 0.;
-  const bool vanishes_continuously =
-    wendland(0.999 * filter_length) / wendland(0.) < 1e-10;
+
+  // The kernel decays as (1 - d/H)^4 near its support radius, so its value and
+  // its first three derivatives tend to zero there. Measure this order by
+  // halving the relative distance to the support radius.
+  const double relative_gap = 1e-6;
+  const double decay_order =
+    std::log2(wendland((1. - relative_gap) * filter_length) /
+              wendland((1. - 0.5 * relative_gap) * filter_length));
   deallog << "dim = " << dim
           << ", wendland_c2: zero at and beyond the support radius: "
           << (vanishes_beyond_support ? "true" : "false") << std::endl;
   deallog << "dim = " << dim
-          << ", wendland_c2: continuous at the support radius: "
-          << (vanishes_continuously ? "true" : "false") << std::endl;
+          << ", wendland_c2: decay order at the support radius = "
+          << decay_order << std::endl;
 }
 
 int

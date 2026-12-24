@@ -7,7 +7,7 @@
  *
  * The unit cube is refined twice (cell size 0.25) and the QCM uses two Gauss
  * points per direction and a Wendland C2 kernel of support radius 0.1. The
- * nearest quadrature point of a particle located at the center of a cell is at
+ * nearest quadrature point to a particle located at the center of a cell is at
  * a distance of 0.125, so the kernel of this particle reaches no quadrature
  * point and its volumetric contribution is zero. A second particle, close to a
  * quadrature point, is covered by the kernel. Far from this second particle,
