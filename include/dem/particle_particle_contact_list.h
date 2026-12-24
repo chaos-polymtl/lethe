@@ -10,6 +10,8 @@
 #include <deal.II/base/point.h>
 #include <deal.II/base/tensor.h>
 
+#include <deal.II/grid/tria.h>
+
 #include <deal.II/particles/particle_handler.h>
 
 #include <vector>
@@ -54,17 +56,16 @@ struct ParticlesByCell
    * @tparam PropertiesIndex Index of the properties used within the
    * ParticleHandler.
    *
+   * @param[in] triangulation Triangulation in which the particles are located.
    * @param[in] particle_handler Storage of the particles.
-   * @param[in] n_active_cells Number of active cells of the triangulation on
-   * this process, ghost and artificial cells included.
    * @param[in] sparse_contacts_object Mobility status of the cells. It is a
    * null pointer if adaptive sparse contacts are not used.
    */
   template <typename PropertiesIndex>
   void
   gather(
+    const Triangulation<dim>                           &triangulation,
     const Particles::ParticleHandler<dim>              &particle_handler,
-    const unsigned int                                  n_active_cells,
     const AdaptiveSparseContacts<dim, PropertiesIndex> *sparse_contacts_object);
 
   /// Particles of each active cell, by active cell index

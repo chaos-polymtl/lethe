@@ -140,6 +140,8 @@ public:
    * It checks if the adaptive sparse contacts is enabled and use proper
    * functions.
    *
+   * @param[in] triangulation The triangulation to access the information of the
+   * cells.
    * @param[in,out] particle_handler Storage of particles and their accessor
    * functions.
    * @param[in] sparse_particle_contact_object Allow to check the mobility
@@ -147,6 +149,7 @@ public:
    */
   void
   execute_particle_particle_broad_search(
+    const Triangulation<dim>                &triangulation,
     dealii::Particles::ParticleHandler<dim> &particle_handler,
     const AdaptiveSparseContacts<dim, PropertiesIndex>
       &sparse_particle_contact_object);
@@ -329,10 +332,6 @@ private:
   // Locations and indices of the local and ghost particles, grouped by cell, to
   // find the particle-particle pairs
   ParticlesByCell<dim> particles_by_cell;
-
-  // Number of active cells of the triangulation when the cell neighbors were
-  // last searched
-  unsigned int n_active_cells = 0;
 
   // Container with the iterators to all local and ghost particles
   typename dem_data_structures<dim>::particle_index_iterator_map

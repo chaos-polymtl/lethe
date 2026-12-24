@@ -1630,7 +1630,7 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::dem_contact_build()
       // contact pair candidates and containers of particle-wall
       // contact pair candidates
       contact_manager.execute_particle_particle_broad_search(
-        this->particle_handler, sparse_contacts_object);
+        *this->triangulation, this->particle_handler, sparse_contacts_object);
 
       contact_manager.execute_particle_wall_broad_search(
         this->particle_handler,

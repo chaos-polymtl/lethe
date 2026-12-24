@@ -93,7 +93,7 @@ test()
 
   // Calling broad search function
   contact_manager.execute_particle_particle_broad_search(
-    particle_handler, dummy_adaptive_sparse_contacts);
+    triangulation, particle_handler, dummy_adaptive_sparse_contacts);
 
   // The distance between the particles does not matter in this test
   contact_manager.execute_particle_particle_fine_search(

@@ -137,7 +137,7 @@ test()
   contact_manager.update_local_particles_in_cells(particle_handler);
   AdaptiveSparseContacts<dim, PropertiesIndex> dummy_adaptive_sparse_contacts;
   contact_manager.execute_particle_particle_broad_search(
-    particle_handler, dummy_adaptive_sparse_contacts);
+    triangulation, particle_handler, dummy_adaptive_sparse_contacts);
   contact_manager.execute_particle_particle_fine_search(neighborhood_threshold);
 
   // Evaluate the contacts with the shift model
