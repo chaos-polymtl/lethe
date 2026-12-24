@@ -28,8 +28,10 @@ edges = np.linspace(-bp.half_W, bp.half_W, bp.n_bins + 1)
 count, _ = np.histogram(x, bins=edges)
 
 # In an ideal board, each row moves a particle by half the distance between two
-# pegs, to the left or to the right with the same probability.
-sigma = np.sqrt(bp.n_peg_rows) * bp.sx / 2
+# pegs, to the left or to the right with the same probability. If the number of
+# rows is odd, the top row has a gap below the funnel, so it does not deflect them.
+n_deflections = 2 * (bp.n_peg_rows // 2)
+sigma = np.sqrt(n_deflections) * bp.sx / 2
 x_ideal = np.linspace(-bp.half_W, bp.half_W, 500)
 ideal = (len(x) * bp.bin_pitch / (sigma * np.sqrt(2 * np.pi))
          * np.exp(-x_ideal**2 / (2 * sigma**2)))

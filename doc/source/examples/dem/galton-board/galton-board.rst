@@ -42,10 +42,10 @@ The board is :math:`300 \ \text{mm}` wide and :math:`18 \ \text{mm}` thick. A fu
 
     Front view of the Galton board.
 
-In an ideal board, each row moves a particle by half the distance between two pegs (:math:`s/2 = 10 \ \text{mm}`), to the left or to the right with the same probability. After :math:`n` rows, the position of the particles follows a binomial distribution, which is close to a Gaussian with a mean of zero and a standard deviation of:
+In an ideal board, each row moves a particle by half the distance between two pegs (:math:`s/2 = 10 \ \text{mm}`), to the left or to the right with the same probability. The top row is an exception: the particles fall through the gap at its center, right below the funnel, without being deflected. After the :math:`n = 8` other rows, the position of the particles follows a binomial distribution, which is close to a Gaussian with a mean of zero and a standard deviation of:
 
 .. math::
-    \sigma = \frac{s}{2}\sqrt{n} = 30 \ \text{mm}
+    \sigma = \frac{s}{2}\sqrt{n} = 28.3 \ \text{mm}
 
 
 --------------
@@ -218,7 +218,7 @@ The number of particles in each bin is plotted with:
     :alt: Number of particles in each bin compared with the ideal distribution
     :align: center
 
-The distribution is bell-shaped and centered, but wider than that of the ideal board: its standard deviation is :math:`38.9 \ \text{mm}` instead of :math:`30 \ \text{mm}`. The ideal board assumes that the deflections are independent and always equal to :math:`s/2`. This is likely not the case here, since the particles can keep part of their horizontal velocity from one row to the next and collide with each other below the funnel.
+The distribution is bell-shaped and centered, but wider than that of the ideal board: its standard deviation is :math:`38.3 \ \text{mm}` instead of :math:`28.3 \ \text{mm}`. The ideal board assumes that the deflections are independent and always equal to :math:`s/2`. This is likely not the case here, since the particles can keep part of their horizontal velocity from one row to the next and collide with each other below the funnel.
 
 Animation
 ~~~~~~~~~
