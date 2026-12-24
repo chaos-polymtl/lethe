@@ -8,6 +8,7 @@
 #include <dem/adaptive_sparse_contacts.h>
 #include <dem/data_containers.h>
 #include <dem/find_boundary_cells_information.h>
+#include <dem/particle_particle_contact_list.h>
 #include <dem/particle_wall_broad_search.h>
 
 #include <array>
@@ -282,7 +283,7 @@ public:
   /**
    * @brief Return the local-local particle contact container.
    */
-  inline typename dem_data_structures<dim>::adjacent_particle_pairs &
+  inline ParticleParticleContactList<dim> &
   get_local_adjacent_particles()
   {
     return local_adjacent_particles;
@@ -291,7 +292,7 @@ public:
   /**
    * @brief Return the local-ghost particle contact container.
    */
-  inline typename dem_data_structures<dim>::adjacent_particle_pairs &
+  inline ParticleParticleContactList<dim> &
   get_ghost_adjacent_particles()
   {
     return ghost_adjacent_particles;
@@ -324,25 +325,11 @@ public:
     return ghost_local_periodic_adjacent_particles;
   }
 
-  /**
-   * @brief Return the local particle-particle contact candidates.
-   */
-  inline typename dem_data_structures<dim>::particle_particle_candidates &
-  get_local_contact_pair_candidates()
-  {
-    return local_contact_pair_candidates;
-  }
-
-  /**
-   * @brief Return the ghost particle-particle contact candidates.
-   */
-  inline typename dem_data_structures<dim>::particle_particle_candidates &
-  get_ghost_contact_pair_candidates()
-  {
-    return ghost_contact_pair_candidates;
-  }
-
 private:
+  // Locations and indices of the local and ghost particles, grouped by cell, to
+  // find the particle-particle pairs
+  ParticlesByCell<dim> particles_by_cell;
+
   // Container with the iterators to all local and ghost particles
   typename dem_data_structures<dim>::particle_index_iterator_map
     particle_container;
@@ -363,10 +350,6 @@ private:
     cells_ghost_local_periodic_neighbor_list;
 
   // Container with all collision candidate particles within adjacent cells
-  typename dem_data_structures<dim>::particle_particle_candidates
-    local_contact_pair_candidates;
-  typename dem_data_structures<dim>::particle_particle_candidates
-    ghost_contact_pair_candidates;
   typename dem_data_structures<dim>::particle_particle_candidates
     ghost_local_contact_pair_candidates;
   typename dem_data_structures<dim>::particle_particle_candidates
@@ -417,10 +400,8 @@ private:
 
   // Container with all the contact information of adjacent
   // local/ghost-local for pairwise contact force calculation
-  typename dem_data_structures<dim>::adjacent_particle_pairs
-    local_adjacent_particles;
-  typename dem_data_structures<dim>::adjacent_particle_pairs
-    ghost_adjacent_particles;
+  ParticleParticleContactList<dim> local_adjacent_particles;
+  ParticleParticleContactList<dim> ghost_adjacent_particles;
   typename dem_data_structures<dim>::periodic_adjacent_particle_pairs
     local_local_periodic_adjacent_particles;
   typename dem_data_structures<dim>::periodic_adjacent_particle_pairs

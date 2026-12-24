@@ -101,11 +101,6 @@ namespace DEM
       ankerl::unordered_dense::map<global_face_id,
                                    particle_wall_contact_info<dim>>>;
 
-    // <particle id, particle-particle info>
-    using particle_contact_info =
-      ankerl::unordered_dense::map<types::particle_index,
-                                   particle_particle_contact_info<dim>>;
-
     // <particle id, periodic particle-particle info>
     using periodic_particle_contact_info = ankerl::unordered_dense::
       map<types::particle_index, periodic_particle_particle_contact_info<dim>>;
@@ -115,26 +110,12 @@ namespace DEM
     // once here instead of being duplicated in every particle-particle contact
     // info. second_particles maps uses each particle two id (key)
     // to access the contact info (value) between particle one and two.
-    // (particle one iterator, <particle id, particle-particle info>)
-    struct adjacent_particle_pairs_value
-    {
-      Particles::ParticleIterator<dim> particle_one;
-      particle_contact_info            second_particles;
-    };
-
-    // Periodic counterpart of adjacent_particle_pairs_value.
     // (particle one iterator, <particle id, periodic particle-particle info>)
     struct periodic_adjacent_particle_pairs_value
     {
       Particles::ParticleIterator<dim> particle_one;
       periodic_particle_contact_info   second_particles;
     };
-
-    // <particle id, (particle one iterator, <particle id, particle-particle
-    // info>)>
-    using adjacent_particle_pairs =
-      ankerl::unordered_dense::map<types::particle_index,
-                                   adjacent_particle_pairs_value>;
 
     // <particle id, (particle one iterator, <particle id, periodic
     // particle-particle info>)>

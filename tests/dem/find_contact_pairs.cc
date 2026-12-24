@@ -95,38 +95,20 @@ test()
   contact_manager.execute_particle_particle_broad_search(
     particle_handler, dummy_adaptive_sparse_contacts);
 
+  // The distance between the particles does not matter in this test
+  contact_manager.execute_particle_particle_fine_search(
+    std::numeric_limits<double>::max());
+
   // Output
-  typename dem_data_structures<dim>::particle_particle_candidates
-    local_contact_pair_candidates =
-      contact_manager.get_local_contact_pair_candidates();
+  const auto &contacts = contact_manager.get_local_adjacent_particles();
 
-  for (auto pairs_iterator = local_contact_pair_candidates.begin();
-       pairs_iterator != local_contact_pair_candidates.end();
-       ++pairs_iterator)
-    {
-      unsigned int first_particle_id = pairs_iterator->first;
-      auto         candidates        = &pairs_iterator->second;
-      for (auto candidate_iterator = candidates->begin();
-           candidate_iterator != candidates->end();
-           ++candidate_iterator)
-        if (first_particle_id == 0)
-          deallog << "A pair is detected: particle " << first_particle_id
-                  << " and particle " << *candidate_iterator << std::endl;
-    }
-
-  for (auto pairs_iterator = local_contact_pair_candidates.begin();
-       pairs_iterator != local_contact_pair_candidates.end();
-       ++pairs_iterator)
-    {
-      unsigned int first_particle_id = pairs_iterator->first;
-      auto         candidates        = &pairs_iterator->second;
-      for (auto candidate_iterator = candidates->begin();
-           candidate_iterator != candidates->end();
-           ++candidate_iterator)
-        if (first_particle_id == 1)
-          deallog << "A pair is detected: particle " << first_particle_id
-                  << " and particle " << *candidate_iterator << std::endl;
-    }
+  for (unsigned int i = 0; i < contacts.particle_one.size(); ++i)
+    for (unsigned int contact = contacts.first_contact[i];
+         contact < contacts.first_contact[i + 1];
+         ++contact)
+      deallog << "A pair is detected: particle " << contacts.particle_one_id[i]
+              << " and particle " << contacts.particle_two_id[contact]
+              << std::endl;
 }
 
 int

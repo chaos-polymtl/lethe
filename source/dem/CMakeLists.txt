@@ -32,6 +32,7 @@ add_library(lethe-dem
   particle_particle_broad_search.cc
   particle_particle_contact_force_2d.cc
   particle_particle_contact_force_3d.cc
+  particle_particle_contact_list.cc
   particle_particle_fine_search.cc
   particle_point_line_broad_search.cc
   particle_point_line_contact_force.cc
@@ -87,6 +88,7 @@ add_library(lethe-dem
   ../../include/dem/particle_particle_broad_search.h
   ../../include/dem/particle_particle_contact_force.h
   ../../include/dem/particle_particle_contact_force.templates.h
+  ../../include/dem/particle_particle_contact_list.h
   ../../include/dem/particle_particle_fine_search.h
   ../../include/dem/particle_point_line_broad_search.h
   ../../include/dem/particle_point_line_contact_force.h

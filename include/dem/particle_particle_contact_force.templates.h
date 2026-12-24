@@ -51,10 +51,8 @@ ParticleParticleContactForce<dim,
                              contact_model,
                              rolling_friction_model>::
   calculate_particle_particle_contact(
-    typename DEM::dem_data_structures<dim>::adjacent_particle_pairs
-      &local_adjacent_particles,
-    typename DEM::dem_data_structures<dim>::adjacent_particle_pairs
-      &ghost_adjacent_particles,
+    ParticleParticleContactList<dim> &local_adjacent_particles,
+    ParticleParticleContactList<dim> &ghost_adjacent_particles,
     typename DEM::dem_data_structures<dim>::periodic_adjacent_particle_pairs
       &local_local_periodic_adjacent_particles,
     typename DEM::dem_data_structures<dim>::periodic_adjacent_particle_pairs
@@ -71,27 +69,19 @@ ParticleParticleContactForce<dim,
 
   // Calculating the contact forces and heat transfer rates for local-local
   // adjacent particles.
-  for (auto &&adjacent_particles_list :
-       local_adjacent_particles | boost::adaptors::map_values)
-    {
-      execute_contact_calculation<ContactType::local_particle_particle>(
-        adjacent_particles_list,
-        dt,
-        force_calculation_threshold_distance,
-        contact_outcome);
-    }
+  execute_contact_list_calculation<ContactType::local_particle_particle>(
+    local_adjacent_particles,
+    dt,
+    force_calculation_threshold_distance,
+    contact_outcome);
 
   // Calculating the contact forces and heat transfer rates for local-ghost
   // adjacent particles.
-  for (auto &&adjacent_particles_list :
-       ghost_adjacent_particles | boost::adaptors::map_values)
-    {
-      execute_contact_calculation<ContactType::ghost_particle_particle>(
-        adjacent_particles_list,
-        dt,
-        force_calculation_threshold_distance,
-        contact_outcome);
-    }
+  execute_contact_list_calculation<ContactType::ghost_particle_particle>(
+    ghost_adjacent_particles,
+    dt,
+    force_calculation_threshold_distance,
+    contact_outcome);
 
   // Calculating the contact forces and heat transfer rates for local-local
   // periodic adjacent particles.

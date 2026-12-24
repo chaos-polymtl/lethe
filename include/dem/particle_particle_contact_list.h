@@ -1,0 +1,196 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+
+#ifndef lethe_particle_particle_contact_list_h
+#define lethe_particle_particle_contact_list_h
+
+#include <dem/adaptive_sparse_contacts.h>
+#include <dem/data_containers.h>
+
+#include <deal.II/base/point.h>
+#include <deal.II/base/tensor.h>
+
+#include <deal.II/particles/particle_handler.h>
+
+#include <vector>
+
+using namespace dealii;
+
+/**
+ * @brief Copy of the locations and indices of the local and ghost particles,
+ * grouped by cell.
+ *
+ * It is made at each contact search and gives the search a direct access to the
+ * particles of a cell, without going through the particle iterators.
+ *
+ * @tparam dim An integer that denotes the number of spatial dimensions.
+ */
+template <int dim>
+struct ParticlesByCell
+{
+  /**
+   * @brief Range of the particles of a cell in the vectors below.
+   */
+  struct Cell
+  {
+    unsigned int begin = 0;
+    unsigned int end   = 0;
+
+    /// Bounding box of the centers of the particles of the cell
+    Point<dim> lower_corner;
+    Point<dim> upper_corner;
+
+    /// Whether contacts between the particles of the cell are considered
+    bool is_mobile = true;
+
+    /// Whether the cell is skipped, because its particles have no contact to
+    /// calculate. Its particles can still be neighbors of another cell
+    bool is_skipped = false;
+  };
+
+  /**
+   * @brief Gather the particles of all the cells.
+   *
+   * @tparam PropertiesIndex Index of the properties used within the
+   * ParticleHandler.
+   *
+   * @param[in] particle_handler Storage of the particles.
+   * @param[in] sparse_contacts_object Mobility status of the cells. It is a
+   * null pointer if adaptive sparse contacts are not used.
+   */
+  template <typename PropertiesIndex>
+  void
+  gather(
+    const Particles::ParticleHandler<dim>              &particle_handler,
+    const AdaptiveSparseContacts<dim, PropertiesIndex> *sparse_contacts_object);
+
+  /// Particles of each active cell, by active cell index
+  std::vector<Cell> cells;
+
+  /// Location, local index and id of the particles, cell by cell
+  std::vector<Point<dim>>            locations;
+  std::vector<types::particle_index> local_indices;
+  std::vector<types::particle_index> ids;
+
+  /// Storage of the locations and properties of the particles
+  Particles::PropertyPool<dim> *particle_storage = nullptr;
+};
+
+/**
+ * @brief Status of a pair of particles of the contact list.
+ *
+ * It is stored for each pair, thus on one byte. A dedicated type is used since
+ * the compiler has to assume that writing an unsigned char can change any other
+ * variable, which slows down the loop over the contacts.
+ */
+enum class ContactStatus : unsigned char
+{
+  separated  = 0,
+  in_contact = 1
+};
+
+/**
+ * @brief List of the pairs of particles that are in contact, or that may come
+ * into contact before the next contact search.
+ *
+ * The contacts of a particle (particle one) are stored one after the other. The
+ * contacts of particle_one[i] are the contacts first_contact[i] to
+ * first_contact[i + 1] - 1.
+ *
+ * The particles are identified by their local index, which gives a direct
+ * access to their location, properties, force and torque. The history of the
+ * contacts is stored in separate vectors. Thus, a pair which is not in contact
+ * only needs the index of its second particle at each time step.
+ *
+ * The local indices change when the particles are sorted. The list must be
+ * rebuilt before it is used again.
+ *
+ * @tparam dim An integer that denotes the number of spatial dimensions.
+ */
+template <int dim>
+struct ParticleParticleContactList
+{
+  /**
+   * @brief Rebuild the list with the pairs of particles closer than the
+   * neighborhood threshold, and keep the history of the persisting contacts.
+   *
+   * If a particle one becomes a particle two, or the opposite, the history of
+   * their contact changes sign, since the tangential displacement and the
+   * rolling resistance spring torque are those of particle one relative to
+   * particle two.
+   *
+   * @tparam local_contacts True for the local-local contacts, false for the
+   * local-ghost contacts. In the latter case, particle one is always the local
+   * particle and there is no pair within a cell.
+   *
+   * @param[in] particles Particles of each cell.
+   * @param[in] cells_neighbor_list Vector of vectors, whose first element is a
+   * cell and the following ones are its neighbors.
+   * @param[in] neighborhood_threshold_squared Square of the largest distance
+   * between the centers of two particles of a pair.
+   * @param[in] keep_history Whether the history of the contacts is kept.
+   */
+  template <bool local_contacts>
+  void
+  rebuild(const ParticlesByCell<dim> &particles,
+          const typename DEM::dem_data_structures<dim>::cells_neighbor_list
+                      &cells_neighbor_list,
+          const double neighborhood_threshold_squared,
+          const bool   keep_history);
+
+  /**
+   * @brief Add a contact at the end of the list.
+   *
+   * The contacts of a particle one must be added one after the other.
+   *
+   * @param[in] one_index Local index of particle one.
+   * @param[in] one_id Id of particle one.
+   * @param[in] two_index Local index of particle two.
+   * @param[in] two_id Id of particle two.
+   * @param[in] displacement Tangential displacement of the contact.
+   */
+  void
+  add_contact(const types::particle_index one_index,
+              const types::particle_index one_id,
+              const types::particle_index two_index,
+              const types::particle_index two_id,
+              const Tensor<1, 3>         &displacement);
+
+  /// Local index and id of the particles one, and position of their first
+  /// contact. The last element of first_contact is the number of contacts
+  std::vector<types::particle_index> particle_one;
+  std::vector<types::particle_index> particle_one_id;
+  std::vector<unsigned int>          first_contact = {0};
+
+  /// Local index and id of the particle two of each contact
+  std::vector<types::particle_index> particle_two;
+  std::vector<types::particle_index> particle_two_id;
+
+  /// Status of the pairs at the last calculation of the forces. The history of
+  /// the separated pairs is zero
+  std::vector<ContactStatus> contact_status;
+
+  /// History of the contacts. The rolling resistance spring torque is only
+  /// allocated, by the calculation of the forces, for the rolling resistance
+  /// models which need it
+  std::vector<Tensor<1, 3>> tangential_displacement;
+  std::vector<Tensor<1, 3>> rolling_resistance_spring_torque;
+
+  /// Storage of the locations and properties of the particles
+  Particles::PropertyPool<dim> *particle_storage = nullptr;
+
+private:
+  /**
+   * @brief Copy the history of the contacts of the previous list that are still
+   * in this list.
+   *
+   * @tparam local_contacts True for the local-local contacts.
+   *
+   * @param[in] previous Previous list.
+   */
+  template <bool local_contacts>
+  void
+  recover_history(const ParticleParticleContactList<dim> &previous);
+};
+
+#endif

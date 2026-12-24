@@ -106,35 +106,19 @@ test()
   contact_manager.execute_particle_particle_fine_search(neighborhood_threshold);
 
   // Output
-  typename dem_data_structures<dim>::adjacent_particle_pairs
-    local_adjacent_particles = contact_manager.get_local_adjacent_particles();
+  const auto &contacts = contact_manager.get_local_adjacent_particles();
 
-  for (auto adjacent_particles_iterator = local_adjacent_particles.begin();
-       adjacent_particles_iterator != local_adjacent_particles.end();
-       ++adjacent_particles_iterator)
-    {
-      // The iterator to particle one is shared by all its contacts and stored
-      // once in the adjacency value, alongside the second_particles map.
-      auto &particle_one = adjacent_particles_iterator->second.particle_one;
-      auto &second_particles =
-        adjacent_particles_iterator->second.second_particles;
-      auto information_iterator = second_particles.begin();
-      while (information_iterator != second_particles.end())
-        {
-          deallog << "The particle pair in contact are particles: "
-                  << particle_one->get_id() << " and "
-                  << information_iterator->second.particle_two->get_id()
-                  << std::endl;
-          deallog << "Tangential displacement at the beginning of contact is: "
-                  << information_iterator->second.tangential_displacement[0]
-                  << " "
-                  << information_iterator->second.tangential_displacement[1]
-                  << " "
-                  << information_iterator->second.tangential_displacement[2]
-                  << std::endl;
-          ++information_iterator;
-        }
-    }
+  for (unsigned int i = 0; i < contacts.particle_one.size(); ++i)
+    for (unsigned int contact = contacts.first_contact[i];
+         contact < contacts.first_contact[i + 1];
+         ++contact)
+      {
+        deallog << "The particle pair in contact are particles: "
+                << contacts.particle_one_id[i] << " and "
+                << contacts.particle_two_id[contact] << std::endl;
+        deallog << "Tangential displacement at the beginning of contact is: "
+                << contacts.tangential_displacement[contact] << std::endl;
+      }
 }
 
 int
