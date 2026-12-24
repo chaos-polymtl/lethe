@@ -55,6 +55,8 @@ struct ParticlesByCell
    * ParticleHandler.
    *
    * @param[in] particle_handler Storage of the particles.
+   * @param[in] n_active_cells Number of active cells of the triangulation on
+   * this process, ghost and artificial cells included.
    * @param[in] sparse_contacts_object Mobility status of the cells. It is a
    * null pointer if adaptive sparse contacts are not used.
    */
@@ -62,6 +64,7 @@ struct ParticlesByCell
   void
   gather(
     const Particles::ParticleHandler<dim>              &particle_handler,
+    const unsigned int                                  n_active_cells,
     const AdaptiveSparseContacts<dim, PropertiesIndex> *sparse_contacts_object);
 
   /// Particles of each active cell, by active cell index
