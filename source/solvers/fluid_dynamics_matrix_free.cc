@@ -2721,6 +2721,9 @@ MFNavierStokesPreconditionGMG<dim>::initialize(
           this->simulation_parameters.mortar_parameters.rotation_axis_direction,
           this->simulation_parameters.mortar_parameters.rotor_angular_velocity);
 
+      this->mg_operators[level]->evaluate_non_linear_term_and_calculate_tau(
+        mg_solution[level]);
+
       if (transient)
         {
           mg_time_derivative_previous_solutions[level].update_ghost_values();
@@ -2732,10 +2735,6 @@ MFNavierStokesPreconditionGMG<dim>::initialize(
             this->mg_operators[level]->update_beta_force(
               flow_control.get_beta());
         }
-
-      // Must be called last, since it uses the time derivatives and the forces
-      this->mg_operators[level]->evaluate_non_linear_term_and_calculate_tau(
-        mg_solution[level]);
     }
 
   MFNavierStokesPreconditionGMGBase<dim>::initialize();
