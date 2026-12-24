@@ -85,10 +85,9 @@ VANSOperator<dim, number>::compute_forcing_term()
 template <int dim, typename number>
 void
 VANSOperator<dim, number>::compute_void_fraction(
-  const DoFHandler<dim>                            &void_fraction_dof_handler,
-  const LinearAlgebra::distributed::Vector<double> &void_fraction_solution,
-  const LinearAlgebra::distributed::Vector<double>
-    &time_derivative_void_fraction_solution)
+  const DoFHandler<dim> &void_fraction_dof_handler,
+  const VectorType      &void_fraction_solution,
+  const VectorType      &time_derivative_void_fraction_solution)
 {
   this->timer.enter_subsection("operator::compute_void_fraction");
 
@@ -106,11 +105,11 @@ VANSOperator<dim, number>::compute_void_fraction(
                           this->matrix_free.get_quadrature(),
                           update_values | update_gradients);
 
-  std::vector<double> cell_void_fraction(fe_values.n_quadrature_points);
-  std::vector<double> cell_time_derivative_void_fraction(
+  std::vector<number> cell_void_fraction(fe_values.n_quadrature_points);
+  std::vector<number> cell_time_derivative_void_fraction(
     fe_values.n_quadrature_points);
 
-  std::vector<Tensor<1, dim>> cell_void_fraction_gradient(
+  std::vector<Tensor<1, dim, number>> cell_void_fraction_gradient(
     fe_values.n_quadrature_points);
 
   // When the operator is built on a multigrid level (LSMG), the cell iterator
@@ -214,15 +213,14 @@ VANSOperator<dim, number>::compute_void_fraction(
 template <int dim, typename number>
 void
 VANSOperator<dim, number>::compute_particle_fluid_interaction(
-  const DoFHandler<dim>                            &fp_force_dof_handler,
-  const LinearAlgebra::distributed::Vector<double> &fp_force_solution,
-  const DoFHandler<dim>                            &fp_drag_dof_handler,
-  const LinearAlgebra::distributed::Vector<double> &fp_drag_solution,
+  const DoFHandler<dim> &fp_force_dof_handler,
+  const VectorType      &fp_force_solution,
+  const DoFHandler<dim> &fp_drag_dof_handler,
+  const VectorType      &fp_drag_solution,
   const DoFHandler<dim> &particle_velocity_dof_handler,
-  const LinearAlgebra::distributed::Vector<double> &particle_velocity_solution,
+  const VectorType      &particle_velocity_solution,
   const DoFHandler<dim> &momentum_transfer_coefficient_dof_handler,
-  const LinearAlgebra::distributed::Vector<double>
-    &momentum_transfer_coefficient_solution)
+  const VectorType      &momentum_transfer_coefficient_solution)
 {
   this->timer.enter_subsection("operator::compute_particle_fluid_forces");
 
@@ -293,7 +291,7 @@ VANSOperator<dim, number>::compute_particle_fluid_interaction(
   std::vector<Tensor<1, dim>> cell_fp_drag(fe_values_drag.n_quadrature_points);
   std::vector<Tensor<1, dim>> cell_particle_velocity(
     fe_values_particle_velocity.n_quadrature_points);
-  std::vector<double> cell_momentum_transfer_coefficient(
+  std::vector<number> cell_momentum_transfer_coefficient(
     fe_values_force.n_quadrature_points, 0.);
 
   // Extractor for the velocity
@@ -336,11 +334,11 @@ VANSOperator<dim, number>::compute_particle_fluid_interaction(
               // '_from_local_dof_values' overload because it is not
               // instantiated for our Vector<double> input type.
               const auto gather_and_eval_vector =
-                [&](FEValues<dim>                                    &fev,
-                    const DoFHandler<dim>                            &dh,
-                    const LinearAlgebra::distributed::Vector<double> &vec,
-                    Vector<double>                                   &local,
-                    std::vector<Tensor<1, dim>>                      &output) {
+                [&](FEValues<dim>               &fev,
+                    const DoFHandler<dim>       &dh,
+                    const VectorType            &vec,
+                    Vector<double>              &local,
+                    std::vector<Tensor<1, dim>> &output) {
                   typename DoFHandler<dim>::level_cell_iterator dof_cell(
                     &tria_cell->get_triangulation(),
                     tria_cell->level(),

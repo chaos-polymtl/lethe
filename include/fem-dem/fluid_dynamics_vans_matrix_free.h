@@ -16,17 +16,18 @@
  *
  * @tparam dim An integer that denotes the dimension of the space in which
  * the flow is solved
+ * @tparam MGNumber Number type of the multigrid levels (double or float).
  */
-template <int dim>
+template <int dim, typename MGNumber>
 class MFNavierStokesVANSPreconditionGMG
-  : public MFNavierStokesPreconditionGMG<dim>
+  : public MFNavierStokesPreconditionGMG<dim, MGNumber>
 {
 public:
   /// Useful aliases to improve readability.
-  using VectorType = typename MFNavierStokesPreconditionGMG<dim>::VectorType;
+  using VectorType =
+    typename MFNavierStokesPreconditionGMG<dim, MGNumber>::VectorType;
   using MGVectorType =
-    typename MFNavierStokesPreconditionGMG<dim>::MGVectorType;
-  using MGNumber = typename MFNavierStokesPreconditionGMG<dim>::MGNumber;
+    typename MFNavierStokesPreconditionGMG<dim, MGNumber>::MGVectorType;
 #if DEAL_II_VERSION_GTE(9, 8, 0)
   using GCTransferType = MGTransferMatrixFree<dim, MGNumber>;
 #else
@@ -58,6 +59,9 @@ public:
    */
   void
   create_level_operator(const unsigned int level) override;
+
+  // Keep the interface visible next to the overload declared below
+  using MFNavierStokesPreconditionGMG<dim, MGNumber>::initialize;
 
   /**
    * @brief Initializes the preconditioner.

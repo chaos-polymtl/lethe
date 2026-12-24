@@ -63,10 +63,9 @@ public:
    */
   void
   compute_void_fraction(
-    const DoFHandler<dim>                            &void_fraction_dof_handler,
-    const LinearAlgebra::distributed::Vector<double> &void_fraction_solution,
-    const LinearAlgebra::distributed::Vector<double>
-      &time_derivative_void_fraction_solution);
+    const DoFHandler<dim> &void_fraction_dof_handler,
+    const VectorType      &void_fraction_solution,
+    const VectorType      &time_derivative_void_fraction_solution);
 
   /**
    * @brief Compute the terms required to assemble the particle-fluid forces at
@@ -99,16 +98,14 @@ public:
    */
   void
   compute_particle_fluid_interaction(
-    const DoFHandler<dim>                            &fp_force_dof_handler,
-    const LinearAlgebra::distributed::Vector<double> &fp_force_solution,
-    const DoFHandler<dim>                            &fp_drag_dof_handler,
-    const LinearAlgebra::distributed::Vector<double> &fp_drag_solution,
+    const DoFHandler<dim> &fp_force_dof_handler,
+    const VectorType      &fp_force_solution,
+    const DoFHandler<dim> &fp_drag_dof_handler,
+    const VectorType      &fp_drag_solution,
     const DoFHandler<dim> &particle_velocity_dof_handler,
-    const LinearAlgebra::distributed::Vector<double>
-                          &particle_velocity_solution,
+    const VectorType      &particle_velocity_solution,
     const DoFHandler<dim> &momentum_transfer_coefficient_dof_handler,
-    const LinearAlgebra::distributed::Vector<double>
-      &momentum_transfer_coefficient_solution);
+    const VectorType      &momentum_transfer_coefficient_solution);
 
   /**
    * @brief Precompute the forcing term at the quadrature points.

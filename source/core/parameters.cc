@@ -3498,6 +3498,12 @@ namespace Parameters
           Patterns::Bool(),
           "Turns off the terms involving the hessian in the Jacobian of mg operators");
 
+        declare_enum_entry(
+          prm,
+          "mg precision",
+          defaults.mg_precision,
+          "Floating-point precision of the lsmg or gcmg preconditioner");
+
         prm.declare_entry("mg smoother iterations",
                           Patterns::Tools::Convert<int>::to_string(
                             defaults.mg_smoother_iterations),
@@ -3689,6 +3695,9 @@ namespace Parameters
           prm.get_bool("mg enable hessians in jacobian");
         Assert(enable_hessians_jacobian || !mg_enable_hessians_jacobian,
                ExcNotImplemented());
+
+        mg_precision =
+          string_to_enum<MultigridPrecision>(prm.get("mg precision"));
 
         mg_smoother_iterations = prm.get_integer("mg smoother iterations");
         mg_smoother_relaxation = prm.get_double("mg smoother relaxation");

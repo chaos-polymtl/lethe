@@ -40,20 +40,115 @@ template <int dim, typename MGNumber>
 class MGTransferMatrixFreeWrapper;
 
 /**
- * @brief A geometric multigrid preconditioner compatible with the
- * matrix-free solver.
+ * @brief Interface of the geometric multigrid preconditioners of the
+ * matrix-free solver, which is independent of the precision of the multigrid
+ * levels.
+ *
+ * The solver works in double precision and only accesses the preconditioner
+ * through this interface, so that the precision of the multigrid levels can be
+ * selected in the parameter file.
+ *
+ * @tparam dim An integer that denotes the dimension of the space in which
+ * the flow is solved.
  */
 template <int dim>
+class MFNavierStokesPreconditionBase
+{
+public:
+  using VectorType = LinearAlgebra::distributed::Vector<double>;
+
+  /**
+   * @brief Default destructor.
+   */
+  virtual ~MFNavierStokesPreconditionBase() = default;
+
+  /**
+   * @brief Initializes geometric multigrid preconditioner and pre-calculate terms that are constant.
+   *
+   * @param[in] mapping Describes the transformations from unit to real cell.
+   * @param[in] cell_quadrature Required for local operations on cells.
+   * @param[in] forcing_function Function specified in parameter file as source
+   * term.
+   * @param[in] simulation_control Required to get the time stepping method.
+   * @param[in] physical_properties_manager Required to have the updated values
+   * of physical properties in case of ramp or viscous initial conditions.
+   * @param[in] fe Describes the FE system for the vector-valued problem.
+   */
+  virtual void
+  reinit(const std::shared_ptr<Mapping<dim>>      &mapping,
+         const std::shared_ptr<Quadrature<dim>>   &cell_quadrature,
+         const std::shared_ptr<Function<dim>>     &forcing_function,
+         const std::shared_ptr<SimulationControl> &simulation_control,
+         const std::shared_ptr<PhysicalPropertiesManager>
+                                              &physical_properties_manager,
+         const std::shared_ptr<FESystem<dim>> &fe) = 0;
+
+  /**
+   * @brief Initialize smoother, coarse grid solver and multigrid object
+   * needed for the geometric multigrid preconditioner.
+   *
+   * @param[in] simulation_control Required to get the time stepping method.
+   * @param[in] flow_control Required for dynamic flow control.
+   * @param[in] present_solution Previous solution needed to evaluate the non
+   * linear term.
+   * @param[in] time_derivative_previous_solutions Vector storing time
+   * derivatives of previous solutions.
+   */
+  virtual void
+  initialize(const std::shared_ptr<SimulationControl> &simulation_control,
+             FlowControl<dim>                         &flow_control,
+             const VectorType                         &present_solution,
+             const VectorType &time_derivative_previous_solutions) = 0;
+
+  /**
+   * @brief Transfer the current temperature solution to the different multigrid levels and compute the thermal buoyancy term in each of the multigrid operators.
+   *
+   * @param[in] temperature_dof_handler DoF Handler used for the heat transfer.
+   * @param[in] temperature_present_solution Present solution of the temperature
+   * as given by the multiphysics interface.
+   */
+  virtual void
+  initialize_auxiliary_physics(
+    const DoFHandler<dim> &temperature_dof_handler,
+    const VectorType      &temperature_present_solution) = 0;
+
+  /**
+   * @brief Calls the v cycle function of the multigrid object.
+   *
+   * @param[in,out] dst Destination vector holding the result.
+   * @param[in] src Input source vector.
+   */
+  virtual void
+  vmult(VectorType &dst, const VectorType &src) const = 0;
+
+  /**
+   * @brief Prints relevant multigrid information.
+   */
+  virtual void
+  print_relevant_info() const = 0;
+
+  /**
+   * @brief Print the timers of the setup, the V-cycle and the level objects,
+   * and reset them.
+   */
+  virtual void
+  print_times() const = 0;
+};
+
+/**
+ * @brief A geometric multigrid preconditioner compatible with the
+ * matrix-free solver.
+ *
+ * @tparam dim An integer that denotes the dimension of the space in which
+ * the flow is solved.
+ * @tparam MGNumber Number type of the multigrid levels (double or float).
+ */
+template <int dim, typename MGNumber>
 class MFNavierStokesPreconditionGMGBase
+  : public MFNavierStokesPreconditionBase<dim>
 {
 protected:
   using Number = double;
-
-#ifndef LETHE_GMG_USE_FLOAT
-  using MGNumber = double;
-#else
-  using MGNumber       = float;
-#endif
 
   using VectorType         = LinearAlgebra::distributed::Vector<Number>;
   using MGVectorType       = LinearAlgebra::distributed::Vector<MGNumber>;
@@ -98,12 +193,6 @@ public:
     const DoFHandler<dim>           &dof_handler_fe_q_iso_q1);
 
   /**
-   * @brief Default destructor.
-   */
-
-  virtual ~MFNavierStokesPreconditionGMGBase() = default;
-
-  /**
    * @brief Initializes geometric multigrid preconditioner and pre-calculate terms that are constant.
    *
    * @param[in] mapping Describes the transformations from unit to real cell.
@@ -122,7 +211,7 @@ public:
          const std::shared_ptr<SimulationControl> &simulation_control,
          const std::shared_ptr<PhysicalPropertiesManager>
                                               &physical_properties_manager,
-         const std::shared_ptr<FESystem<dim>> &fe);
+         const std::shared_ptr<FESystem<dim>> &fe) override;
 
   /**
    * @brief Creates the operator for a given level.
@@ -131,6 +220,9 @@ public:
    */
   virtual void
   create_level_operator(const unsigned int level) = 0;
+
+  // Keep the interface visible next to the overload declared below
+  using MFNavierStokesPreconditionBase<dim>::initialize;
 
   /**
    * @brief Initialize smoother, coarse grid solver and multigrid object
@@ -146,31 +238,21 @@ public:
    * @param[in] src Input source vector.
    */
   void
-  vmult(VectorType &dst, const VectorType &src) const;
+  vmult(VectorType &dst, const VectorType &src) const override;
 
   /**
    * @brief Prints relevant multigrid information.
    *
    */
   void
-  print_relevant_info() const;
+  print_relevant_info() const override;
 
   /**
-   * @brief Getter function for all level operators.
-   *
-   * @return Multigrid object that contains all level operators.
+   * @brief Print the timers of the setup, the V-cycle and the level objects,
+   * and reset them.
    */
-  const MGLevelObject<std::shared_ptr<OperatorType>> &
-  get_mg_operators() const;
-
-
-  /**
-   * @brief Getter function for all level smoother preconditioners.
-   *
-   * @return Multigrid object that contains all level smoother preconditioners.
-   */
-  const MGLevelObject<std::shared_ptr<PreconditionBase<MGVectorType>>> &
-  get_mg_smoother_preconditioners() const;
+  void
+  print_times() const override;
 
 protected:
   /**
@@ -333,17 +415,20 @@ public:
 /**
  * @brief A geometric multigrid preconditioner implementation for
  * incompressible flow.
+ *
+ * @tparam dim An integer that denotes the dimension of the space in which
+ * the flow is solved.
+ * @tparam MGNumber Number type of the multigrid levels (double or float).
  */
-template <int dim>
+template <int dim, typename MGNumber>
 class MFNavierStokesPreconditionGMG
-  : public MFNavierStokesPreconditionGMGBase<dim>
+  : public MFNavierStokesPreconditionGMGBase<dim, MGNumber>
 {
 public:
   using VectorType =
-    typename MFNavierStokesPreconditionGMGBase<dim>::VectorType;
+    typename MFNavierStokesPreconditionGMGBase<dim, MGNumber>::VectorType;
   using MGVectorType =
-    typename MFNavierStokesPreconditionGMGBase<dim>::MGVectorType;
-  using MGNumber = typename MFNavierStokesPreconditionGMGBase<dim>::MGNumber;
+    typename MFNavierStokesPreconditionGMGBase<dim, MGNumber>::MGVectorType;
 #if DEAL_II_VERSION_GTE(9, 8, 0)
   using GCTransferType = MGTransferMatrixFree<dim, MGNumber>;
 #else
@@ -381,7 +466,7 @@ public:
   initialize(const std::shared_ptr<SimulationControl> &simulation_control,
              FlowControl<dim>                         &flow_control,
              const VectorType                         &present_solution,
-             const VectorType &time_derivative_previous_solutions);
+             const VectorType &time_derivative_previous_solutions) override;
 
   /**
    * @brief Transfer the current temperature solution to the different multigrid levels and compute the thermal buoyancy term in each of the multigrid operators.
@@ -396,8 +481,9 @@ public:
    * as given by the multiphysics interface.
    */
   void
-  initialize_auxiliary_physics(const DoFHandler<dim> &temperature_dof_handler,
-                               const VectorType &temperature_present_solution);
+  initialize_auxiliary_physics(
+    const DoFHandler<dim> &temperature_dof_handler,
+    const VectorType      &temperature_present_solution) override;
 };
 
 /**
@@ -685,7 +771,7 @@ protected:
    * @brief Geometric multigrid preconditioner.
    *
    */
-  std::shared_ptr<MFNavierStokesPreconditionGMGBase<dim>> gmg_preconditioner;
+  std::shared_ptr<MFNavierStokesPreconditionBase<dim>> gmg_preconditioner;
 
   /**
    * @brief Implicit LU preconditioner.
