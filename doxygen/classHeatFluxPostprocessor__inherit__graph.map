@@ -1,0 +1,5 @@
+<map id="HeatFluxPostprocessor&lt; dim &gt;" name="HeatFluxPostprocessor&lt; dim &gt;">
+<area shape="rect" id="Node000001" title="Compute the local heat flux vector field within a domain." alt="" coords="12,98,183,143"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,190,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,64,100,99,95,97,96,68"/>
+</map>

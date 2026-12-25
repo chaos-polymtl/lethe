@@ -1,0 +1,27 @@
+<map id="/home/runner/work/lethe/lethe/include/core/surface_tension_model.h" name="/home/runner/work/lethe/lethe/include/core/surface_tension_model.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="354,5,547,67"/>
+<area shape="rect" id="Node000002" href="$interface__property__model_8h.html" title=" " alt="" coords="224,115,397,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="405,69,354,108,351,104,409,66"/>
+<area shape="rect" id="Node000059" href="$phase__change_8h.html" title=" " alt="" coords="387,216,545,244"/>
+<area shape="poly" id="edge11_Node000001_Node000059" title=" " alt="" coords="454,65,466,201,461,200,451,70"/>
+<area shape="rect" id="Node000034" title=" " alt="" coords="488,124,572,151"/>
+<area shape="poly" id="edge13_Node000001_Node000034" title=" " alt="" coords="475,65,513,112,508,111,474,70"/>
+<area shape="rect" id="Node000003" href="$physical__property__model_8h.html" title=" " alt="" coords="194,208,363,252"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="304,158,293,195,288,192,301,162"/>
+<area shape="rect" id="Node000004" href="$simulation__control_8h.html" title="Simulation control classes for managing time&#45;stepping and iteration control in Lethe." alt="" coords="198,300,385,328"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="283,250,289,286,284,284,281,255"/>
+<area shape="rect" id="Node000058" title=" " alt="" coords="110,300,175,328"/>
+<area shape="poly" id="edge10_Node000003_Node000058" title=" " alt="" coords="240,255,178,294,175,290,244,251"/>
+<area shape="rect" id="Node000005" href="$bdf_8h.html" title=" " alt="" coords="96,384,181,412"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="265,330,177,379,175,374,269,327"/>
+<area shape="rect" id="Node000006" href="$parameters_8h.html" title=" " alt="" coords="345,469,486,496"/>
+<area shape="poly" id="edge8_Node000004_Node000006" title=" " alt="" coords="326,326,362,346,392,374,403,393,410,414,417,454,412,452,405,415,398,395,388,378,359,350,326,331"/>
+<area shape="rect" id="Node000057" title=" " alt="" coords="204,376,379,421"/>
+<area shape="poly" id="edge9_Node000004_Node000057" title=" " alt="" coords="293,326,294,361,289,359,290,331"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="170,410,194,418,349,463,344,466,192,423,170,415"/>
+<area shape="rect" id="Node000056" title=" " alt="" coords="5,469,146,496"/>
+<area shape="poly" id="edge6_Node000005_Node000056" title=" " alt="" coords="131,412,97,458,93,454,126,414"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="170,469,232,496"/>
+<area shape="poly" id="edge7_Node000005_Node000013" title=" " alt="" coords="149,410,184,456,179,456,147,415"/>
+<area shape="poly" id="edge12_Node000059_Node000006" title=" " alt="" coords="466,243,423,455,419,452,461,246"/>
+</map>

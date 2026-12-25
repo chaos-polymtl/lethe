@@ -1,0 +1,9 @@
+<map id="/home/runner/work/lethe/lethe/include/fem&#45;dem/average_velocities_with_void_fraction.h" name="/home/runner/work/lethe/lethe/include/fem&#45;dem/average_velocities_with_void_fraction.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="212,5,395,84"/>
+<area shape="rect" id="Node000002" href="$average__velocities__with__void__fraction_8cc.html" title=" " alt="" coords="5,132,189,211"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="229,91,163,134,160,129,224,94"/>
+<area shape="rect" id="Node000003" href="$fluid__dynamics__vans_8cc.html" title=" " alt="" coords="213,140,394,202"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="305,98,306,142,301,139,302,102"/>
+<area shape="rect" id="Node000004" href="$fluid__dynamics__vans__matrix__free_8cc.html" title=" " alt="" coords="418,132,629,211"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="386,89,458,132,453,131,385,95"/>
+</map>

@@ -1,0 +1,24 @@
+<map id="/home/runner/work/lethe/lethe/source/core/tracer_diffusivity_model.cc" name="/home/runner/work/lethe/lethe/source/core/tracer_diffusivity_model.cc">
+<area shape="rect" id="Node000001" title=" " alt="" coords="277,5,458,67"/>
+<area shape="rect" id="Node000002" href="$tracer__diffusivity__model_8h.html" title=" " alt="" coords="286,115,449,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="369,65,370,100,365,99,366,70"/>
+<area shape="rect" id="Node000003" href="$physical__property__model_8h.html" title=" " alt="" coords="208,208,378,252"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="352,158,322,198,318,194,348,162"/>
+<area shape="rect" id="Node000034" title=" " alt="" coords="401,216,486,244"/>
+<area shape="poly" id="edge11_Node000002_Node000034" title=" " alt="" coords="386,157,425,204,420,204,385,163"/>
+<area shape="rect" id="Node000004" href="$simulation__control_8h.html" title="Simulation control classes for managing time&#45;stepping and iteration control in Lethe." alt="" coords="125,300,311,328"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="275,251,242,290,239,287,271,255"/>
+<area shape="rect" id="Node000058" title=" " alt="" coords="335,300,400,328"/>
+<area shape="poly" id="edge10_Node000003_Node000058" title=" " alt="" coords="313,250,348,288,342,288,312,255"/>
+<area shape="rect" id="Node000005" href="$bdf_8h.html" title=" " alt="" coords="176,384,261,412"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="220,326,221,370,216,368,217,331"/>
+<area shape="rect" id="Node000006" href="$parameters_8h.html" title=" " alt="" coords="5,469,146,496"/>
+<area shape="poly" id="edge8_Node000004_Node000006" title=" " alt="" coords="208,327,166,378,97,459,94,455,161,374,204,330"/>
+<area shape="rect" id="Node000057" title=" " alt="" coords="284,376,459,421"/>
+<area shape="poly" id="edge9_Node000004_Node000057" title=" " alt="" coords="243,326,320,368,315,369,242,331"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="198,413,113,463,110,458,193,413"/>
+<area shape="rect" id="Node000056" title=" " alt="" coords="169,469,310,496"/>
+<area shape="poly" id="edge6_Node000005_Node000056" title=" " alt="" coords="223,411,235,455,230,453,220,415"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="334,469,396,496"/>
+<area shape="poly" id="edge7_Node000005_Node000013" title=" " alt="" coords="242,410,331,460,325,461,241,415"/>
+</map>

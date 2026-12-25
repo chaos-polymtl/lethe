@@ -1,0 +1,7 @@
+<map id="VANSCouplingEvaluationSIPG&lt; dim, Number &gt;" name="VANSCouplingEvaluationSIPG&lt; dim, Number &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="16,191,228,235"/>
+<area shape="rect" id="Node000002" href="$classNavierStokesCouplingEvaluationSIPG.html" title=" " alt="" coords="5,98,239,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,156,124,192,120,189,120,160"/>
+<area shape="rect" id="Node000003" href="$classCouplingEvaluationBase.html" title="Base class for coupling evaluation routines." alt="" coords="32,5,212,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="123,63,125,99,119,97,121,68"/>
+</map>

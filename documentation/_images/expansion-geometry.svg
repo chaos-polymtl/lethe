@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Geometry of the 2D sudden-expansion example (not to scale). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 360" width="1040" height="360"
+     font-family="DejaVu Sans, Arial, sans-serif" font-size="22">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+            orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+    <marker id="small-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4"
+            orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="white"/>
+
+  <!-- Domain: inlet channel (height h) and outlet channel (height h_out = 2h) -->
+  <path d="M 150 120 L 310 120 L 310 70 L 860 70 L 860 270 L 310 270 L 310 220 L 150 220 Z"
+        fill="none" stroke="black" stroke-width="3" stroke-linejoin="miter"/>
+
+  <!-- Fully developed inlet profile -->
+  <g stroke="#1f4fd8" fill="#1f4fd8" stroke-width="2">
+    <line x1="160" y1="120" x2="160" y2="220"/>
+    <line x1="160" y1="132.5" x2="195" y2="132.5" marker-end="url(#small-arrow)"/>
+    <line x1="160" y1="145" x2="220" y2="145" marker-end="url(#small-arrow)"/>
+    <line x1="160" y1="157.5" x2="235" y2="157.5" marker-end="url(#small-arrow)"/>
+    <line x1="160" y1="170" x2="240" y2="170" marker-end="url(#small-arrow)"/>
+    <line x1="160" y1="182.5" x2="235" y2="182.5" marker-end="url(#small-arrow)"/>
+    <line x1="160" y1="195" x2="220" y2="195" marker-end="url(#small-arrow)"/>
+    <line x1="160" y1="207.5" x2="195" y2="207.5" marker-end="url(#small-arrow)"/>
+    <path d="M 160 120 Q 320 170 160 220" fill="none"/>
+  </g>
+  <text x="230" y="108" text-anchor="middle" font-size="18" fill="#1f4fd8">
+    <tspan font-style="italic">u</tspan><tspan font-size="13" baseline-shift="sub">max</tspan> = 1 m/s
+  </text>
+
+  <!-- Vertical dimensions on the inlet side: d, h, d -->
+  <g stroke="black" stroke-width="1.5">
+    <line x1="105" y1="70" x2="300" y2="70" stroke-dasharray="4 4" stroke="#888"/>
+    <line x1="105" y1="270" x2="300" y2="270" stroke-dasharray="4 4" stroke="#888"/>
+    <line x1="115" y1="70" x2="115" y2="120" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <line x1="115" y1="120" x2="115" y2="220" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <line x1="115" y1="220" x2="115" y2="270" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <line x1="105" y1="120" x2="125" y2="120"/>
+    <line x1="105" y1="220" x2="125" y2="220"/>
+  </g>
+  <text x="97" y="102" text-anchor="end" font-style="italic">d</text>
+  <text x="97" y="177" text-anchor="end" font-style="italic">h</text>
+  <text x="97" y="252" text-anchor="end" font-style="italic">d</text>
+
+  <!-- Outlet height -->
+  <g stroke="black" stroke-width="1.5">
+    <line x1="865" y1="70" x2="910" y2="70"/>
+    <line x1="865" y1="270" x2="910" y2="270"/>
+    <line x1="900" y1="70" x2="900" y2="270" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  </g>
+  <text x="910" y="177"><tspan font-style="italic">h</tspan><tspan font-size="15" baseline-shift="sub">out</tspan></text>
+
+  <!-- Horizontal dimensions -->
+  <g stroke="black" stroke-width="1.5">
+    <line x1="150" y1="285" x2="150" y2="320"/>
+    <line x1="310" y1="275" x2="310" y2="320"/>
+    <line x1="860" y1="275" x2="860" y2="320"/>
+    <line x1="150" y1="310" x2="310" y2="310" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <line x1="310" y1="310" x2="860" y2="310" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  </g>
+  <text x="230" y="340" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan font-size="15" baseline-shift="sub">inlet</tspan></text>
+  <text x="585" y="340" text-anchor="middle"><tspan font-style="italic">L</tspan><tspan font-size="15" baseline-shift="sub">outlet</tspan></text>
+
+  <!-- Boundary IDs -->
+  <text x="40" y="177" text-anchor="middle">ID 0</text>
+  <text x="1000" y="177" text-anchor="middle">ID 1</text>
+  <text x="585" y="50" text-anchor="middle">ID 2</text>
+  <text x="585" y="295" text-anchor="middle" font-size="18" fill="#444">ID 2</text>
+
+  <!-- Coordinate system, with its origin at the bottom of the inlet plane -->
+  <g stroke="#888" stroke-width="2" fill="#888">
+    <line x1="150" y1="270" x2="190" y2="270" marker-end="url(#arrow)"/>
+    <line x1="150" y1="270" x2="150" y2="230" marker-end="url(#arrow)"/>
+  </g>
+  <text x="196" y="276" font-style="italic" font-size="18" fill="#888">x</text>
+  <text x="132" y="240" font-style="italic" font-size="18" fill="#888">y</text>
+</svg>

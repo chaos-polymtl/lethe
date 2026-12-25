@@ -1,0 +1,19 @@
+<map id="/home/runner/work/lethe/lethe/include/dem/periodic_boundaries_manipulator.h" name="/home/runner/work/lethe/lethe/include/dem/periodic_boundaries_manipulator.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="272,5,470,67"/>
+<area shape="rect" id="Node000002" href="$dem_8h.html" title=" " alt="" coords="212,124,399,168"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="346,78,321,125,316,121,343,82"/>
+<area shape="rect" id="Node000003" href="$cfd__dem__coupling_8h.html" title=" " alt="" coords="5,225,187,286"/>
+<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="267,76,234,95,202,117,175,142,151,171,115,225,110,223,147,168,171,139,198,113,232,90,271,72"/>
+<area shape="rect" id="Node000005" href="$cfd__dem__coupling__matrix__free_8h.html" title=" " alt="" coords="424,225,662,286"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="396,78,428,127,463,175,510,224,505,224,459,178,423,130,395,83"/>
+<area shape="rect" id="Node000008" href="$periodic__boundaries__manipulator_8cc.html" title=" " alt="" coords="473,115,676,177"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="442,72,520,114,515,115,441,77"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="248,178,156,226,153,222,251,174"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="367,172,478,223,473,225,367,178"/>
+<area shape="rect" id="Node000007" href="$dem_8cc.html" title=" " alt="" coords="211,233,400,278"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="307,182,308,234,303,231,304,186"/>
+<area shape="rect" id="Node000004" href="$cfd__dem__coupling_8cc.html" title=" " alt="" coords="5,343,187,404"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="98,300,99,343,93,342,94,304"/>
+<area shape="rect" id="Node000006" href="$cfd__dem__coupling__matrix__free_8cc.html" title=" " alt="" coords="446,334,639,413"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="544,300,545,336,541,332,541,304"/>
+</map>

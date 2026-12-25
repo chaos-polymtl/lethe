@@ -1,0 +1,30 @@
+<map id="/home/runner/work/lethe/lethe/include/dem/particle_wall_rolling_resistance_torque.h" name="/home/runner/work/lethe/lethe/include/dem/particle_wall_rolling_resistance_torque.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="644,5,882,67"/>
+<area shape="rect" id="Node000002" href="$particle__wall__contact__force_8h.html" title=" " alt="" coords="665,115,860,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="764,80,765,116,760,113,761,85"/>
+<area shape="rect" id="Node000003" href="$dem_8h.html" title=" " alt="" coords="381,242,568,286"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="672,184,529,244,527,239,676,181"/>
+<area shape="rect" id="Node000009" href="$particle__wall__contact__force_8templates_8h.html" title=" " alt="" coords="972,233,1204,295"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="862,180,1006,232,1001,233,862,185"/>
+<area shape="rect" id="Node000012" href="$set__particle__wall__contact__force__model_8h.html" title=" " alt="" coords="672,225,853,303"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="764,190,765,226,760,223,761,194"/>
+<area shape="rect" id="Node000004" href="$cfd__dem__coupling_8h.html" title=" " alt="" coords="5,360,187,422"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="386,293,200,354,177,362,175,357,198,349,389,289"/>
+<area shape="rect" id="Node000006" href="$cfd__dem__coupling__matrix__free_8h.html" title=" " alt="" coords="210,360,448,422"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="440,295,366,362,363,357,436,298"/>
+<area shape="rect" id="Node000008" href="$dem_8cc.html" title=" " alt="" coords="472,368,661,413"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="501,297,553,368,548,368,499,302"/>
+<area shape="rect" id="Node000005" href="$cfd__dem__coupling_8cc.html" title=" " alt="" coords="312,486,493,548"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="185,425,331,485,326,487,184,430"/>
+<area shape="rect" id="Node000007" href="$cfd__dem__coupling__matrix__free_8cc.html" title=" " alt="" coords="529,478,722,557"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="415,425,536,477,530,478,414,430"/>
+<area shape="rect" id="Node000010" href="$particle__wall__contact__force__2d_8cc.html" title=" " alt="" coords="992,360,1184,422"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="1090,308,1090,361,1086,358,1086,312"/>
+<area shape="rect" id="Node000011" href="$particle__wall__contact__force__3d_8cc.html" title=" " alt="" coords="1208,360,1400,422"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="1154,300,1254,360,1249,359,1153,305"/>
+<area shape="poly" id="edge14_Node000012_Node000005" title=" " alt="" coords="742,316,709,385,691,413,675,432,636,456,600,466,562,470,517,481,492,488,491,483,515,475,562,465,599,460,634,451,672,428,687,410,704,382,738,319"/>
+<area shape="poly" id="edge15_Node000012_Node000007" title=" " alt="" coords="868,295,904,318,932,350,942,371,947,391,943,411,931,432,918,444,899,456,847,475,785,492,723,504,722,499,784,486,845,470,896,451,915,440,927,428,938,409,941,391,937,373,927,353,900,322,867,300"/>
+<area shape="poly" id="edge12_Node000012_Node000008" title=" " alt="" coords="691,311,602,370,600,365,687,313"/>
+<area shape="rect" id="Node000013" href="$set__particle__wall__contact__force__model_8cc.html" title=" " alt="" coords="736,351,917,430"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="791,315,809,352,804,350,788,320"/>
+</map>

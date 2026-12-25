@@ -1,0 +1,11 @@
+<map id="/home/runner/work/lethe/lethe/include/dem/lagrangian_post_processing.h" name="/home/runner/work/lethe/lethe/include/dem/lagrangian_post_processing.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="326,5,541,67"/>
+<area shape="rect" id="Node000002" href="$dem_8cc.html" title=" " alt="" coords="5,132,195,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="328,73,208,118,161,134,159,129,206,112,333,71"/>
+<area shape="rect" id="Node000003" href="$lagrangian__post__processing_8cc.html" title=" " alt="" coords="218,124,430,185"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="397,77,354,125,351,121,392,79"/>
+<area shape="rect" id="Node000004" href="$cfd__dem__coupling_8cc.html" title=" " alt="" coords="453,124,635,185"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="473,76,518,124,513,122,471,81"/>
+<area shape="rect" id="Node000005" href="$cfd__dem__coupling__matrix__free_8cc.html" title=" " alt="" coords="659,115,853,194"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="532,70,661,118,656,118,531,75"/>
+</map>

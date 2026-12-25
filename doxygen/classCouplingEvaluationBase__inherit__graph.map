@@ -1,0 +1,9 @@
+<map id="CouplingEvaluationBase&lt; dim, Number &gt;" name="CouplingEvaluationBase&lt; dim, Number &gt;">
+<area shape="rect" id="Node000001" title="Base class for coupling evaluation routines." alt="" coords="5,44,185,89"/>
+<area shape="rect" id="Node000002" href="$classNavierStokesCouplingEvaluationSIPG.html" title=" " alt="" coords="233,5,466,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,48,235,45,230,46,201,53"/>
+<area shape="rect" id="Node000004" href="$classScalarCouplingEvaluationSIPG.html" title=" " alt="" coords="250,74,448,136"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="200,80,252,90,247,90,200,85"/>
+<area shape="rect" id="Node000003" href="$classVANSCouplingEvaluationSIPG.html" title=" " alt="" coords="514,5,726,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="481,25,516,27,511,28,482,30"/>
+</map>

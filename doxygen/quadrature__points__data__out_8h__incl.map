@@ -1,0 +1,17 @@
+<map id="/home/runner/work/lethe/lethe/include/fem&#45;dem/quadrature_points_data_out.h" name="/home/runner/work/lethe/lethe/include/fem&#45;dem/quadrature_points_data_out.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="569,5,788,67"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,115,163,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="566,53,390,81,179,117,178,112,389,76,571,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="187,124,370,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="571,64,347,122,346,117,566,65"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="394,124,579,151"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="623,67,526,119,525,114,617,68"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="603,124,754,151"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="681,66,681,109,677,106,677,69"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="778,124,864,151"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="723,65,793,115,788,114,721,70"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="888,124,946,151"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="761,65,877,113,882,117,876,116,875,117,760,70"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="970,124,1032,151"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="789,60,874,84,960,112,966,117,961,116,958,118,872,89,789,66"/>
+</map>
