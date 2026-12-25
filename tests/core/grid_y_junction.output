@@ -1,0 +1,31 @@
+
+DEAL::Grid arguments: "1 : 1 : 1 : 3 : 3 : 2 : 120"
+DEAL::Number of active cells: 35
+DEAL::Area: 8.43301
+DEAL::Length of boundary 0: 1.00000
+DEAL::Length of boundary 1: 1.00000
+DEAL::Length of boundary 2: 1.00000
+DEAL::Length of boundary 3: 16.0000
+DEAL::Angle between the left and right branches: 120.000
+DEAL::Grid arguments: "1 : 1 : 2 : 3 : 3 : 2 : 90"
+DEAL::Number of active cells: 31
+DEAL::Area: 10.8284
+DEAL::Length of boundary 0: 1.00000
+DEAL::Length of boundary 1: 1.00000
+DEAL::Length of boundary 2: 2.00000
+DEAL::Length of boundary 3: 16.8284
+DEAL::Angle between the left and right branches: 90.0000
+DEAL::Grid arguments: "0.15 : 0.05 : 0.2 : 0.1 : 0.1 : 1.2 : 60"
+DEAL::Number of active cells: 41
+DEAL::Area: 0.272783
+DEAL::Length of boundary 0: 0.150000
+DEAL::Length of boundary 1: 0.0500000
+DEAL::Length of boundary 2: 0.200000
+DEAL::Length of boundary 3: 2.95774
+DEAL::Angle between the left and right branches: 60.0000
+DEAL::Grid arguments: "1 : 1 : 1 : 3 : 3 : 2 : 180"
+DEAL::Angle of 180 degrees rejected
+DEAL::Grid arguments: "0.1 : 0.1 : 1 : 1 : 1 : 1 : 60"
+DEAL::Overlapping branches rejected
+DEAL::Grid arguments: "1 : 1 : 1 : 3 : 3 : 2"
+DEAL::Missing argument rejected
