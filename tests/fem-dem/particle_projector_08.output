@@ -1,0 +1,10 @@
+
+DEAL::Number of particles inserted: 2
+--------------
+Void Fraction
+--------------
+DEAL::Volumetric contribution of the uncovered particle: 0.00000
+DEAL::Volumetric contribution of the covered particle is positive: true
+DEAL::Void fraction is finite: true
+DEAL::Total particle volume / volume of the covered particle: 1.00000
+DEAL::Projected temperature is finite: true

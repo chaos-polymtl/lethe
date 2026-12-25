@@ -749,6 +749,10 @@ ParticleProjector<dim, PropertiesIndex>::
       case Parameters::QCMFilterType::gaussian:
         calculate_void_fraction_qcm_impl<Parameters::QCMFilterType::gaussian>();
         break;
+      case Parameters::QCMFilterType::wendland_c2:
+        calculate_void_fraction_qcm_impl<
+          Parameters::QCMFilterType::wendland_c2>();
+        break;
       default:
         AssertThrow(false,
                     ExcMessage("Unhandled QCMFilterType in QCM dispatcher."));
@@ -777,8 +781,8 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
 
   // QCM filter characteristic length. For the spherical filter this is the
   // averaging-sphere radius; for the gaussian filter it is the standard
-  // deviation sigma. The same parameter (qcm_smoothing_length) supplies it in
-  // both cases.
+  // deviation sigma; for the wendland_c2 filter it is the support radius H.
+  // The same parameter (qcm_smoothing_length) supplies it in all cases.
   double filter_length = 0.0;
   double solid_fraction_in_kernel;
   double quadrature_void_fraction;
@@ -1029,6 +1033,15 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
                       const double r_particle =
                         particle_properties[PropertiesIndex::dp] * 0.5;
 
+                      // A particle whose kernel reaches no quadrature point of
+                      // its stencil has a zero volumetric contribution: its
+                      // filter value is zero at every quadrature point and it
+                      // does not contribute to the void fraction. Skip it to
+                      // avoid a division by zero.
+                      if (particle_properties
+                            [PropertiesIndex::volumetric_contribution] == 0.)
+                        continue;
+
                       // Calculate the ratio between the particle volume and the
                       // JxW-weighted sum of its filter values over all kernels
                       const double particle_volume_ratio =
@@ -1101,6 +1114,15 @@ ParticleProjector<dim, PropertiesIndex>::calculate_void_fraction_qcm_impl()
                       // centers
                       const double distance = particle_location.distance(
                         quadrature_point_location[q]);
+
+                      // A particle whose kernel reaches no quadrature point of
+                      // its stencil has a zero volumetric contribution: its
+                      // filter value is zero at every quadrature point and it
+                      // does not contribute to the void fraction. Skip it to
+                      // avoid a division by zero.
+                      if (particle_properties
+                            [PropertiesIndex::volumetric_contribution] == 0.)
+                        continue;
 
                       // Calculate the ratio between the particle volume and the
                       // JxW-weighted sum of its filter values over all kernels
@@ -1184,6 +1206,10 @@ ParticleProjector<dim, PropertiesIndex>::calculate_field_projection(
         calculate_field_projection_impl<Parameters::QCMFilterType::gaussian>(
           field_qcm);
         break;
+      case Parameters::QCMFilterType::wendland_c2:
+        calculate_field_projection_impl<Parameters::QCMFilterType::wendland_c2>(
+          field_qcm);
+        break;
       default:
         AssertThrow(
           false,
@@ -1242,7 +1268,7 @@ ParticleProjector<dim, PropertiesIndex>::calculate_field_projection_impl(
     grad_phi_vf(dofs_per_cell);
 
   // QCM filter characteristic length (averaging-sphere radius for spherical,
-  // sigma for gaussian).
+  // sigma for gaussian, support radius H for wendland_c2).
   double filter_length = 0.0;
   double total_volume_of_particles_in_sphere;
   std::conditional_t<n_components == 1, double, Tensor<1, dim>>
@@ -1324,6 +1350,15 @@ ParticleProjector<dim, PropertiesIndex>::calculate_field_projection_impl(
 
                       total_volume_of_particles_in_sphere +=
                         particle_volume_in_sphere;
+
+                      // With a conservative projection, skip a particle whose
+                      // kernel reaches no quadrature point of its stencil (zero
+                      // volumetric contribution) to avoid a division by zero.
+                      // Its filter value is then zero here as well.
+                      if (field_qcm.conservative_projection &&
+                          particle_properties
+                              [PropertiesIndex::volumetric_contribution] == 0.)
+                        continue;
 
                       // If the projection is to be conservative, then the
                       // volumetric distribution is equal to the volume of the
@@ -1420,6 +1455,15 @@ ParticleProjector<dim, PropertiesIndex>::calculate_field_projection_impl(
                       total_volume_of_particles_in_sphere +=
                         particle_volume_in_sphere;
 
+                      // With a conservative projection, skip a particle whose
+                      // kernel reaches no quadrature point of its stencil (zero
+                      // volumetric contribution) to avoid a division by zero.
+                      // Its filter value is then zero here as well.
+                      if (field_qcm.conservative_projection &&
+                          particle_properties
+                              [PropertiesIndex::volumetric_contribution] == 0.)
+                        continue;
+
                       // If the projection is to be conservative, then the
                       // volumetric contribution is equal to the volume of the
                       // particle in the sphere times the JxW of the quadrature
@@ -1473,7 +1517,10 @@ ParticleProjector<dim, PropertiesIndex>::calculate_field_projection_impl(
               // continuous representation, then the normalisation is
               // 1/total_volume_particle_in_sphere.
 
-              if (field_qcm.conservative_projection == false)
+              // If no particle kernel reaches this quadrature point, the
+              // field is left at zero to avoid a division by zero.
+              if (field_qcm.conservative_projection == false &&
+                  total_volume_of_particles_in_sphere > 0.)
                 particle_field_in_sphere = particle_field_in_sphere /
                                            total_volume_of_particles_in_sphere;
               // Assemble L2 projection with smoothing coefficient.

@@ -33,6 +33,8 @@
 
 #include <deal.II/particles/particle_handler.h>
 
+#include <algorithm>
+#include <cmath>
 #include <utility>
 
 using namespace dealii;
@@ -56,19 +58,35 @@ particle_circle_intersection_2d(const double r_particle,
                                 const double r_circle,
                                 const double neighbor_distance)
 {
-  return pow(r_particle, 2) * Utilities::fixed_power<-1, double>(
-                                cos((pow(neighbor_distance, 2) +
-                                     pow(r_particle, 2) - pow(r_circle, 2)) /
-                                    (2 * neighbor_distance * r_particle))) +
-         Utilities::fixed_power<2, double>(r_circle) *
-           Utilities::fixed_power<-1, double>(
-             cos((pow(neighbor_distance, 2) - pow(r_particle, 2) +
-                  pow(r_circle, 2)) /
-                 (2 * neighbor_distance * r_circle))) -
-         0.5 * sqrt((-neighbor_distance + r_particle + r_circle) *
-                    (neighbor_distance + r_particle - r_circle) *
-                    (neighbor_distance - r_particle + r_circle) *
-                    (neighbor_distance + r_particle + r_circle));
+  const double distance_squared =
+    Utilities::fixed_power<2, double>(neighbor_distance);
+  const double r_particle_squared =
+    Utilities::fixed_power<2, double>(r_particle);
+  const double r_circle_squared = Utilities::fixed_power<2, double>(r_circle);
+
+  // Cosines of the half-angles of the two circular segments that form the
+  // intersection. When the circles are almost tangent, rounding errors can
+  // bring them slightly out of [-1, 1] and make the argument of the square root
+  // below slightly negative. Both are bounded to avoid NaN.
+  const double cos_half_angle_particle =
+    std::clamp((distance_squared + r_particle_squared - r_circle_squared) /
+                 (2 * neighbor_distance * r_particle),
+               -1.0,
+               1.0);
+  const double cos_half_angle_circle =
+    std::clamp((distance_squared - r_particle_squared + r_circle_squared) /
+                 (2 * neighbor_distance * r_circle),
+               -1.0,
+               1.0);
+
+  return r_particle_squared * std::acos(cos_half_angle_particle) +
+         r_circle_squared * std::acos(cos_half_angle_circle) -
+         0.5 *
+           std::sqrt(std::max(0.0,
+                              (-neighbor_distance + r_particle + r_circle) *
+                                (neighbor_distance + r_particle - r_circle) *
+                                (neighbor_distance - r_particle + r_circle) *
+                                (neighbor_distance + r_particle + r_circle)));
 }
 
 /**
@@ -129,6 +147,61 @@ gaussian_filter_kernel(const double r_particle,
   const double inv_norm = 1.0 / std::pow(2.0 * M_PI * sigma * sigma, 0.5 * dim);
   return v_particle * inv_norm *
          std::exp(-0.5 * distance * distance / (sigma * sigma));
+}
+
+/**
+ * @brief Evaluate a Wendland C2 filter kernel between a particle and a point.
+ *
+ * The kernel is the compactly supported Wendland C2 function of support
+ * radius \f$ H \f$:
+ * \f[
+ * K(d) = V_p \frac{C_{\mathrm{dim}}}{H^{\mathrm{dim}}}
+ *        \left(1 - \frac{d}{H}\right)^4 \left(1 + 4 \frac{d}{H}\right)
+ *        \quad \text{if } d < H, \qquad K(d) = 0 \quad \text{otherwise},
+ * \f]
+ * with \f$ C_2 = 7/\pi \f$ and \f$ C_3 = 21/(2\pi) \f$, so that its integral
+ * over \f$ \mathbb{R}^{\mathrm{dim}} \f$ equals the particle volume
+ * \f$ V_p \f$, as for gaussian_filter_kernel. The kernel is twice
+ * continuously differentiable and positive definite in up to three
+ * dimensions (H. Wendland, Adv. Comput. Math. 4, 389-396, 1995).
+ *
+ * The factor \f$ V_p \f$ cancels out in the void fraction and in conservative
+ * projections. In non-conservative projections, it weights each particle by
+ * its volume, as the other QCM kernels do.
+ *
+ * Since its support is compact, no contribution is lost as long as \f$ H \f$
+ * does not exceed the reach of the QCM neighbor-cell stencil.
+ *
+ * @tparam dim Number of spatial dimensions.
+ *
+ * @param[in] r_particle Radius of the particle.
+ * @param[in] support_radius Support radius \f$ H \f$ of the kernel (the QCM
+ * filter length).
+ * @param[in] distance Distance between the particle center and the evaluation
+ * point.
+ *
+ * @return The value of the kernel at @p distance.
+ */
+template <int dim>
+inline double
+wendland_c2_filter_kernel(const double r_particle,
+                          const double support_radius,
+                          const double distance)
+{
+  if (distance >= support_radius)
+    return 0.0;
+
+  const double v_particle =
+    (dim == 3) ?
+      (4.0 / 3.0) * M_PI * Utilities::fixed_power<3, double>(r_particle) :
+      M_PI * Utilities::fixed_power<2, double>(r_particle);
+  const double normalization =
+    (dim == 3) ?
+      21.0 / (2.0 * M_PI * Utilities::fixed_power<3, double>(support_radius)) :
+      7.0 / (M_PI * Utilities::fixed_power<2, double>(support_radius));
+  const double q = distance / support_radius;
+  return v_particle * normalization *
+         Utilities::fixed_power<4, double>(1.0 - q) * (4.0 * q + 1.0);
 }
 
 /**
@@ -642,9 +715,15 @@ private:
    * @brief Calculate the characteristic length of the QCM filter from a cell measure.
    *
    * The returned length is the averaging-sphere radius when the spherical
-   * filter is used, and the standard deviation sigma when the gaussian filter
-   * is used. The cell-measure-to-length mapping itself does not depend on the
-   * filter type.
+   * filter is used, the standard deviation sigma when the gaussian filter is
+   * used and the support radius H when the wendland_c2 filter is used. The
+   * cell-measure-to-length mapping itself does not depend on the filter type:
+   * the length is either the radius of the sphere (circle in 2D) whose measure
+   * is the cell measure, or the cell size \f$ h_{\Omega} = V_{\Omega}^{1/d}
+   * \f$, with \f$ d \f$ the number of spatial dimensions.
+   *
+   * This length is a radius (or its equivalent for the filter), not a
+   * diameter: it corresponds to half of the qcm smoothing length.
    *
    * @param cell_measure The measure of the cell in which QCM is calculated.
    *
@@ -661,9 +740,12 @@ private:
       }
     else
       {
-        // The radius is obtained from the volume of sphere based
-        // on R_s = h_omega
-        return std::cbrt(cell_measure);
+        // The length is the size of the cell, h_omega, obtained from the
+        // cell measure: an area in 2D and a volume in 3D.
+        if constexpr (dim == 2)
+          return std::sqrt(cell_measure);
+        else
+          return std::cbrt(cell_measure);
       }
   }
 
@@ -719,14 +801,16 @@ private:
    * @brief Evaluate the QCM filter kernel selected at compile time.
    *
    * Dispatches between the spherical indicator kernel
-   * (calculate_intersection_measure) and the Gaussian kernel
-   * (gaussian_filter_kernel) without runtime branching in the inner loop.
+   * (calculate_intersection_measure), the Gaussian kernel
+   * (gaussian_filter_kernel) and the Wendland C2 kernel
+   * (wendland_c2_filter_kernel) without runtime branching in the inner loop.
    *
    * @tparam filter_type The QCM filter type to evaluate.
    *
    * @param[in] r_particle Radius of the particle.
    * @param[in] filter_length Characteristic length of the filter (averaging
-   * sphere radius for spherical, standard deviation sigma for gaussian).
+   * sphere radius for spherical, standard deviation sigma for gaussian,
+   * support radius H for wendland_c2).
    * @param[in] distance Distance between the particle center and the evaluation
    * point.
    */
@@ -742,6 +826,10 @@ private:
                                             distance);
     else if constexpr (filter_type == Parameters::QCMFilterType::gaussian)
       return gaussian_filter_kernel<dim>(r_particle, filter_length, distance);
+    else if constexpr (filter_type == Parameters::QCMFilterType::wendland_c2)
+      return wendland_c2_filter_kernel<dim>(r_particle,
+                                            filter_length,
+                                            distance);
     else
       {
         // Defensive: a new QCMFilterType was added but not handled here.
@@ -789,7 +877,7 @@ private:
   /**
    * @brief Templated implementation of the Quadrature-Centered Method (QCM).
    *
-   * @tparam filter_type The QCM filter type used to weigh particle
+   * @tparam filter_type The QCM filter type used to project particle
    * contributions. Selected at runtime by the public dispatcher.
    */
   template <Parameters::QCMFilterType filter_type>
@@ -799,7 +887,7 @@ private:
   /**
    * @brief Templated implementation of calculate_field_projection.
    *
-   * @tparam filter_type The QCM filter type used to weigh particle
+   * @tparam filter_type The QCM filter type used to project particle
    * contributions. Selected at runtime by the public dispatcher.
    */
   template <Parameters::QCMFilterType filter_type,
