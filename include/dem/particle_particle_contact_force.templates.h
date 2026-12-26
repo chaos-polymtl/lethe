@@ -51,15 +51,9 @@ ParticleParticleContactForce<dim,
                              contact_model,
                              rolling_friction_model>::
   calculate_particle_particle_contact(
-    ParticleParticleContactList<dim> &local_adjacent_particles,
-    ParticleParticleContactList<dim> &ghost_adjacent_particles,
-    typename DEM::dem_data_structures<dim>::periodic_adjacent_particle_pairs
-      &local_local_periodic_adjacent_particles,
-    typename DEM::dem_data_structures<dim>::periodic_adjacent_particle_pairs
-      &local_ghost_periodic_adjacent_particles,
-    typename DEM::dem_data_structures<dim>::periodic_adjacent_particle_pairs
-                &ghost_local_periodic_adjacent_particles,
-    const double dt,
+    ParticleParticleContactList<dim>             &local_adjacent_particles,
+    ParticleParticleContactList<dim>             &ghost_adjacent_particles,
+    const double                                  dt,
     ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome)
 {
   // The threshold distance for the contact force depends only on the contact
@@ -69,7 +63,7 @@ ParticleParticleContactForce<dim,
 
   // Calculating the contact forces and heat transfer rates for local-local
   // adjacent particles.
-  execute_contact_list_calculation<ContactType::local_particle_particle>(
+  execute_contact_calculation<ContactType::local_particle_particle>(
     local_adjacent_particles,
     dt,
     force_calculation_threshold_distance,
@@ -77,50 +71,11 @@ ParticleParticleContactForce<dim,
 
   // Calculating the contact forces and heat transfer rates for local-ghost
   // adjacent particles.
-  execute_contact_list_calculation<ContactType::ghost_particle_particle>(
+  execute_contact_calculation<ContactType::ghost_particle_particle>(
     ghost_adjacent_particles,
     dt,
     force_calculation_threshold_distance,
     contact_outcome);
-
-  // Calculating the contact forces and heat transfer rates for local-local
-  // periodic adjacent particles.
-  for (auto &&periodic_adjacent_particles_list :
-       local_local_periodic_adjacent_particles | boost::adaptors::map_values)
-    {
-      execute_contact_calculation<
-        ContactType::local_periodic_particle_particle>(
-        periodic_adjacent_particles_list,
-        dt,
-        force_calculation_threshold_distance,
-        contact_outcome);
-    }
-
-  // Calculating the contact forces and heat transfer rates for local-ghost
-  // periodic adjacent particles.
-  for (auto &&periodic_adjacent_particles_list :
-       local_ghost_periodic_adjacent_particles | boost::adaptors::map_values)
-    {
-      execute_contact_calculation<
-        ContactType::ghost_periodic_particle_particle>(
-        periodic_adjacent_particles_list,
-        dt,
-        force_calculation_threshold_distance,
-        contact_outcome);
-    }
-
-  // Calculating the contact forces and heat transfer rates for ghost-local
-  // periodic adjacent particles.
-  for (auto &&periodic_adjacent_particles_list :
-       ghost_local_periodic_adjacent_particles | boost::adaptors::map_values)
-    {
-      execute_contact_calculation<
-        ContactType::ghost_local_periodic_particle_particle>(
-        periodic_adjacent_particles_list,
-        dt,
-        force_calculation_threshold_distance,
-        contact_outcome);
-    }
 }
 
 #endif

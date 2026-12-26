@@ -75,14 +75,13 @@ test()
   Particles::ParticleHandler<dim> particle_handler(
     triangulation, mapping, PropertiesIndex::n_properties);
 
-  // Creating containers manager for finding cell neighbor and also broad and
-  // fine particle-particle search objects
+  // Creating containers manager for finding cell neighbor and also
+  // particle-particle contacts
   DEMContactManager<dim, PropertiesIndex> contact_manager;
 
   // Finding cell neighbors
-  typename dem_data_structures<dim>::periodic_boundaries_cells_info
-    dummy_pbc_info;
-  contact_manager.execute_cell_neighbors_search(triangulation, dummy_pbc_info);
+  contact_manager.execute_cell_neighbors_search(triangulation,
+                                                std::array<double, dim>{});
 
   // Inserting two particles in contact
   Point<3>           position_1 = {0., 0, 0};
@@ -130,15 +129,13 @@ test()
   for (auto &moi_val : MOI)
     moi_val = 1;
 
-  contact_manager.update_local_particles_in_cells(particle_handler);
-
-  // Dummy Adaptive sparse contacts object and particle-particle broad search
+  // Dummy Adaptive sparse contacts object and particle-particle contact search
   AdaptiveSparseContacts<dim, PropertiesIndex> dummy_adaptive_sparse_contacts;
-  contact_manager.execute_particle_particle_broad_search(
-    triangulation, particle_handler, dummy_adaptive_sparse_contacts);
-
-  // Calling fine search
-  contact_manager.execute_particle_particle_fine_search(neighborhood_threshold);
+  contact_manager.execute_particle_particle_contact_search(
+    triangulation,
+    particle_handler,
+    dummy_adaptive_sparse_contacts,
+    neighborhood_threshold);
 
   // Calling non linear force
   ParticleParticleContactForce<
@@ -151,9 +148,6 @@ test()
   nonlinear_force_object.calculate_particle_particle_contact(
     contact_manager.get_local_adjacent_particles(),
     contact_manager.get_ghost_adjacent_particles(),
-    contact_manager.get_local_local_periodic_adjacent_particles(),
-    contact_manager.get_local_ghost_periodic_adjacent_particles(),
-    contact_manager.get_ghost_local_periodic_adjacent_particles(),
     dt,
     contact_outcome);
 

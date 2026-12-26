@@ -101,6 +101,14 @@ enum class ContactStatus : unsigned char
  * contacts of particle_one[i] are the contacts first_contact[i] to
  * first_contact[i + 1] - 1.
  *
+ * The contacts across periodic boundaries are in the same list. For these
+ * contacts, particle two is close to the image of particle one located at
+ * \f$\mathbf{x}_1 - \mathbf{T}\f$, where \f$\mathbf{T}\f$ is the periodic
+ * offset. This offset is stored once for all the contacts of
+ * particle_one[i], and is zero for the ordinary contacts. A particle with
+ * contacts on both sides of the domain is therefore several times in
+ * particle_one, once for each offset, and these entries follow each other.
+ *
  * The particles are identified by their local index, which gives a direct
  * access to their location, properties, force and torque. The history of the
  * contacts is stored in separate vectors. Thus, a pair which is not in contact
@@ -121,7 +129,8 @@ struct ParticleParticleContactList
    * If a particle one becomes a particle two, or the opposite, the history of
    * their contact changes sign, since the tangential displacement and the
    * rolling resistance spring torque are those of particle one relative to
-   * particle two.
+   * particle two. The history does not depend on the periodic offset, thus it
+   * is also kept when a particle of the pair crosses a periodic boundary.
    *
    * @tparam local_contacts True for the local-local contacts, false for the
    * local-ghost contacts. In the latter case, particle one is always the local
@@ -129,7 +138,7 @@ struct ParticleParticleContactList
    *
    * @param[in] particles Particles of each cell.
    * @param[in] cells_neighbor_list Vector of vectors, whose first element is a
-   * cell and the following ones are its neighbors.
+   * cell and the following ones are its neighbors, grouped by periodic offset.
    * @param[in] neighborhood_threshold_squared Square of the largest distance
    * between the centers of two particles of a pair.
    * @param[in] keep_history Whether the history of the contacts is kept.
@@ -143,7 +152,7 @@ struct ParticleParticleContactList
           const bool   keep_history);
 
   /**
-   * @brief Add a contact at the end of the list.
+   * @brief Add a contact, which is not periodic, at the end of the list.
    *
    * The contacts of a particle one must be added one after the other.
    *
@@ -165,6 +174,10 @@ struct ParticleParticleContactList
   std::vector<types::particle_index> particle_one;
   std::vector<types::particle_index> particle_one_id;
   std::vector<unsigned int>          first_contact = {0};
+
+  /// Periodic offset of the contacts of each particle one, to subtract from its
+  /// location
+  std::vector<Tensor<1, dim>> periodic_offset;
 
   /// Local index and id of the particle two of each contact
   std::vector<types::particle_index> particle_two;

@@ -7,6 +7,7 @@
 #include <deal.II/base/config.h>
 
 #include <core/auxiliary_math_functions.h>
+#include <core/tensors_and_points_dimension_manipulation.h>
 
 #include <dem/contact_info.h>
 #include <dem/contact_type.h>
@@ -17,11 +18,8 @@
 #include <dem/particle_particle_contact_list.h>
 #include <dem/rolling_resistance_torque_models.h>
 
-#include <boost/range/adaptor/map.hpp>
-
 #include <algorithm>
 #include <cmath>
-#include <unordered_map>
 #include <vector>
 
 using namespace dealii;
@@ -43,53 +41,21 @@ class ParticleParticleContactForceBase
 public:
   /**
    * @brief Calculate the contact outcomes using the contact pair information
-   * obtained in the fine search and physical properties of particles.
+   * obtained in the contact search and physical properties of particles.
    *
-   * @param local_adjacent_particles Container of the contact pair candidates
-   * information for calculation of the local particle-particle contact forces.
-   * @param ghost_adjacent_particles Container of the contact pair candidates
-   * information for calculation of the local-ghost particle-particle contact
-   * forces.
-   * @param local_local_periodic_adjacent_particles Container of the contact
-   * pair candidates information for calculation of the local periodic
-   * particle-particle contact forces.
-   * @param local_ghost_periodic_adjacent_particles Container of the contact
-   * pair candidates information for calculation of the local-ghost periodic
-   * particle-particle contact forces.
-   * @param ghost_local_periodic_adjacent_particles Container of the contact
-   * pair candidates information for calculation of the ghost-local periodic
-   * particle-particle contact forces.
+   * @param local_adjacent_particles List of the contacts between two local
+   * particles, periodic contacts included.
+   * @param ghost_adjacent_particles List of the contacts between a local and a
+   * ghost particle, periodic contacts included.
    * @param dt DEM time step.
    * @param contact_outcome Interaction outcomes.
    */
   virtual void
   calculate_particle_particle_contact(
-    ParticleParticleContactList<dim> &local_adjacent_particles,
-    ParticleParticleContactList<dim> &ghost_adjacent_particles,
-    typename DEM::dem_data_structures<dim>::periodic_adjacent_particle_pairs
-      &local_local_periodic_adjacent_particles,
-    typename DEM::dem_data_structures<dim>::periodic_adjacent_particle_pairs
-      &local_ghost_periodic_adjacent_particles,
-    typename DEM::dem_data_structures<dim>::periodic_adjacent_particle_pairs
-                &ghost_local_periodic_adjacent_particles,
-    const double dt,
+    ParticleParticleContactList<dim>             &local_adjacent_particles,
+    ParticleParticleContactList<dim>             &ghost_adjacent_particles,
+    const double                                  dt,
     ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome) = 0;
-
-  /**
-   * @brief Set the distance between a principal periodic boundary pb0 (with
-   * mesh ID boundary_id) and its associated periodic boundary pb1 in the
-   * periodic_offsets map.
-   *
-   * @param[in] offset Distance between the pair of periodic boundaries.
-   * @param[in] boundary_id Mesh ID of the principal periodic boundary of the
-   * pair.
-   */
-  inline void
-  set_periodic_offset(const Tensor<1, dim>    &offset,
-                      const types::boundary_id boundary_id)
-  {
-    this->periodic_offsets[boundary_id] = offset;
-  }
 
   /**
    * @brief Return the number of contacts that occurred in the
@@ -115,16 +81,6 @@ public:
 protected:
   // Counter for the number of contacts
   unsigned int n_contacts = 0;
-
-  /**
-   * @brief Map storing offset distance between periodic boundaries, keyed by
-   * the boundary ID (pb0).
-   *
-   * It is calculated from the first pair of cells on periodic boundaries, so
-   * all pairs of cells on a given peridodic boundary are assumed to have the
-   * same offset.
-   */
-  std::unordered_map<types::boundary_id, Tensor<1, dim>> periodic_offsets;
 };
 
 /**
@@ -155,36 +111,20 @@ public:
 
   /**
    * @brief Calculate the contact outcomes using the contact pair information
-   * obtained in the fine search and physical properties of particles.
+   * obtained in the contact search and physical properties of particles.
    *
-   * @param local_adjacent_particles Container of the contact pair candidates
-   * information for calculation of the local particle-particle contact forces.
-   * @param ghost_adjacent_particles Container of the contact pair candidates
-   * information for calculation of the local-ghost particle-particle contact
-   * forces.
-   * @param local_local_periodic_adjacent_particles Container of the contact
-   * pair candidates information for calculation of the local periodic
-   * particle-particle contact forces.
-   * @param local_ghost_periodic_adjacent_particles Container of the contact
-   * pair candidates information for calculation of the local-ghost periodic
-   * particle-particle contact forces.
-   * @param ghost_local_periodic_adjacent_particles Container of the contact
-   * pair candidates information for calculation of the ghost-local periodic
-   * particle-particle contact forces.
+   * @param local_adjacent_particles List of the contacts between two local
+   * particles, periodic contacts included.
+   * @param ghost_adjacent_particles List of the contacts between a local and a
+   * ghost particle, periodic contacts included.
    * @param dt DEM time step.
    * @param[out] contact_outcome Interaction outcomes.
    */
   virtual void
   calculate_particle_particle_contact(
-    ParticleParticleContactList<dim> &local_adjacent_particles,
-    ParticleParticleContactList<dim> &ghost_adjacent_particles,
-    typename DEM::dem_data_structures<dim>::periodic_adjacent_particle_pairs
-      &local_local_periodic_adjacent_particles,
-    typename DEM::dem_data_structures<dim>::periodic_adjacent_particle_pairs
-      &local_ghost_periodic_adjacent_particles,
-    typename DEM::dem_data_structures<dim>::periodic_adjacent_particle_pairs
-                &ghost_local_periodic_adjacent_particles,
-    const double dt,
+    ParticleParticleContactList<dim>             &local_adjacent_particles,
+    ParticleParticleContactList<dim>             &ghost_adjacent_particles,
+    const double                                  dt,
     ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome) override;
 
 protected:
@@ -281,23 +221,6 @@ protected:
   }
 
   /**
-   * @brief Get the location of the particle.
-   *
-   * @param[in] particle The particle from which to get the location.
-   *
-   * @return The location of the particle.
-   */
-  DEAL_II_ALWAYS_INLINE inline Point<3>
-  get_location(const Particles::ParticleIterator<dim> &particle) &
-  {
-    if constexpr (dim == 3)
-      return particle->get_location();
-
-    if constexpr (dim == 2)
-      return point_nd_to_3d(particle->get_location());
-  }
-
-  /**
    * @brief Get the location of a particle from its local index.
    *
    * @param[in] particle_storage Storage of the locations and properties of the
@@ -315,26 +238,6 @@ protected:
 
     if constexpr (dim == 2)
       return point_nd_to_3d(particle_storage.get_location(local_index));
-  }
-
-  /**
-   * @brief Get the shifted location of a particle on a periodic boundary.
-   *
-   * @param[in] particle The particle to get the location from.
-   * @param[in] periodic_offset The periodic offset with which to shift the
-   * location.
-   *
-   * @return The offset periodic location of the particle.
-   */
-  DEAL_II_ALWAYS_INLINE inline Point<3>
-  get_periodic_location(const Particles::ParticleIterator<dim> &particle,
-                        const Tensor<1, dim> &periodic_offset) &
-  {
-    if constexpr (dim == 3)
-      return (particle->get_location() + periodic_offset);
-
-    if constexpr (dim == 2)
-      return point_nd_to_3d(particle->get_location() + periodic_offset);
   }
 
   /**
@@ -1851,8 +1754,8 @@ private:
    *
    * @tparam contact_type The type of contact.
    *
-   * @param[in] particle_one_id Local index of particle one.
-   * @param[in] particle_two_id Local index of particle two.
+   * @param[in] particle_one_index Local index of particle one.
+   * @param[in] particle_two_index Local index of particle two.
    * @param[in] particle_one_properties Properties of particle one.
    * @param[in] particle_two_properties Properties of particle two.
    * @param[in] contact_vector Vector from the center of particle one to the
@@ -1869,8 +1772,8 @@ private:
   template <ContactType contact_type>
   DEAL_II_ALWAYS_INLINE inline void
   execute_pair_calculation(
-    [[maybe_unused]] const types::particle_index particle_one_id,
-    [[maybe_unused]] const types::particle_index particle_two_id,
+    [[maybe_unused]] const types::particle_index particle_one_index,
+    [[maybe_unused]] const types::particle_index particle_two_index,
     const ArrayView<const double>               &particle_one_properties,
     const ArrayView<const double>               &particle_two_properties,
     const Tensor<1, 3>                          &contact_vector,
@@ -1899,90 +1802,40 @@ private:
     const double distance       = std::sqrt(distance_square);
     const double normal_overlap = sum_of_radii - distance;
 
-    // Update of contact information and calculation of contact force
-    // are the same for all local-local and local-ghost contact.
-    // However, they are based on particle two for ghost-local periodic
-    // contact, where particle one is the ghost particle, so the order
-    // of particles given to the function is reversed.
-    if constexpr (contact_type == ContactType::local_particle_particle ||
-                  contact_type == ContactType::ghost_particle_particle ||
-                  contact_type ==
-                    ContactType::local_periodic_particle_particle ||
-                  contact_type == ContactType::ghost_periodic_particle_particle)
-      {
-        // Update all the information
-        this->update_contact_information(contact_info,
-                                         tangential_relative_velocity,
-                                         normal_relative_velocity_value,
-                                         normal_unit_vector,
-                                         particle_one_properties,
-                                         particle_two_properties,
-                                         contact_vector,
-                                         distance,
-                                         dt);
+    // Update all the information
+    this->update_contact_information(contact_info,
+                                     tangential_relative_velocity,
+                                     normal_relative_velocity_value,
+                                     normal_unit_vector,
+                                     particle_one_properties,
+                                     particle_two_properties,
+                                     contact_vector,
+                                     distance,
+                                     dt);
 
-        // Calculation of the contact force
-        this->calculate_contact(contact_info,
-                                tangential_relative_velocity,
-                                normal_relative_velocity_value,
-                                normal_unit_vector,
-                                normal_overlap,
-                                dt,
-                                particle_one_properties,
-                                particle_two_properties,
-                                normal_force,
-                                tangential_force,
-                                particle_one_tangential_torque,
-                                particle_two_tangential_torque,
-                                rolling_resistance_torque);
-      }
-
-    if constexpr (contact_type ==
-                  ContactType::ghost_local_periodic_particle_particle)
-      {
-        // In ghost_local periodic contacts, particle one and two are
-        // swapped when calling the update_contact_information and the
-        // calculate_contact. This is because the first particle
-        // received by these functions
-        // should always be a local particle. In this case, since this
-        // is a ghost_local container, particle_two is the local
-        // particle and particle_one is a ghost particle.
-        //  Update all the information
-        this->update_contact_information(contact_info,
-                                         tangential_relative_velocity,
-                                         normal_relative_velocity_value,
-                                         normal_unit_vector,
-                                         particle_two_properties,
-                                         particle_one_properties,
-                                         -contact_vector,
-                                         distance,
-                                         dt);
-
-        // Calculation of the contact force
-        this->calculate_contact(contact_info,
-                                tangential_relative_velocity,
-                                normal_relative_velocity_value,
-                                normal_unit_vector,
-                                normal_overlap,
-                                dt,
-                                particle_two_properties,
-                                particle_one_properties,
-                                normal_force,
-                                tangential_force,
-                                particle_two_tangential_torque,
-                                particle_one_tangential_torque,
-                                rolling_resistance_torque);
-      }
+    // Calculation of the contact force
+    this->calculate_contact(contact_info,
+                            tangential_relative_velocity,
+                            normal_relative_velocity_value,
+                            normal_unit_vector,
+                            normal_overlap,
+                            dt,
+                            particle_one_properties,
+                            particle_two_properties,
+                            normal_force,
+                            tangential_force,
+                            particle_one_tangential_torque,
+                            particle_two_tangential_torque,
+                            rolling_resistance_torque);
 
     // Apply the calculated forces and torques on both particles
     // of the pair for local-local contacts
-    if constexpr (contact_type == ContactType::local_particle_particle ||
-                  contact_type == ContactType::local_periodic_particle_particle)
+    if constexpr (contact_type == ContactType::local_particle_particle)
       {
         Tensor<1, 3> &particle_two_torque =
-          contact_outcome.torque[particle_two_id];
+          contact_outcome.torque[particle_two_index];
         Tensor<1, 3> &particle_two_force =
-          contact_outcome.force[particle_two_id];
+          contact_outcome.force[particle_two_index];
 
         this->apply_force_and_torque_on_local_particles(
           normal_force,
@@ -1998,9 +1851,7 @@ private:
 
     // Apply the calculated forces and torques only on the local
     // particle of the pair for local-ghost contacts
-    if constexpr (contact_type ==
-                    ContactType::ghost_periodic_particle_particle ||
-                  contact_type == ContactType::ghost_particle_particle)
+    if constexpr (contact_type == ContactType::ghost_particle_particle)
       {
         this->apply_force_and_torque_on_single_local_particle(
           normal_force,
@@ -2009,25 +1860,6 @@ private:
           rolling_resistance_torque,
           particle_one_torque,
           particle_one_force);
-      }
-
-    // Apply the calculated forces and torques only on the local
-    // particle of the pair for ghost-local contacts
-    if constexpr (contact_type ==
-                  ContactType::ghost_local_periodic_particle_particle)
-      {
-        Tensor<1, 3> &particle_two_torque =
-          contact_outcome.torque[particle_two_id];
-        Tensor<1, 3> &particle_two_force =
-          contact_outcome.force[particle_two_id];
-
-        this->apply_force_and_torque_on_single_local_particle(
-          normal_force,
-          tangential_force,
-          particle_two_tangential_torque,
-          rolling_resistance_torque,
-          particle_two_torque,
-          particle_two_force);
       }
 
     if constexpr (DEM::has_thermal_properties<PropertiesIndex>)
@@ -2045,9 +1877,9 @@ private:
             const double temperature_two =
               particle_two_properties[PropertiesIndex::T];
             double &particle_one_heat_transfer_rate =
-              contact_outcome.heat_transfer_rate[particle_one_id];
+              contact_outcome.heat_transfer_rate[particle_one_index];
             double &particle_two_heat_transfer_rate =
-              contact_outcome.heat_transfer_rate[particle_two_id];
+              contact_outcome.heat_transfer_rate[particle_two_index];
 
             double thermal_conductance;
             calculate_contact_thermal_conductance<contact_type>(
@@ -2068,10 +1900,7 @@ private:
 
             // Apply the heat transfer to both particles
             // of the pair for local-local contacts
-            if constexpr (contact_type ==
-                            ContactType::local_particle_particle ||
-                          contact_type ==
-                            ContactType::local_periodic_particle_particle)
+            if constexpr (contact_type == ContactType::local_particle_particle)
               {
                 apply_heat_transfer_on_local_particles(
                   temperature_one,
@@ -2083,126 +1912,13 @@ private:
 
             // Apply the heat transfer only to the local
             // particle of the pair for local-ghost contacts
-            if constexpr (contact_type ==
-                            ContactType::ghost_periodic_particle_particle ||
-                          contact_type == ContactType::ghost_particle_particle)
+            if constexpr (contact_type == ContactType::ghost_particle_particle)
               {
                 apply_heat_transfer_on_single_local_particle(
                   temperature_one,
                   temperature_two,
                   thermal_conductance,
                   particle_one_heat_transfer_rate);
-              }
-
-            // Apply the heat transfer only to the local
-            // particle of the pair for ghost-local contacts
-            if constexpr (contact_type ==
-                          ContactType::ghost_local_periodic_particle_particle)
-              {
-                apply_heat_transfer_on_single_local_particle(
-                  temperature_two,
-                  temperature_one,
-                  thermal_conductance,
-                  particle_two_heat_transfer_rate);
-              }
-          }
-      }
-  }
-
-  /**
-   * @brief Execute the contact calculation step for the periodic
-   * particle-particle contacts according to the contact type.
-   *
-   * @param[in] adjacent_particles_list Container of the adjacent particles of a
-   * particle.
-   * @param[in] dt DEM time step.
-   * @param[in] force_calculation_threshold_distance Minimum overlap at which
-   * the contact force is computed.
-   * @param[out] contact_outcome Interaction outcomes.
-   */
-  template <ContactType contact_type, typename ContactInfoContainer>
-  inline void
-  execute_contact_calculation(
-    ContactInfoContainer &adjacent_particles_list,
-    const double          dt,
-    const double          force_calculation_threshold_distance,
-    ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome)
-  {
-    // No contact calculation if no adjacent particles
-    if (adjacent_particles_list.second_particles.empty())
-      return;
-
-    // Gather information about particle 1 and set it up. The iterator to
-    // particle 1 is shared by all its contacts and stored once in the adjacency
-    // value.
-    auto particle_one            = adjacent_particles_list.particle_one;
-    auto particle_one_properties = particle_one->get_properties();
-
-    types::particle_index particle_one_id = particle_one->get_local_index();
-    Tensor<1, 3> &particle_one_torque = contact_outcome.torque[particle_one_id];
-    Tensor<1, 3> &particle_one_force  = contact_outcome.force[particle_one_id];
-
-    // Fix particle one location for 2d and 3d
-    Point<3> particle_one_location = get_location(particle_one);
-
-    for (auto &&contact_info :
-         adjacent_particles_list.second_particles | boost::adaptors::map_values)
-      {
-        // Getting information (location and properties) of particle 2 in
-        // contact with particle 1
-        auto particle_two            = contact_info.particle_two;
-        auto particle_two_properties = particle_two->get_properties();
-
-        // Get particle 2 periodic location.
-        const Point<3> particle_two_location =
-          get_periodic_location(particle_two, contact_info.periodic_offset);
-
-        // Calculation of the contact vector from particle one to particle two
-        // and of the squared distance between their centers
-        const Tensor<1, 3> contact_vector =
-          particle_two_location - particle_one_location;
-        const double distance_square = contact_vector.norm_square();
-        const double sum_of_radii =
-          0.5 * (particle_one_properties[PropertiesIndex::dp] +
-                 particle_two_properties[PropertiesIndex::dp]);
-
-        // The pair is in contact if its normal overlap, the sum of the radii
-        // minus the distance, exceeds the threshold distance. Since this
-        // threshold is not positive, the check is done on the squared
-        // distance, and the distance is only computed for the pairs in
-        // contact.
-        const double maximum_contact_distance =
-          sum_of_radii - force_calculation_threshold_distance;
-
-        if (distance_square <
-            maximum_contact_distance * maximum_contact_distance)
-          {
-            execute_pair_calculation<contact_type>(
-              particle_one_id,
-              particle_two->get_local_index(),
-              particle_one_properties,
-              particle_two_properties,
-              contact_vector,
-              distance_square,
-              sum_of_radii,
-              dt,
-              contact_info,
-              particle_one_force,
-              particle_one_torque,
-              contact_outcome);
-          }
-        else
-          {
-            // If the adjacent pair is not in contact anymore, only the
-            // tangential displacement and the rolling resistance spring torque
-            // are set to zero. Most of these pairs were not in contact at the
-            // previous time step either, so they are only written if they are
-            // not already zero.
-            if (contact_info.tangential_displacement != Tensor<1, 3>() ||
-                contact_info.rolling_resistance_spring_torque != Tensor<1, 3>())
-              {
-                contact_info.tangential_displacement.clear();
-                contact_info.rolling_resistance_spring_torque.clear();
               }
           }
       }
@@ -2222,7 +1938,7 @@ private:
    */
   template <ContactType contact_type>
   inline void
-  execute_contact_list_calculation(
+  execute_contact_calculation(
     ParticleParticleContactList<dim> &contacts,
     const double                      dt,
     const double                      force_calculation_threshold_distance,
@@ -2245,38 +1961,44 @@ private:
     for (unsigned int i = 0; i < contacts.particle_one.size(); ++i)
       {
         // Gather information about particle 1, which is shared by all its
-        // contacts
-        const types::particle_index particle_one_id = contacts.particle_one[i];
+        // contacts. For the periodic contacts, the location is the one of its
+        // image next to the particles 2.
+        const types::particle_index particle_one_index =
+          contacts.particle_one[i];
         const ArrayView<const double> particle_one_properties =
-          particle_storage.get_properties(particle_one_id);
+          particle_storage.get_properties(particle_one_index);
         const Point<3> particle_one_location =
-          get_location(particle_storage, particle_one_id);
+          get_location(particle_storage, particle_one_index) -
+          tensor_nd_to_3d(contacts.periodic_offset[i]);
         Tensor<1, 3> particle_one_force =
-          contact_outcome.force[particle_one_id];
+          contact_outcome.force[particle_one_index];
         Tensor<1, 3> particle_one_torque =
-          contact_outcome.torque[particle_one_id];
+          contact_outcome.torque[particle_one_index];
 
         for (unsigned int contact = contacts.first_contact[i];
              contact < contacts.first_contact[i + 1];
              ++contact)
           {
-            const types::particle_index particle_two_id =
+            const types::particle_index particle_two_index =
               contacts.particle_two[contact];
             const ArrayView<const double> particle_two_properties =
-              particle_storage.get_properties(particle_two_id);
+              particle_storage.get_properties(particle_two_index);
 
             // Calculation of the contact vector from particle one to particle
             // two and of the squared distance between their centers
             const Tensor<1, 3> contact_vector =
-              get_location(particle_storage, particle_two_id) -
+              get_location(particle_storage, particle_two_index) -
               particle_one_location;
             const double distance_square = contact_vector.norm_square();
             const double sum_of_radii =
               0.5 * (particle_one_properties[PropertiesIndex::dp] +
                      particle_two_properties[PropertiesIndex::dp]);
 
-            // As in execute_contact_calculation, the check is done on the
-            // squared distance
+            // The pair is in contact if its normal overlap, the sum of the
+            // radii minus the distance, exceeds the threshold distance. Since
+            // this threshold is not positive, the check is done on the squared
+            // distance, and the distance is only computed for the pairs in
+            // contact.
             const double maximum_contact_distance =
               sum_of_radii - force_calculation_threshold_distance;
 
@@ -2290,8 +2012,8 @@ private:
                   contact_info.rolling_resistance_spring_torque =
                     contacts.rolling_resistance_spring_torque[contact];
 
-                execute_pair_calculation<contact_type>(particle_one_id,
-                                                       particle_two_id,
+                execute_pair_calculation<contact_type>(particle_one_index,
+                                                       particle_two_index,
                                                        particle_one_properties,
                                                        particle_two_properties,
                                                        contact_vector,
@@ -2321,8 +2043,8 @@ private:
               }
           }
 
-        contact_outcome.force[particle_one_id]  = particle_one_force;
-        contact_outcome.torque[particle_one_id] = particle_one_torque;
+        contact_outcome.force[particle_one_index]  = particle_one_force;
+        contact_outcome.torque[particle_one_index] = particle_one_torque;
       }
   }
 

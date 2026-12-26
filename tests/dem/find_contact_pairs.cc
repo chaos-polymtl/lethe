@@ -47,11 +47,10 @@ test()
   DEMContactManager<dim, DEM::DEMProperties::PropertiesIndex> contact_manager;
   Particles::ParticleHandler<dim> particle_handler(triangulation, mapping);
 
-  // Finding cell neighbors list, it is required for finding the broad search
-  // pairs in the contact_manager
-  typename dem_data_structures<dim>::periodic_boundaries_cells_info
-    dummy_pbc_info;
-  contact_manager.execute_cell_neighbors_search(triangulation, dummy_pbc_info);
+  // Finding cell neighbors list, it is required for finding the
+  // particle-particle contacts in the contact_manager
+  contact_manager.execute_cell_neighbors_search(triangulation,
+                                                std::array<double, dim>{});
 
   // inserting three particles at x = -0.4 , x = 0.4 and x = 0.8
   // which means they are inserted in three adjacent cells in x direction
@@ -91,12 +90,12 @@ test()
   AdaptiveSparseContacts<dim, DEM::DEMProperties::PropertiesIndex>
     dummy_adaptive_sparse_contacts;
 
-  // Calling broad search function
-  contact_manager.execute_particle_particle_broad_search(
-    triangulation, particle_handler, dummy_adaptive_sparse_contacts);
-
-  // The distance between the particles does not matter in this test
-  contact_manager.execute_particle_particle_fine_search(
+  // Find the contacts. The distance between the particles does not matter in
+  // this test
+  contact_manager.execute_particle_particle_contact_search(
+    triangulation,
+    particle_handler,
+    dummy_adaptive_sparse_contacts,
     std::numeric_limits<double>::max());
 
   // Output

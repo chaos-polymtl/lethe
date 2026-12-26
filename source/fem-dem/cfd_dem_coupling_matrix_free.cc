@@ -229,23 +229,10 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::initialize_dem_parameters()
   periodic_boundaries_object.map_periodic_cells(
     *parallel_triangulation, periodic_boundaries_cells_information);
 
-  // Set the periodic offset per direction to the contact manager for
-  // periodic contact detection (if PBC enabled)
-  contact_manager.set_periodic_offset_per_direction(
-    periodic_boundaries_object.get_periodic_offset_per_direction());
-
-  // Set the periodic offsets of the periodic boundary pairs for other classes
-  for (const auto &pb_id :
-       periodic_boundaries_object.get_periodic_boundaries() | std::views::keys)
-    {
-      particle_particle_contact_force_object->set_periodic_offset(
-        periodic_boundaries_object.get_periodic_offset_distance(pb_id), pb_id);
-    }
-
-
   // Find cell neighbors
   contact_manager.execute_cell_neighbors_search(
-    *parallel_triangulation, periodic_boundaries_cells_information);
+    *parallel_triangulation,
+    periodic_boundaries_object.get_periodic_offset_per_direction());
 
   // Find boundary cells with faces
   boundary_cell_object.build(*parallel_triangulation,
@@ -853,8 +840,9 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::load_balance()
     *parallel_triangulation, periodic_boundaries_cells_information);
 
   // Update cell neighbors
-  contact_manager.update_cell_neighbors(*parallel_triangulation,
-                                        periodic_boundaries_cells_information);
+  contact_manager.update_cell_neighbors(
+    *parallel_triangulation,
+    periodic_boundaries_object.get_periodic_offset_per_direction());
 
   boundary_cell_object.build(*parallel_triangulation,
                              dem_parameters.floating_walls,
@@ -1444,9 +1432,6 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::dem_iterator()
   particle_particle_contact_force_object->calculate_particle_particle_contact(
     contact_manager.get_local_adjacent_particles(),
     contact_manager.get_ghost_adjacent_particles(),
-    contact_manager.get_local_local_periodic_adjacent_particles(),
-    contact_manager.get_local_ghost_periodic_adjacent_particles(),
-    contact_manager.get_ghost_local_periodic_adjacent_particles(),
     dem_time_step,
     contact_outcome);
 
@@ -1553,9 +1538,6 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::synchronize_particle_velocities()
   particle_particle_contact_force_object->calculate_particle_particle_contact(
     contact_manager.get_local_adjacent_particles(),
     contact_manager.get_ghost_adjacent_particles(),
-    contact_manager.get_local_local_periodic_adjacent_particles(),
-    contact_manager.get_local_ghost_periodic_adjacent_particles(),
-    contact_manager.get_ghost_local_periodic_adjacent_particles(),
     dem_time_step,
     contact_outcome);
 
@@ -1626,12 +1608,15 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::dem_contact_build()
         (*this->triangulation).n_active_cells(),
         this->mpi_communicator);
 
-      // Execute broad search by filling containers of particle-particle
-      // contact pair candidates and containers of particle-wall
-      // contact pair candidates
-      contact_manager.execute_particle_particle_broad_search(
-        *this->triangulation, this->particle_handler, sparse_contacts_object);
+      // Rebuild the lists of the particle-particle contacts
+      contact_manager.execute_particle_particle_contact_search(
+        *this->triangulation,
+        this->particle_handler,
+        sparse_contacts_object,
+        neighborhood_threshold_squared);
 
+      // Execute broad search by filling containers of particle-wall contact
+      // pair candidates
       contact_manager.execute_particle_wall_broad_search(
         this->particle_handler,
         boundary_cell_object,
@@ -1639,19 +1624,14 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::dem_contact_build()
         this->simulation_control->get_current_time(),
         sparse_contacts_object);
 
-      // Update contacts, remove replicates and add new contact pairs
-      // to the contact containers when particles are exchanged between
-      // processors
+      // Update the particle-wall contacts, remove replicates and add new
+      // contact pairs to the contact containers when particles are exchanged
+      // between processors
       contact_manager.update_contacts();
 
-      // Updates the iterators to particles in local-local contact
+      // Updates the iterators to particles in the particle-wall contact
       // containers
       contact_manager.update_local_particles_in_cells(this->particle_handler);
-
-      // Execute fine search by updating particle-particle contact
-      // containers regards the neighborhood threshold
-      contact_manager.execute_particle_particle_fine_search(
-        neighborhood_threshold_squared);
 
       // Execute fine search by updating particle-wall contact containers
       // regards the neighborhood threshold

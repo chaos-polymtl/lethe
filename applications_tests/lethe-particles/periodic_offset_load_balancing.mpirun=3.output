@@ -1,0 +1,44 @@
+
+*********************
+Running on 3 rank(s)
+*********************
+The particle size distribution of particle type 0 is uniform.
+DEM time step is 0.577769% of Rayleigh time step
+Warning: It is recommended to increase the time step
+Reading triangulation
+
+Finished reading triangulation
+Minimum vertex distance between cell vertices: 0.25
+Minimum cell size to maximum particle diameter ratio: 1.25
+-------------------------------------------------------------------
+Warning: expansion of particle-wall contact list is disabled. 
+This feature is useful in geometries with convex boundaries. 
+*********************************************************************
+2 particles of type 0 were inserted, 0 particles of type 0 remaining
+*********************************************************************
+-->Repartitioning triangulation
+Load balance finished 
+Average, minimum and maximum number of particles on the processors are 0.666667 , 0 and 1
+Minimum and maximum number of cells owned by the processors are 33 and 96
+
+*****************************************************************
+Transient iteration: 5000     Time: 0.5      Time step: 0.0001  
+*****************************************************************
+| Variable                     | Min        | Max         | Average    | Total      | 
+| Contact list generation      | 0.0000e+00 | 1.2000e+01  | 1.2000e+01 | 1.2000e+01 | 
+| Velocity magnitude           | 5.0000e-01 | 5.0000e-01  | 5.0000e-01 | 1.0000e+00 | 
+| Angular velocity magnitude   | 0.0000e+00 | 2.2251e-308 | 0.0000e+00 | 0.0000e+00 | 
+| Translational kinetic energy | 5.2360e-02 | 5.2360e-02  | 5.2360e-02 | 1.0472e-01 | 
+| Rotational kinetic energy    | 0.0000e+00 | 2.2251e-308 | 0.0000e+00 | 0.0000e+00 | 
+---------------------------------
+Synchronized particle statistics
+---------------------------------
+| Variable                     | Min        | Max         | Average    | Total      | 
+| Contact list generation      | 0.0000e+00 | 1.2000e+01  | 1.2000e+01 | 1.2000e+01 | 
+| Velocity magnitude           | 5.0000e-01 | 5.0000e-01  | 5.0000e-01 | 1.0000e+00 | 
+| Angular velocity magnitude   | 0.0000e+00 | 2.2251e-308 | 0.0000e+00 | 0.0000e+00 | 
+| Translational kinetic energy | 5.2360e-02 | 5.2360e-02  | 5.2360e-02 | 1.0472e-01 | 
+| Rotational kinetic energy    | 0.0000e+00 | 2.2251e-308 | 0.0000e+00 | 0.0000e+00 | 
+id, type, dp, x, y, z 
+0 0 0.20000 0.3322 0.3750
+1 0 0.20000 5.7178 0.3750

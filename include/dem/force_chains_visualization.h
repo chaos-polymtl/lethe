@@ -5,6 +5,7 @@
 #define lethe_force_chains_visualization_h
 
 #include <core/pvd_handler.h>
+#include <core/tensors_and_points_dimension_manipulation.h>
 
 #include <dem/contact_type.h>
 #include <dem/data_containers.h>
@@ -173,12 +174,13 @@ private:
     std::vector<double>                    &normal_forces_vector) override;
 
   /**
-   * @brief Execute the contact calculation step for the particle-particle
-   * contact only for local-local and local-ghost contacts with no periodicity.
+   * @brief Execute the contact calculation step for the local-local or
+   * local-ghost particle-particle contacts.
    *
    * This is a simplified version of the contact calculation of the
    * particle-particle contact forces class, without the other contact types and
    * the update of the particles forces, torques and tangential displacement.
+   * The force chain of a periodic contact is written next to particle two.
    *
    * @tparam contact_type The type of contact to be calculated.
    * @param[in] contacts List of the contacts.
@@ -214,11 +216,13 @@ private:
     for (unsigned int i = 0; i < contacts.particle_one.size(); ++i)
       {
         // Gather information about particle 1, which is shared by all its
-        // contacts
+        // contacts. For the periodic contacts, the location is the one of its
+        // image next to the particles 2.
         const ArrayView<const double> particle_one_properties =
           particle_storage.get_properties(contacts.particle_one[i]);
         const Point<3> particle_one_location =
-          this->get_location(particle_storage, contacts.particle_one[i]);
+          this->get_location(particle_storage, contacts.particle_one[i]) -
+          tensor_nd_to_3d(contacts.periodic_offset[i]);
 
         for (unsigned int contact = contacts.first_contact[i];
              contact < contacts.first_contact[i + 1];
