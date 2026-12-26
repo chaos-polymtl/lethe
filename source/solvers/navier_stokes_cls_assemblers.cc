@@ -1303,7 +1303,8 @@ GLSNavierStokesCLSAssemblerNonNewtonianCore<dim>::assemble_matrix(
               double local_matrix_ij =
                 dynamic_viscosity_eq *
                   scalar_product(grad_phi_u_j_non_newtonian, grad_phi_u_i) +
-                0.5 * scratch_data.grad_kinematic_viscosity_shear_rate[q] /
+                0.5 * density_eq *
+                  scratch_data.grad_kinematic_viscosity_shear_rate[q] /
                   shear_rate_magnitude *
                   scalar_product(grad_phi_u_j_non_newtonian, shear_rate) *
                   scalar_product(shear_rate, grad_phi_u_i) +
@@ -1315,7 +1316,7 @@ GLSNavierStokesCLSAssemblerNonNewtonianCore<dim>::assemble_matrix(
               local_matrix_ij += phi_p_i * div_phi_u_j;
 
               // PSPG GLS term
-              local_matrix_ij += tau * (strong_jac * grad_phi_p_i);
+              local_matrix_ij += tau / density_eq * (strong_jac * grad_phi_p_i);
 
               // The jacobian matrix for the SUPG formulation
               // currently does not include the jacobian of the stabilization
@@ -1463,7 +1464,8 @@ GLSNavierStokesCLSAssemblerNonNewtonianCore<dim>::assemble_rhs(
           local_rhs(i) += -(velocity_divergence * phi_p_i) * JxW;
 
           // PSPG GLS term
-          local_rhs(i) += -tau * (strong_residual * grad_phi_p_i) * JxW;
+          local_rhs(i) +=
+            -tau / density_eq * (strong_residual * grad_phi_p_i) * JxW;
 
           // SUPG GLS term
           if (SUPG)

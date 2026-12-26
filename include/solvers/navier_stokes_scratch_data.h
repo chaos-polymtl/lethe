@@ -745,6 +745,8 @@ public:
   std::vector<double>              thermal_expansion;
   std::vector<double>              density_thermal_expansion;
   std::vector<double>              grad_kinematic_viscosity_shear_rate;
+  std::vector<double>              grad_kinematic_viscosity_shear_rate_0;
+  std::vector<double>              grad_kinematic_viscosity_shear_rate_1;
   std::vector<std::vector<double>> previous_density;
 
   // Pressure scaling factor to facilitate different scales between velocity and
