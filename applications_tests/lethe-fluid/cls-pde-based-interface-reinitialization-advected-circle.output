@@ -39,28 +39,28 @@ Transient iteration: 1        Time: 1        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.000000e+00    1.427734e+01              1.430106e+01            1.427734e+02   4.624323e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.698944e+00            1.722656e+01   4.624323e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.000000e+00    1.427734e+01              1.430105e+01            1.427734e+02   4.624360e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.698951e+00            1.722656e+01   4.624360e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls        y_cls        vx_cls       vy_cls     x_cls_geo    y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.000000e+00 2.505197e-02 7.843802e-12 2.500000e-02 0.000000e+00 2.497607e-02 8.332416e-12 2.500000e-02 0.000000e+00 
+1.000000e+00 2.499680e-02 8.204521e-12 2.500000e-02 0.000000e+00 2.493198e-02 8.681004e-12 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
-x_min: -7.130779e-01
-x_max: 7.638567e-01
-y_min: -7.357860e-01
-y_max: 7.357860e-01
+x_min: -7.130766e-01
+x_max: 7.634822e-01
+y_min: -7.357624e-01
+y_max: 7.357624e-01
 Isocontour 1: interface_min
-x_min: -9.221843e-01
-x_max: 9.742344e-01
-y_min: -9.365548e-01
-y_max: 9.365548e-01
+x_min: -9.221813e-01
+x_max: 9.732158e-01
+y_min: -9.365488e-01
+y_max: 9.365488e-01
 Isocontour 2: interface_max
 x_min: -5.056826e-01
-x_max: 5.625016e-01
-y_min: -5.249372e-01
-y_max: 5.249372e-01
+x_max: 5.626801e-01
+y_min: -5.248987e-01
+y_max: 5.248987e-01
 
 *******************************************************************************
 Transient iteration: 2        Time: 2        Time step: 1        CFL: 0.770874
@@ -70,28 +70,28 @@ Transient iteration: 2        Time: 2        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-2.000000e+00    1.427734e+01              1.429724e+01            1.427734e+02   4.629764e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.702759e+00            1.722656e+01   4.629764e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+2.000000e+00    1.427734e+01              1.429721e+01            1.427734e+02   4.629840e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.702791e+00            1.722656e+01   4.629840e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-2.000000e+00 5.012926e-02 -5.289089e-11 2.500000e-02 0.000000e+00 5.019576e-02 -5.401419e-11 2.500000e-02 0.000000e+00 
+2.000000e+00 4.999524e-02 -9.426653e-11 2.500000e-02 0.000000e+00 5.008630e-02 -9.236302e-11 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
 x_min: -6.893230e-01
-x_max: 7.888331e-01
-y_min: -7.359055e-01
-y_max: 7.359055e-01
+x_max: 7.879091e-01
+y_min: -7.359216e-01
+y_max: 7.359216e-01
 Isocontour 1: interface_min
 x_min: -8.693420e-01
-x_max: 9.775605e-01
-y_min: -9.226538e-01
-y_max: 9.226538e-01
+x_max: 9.758553e-01
+y_min: -9.226700e-01
+y_max: 9.226700e-01
 Isocontour 2: interface_max
-x_min: -5.052303e-01
-x_max: 6.016246e-01
-y_min: -5.582889e-01
-y_max: 5.582889e-01
+x_min: -5.052290e-01
+x_max: 6.015011e-01
+y_min: -5.583173e-01
+y_max: 5.583173e-01
 
 *******************************************************************************
 Transient iteration: 3        Time: 3        Time step: 1        CFL: 0.770874
@@ -101,28 +101,28 @@ Transient iteration: 3        Time: 3        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-3.000000e+00    1.427734e+01              1.429674e+01            1.427734e+02   4.630133e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703261e+00            1.722656e+01   4.630133e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+3.000000e+00    1.427734e+01              1.429675e+01            1.427734e+02   4.630122e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703249e+00            1.722656e+01   4.630122e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-3.000000e+00 7.521034e-02 -5.544290e-11 2.500000e-02 0.000000e+00 7.510167e-02 -5.532407e-11 2.500000e-02 0.000000e+00 
+3.000000e+00 7.499436e-02 -1.291009e-10 2.500000e-02 0.000000e+00 7.489146e-02 -1.275730e-10 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
 x_min: -6.628542e-01
-x_max: 8.156083e-01
-y_min: -7.353105e-01
-y_max: 7.353105e-01
+x_max: 8.141685e-01
+y_min: -7.353129e-01
+y_max: 7.353129e-01
 Isocontour 1: interface_min
-x_min: -8.484718e-01
-x_max: 9.946386e-01
-y_min: -9.207179e-01
-y_max: 9.207179e-01
+x_min: -8.484758e-01
+x_max: 9.933991e-01
+y_min: -9.207246e-01
+y_max: 9.207246e-01
 Isocontour 2: interface_max
-x_min: -4.785488e-01
-x_max: 6.313948e-01
-y_min: -5.602055e-01
-y_max: 5.602055e-01
+x_min: -4.785470e-01
+x_max: 6.310221e-01
+y_min: -5.602242e-01
+y_max: 5.602242e-01
 
 *******************************************************************************
 Transient iteration: 4        Time: 4        Time step: 1        CFL: 0.770874
@@ -132,28 +132,28 @@ Transient iteration: 4        Time: 4        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-4.000000e+00    1.427734e+01              1.429639e+01            1.427734e+02   4.629815e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703611e+00            1.722656e+01   4.629815e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+4.000000e+00    1.427734e+01              1.429636e+01            1.427734e+02   4.629868e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703642e+00            1.722656e+01   4.629868e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-4.000000e+00 1.002919e-01 -5.649578e-11 2.500000e-02 0.000000e+00 1.003019e-01 -5.636170e-11 2.500000e-02 0.000000e+00 
+4.000000e+00 9.999360e-02 -1.560543e-10 2.500000e-02 0.000000e+00 1.000282e-01 -1.544821e-10 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
 x_min: -6.391442e-01
-x_max: 8.406972e-01
-y_min: -7.345272e-01
-y_max: 7.345272e-01
+x_max: 8.386286e-01
+y_min: -7.345725e-01
+y_max: 7.345725e-01
 Isocontour 1: interface_min
-x_min: -8.114797e-01
-x_max: 1.023704e+00
-y_min: -9.199684e-01
-y_max: 9.199684e-01
+x_min: -8.114815e-01
+x_max: 1.019120e+00
+y_min: -9.200050e-01
+y_max: 9.200050e-01
 Isocontour 2: interface_max
 x_min: -4.514509e-01
-x_max: 6.516576e-01
-y_min: -5.587016e-01
-y_max: 5.587016e-01
+x_max: 6.502190e-01
+y_min: -5.588429e-01
+y_max: 5.588429e-01
 
 *******************************************************************************
 Transient iteration: 5        Time: 5        Time step: 1        CFL: 0.770874
@@ -163,28 +163,28 @@ Transient iteration: 5        Time: 5        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-5.000000e+00    1.427734e+01              1.429694e+01            1.427734e+02   4.629929e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703064e+00            1.722656e+01   4.629929e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+5.000000e+00    1.427734e+01              1.429690e+01            1.427734e+02   4.629970e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703103e+00            1.722656e+01   4.629970e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-5.000000e+00 1.253738e-01 -6.725158e-11 2.500000e-02 0.000000e+00 1.253370e-01 -6.710266e-11 2.500000e-02 0.000000e+00 
+5.000000e+00 1.249929e-01 -1.821606e-10 2.500000e-02 0.000000e+00 1.249857e-01 -1.805127e-10 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
-x_min: -6.123542e-01
-x_max: 8.652644e-01
-y_min: -7.341368e-01
-y_max: 7.341368e-01
+x_min: -6.123527e-01
+x_max: 8.623522e-01
+y_min: -7.341160e-01
+y_max: 7.341160e-01
 Isocontour 1: interface_min
-x_min: -7.973589e-01
-x_max: 1.050167e+00
-y_min: -9.196025e-01
-y_max: 9.196025e-01
+x_min: -7.973620e-01
+x_max: 1.047548e+00
+y_min: -9.196008e-01
+y_max: 9.196008e-01
 Isocontour 2: interface_max
 x_min: -4.380855e-01
-x_max: 6.887157e-01
-y_min: -5.580422e-01
-y_max: 5.580422e-01
+x_max: 6.881117e-01
+y_min: -5.579995e-01
+y_max: 5.579995e-01
 
 *******************************************************************************
 Transient iteration: 6        Time: 6        Time step: 1        CFL: 0.770874
@@ -194,28 +194,28 @@ Transient iteration: 6        Time: 6        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-6.000000e+00    1.427734e+01              1.429630e+01            1.427734e+02   4.629727e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703696e+00            1.722656e+01   4.629727e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+6.000000e+00    1.427734e+01              1.429633e+01            1.427734e+02   4.629647e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703673e+00            1.722656e+01   4.629647e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-6.000000e+00 1.504560e-01 -7.774632e-11 2.500000e-02 0.000000e+00 1.504100e-01 -7.729947e-11 2.500000e-02 0.000000e+00 
+6.000000e+00 1.499921e-01 -2.080338e-10 2.500000e-02 0.000000e+00 1.499472e-01 -2.065256e-10 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
-x_min: -5.885895e-01
-x_max: 8.924856e-01
-y_min: -7.337027e-01
-y_max: 7.337027e-01
+x_min: -5.885872e-01
+x_max: 8.890981e-01
+y_min: -7.336784e-01
+y_max: 7.336784e-01
 Isocontour 1: interface_min
-x_min: -7.685780e-01
-x_max: 1.066447e+00
-y_min: -9.192105e-01
-y_max: 9.192105e-01
+x_min: -7.685848e-01
+x_max: 1.061554e+00
+y_min: -9.192068e-01
+y_max: 9.192068e-01
 Isocontour 2: interface_max
-x_min: -4.001701e-01
-x_max: 7.034985e-01
-y_min: -5.572134e-01
-y_max: 5.572134e-01
+x_min: -4.001712e-01
+x_max: 7.015239e-01
+y_min: -5.571707e-01
+y_max: 5.571707e-01
 
 *******************************************************************************
 Transient iteration: 7        Time: 7        Time step: 1        CFL: 0.770874
@@ -225,28 +225,28 @@ Transient iteration: 7        Time: 7        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-7.000000e+00    1.427734e+01              1.429677e+01            1.427734e+02   4.629507e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703227e+00            1.722656e+01   4.629507e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+7.000000e+00    1.427734e+01              1.429669e+01            1.427734e+02   4.629569e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703312e+00            1.722656e+01   4.629569e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-7.000000e+00 1.755384e-01 -8.807299e-11 2.500000e-02 0.000000e+00 1.755681e-01 -8.717096e-11 2.500000e-02 0.000000e+00 
+7.000000e+00 1.749914e-01 -2.335053e-10 2.500000e-02 0.000000e+00 1.750712e-01 -2.309650e-10 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
-x_min: -5.638394e-01
-x_max: 9.165970e-01
-y_min: -7.333305e-01
-y_max: 7.333305e-01
+x_min: -5.638339e-01
+x_max: 9.127535e-01
+y_min: -7.333618e-01
+y_max: 7.333618e-01
 Isocontour 1: interface_min
-x_min: -7.430822e-01
-x_max: 1.103343e+00
-y_min: -9.188641e-01
-y_max: 9.188641e-01
+x_min: -7.430839e-01
+x_max: 1.098389e+00
+y_min: -9.189025e-01
+y_max: 9.189025e-01
 Isocontour 2: interface_max
 x_min: -3.810531e-01
-x_max: 7.338069e-01
-y_min: -5.565368e-01
-y_max: 5.565368e-01
+x_max: 7.288620e-01
+y_min: -5.566382e-01
+y_max: 5.566382e-01
 
 *******************************************************************************
 Transient iteration: 8        Time: 8        Time step: 1        CFL: 0.770874
@@ -256,28 +256,28 @@ Transient iteration: 8        Time: 8        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-8.000000e+00    1.427734e+01              1.429659e+01            1.427734e+02   4.629742e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703408e+00            1.722656e+01   4.629742e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+8.000000e+00    1.427734e+01              1.429668e+01            1.427734e+02   4.629493e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703317e+00            1.722656e+01   4.629493e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-8.000000e+00 2.006212e-01 -9.716278e-11 2.500000e-02 0.000000e+00 2.005558e-01 -9.734733e-11 2.500000e-02 0.000000e+00 
+8.000000e+00 1.999907e-01 -2.586867e-10 2.500000e-02 0.000000e+00 1.998987e-01 -2.573368e-10 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
-x_min: -5.378004e-01
-x_max: 9.435997e-01
-y_min: -7.329335e-01
-y_max: 7.329335e-01
+x_min: -5.377944e-01
+x_max: 9.388606e-01
+y_min: -7.329777e-01
+y_max: 7.329777e-01
 Isocontour 1: interface_min
-x_min: -7.231729e-01
-x_max: 1.121003e+00
-y_min: -9.185088e-01
-y_max: 9.185088e-01
+x_min: -7.231749e-01
+x_max: 1.118247e+00
+y_min: -9.185564e-01
+y_max: 9.185564e-01
 Isocontour 2: interface_max
 x_min: -3.538332e-01
-x_max: 7.582446e-01
-y_min: -5.557419e-01
-y_max: 5.557419e-01
+x_max: 7.561372e-01
+y_min: -5.558918e-01
+y_max: 5.558918e-01
 
 *******************************************************************************
 Transient iteration: 9        Time: 9        Time step: 1        CFL: 0.770874
@@ -287,28 +287,28 @@ Transient iteration: 9        Time: 9        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-9.000000e+00    1.427734e+01              1.429635e+01            1.427734e+02   4.629542e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703647e+00            1.722656e+01   4.629542e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+9.000000e+00    1.427734e+01              1.429628e+01            1.427734e+02   4.629487e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703716e+00            1.722656e+01   4.629487e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-9.000000e+00 2.257042e-01 -1.075279e-10 2.500000e-02 0.000000e+00 2.256879e-01 -1.063339e-10 2.500000e-02 0.000000e+00 
+9.000000e+00 2.249899e-01 -2.832648e-10 2.500000e-02 0.000000e+00 2.250158e-01 -2.806813e-10 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
-x_min: -5.142476e-01
-x_max: 9.686470e-01
-y_min: -7.323876e-01
-y_max: 7.323876e-01
+x_min: -5.142384e-01
+x_max: 9.637310e-01
+y_min: -7.325106e-01
+y_max: 7.325106e-01
 Isocontour 1: interface_min
 x_min: -6.865019e-01
-x_max: 1.153057e+00
-y_min: -9.180417e-01
-y_max: 9.180417e-01
+x_max: 1.144208e+00
+y_min: -9.181495e-01
+y_max: 9.181495e-01
 Isocontour 2: interface_max
-x_min: -3.266080e-01
-x_max: 7.804400e-01
-y_min: -5.545681e-01
-y_max: 5.545681e-01
+x_min: -3.266065e-01
+x_max: 7.754685e-01
+y_min: -5.549123e-01
+y_max: 5.549123e-01
 
 *******************************************************************************
 Transient iteration: 10       Time: 10       Time step: 1        CFL: 0.770874
@@ -318,28 +318,28 @@ Transient iteration: 10       Time: 10       Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.000000e+01    1.427734e+01              1.429693e+01            1.427734e+02   4.629619e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703068e+00            1.722656e+01   4.629619e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.000000e+01    1.427734e+01              1.429690e+01            1.427734e+02   4.629515e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703102e+00            1.722656e+01   4.629515e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.000000e+01 2.507874e-01 -1.167583e-10 2.500000e-02 0.000000e+00 2.507488e-01 -1.166130e-10 2.500000e-02 0.000000e+00 
+1.000000e+01 2.499892e-01 -3.079582e-10 2.500000e-02 0.000000e+00 2.499819e-01 -3.056120e-10 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
-x_min: -4.875880e-01
-x_max: 9.937649e-01
-y_min: -7.321670e-01
-y_max: 7.321670e-01
+x_min: -4.875754e-01
+x_max: 9.875893e-01
+y_min: -7.321472e-01
+y_max: 7.321472e-01
 Isocontour 1: interface_min
-x_min: -6.725210e-01
-x_max: 1.177349e+00
-y_min: -9.178073e-01
-y_max: 9.178073e-01
+x_min: -6.725192e-01
+x_max: 1.172708e+00
+y_min: -9.178240e-01
+y_max: 9.178240e-01
 Isocontour 2: interface_max
-x_min: -3.130959e-01
-x_max: 8.150071e-01
-y_min: -5.542212e-01
-y_max: 5.542212e-01
+x_min: -3.130931e-01
+x_max: 8.131257e-01
+y_min: -5.541776e-01
+y_max: 5.541776e-01
 
 *******************************************************************************
 Transient iteration: 11       Time: 11       Time step: 1        CFL: 0.770874
@@ -349,28 +349,28 @@ Transient iteration: 11       Time: 11       Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.100000e+01    1.427734e+01              1.429622e+01            1.427734e+02   4.629775e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703783e+00            1.722656e+01   4.629775e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.100000e+01    1.427734e+01              1.429626e+01            1.427734e+02   4.629440e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703745e+00            1.722656e+01   4.629440e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.100000e+01 2.758710e-01 -1.261269e-10 2.500000e-02 0.000000e+00 2.758389e-01 -1.257944e-10 2.500000e-02 0.000000e+00 
+1.100000e+01 2.749885e-01 -3.325461e-10 2.500000e-02 0.000000e+00 2.749521e-01 -3.308550e-10 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
-x_min: -4.638973e-01
-x_max: 1.020779e+00
-y_min: -7.318279e-01
-y_max: 7.318279e-01
+x_min: -4.638825e-01
+x_max: 1.014427e+00
+y_min: -7.318223e-01
+y_max: 7.318223e-01
 Isocontour 1: interface_min
-x_min: -6.440866e-01
-x_max: 1.197928e+00
-y_min: -9.174804e-01
-y_max: 9.174804e-01
+x_min: -6.440799e-01
+x_max: 1.186678e+00
+y_min: -9.175070e-01
+y_max: 9.175070e-01
 Isocontour 2: interface_max
-x_min: -2.755844e-01
-x_max: 8.314304e-01
-y_min: -5.535869e-01
-y_max: 5.535869e-01
+x_min: -2.755773e-01
+x_max: 8.268271e-01
+y_min: -5.535974e-01
+y_max: 5.535974e-01
 
 *******************************************************************************
 Transient iteration: 12       Time: 12       Time step: 1        CFL: 0.770874
@@ -380,28 +380,28 @@ Transient iteration: 12       Time: 12       Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.200000e+01    1.427734e+01              1.429678e+01            1.427734e+02   4.629404e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703215e+00            1.722656e+01   4.629404e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.200000e+01    1.427734e+01              1.429665e+01            1.427734e+02   4.629313e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703351e+00            1.722656e+01   4.629313e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.200000e+01 3.009548e-01 -1.357155e-10 2.500000e-02 0.000000e+00 3.009463e-01 -1.346208e-10 2.500000e-02 0.000000e+00 
+1.200000e+01 2.999878e-01 -3.569283e-10 2.500000e-02 0.000000e+00 3.000548e-01 -3.532744e-10 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
-x_min: -4.390936e-01
-x_max: 1.044994e+00
-y_min: -7.314825e-01
-y_max: 7.314825e-01
+x_min: -4.390709e-01
+x_max: 1.038136e+00
+y_min: -7.315710e-01
+y_max: 7.315710e-01
 Isocontour 1: interface_min
-x_min: -6.182989e-01
-x_max: 1.231545e+00
-y_min: -9.171484e-01
-y_max: 9.171484e-01
+x_min: -6.182946e-01
+x_max: 1.223826e+00
+y_min: -9.172503e-01
+y_max: 9.172503e-01
 Isocontour 2: interface_max
-x_min: -2.562981e-01
-x_max: 8.650349e-01
-y_min: -5.529372e-01
-y_max: 5.529372e-01
+x_min: -2.562930e-01
+x_max: 8.545831e-01
+y_min: -5.531683e-01
+y_max: 5.531683e-01
 
 *******************************************************************************
 Transient iteration: 13       Time: 13       Time step: 1        CFL: 0.770874
@@ -411,28 +411,28 @@ Transient iteration: 13       Time: 13       Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.300000e+01    1.427734e+01              1.429647e+01            1.427734e+02   4.629907e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703535e+00            1.722656e+01   4.629907e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.300000e+01    1.427734e+01              1.429664e+01            1.427734e+02   4.629293e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703361e+00            1.722656e+01   4.629293e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.300000e+01 3.260389e-01 -1.461035e-10 2.500000e-02 0.000000e+00 3.260201e-01 -1.462707e-10 2.500000e-02 0.000000e+00 
+1.300000e+01 3.249870e-01 -3.814689e-10 2.500000e-02 0.000000e+00 3.249084e-01 -3.799464e-10 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
-x_min: -4.132442e-01
-x_max: 1.072397e+00
-y_min: -7.311235e-01
-y_max: 7.311235e-01
+x_min: -4.132210e-01
+x_max: 1.064176e+00
+y_min: -7.312446e-01
+y_max: 7.312446e-01
 Isocontour 1: interface_min
-x_min: -5.986880e-01
-x_max: 1.247624e+00
-y_min: -9.168115e-01
-y_max: 9.168115e-01
+x_min: -5.986755e-01
+x_max: 1.243496e+00
+y_min: -9.169366e-01
+y_max: 9.169366e-01
 Isocontour 2: interface_max
-x_min: -2.296196e-01
-x_max: 8.855134e-01
-y_min: -5.522108e-01
-y_max: 5.522108e-01
+x_min: -2.296006e-01
+x_max: 8.814186e-01
+y_min: -5.525501e-01
+y_max: 5.525501e-01
 
 *******************************************************************************
 Transient iteration: 14       Time: 14       Time step: 1        CFL: 0.770874
@@ -442,28 +442,28 @@ Transient iteration: 14       Time: 14       Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.400000e+01    1.427734e+01              1.429634e+01            1.427734e+02   4.629658e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703662e+00            1.722656e+01   4.629658e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.400000e+01    1.427734e+01              1.429621e+01            1.427734e+02   4.629425e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703788e+00            1.722656e+01   4.629425e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.400000e+01 3.511232e-01 -1.567146e-10 2.500000e-02 0.000000e+00 3.510723e-01 -1.553441e-10 2.500000e-02 0.000000e+00 
+1.400000e+01 3.499863e-01 -4.059845e-10 2.500000e-02 0.000000e+00 3.500036e-01 -4.026901e-10 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
-x_min: -3.897701e-01
-x_max: 1.097074e+00
-y_min: -7.306653e-01
-y_max: 7.306653e-01
+x_min: -3.897406e-01
+x_max: 1.089219e+00
+y_min: -7.308402e-01
+y_max: 7.308402e-01
 Isocontour 1: interface_min
-x_min: -5.617073e-01
-x_max: 1.282701e+00
-y_min: -9.163865e-01
-y_max: 9.163865e-01
+x_min: -5.617018e-01
+x_max: 1.270030e+00
+y_min: -9.165599e-01
+y_max: 9.165599e-01
 Isocontour 2: interface_max
-x_min: -2.020302e-01
-x_max: 9.101735e-01
-y_min: -5.512792e-01
-y_max: 5.512792e-01
+x_min: -2.020174e-01
+x_max: 9.010791e-01
+y_min: -5.517401e-01
+y_max: 5.517401e-01
 
 *******************************************************************************
 Transient iteration: 15       Time: 15       Time step: 1        CFL: 0.770874
@@ -473,25 +473,25 @@ Transient iteration: 15       Time: 15       Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.500000e+01    1.427734e+01              1.429687e+01            1.427734e+02   4.629729e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703135e+00            1.722656e+01   4.629729e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.500000e+01    1.427734e+01              1.429688e+01            1.427734e+02   4.629334e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703120e+00            1.722656e+01   4.629334e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.500000e+01 3.762079e-01 -1.682456e-10 2.500000e-02 0.000000e+00 3.761862e-01 -1.678698e-10 2.500000e-02 0.000000e+00 
+1.500000e+01 3.749856e-01 -4.308944e-10 2.500000e-02 0.000000e+00 3.749781e-01 -4.278526e-10 2.500000e-02 0.000000e+00 
 Isocontour 0: interface
-x_min: -3.631701e-01
-x_max: 1.122906e+00
-y_min: -7.304846e-01
-y_max: 7.304846e-01
+x_min: -3.631345e-01
+x_max: 1.113167e+00
+y_min: -7.305055e-01
+y_max: 7.305055e-01
 Isocontour 1: interface_min
-x_min: -5.479556e-01
-x_max: 1.304616e+00
-y_min: -9.161714e-01
-y_max: 9.161714e-01
+x_min: -5.479407e-01
+x_max: 1.298137e+00
+y_min: -9.162421e-01
+y_max: 9.162421e-01
 Isocontour 2: interface_max
-x_min: -1.882438e-01
-x_max: 9.417795e-01
-y_min: -5.510352e-01
-y_max: 5.510352e-01
+x_min: -1.882330e-01
+x_max: 9.382708e-01
+y_min: -5.510720e-01
+y_max: 5.510720e-01

@@ -14,7 +14,7 @@ CLS Mass Conservation
 Transient iteration: 1        Time: 0.004    Time step: 0.004    CFL: 0.253653
 *******************************************************************************
 L2 error velocity: 8.944272e-01
-L2 error phase : 6.869682e-05
+L2 error phase : 8.288355e-03
 
 ----------------------
 CLS Mass Conservation
@@ -26,7 +26,7 @@ CLS Mass Conservation
 Transient iteration: 2        Time: 0.01     Time step: 0.006    CFL: 0.101461
 *******************************************************************************
 L2 error velocity: 8.944272e-01
-L2 error phase : 1.155705e-04
+L2 error phase : 1.075037e-02
 
 ----------------------
 CLS Mass Conservation
@@ -38,7 +38,7 @@ CLS Mass Conservation
 Transient iteration: 3        Time: 0.02     Time step: 0.01     CFL: 0.152192
 *******************************************************************************
 L2 error velocity: 8.944272e-01
-L2 error phase : 1.999338e-04
+L2 error phase : 1.413980e-02
 
 ----------------------
 CLS Mass Conservation
@@ -50,7 +50,7 @@ CLS Mass Conservation
 Transient iteration: 4        Time: 0.03     Time step: 0.01     CFL: 0.253653
 *******************************************************************************
 L2 error velocity: 8.944272e-01
-L2 error phase : 2.830720e-04
+L2 error phase : 1.682474e-02
 
 ----------------------
 CLS Mass Conservation
@@ -62,7 +62,7 @@ CLS Mass Conservation
 Transient iteration: 5        Time: 0.04     Time step: 0.01     CFL: 0.253653
 *******************************************************************************
 L2 error velocity: 8.944272e-01
-L2 error phase : 3.651266e-04
+L2 error phase : 1.910829e-02
 
 ----------------------
 CLS Mass Conservation
@@ -74,7 +74,7 @@ CLS Mass Conservation
 Transient iteration: 6        Time: 0.05     Time step: 0.01     CFL: 0.253653
 *******************************************************************************
 L2 error velocity: 8.944272e-01
-L2 error phase : 4.468756e-04
+L2 error phase : 2.113943e-02
 
 ----------------------
 CLS Mass Conservation
@@ -86,7 +86,7 @@ CLS Mass Conservation
 Transient iteration: 7        Time: 0.06     Time step: 0.01     CFL: 0.253653
 *******************************************************************************
 L2 error velocity: 8.944272e-01
-L2 error phase : 5.277598e-04
+L2 error phase : 2.297302e-02
 
 ----------------------
 CLS Mass Conservation
@@ -98,7 +98,7 @@ CLS Mass Conservation
 Transient iteration: 8        Time: 0.07     Time step: 0.01     CFL: 0.253653
 *******************************************************************************
 L2 error velocity: 8.944272e-01
-L2 error phase : 6.074328e-04
+L2 error phase : 2.464615e-02
 
 ----------------------
 CLS Mass Conservation
@@ -110,7 +110,7 @@ CLS Mass Conservation
 Transient iteration: 9        Time: 0.08     Time step: 0.01     CFL: 0.253653
 *******************************************************************************
 L2 error velocity: 8.944272e-01
-L2 error phase : 6.862751e-04
+L2 error phase : 2.619685e-02
 
 ----------------------
 CLS Mass Conservation
@@ -122,7 +122,7 @@ CLS Mass Conservation
 Transient iteration: 10       Time: 0.09     Time step: 0.01     CFL: 0.253653
 *******************************************************************************
 L2 error velocity: 8.944272e-01
-L2 error phase : 7.644092e-04
+L2 error phase : 2.764795e-02
 
 ----------------------
 CLS Mass Conservation
@@ -134,7 +134,7 @@ CLS Mass Conservation
 Transient iteration: 11       Time: 0.1      Time step: 0.01     CFL: 0.253653
 *******************************************************************************
 L2 error velocity: 8.944272e-01
-L2 error phase : 8.413980e-04
+L2 error phase : 2.900686e-02
 
 ----------------------
 CLS Mass Conservation
@@ -154,14 +154,14 @@ CLS Mass Conservation
 0.0900   8.944272e-01         0.0000 
 0.1000   8.944272e-01         0.0000 
  time  error_phase  
-0.0040 6.869682e-05 
-0.0100 1.155705e-04 
-0.0200 1.999338e-04 
-0.0300 2.830720e-04 
-0.0400 3.651266e-04 
-0.0500 4.468756e-04 
-0.0600 5.277598e-04 
-0.0700 6.074328e-04 
-0.0800 6.862751e-04 
-0.0900 7.644092e-04 
-0.1000 8.413980e-04 
+0.0040 8.288355e-03 
+0.0100 1.075037e-02 
+0.0200 1.413980e-02 
+0.0300 1.682474e-02 
+0.0400 1.910829e-02 
+0.0500 2.113943e-02 
+0.0600 2.297302e-02 
+0.0700 2.464615e-02 
+0.0800 2.619685e-02 
+0.0900 2.764795e-02 
+0.1000 2.900686e-02 

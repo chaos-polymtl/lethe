@@ -24,13 +24,13 @@ Transient iteration: 1        Time: 0.4      Time step: 0.4      CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-4.000000e-01    1.427734e+01              1.432475e+01            1.427734e+02   4.593437e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.675253e+00            1.722656e+01   4.593437e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+4.000000e-01    1.427734e+01              1.432456e+01            1.427734e+02   4.593892e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.675442e+00            1.722656e+01   4.593892e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-4.000000e-01 1.007491e-02 -1.870331e-11 2.500000e-02 0.000000e+00 9.812777e-03 -1.253115e-11 2.500000e-02 0.000000e+00 
+4.000000e-01 1.000034e-02 -2.025531e-11 2.500000e-02 0.000000e+00 9.875524e-03 -2.042199e-11 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 2        Time: 1        Time step: 0.6      CFL: 0.30835 
@@ -40,13 +40,13 @@ Transient iteration: 2        Time: 1        Time step: 0.6      CFL: 0.30835
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.000000e+00    1.427734e+01              1.432569e+01            1.427734e+02   4.590758e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.674306e+00            1.722656e+01   4.590758e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.000000e+00    1.427734e+01              1.432576e+01            1.427734e+02   4.590934e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.674241e+00            1.722656e+01   4.590934e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.000000e+00 2.518573e-02 -4.701690e-11 2.500000e-02 0.000000e+00 2.506151e-02 -3.807205e-11 2.500000e-02 0.000000e+00 
+1.000000e+00 2.500102e-02 -5.003535e-11 2.500000e-02 0.000000e+00 2.502311e-02 -4.940298e-11 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 3        Time: 2        Time step: 1        CFL: 0.462525
@@ -56,13 +56,13 @@ Transient iteration: 3        Time: 2        Time step: 1        CFL: 0.462525
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-2.000000e+00    1.427734e+01              1.432677e+01            1.427734e+02   4.589167e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.673230e+00            1.722656e+01   4.589167e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+2.000000e+00    1.427734e+01              1.432743e+01            1.427734e+02   4.588432e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.672574e+00            1.722656e+01   4.588432e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-2.000000e+00 5.036641e-02 -1.233414e-10 2.500000e-02 0.000000e+00 5.066399e-02 -8.650536e-11 2.500000e-02 0.000000e+00 
+2.000000e+00 5.000283e-02 -1.262762e-10 2.500000e-02 0.000000e+00 5.041073e-02 -1.231498e-10 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 4        Time: 3        Time step: 1        CFL: 0.770874
@@ -72,13 +72,13 @@ Transient iteration: 4        Time: 3        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-3.000000e+00    1.427734e+01              1.429693e+01            1.427734e+02   4.630288e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703074e+00            1.722656e+01   4.630288e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+3.000000e+00    1.427734e+01              1.429694e+01            1.427734e+02   4.630318e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703057e+00            1.722656e+01   4.630318e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-3.000000e+00 7.515057e-02 -2.108257e-10 2.500000e-02 0.000000e+00 7.504768e-02 -2.121487e-10 2.500000e-02 0.000000e+00 
+3.000000e+00 7.500672e-02 -2.227937e-10 2.500000e-02 0.000000e+00 7.489722e-02 -2.245756e-10 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 5        Time: 4        Time step: 1        CFL: 0.770874
@@ -88,13 +88,13 @@ Transient iteration: 5        Time: 4        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-4.000000e+00    1.427734e+01              1.429612e+01            1.427734e+02   4.630333e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703880e+00            1.722656e+01   4.630333e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+4.000000e+00    1.427734e+01              1.429737e+01            1.427734e+02   4.628646e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.702632e+00            1.722656e+01   4.628646e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-4.000000e+00 1.003756e-01 -2.444964e-10 2.500000e-02 0.000000e+00 1.005415e-01 -2.463934e-10 2.500000e-02 0.000000e+00 
+4.000000e+00 1.000096e-01 -2.576270e-10 2.500000e-02 0.000000e+00 9.990969e-02 -2.591685e-10 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 6        Time: 5        Time step: 1        CFL: 0.770874
@@ -104,13 +104,13 @@ Transient iteration: 6        Time: 5        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-5.000000e+00    1.427734e+01              1.429598e+01            1.427734e+02   4.630497e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.704020e+00            1.722656e+01   4.630497e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+5.000000e+00    1.427734e+01              1.429887e+01            1.427734e+02   4.626650e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.701129e+00            1.722656e+01   4.626650e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-5.000000e+00 1.256450e-01 -2.557279e-10 2.500000e-02 0.000000e+00 1.263018e-01 -2.577464e-10 2.500000e-02 0.000000e+00 
+5.000000e+00 1.250132e-01 -2.694072e-10 2.500000e-02 0.000000e+00 1.250447e-01 -2.706032e-10 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 7        Time: 6        Time step: 1        CFL: 0.770874
@@ -120,13 +120,13 @@ Transient iteration: 7        Time: 6        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-6.000000e+00    1.427734e+01              1.429555e+01            1.427734e+02   4.630590e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.704452e+00            1.722656e+01   4.630590e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+6.000000e+00    1.427734e+01              1.429962e+01            1.427734e+02   4.625153e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.700377e+00            1.722656e+01   4.625153e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-6.000000e+00 1.509178e-01 -2.593200e-10 2.500000e-02 0.000000e+00 1.518398e-01 -2.624183e-10 2.500000e-02 0.000000e+00 
+6.000000e+00 1.500169e-01 -2.733157e-10 2.500000e-02 0.000000e+00 1.501135e-01 -2.739053e-10 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 8        Time: 7        Time step: 1        CFL: 0.770874
@@ -136,13 +136,13 @@ Transient iteration: 8        Time: 7        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-7.000000e+00    1.427734e+01              1.429679e+01            1.427734e+02   4.629770e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703209e+00            1.722656e+01   4.629770e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+7.000000e+00    1.427734e+01              1.429674e+01            1.427734e+02   4.629927e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703258e+00            1.722656e+01   4.629927e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-7.000000e+00 1.754888e-01 -2.497271e-10 2.500000e-02 0.000000e+00 1.755561e-01 -2.505824e-10 2.500000e-02 0.000000e+00 
+7.000000e+00 1.750206e-01 -2.855275e-10 2.500000e-02 0.000000e+00 1.751362e-01 -2.953130e-10 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 9        Time: 8        Time step: 1        CFL: 0.770874
@@ -152,13 +152,13 @@ Transient iteration: 9        Time: 8        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-8.000000e+00    1.427734e+01              1.429604e+01            1.427734e+02   4.630018e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703962e+00            1.722656e+01   4.630018e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+8.000000e+00    1.427734e+01              1.429755e+01            1.427734e+02   4.628073e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.702454e+00            1.722656e+01   4.628073e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-8.000000e+00 2.007249e-01 -2.506407e-10 2.500000e-02 0.000000e+00 2.008223e-01 -2.490305e-10 2.500000e-02 0.000000e+00 
+8.000000e+00 2.000249e-01 -2.873938e-10 2.500000e-02 0.000000e+00 1.997701e-01 -2.954683e-10 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 10       Time: 9        Time step: 1        CFL: 0.770874
@@ -168,13 +168,13 @@ Transient iteration: 10       Time: 9        Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-9.000000e+00    1.427734e+01              1.429537e+01            1.427734e+02   4.630879e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.704625e+00            1.722656e+01   4.630879e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+9.000000e+00    1.427734e+01              1.429819e+01            1.427734e+02   4.627095e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.701808e+00            1.722656e+01   4.627095e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-9.000000e+00 2.259981e-01 -2.509103e-10 2.500000e-02 0.000000e+00 2.265805e-01 -2.488276e-10 2.500000e-02 0.000000e+00 
+9.000000e+00 2.250290e-01 -2.880847e-10 2.500000e-02 0.000000e+00 2.250426e-01 -2.941465e-10 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 11       Time: 10       Time step: 1        CFL: 0.770874
@@ -184,13 +184,13 @@ Transient iteration: 11       Time: 10       Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.000000e+01    1.427734e+01              1.429574e+01            1.427734e+02   4.630252e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.704263e+00            1.722656e+01   4.630252e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.000000e+01    1.427734e+01              1.429969e+01            1.427734e+02   4.624962e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.700311e+00            1.722656e+01   4.624962e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.000000e+01 2.512721e-01 -2.507836e-10 2.500000e-02 0.000000e+00 2.521892e-01 -2.495915e-10 2.500000e-02 0.000000e+00 
+1.000000e+01 2.500329e-01 -2.882218e-10 2.500000e-02 0.000000e+00 2.502038e-01 -2.954780e-10 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 12       Time: 11       Time step: 1        CFL: 0.770874
@@ -200,13 +200,13 @@ Transient iteration: 12       Time: 11       Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.100000e+01    1.427734e+01              1.429633e+01            1.427734e+02   4.629774e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703673e+00            1.722656e+01   4.629774e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.100000e+01    1.427734e+01              1.429642e+01            1.427734e+02   4.629641e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703581e+00            1.722656e+01   4.629641e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.100000e+01 2.758303e-01 -2.373648e-10 2.500000e-02 0.000000e+00 2.757719e-01 -2.377789e-10 2.500000e-02 0.000000e+00 
+1.100000e+01 2.750347e-01 -3.018729e-10 2.500000e-02 0.000000e+00 2.749625e-01 -3.137910e-10 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 13       Time: 12       Time step: 1        CFL: 0.770874
@@ -216,13 +216,13 @@ Transient iteration: 13       Time: 12       Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.200000e+01    1.427734e+01              1.429628e+01            1.427734e+02   4.629814e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703725e+00            1.722656e+01   4.629814e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.200000e+01    1.427734e+01              1.429745e+01            1.427734e+02   4.628205e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.702554e+00            1.722656e+01   4.628205e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.200000e+01 3.010666e-01 -2.376622e-10 2.500000e-02 0.000000e+00 3.012427e-01 -2.357350e-10 2.500000e-02 0.000000e+00 
+1.200000e+01 3.000390e-01 -3.032689e-10 2.500000e-02 0.000000e+00 3.000100e-01 -3.127424e-10 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 14       Time: 13       Time step: 1        CFL: 0.770874
@@ -232,13 +232,13 @@ Transient iteration: 14       Time: 13       Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.300000e+01    1.427734e+01              1.429538e+01            1.427734e+02   4.630511e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.704622e+00            1.722656e+01   4.630511e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.300000e+01    1.427734e+01              1.429857e+01            1.427734e+02   4.626167e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.701431e+00            1.722656e+01   4.626167e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.300000e+01 3.263398e-01 -2.377541e-10 2.500000e-02 0.000000e+00 3.269436e-01 -2.350839e-10 2.500000e-02 0.000000e+00 
+1.300000e+01 3.250430e-01 -3.037840e-10 2.500000e-02 0.000000e+00 3.249232e-01 -3.128097e-10 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 15       Time: 14       Time step: 1        CFL: 0.770874
@@ -248,13 +248,13 @@ Transient iteration: 15       Time: 14       Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.400000e+01    1.427734e+01              1.429541e+01            1.427734e+02   4.630591e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.704591e+00            1.722656e+01   4.630591e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.400000e+01    1.427734e+01              1.429929e+01            1.427734e+02   4.625399e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.700715e+00            1.722656e+01   4.625399e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.400000e+01 3.516138e-01 -2.375764e-10 2.500000e-02 0.000000e+00 3.524640e-01 -2.358700e-10 2.500000e-02 0.000000e+00 
+1.400000e+01 3.500469e-01 -3.038292e-10 2.500000e-02 0.000000e+00 3.501882e-01 -3.118866e-10 2.500000e-02 0.000000e+00 
 
 *******************************************************************************
 Transient iteration: 16       Time: 15       Time step: 1        CFL: 0.770874
@@ -264,10 +264,10 @@ Transient iteration: 16       Time: 15       Time step: 1        CFL: 0.770874
 CLS Mass Conservation
 ----------------------
     time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
-1.500000e+01    1.427734e+01              1.429692e+01            1.427734e+02   4.629736e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703082e+00            1.722656e+01   4.629736e+00       4.306641e-01       0.000000e+00         5.000000e-01 
+1.500000e+01    1.427734e+01              1.429686e+01            1.427734e+02   4.629790e+00       3.548503e+00       0.000000e+00    1.722656e+00              1.703144e+00            1.722656e+01   4.629790e+00       4.306641e-01       0.000000e+00         5.000000e-01 
 
 ---------------
 CLS Barycenter
 ---------------
     time        x_cls         y_cls        vx_cls       vy_cls     x_cls_geo     y_cls_geo    vx_cls_geo   vy_cls_geo  
-1.500000e+01 3.761717e-01 -2.135522e-10 2.500000e-02 0.000000e+00 3.760985e-01 -2.132271e-10 2.500000e-02 0.000000e+00 
+1.500000e+01 3.750487e-01 -3.160739e-10 2.500000e-02 0.000000e+00 3.750391e-01 -3.268493e-10 2.500000e-02 0.000000e+00 

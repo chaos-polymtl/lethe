@@ -17,14 +17,14 @@ Transient iteration: 2        Time: 0.04     Time step: 0.02     CFL: 6.16399e-0
 **********************************************************************************
 L2 error velocity: 1.983028e-05
 L2 error temperature : 0.000000e+00
-L2 error phase : 1.020620e-01
+L2 error phase : 1.020631e-01
 
 **********************************************************************************
 Transient iteration: 3        Time: 0.06     Time step: 0.02     CFL: 6.17275e-05
 **********************************************************************************
 L2 error velocity: 1.982779e-05
 L2 error temperature : 0.000000e+00
-L2 error phase : 1.020619e-01
+L2 error phase : 1.020641e-01
  time  error_velocity error_pressure 
 0.0200   1.980252e-05         0.9287 
 0.0400   1.983028e-05         0.9288 
@@ -35,5 +35,5 @@ cells error_temperature
  1024      0.000000e+00 
  time  error_phase  
 0.0200 1.020621e-01 
-0.0400 1.020620e-01 
-0.0600 1.020619e-01 
+0.0400 1.020631e-01 
+0.0600 1.020641e-01 
