@@ -530,11 +530,10 @@ HeatTransfer<dim>::assemble_local_system_matrix(
         }
       else
         {
-          if (!this->simulation_parameters.ale.enabled())
-            scratch_data.reinit_fluid_dynamics(fd_cell,
-                                               multiphysics->get_block_solution(
-                                                 PhysicsID::fluid_dynamics),
-                                               this->simulation_parameters.ale);
+          scratch_data.reinit_fluid_dynamics(fd_cell,
+                                             multiphysics->get_block_solution(
+                                               PhysicsID::fluid_dynamics),
+                                             this->simulation_parameters.ale);
         }
     }
   else
