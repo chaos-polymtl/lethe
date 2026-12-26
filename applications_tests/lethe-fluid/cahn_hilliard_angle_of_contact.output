@@ -1,0 +1,17 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       64
+   Number of degrees of freedom: 243
+   Volume of triangulation:      4.000000e+00
+   Number of Cahn-Hilliard degrees of freedom: 162
+
+*****************************
+Steady iteration:        1/1
+*****************************
+L2 error velocity: 0.000000e+00
+L2 error pressure: 0.000000e+00
+L2 error phase order: 1.823102e-13
+L2 error chemical potential: 1.459834e-20
+cells error_velocity error_pressure 
+   64 0.000000e+00 - 0.000000e+00 - 
+cells error_phase_order error_chemical_potential 
+   64 1.823102e-13    - 1.459834e-20           - 
