@@ -8,7 +8,7 @@ Running on 1 MPI rank(s)...
 Steady iteration:        1/6
 *****************************
 L2 error velocity: 4.496917e-17
-L2 error tracer: 3.548693e-03
+L2 error tracer: 5.957091e-02
 
 *****************************
 Steady iteration:        2/6
@@ -18,7 +18,7 @@ Steady iteration:        2/6
    Volume of triangulation:      1.000000e+00
    Number of tracer degrees of freedom: 364
 L2 error velocity: 4.411624e-17
-L2 error tracer: 1.508915e-03
+L2 error tracer: 3.884476e-02
 
 *****************************
 Steady iteration:        3/6
@@ -28,7 +28,7 @@ Steady iteration:        3/6
    Volume of triangulation:      1.000000e+00
    Number of tracer degrees of freedom: 580
 L2 error velocity: 4.418121e-17
-L2 error tracer: 2.613049e-04
+L2 error tracer: 1.616493e-02
 
 *****************************
 Steady iteration:        4/6
@@ -38,7 +38,7 @@ Steady iteration:        4/6
    Volume of triangulation:      1.000000e+00
    Number of tracer degrees of freedom: 916
 L2 error velocity: 4.626178e-17
-L2 error tracer: 7.965671e-05
+L2 error tracer: 8.925061e-03
 
 *****************************
 Steady iteration:        5/6
@@ -48,7 +48,7 @@ Steady iteration:        5/6
    Volume of triangulation:      1.000000e+00
    Number of tracer degrees of freedom: 1708
 L2 error velocity: 4.739173e-17
-L2 error tracer: 2.062846e-05
+L2 error tracer: 4.541856e-03
 
 *****************************
 Steady iteration:        6/6
@@ -58,7 +58,7 @@ Steady iteration:        6/6
    Volume of triangulation:      1.000000e+00
    Number of tracer degrees of freedom: 3268
 L2 error velocity: 4.922065e-17
-L2 error tracer: 2.180326e-06
+L2 error tracer: 1.476593e-03
 cells   error_velocity    error_pressure  
    64 4.496917e-17     - 0.000000e+00   - 
    91 4.411624e-17  0.03 0.000000e+00 nan 
@@ -67,9 +67,9 @@ cells   error_velocity    error_pressure
   427 4.739173e-17 -0.03 0.000000e+00 nan 
   817 4.922065e-17 -0.05 0.000000e+00 nan 
 cells   error_tracer    
-   64 3.548693e-03    - 
-   91 1.508915e-03 1.23 
-  145 2.613049e-04 2.53 
-  229 7.965671e-05 1.71 
-  427 2.062846e-05 1.95 
-  817 2.180326e-06 3.24 
+   64 5.957091e-02    - 
+   91 3.884476e-02 0.62 
+  145 1.616493e-02 1.26 
+  229 8.925061e-03 0.86 
+  427 4.541856e-03 0.97 
+  817 1.476593e-03 1.62 
