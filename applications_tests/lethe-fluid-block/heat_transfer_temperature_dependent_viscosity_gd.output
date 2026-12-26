@@ -1,0 +1,11 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       320
+   Number of degrees of freedom: 3123
+   Volume of triangulation:      5.000000e-02
+   Number of thermal degrees of freedom: 369
+
+*****************************
+Steady iteration:        1/1
+*****************************
+cells error_velocity error_pressure 
+  320 5.762023e-02 - 1.482058e-07 - 
