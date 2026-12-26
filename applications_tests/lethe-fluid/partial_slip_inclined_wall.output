@@ -1,0 +1,11 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       16
+   Number of degrees of freedom: 187
+   Volume of triangulation:      1.000000e+00
+
+*****************************
+Steady iteration:        1/1
+*****************************
+L2 error velocity: 2.382949e-14
+cells error_velocity error_pressure 
+   16 2.382949e-14 - 2.928607e-13 - 
