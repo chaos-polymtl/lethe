@@ -30,7 +30,7 @@ NavierStokesScratchData<dim>::NavierStokesScratchData(
                    fe,
                    face_quadrature,
                    update_values | update_quadrature_points |
-                     update_JxW_values | update_gradients | update_hessians |
+                     update_JxW_values | update_gradients |
                      update_normal_vectors)
   , sdirk_table(
       time_stepping_is_sdirk(simulation_control->get_assembly_method()) ?
@@ -68,7 +68,7 @@ NavierStokesScratchData<dim>::NavierStokesScratchData(
                    sd.fe_face_values.get_fe(),
                    sd.fe_face_values.get_quadrature(),
                    update_values | update_quadrature_points |
-                     update_JxW_values | update_gradients | update_hessians |
+                     update_JxW_values | update_gradients |
                      update_normal_vectors)
   , sdirk_table(sd.sdirk_table)
 {
@@ -195,7 +195,6 @@ NavierStokesScratchData<dim>::allocate()
   this->phi_u.reinit(n_q_points, n_dofs);
   this->grad_phi_u.reinit(n_q_points, n_dofs);
   this->div_phi_u.reinit(n_q_points, n_dofs);
-  this->hess_phi_u.reinit(n_q_points, n_dofs);
   this->laplacian_phi_u.reinit(n_q_points, n_dofs);
   this->gradient_divergence_phi_u.reinit(n_q_points, n_dofs);
 
@@ -346,37 +345,38 @@ NavierStokesScratchData<dim>::reinit(
       this->JxW[q] = this->fe_values.JxW(q);
       for (unsigned int k = 0; k < n_dofs; ++k)
         {
-          // Velocity
-          this->phi_u[q][k]      = this->fe_values[velocities].value(k, q);
-          this->div_phi_u[q][k]  = this->fe_values[velocities].divergence(k, q);
-          this->grad_phi_u[q][k] = this->fe_values[velocities].gradient(k, q);
-          this->hess_phi_u[q][k] = this->fe_values[velocities].hessian(k, q);
-          for (int d = 0; d < dim; ++d)
-            this->laplacian_phi_u[q][k][d] = trace(this->hess_phi_u[q][k][d]);
+          // Each shape function only has one non-zero component. The other
+          // entries of the tables are set to zero when they are allocated.
+          const unsigned int component = components[k];
 
-          // In the VANS momentum equations, the viscous stress tensor
-          // includes the gradient of the divergence of the velocity, ∇(∇·u) =
-          // ∂i(∂juj). This results in a term ∂i(∂jδuj), which we compute here
-          // when assembling VANS-specific contributions (gated by
-          // gather_void_fraction).
-          if (gather_void_fraction)
+          if (component < dim)
             {
-              this->gradient_divergence_phi_u[q][k] = 0;
-              // Compute term ∂j(∂iδuj) = ∂i(∂jδuj) to be used in the strong
-              // Jacobian of the VANS momentum equations
+              // Velocity
+              const Tensor<1, dim> &gradient = this->fe_values.shape_grad(k, q);
+              const Tensor<2, dim> &hessian =
+                this->fe_values.shape_hessian(k, q);
 
-              for (int d1 = 0; d1 < dim; ++d1)
-                {
-                  for (int d2 = 0; d2 < dim; ++d2)
-                    {
-                      this->gradient_divergence_phi_u[q][k][d1] +=
-                        (this->hess_phi_u[q][k][d2][d1][d2]);
-                    }
-                }
+              this->phi_u[q][k][component] = this->fe_values.shape_value(k, q);
+              this->grad_phi_u[q][k][component]      = gradient;
+              this->div_phi_u[q][k]                  = gradient[component];
+              this->laplacian_phi_u[q][k][component] = trace(hessian);
+
+              // In the VANS momentum equations, the viscous stress tensor
+              // includes the gradient of the divergence of the velocity, ∇(∇·u)
+              // = ∂i(∂juj). This results in a term ∂i(∂jδuj) in the strong
+              // Jacobian, which we compute here when assembling VANS-specific
+              // contributions (gated by gather_void_fraction).
+              if (gather_void_fraction)
+                for (int d = 0; d < dim; ++d)
+                  this->gradient_divergence_phi_u[q][k][d] =
+                    hessian[d][component];
             }
-          // Pressure
-          this->phi_p[q][k]      = this->fe_values[pressure].value(k, q);
-          this->grad_phi_p[q][k] = this->fe_values[pressure].gradient(k, q);
+          else
+            {
+              // Pressure
+              this->phi_p[q][k]      = this->fe_values.shape_value(k, q);
+              this->grad_phi_p[q][k] = this->fe_values.shape_grad(k, q);
+            }
         }
     }
 
@@ -388,45 +388,27 @@ NavierStokesScratchData<dim>::reinit(
       n_faces_q_points = fe_face_values.get_quadrature().size();
       boundary_face_id = std::vector<unsigned int>(n_faces);
 
-      face_JxW.reinit(n_faces, n_faces_q_points);
+      // The size of the face fields only depends on the shape of the cell and
+      // on the face quadrature: they are kept from one cell to the next.
+      if (face_JxW.size(0) != n_faces || face_JxW.size(1) != n_faces_q_points)
+        {
+          face_JxW.reinit(n_faces, n_faces_q_points);
 
-      // Velocity and pressure values
-      // First vector is face number, second quadrature point
-      this->face_velocity_values = std::vector<std::vector<Tensor<1, dim>>>(
-        n_faces, std::vector<Tensor<1, dim>>(n_faces_q_points));
+          // Velocity values
+          // First vector is face number, second quadrature point
+          this->face_velocity_values = std::vector<std::vector<Tensor<1, dim>>>(
+            n_faces, std::vector<Tensor<1, dim>>(n_faces_q_points));
+          this->face_velocity_gradients =
+            std::vector<std::vector<Tensor<2, dim>>>(
+              n_faces, std::vector<Tensor<2, dim>>(n_faces_q_points));
 
-      this->face_velocity_divergences =
-        std::vector<std::vector<double>>(n_faces,
-                                         std::vector<double>(n_faces_q_points));
+          this->face_normal.reinit(n_faces, n_faces_q_points);
+          this->face_quadrature_points = std::vector<std::vector<Point<dim>>>(
+            n_faces, std::vector<Point<dim>>(n_faces_q_points));
 
-      this->face_velocity_gradients = std::vector<std::vector<Tensor<2, dim>>>(
-        n_faces, std::vector<Tensor<2, dim>>(n_faces_q_points));
-
-      this->face_velocity_laplacians = std::vector<std::vector<Tensor<1, dim>>>(
-        n_faces, std::vector<Tensor<1, dim>>(n_faces_q_points));
-
-      this->face_pressure_values =
-        std::vector<std::vector<double>>(n_faces,
-                                         std::vector<double>(n_faces_q_points));
-
-      this->face_pressure_gradients = std::vector<std::vector<Tensor<1, dim>>>(
-        n_faces, std::vector<Tensor<1, dim>>(n_faces_q_points));
-
-      this->face_normal.reinit(n_faces, n_faces_q_points);
-
-      this->face_quadrature_points = std::vector<std::vector<Point<dim>>>(
-        n_faces, std::vector<Point<dim>>(n_faces_q_points));
-
-      this->face_div_phi_u.reinit(n_faces, n_faces_q_points, n_dofs);
-
-      this->face_phi_u.reinit(n_faces, n_faces_q_points, n_dofs);
-      this->face_hess_phi_u.reinit(n_faces, n_faces_q_points, n_dofs);
-
-      this->face_laplacian_phi_u.reinit(n_faces, n_faces_q_points, n_dofs);
-
-      this->face_grad_phi_u.reinit(n_faces, n_faces_q_points, n_dofs);
-      this->face_phi_p.reinit(n_faces, n_faces_q_points, n_dofs);
-      this->face_grad_phi_p.reinit(n_faces, n_faces_q_points, n_dofs);
+          this->face_phi_u.reinit(n_faces, n_faces_q_points, n_dofs);
+          this->face_grad_phi_u.reinit(n_faces, n_faces_q_points, n_dofs);
+        }
 
       for (const auto face : cell->face_indices())
         {
@@ -440,19 +422,11 @@ NavierStokesScratchData<dim>::reinit(
               // First vector is face number, second quadrature point, third
               // DOF
 
-              // Gather velocity (values, gradient and laplacian)
+              // Gather velocity (values and gradient)
               this->fe_face_values[velocities].get_function_values(
                 current_solution, this->face_velocity_values[face]);
               this->fe_face_values[velocities].get_function_gradients(
                 current_solution, this->face_velocity_gradients[face]);
-              this->fe_face_values[velocities].get_function_laplacians(
-                current_solution, this->face_velocity_laplacians[face]);
-
-              // Gather pressure (values, gradient)
-              this->fe_face_values[pressure].get_function_values(
-                current_solution, this->face_pressure_values[face]);
-              this->fe_face_values[pressure].get_function_gradients(
-                current_solution, this->face_pressure_gradients[face]);
 
               for (unsigned int q = 0; q < n_faces_q_points; ++q)
                 {
@@ -463,23 +437,15 @@ NavierStokesScratchData<dim>::reinit(
                     this->fe_face_values.quadrature_point(q);
                   for (const unsigned int k : fe_face_values.dof_indices())
                     {
-                      // Velocity
-                      this->face_phi_u[face][q][k] =
-                        this->fe_face_values[velocities].value(k, q);
-                      this->face_div_phi_u[face][q][k] =
-                        this->fe_face_values[velocities].divergence(k, q);
-                      this->face_grad_phi_u[face][q][k] =
-                        this->fe_face_values[velocities].gradient(k, q);
-                      this->face_hess_phi_u[face][q][k] =
-                        this->fe_face_values[velocities].hessian(k, q);
-                      for (int d = 0; d < dim; ++d)
-                        this->face_laplacian_phi_u[face][q][k][d] =
-                          trace(this->face_hess_phi_u[face][q][k][d]);
-                      // Pressure
-                      this->face_phi_p[face][q][k] =
-                        this->fe_face_values[pressure].value(k, q);
-                      this->face_grad_phi_p[face][q][k] =
-                        this->fe_face_values[pressure].gradient(k, q);
+                      const unsigned int component = components[k];
+
+                      if (component < dim)
+                        {
+                          this->face_phi_u[face][q][k][component] =
+                            this->fe_face_values.shape_value(k, q);
+                          this->face_grad_phi_u[face][q][k][component] =
+                            this->fe_face_values.shape_grad(k, q);
+                        }
                     }
                 }
             }

@@ -824,7 +824,6 @@ public:
   // Shape functions
   Table<2, double>         div_phi_u;
   Table<2, Tensor<1, dim>> phi_u;
-  Table<2, Tensor<3, dim>> hess_phi_u;
   Table<2, Tensor<1, dim>> laplacian_phi_u;
   Table<2, Tensor<1, dim>> gradient_divergence_phi_u;
   Table<2, Tensor<2, dim>> grad_phi_u;
@@ -982,24 +981,15 @@ public:
   std::vector<std::vector<Point<dim>>> face_quadrature_points;
   Table<2, Tensor<1, dim>>             face_normal;
 
-  // Velocity and pressure values
+  // Velocity values
   // First vector is face number, second quadrature point
   std::vector<std::vector<Tensor<1, dim>>> face_velocity_values;
-  std::vector<std::vector<double>>         face_velocity_divergences;
   std::vector<std::vector<Tensor<2, dim>>> face_velocity_gradients;
-  std::vector<std::vector<Tensor<1, dim>>> face_velocity_laplacians;
-  std::vector<std::vector<double>>         face_pressure_values;
-  std::vector<std::vector<Tensor<1, dim>>> face_pressure_gradients;
 
   // Shape functions
   // First vector is face number, second quadrature point, third DOF
-  Table<3, double>         face_div_phi_u;
   Table<3, Tensor<1, dim>> face_phi_u;
-  Table<3, Tensor<3, dim>> face_hess_phi_u;
-  Table<3, Tensor<1, dim>> face_laplacian_phi_u;
   Table<3, Tensor<2, dim>> face_grad_phi_u;
-  Table<3, double>         face_phi_p;
-  Table<3, Tensor<1, dim>> face_grad_phi_p;
 
   /// SDIRK Butcher table with coefficients for the SDIRK time-stepping method
   SDIRKTable sdirk_table;
