@@ -376,15 +376,14 @@ CLSAssemblerDCDDStabilization<dim>::assemble_matrix(
       // Assemble DCDD shock capturing contributions
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
-          const auto grad_phi_phase_i = scratch_data.grad_phi[q][i];
+          // The directionality tensor is symmetric
+          const Tensor<1, dim> dcdd_grad_phi_phase_i =
+            nu_dcdd * JxW * (dir_tensor * scratch_data.grad_phi[q][i]);
 
           for (unsigned int j = 0; j < n_dofs; ++j)
             {
-              const auto grad_phi_phase_j = scratch_data.grad_phi[q][j];
               local_matrix(i, j) +=
-                (nu_dcdd * scalar_product(grad_phi_phase_i,
-                                          dir_tensor * grad_phi_phase_j)) *
-                JxW;
+                dcdd_grad_phi_phase_i * scratch_data.grad_phi[q][j];
             }
         }
     }
