@@ -323,6 +323,9 @@ FluidDynamicsBlock<dim>::assemble_local_system_matrix(
     this->forcing_function,
     this->flow_control.get_beta(),
     this->simulation_parameters.stabilization.pressure_scaling_factor);
+  if (this->simulation_parameters.ale.enabled())
+    scratch_data.reinit_ale(this->simulation_parameters.ale);
+
   if (this->simulation_parameters.multiphysics.CLS)
     {
       const DoFHandler<dim> &dof_handler_cls =
@@ -482,6 +485,9 @@ FluidDynamicsBlock<dim>::assemble_local_system_rhs(
     this->forcing_function,
     this->flow_control.get_beta(),
     this->simulation_parameters.stabilization.pressure_scaling_factor);
+
+  if (this->simulation_parameters.ale.enabled())
+    scratch_data.reinit_ale(this->simulation_parameters.ale);
 
   if (this->simulation_parameters.multiphysics.CLS)
     {

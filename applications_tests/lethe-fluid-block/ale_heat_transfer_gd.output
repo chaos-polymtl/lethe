@@ -1,0 +1,19 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       256
+   Number of degrees of freedom: 2467
+   Volume of triangulation:      1.000000e-03
+   Number of thermal degrees of freedom: 289
+Temperature statistics on fluid: 
+	     Min: 1.422650e+01
+	     Max: 4.577350e+01
+	 Average: 3.000000e+01
+	 Std-Dev: 4.082483e+00
+
+*****************************
+Steady iteration:        1/1
+*****************************
+Temperature statistics on fluid: 
+	     Min: 1.254750e+01
+	     Max: 4.998800e+01
+	 Average: 4.305942e+01
+	 Std-Dev: 9.687577e+00
