@@ -17,25 +17,25 @@ Transient iteration: 1        Time: 0.0005   Time step: 0.0005   CFL: 0
 *******************************************************************************
 
 *******************************************************************************
-Transient iteration: 2        Time: 0.001    Time step: 0.0005   CFL: 0.342862
+Transient iteration: 2        Time: 0.001    Time step: 0.0005   CFL: 0.241185
 *******************************************************************************
-   Number of active cells:       3886
-   Number of degrees of freedom: 12540
+   Number of active cells:       3892
+   Number of degrees of freedom: 12558
    Volume of triangulation:      3.400000e+01
-   Number of Cahn-Hilliard degrees of freedom: 8360
+   Number of Cahn-Hilliard degrees of freedom: 8372
 
 *******************************************************************************
-Transient iteration: 3        Time: 0.0015   Time step: 0.0005   CFL: 0.76523 
+Transient iteration: 3        Time: 0.0015   Time step: 0.0005   CFL: 0.744447
 *******************************************************************************
-   Number of active cells:       3907
-   Number of degrees of freedom: 12585
+   Number of active cells:       3895
+   Number of degrees of freedom: 12555
    Volume of triangulation:      3.400000e+01
-   Number of Cahn-Hilliard degrees of freedom: 8390
+   Number of Cahn-Hilliard degrees of freedom: 8370
 
 *******************************************************************************
-Transient iteration: 4        Time: 0.002    Time step: 0.0005   CFL: 0.761194
+Transient iteration: 4        Time: 0.002    Time step: 0.0005   CFL: 0.768066
 *******************************************************************************
-   Number of active cells:       3919
-   Number of degrees of freedom: 12642
+   Number of active cells:       3940
+   Number of degrees of freedom: 12711
    Volume of triangulation:      3.400000e+01
-   Number of Cahn-Hilliard degrees of freedom: 8428
+   Number of Cahn-Hilliard degrees of freedom: 8474
