@@ -1392,6 +1392,14 @@ BlockNavierStokesAssemblerNonNewtonianCore<dim>::assemble_matrix(
       // Store JxW in local variable for faster access;
       const double JxW = JxW_vec[q];
 
+      const Tensor<2, dim> shear_rate =
+        velocity_gradient + transpose(velocity_gradient);
+
+      // The lower bound prevents a division by zero where the fluid is not
+      // sheared
+      const double shear_rate_magnitude =
+        std::max(calculate_shear_rate_magnitude(shear_rate), 1e-3);
+
       // We loop over the column first to prevent recalculation
       // of the strong jacobian in the inner loop
       for (unsigned int j = 0; j < n_dofs; ++j)
@@ -1425,6 +1433,10 @@ BlockNavierStokesAssemblerNonNewtonianCore<dim>::assemble_matrix(
               double local_matrix_ij =
                 kinematic_viscosity[q] *
                   scalar_product(grad_phi_u_j_non_newtonian, grad_phi_u_i) +
+                0.5 * scratch_data.grad_kinematic_viscosity_shear_rate[q] /
+                  shear_rate_magnitude *
+                  scalar_product(grad_phi_u_j_non_newtonian, shear_rate) *
+                  scalar_product(shear_rate, grad_phi_u_i) +
                 velocity_gradient_x_phi_u_j[j] * phi_u_i +
                 grad_phi_u_j_x_velocity[j] * phi_u_i - div_phi_u_i * phi_p_j -
                 // Continuity
