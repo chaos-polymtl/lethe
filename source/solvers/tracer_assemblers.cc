@@ -117,6 +117,9 @@ TracerAssemblerCore<dim>::assemble_matrix(
           const double         &phi_C_i      = scratch_data.phi[q][i];
           const Tensor<1, dim> &grad_phi_C_i = scratch_data.grad_phi[q][i];
 
+          // The directionality tensor is symmetric
+          const Tensor<1, dim> dcdd_grad_phi_C_i = dcdd_factor * grad_phi_C_i;
+
           for (unsigned int j = 0; j < n_dofs; ++j)
             {
               const Tensor<1, dim> &grad_phi_C_j = scratch_data.grad_phi[q][j];
@@ -132,11 +135,9 @@ TracerAssemblerCore<dim>::assemble_matrix(
 
               // DCDD shock-capturing
               local_matrix(i, j) +=
-                (vdcdd *
-                   scalar_product(grad_phi_C_i, dcdd_factor * grad_phi_C_j) +
+                (vdcdd * (dcdd_grad_phi_C_i * grad_phi_C_j) +
                  d_vdcdd * (grad_phi_C_j * r) *
-                   scalar_product(grad_phi_C_i,
-                                  dcdd_factor * tracer_gradient)) *
+                   (dcdd_grad_phi_C_i * tracer_gradient)) *
                 JxW;
             }
         }
