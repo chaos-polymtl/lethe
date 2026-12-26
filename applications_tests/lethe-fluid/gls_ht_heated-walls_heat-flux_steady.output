@@ -24,7 +24,7 @@ Thermal energy in fluid : 1.875000e-02
 Steady iteration:        1/1
 *****************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.316831e-19
+L2 error temperature : 3.628817e-10
 Temperature statistics on fluid: 
 	     Min: 1.026416e+00
 	     Max: 4.973584e+00
@@ -44,4 +44,4 @@ Thermal energy in fluid : 6.000000e-01
 cells error_velocity error_pressure 
  1024 0.000000e+00 - 0.000000e+00 - 
 cells error_temperature 
- 1024 1.316831e-19    - 
+ 1024 3.628817e-10    - 

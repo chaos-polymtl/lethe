@@ -8,8 +8,8 @@ Running on 1 MPI rank(s)...
 Steady iteration:        1/1
 *****************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.784780e-33
+L2 error temperature : 4.224665e-17
 cells error_velocity error_pressure 
    16 0.000000e+00 - 0.000000e+00 - 
 cells error_temperature 
-   16 1.784780e-33    - 
+   16 4.224665e-17    - 

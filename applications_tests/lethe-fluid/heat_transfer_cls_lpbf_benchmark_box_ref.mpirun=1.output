@@ -22,7 +22,7 @@ Temperature statistics on fluid:
 	     Min: 2.980000e+02
 	     Max: 2.043375e+03
 	 Average: 3.060203e+02
-	 Std-Dev: 7.686956e+01
+	 Std-Dev: 7.686957e+01
 
 ----------------------
 CLS Mass Conservation
@@ -37,7 +37,7 @@ Temperature statistics on fluid:
 	     Min: 2.980000e+02
 	     Max: 2.071497e+03
 	 Average: 3.062592e+02
-	 Std-Dev: 7.851711e+01
+	 Std-Dev: 7.851712e+01
 
 ----------------------
 CLS Mass Conservation
@@ -52,7 +52,7 @@ Temperature statistics on fluid:
 	     Min: 2.980000e+02
 	     Max: 2.098828e+03
 	 Average: 3.064979e+02
-	 Std-Dev: 8.015404e+01
+	 Std-Dev: 8.015405e+01
 
 ----------------------
 CLS Mass Conservation
@@ -65,9 +65,9 @@ Transient iteration: 34       Time: 6.612e-06 Time step: 2e-07    CFL: 0.0028633
 **********************************************************************************
 Temperature statistics on fluid: 
 	     Min: 2.980000e+02
-	     Max: 2.125449e+03
+	     Max: 2.125450e+03
 	 Average: 3.067359e+02
-	 Std-Dev: 8.177316e+01
+	 Std-Dev: 8.177317e+01
 
 ----------------------
 CLS Mass Conservation

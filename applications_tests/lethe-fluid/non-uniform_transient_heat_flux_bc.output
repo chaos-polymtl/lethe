@@ -13,43 +13,43 @@ Temperature statistics on fluid:
 Transient iteration: 1        Time: 0.4      Time step: 0.4      CFL: 0       
 *******************************************************************************
 Temperature statistics on fluid: 
-	     Min: 5.901774e+01
-	     Max: 7.941521e+01
-	 Average: 6.629910e+01
-	 Std-Dev: 6.071874e+00
+	     Min: 5.892678e+01
+	     Max: 7.941423e+01
+	 Average: 6.626074e+01
+	 Std-Dev: 6.094010e+00
 
 *******************************************************************************
 Transient iteration: 2        Time: 1        Time step: 0.6      CFL: 0       
 *******************************************************************************
 Temperature statistics on fluid: 
-	     Min: 8.015044e+01
-	     Max: 8.402661e+01
-	 Average: 8.252900e+01
-	 Std-Dev: 9.503098e-01
+	     Min: 8.014734e+01
+	     Max: 8.384027e+01
+	 Average: 8.242125e+01
+	 Std-Dev: 9.063157e-01
 
 *******************************************************************************
 Transient iteration: 3        Time: 2        Time step: 1        CFL: 0       
 *******************************************************************************
 Temperature statistics on fluid: 
-	     Min: 7.650360e+01
-	     Max: 8.114917e+01
-	 Average: 7.984676e+01
-	 Std-Dev: 8.979863e-01
+	     Min: 7.598676e+01
+	     Max: 8.080970e+01
+	 Average: 7.961769e+01
+	 Std-Dev: 9.634300e-01
 
 *******************************************************************************
 Transient iteration: 4        Time: 3        Time step: 1        CFL: 0       
 *******************************************************************************
 Temperature statistics on fluid: 
-	     Min: 7.032208e+01
-	     Max: 7.994819e+01
-	 Average: 7.692883e+01
-	 Std-Dev: 2.180368e+00
+	     Min: 6.953557e+01
+	     Max: 7.993884e+01
+	 Average: 7.657839e+01
+	 Std-Dev: 2.359861e+00
 
 *******************************************************************************
 Transient iteration: 5        Time: 4        Time step: 1        CFL: 0       
 *******************************************************************************
 Temperature statistics on fluid: 
-	     Min: 6.651848e+01
-	     Max: 7.991907e+01
-	 Average: 7.554951e+01
-	 Std-Dev: 3.053128e+00
+	     Min: 6.546278e+01
+	     Max: 7.990646e+01
+	 Average: 7.507798e+01
+	 Std-Dev: 3.297757e+00

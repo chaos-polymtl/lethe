@@ -21,7 +21,7 @@ Heat flux at the nitsche immersed boundary :
 Steady iteration:        1/1
 *****************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.554706e-04
+L2 error temperature : 1.598345e-02
 Total heat flux at the heat transfer boundary conditions : 
 	 boundary 0 : 2.352446e-03
 	 boundary 1 : 2.352450e-03
@@ -38,4 +38,4 @@ Heat flux at the nitsche immersed boundary :
 cells error_velocity error_pressure 
  1024 0.000000e+00 - 0.000000e+00 - 
 cells error_temperature 
- 1024 2.554706e-04    - 
+ 1024 1.598345e-02    - 

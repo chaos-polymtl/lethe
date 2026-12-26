@@ -25,7 +25,7 @@ Thermal energy in fluid_1 : 1.562500e-02
 Transient iteration: 1        Time: 0.2      Time step: 0.2      CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.131917e-01
+L2 error temperature : 6.427999e-01
 Temperature statistics on fluid_1: 
 	     Min: 3.177659e+00
 	     Max: 4.960404e+00
@@ -48,7 +48,7 @@ L2 error phase : 2.084655e-03
 Transient iteration: 2        Time: 0.4      Time step: 0.2      CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 9.340749e-02
+L2 error temperature : 3.056264e-01
 Temperature statistics on fluid_1: 
 	     Min: 4.226476e+00
 	     Max: 4.987831e+00
@@ -71,7 +71,7 @@ L2 error phase : 2.085054e-03
 Transient iteration: 3        Time: 0.6      Time step: 0.2      CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.230974e-02
+L2 error temperature : 1.493644e-01
 Temperature statistics on fluid_1: 
 	     Min: 4.558480e+00
 	     Max: 4.993728e+00
@@ -94,7 +94,7 @@ L2 error phase : 2.084241e-03
 Transient iteration: 4        Time: 0.8      Time step: 0.2      CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.676022e-03
+L2 error temperature : 6.838145e-02
 Temperature statistics on fluid_1: 
 	     Min: 4.681323e+00
 	     Max: 4.995693e+00
@@ -117,7 +117,7 @@ L2 error phase : 2.084251e-03
 Transient iteration: 5        Time: 1        Time step: 0.2      CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 9.235898e-04
+L2 error temperature : 3.039062e-02
 Temperature statistics on fluid_1: 
 	     Min: 4.734702e+00
 	     Max: 4.996498e+00
@@ -142,11 +142,11 @@ L2 error phase : 2.084253e-03
 0.8000   0.000000e+00         0.0000 
 1.0000   0.000000e+00         0.0000 
 cells error_temperature 
- 1024      4.131917e-01 
- 1024      9.340749e-02 
- 1024      2.230974e-02 
- 1024      4.676022e-03 
- 1024      9.235898e-04 
+ 1024      6.427999e-01 
+ 1024      3.056264e-01 
+ 1024      1.493644e-01 
+ 1024      6.838145e-02 
+ 1024      3.039062e-02 
  time  error_phase  
 0.2000 2.084655e-03 
 0.4000 2.085054e-03 

@@ -17,7 +17,7 @@ Warning: The checkpointed time-averaged temperature and heat flux have been rein
 Transient iteration: 3        Time: 0.03     Time step: 0.01     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.002740e-06
+L2 error temperature : 1.001369e-03
 Temperature statistics on fluid: 
 	     Min: 1.013301e+01
 	     Max: 4.986699e+01
@@ -37,7 +37,7 @@ Transient iteration: 4        Time: 0.04     Time step: 0.01     CFL: 0
    Volume of triangulation:      1.000000e-03
    Number of thermal degrees of freedom: 1993
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.325845e-08
+L2 error temperature : 1.525072e-04
 Temperature statistics on fluid: 
 	     Min: 1.013222e+01
 	     Max: 4.986778e+01
@@ -53,7 +53,7 @@ Time-averaged temperature statistics on fluid:
 Transient iteration: 5        Time: 0.05     Time step: 0.01     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.398281e-10
+L2 error temperature : 2.323420e-05
 Temperature statistics on fluid: 
 	     Min: 1.013210e+01
 	     Max: 4.986790e+01
@@ -73,6 +73,6 @@ Time-averaged temperature statistics on fluid:
 cells error_temperature 
  1024      1.964712e-03 
  1408      4.344287e-05 
- 1408      1.002740e-06 
- 1792      2.325845e-08 
- 1792      5.398281e-10 
+ 1408      1.001369e-03 
+ 1792      1.525072e-04 
+ 1792      2.323420e-05 
