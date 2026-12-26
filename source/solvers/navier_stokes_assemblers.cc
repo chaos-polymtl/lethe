@@ -730,6 +730,7 @@ GLSNavierStokesAssemblerNonNewtonianCore<dim>::assemble_matrix(
 
       std::vector<Tensor<1, dim>> grad_phi_u_j_x_velocity(n_dofs);
       std::vector<Tensor<1, dim>> velocity_gradient_x_phi_u_j(n_dofs);
+      std::vector<double>         shear_rate_x_grad_phi_u(n_dofs);
 
 
       // We loop over the column first to prevent recalculation
@@ -755,13 +756,24 @@ GLSNavierStokesAssemblerNonNewtonianCore<dim>::assemble_matrix(
           // Store these temporary products in auxiliary variables for speed
           grad_phi_u_j_x_velocity[j]     = grad_phi_u_j * advective_velocity;
           velocity_gradient_x_phi_u_j[j] = velocity_gradient * phi_u_j;
+          shear_rate_x_grad_phi_u[j] = scalar_product(shear_rate, grad_phi_u_j);
         }
 
       shear_rate_magnitude =
         shear_rate_magnitude > 1e-3 ? shear_rate_magnitude : 1e-3;
 
+      // Coefficient of the Jacobian of the viscosity. The shear rate is
+      // symmetric, so that its contraction with the shear rate of a shape
+      // function is twice its contraction with the gradient of this function,
+      // which cancels the 0.5 of the derivative of the shear rate magnitude.
+      const double viscosity_jacobian_coefficient =
+        scratch_data.grad_kinematic_viscosity_shear_rate[q] /
+        shear_rate_magnitude;
+
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
+          const unsigned int component_i = scratch_data.components[i];
+
           const auto &phi_u_i      = scratch_data.phi_u[q][i];
           const auto &grad_phi_u_i = scratch_data.grad_phi_u[q][i];
           const auto &div_phi_u_i  = scratch_data.div_phi_u[q][i];
@@ -776,40 +788,56 @@ GLSNavierStokesAssemblerNonNewtonianCore<dim>::assemble_matrix(
 
           for (unsigned int j = 0; j < n_dofs; ++j)
             {
-              const auto &phi_u_j      = scratch_data.phi_u[q][j];
-              const auto &grad_phi_u_j = scratch_data.grad_phi_u[q][j];
-              const auto &div_phi_u_j  = scratch_data.div_phi_u[q][j];
+              const unsigned int component_j = scratch_data.components[j];
 
-              const auto &grad_phi_u_j_non_newtonian =
-                grad_phi_u_j + transpose(grad_phi_u_j);
-
-              const auto &phi_p_j =
-                pressure_scaling_factor * scratch_data.phi_p[q][j];
-
+              const auto &phi_u_j    = scratch_data.phi_u[q][j];
               const auto &strong_jac = strong_jacobian_vec[q][j];
 
-              double local_matrix_ij =
-                kinematic_viscosity *
-                  scalar_product(grad_phi_u_j_non_newtonian, grad_phi_u_i) +
-                0.5 * scratch_data.grad_kinematic_viscosity_shear_rate[q] /
-                  shear_rate_magnitude *
-                  scalar_product(grad_phi_u_j_non_newtonian, shear_rate) *
-                  scalar_product(shear_rate, grad_phi_u_i) +
-                velocity_gradient_x_phi_u_j[j] * phi_u_i +
-                grad_phi_u_j_x_velocity[j] * phi_u_i - div_phi_u_i * phi_p_j +
-                mass_source * phi_u_j * phi_u_i +
-                // Continuity
-                phi_p_i * div_phi_u_j;
+              double local_matrix_ij = 0;
 
-              // PSPG GLS term
-              local_matrix_ij += tau * (strong_jac * grad_phi_p_i);
+              if (component_i == dim)
+                {
+                  // Continuity
+                  local_matrix_ij += phi_p_i * scratch_data.div_phi_u[q][j];
+
+                  // PSPG GLS term
+                  local_matrix_ij += tau * (strong_jac * grad_phi_p_i);
+                }
+              else if (component_j == dim)
+                {
+                  local_matrix_ij -= div_phi_u_i * pressure_scaling_factor *
+                                     scratch_data.phi_p[q][j];
+                }
+              else
+                {
+                  const auto &grad_phi_u_j = scratch_data.grad_phi_u[q][j];
+
+                  // The gradient of a shape function only has one non-zero row,
+                  // the row of its component.
+                  local_matrix_ij +=
+                    kinematic_viscosity *
+                      (grad_phi_u_j[component_j][component_i] *
+                       grad_phi_u_i[component_i][component_j]) +
+                    viscosity_jacobian_coefficient *
+                      shear_rate_x_grad_phi_u[j] * shear_rate_x_grad_phi_u[i] +
+                    velocity_gradient_x_phi_u_j[j] * phi_u_i +
+                    grad_phi_u_j_x_velocity[j] * phi_u_i;
+
+                  if (component_i == component_j)
+                    {
+                      local_matrix_ij +=
+                        kinematic_viscosity * (grad_phi_u_j[component_j] *
+                                               grad_phi_u_i[component_i]) +
+                        mass_source * phi_u_j * phi_u_i;
+                    }
+                }
 
               // The jacobian matrix for the SUPG formulation
               // currently does not include the jacobian of the stabilization
               // parameter tau. Our experience has shown that does not alter the
               // number of newton iteration for convergence, but greatly
               // simplifies assembly.
-              if (SUPG)
+              if (SUPG && component_i < dim)
                 {
                   local_matrix_ij +=
                     tau * (strong_jac * grad_phi_u_i_x_velocity +
@@ -1185,12 +1213,20 @@ GLSNavierStokesAssemblerBDF<dim>::assemble_matrix(
 
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
-          const Tensor<1, dim> &phi_u_i = scratch_data.phi_u[q][i];
+          const unsigned int component_i = scratch_data.components[i];
+
+          // The time derivative only acts on the velocity
+          if (component_i == dim)
+            continue;
+
+          const double mass_i =
+            scratch_data.phi_u[q][i][component_i] * bdf_coefs[0] * JxW[q];
+
           for (unsigned int j = 0; j < n_dofs; ++j)
             {
-              const Tensor<1, dim> &phi_u_j = scratch_data.phi_u[q][j];
-
-              local_matrix(i, j) += phi_u_j * phi_u_i * bdf_coefs[0] * JxW[q];
+              if (scratch_data.components[j] == component_i)
+                local_matrix(i, j) +=
+                  scratch_data.phi_u[q][j][component_i] * mass_i;
             }
         }
     }
