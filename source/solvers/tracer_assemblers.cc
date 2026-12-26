@@ -54,17 +54,19 @@ TracerAssemblerCore<dim>::assemble_matrix(
       // equations (70) and (79), which are adapted for the tracer solver.
 
       // We use the previous concentration for the shock capture if the
-      // simulation is transient
+      // simulation is transient. The gradient is divided by the reference
+      // concentration.
       const Tensor<1, dim> tracer_gradient_for_dcdd =
-        is_steady(method) ? tracer_gradient :
-                            scratch_data.previous_tracer_gradients[q];
+        (is_steady(method) ? tracer_gradient :
+                             scratch_data.previous_tracer_gradients[q]) /
+        scratch_data.dcdd_tracer_reference;
       const double tracer_gradient_for_dcdd_norm =
         tracer_gradient_for_dcdd.norm();
 
       // Shock capturing viscosity term
       const double order = scratch_data.fe_values_tracer.get_fe().degree;
 
-      const double vdcdd = (0.5 * h) * (velocity.norm() * velocity.norm()) *
+      const double vdcdd = (0.5 * h) * velocity.norm() *
                            pow(tracer_gradient_for_dcdd.norm() * h, order);
 
       const double   tolerance = 1e-12;
@@ -72,7 +74,8 @@ TracerAssemblerCore<dim>::assemble_matrix(
       Tensor<1, dim> r =
         tracer_gradient_for_dcdd / (tracer_gradient_for_dcdd_norm + tolerance);
 
-      const Tensor<2, dim> k_corr      = (r * s) * outer_product(s, s);
+      const Tensor<2, dim> k_corr =
+        Utilities::fixed_power<2>(r * s) * outer_product(s, s);
       const Tensor<2, dim> rr          = outer_product(r, r);
       const Tensor<2, dim> dcdd_factor = rr - k_corr;
 
@@ -81,8 +84,9 @@ TracerAssemblerCore<dim>::assemble_matrix(
       // estimation of the derivative of the vdcdd term.
       const double d_vdcdd =
         is_steady(method) ?
-          order * (0.5 * h * h) * (velocity.norm() * velocity.norm()) *
-            pow(tracer_gradient_for_dcdd_norm * h, order - 1) :
+          order * (0.5 * h * h) * velocity.norm() *
+            pow(tracer_gradient_for_dcdd_norm * h, order - 1) /
+            scratch_data.dcdd_tracer_reference :
           0;
 
       // Calculation of the magnitude of the velocity for the
@@ -130,7 +134,7 @@ TracerAssemblerCore<dim>::assemble_matrix(
               local_matrix(i, j) +=
                 (vdcdd *
                    scalar_product(grad_phi_C_i, dcdd_factor * grad_phi_C_j) +
-                 d_vdcdd * grad_phi_C_j.norm() *
+                 d_vdcdd * (grad_phi_C_j * r) *
                    scalar_product(grad_phi_C_i,
                                   dcdd_factor * tracer_gradient)) *
                 JxW;
@@ -182,9 +186,11 @@ TracerAssemblerCore<dim>::assemble_rhs(
       const double JxW = JxW_vec[q];
 
       // We use the previous concentration for the shock capture if the
-      // simulation is transient
+      // simulation is transient. The gradient is divided by the reference
+      // concentration.
       const Tensor<1, dim> tracer_gradient_for_dcdd =
-        is_steady(method) ? tracer_gradient : previous_tracer_gradient;
+        (is_steady(method) ? tracer_gradient : previous_tracer_gradient) /
+        scratch_data.dcdd_tracer_reference;
       const double tracer_gradient_for_dcdd_norm =
         tracer_gradient_for_dcdd.norm();
 
@@ -192,7 +198,7 @@ TracerAssemblerCore<dim>::assemble_rhs(
       const double order = scratch_data.fe_values_tracer.get_fe().degree;
 
 
-      const double vdcdd = (0.5 * h) * (velocity.norm() * velocity.norm()) *
+      const double vdcdd = (0.5 * h) * velocity.norm() *
                            pow(tracer_gradient_for_dcdd_norm * h, order);
 
       const double   tolerance = 1e-12;
@@ -200,7 +206,8 @@ TracerAssemblerCore<dim>::assemble_rhs(
       Tensor<1, dim> r =
         tracer_gradient_for_dcdd / (tracer_gradient_for_dcdd_norm + tolerance);
 
-      const Tensor<2, dim> k_corr      = (r * s) * outer_product(s, s);
+      const Tensor<2, dim> k_corr =
+        Utilities::fixed_power<2>(r * s) * outer_product(s, s);
       const Tensor<2, dim> rr          = outer_product(r, r);
       const Tensor<2, dim> dcdd_factor = rr - k_corr;
 
