@@ -266,6 +266,15 @@ FluidDynamicsBlock<dim>::assemble_system_matrix()
         this->simulation_parameters.multiphysics.cls_parameters.phase_filter);
     }
 
+  if (this->simulation_parameters.multiphysics.heat_transfer)
+    {
+      const DoFHandler<dim> &dof_handler_ht =
+        this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
+      scratch_data.enable_heat_transfer(dof_handler_ht.get_fe(),
+                                        *this->cell_quadrature,
+                                        *this->mapping);
+    }
+
 
   WorkStream::run(
     this->dof_handler->begin_active(),
@@ -335,9 +344,17 @@ FluidDynamicsBlock<dim>::assemble_local_system_matrix(
     {
       const DoFHandler<dim> &dof_handler_ht =
         this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
-      scratch_data.enable_heat_transfer(dof_handler_ht.get_fe(),
-                                        *this->cell_quadrature,
-                                        *this->mapping);
+
+      typename DoFHandler<dim>::active_cell_iterator temperature_cell(
+        &(*(this->triangulation)),
+        cell->level(),
+        cell->index(),
+        &dof_handler_ht);
+
+      scratch_data.reinit_heat_transfer(
+        temperature_cell,
+        this->multiphysics->get_solution(PhysicsID::heat_transfer),
+        this->multiphysics->get_previous_solutions(PhysicsID::heat_transfer));
     }
 
   scratch_data.calculate_physical_properties();
