@@ -795,7 +795,7 @@ Tracer<dim>::calculate_L2_error()
         }
     }
   l2error = Utilities::MPI::sum(l2error, mpi_communicator);
-  return l2error;
+  return std::sqrt(l2error);
 }
 
 template <int dim>
