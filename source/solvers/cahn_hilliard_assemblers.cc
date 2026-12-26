@@ -207,15 +207,15 @@ CahnHilliardAssemblerAngleOfContact<dim>::assemble_matrix(
                   for (unsigned int i = 0; i < scratch_data.n_dofs; ++i)
                     {
                       const double phi_potential_i =
-                        scratch_data.phi_potential[q][i];
+                        scratch_data.phi_face_potential[f][q][i];
 
                       for (unsigned int j = 0; j < scratch_data.n_dofs; ++j)
                         {
                           const Tensor<1, dim> grad_phi_face_phase_j =
                             scratch_data.grad_phi_face_phase[f][q][j];
 
-                          local_matrix(i, j) +=
-                            -lambda * -phi_potential_i * grad_phi_face_phase_j *
+                          local_matrix(i, j) -=
+                            lambda * phi_potential_i * grad_phi_face_phase_j *
                             face_phase_grad_value *
                             std::cos(angle_of_contact * M_PI / 180.0) *
                             (1.0 / (face_phase_grad_value.norm() +
@@ -269,7 +269,7 @@ CahnHilliardAssemblerAngleOfContact<dim>::assemble_rhs(
                   for (unsigned int i = 0; i < scratch_data.n_dofs; ++i)
                     {
                       const double phi_potential_i =
-                        scratch_data.phi_potential[q][i];
+                        scratch_data.phi_face_potential[f][q][i];
 
                       local_rhs(i) +=
                         lambda * phi_potential_i *
@@ -321,14 +321,14 @@ CahnHilliardAssemblerFreeAngle<dim>::assemble_matrix(
                   for (unsigned int i = 0; i < scratch_data.n_dofs; ++i)
                     {
                       const double phi_potential_i =
-                        scratch_data.phi_potential[q][i];
+                        scratch_data.phi_face_potential[f][q][i];
 
                       for (unsigned int j = 0; j < scratch_data.n_dofs; ++j)
                         {
                           const Tensor<1, dim> grad_phi_face_phase_j =
                             scratch_data.grad_phi_face_phase[f][q][j];
 
-                          local_matrix(i, j) -= lambda * phi_potential_i *
+                          local_matrix(i, j) += lambda * phi_potential_i *
                                                 grad_phi_face_phase_j *
                                                 face_normal * JxW_face;
                         }
@@ -376,9 +376,9 @@ CahnHilliardAssemblerFreeAngle<dim>::assemble_rhs(
                   for (unsigned int i = 0; i < scratch_data.n_dofs; ++i)
                     {
                       const double phi_potential_i =
-                        scratch_data.phi_potential[q][i];
+                        scratch_data.phi_face_potential[f][q][i];
 
-                      local_rhs(i) += lambda * phi_potential_i *
+                      local_rhs(i) -= lambda * phi_potential_i *
                                       face_phase_grad_value * face_normal *
                                       JxW_face;
                     }
