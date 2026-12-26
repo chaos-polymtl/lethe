@@ -42,14 +42,13 @@ public:
    *
    * @param[in] triangulation The triangulation to access the information of the
    * cells.
-   * @param[in] periodic_boundaries_cells_information Information of periodic
-   * cells used if periodic boundaries are enabled (next parameter).
+   * @param[in] periodic_offset_per_direction Signed periodic offset of the
+   * domain along each direction, or 0 if a direction is not periodic.
    */
   void
   execute_cell_neighbors_search(
     const parallel::distributed::Triangulation<dim> &triangulation,
-    const typename DEM::dem_data_structures<dim>::periodic_boundaries_cells_info
-      &periodic_boundaries_cells_information);
+    const std::array<double, dim> &periodic_offset_per_direction);
 
   /**
    * @brief Execute functions to clear and update the neighbor lists of all the
@@ -57,20 +56,16 @@ public:
    *
    * @param[in] triangulation The triangulation to access the information of the
    * cells.
-   * @param[in] periodic_boundaries_cells_information Information of periodic
-   * cells used if periodic boundaries are enabled (next parameter).
+   * @param[in] periodic_offset_per_direction Signed periodic offset of the
+   * domain along each direction, or 0 if a direction is not periodic.
    */
   void
   update_cell_neighbors(
     const parallel::distributed::Triangulation<dim> &triangulation,
-    const typename DEM::dem_data_structures<dim>::periodic_boundaries_cells_info
-      &periodic_boundaries_cells_information)
+    const std::array<double, dim> &periodic_offset_per_direction)
   {
     cells_local_neighbor_list.clear();
     cells_ghost_neighbor_list.clear();
-    cells_local_periodic_neighbor_list.clear();
-    cells_ghost_periodic_neighbor_list.clear();
-    cells_ghost_local_periodic_neighbor_list.clear();
     total_neighbor_list.clear();
 
     // The background cell candidates of the triangles were found using the
@@ -80,8 +75,7 @@ public:
     filtered_background_cell_candidates_for_each_triangles_of_each_solid_surface
       .clear();
 
-    execute_cell_neighbors_search(triangulation,
-                                  periodic_boundaries_cells_information);
+    execute_cell_neighbors_search(triangulation, periodic_offset_per_direction);
   }
 
   /**
@@ -102,20 +96,20 @@ public:
       &mapped_background_cells_onto_triangles);
 
   /**
-   * @brief Execute functions to update the contact data containers with the new
-   * contact pairs.
+   * @brief Execute functions to update the particle-wall and particle-floating
+   * wall contact containers with the new contact pairs.
    *
    * Call proper functions to remove contact repetitions and to add new contact
    * pairs to the contact containers when particles are exchanged between
-   * processors after the fine search.
-   * Contact pairs are local particle-particle, ghost particle-particle,
-   * particle-wall and particle-floating wall contacts.
+   * processors. The particle-particle contacts are not concerned, since
+   * execute_particle_particle_contact_search() rebuilds their lists.
    */
   void
   update_contacts();
 
   /**
-   * @brief Execute functions to update the particle iterators in local-local
+   * @brief Execute functions to update the particle iterators in the
+   * particle-wall, particle-floating wall, particle-line and particle-point
    * contact containers.
    *
    * This is essential since sort_particles_into_subdomains_and_cells() and
@@ -130,29 +124,31 @@ public:
     const Particles::ParticleHandler<dim> &particle_handler);
 
   /**
-   * @brief Execute the particle-particle broad searches with adaptive sparse
-   * contacts.
+   * @brief Find the particle-particle contacts, periodic contacts included.
    *
-   * Calls proper functions to find the candidates of local and ghost
-   * particle-particle contact pairs and the periodic particle-particle contacts
-   * if required. These contact pairs will be used in the fine search step to
-   * investigate if they are in contact.
-   * It checks if the adaptive sparse contacts is enabled and use proper
-   * functions.
+   * The local-local and local-ghost contact lists are rebuilt with all the
+   * pairs of particles of neighbor cells that are closer than the neighborhood
+   * threshold. The history of the contacts of the previous lists is kept,
+   * except when the tangential displacements must be cleared, e.g. after a load
+   * balancing. With adaptive sparse contacts, the contacts are not searched
+   * between two cells that are not mobile.
    *
    * @param[in] triangulation The triangulation to access the information of the
    * cells.
-   * @param[in,out] particle_handler Storage of particles and their accessor
-   * functions.
-   * @param[in] sparse_particle_contact_object Allow to check the mobility
-   * status of cells.
+   * @param[in] particle_handler Storage of particles and their accessor
+   * functions. The particles must be sorted in cells and the ghost particles
+   * exchanged.
+   * @param[in] sparse_contacts_object Allow to check the mobility status of
+   * cells. It is only used if the adaptive sparse contacts are enabled.
+   * @param[in] neighborhood_threshold_squared Square of the largest distance
+   * between the centers of two particles of the lists.
    */
   void
-  execute_particle_particle_broad_search(
-    const Triangulation<dim>                &triangulation,
-    dealii::Particles::ParticleHandler<dim> &particle_handler,
-    const AdaptiveSparseContacts<dim, PropertiesIndex>
-      &sparse_particle_contact_object);
+  execute_particle_particle_contact_search(
+    const Triangulation<dim>                           &triangulation,
+    const Particles::ParticleHandler<dim>              &particle_handler,
+    const AdaptiveSparseContacts<dim, PropertiesIndex> &sparse_contacts_object,
+    const double neighborhood_threshold_squared);
 
   /**
    * @brief Execute the particle-wall broad searches with adaptive sparse
@@ -182,17 +178,6 @@ public:
     const double                                      simulation_time,
     const AdaptiveSparseContacts<dim, PropertiesIndex>
       &sparse_particle_contact_object);
-
-  /**
-   * @brief Execute the particle-particles fine searches.
-   *
-   * Executes functions that update the particle contacts pairs containers and
-   * compute the contact information of the collision pairs.
-   *
-   * @param[in] neighborhood_threshold Threshold value of contact detection.
-   */
-  void
-  execute_particle_particle_fine_search(const double neighborhood_threshold);
 
   /**
    * @brief Execute the particle-wall fine searches.
@@ -226,16 +211,6 @@ public:
     const Particles::ParticleHandler<dim> &particle_handler,
     const unsigned int                     solid_index,
     const double                           max_distance_threshold);
-
-  /**
-   * @brief Set the signed periodic offset for every direction.
-   *
-   * @param[in] offset_per_direction Signed periodic offsets of the domain along
-   * every direction, used for determining periodic contacts.
-   */
-  void
-  set_periodic_offset_per_direction(
-    const std::array<double, dim> &offset_per_direction);
 
   /**
    * @brief Return the particle-floating mesh contact container.
@@ -284,7 +259,7 @@ public:
   }
 
   /**
-   * @brief Return the local-local particle contact container.
+   * @brief Return the list of the contacts between two local particles.
    */
   inline ParticleParticleContactList<dim> &
   get_local_adjacent_particles()
@@ -293,39 +268,12 @@ public:
   }
 
   /**
-   * @brief Return the local-ghost particle contact container.
+   * @brief Return the list of the contacts between a local and a ghost particle.
    */
   inline ParticleParticleContactList<dim> &
   get_ghost_adjacent_particles()
   {
     return ghost_adjacent_particles;
-  }
-
-  /**
-   * @brief Return the local-local periodic particle contact container.
-   */
-  inline typename dem_data_structures<dim>::periodic_adjacent_particle_pairs &
-  get_local_local_periodic_adjacent_particles()
-  {
-    return local_local_periodic_adjacent_particles;
-  }
-
-  /**
-   * @brief Return the local-ghost periodic particle contact container.
-   */
-  inline typename dem_data_structures<dim>::periodic_adjacent_particle_pairs &
-  get_local_ghost_periodic_adjacent_particles()
-  {
-    return local_ghost_periodic_adjacent_particles;
-  }
-
-  /**
-   * @brief Return the ghost-local periodic particle contact container.
-   */
-  inline typename dem_data_structures<dim>::periodic_adjacent_particle_pairs &
-  get_ghost_local_periodic_adjacent_particles()
-  {
-    return ghost_local_periodic_adjacent_particles;
   }
 
 private:
@@ -338,29 +286,13 @@ private:
     particle_container;
 
   // Container that shows the local/ghost neighbor cells of all local cells in
-  // the triangulation
+  // the triangulation, periodic neighbors included
   typename dem_data_structures<dim>::cells_total_neighbor_list
     total_neighbor_list;
   typename dem_data_structures<dim>::cells_neighbor_list
     cells_local_neighbor_list;
   typename dem_data_structures<dim>::cells_neighbor_list
     cells_ghost_neighbor_list;
-  typename dem_data_structures<dim>::cells_neighbor_list
-    cells_local_periodic_neighbor_list;
-  typename dem_data_structures<dim>::cells_neighbor_list
-    cells_ghost_periodic_neighbor_list;
-  typename dem_data_structures<dim>::cells_neighbor_list
-    cells_ghost_local_periodic_neighbor_list;
-
-  // Container with all collision candidate particles within adjacent cells
-  typename dem_data_structures<dim>::particle_particle_candidates
-    ghost_local_contact_pair_candidates;
-  typename dem_data_structures<dim>::particle_particle_candidates
-    local_contact_pair_periodic_candidates;
-  typename dem_data_structures<dim>::particle_particle_candidates
-    ghost_contact_pair_periodic_candidates;
-  typename dem_data_structures<dim>::particle_particle_candidates
-    ghost_local_contact_pair_periodic_candidates;
 
   // A vector of candidate background cells for every triangle of every solid
   // surface.
@@ -400,30 +332,10 @@ private:
   typename dem_data_structures<dim>::particle_point_candidates
     particle_points_in_contact;
 
-
-  // Container with all the contact information of adjacent
-  // local/ghost-local for pairwise contact force calculation
+  // Lists of the local-local and local-ghost particle-particle contacts,
+  // periodic contacts included, for the contact force calculation
   ParticleParticleContactList<dim> local_adjacent_particles;
   ParticleParticleContactList<dim> ghost_adjacent_particles;
-  typename dem_data_structures<dim>::periodic_adjacent_particle_pairs
-    local_local_periodic_adjacent_particles;
-  typename dem_data_structures<dim>::periodic_adjacent_particle_pairs
-    local_ghost_periodic_adjacent_particles;
-  typename dem_data_structures<dim>::periodic_adjacent_particle_pairs
-    ghost_local_periodic_adjacent_particles;
-
-  // Containers with other information
-  typename DEM::dem_data_structures<dim>::cell_vector periodic_cells_container;
-
-private:
-  /**
-   * @brief Signed periodic offset of the domain along every direction, used by
-   * the particle-particle fine search to find the nearest periodic image of a
-   * particle.
-   *
-   * Component d is 0 if direction d is not periodic.
-   */
-  std::array<double, dim> periodic_offset_per_direction{};
 };
 
 #endif

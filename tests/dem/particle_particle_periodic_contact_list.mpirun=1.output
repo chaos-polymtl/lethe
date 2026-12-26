@@ -1,0 +1,141 @@
+
+DEAL::2D, one periodic direction
+DEAL::Search 0
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::Search 1
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::Search 2
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::Search 3
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::2D, two periodic directions, refined mesh
+DEAL::Search 0
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::Search 1
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::Search 2
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::Search 3
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::3D, two periodic directions
+DEAL::Search 0
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::Search 1
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::Search 2
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::Search 3
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::3D, three periodic directions
+DEAL::Search 0
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::Search 1
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::Search 2
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::Search 3
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: no
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::3D, domain two cells wide
+DEAL::Search 0
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: yes
+DEAL::Search 1
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: yes
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::Search 2
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: yes
+DEAL::  Some persisting contacts crossed a boundary: yes
+DEAL::Search 3
+DEAL::  Missing pairs: 0
+DEAL::  Wrong pairs: 0
+DEAL::  Wrong histories: 0
+DEAL::  Some contacts are periodic: yes
+DEAL::  Some pairs have several images: yes
+DEAL::  Some persisting contacts crossed a boundary: yes

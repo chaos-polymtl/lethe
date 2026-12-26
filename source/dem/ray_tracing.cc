@@ -190,6 +190,7 @@ RayTracingSolver<dim>::load_balance()
 
   // Update cell neighbors
   find_cell_neighbors<dim, true>(triangulation,
+                                 std::array<double, dim>{},
                                  cells_local_neighbor_list,
                                  cells_ghost_neighbor_list);
 }
@@ -501,7 +502,8 @@ RayTracingSolver<dim>::find_intersection(
 
       // Photons in main cell
       typename Particles::ParticleHandler<dim>::particle_iterator_range
-        photons_in_main_cell = photon_handler.particles_in_cell(*main_cell);
+        photons_in_main_cell =
+          photon_handler.particles_in_cell(main_cell->cell);
 
       // Loop on each photon in the main cell
       for (auto current_photon = photons_in_main_cell.begin();
@@ -543,7 +545,8 @@ RayTracingSolver<dim>::find_intersection(
               // Particle iterators in the current neighboring cell
               typename Particles::ParticleHandler<dim>::particle_iterator_range
                 particle_in_neighboring_cell =
-                  particle_handler.particles_in_cell(*current_neighboring_cell);
+                  particle_handler.particles_in_cell(
+                    current_neighboring_cell->cell);
 
               // This vector will be reused for every line-sphere
               // intersection search. There is maximum 2 intersection points
@@ -710,6 +713,7 @@ RayTracingSolver<dim>::solve()
 
   // Update cell neighbors
   find_cell_neighbors<dim, true>(triangulation,
+                                 std::array<double, dim>{},
                                  cells_local_neighbor_list,
                                  cells_ghost_neighbor_list);
 

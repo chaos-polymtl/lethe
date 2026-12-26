@@ -51,8 +51,8 @@ The ``force chains`` feature enables VTU, PTVU, and PVD files to visualize force
 
 * The force value for each line.
 
-.. warning::
- The force chains feature is not implemented for contact occurring through periodic boundaries. 
+.. note::
+ The force chain of a contact through a periodic boundary is only drawn on one side of the domain. Its line goes from one of the particles to the periodic image of the other one, thus it may extend outside of the domain.
 
 The following video shows force chains for the `Rectangular Hopper example <../../examples/dem/rectangular-hopper/rectangular-hopper.html>`_.
 

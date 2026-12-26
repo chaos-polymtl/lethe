@@ -49,9 +49,8 @@ test()
   DEMContactManager<dim, PropertiesIndex> contact_manager;
 
   // Finding cell neighbors
-  typename dem_data_structures<dim>::periodic_boundaries_cells_info
-    dummy_pbc_info;
-  contact_manager.execute_cell_neighbors_search(triangulation, dummy_pbc_info);
+  contact_manager.execute_cell_neighbors_search(triangulation,
+                                                std::array<double, dim>{});
 
   // Inserting two particles in contact
   Point<3> position1 = {0.4, 0, 0};
@@ -95,15 +94,13 @@ test()
   pit2->get_properties()[PropertiesIndex::omega_z] = 0;
   pit2->get_properties()[PropertiesIndex::mass]    = 1;
 
-  contact_manager.update_local_particles_in_cells(particle_handler);
-
-  // Dummy Adaptive sparse contacts object and particle-particle broad search
+  // Dummy Adaptive sparse contacts object and particle-particle contact search
   AdaptiveSparseContacts<dim, PropertiesIndex> dummy_adaptive_sparse_contacts;
-  contact_manager.execute_particle_particle_broad_search(
-    triangulation, particle_handler, dummy_adaptive_sparse_contacts);
-
-  // Calling fine search
-  contact_manager.execute_particle_particle_fine_search(neighborhood_threshold);
+  contact_manager.execute_particle_particle_contact_search(
+    triangulation,
+    particle_handler,
+    dummy_adaptive_sparse_contacts,
+    neighborhood_threshold);
 
   // Output
   const auto &contacts = contact_manager.get_local_adjacent_particles();

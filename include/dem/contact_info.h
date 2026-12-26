@@ -26,31 +26,6 @@ struct particle_particle_contact_info
 };
 
 /**
- * @brief Derived struct of the base struct particle_particle_contact_info for
- * periodic particle-particle contacts.
- *
- * Adds the iterator to particle_two and a translation vector that brings
- * particle_two into contact with particle_one.
- *
- * The iterator to "particle one" is not stored here. Since all the contacts of
- * a given particle one share the same iterator, it is stored only once in the
- * enclosing adjacency container (see data_containers.h) instead of being
- * duplicated in every contact.
- *
- * periodic_offset is also reused by particle_particle_fine_search as a
- * cache of the nearest periodic image found on a previous call: for a
- * persisting contact this translation is re-validated against the pair's
- * current positions rather than recomputed from scratch on every call, since
- * it practically never changes between fine search calls.
- */
-template <int dim>
-struct periodic_particle_particle_contact_info : particle_particle_contact_info
-{
-  Particles::ParticleIterator<dim> particle_two;
-  Tensor<1, dim>                   periodic_offset;
-};
-
-/**
  * @brief Handle the information related to the calculation of the
  * particle-wall contact forces.
  */

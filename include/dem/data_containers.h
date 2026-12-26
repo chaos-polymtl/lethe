@@ -101,28 +101,6 @@ namespace DEM
       ankerl::unordered_dense::map<global_face_id,
                                    particle_wall_contact_info<dim>>>;
 
-    // <particle id, periodic particle-particle info>
-    using periodic_particle_contact_info = ankerl::unordered_dense::
-      map<types::particle_index, periodic_particle_particle_contact_info<dim>>;
-
-    // Value stored per "particle one" in the adjacency containers below. The
-    // iterator to particle one is shared by all its contacts, so it is stored
-    // once here instead of being duplicated in every particle-particle contact
-    // info. second_particles maps uses each particle two id (key)
-    // to access the contact info (value) between particle one and two.
-    // (particle one iterator, <particle id, periodic particle-particle info>)
-    struct periodic_adjacent_particle_pairs_value
-    {
-      Particles::ParticleIterator<dim> particle_one;
-      periodic_particle_contact_info   second_particles;
-    };
-
-    // <particle id, (particle one iterator, <particle id, periodic
-    // particle-particle info>)>
-    using periodic_adjacent_particle_pairs =
-      ankerl::unordered_dense::map<types::particle_index,
-                                   periodic_adjacent_particle_pairs_value>;
-
     // (triangle cell iterator, [background cell iterator])
     // A pair that stores a triangle iterator and a vector of background cell.
     using triangle_to_its_background_cells =
@@ -166,14 +144,22 @@ namespace DEM
     using triangles_to_their_particles_potentially_in_contact =
       std::vector<triangle_to_particles_potentially_in_contact>;
 
-    // <particle id, [particle id]>
-    using particle_particle_candidates =
-      ankerl::unordered_dense::map<types::particle_index,
-                                   std::vector<types::particle_index>>;
+    /**
+     * @brief Neighbor of a cell, possibly across periodic boundaries.
+     */
+    struct NeighborCell
+    {
+      typename Triangulation<dim>::active_cell_iterator cell;
 
-    // [[cell iterator]]
-    using cells_neighbor_list = std::vector<
-      std::vector<typename Triangulation<dim>::active_cell_iterator>>;
+      /// Translation that brings the neighbor next to the main cell. It is zero
+      /// if the neighbor is not periodic
+      Tensor<1, dim> periodic_offset;
+    };
+
+    // [[(cell iterator, periodic offset)]]
+    // One vector per main cell. Its first element is the main cell itself, and
+    // the following ones are its neighbors.
+    using cells_neighbor_list = std::vector<std::vector<NeighborCell>>;
 
     // [[(solid volume cell iterator, [background cell iterator])]], one vector
     // per solid volume, with one entry per solid volume cell mapped to a
@@ -196,10 +182,6 @@ namespace DEM
     using vector_on_boundary =
       ankerl::unordered_dense::map<unsigned int,
                                    std::map<types::boundary_id, Tensor<1, 3>>>;
-
-    // [cell iterators]
-    using cell_vector =
-      std::vector<typename Triangulation<dim>::active_cell_iterator>;
 
     // [cell iterators]
     using cell_set =

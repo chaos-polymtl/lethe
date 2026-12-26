@@ -87,6 +87,7 @@ ParticleParticleContactList<dim>::add_contact(
     {
       particle_one.push_back(one_index);
       particle_one_id.push_back(one_id);
+      periodic_offset.push_back(Tensor<1, dim>());
       first_contact.push_back(particle_two.size());
     }
   particle_two.push_back(two_index);
@@ -114,16 +115,24 @@ ParticleParticleContactList<dim>::rebuild(
   particle_storage = particles.particle_storage;
   particle_one.reserve(previous.particle_one.size());
   particle_one_id.reserve(previous.particle_one.size());
+  periodic_offset.reserve(previous.particle_one.size());
   first_contact.reserve(previous.first_contact.size());
   particle_two.reserve(previous.particle_two.size());
   particle_two_id.reserve(previous.particle_two.size());
 
-  std::vector<const typename ParticlesByCell<dim>::Cell *> neighbor_cells;
+  // Particles of a neighbor cell and its periodic offset
+  struct NeighborParticles
+  {
+    const typename ParticlesByCell<dim>::Cell *cell;
+    Tensor<1, dim>                             periodic_offset;
+  };
+  std::vector<NeighborParticles> neighbor_cells;
 
   for (const auto &main_and_neighbor_cells : cells_neighbor_list)
     {
       const auto &main_cell =
-        particles.cells[main_and_neighbor_cells.front()->active_cell_index()];
+        particles
+          .cells[main_and_neighbor_cells.front().cell->active_cell_index()];
       if (main_cell.begin == main_cell.end || main_cell.is_skipped)
         continue;
 
@@ -132,16 +141,21 @@ ParticleParticleContactList<dim>::rebuild(
       neighbor_cells.clear();
       for (unsigned int n = 1; n < main_and_neighbor_cells.size(); ++n)
         {
+          const auto &neighbor = main_and_neighbor_cells[n];
           const auto &neighbor_cell =
-            particles.cells[main_and_neighbor_cells[n]->active_cell_index()];
+            particles.cells[neighbor.cell->active_cell_index()];
           if (neighbor_cell.begin != neighbor_cell.end &&
               (main_cell.is_mobile || neighbor_cell.is_mobile))
-            neighbor_cells.push_back(&neighbor_cell);
+            neighbor_cells.push_back(
+              {&neighbor_cell, neighbor.periodic_offset});
         }
 
       for (unsigned int one = main_cell.begin; one < main_cell.end; ++one)
         {
-          const Point<dim> location = particles.locations[one];
+          // Location of particle one, or of its periodic image, next to the
+          // particles two
+          Point<dim>     location = particles.locations[one];
+          Tensor<1, dim> offset;
 
           // Store the particles of a range that are close to particle one
           auto store_close_particles = [&](const unsigned int begin,
@@ -155,31 +169,45 @@ ParticleParticleContactList<dim>::rebuild(
                 }
           };
 
+          // Store particle one if contacts were found with the current offset
+          auto store_particle_one = [&]() {
+            if (particle_two.size() > first_contact.back())
+              {
+                particle_one.push_back(particles.local_indices[one]);
+                particle_one_id.push_back(particles.ids[one]);
+                periodic_offset.push_back(offset);
+                first_contact.push_back(particle_two.size());
+              }
+          };
+
           if (local_contacts && main_cell.is_mobile)
             store_close_particles(one + 1, main_cell.end);
 
-          for (const auto *neighbor_cell : neighbor_cells)
+          for (const auto &neighbor : neighbor_cells)
             {
+              // The neighbors are grouped by periodic offset
+              if (neighbor.periodic_offset != offset)
+                {
+                  store_particle_one();
+                  offset   = neighbor.periodic_offset;
+                  location = particles.locations[one] - offset;
+                }
+
               // Skip the cells whose particles are all too far
               double distance_squared = 0.;
               for (int d = 0; d < dim; ++d)
                 {
                   const double distance =
-                    std::max({neighbor_cell->lower_corner[d] - location[d],
-                              location[d] - neighbor_cell->upper_corner[d],
+                    std::max({neighbor.cell->lower_corner[d] - location[d],
+                              location[d] - neighbor.cell->upper_corner[d],
                               0.});
                   distance_squared += distance * distance;
                 }
               if (distance_squared <= neighborhood_threshold_squared)
-                store_close_particles(neighbor_cell->begin, neighbor_cell->end);
+                store_close_particles(neighbor.cell->begin, neighbor.cell->end);
             }
 
-          if (particle_two.size() > first_contact.back())
-            {
-              particle_one.push_back(particles.local_indices[one]);
-              particle_one_id.push_back(particles.ids[one]);
-              first_contact.push_back(particle_two.size());
-            }
+          store_particle_one();
         }
     }
 
@@ -199,22 +227,48 @@ void
 ParticleParticleContactList<dim>::recover_history(
   const ParticleParticleContactList<dim> &previous)
 {
-  // Position in the list of each particle one
+  // First position in the list of each particle one. Its other positions, which
+  // have different periodic offsets, follow the first one.
   ankerl::unordered_dense::map<types::particle_index, unsigned int> position;
   position.reserve(particle_one.size());
   for (unsigned int i = 0; i < particle_one.size(); ++i)
     position.emplace(particle_one_id[i], i);
 
-  // Find the contact between two particles, from their ids
+  // Squared distance between the particles of a contact of particle_one[i]
+  auto distance_square = [&](const unsigned int i, const unsigned int contact) {
+    const Particles::PropertyPool<dim> &storage = *particle_storage;
+    return (storage.get_location(particle_one[i]) - periodic_offset[i])
+      .distance_square(storage.get_location(particle_two[contact]));
+  };
+
+  // Find the contact between two particles, from their ids. All the periodic
+  // offsets are considered, since a particle may have crossed a periodic
+  // boundary. In a small domain, a particle can be paired with several images
+  // of another one: the closest one is the one in contact.
   auto find_contact = [&](const types::particle_index id_one,
                           const types::particle_index id_two) {
+    unsigned int closest_contact = numbers::invalid_unsigned_int;
+    unsigned int closest_i       = numbers::invalid_unsigned_int;
+
     if (const auto it = position.find(id_one); it != position.end())
-      for (unsigned int contact = first_contact[it->second];
-           contact < first_contact[it->second + 1];
-           ++contact)
-        if (particle_two_id[contact] == id_two)
-          return contact;
-    return numbers::invalid_unsigned_int;
+      for (unsigned int i = it->second;
+           i < particle_one.size() && particle_one_id[i] == id_one;
+           ++i)
+        for (unsigned int contact = first_contact[i];
+             contact < first_contact[i + 1];
+             ++contact)
+          if (particle_two_id[contact] == id_two)
+            {
+              if (closest_contact == numbers::invalid_unsigned_int ||
+                  distance_square(i, contact) <
+                    distance_square(closest_i, closest_contact))
+                {
+                  closest_contact = contact;
+                  closest_i       = i;
+                }
+              break;
+            }
+    return closest_contact;
   };
 
   for (unsigned int i = 0; i < previous.particle_one.size(); ++i)

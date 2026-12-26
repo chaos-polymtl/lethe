@@ -16,10 +16,8 @@
  * (adjacent containers), since it means that the contact is being handled by
  * another processor. If the pair exists in the output of the new broad search,
  * it is removed from the output of the broad search, as the contact is already
- * being processed. This process is performed for many types of particle-object
- * pairs : local-local particle-particle pairs, local-ghost particle-particle
- * pairs, particle-wall pairs and particle-floating wall pairs. Note :
- * contact_type is important for local or ghost particle-particle contact only
+ * being processed. This process is performed for the particle-wall pairs and
+ * the particle-floating wall pairs.
  *
  * @tparam pairs_structure Adjacent particle-object pairs container type.
  * @tparam candidates_structure Particle-object contact pairs container type.

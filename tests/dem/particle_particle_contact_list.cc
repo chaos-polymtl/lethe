@@ -53,9 +53,8 @@ test()
     triangulation, mapping, PropertiesIndex::n_properties);
 
   DEMContactManager<dim, PropertiesIndex> contact_manager;
-  typename dem_data_structures<dim>::periodic_boundaries_cells_info
-    dummy_pbc_info;
-  contact_manager.execute_cell_neighbors_search(triangulation, dummy_pbc_info);
+  contact_manager.execute_cell_neighbors_search(triangulation,
+                                                std::array<double, dim>{});
   AdaptiveSparseContacts<dim, PropertiesIndex> dummy_adaptive_sparse_contacts;
 
   const unsigned int n_particles                    = 1000;
@@ -87,10 +86,10 @@ test()
   for (unsigned int search = 0; search < 4; ++search)
     {
       particle_handler.sort_particles_into_subdomains_and_cells();
-      contact_manager.update_local_particles_in_cells(particle_handler);
-      contact_manager.execute_particle_particle_broad_search(
-        triangulation, particle_handler, dummy_adaptive_sparse_contacts);
-      contact_manager.execute_particle_particle_fine_search(
+      contact_manager.execute_particle_particle_contact_search(
+        triangulation,
+        particle_handler,
+        dummy_adaptive_sparse_contacts,
         neighborhood_threshold_squared);
 
       // Reference pairs, with the smallest id first
