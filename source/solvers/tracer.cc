@@ -117,7 +117,8 @@ Tracer<dim>::assemble_system_matrix_cg()
     *this->face_quadrature,
     *this->get_mapping(),
     dof_handler_fluid.get_fe(),
-    /*uses_dg = */ false);
+    /*uses_dg = */ false,
+    calculate_dcdd_tracer_reference());
 
   WorkStream::run(this->dof_handler->begin_active(),
                   this->dof_handler->end(),
@@ -155,7 +156,8 @@ Tracer<dim>::assemble_system_matrix_dg()
     *this->face_quadrature,
     *this->get_mapping(),
     dof_handler_fluid.get_fe(),
-    /*uses_dg = */ true);
+    /*uses_dg = */ true,
+    /*dcdd_tracer_reference = */ 1.);
 
   StabilizedDGMethodsCopyData copy_data(this->fe->n_dofs_per_cell(),
                                         this->cell_quadrature->size());
@@ -426,7 +428,8 @@ Tracer<dim>::assemble_system_rhs_cg()
     *this->face_quadrature,
     *this->get_mapping(),
     dof_handler_fluid.get_fe(),
-    /*uses_dg = */ false);
+    /*uses_dg = */ false,
+    calculate_dcdd_tracer_reference());
 
   WorkStream::run(this->dof_handler->begin_active(),
                   this->dof_handler->end(),
@@ -469,7 +472,8 @@ Tracer<dim>::assemble_system_rhs_dg()
     *this->face_quadrature,
     *this->get_mapping(),
     dof_handler_fluid.get_fe(),
-    /*uses_dg = */ true);
+    /*uses_dg = */ true,
+    /*dcdd_tracer_reference = */ 1.);
 
   StabilizedDGMethodsCopyData copy_data(this->fe->n_dofs_per_cell(),
                                         this->cell_quadrature->size());
@@ -713,6 +717,40 @@ Tracer<dim>::gather_output_hook()
     solution_names,
     component_interpretation);
   return solution_output_structs;
+}
+
+template <int dim>
+double
+Tracer<dim>::calculate_dcdd_tracer_reference() const
+{
+  // The DCDD scheme uses the gradient of the previous solution if the
+  // simulation is transient
+  const GlobalVectorType &tracer_solution =
+    is_steady(this->simulation_control->get_assembly_method()) ?
+      this->evaluation_point :
+      (*this->previous_solutions)[0];
+
+  // Maximum of the concentration and of its opposite, so that a single
+  // reduction gives the maximum and the minimum
+  std::vector<double> extrema(2, std::numeric_limits<double>::lowest());
+  for (const auto i : tracer_solution.locally_owned_elements())
+    {
+      const double tracer_value = tracer_solution(i);
+      extrema[0]                = std::max(extrema[0], tracer_value);
+      extrema[1]                = std::max(extrema[1], -tracer_value);
+    }
+  Utilities::MPI::max(extrema,
+                      this->triangulation->get_mpi_communicator(),
+                      extrema);
+
+  // In a uniform concentration field, the gradient is not exactly zero because
+  // of round-off errors, which are proportional to the concentration. The lower
+  // bound is much larger than these errors, so the shock capturing viscosity
+  // vanishes in such a field. The last bound prevents a division by zero.
+  const double maximum_magnitude = std::max(extrema[0], extrema[1]);
+  return std::max({extrema[0] + extrema[1],
+                   1e-10 * maximum_magnitude,
+                   std::numeric_limits<double>::min()});
 }
 
 template <int dim>

@@ -1,0 +1,104 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+
+# Skew advection of a front with the DCDD shock capturing scheme. The
+# concentration goes from 0 to 100: the solution is 100 times the one of a front
+# that goes from 0 to 1.
+
+set dimension = 2
+
+subsection simulation control
+  set method           = bdf1
+  set time step        = 0.02
+  set time end         = 0.4
+  set output frequency = 0
+end
+
+subsection multiphysics
+  set tracer         = true
+  set fluid dynamics = false
+end
+
+subsection initial conditions
+  set type = nodal
+  subsection uvwp
+    set Function expression = 0.8660254037844387; 0.49999999999999994; 0
+  end
+end
+
+subsection physical properties
+  set number of fluids = 1
+  subsection fluid 0
+    set tracer diffusivity = 1e-06
+  end
+end
+
+subsection mesh
+  set type               = dealii
+  set grid type          = hyper_rectangle
+  set grid arguments     = 0, 0 : 1, 1 : true
+  set initial refinement = 4
+end
+
+subsection boundary conditions
+  set number = 1
+  subsection bc 0
+    set id   = 0,1,2,3
+    set type = none
+  end
+end
+
+subsection boundary conditions tracer
+  set number = 4
+  subsection bc 0
+    set id   = 0
+    set type = dirichlet
+    subsection dirichlet
+      set Function expression = if(x<1e-9, if(y>0.2,100,0), 0)
+    end
+  end
+  subsection bc 1
+    set id   = 1
+    set type = dirichlet
+    subsection dirichlet
+      set Function expression = if(x<1e-9, if(y>0.2,100,0), 0)
+    end
+  end
+  subsection bc 2
+    set id   = 2
+    set type = dirichlet
+    subsection dirichlet
+      set Function expression = if(x<1e-9, if(y>0.2,100,0), 0)
+    end
+  end
+  subsection bc 3
+    set id   = 3
+    set type = dirichlet
+    subsection dirichlet
+      set Function expression = if(x<1e-9, if(y>0.2,100,0), 0)
+    end
+  end
+end
+
+subsection post-processing
+  set verbosity                   = verbose
+  set calculate tracer statistics = true
+end
+
+subsection non-linear solver
+  subsection tracer
+    set verbosity      = quiet
+    set tolerance      = 1.0000000000000001e-07
+    set max iterations = 60
+  end
+end
+
+subsection linear solver
+  subsection tracer
+    set verbosity               = quiet
+    set relative residual       = 1e-6
+    set minimum residual        = 1.0000000000000001e-11
+    set max iters               = 2000
+    set ilu preconditioner fill = 1
+  end
+end

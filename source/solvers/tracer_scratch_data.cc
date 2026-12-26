@@ -15,8 +15,10 @@ TracerScratchData<dim>::TracerScratchData(
   const Quadrature<dim - 1>       &face_quadrature,
   const Mapping<dim>              &mapping,
   const FiniteElement<dim>        &fe_fd,
-  const bool                       uses_dg)
+  const bool                       uses_dg,
+  const double                     dcdd_tracer_reference)
   : uses_dg(uses_dg)
+  , dcdd_tracer_reference(dcdd_tracer_reference)
   , properties_manager(properties_manager)
   , fe_values_tracer(mapping,
                      fe_tracer,
@@ -39,6 +41,7 @@ TracerScratchData<dim>::TracerScratchData(
 template <int dim>
 TracerScratchData<dim>::TracerScratchData(const TracerScratchData<dim> &sd)
   : uses_dg(sd.uses_dg)
+  , dcdd_tracer_reference(sd.dcdd_tracer_reference)
   , properties_manager(sd.properties_manager)
   , fe_values_tracer(sd.fe_values_tracer.get_mapping(),
                      sd.fe_values_tracer.get_fe(),

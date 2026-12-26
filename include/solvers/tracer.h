@@ -403,6 +403,20 @@ private:
   }
 
   /**
+   * @brief Calculate the reference concentration of the DCDD shock capturing
+   * scheme.
+   *
+   * It is the difference between the maximum and the minimum of the solution
+   * that gives the shock capturing viscosity: the previous solution if the
+   * simulation is transient, the solution being evaluated otherwise. The
+   * viscosity is then independent of the unit of the concentration.
+   *
+   * @return Reference concentration, which is always positive.
+   */
+  double
+  calculate_dcdd_tracer_reference() const;
+
+  /**
    *  @brief Assembles the matrix associated with the solver.
    */
   void
