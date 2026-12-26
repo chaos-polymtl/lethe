@@ -731,16 +731,16 @@ HeatTransferAssemblerDCDDstabilization<dim>::assemble_matrix(
 
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
-          const auto grad_phi_T_i = scratch_data.grad_phi_T[q][i];
+          // The directionality tensor is symmetric
+          const Tensor<1, dim> dcdd_grad_phi_T_i =
+            rho_cp * nu_dcdd * JxW *
+            (dir_tensor * scratch_data.grad_phi_T[q][i]);
 
           for (unsigned int j = 0; j < n_dofs; ++j)
             {
-              const Tensor<1, dim> grad_phi_T_j = scratch_data.grad_phi_T[q][j];
-
               // DCDD shock capturing
               local_matrix(i, j) +=
-                rho_cp * nu_dcdd *
-                (scalar_product(grad_phi_T_i, dir_tensor * grad_phi_T_j)) * JxW;
+                dcdd_grad_phi_T_i * scratch_data.grad_phi_T[q][j];
             }
         }
 
