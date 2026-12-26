@@ -65,29 +65,18 @@ ParticlesForceChains<dim,
                      force_model,
                      rolling_friction_model>::
   calculate_force_chains(
-    typename dem_data_structures<dim>::adjacent_particle_pairs
-      &local_adjacent_particles,
-    typename dem_data_structures<dim>::adjacent_particle_pairs
-                          &ghost_adjacent_particles,
-    std::vector<Point<3>> &vertices,
-    std::vector<double>   &normal_forces_vector)
+    const ParticleParticleContactList<dim> &local_adjacent_particles,
+    const ParticleParticleContactList<dim> &ghost_adjacent_particles,
+    std::vector<Point<3>>                  &vertices,
+    std::vector<double>                    &normal_forces_vector)
 {
-  // Looping over local_adjacent_particles values with iterator
-  // adjacent_particles_list
-  for (auto &&adjacent_particles_list :
-       local_adjacent_particles | boost::adaptors::map_values)
-    {
-      execute_contact_calculation<ContactType::local_particle_particle>(
-        adjacent_particles_list, vertices, normal_forces_vector);
-    }
+  // Calculate force for local-local particle pairs
+  execute_contact_calculation<ContactType::local_particle_particle>(
+    local_adjacent_particles, vertices, normal_forces_vector);
 
   // Calculate force for local-ghost particle pairs
-  for (auto &&adjacent_particles_list :
-       ghost_adjacent_particles | boost::adaptors::map_values)
-    {
-      execute_contact_calculation<ContactType::ghost_particle_particle>(
-        adjacent_particles_list, vertices, normal_forces_vector);
-    }
+  execute_contact_calculation<ContactType::ghost_particle_particle>(
+    ghost_adjacent_particles, vertices, normal_forces_vector);
 }
 
 template <int dim,
@@ -99,16 +88,15 @@ ParticlesForceChains<dim,
                      PropertiesIndex,
                      contact_model,
                      rolling_friction_model>::
-  write_force_chains(const DEMSolverParameters<dim> &dem_parameters,
-                     PVDHandler                     &pvd_handler,
-                     MPI_Comm                        mpi_communicator,
-                     const std::string               folder,
-                     const unsigned int              iter,
-                     const double                    time,
-                     typename dem_data_structures<dim>::adjacent_particle_pairs
-                       &local_adjacent_particles,
-                     typename dem_data_structures<dim>::adjacent_particle_pairs
-                       &ghost_adjacent_particles)
+  write_force_chains(
+    const DEMSolverParameters<dim>         &dem_parameters,
+    PVDHandler                             &pvd_handler,
+    MPI_Comm                                mpi_communicator,
+    const std::string                       folder,
+    const unsigned int                      iter,
+    const double                            time,
+    const ParticleParticleContactList<dim> &local_adjacent_particles,
+    const ParticleParticleContactList<dim> &ghost_adjacent_particles)
 {
   // Creating containers
   std::vector<Point<3>> vertices             = {Point<3>(), Point<3>()};

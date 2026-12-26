@@ -321,10 +321,8 @@ private:
     const typename DEM::dem_data_structures<dim>::particle_index_iterator_map
                                            &particle_container,
     const std::unordered_set<unsigned int> &local_particle_ids,
-    typename DEM::dem_data_structures<dim>::adjacent_particle_pairs
-      &local_adjacent_particles,
-    typename DEM::dem_data_structures<dim>::adjacent_particle_pairs
-      &ghost_adjacent_particles) const;
+    ParticleParticleContactList<dim>       &local_adjacent_particles,
+    ParticleParticleContactList<dim>       &ghost_adjacent_particles) const;
 
   /**
    * @brief Fill DEM particle properties from a Sharp-IB particle state.

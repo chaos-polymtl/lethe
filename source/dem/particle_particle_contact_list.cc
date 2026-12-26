@@ -1,0 +1,323 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+
+#include <core/dem_properties.h>
+
+#include <dem/particle_particle_contact_list.h>
+
+#include <algorithm>
+#include <limits>
+#include <utility>
+
+template <int dim>
+template <typename PropertiesIndex>
+void
+ParticlesByCell<dim>::gather(
+  const Triangulation<dim>                           &triangulation,
+  const Particles::ParticleHandler<dim>              &particle_handler,
+  const AdaptiveSparseContacts<dim, PropertiesIndex> *sparse_contacts_object)
+{
+  using Status = AdaptiveSparseContacts<dim, PropertiesIndex>;
+
+  particle_storage = &particle_handler.get_property_pool();
+  cells.assign(triangulation.n_active_cells(), Cell());
+  locations.clear();
+  local_indices.clear();
+  ids.clear();
+
+  typename Triangulation<dim>::active_cell_iterator current_cell;
+  Cell                                             *cell = nullptr;
+
+  auto add_particle = [&](const Particles::ParticleAccessor<dim> &particle) {
+    const Point<dim> &location = particle.get_location();
+
+    // The particles of a cell follow each other in the particle handler
+    if (cell == nullptr || particle.get_surrounding_cell() != current_cell)
+      {
+        current_cell       = particle.get_surrounding_cell();
+        cell               = &cells[current_cell->active_cell_index()];
+        cell->begin        = locations.size();
+        cell->lower_corner = location;
+        cell->upper_corner = location;
+
+        if (sparse_contacts_object != nullptr)
+          {
+            const unsigned int status =
+              sparse_contacts_object->check_cell_mobility(current_cell);
+            cell->is_mobile = (status == Status::mobile);
+            cell->is_skipped =
+              (status == Status::inactive || status == Status::advected);
+          }
+      }
+
+    // The local index of a particle is its position in the particle storage
+    Assert(&location == &std::as_const(*particle_storage)
+                           .get_location(particle.get_local_index()),
+           ExcInternalError());
+
+    locations.push_back(location);
+    local_indices.push_back(particle.get_local_index());
+    ids.push_back(particle.get_id());
+    cell->end = locations.size();
+    for (int d = 0; d < dim; ++d)
+      {
+        cell->lower_corner[d] = std::min(cell->lower_corner[d], location[d]);
+        cell->upper_corner[d] = std::max(cell->upper_corner[d], location[d]);
+      }
+  };
+
+  for (const auto &particle : particle_handler)
+    add_particle(particle);
+  for (auto particle = particle_handler.begin_ghost();
+       particle != particle_handler.end_ghost();
+       ++particle)
+    add_particle(*particle);
+}
+
+template <int dim>
+void
+ParticleParticleContactList<dim>::add_contact(
+  const types::particle_index one_index,
+  const types::particle_index one_id,
+  const types::particle_index two_index,
+  const types::particle_index two_id,
+  const Tensor<1, 3>         &displacement)
+{
+  if (particle_one.empty() || particle_one.back() != one_index)
+    {
+      particle_one.push_back(one_index);
+      particle_one_id.push_back(one_id);
+      first_contact.push_back(particle_two.size());
+    }
+  particle_two.push_back(two_index);
+  particle_two_id.push_back(two_id);
+  contact_status.push_back(ContactStatus::in_contact);
+  tangential_displacement.push_back(displacement);
+  first_contact.back() = particle_two.size();
+}
+
+template <int dim>
+template <bool local_contacts>
+void
+ParticleParticleContactList<dim>::rebuild(
+  const ParticlesByCell<dim> &particles,
+  const typename DEM::dem_data_structures<dim>::cells_neighbor_list
+              &cells_neighbor_list,
+  const double neighborhood_threshold_squared,
+  const bool   keep_history)
+{
+  // Keep the previous list to recover the history of the contacts, and use its
+  // size to estimate the size of the new list
+  const ParticleParticleContactList<dim> previous =
+    std::exchange(*this, ParticleParticleContactList<dim>());
+
+  particle_storage = particles.particle_storage;
+  particle_one.reserve(previous.particle_one.size());
+  particle_one_id.reserve(previous.particle_one.size());
+  first_contact.reserve(previous.first_contact.size());
+  particle_two.reserve(previous.particle_two.size());
+  particle_two_id.reserve(previous.particle_two.size());
+
+  std::vector<const typename ParticlesByCell<dim>::Cell *> neighbor_cells;
+
+  for (const auto &main_and_neighbor_cells : cells_neighbor_list)
+    {
+      const auto &main_cell =
+        particles.cells[main_and_neighbor_cells.front()->active_cell_index()];
+      if (main_cell.begin == main_cell.end || main_cell.is_skipped)
+        continue;
+
+      // Select the neighbor cells with particles. The contacts between two
+      // cells that are not mobile are irrelevant.
+      neighbor_cells.clear();
+      for (unsigned int n = 1; n < main_and_neighbor_cells.size(); ++n)
+        {
+          const auto &neighbor_cell =
+            particles.cells[main_and_neighbor_cells[n]->active_cell_index()];
+          if (neighbor_cell.begin != neighbor_cell.end &&
+              (main_cell.is_mobile || neighbor_cell.is_mobile))
+            neighbor_cells.push_back(&neighbor_cell);
+        }
+
+      for (unsigned int one = main_cell.begin; one < main_cell.end; ++one)
+        {
+          const Point<dim> location = particles.locations[one];
+
+          // Store the particles of a range that are close to particle one
+          auto store_close_particles = [&](const unsigned int begin,
+                                           const unsigned int end) {
+            for (unsigned int two = begin; two < end; ++two)
+              if (location.distance_square(particles.locations[two]) <
+                  neighborhood_threshold_squared)
+                {
+                  particle_two.push_back(particles.local_indices[two]);
+                  particle_two_id.push_back(particles.ids[two]);
+                }
+          };
+
+          if (local_contacts && main_cell.is_mobile)
+            store_close_particles(one + 1, main_cell.end);
+
+          for (const auto *neighbor_cell : neighbor_cells)
+            {
+              // Skip the cells whose particles are all too far
+              double distance_squared = 0.;
+              for (int d = 0; d < dim; ++d)
+                {
+                  const double distance =
+                    std::max({neighbor_cell->lower_corner[d] - location[d],
+                              location[d] - neighbor_cell->upper_corner[d],
+                              0.});
+                  distance_squared += distance * distance;
+                }
+              if (distance_squared <= neighborhood_threshold_squared)
+                store_close_particles(neighbor_cell->begin, neighbor_cell->end);
+            }
+
+          if (particle_two.size() > first_contact.back())
+            {
+              particle_one.push_back(particles.local_indices[one]);
+              particle_one_id.push_back(particles.ids[one]);
+              first_contact.push_back(particle_two.size());
+            }
+        }
+    }
+
+  contact_status.assign(particle_two.size(), ContactStatus::separated);
+  tangential_displacement.assign(particle_two.size(), Tensor<1, 3>());
+  if (!previous.rolling_resistance_spring_torque.empty())
+    rolling_resistance_spring_torque.assign(particle_two.size(),
+                                            Tensor<1, 3>());
+
+  if (keep_history)
+    recover_history<local_contacts>(previous);
+}
+
+template <int dim>
+template <bool local_contacts>
+void
+ParticleParticleContactList<dim>::recover_history(
+  const ParticleParticleContactList<dim> &previous)
+{
+  // Position in the list of each particle one
+  ankerl::unordered_dense::map<types::particle_index, unsigned int> position;
+  position.reserve(particle_one.size());
+  for (unsigned int i = 0; i < particle_one.size(); ++i)
+    position.emplace(particle_one_id[i], i);
+
+  // Find the contact between two particles, from their ids
+  auto find_contact = [&](const types::particle_index id_one,
+                          const types::particle_index id_two) {
+    if (const auto it = position.find(id_one); it != position.end())
+      for (unsigned int contact = first_contact[it->second];
+           contact < first_contact[it->second + 1];
+           ++contact)
+        if (particle_two_id[contact] == id_two)
+          return contact;
+    return numbers::invalid_unsigned_int;
+  };
+
+  for (unsigned int i = 0; i < previous.particle_one.size(); ++i)
+    for (unsigned int previous_contact = previous.first_contact[i];
+         previous_contact < previous.first_contact[i + 1];
+         ++previous_contact)
+      {
+        if (previous.contact_status[previous_contact] ==
+            ContactStatus::separated)
+          continue;
+
+        const types::particle_index id_one = previous.particle_one_id[i];
+        const types::particle_index id_two =
+          previous.particle_two_id[previous_contact];
+
+        double       sign    = 1.;
+        unsigned int contact = find_contact(id_one, id_two);
+
+        // Particles one and two may be swapped in the new list. For the
+        // local-ghost contacts, particle one is always the local particle.
+        if (local_contacts && contact == numbers::invalid_unsigned_int)
+          {
+            sign    = -1.;
+            contact = find_contact(id_two, id_one);
+          }
+
+        if (contact == numbers::invalid_unsigned_int)
+          continue;
+
+        contact_status[contact] = ContactStatus::in_contact;
+        tangential_displacement[contact] =
+          sign * previous.tangential_displacement[previous_contact];
+        if (!previous.rolling_resistance_spring_torque.empty())
+          rolling_resistance_spring_torque[contact] =
+            sign * previous.rolling_resistance_spring_torque[previous_contact];
+      }
+}
+
+template struct ParticlesByCell<2>;
+template struct ParticlesByCell<3>;
+template struct ParticleParticleContactList<2>;
+template struct ParticleParticleContactList<3>;
+template void
+ParticlesByCell<2>::gather(
+  const Triangulation<2> &,
+  const Particles::ParticleHandler<2> &,
+  const AdaptiveSparseContacts<2, DEM::DEMProperties::PropertiesIndex> *);
+template void
+ParticlesByCell<2>::gather(
+  const Triangulation<2> &,
+  const Particles::ParticleHandler<2> &,
+  const AdaptiveSparseContacts<2, DEM::CFDDEMProperties::PropertiesIndex> *);
+template void
+ParticlesByCell<2>::gather(
+  const Triangulation<2> &,
+  const Particles::ParticleHandler<2> &,
+  const AdaptiveSparseContacts<2, DEM::DEMMPProperties::PropertiesIndex> *);
+template void
+ParticlesByCell<2>::gather(
+  const Triangulation<2> &,
+  const Particles::ParticleHandler<2> &,
+  const AdaptiveSparseContacts<2, DEM::CFDDEMMPProperties::PropertiesIndex> *);
+template void
+ParticleParticleContactList<2>::rebuild<true>(
+  const ParticlesByCell<2> &,
+  const DEM::dem_data_structures<2>::cells_neighbor_list &,
+  const double,
+  const bool);
+template void
+ParticleParticleContactList<2>::rebuild<false>(
+  const ParticlesByCell<2> &,
+  const DEM::dem_data_structures<2>::cells_neighbor_list &,
+  const double,
+  const bool);
+template void
+ParticlesByCell<3>::gather(
+  const Triangulation<3> &,
+  const Particles::ParticleHandler<3> &,
+  const AdaptiveSparseContacts<3, DEM::DEMProperties::PropertiesIndex> *);
+template void
+ParticlesByCell<3>::gather(
+  const Triangulation<3> &,
+  const Particles::ParticleHandler<3> &,
+  const AdaptiveSparseContacts<3, DEM::CFDDEMProperties::PropertiesIndex> *);
+template void
+ParticlesByCell<3>::gather(
+  const Triangulation<3> &,
+  const Particles::ParticleHandler<3> &,
+  const AdaptiveSparseContacts<3, DEM::DEMMPProperties::PropertiesIndex> *);
+template void
+ParticlesByCell<3>::gather(
+  const Triangulation<3> &,
+  const Particles::ParticleHandler<3> &,
+  const AdaptiveSparseContacts<3, DEM::CFDDEMMPProperties::PropertiesIndex> *);
+template void
+ParticleParticleContactList<3>::rebuild<true>(
+  const ParticlesByCell<3> &,
+  const DEM::dem_data_structures<3>::cells_neighbor_list &,
+  const double,
+  const bool);
+template void
+ParticleParticleContactList<3>::rebuild<false>(
+  const ParticlesByCell<3> &,
+  const DEM::dem_data_structures<3>::cells_neighbor_list &,
+  const double,
+  const bool);

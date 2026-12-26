@@ -74,23 +74,8 @@ template <int dim, typename PropertiesIndex>
 void
 DEMContactManager<dim, PropertiesIndex>::update_contacts()
 {
-  // Update particle-particle contacts in local_adjacent_particles of fine
-  // search step with local_contact_pair_candidates
-  update_fine_search_candidates<
-    dim,
-    typename dem_data_structures<dim>::adjacent_particle_pairs,
-    typename dem_data_structures<dim>::particle_particle_candidates,
-    ContactType::local_particle_particle>(local_adjacent_particles,
-                                          local_contact_pair_candidates);
-
-  // Update particle-particle contacts in global_adjacent_particles of fine
-  // search step with global_contact_pair_candidates
-  update_fine_search_candidates<
-    dim,
-    typename dem_data_structures<dim>::adjacent_particle_pairs,
-    typename dem_data_structures<dim>::particle_particle_candidates,
-    ContactType::ghost_particle_particle>(ghost_adjacent_particles,
-                                          ghost_contact_pair_candidates);
+  // The history of the local-local and local-ghost pairs is recovered when
+  // their contact lists are rebuilt in the fine search
 
   if (DEMActionManager::get_action_manager()
         ->check_periodic_boundaries_enabled())
@@ -156,20 +141,6 @@ DEMContactManager<dim, PropertiesIndex>::update_local_particles_in_cells(
   // Update the iterators to local particles in a map of particles
   update_particle_container<dim>(particle_container, &particle_handler);
 
-  // Update contact containers for local particle-particle pairs in contact
-  update_contact_container_iterators<
-    dim,
-    typename dem_data_structures<dim>::adjacent_particle_pairs,
-    ContactType::local_particle_particle>(local_adjacent_particles,
-                                          particle_container);
-
-  // Update contact containers for ghost particle-particle pairs in contact
-  update_contact_container_iterators<
-    dim,
-    typename dem_data_structures<dim>::adjacent_particle_pairs,
-    ContactType::ghost_particle_particle>(ghost_adjacent_particles,
-                                          particle_container);
-
   if (DEMActionManager::get_action_manager()
         ->check_periodic_boundaries_enabled())
     {
@@ -228,21 +199,25 @@ DEMContactManager<dim, PropertiesIndex>::update_local_particles_in_cells(
 template <int dim, typename PropertiesIndex>
 void
 DEMContactManager<dim, PropertiesIndex>::execute_particle_particle_broad_search(
+  const Triangulation<dim>                           &triangulation,
   dealii::Particles::ParticleHandler<dim>            &particle_handler,
   const AdaptiveSparseContacts<dim, PropertiesIndex> &sparse_contacts_object)
 {
   auto *action_manager = DEMActionManager::get_action_manager();
 
+  // Gather the particles of each cell, which are all that is needed to find the
+  // local-local and local-ghost pairs in the fine search
+  particles_by_cell.gather(
+    triangulation,
+    particle_handler,
+    action_manager->use_default_broad_search_functions() ?
+      nullptr :
+      &sparse_contacts_object);
+
   // Check if sparse contacts are enabled to use proper broad search functions
   // The first broad search is the default one for sparse contacts
   if (action_manager->use_default_broad_search_functions())
     {
-      find_particle_particle_contact_pairs<dim>(particle_handler,
-                                                cells_local_neighbor_list,
-                                                cells_ghost_neighbor_list,
-                                                local_contact_pair_candidates,
-                                                ghost_contact_pair_candidates);
-
       if (action_manager->check_periodic_boundaries_enabled())
         {
           find_particle_particle_periodic_contact_pairs<dim>(
@@ -257,13 +232,6 @@ DEMContactManager<dim, PropertiesIndex>::execute_particle_particle_broad_search(
     }
   else
     {
-      find_particle_particle_contact_pairs<dim>(particle_handler,
-                                                cells_local_neighbor_list,
-                                                cells_ghost_neighbor_list,
-                                                local_contact_pair_candidates,
-                                                ghost_contact_pair_candidates,
-                                                sparse_contacts_object);
-
       if (action_manager->check_periodic_boundaries_enabled())
         {
           find_particle_particle_periodic_contact_pairs<dim>(
@@ -422,19 +390,22 @@ void
 DEMContactManager<dim, PropertiesIndex>::execute_particle_particle_fine_search(
   const double neighborhood_threshold)
 {
+  // The history of the contacts is lost if the tangential displacements must be
+  // cleared, e.g., after a load balancing
+  const bool keep_history = !DEMActionManager::get_action_manager()
+                               ->check_clear_tangential_displacement();
+
   // Fine search for local particle-particle
-  particle_particle_fine_search<dim, local_particle_particle>(
-    particle_container,
-    local_adjacent_particles,
-    local_contact_pair_candidates,
-    neighborhood_threshold);
+  local_adjacent_particles.template rebuild<true>(particles_by_cell,
+                                                  cells_local_neighbor_list,
+                                                  neighborhood_threshold,
+                                                  keep_history);
 
   // Fine search for ghost particle-particle
-  particle_particle_fine_search<dim, ghost_particle_particle>(
-    particle_container,
-    ghost_adjacent_particles,
-    ghost_contact_pair_candidates,
-    neighborhood_threshold);
+  ghost_adjacent_particles.template rebuild<false>(particles_by_cell,
+                                                   cells_ghost_neighbor_list,
+                                                   neighborhood_threshold,
+                                                   keep_history);
 
   if (DEMActionManager::get_action_manager()
         ->check_periodic_boundaries_enabled())

@@ -3120,14 +3120,9 @@ FluidDynamicsSharp<dim>::build_contact_containers(
   const typename DEM::dem_data_structures<dim>::particle_index_iterator_map
                                          &particle_container,
   const std::unordered_set<unsigned int> &local_particle_ids,
-  typename DEM::dem_data_structures<dim>::adjacent_particle_pairs
-    &local_adjacent_particles,
-  typename DEM::dem_data_structures<dim>::adjacent_particle_pairs
-    &ghost_adjacent_particles) const
+  ParticleParticleContactList<dim>       &local_adjacent_particles,
+  ParticleParticleContactList<dim>       &ghost_adjacent_particles) const
 {
-  local_adjacent_particles.clear();
-  ghost_adjacent_particles.clear();
-
   // Convert the Sharp-IB contact map into the DEM containers expected by the
   // existing DEM post-processing utilities.
   const auto &pp_contact_map = ib_dem.get_particle_particle_contact_map();
@@ -3150,31 +3145,18 @@ FluidDynamicsSharp<dim>::build_contact_containers(
           if (particle_two_it == particle_container.end())
             continue;
 
-          particle_particle_contact_info<dim> dem_contact_info;
-          dem_contact_info.particle_two = particle_two_it->second;
-          dem_contact_info.tangential_displacement =
-            contact_info.tangential_displacement;
-          dem_contact_info.rolling_resistance_spring_torque =
-            contact_info.rolling_resistance_spring_torque;
-
           // Keep the same convention as for DEM, contacts between two owned
-          // particles stay in the local container, while contacts involving a
-          // ghost neighbor go in the ghost container. The iterator to particle
-          // one is shared by all its contacts and stored once in the adjacency
-          // value.
-          if (local_particle_ids.find(particle_two_id) !=
-              local_particle_ids.end())
-            {
-              auto &adjacency        = local_adjacent_particles[particle_id];
-              adjacency.particle_one = particle_one_it->second;
-              adjacency.second_particles[particle_two_id] = dem_contact_info;
-            }
-          else
-            {
-              auto &adjacency        = ghost_adjacent_particles[particle_id];
-              adjacency.particle_one = particle_one_it->second;
-              adjacency.second_particles[particle_two_id] = dem_contact_info;
-            }
+          // particles stay in the local list, while contacts involving a ghost
+          // neighbor go in the ghost list.
+          auto &contacts = (local_particle_ids.find(particle_two_id) !=
+                            local_particle_ids.end()) ?
+                             local_adjacent_particles :
+                             ghost_adjacent_particles;
+          contacts.add_contact(particle_one_it->second->get_local_index(),
+                               particle_id,
+                               particle_two_it->second->get_local_index(),
+                               particle_two_id,
+                               contact_info.tangential_displacement);
         }
     }
 }
@@ -3207,10 +3189,12 @@ FluidDynamicsSharp<dim>::handle_dem_particle_output_and_postprocessing()
                             particle_container,
                             local_particle_ids);
 
-  typename DEM::dem_data_structures<dim>::adjacent_particle_pairs
-    local_adjacent_particles;
-  typename DEM::dem_data_structures<dim>::adjacent_particle_pairs
-    ghost_adjacent_particles;
+  ParticleParticleContactList<dim> local_adjacent_particles;
+  ParticleParticleContactList<dim> ghost_adjacent_particles;
+  local_adjacent_particles.particle_storage =
+    &particle_handler.get_property_pool();
+  ghost_adjacent_particles.particle_storage =
+    &particle_handler.get_property_pool();
 
   if (write_force_chains)
     build_contact_containers(particle_container,

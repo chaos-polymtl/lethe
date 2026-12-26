@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2025-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 
@@ -135,7 +135,7 @@ test()
   // Dummy Adaptive sparse contacts object and particle-particle broad search
   AdaptiveSparseContacts<dim, PropertiesIndex> dummy_adaptive_sparse_contacts;
   contact_manager.execute_particle_particle_broad_search(
-    particle_handler, dummy_adaptive_sparse_contacts);
+    triangulation, particle_handler, dummy_adaptive_sparse_contacts);
 
   // Calling fine search
   contact_manager.execute_particle_particle_fine_search(neighborhood_threshold);
