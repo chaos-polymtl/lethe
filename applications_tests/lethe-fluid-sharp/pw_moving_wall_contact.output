@@ -17,20 +17,20 @@ Transient iteration: 1        Time: 0.0025   Time step: 0.0025   CFL: 0
 ---------------
 Fluid Dynamics
 ---------------
-  -Tolerance of iterative solver is : 3.0770e+00
-  -Iterative solver took : 11 steps to reach a residual norm of 1.7251e+00
-  -Tolerance of iterative solver is : 4.3736e+02
-  -Iterative solver took : 4 steps to reach a residual norm of 5.8044e+01
-  -Tolerance of iterative solver is : 3.2563e+01
-  -Iterative solver took : 8 steps to reach a residual norm of 2.4383e+01
-  -Tolerance of iterative solver is : 5.8434e+01
-  -Iterative solver took : 5 steps to reach a residual norm of 1.3647e+01
-  -Tolerance of iterative solver is : 1.8342e-01
-  -Iterative solver took : 13 steps to reach a residual norm of 1.0783e-01
-particle 0 position 5.0015e+00 8.0324e-01
-particle 0 velocity 6.2694e-01 1.3274e+01
+  -Tolerance of iterative solver is : 3.0774e+00
+  -Iterative solver took : 11 steps to reach a residual norm of 1.7253e+00
+  -Tolerance of iterative solver is : 4.3741e+02
+  -Iterative solver took : 4 steps to reach a residual norm of 5.8053e+01
+  -Tolerance of iterative solver is : 3.2567e+01
+  -Iterative solver took : 8 steps to reach a residual norm of 2.4385e+01
+  -Tolerance of iterative solver is : 5.8439e+01
+  -Iterative solver took : 5 steps to reach a residual norm of 1.3652e+01
+  -Tolerance of iterative solver is : 1.8346e-01
+  -Iterative solver took : 13 steps to reach a residual norm of 1.0784e-01
+particle 0 position 5.0015e+00 8.0325e-01
+particle 0 velocity 6.2702e-01 1.3276e+01
 +------------------------------------------+
 |  Force summary particles                 |
 +------------------------------------------+
 particle_ID  time   T_z   omega_z theta_z  f_x    v_x    p_x     f_y      v_y    p_y    f_xv    f_yv    f_xp    f_yp   
-          0 0.0025 0.0004  0.0010  0.0000 0.2811 0.6269 5.0015 -11.1408 13.2743 0.8032 -0.0067 -0.1946 0.2877 -10.9462 
+          0 0.0025 0.0004  0.0010  0.0000 0.2811 0.6270 5.0015 -11.1422 13.2759 0.8032 -0.0067 -0.1946 0.2878 -10.9476 

@@ -299,8 +299,10 @@ IBParticlesDEM<dim>::calculate_pp_contact_force(
                   double contact_radius_particle_two;
                   if (parameters->approximate_radius_for_contact)
                     {
-                      contact_radius_particle_one = particle_one.radius;
-                      contact_radius_particle_two = particle_two.radius;
+                      contact_radius_particle_one =
+                        particle_one.get_thickened_radius();
+                      contact_radius_particle_two =
+                        particle_two.get_thickened_radius();
                     }
                   else
                     {
@@ -430,10 +432,12 @@ IBParticlesDEM<dim>::calculate_pp_lubrication_force(
               const Point<dim> particle_one_location = particle_one.position;
               const Point<dim> particle_two_location = particle_two.position;
 
-              // Calculation of normal overlap
-              double gap =
+              // Calculation of the gap between the thickened surfaces
+              const double radius_one = particle_one.get_thickened_radius();
+              const double radius_two = particle_two.get_thickened_radius();
+              double       gap =
                 particle_one_location.distance(particle_two_location) -
-                (particle_one.radius + particle_two.radius);
+                (radius_one + radius_two);
               if (gap > 0 and gap < h_max)
                 // This means that the adjacent particles are very close but
                 // not in contact
@@ -459,8 +463,8 @@ IBParticlesDEM<dim>::calculate_pp_lubrication_force(
 
                   // Evaluate the force. The 1/h_max term makes the force
                   // vanish at the end of the lubrication range.
-                  const double diameter_one = 2. * particle_one.radius;
-                  const double diameter_two = 2. * particle_two.radius;
+                  const double diameter_one = 2. * radius_one;
+                  const double diameter_two = 2. * radius_two;
                   const double effective_diameter =
                     diameter_one * diameter_two / (diameter_one + diameter_two);
                   const Tensor<1, 3> f_lub =
@@ -811,7 +815,8 @@ IBParticlesDEM<dim>::calculate_pw_contact_force(
 
                   if (parameters->approximate_radius_for_contact)
                     {
-                      contact_radius_particle_one = particle.radius;
+                      contact_radius_particle_one =
+                        particle.get_thickened_radius();
                     }
                   else
                     {
@@ -864,7 +869,8 @@ IBParticlesDEM<dim>::calculate_pw_contact_force(
                   wall_properties.object_mass = particle.mass * 100;
                   // Wall curvature radius is 100 times higher than
                   // the particle that contacts it.
-                  wall_properties.object_radius = particle.radius * 100;
+                  wall_properties.object_radius =
+                    particle.get_thickened_radius() * 100;
 
                   calculate_force_model(normal_overlap,
                                         contact_info,
@@ -1024,7 +1030,8 @@ IBParticlesDEM<dim>::calculate_pw_lubrication_force(
                 ((point_to_particle_vector * normal) / (normal.norm_square())) *
                 normal;
 
-              double gap = (projected_vector.norm()) - particle.radius;
+              const double radius = particle.get_thickened_radius();
+              double       gap    = (projected_vector.norm()) - radius;
 
               if (gap > 0 and gap < h_max)
                 // This means that the particles is very close to the wall
@@ -1050,7 +1057,7 @@ IBParticlesDEM<dim>::calculate_pw_lubrication_force(
                   // the particle and the force is 6 pi mu R^2 U / h. The
                   // 1/h_max term makes the force vanish at the end of the
                   // lubrication range.
-                  const double       effective_diameter = 2. * particle.radius;
+                  const double       effective_diameter = 2. * radius;
                   const Tensor<1, 3> f_lub =
                     1.5 * PI * mu * effective_diameter * effective_diameter *
                     (1. / gap - 1. / h_max) * radial_velocity *

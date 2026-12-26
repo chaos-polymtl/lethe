@@ -181,8 +181,8 @@ public:
       {
         Point<dim>   bounding_box_center_one;
         Point<dim>   bounding_box_center_two;
-        const double radius_one = this->bounding_box_half_length.norm();
-        const double radius_two = shape.bounding_box_half_length.norm();
+        const double radius_one = this->get_bounding_sphere_radius();
+        const double radius_two = shape.get_bounding_sphere_radius();
         // A plane is infinite and has no bounding box, so its radius is zero.
         // The distance to the point which defines it says nothing about the
         // contact: only the check of the bounding boxes applies.
@@ -497,8 +497,8 @@ public:
       {
         Point<dim>   bounding_box_center_one;
         Point<dim>   bounding_box_center_two;
-        const double radius_one = this->bounding_box_half_length.norm();
-        const double radius_two = shape.bounding_box_half_length.norm();
+        const double radius_one = this->get_bounding_sphere_radius();
+        const double radius_two = shape.get_bounding_sphere_radius();
         // A plane is infinite and has no bounding box, so its radius is zero.
         // The distance to the point which defines it says nothing about the
         // contact: only the check of the bounding boxes applies.
@@ -1092,7 +1092,15 @@ public:
 
 
   /**
-   * @brief Return the curvature of the level set at a given point.
+   * @brief Return the curvature radius of the surface of the shape close to a
+   * given point.
+   *
+   * It is the mean curvature radius of the level set at this point,
+   * \f$(\mathrm{dim}-1)/|\nabla \cdot \mathbf{n}|\f$ with \f$\mathbf{n}\f$ the
+   * unit normal, brought back to the surface by subtracting the level set.
+   * It is bounded between 1e-2 and 1e2 times the effective radius.
+   *
+   * @param p The point where the curvature is evaluated.
    */
   virtual double
   local_curvature_radius(Point<dim> p)
@@ -1109,15 +1117,18 @@ public:
         gradient_m                = gradient_m / (gradient_m.norm() + DBL_MIN);
         curvature += (gradient_p - gradient_m)[d] / (2 * epsilone);
       }
+    // The divergence of the normal is the sum of the dim-1 curvatures of the
+    // level set at p, which is at a distance value(p) from the surface.
+    const double radius_of_curvature =
+      (dim - 1.) / (std::abs(curvature) + DBL_MIN) - this->value(p);
     // Here we bound the curvature radius obtained
-    double radius_of_curvature = 1.0 / abs(curvature);
     return std::min(std::max(radius_of_curvature,
                              this->effective_radius * 1e-2),
                     this->effective_radius * 1e2);
   }
   /**
-   * @brief Return the curvature of the level set at a given point using the cell guess
-   * functions.
+   * @brief Return the curvature radius of the surface close to a given point, as
+   * local_curvature_radius(), using the cell guess functions.
    * @param cell The cell that is likely to contain the evaluation point
    * @param p The point where the curvature is evaluated.
    */
@@ -1143,8 +1154,11 @@ public:
         gradient_m = gradient_m / (gradient_m.norm() + DBL_MIN);
         curvature += (gradient_p - gradient_m)[d] / (2 * epsilone);
       }
+    // Same formula as in local_curvature_radius()
+    const double radius_of_curvature =
+      (dim - 1.) / (std::abs(curvature) + DBL_MIN) -
+      this->value_with_cell_guess(p, cell);
     // Here we bound the curvature radius obtained
-    double radius_of_curvature = 1.0 / abs(curvature);
     return std::min(std::max(radius_of_curvature,
                              this->effective_radius * 1e-2),
                     this->effective_radius * 1e2);
@@ -1245,6 +1259,30 @@ public:
   get_bounding_box_center()
   {
     return bounding_box_center;
+  }
+
+  /**
+   * @brief Return the layer thickening of the shape.
+   *
+   * @return The thickness added to the shape, negative if it is deflated.
+   */
+  double
+  get_layer_thickening() const
+  {
+    return layer_thickening;
+  }
+
+  /**
+   * @brief Return the radius of a sphere which contains the bounding box of
+   * the shape, including its layer thickening.
+   *
+   * @return The radius, which is zero for a plane since it has no bounding box.
+   */
+  double
+  get_bounding_sphere_radius() const
+  {
+    return bounding_box_half_length.norm() +
+           std::max(layer_thickening, 0.) * std::sqrt(dim);
   }
 
   /**
@@ -1501,17 +1539,19 @@ public:
                     bool exact_distance_outside_of_contact = false) override;
 
   /**
-   * @brief Return the curvature of the level set at a given point.
+   * @brief Return the curvature radius of the surface of the sphere, which is its
+   * radius plus its layer thickening, wherever it is evaluated.
    *
-   * @param p The point where the curvature is evaluated.
+   * @param p The point where the curvature is evaluated. (In this implementation, this parameter is void)
    */
   virtual double
   local_curvature_radius(Point<dim> p) override;
 
   /**
-   * @brief Return the curvature of the level set at a given point using the cell guess.
-   * @param cell The cell that is likely to contain the evaluation point
-   * @param p The point where the curvature is evaluated.
+   * @brief Return the curvature radius of the surface of the sphere, as
+   * local_curvature_radius().
+   * @param cell The cell that is likely to contain the evaluation point. (In this implementation, this parameter is void)
+   * @param p The point where the curvature is evaluated. (In this implementation, this parameter is void)
    */
   virtual double
   local_curvature_radius_with_cell_guess(

@@ -17,9 +17,12 @@
  * the sphere is the second particle.
  *
  * Ellipsoid-ellipsoid: ellipsoids with equal radii are spheres, but use the
- * generic search of the distance. The search must also find a contact far
- * from the origin after the bounding boxes of the particles did not touch at
- * the previous evaluation.
+ * generic search of the distance and the generic curvature radius. The search
+ * must also find a contact far from the origin after the bounding boxes of the
+ * particles did not touch at the previous evaluation.
+ *
+ * Contact radius: by default, it is the curvature radius of the surface. A
+ * thickened particle must behave as the particle of the thickened size.
  */
 
 // Deal.II includes
@@ -51,6 +54,9 @@ constexpr double normal_overlap = 1e-3;
 // The DEM uses the constant 0.66665 in place of 2/3 in the normal spring
 // constant, which differs from the Hertz force by 2.5e-5 in relative terms.
 constexpr double hertz_tolerance = 1e-4;
+
+// The generic curvature radius is computed with finite differences.
+constexpr double curvature_tolerance = 2e-3;
 
 /**
  * @brief Compute the particle-particle contact force on each particle.
@@ -201,6 +207,9 @@ test()
           tolerance * expected_force.norm());
   }
 
+  // The default contact radius is the curvature radius of the surface.
+  const auto default_parameters =
+    make_ib_particles_parameters<dim>((dim == 2) ? "0; 0" : "0; 0; 0");
   const Point<dim>     origin    = get_pair_origin<dim>();
   const Tensor<1, dim> direction = get_pair_direction<dim>();
   const Tensor<1, 3>   normal    = tensor_nd_to_3d(direction);
@@ -219,14 +228,55 @@ test()
       return (force[0] - expected).norm() < relative_error * expected.norm();
     };
 
+  // Default contact radius of spheres and of a flat face, whose curvature
+  // radius is capped at 100 times the effective radius.
+  {
+    const double radius_one = 0.1;
+    const double radius_two = 0.25;
+    log_check("Default contact radius of a sphere is its radius",
+              is_hertz_force(default_parameters,
+                             {make_ib_sphere<dim>(0, radius_one, origin),
+                              make_ib_sphere<dim>(1,
+                                                  radius_two,
+                                                  origin +
+                                                    (radius_one + radius_two -
+                                                     normal_overlap) *
+                                                      direction)},
+                             radius_one,
+                             radius_two,
+                             hertz_tolerance));
+
+    Point<dim> sphere_position;
+    sphere_position[0] = 0.2 + radius_one - normal_overlap;
+    const std::vector<IBParticle<dim>> particles{
+      make_ib_sphere<dim>(0, radius_one, sphere_position),
+      make_ib_box<dim>(1, Point<dim>())};
+    const auto force =
+      particle_particle_contact_force<dim>(default_parameters, particles);
+    Tensor<1, 3> expected;
+    expected[0] =
+      hertz_force(particles[0], radius_one, 100. * particles[1].radius);
+    log_check("Default contact radius of a flat face is capped",
+              (force[0] - expected).norm() < hertz_tolerance * expected.norm());
+  }
+
   // Ellipsoids with equal radii.
   {
-    const double radius = 0.1;
+    const double radius_one = 0.1;
+    const double radius_two = 0.25;
 
     const std::vector<IBParticle<dim>> equal_pair{
-      make_ib_ellipsoid<dim>(0, radius, origin),
+      make_ib_ellipsoid<dim>(0, radius_one, origin),
+      make_ib_ellipsoid<dim>(1,
+                             radius_one,
+                             origin +
+                               (2. * radius_one - normal_overlap) * direction)};
+    const std::vector<IBParticle<dim>> unequal_pair{
+      make_ib_ellipsoid<dim>(0, radius_one, origin),
       make_ib_ellipsoid<dim>(
-        1, radius, origin + (2. * radius - normal_overlap) * direction)};
+        1,
+        radius_two,
+        origin + (radius_one + radius_two - normal_overlap) * direction)};
 
     log_check("Ellipsoid-ellipsoid contact force is the Hertz force",
               is_hertz_force(parameters,
@@ -234,6 +284,66 @@ test()
                              equal_pair[0].radius,
                              equal_pair[1].radius,
                              hertz_tolerance));
+    log_check(
+      "Default contact radius of equal round ellipsoids is their radius",
+      is_hertz_force(default_parameters,
+                     equal_pair,
+                     radius_one,
+                     radius_one,
+                     curvature_tolerance));
+    log_check(
+      "Default contact radius of different round ellipsoids is their radius",
+      is_hertz_force(default_parameters,
+                     unequal_pair,
+                     radius_one,
+                     radius_two,
+                     curvature_tolerance));
+  }
+
+  // Layer thickening.
+  {
+    const double radius_one = 0.1;
+    const double radius_two = 0.25;
+
+    bool is_right = true;
+    for (const double layer_thickening : {0.01, -0.01})
+      {
+        std::vector<IBParticle<dim>> particles{
+          make_ib_sphere<dim>(0, radius_one - layer_thickening, origin),
+          make_ib_sphere<dim>(
+            1,
+            radius_two - layer_thickening,
+            origin + (radius_one + radius_two - normal_overlap) * direction)};
+        for (auto &particle : particles)
+          particle.set_layer_thickening(layer_thickening);
+        for (const auto &used_parameters : {parameters, default_parameters})
+          is_right = is_hertz_force(used_parameters,
+                                    particles,
+                                    radius_one,
+                                    radius_two,
+                                    hertz_tolerance) &&
+                     is_right;
+      }
+    log_check("Thickened spheres behave as spheres of the thickened radius",
+              is_right);
+
+    // The thickening is large enough for the spheres circumscribed to the
+    // bounding boxes not to touch without it.
+    const double layer_thickening = 0.06;
+    log_check(
+      "Thickened ellipsoids behave as ellipsoids of the thickened radius",
+      is_hertz_force(
+        default_parameters,
+        {make_ib_ellipsoid<dim>(
+           0, radius_one - layer_thickening, origin, layer_thickening),
+         make_ib_ellipsoid<dim>(1,
+                                radius_one - layer_thickening,
+                                origin + (2. * radius_one - normal_overlap) *
+                                           direction,
+                                layer_thickening)},
+        radius_one,
+        radius_one,
+        curvature_tolerance));
   }
 
   // No force without overlap.
