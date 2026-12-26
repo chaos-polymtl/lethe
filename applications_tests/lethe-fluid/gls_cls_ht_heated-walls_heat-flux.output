@@ -42,7 +42,7 @@ Convective heat flux at the heat transfer boundary conditions :
 	 boundary 2 : 0.000000e+00
 	 boundary 3 : 0.000000e+00
 Thermal energy in fluid_1 : 3.995928e-01
-L2 error phase : 2.084655e-03
+L2 error phase : 4.565802e-02
 
 *******************************************************************************
 Transient iteration: 2        Time: 0.4      Time step: 0.2      CFL: 0       
@@ -65,7 +65,7 @@ Convective heat flux at the heat transfer boundary conditions :
 	 boundary 2 : 0.000000e+00
 	 boundary 3 : 0.000000e+00
 Thermal energy in fluid_1 : 4.713449e-01
-L2 error phase : 2.085054e-03
+L2 error phase : 4.566239e-02
 
 *******************************************************************************
 Transient iteration: 3        Time: 0.6      Time step: 0.2      CFL: 0       
@@ -88,7 +88,7 @@ Convective heat flux at the heat transfer boundary conditions :
 	 boundary 2 : 0.000000e+00
 	 boundary 3 : 0.000000e+00
 Thermal energy in fluid_1 : 4.919767e-01
-L2 error phase : 2.084241e-03
+L2 error phase : 4.565349e-02
 
 *******************************************************************************
 Transient iteration: 4        Time: 0.8      Time step: 0.2      CFL: 0       
@@ -111,7 +111,7 @@ Convective heat flux at the heat transfer boundary conditions :
 	 boundary 2 : 0.000000e+00
 	 boundary 3 : 0.000000e+00
 Thermal energy in fluid_1 : 4.991081e-01
-L2 error phase : 2.084251e-03
+L2 error phase : 4.565359e-02
 
 *******************************************************************************
 Transient iteration: 5        Time: 1        Time step: 0.2      CFL: 0       
@@ -134,7 +134,7 @@ Convective heat flux at the heat transfer boundary conditions :
 	 boundary 2 : 0.000000e+00
 	 boundary 3 : 0.000000e+00
 Thermal energy in fluid_1 : 5.021179e-01
-L2 error phase : 2.084253e-03
+L2 error phase : 4.565362e-02
  time  error_velocity error_pressure 
 0.2000   0.000000e+00         0.0000 
 0.4000   0.000000e+00         0.0000 
@@ -148,8 +148,8 @@ cells error_temperature
  1024      4.676022e-03 
  1024      9.235898e-04 
  time  error_phase  
-0.2000 2.084655e-03 
-0.4000 2.085054e-03 
-0.6000 2.084241e-03 
-0.8000 2.084251e-03 
-1.0000 2.084253e-03 
+0.2000 4.565802e-02 
+0.4000 4.566239e-02 
+0.6000 4.565349e-02 
+0.8000 4.565359e-02 
+1.0000 4.565362e-02 

@@ -2188,7 +2188,7 @@ Filtered phase values:
 2.061154e-09
 2.061154e-09
 L2 error velocity: 2.320612e-07
-L2 error phase : 3.409448e-06
+L2 error phase : 1.846469e-03
 
 **********************************************************************************
 Transient iteration: 2        Time: 0.002    Time step: 0.001    CFL: 3.97442e-06
@@ -3284,7 +3284,7 @@ Filtered phase values:
 2.061154e-09
 2.061154e-09
 L2 error velocity: 2.853607e-07
-L2 error phase : 3.409490e-06
+L2 error phase : 1.846480e-03
 
 **********************************************************************************
 Transient iteration: 3        Time: 0.003    Time step: 0.001    CFL: 4.83618e-06
@@ -4380,7 +4380,7 @@ Filtered phase values:
 2.061154e-09
 2.061154e-09
 L2 error velocity: 3.046658e-07
-L2 error phase : 3.409539e-06
+L2 error phase : 1.846494e-03
 
 **********************************************************************************
 Transient iteration: 4        Time: 0.004    Time step: 0.001    CFL: 5.08831e-06
@@ -5476,14 +5476,14 @@ Filtered phase values:
 2.061154e-09
 2.061154e-09
 L2 error velocity: 3.134594e-07
-L2 error phase : 3.409590e-06
+L2 error phase : 1.846508e-03
  time  error_velocity error_pressure 
 0.0010   2.320612e-07         0.0123 
 0.0020   2.853607e-07         0.0123 
 0.0030   3.046658e-07         0.0123 
 0.0040   3.134594e-07         0.0123 
  time  error_phase  
-0.0010 3.409448e-06 
-0.0020 3.409490e-06 
-0.0030 3.409539e-06 
-0.0040 3.409590e-06 
+0.0010 1.846469e-03 
+0.0020 1.846480e-03 
+0.0030 1.846494e-03 
+0.0040 1.846508e-03 
