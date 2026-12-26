@@ -1,0 +1,13 @@
+
+DEAL::dim = 2
+DEAL::Non-Newtonian fluid -> accepted
+DEAL::Variable density -> rejected
+DEAL::CLS -> rejected
+DEAL::Cahn-Hilliard -> rejected
+DEAL::Cahn-Hilliard without fluid dynamics -> accepted
+DEAL::dim = 3
+DEAL::Non-Newtonian fluid -> accepted
+DEAL::Variable density -> rejected
+DEAL::CLS -> rejected
+DEAL::Cahn-Hilliard -> rejected
+DEAL::Cahn-Hilliard without fluid dynamics -> accepted

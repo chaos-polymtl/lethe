@@ -28,7 +28,31 @@ FluidDynamicsBlock<dim>::FluidDynamicsBlock(
   SimulationParameters<dim> &p_nsparam)
   : NavierStokesBase<dim, GlobalBlockVectorType, std::vector<IndexSet>>(
       p_nsparam)
-{}
+{
+  // The CLS physics reads the monolithic solution vector of the fluid dynamics,
+  // which the block solver does not provide.
+  AssertThrow(!this->simulation_parameters.multiphysics.CLS,
+              ExcMessage("CLS multiphase flows are not supported by the block "
+                         "fluid dynamics solver (lethe-fluid-block). Use "
+                         "lethe-fluid instead."));
+
+  // The assemblers of the block solver are written for the single-phase
+  // Navier-Stokes equations with a constant density.
+  if (this->simulation_parameters.multiphysics.fluid_dynamics)
+    {
+      AssertThrow(!this->simulation_parameters.multiphysics.cahn_hilliard,
+                  ExcMessage(
+                    "The coupling with the Cahn-Hilliard equations is not "
+                    "supported by the block fluid dynamics solver "
+                    "(lethe-fluid-block). Use lethe-fluid instead."));
+      AssertThrow(this->simulation_parameters.physical_properties_manager
+                    .density_is_constant(),
+                  ExcMessage(
+                    "Flows with a variable density are not supported by the "
+                    "block fluid dynamics solver (lethe-fluid-block). Use "
+                    "lethe-fluid instead."));
+    }
+}
 
 template <int dim>
 FluidDynamicsBlock<dim>::~FluidDynamicsBlock()
@@ -685,16 +709,18 @@ FluidDynamicsBlock<dim>::setup_dofs_fd()
   for (auto const &[id, type] :
        this->simulation_parameters.boundary_conditions.type)
     {
-      if (type == BoundaryConditions::FluidDynamicsBoundaryType::pressure ||
-          type ==
-            BoundaryConditions::FluidDynamicsBoundaryType::function_weak ||
-          type == BoundaryConditions::FluidDynamicsBoundaryType::partial_slip)
-        {
-          Assert(
-            false,
-            ExcMessage(
-              "The following boundary conditions are not supported by the lethe-fluid-block application: pressure, function weak, partial slip and outlet."));
-        }
+      AssertThrow(
+        type != BoundaryConditions::FluidDynamicsBoundaryType::pressure &&
+          type !=
+            BoundaryConditions::FluidDynamicsBoundaryType::function_weak &&
+          type != BoundaryConditions::FluidDynamicsBoundaryType::partial_slip &&
+          type !=
+            BoundaryConditions::FluidDynamicsBoundaryType::neumann_traction,
+        ExcMessage(
+          "The boundary condition imposed on boundary " + std::to_string(id) +
+          " is not supported by the block fluid dynamics solver "
+          "(lethe-fluid-block): pressure, function weak, partial slip and "
+          "neumann traction are only available in lethe-fluid."));
     }
 
   // Zero constraints
