@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+
+# Disc advected by a uniform velocity that is not aligned with the mesh, with the
+# DCDD shock capturing scheme.
+
+set dimension = 2
+
+subsection simulation control
+  set method           = bdf2
+  set time step        = 0.01
+  set time end         = 0.1
+  set output frequency = 0
+end
+
+subsection multiphysics
+  set cls            = true
+  set fluid dynamics = false
+end
+
+subsection initial conditions
+  set type = nodal
+  subsection uvwp
+    set Function expression = 0.8; 0.4; 0
+  end
+  subsection CLS
+    set Function expression = 0.5-0.5*tanh((sqrt((x-0.3-1.0*0.8*t)^2+(y-0.3-1.0*0.4*t)^2)-0.15)*30)
+  end
+end
+
+subsection physical properties
+  set number of fluids = 2
+end
+
+subsection mesh
+  set type               = dealii
+  set grid type          = hyper_cube
+  set grid arguments     = 0 : 1 : false
+  set initial refinement = 5
+end
+
+subsection boundary conditions
+  set number = 1
+  subsection bc 0
+    set id   = 0
+    set type = none
+  end
+end
+
+subsection boundary conditions CLS
+  set number = 1
+  subsection bc 0
+    set id   = 0
+    set type = none
+  end
+end
+
+subsection analytical solution
+  set enable    = true
+  set verbosity = verbose
+  subsection CLS
+    set Function expression = 0.5-0.5*tanh((sqrt((x-0.3-1.0*0.8*t)^2+(y-0.3-1.0*0.4*t)^2)-0.15)*30)
+  end
+end
+
+subsection post-processing
+  set verbosity                  = verbose
+  set calculate phase statistics = true
+end
+
+subsection non-linear solver
+  subsection CLS
+    set verbosity = quiet
+    set tolerance = 1e-10
+  end
+end
+
+subsection linear solver
+  subsection CLS
+    set verbosity               = quiet
+    set relative residual       = 1e-4
+    set minimum residual        = 1e-13
+    set max iters               = 500
+    set ilu preconditioner fill = 1
+  end
+end

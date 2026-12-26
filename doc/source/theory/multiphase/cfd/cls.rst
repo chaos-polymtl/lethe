@@ -98,9 +98,9 @@ where the first element-wise summation represents the SUPG stabilization term an
 
   &v_\mathrm{DCDD} = D_\mathrm{DCDD} h^2 \|\mathbf{u}\| \| \nabla \phi^h_\mathrm{old} \| \\
   &\mathbf{f}_\mathrm{DCDD} =
-    \frac{\mathbf{u}}{\|\mathbf{u}\| } \otimes \frac{\mathbf{u}}{\|\mathbf{u}\|}
-    - \left(\frac{\nabla \phi^h_\mathrm{old}}{\| \nabla \phi^h_\mathrm{old} \|} \cdot \frac{\mathbf{u}}{\|\mathbf{u}\| } \right)^2
     \frac{\nabla \phi^h_\mathrm{old}}{\| \nabla \phi^h_\mathrm{old} \|} \otimes \frac{\nabla \phi^h_\mathrm{old}}{\| \nabla \phi^h_\mathrm{old} \|}
+    - \left(\frac{\nabla \phi^h_\mathrm{old}}{\| \nabla \phi^h_\mathrm{old} \|} \cdot \frac{\mathbf{u}}{\|\mathbf{u}\| } \right)^2
+    \frac{\mathbf{u}}{\|\mathbf{u}\| } \otimes \frac{\mathbf{u}}{\|\mathbf{u}\|}
 
 where :math:`D_\mathrm{DCDD}` is a user-defined diffusion coefficient. The term :math:`v_\mathrm{DCDD}` ensures that diffusivity is added only where there is a large phase gradient and a non-zero velocity, i.e., where the interface :math:`\Gamma` is in motion. The term :math:`\mathbf{f}_\mathrm{DCDD}` adds diffusivity only in the crosswind direction, since streamline diffusion is already added by the SUPG stabilization.
 

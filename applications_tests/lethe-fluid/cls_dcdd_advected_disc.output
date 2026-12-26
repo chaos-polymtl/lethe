@@ -1,0 +1,167 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       1024
+   Number of degrees of freedom: 3267
+   Volume of triangulation:      1.000000e+00
+   Number of CLS degrees of freedom: 1089
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+0.000000e+00    9.264432e-01              9.296827e-01            9.264432e-01   9.415441e-01       7.411546e-01       3.705773e-01    7.355680e-02              7.031733e-02            7.355680e-02   9.415441e-01       5.884544e-02       2.942272e-02         5.000000e-01 
+
+*******************************************************************************
+Transient iteration: 1        Time: 0.004    Time step: 0.004    CFL: 0.253653
+*******************************************************************************
+L2 error velocity: 8.944272e-01
+L2 error phase : 6.869682e-05
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+4.000000e-03    9.264431e-01              9.299081e-01            9.264431e-01   9.399041e-01       7.411545e-01       3.705772e-01    7.355691e-02              7.009194e-02            7.355691e-02   9.399041e-01       5.884553e-02       2.942276e-02         5.000000e-01 
+
+*******************************************************************************
+Transient iteration: 2        Time: 0.01     Time step: 0.006    CFL: 0.101461
+*******************************************************************************
+L2 error velocity: 8.944272e-01
+L2 error phase : 1.155705e-04
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+1.000000e-02    9.264429e-01              9.302115e-01            9.264429e-01   9.377593e-01       7.411543e-01       3.705772e-01    7.355707e-02              6.978850e-02            7.355707e-02   9.377593e-01       5.884566e-02       2.942283e-02         5.000000e-01 
+
+*******************************************************************************
+Transient iteration: 3        Time: 0.02     Time step: 0.01     CFL: 0.152192
+*******************************************************************************
+L2 error velocity: 8.944272e-01
+L2 error phase : 1.999338e-04
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+2.000000e-02    9.264426e-01              9.305055e-01            9.264426e-01   9.357763e-01       7.411541e-01       3.705770e-01    7.355738e-02              6.949453e-02            7.355738e-02   9.357763e-01       5.884591e-02       2.942295e-02         5.000000e-01 
+
+*******************************************************************************
+Transient iteration: 4        Time: 0.03     Time step: 0.01     CFL: 0.253653
+*******************************************************************************
+L2 error velocity: 8.944272e-01
+L2 error phase : 2.830720e-04
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+3.000000e-02    9.264422e-01              9.306476e-01            9.264422e-01   9.349699e-01       7.411538e-01       3.705769e-01    7.355781e-02              6.935241e-02            7.355781e-02   9.349699e-01       5.884625e-02       2.942312e-02         5.000000e-01 
+
+*******************************************************************************
+Transient iteration: 5        Time: 0.04     Time step: 0.01     CFL: 0.253653
+*******************************************************************************
+L2 error velocity: 8.944272e-01
+L2 error phase : 3.651266e-04
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+4.000000e-02    9.264416e-01              9.308589e-01            9.264416e-01   9.335820e-01       7.411533e-01       3.705766e-01    7.355844e-02              6.914111e-02            7.355844e-02   9.335820e-01       5.884675e-02       2.942337e-02         5.000000e-01 
+
+*******************************************************************************
+Transient iteration: 6        Time: 0.05     Time step: 0.01     CFL: 0.253653
+*******************************************************************************
+L2 error velocity: 8.944272e-01
+L2 error phase : 4.468756e-04
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+5.000000e-02    9.264406e-01              9.310789e-01            9.264406e-01   9.321047e-01       7.411525e-01       3.705763e-01    7.355937e-02              6.892112e-02            7.355937e-02   9.321047e-01       5.884750e-02       2.942375e-02         5.000000e-01 
+
+*******************************************************************************
+Transient iteration: 7        Time: 0.06     Time step: 0.01     CFL: 0.253653
+*******************************************************************************
+L2 error velocity: 8.944272e-01
+L2 error phase : 5.277598e-04
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+6.000000e-02    9.264393e-01              9.312340e-01            9.264393e-01   9.311130e-01       7.411514e-01       3.705757e-01    7.356072e-02              6.876596e-02            7.356072e-02   9.311130e-01       5.884857e-02       2.942429e-02         5.000000e-01 
+
+*******************************************************************************
+Transient iteration: 8        Time: 0.07     Time step: 0.01     CFL: 0.253653
+*******************************************************************************
+L2 error velocity: 8.944272e-01
+L2 error phase : 6.074328e-04
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+7.000000e-02    9.264374e-01              9.313613e-01            9.264374e-01   9.304476e-01       7.411499e-01       3.705750e-01    7.356258e-02              6.863873e-02            7.356258e-02   9.304476e-01       5.885007e-02       2.942503e-02         5.000000e-01 
+
+*******************************************************************************
+Transient iteration: 9        Time: 0.08     Time step: 0.01     CFL: 0.253653
+*******************************************************************************
+L2 error velocity: 8.944272e-01
+L2 error phase : 6.862751e-04
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+8.000000e-02    9.264349e-01              9.315525e-01            9.264349e-01   9.291556e-01       7.411479e-01       3.705740e-01    7.356508e-02              6.844752e-02            7.356508e-02   9.291556e-01       5.885206e-02       2.942603e-02         5.000000e-01 
+
+*******************************************************************************
+Transient iteration: 10       Time: 0.09     Time step: 0.01     CFL: 0.253653
+*******************************************************************************
+L2 error velocity: 8.944272e-01
+L2 error phase : 7.644092e-04
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+9.000000e-02    9.264317e-01              9.317405e-01            9.264317e-01   9.278903e-01       7.411454e-01       3.705727e-01    7.356830e-02              6.825952e-02            7.356830e-02   9.278903e-01       5.885464e-02       2.942732e-02         5.000000e-01 
+
+*******************************************************************************
+Transient iteration: 11       Time: 0.1      Time step: 0.01     CFL: 0.253653
+*******************************************************************************
+L2 error velocity: 8.944272e-01
+L2 error phase : 8.413980e-04
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+1.000000e-01    9.264276e-01              9.318778e-01            9.264276e-01   9.271425e-01       7.411421e-01       3.705711e-01    7.357236e-02              6.812216e-02            7.357236e-02   9.271425e-01       5.885789e-02       2.942895e-02         5.000000e-01 
+ time  error_velocity error_pressure 
+0.0040   8.944272e-01         0.0000 
+0.0100   8.944272e-01         0.0000 
+0.0200   8.944272e-01         0.0000 
+0.0300   8.944272e-01         0.0000 
+0.0400   8.944272e-01         0.0000 
+0.0500   8.944272e-01         0.0000 
+0.0600   8.944272e-01         0.0000 
+0.0700   8.944272e-01         0.0000 
+0.0800   8.944272e-01         0.0000 
+0.0900   8.944272e-01         0.0000 
+0.1000   8.944272e-01         0.0000 
+ time  error_phase  
+0.0040 6.869682e-05 
+0.0100 1.155705e-04 
+0.0200 1.999338e-04 
+0.0300 2.830720e-04 
+0.0400 3.651266e-04 
+0.0500 4.468756e-04 
+0.0600 5.277598e-04 
+0.0700 6.074328e-04 
+0.0800 6.862751e-04 
+0.0900 7.644092e-04 
+0.1000 8.413980e-04 
