@@ -1056,13 +1056,17 @@ HeatTransferAssemblerLaserGaussianHeatFluxCLSInterface<dim>::assemble_rhs(
             scratch_data.quadrature_points[q]);
 
           // Calculate the strong residual for GLS stabilization
+
+          // The factor is negative where the surface faces away from the beam.
+          // These surfaces are not irradiated, so it is bounded by zero.
           const double incidence_angle_factor =
             (laser_parameters->enable_angle_of_incidence_dependence) ?
-              scratch_data.phase_gradient_values[q] *
-                laser_parameters->beam_axis /
-                (scratch_data.phase_gradient_values[q].norm() *
-                   laser_parameters->beam_axis.norm() +
-                 1e-16) :
+              std::max(0.0,
+                       scratch_data.phase_gradient_values[q] *
+                         laser_parameters->beam_axis /
+                         (scratch_data.phase_gradient_values[q].norm() *
+                            laser_parameters->beam_axis.norm() +
+                          1e-16)) :
               1.0;
 
           double laser_heat_source =
@@ -1347,13 +1351,16 @@ HeatTransferAssemblerLaserUniformHeatFluxCLSInterface<dim>::assemble_rhs(
 
           double laser_heat_source = 0.0;
 
+          // The factor is negative where the surface faces away from the beam.
+          // These surfaces are not irradiated, so it is bounded by zero.
           const double incidence_angle_factor =
             (laser_parameters->enable_angle_of_incidence_dependence) ?
-              scratch_data.phase_gradient_values[q] *
-                laser_parameters->beam_axis /
-                (scratch_data.phase_gradient_values[q].norm() *
-                   laser_parameters->beam_axis.norm() +
-                 1e-16) :
+              std::max(0.0,
+                       scratch_data.phase_gradient_values[q] *
+                         laser_parameters->beam_axis /
+                         (scratch_data.phase_gradient_values[q].norm() *
+                            laser_parameters->beam_axis.norm() +
+                          1e-16)) :
               1.0;
 
           if (laser_location_on_surface.distance(quadrature_point_on_surface) <
