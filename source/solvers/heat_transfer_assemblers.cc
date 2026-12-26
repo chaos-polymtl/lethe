@@ -382,6 +382,9 @@ HeatTransferAssemblerRobinBC<dim>::assemble_matrix(
 
   for (unsigned int f = 0; f < scratch_data.n_faces; ++f)
     {
+      if (!scratch_data.is_boundary_face[f])
+        continue;
+
       if (this->boundary_conditions_ht.type.at(
             scratch_data.boundary_face_id[f]) ==
           BoundaryConditions::HeatTransferBoundaryType::convection_radiation)
@@ -397,10 +400,11 @@ HeatTransferAssemblerRobinBC<dim>::assemble_matrix(
             {
               const double T_face = scratch_data.temperature_face_value[f][q];
               const double JxW    = scratch_data.face_JxW[f][q];
-              const double h =
-                h_function.value(scratch_data.quadrature_points[q]);
+              const Point<dim> &face_quadrature_point =
+                scratch_data.face_quadrature_points[f][q];
+              const double h = h_function.value(face_quadrature_point);
               const double emissivity =
-                emissivity_function.value(scratch_data.quadrature_points[q]);
+                emissivity_function.value(face_quadrature_point);
               AssertThrow(emissivity <= 1.0 && emissivity >= 0.0,
                           EmissivityError(emissivity));
               for (unsigned int i = 0; i < scratch_data.n_dofs; ++i)
@@ -445,6 +449,9 @@ HeatTransferAssemblerRobinBC<dim>::assemble_rhs(
   // similar to deal.ii step-7
   for (unsigned int f = 0; f < scratch_data.n_faces; ++f)
     {
+      if (!scratch_data.is_boundary_face[f])
+        continue;
+
       if (this->boundary_conditions_ht.type.at(
             scratch_data.boundary_face_id[f]) ==
           BoundaryConditions::HeatTransferBoundaryType::convection_radiation)
@@ -464,16 +471,16 @@ HeatTransferAssemblerRobinBC<dim>::assemble_rhs(
             {
               const double T_face = scratch_data.temperature_face_value[f][q];
               const double JxW    = scratch_data.face_JxW[f][q];
-              const double h =
-                h_function.value(scratch_data.quadrature_points[q]);
-              const double T_inf =
-                T_inf_function.value(scratch_data.quadrature_points[q]);
+              const Point<dim> &face_quadrature_point =
+                scratch_data.face_quadrature_points[f][q];
+              const double h     = h_function.value(face_quadrature_point);
+              const double T_inf = T_inf_function.value(face_quadrature_point);
               const double emissivity =
-                emissivity_function.value(scratch_data.quadrature_points[q]);
+                emissivity_function.value(face_quadrature_point);
               AssertThrow(emissivity <= 1.0 && emissivity >= 0.0,
                           EmissivityError(emissivity));
               const double heat_flux_bc =
-                heat_flux_bc_function.value(scratch_data.quadrature_points[q]);
+                heat_flux_bc_function.value(face_quadrature_point);
               for (unsigned int i = 0; i < scratch_data.n_dofs; ++i)
                 {
                   const double phi_face_T_i = scratch_data.phi_face_T[f][q][i];

@@ -217,6 +217,7 @@ HeatTransferScratchData<dim>::reinit(
       boundary_face_id = std::vector<unsigned int>(n_faces);
 
       face_JxW.reinit(TableIndices<2>(n_faces, n_faces_q_points));
+      face_quadrature_points.reinit(TableIndices<2>(n_faces, n_faces_q_points));
 
       this->phi_face_T.reinit(
         TableIndices<3>(n_faces, n_faces_q_points, n_dofs));
@@ -238,6 +239,8 @@ HeatTransferScratchData<dim>::reinit(
               for (unsigned int q = 0; q < n_faces_q_points; ++q)
                 {
                   face_JxW[face][q] = fe_face_values_ht.JxW(q);
+                  face_quadrature_points[face][q] =
+                    fe_face_values_ht.quadrature_point(q);
                   for (const unsigned int k : fe_face_values_ht.dof_indices())
                     {
                       this->phi_face_T[face][q][k] =
