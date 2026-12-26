@@ -1,0 +1,19 @@
+
+DEAL::dim = 2
+DEAL::Non-Newtonian fluid -> accepted
+DEAL::Variable density -> accepted
+DEAL::Non-Newtonian fluid with a variable density -> rejected
+DEAL::Single rotating frame -> accepted
+DEAL::CLS -> accepted
+DEAL::CLS in a single rotating frame -> rejected
+DEAL::Cahn-Hilliard -> accepted
+DEAL::Cahn-Hilliard in a single rotating frame -> rejected
+DEAL::dim = 3
+DEAL::Non-Newtonian fluid -> accepted
+DEAL::Variable density -> accepted
+DEAL::Non-Newtonian fluid with a variable density -> rejected
+DEAL::Single rotating frame -> accepted
+DEAL::CLS -> accepted
+DEAL::CLS in a single rotating frame -> rejected
+DEAL::Cahn-Hilliard -> accepted
+DEAL::Cahn-Hilliard in a single rotating frame -> rejected
