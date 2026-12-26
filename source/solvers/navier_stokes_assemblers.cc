@@ -6,6 +6,8 @@
 #include <solvers/navier_stokes_assemblers.h>
 #include <solvers/stabilization.h>
 
+#include <utility>
+
 template <int dim>
 void
 PSPGSUPGNavierStokesAssemblerCore<dim>::assemble_matrix(
@@ -795,7 +797,7 @@ GLSNavierStokesAssemblerNonNewtonianCore<dim>::assemble_matrix(
 
               double local_matrix_ij = 0;
 
-              if (component_i == dim)
+              if (std::cmp_equal(component_i, dim))
                 {
                   // Continuity
                   local_matrix_ij += phi_p_i * scratch_data.div_phi_u[q][j];
@@ -803,7 +805,7 @@ GLSNavierStokesAssemblerNonNewtonianCore<dim>::assemble_matrix(
                   // PSPG GLS term
                   local_matrix_ij += tau * (strong_jac * grad_phi_p_i);
                 }
-              else if (component_j == dim)
+              else if (std::cmp_equal(component_j, dim))
                 {
                   local_matrix_ij -= div_phi_u_i * pressure_scaling_factor *
                                      scratch_data.phi_p[q][j];
@@ -837,7 +839,7 @@ GLSNavierStokesAssemblerNonNewtonianCore<dim>::assemble_matrix(
               // parameter tau. Our experience has shown that does not alter the
               // number of newton iteration for convergence, but greatly
               // simplifies assembly.
-              if (SUPG && component_i < dim)
+              if (SUPG && std::cmp_less(component_i, dim))
                 {
                   local_matrix_ij +=
                     tau * (strong_jac * grad_phi_u_i_x_velocity +
@@ -1216,7 +1218,7 @@ GLSNavierStokesAssemblerBDF<dim>::assemble_matrix(
           const unsigned int component_i = scratch_data.components[i];
 
           // The time derivative only acts on the velocity
-          if (component_i == dim)
+          if (std::cmp_equal(component_i, dim))
             continue;
 
           const double mass_i =

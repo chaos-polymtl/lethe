@@ -10,6 +10,7 @@
 #include <solvers/navier_stokes_scratch_data.h>
 
 #include <cfloat>
+#include <utility>
 
 template <int dim>
 NavierStokesScratchData<dim>::NavierStokesScratchData(
@@ -349,7 +350,7 @@ NavierStokesScratchData<dim>::reinit(
           // entries of the tables are set to zero when they are allocated.
           const unsigned int component = components[k];
 
-          if (component < dim)
+          if (std::cmp_less(component, dim))
             {
               // Velocity
               const Tensor<1, dim> &gradient = this->fe_values.shape_grad(k, q);
@@ -439,7 +440,7 @@ NavierStokesScratchData<dim>::reinit(
                     {
                       const unsigned int component = components[k];
 
-                      if (component < dim)
+                      if (std::cmp_less(component, dim))
                         {
                           this->face_phi_u[face][q][k][component] =
                             this->fe_face_values.shape_value(k, q);
