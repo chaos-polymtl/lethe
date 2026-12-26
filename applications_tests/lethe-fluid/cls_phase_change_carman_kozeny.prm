@@ -197,7 +197,7 @@ subsection non-linear solver
   end
   subsection fluid dynamics
     set verbosity      = quiet
-    set tolerance      = 1e-8
+    set tolerance      = 1e-10
     set max iterations = 5
   end
   subsection CLS
