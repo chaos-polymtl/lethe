@@ -125,7 +125,7 @@ DEMContactManager<dim, PropertiesIndex>::
 
   // The mobility status of the cells is only used with sparse contacts. The
   // first search is the default one, since this status is not known yet.
-  particles_by_cell.gather(
+  particles_by_cell.gather_particles_within_cells(
     triangulation,
     particle_handler,
     action_manager->use_default_broad_search_functions() ?

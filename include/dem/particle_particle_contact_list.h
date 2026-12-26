@@ -42,16 +42,20 @@ struct ParticlesByCell
     Point<dim> lower_corner;
     Point<dim> upper_corner;
 
-    /// Whether contacts between the particles of the cell are considered
+    /// Whether the cell is mobile for the adaptive sparse contacts. Contacts
+    /// between two non-mobile cells are not considered. Always true without
+    /// adaptive sparse contacts
     bool is_mobile = true;
 
-    /// Whether the cell is skipped, because its particles have no contact to
-    /// calculate. Its particles can still be neighbors of another cell
+    /// Whether the cell is skipped as a main cell, because it is inactive or
+    /// advected for the adaptive sparse contacts. Its particles can still be
+    /// neighbors of another cell. Always false without adaptive sparse
+    /// contacts
     bool is_skipped = false;
   };
 
   /**
-   * @brief Gather the particles of all the cells.
+   * @brief Copy the locations and indices of the particles, grouped by cell.
    *
    * @tparam PropertiesIndex Index of the properties used within the
    * ParticleHandler.
@@ -63,12 +67,13 @@ struct ParticlesByCell
    */
   template <typename PropertiesIndex>
   void
-  gather(
+  gather_particles_within_cells(
     const Triangulation<dim>                           &triangulation,
     const Particles::ParticleHandler<dim>              &particle_handler,
     const AdaptiveSparseContacts<dim, PropertiesIndex> *sparse_contacts_object);
 
-  /// Particles of each active cell, by active cell index
+  /// Range and bounding box of the particles of each active cell, by active
+  /// cell index
   std::vector<Cell> cells;
 
   /// Location, local index and id of the particles, cell by cell
@@ -76,7 +81,8 @@ struct ParticlesByCell
   std::vector<types::particle_index> local_indices;
   std::vector<types::particle_index> ids;
 
-  /// Storage of the locations and properties of the particles
+  /// Property pool of the particle handler, in which the local indices give
+  /// the location and properties of the particles
   Particles::PropertyPool<dim> *particle_storage = nullptr;
 };
 
@@ -89,7 +95,11 @@ struct ParticlesByCell
  */
 enum class ContactStatus : unsigned char
 {
-  separated  = 0,
+  /// The particles did not overlap at the last calculation of the forces, and
+  /// the history of the pair is zero
+  separated = 0,
+  /// The particles overlapped at the last calculation of the forces, and the
+  /// pair has a history
   in_contact = 1
 };
 
@@ -114,8 +124,8 @@ enum class ContactStatus : unsigned char
  * contacts is stored in separate vectors. Thus, a pair which is not in contact
  * only needs the index of its second particle at each time step.
  *
- * The local indices change when the particles are sorted. The list must be
- * rebuilt before it is used again.
+ * The local indices change when the particles are sorted into subdomains and
+ * cells. The list must be rebuilt before it is used again.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  */
@@ -169,18 +179,30 @@ struct ParticleParticleContactList
               const types::particle_index two_id,
               const Tensor<1, 3>         &displacement);
 
-  /// Local index and id of the particles one, and position of their first
-  /// contact. The last element of first_contact is the number of contacts
+  /// Local index of the particles one, i.e., their position in the property
+  /// pool, which is valid until the particles are sorted again
   std::vector<types::particle_index> particle_one;
+
+  /// Global id of the particles one, which does not change when the particles
+  /// are sorted or change subdomain. It is used to match the contacts of two
+  /// successive lists
   std::vector<types::particle_index> particle_one_id;
-  std::vector<unsigned int>          first_contact = {0};
+
+  /// Position of the first contact of each particle one. The last element is
+  /// the number of contacts
+  std::vector<unsigned int> first_contact = {0};
 
   /// Periodic offset of the contacts of each particle one, to subtract from its
   /// location
   std::vector<Tensor<1, dim>> periodic_offset;
 
-  /// Local index and id of the particle two of each contact
+  /// Local index of the particle two of each contact, i.e., its position in the
+  /// property pool, which is valid until the particles are sorted again
   std::vector<types::particle_index> particle_two;
+
+  /// Global id of the particle two of each contact, which does not change when
+  /// the particles are sorted or change subdomain. It is used to match the
+  /// contacts of two successive lists
   std::vector<types::particle_index> particle_two_id;
 
   /// Status of the pairs at the last calculation of the forces. The history of
@@ -193,7 +215,8 @@ struct ParticleParticleContactList
   std::vector<Tensor<1, 3>> tangential_displacement;
   std::vector<Tensor<1, 3>> rolling_resistance_spring_torque;
 
-  /// Storage of the locations and properties of the particles
+  /// Property pool of the particle handler, in which the local indices give
+  /// the location and properties of the particles
   Particles::PropertyPool<dim> *particle_storage = nullptr;
 
 private:
