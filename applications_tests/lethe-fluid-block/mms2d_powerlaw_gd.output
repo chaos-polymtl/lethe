@@ -21,6 +21,6 @@ Steady iteration:        3/3
    Number of degrees of freedom: 37507
    Volume of triangulation:      4.000000e+00
 cells  error_velocity    error_pressure   
-  256 1.634878e-03    - 1.226624e-02    - 
- 1024 2.061057e-04 2.99 2.914886e-03 2.07 
+  256 1.618518e-03    - 1.226565e-02    - 
+ 1024 2.061055e-04 2.97 2.914886e-03 2.07 
  4096 2.583759e-05 3.00 7.217638e-04 2.01 
