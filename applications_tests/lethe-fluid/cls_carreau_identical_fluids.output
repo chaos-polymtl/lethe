@@ -1,0 +1,34 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       64
+   Number of degrees of freedom: 659
+   Volume of triangulation:      4.000000e+00
+   Number of CLS degrees of freedom: 81
+
+*****************************
+Steady iteration:        1/2
+*****************************
+----
+CLS
+----
+Newton iteration: 0  - Residual:  0.000000e+00
+  -Tolerance of iterative solver is : 1.000000e-12
+  -Iterative solver took : 0 steps to reach a residual norm of 0.000000e+00
+	alpha =      1	res = 0.000000e+00	  ||dphi||_L2 = 0.000000e+00	  ||dphi||_Linfty = 0.000000e+00
+
+*****************************
+Steady iteration:        2/2
+*****************************
+   Number of active cells:       256
+   Number of degrees of freedom: 2467
+   Volume of triangulation:      4.000000e+00
+   Number of CLS degrees of freedom: 289
+----
+CLS
+----
+Newton iteration: 0  - Residual:  0.000000e+00
+  -Tolerance of iterative solver is : 1.000000e-12
+  -Iterative solver took : 0 steps to reach a residual norm of 0.000000e+00
+	alpha =      1	res = 0.000000e+00	  ||dphi||_L2 = 0.000000e+00	  ||dphi||_Linfty = 0.000000e+00
+cells  error_velocity    error_pressure   
+   64 1.269375e-02    - 4.964864e-02    - 
+  256 1.681549e-03 2.92 1.184349e-02 2.07 

@@ -217,6 +217,8 @@ NavierStokesScratchData<dim>::allocate()
   thermal_expansion                     = std::vector<double>(n_q_points);
   density_thermal_expansion             = std::vector<double>(n_q_points);
   grad_kinematic_viscosity_shear_rate   = std::vector<double>(n_q_points);
+  grad_kinematic_viscosity_shear_rate_0 = std::vector<double>(n_q_points);
+  grad_kinematic_viscosity_shear_rate_1 = std::vector<double>(n_q_points);
 
   previous_density =
     std::vector<std::vector<double>>(maximum_number_of_previous_solutions(),
@@ -1224,6 +1226,19 @@ NavierStokesScratchData<dim>::calculate_physical_properties()
                                                       thermal_expansion_1);
             }
 
+          if (properties_manager.is_non_newtonian())
+            {
+              // Calculate derivative of viscosity with respect to shear rate
+              rheology_model_0->vector_jacobian(
+                fields,
+                field::shear_rate,
+                grad_kinematic_viscosity_shear_rate_0);
+              rheology_model_1->vector_jacobian(
+                fields,
+                field::shear_rate,
+                grad_kinematic_viscosity_shear_rate_1);
+            }
+
           if (gather_cls && !gather_cahn_hilliard)
             {
               for (unsigned int q = 0; q < this->n_q_points; ++q)
@@ -1240,6 +1255,18 @@ NavierStokesScratchData<dim>::calculate_physical_properties()
                                              this->dynamic_viscosity_1[q]);
 
                   kinematic_viscosity[q] = dynamic_viscosity[q] / density[q];
+
+                  // The dynamic viscosity is the property that is blended, so
+                  // its derivative is blended in the same way
+                  if (properties_manager.is_non_newtonian())
+                    grad_kinematic_viscosity_shear_rate[q] =
+                      calculate_point_property(
+                        filtered_phase_value,
+                        density_ref_0 *
+                          this->grad_kinematic_viscosity_shear_rate_0[q],
+                        density_ref_1 *
+                          this->grad_kinematic_viscosity_shear_rate_1[q]) /
+                      density[q];
 
                   dynamic_viscosity_for_stabilization[q] =
                     calculate_point_property(
