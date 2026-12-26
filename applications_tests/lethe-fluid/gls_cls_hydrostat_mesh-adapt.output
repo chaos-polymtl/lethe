@@ -8,7 +8,7 @@ Running on 1 MPI rank(s)...
 Transient iteration: 1        Time: 0.02     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 1.980252e-05
-L2 error phase : 1.041667e-02
+L2 error phase : 1.020621e-01
 
 **********************************************************************************
 Transient iteration: 2        Time: 0.04     Time step: 0.02     CFL: 6.16399e-05
@@ -18,7 +18,7 @@ Transient iteration: 2        Time: 0.04     Time step: 0.02     CFL: 6.16399e-0
    Volume of triangulation:      1.000000e+00
    Number of CLS degrees of freedom: 532
 L2 error velocity: 3.098495e-06
-L2 error phase : 4.255796e-03
+L2 error phase : 6.523647e-02
 
 *********************************************************************************
 Transient iteration: 3        Time: 0.06     Time step: 0.02     CFL: 1.6332e-05
@@ -28,7 +28,7 @@ Transient iteration: 3        Time: 0.06     Time step: 0.02     CFL: 1.6332e-05
    Volume of triangulation:      1.000000e+00
    Number of CLS degrees of freedom: 479
 L2 error velocity: 2.631190e-06
-L2 error phase : 4.255924e-03
+L2 error phase : 6.523745e-02
 
 **********************************************************************************
 Transient iteration: 4        Time: 0.08     Time step: 0.02     CFL: 1.41952e-05
@@ -38,7 +38,7 @@ Transient iteration: 4        Time: 0.08     Time step: 0.02     CFL: 1.41952e-0
    Volume of triangulation:      1.000000e+00
    Number of CLS degrees of freedom: 650
 L2 error velocity: 2.067786e-06
-L2 error phase : 4.256056e-03
+L2 error phase : 6.523845e-02
 
 **********************************************************************************
 Transient iteration: 5        Time: 0.1      Time step: 0.02     CFL: 1.31716e-05
@@ -48,7 +48,7 @@ Transient iteration: 5        Time: 0.1      Time step: 0.02     CFL: 1.31716e-0
    Volume of triangulation:      1.000000e+00
    Number of CLS degrees of freedom: 1100
 L2 error velocity: 1.554718e-06
-L2 error phase : 4.256177e-03
+L2 error phase : 6.523938e-02
  time  error_velocity error_pressure 
 0.0200   1.980252e-05         0.0684 
 0.0400   3.098495e-06         0.0668 
@@ -56,8 +56,8 @@ L2 error phase : 4.256177e-03
 0.0800   2.067786e-06         0.0669 
 0.1000   1.554718e-06         0.0669 
  time  error_phase  
-0.0200 1.041667e-02 
-0.0400 4.255796e-03 
-0.0600 4.255924e-03 
-0.0800 4.256056e-03 
-0.1000 4.256177e-03 
+0.0200 1.020621e-01 
+0.0400 6.523647e-02 
+0.0600 6.523745e-02 
+0.0800 6.523845e-02 
+0.1000 6.523938e-02 
