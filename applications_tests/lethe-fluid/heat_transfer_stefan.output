@@ -20,7 +20,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 1        Time: 0.02     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.453714e-04
+L2 error temperature : 1.205700e-02
 melt surface alge: 2.941436e-03
 melt surface geo: 1.577808e-03
 melt contour length geo: 1.000000e-01
@@ -38,7 +38,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 2        Time: 0.04     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.180633e-04
+L2 error temperature : 1.086570e-02
 melt surface alge: 4.210856e-03
 melt surface geo: 2.800384e-03
 melt contour length geo: 1.000000e-01
@@ -56,7 +56,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 3        Time: 0.06     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.366417e-05
+L2 error temperature : 3.696508e-03
 melt surface alge: 4.856561e-03
 melt surface geo: 3.469234e-03
 melt contour length geo: 1.000000e-01
@@ -74,7 +74,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 4        Time: 0.08     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.572221e-05
+L2 error temperature : 6.761820e-03
 melt surface alge: 5.480973e-03
 melt surface geo: 3.989411e-03
 melt contour length geo: 1.000000e-01
@@ -92,7 +92,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 5        Time: 0.1      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 8.953926e-06
+L2 error temperature : 2.992311e-03
 melt surface alge: 5.963928e-03
 melt surface geo: 4.584104e-03
 melt contour length geo: 1.000000e-01
@@ -110,7 +110,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 6        Time: 0.12     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.532946e-05
+L2 error temperature : 5.032838e-03
 melt surface alge: 6.434667e-03
 melt surface geo: 4.969328e-03
 melt contour length geo: 1.000000e-01
@@ -128,7 +128,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 7        Time: 0.14     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.921684e-06
+L2 error temperature : 1.386248e-03
 melt surface alge: 6.822095e-03
 melt surface geo: 5.399278e-03
 melt contour length geo: 1.000000e-01
@@ -146,7 +146,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 8        Time: 0.16     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.219165e-05
+L2 error temperature : 3.491655e-03
 melt surface alge: 7.207884e-03
 melt surface geo: 5.778196e-03
 melt contour length geo: 1.000000e-01
@@ -164,7 +164,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 9        Time: 0.18     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.817090e-07
+L2 error temperature : 6.940526e-04
 melt surface alge: 7.539359e-03
 melt surface geo: 6.005459e-03
 melt contour length geo: 1.000000e-01
@@ -182,7 +182,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 10       Time: 0.2      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.470335e-06
+L2 error temperature : 1.212574e-03
 melt surface alge: 7.863499e-03
 melt surface geo: 6.442517e-03
 melt contour length geo: 1.000000e-01
@@ -200,7 +200,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 11       Time: 0.22     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 8.197659e-06
+L2 error temperature : 2.863155e-03
 melt surface alge: 8.185320e-03
 melt surface geo: 6.755213e-03
 melt contour length geo: 1.000000e-01
@@ -218,7 +218,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 12       Time: 0.24     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.245756e-06
+L2 error temperature : 1.498585e-03
 melt surface alge: 8.481716e-03
 melt surface geo: 6.990506e-03
 melt contour length geo: 1.000000e-01
@@ -236,7 +236,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 13       Time: 0.26     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.129918e-07
+L2 error temperature : 7.162344e-04
 melt surface alge: 8.759517e-03
 melt surface geo: 7.269751e-03
 melt contour length geo: 1.000000e-01
@@ -254,7 +254,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 14       Time: 0.28     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.945292e-06
+L2 error temperature : 1.716185e-03
 melt surface alge: 9.036416e-03
 melt surface geo: 7.628050e-03
 melt contour length geo: 1.000000e-01
@@ -272,7 +272,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 15       Time: 0.3      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 8.264441e-06
+L2 error temperature : 2.874794e-03
 melt surface alge: 9.310587e-03
 melt surface geo: 7.860137e-03
 melt contour length geo: 1.000000e-01
@@ -290,7 +290,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 16       Time: 0.32     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.229082e-06
+L2 error temperature : 1.108640e-03
 melt surface alge: 9.553025e-03
 melt surface geo: 7.999747e-03
 melt contour length geo: 1.000000e-01
@@ -308,7 +308,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 17       Time: 0.34     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.552492e-07
+L2 error temperature : 6.747215e-04
 melt surface alge: 9.796866e-03
 melt surface geo: 8.313773e-03
 melt contour length geo: 1.000000e-01
@@ -326,7 +326,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 18       Time: 0.36     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.159464e-06
+L2 error temperature : 1.469512e-03
 melt surface alge: 1.003924e-02
 melt surface geo: 8.619274e-03
 melt contour length geo: 1.000000e-01
@@ -344,7 +344,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 19       Time: 0.38     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.125737e-06
+L2 error temperature : 2.475023e-03
 melt surface alge: 1.027998e-02
 melt surface geo: 8.815189e-03
 melt contour length geo: 1.000000e-01
@@ -362,7 +362,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 20       Time: 0.4      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.975805e-06
+L2 error temperature : 1.405633e-03
 melt surface alge: 1.049538e-02
 melt surface geo: 8.991681e-03
 melt contour length geo: 1.000000e-01
@@ -380,7 +380,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 21       Time: 0.42     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.690340e-07
+L2 error temperature : 6.848605e-04
 melt surface alge: 1.071252e-02
 melt surface geo: 9.174494e-03
 melt contour length geo: 1.000000e-01
@@ -398,7 +398,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 22       Time: 0.44     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.661785e-07
+L2 error temperature : 8.753163e-04
 melt surface alge: 1.092862e-02
 melt surface geo: 9.489055e-03
 melt contour length geo: 1.000000e-01
@@ -416,7 +416,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 23       Time: 0.46     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.859574e-06
+L2 error temperature : 1.691028e-03
 melt surface alge: 1.114358e-02
 melt surface geo: 9.700535e-03
 melt contour length geo: 1.000000e-01
@@ -434,7 +434,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 24       Time: 0.48     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.197196e-06
+L2 error temperature : 2.279736e-03
 melt surface alge: 1.135615e-02
 melt surface geo: 9.886537e-03
 melt contour length geo: 1.000000e-01
@@ -452,7 +452,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 25       Time: 0.5      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.411323e-06
+L2 error temperature : 1.187991e-03
 melt surface alge: 1.154985e-02
 melt surface geo: 9.996595e-03
 melt contour length geo: 1.000000e-01
@@ -470,7 +470,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 26       Time: 0.52     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.541675e-07
+L2 error temperature : 6.739195e-04
 melt surface alge: 1.174520e-02
 melt surface geo: 1.019835e-02
 melt contour length geo: 1.000000e-01
@@ -488,7 +488,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 27       Time: 0.54     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.162370e-07
+L2 error temperature : 7.850077e-04
 melt surface alge: 1.193966e-02
 melt surface geo: 1.049059e-02
 melt contour length geo: 1.000000e-01
@@ -506,7 +506,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 28       Time: 0.56     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.063809e-06
+L2 error temperature : 1.436596e-03
 melt surface alge: 1.213323e-02
 melt surface geo: 1.068373e-02
 melt contour length geo: 1.000000e-01
@@ -524,7 +524,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 29       Time: 0.58     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.193140e-06
+L2 error temperature : 2.047716e-03
 melt surface alge: 1.232547e-02
 melt surface geo: 1.084181e-02
 melt contour length geo: 1.000000e-01
@@ -542,7 +542,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 30       Time: 0.6      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.963153e-06
+L2 error temperature : 1.401125e-03
 melt surface alge: 1.250144e-02
 melt surface geo: 1.098788e-02
 melt contour length geo: 1.000000e-01
@@ -560,7 +560,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 31       Time: 0.62     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.578363e-07
+L2 error temperature : 8.705379e-04
 melt surface alge: 1.267917e-02
 melt surface geo: 1.111356e-02
 melt contour length geo: 1.000000e-01
@@ -578,7 +578,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 32       Time: 0.64     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.543377e-07
+L2 error temperature : 5.952627e-04
 melt surface alge: 1.285641e-02
 melt surface geo: 1.135769e-02
 melt contour length geo: 1.000000e-01
@@ -596,7 +596,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 33       Time: 0.66     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 9.065873e-07
+L2 error temperature : 9.521488e-04
 melt surface alge: 1.303286e-02
 melt surface geo: 1.157967e-02
 melt contour length geo: 1.000000e-01
@@ -614,7 +614,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 34       Time: 0.68     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.348454e-06
+L2 error temperature : 1.532467e-03
 melt surface alge: 1.320859e-02
 melt surface geo: 1.173212e-02
 melt contour length geo: 1.000000e-01
@@ -632,7 +632,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 35       Time: 0.7      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.121266e-06
+L2 error temperature : 1.766711e-03
 melt surface alge: 1.338216e-02
 melt surface geo: 1.189511e-02
 melt contour length geo: 1.000000e-01
@@ -650,7 +650,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 36       Time: 0.72     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.572531e-06
+L2 error temperature : 1.254006e-03
 melt surface alge: 1.354344e-02
 melt surface geo: 1.199177e-02
 melt contour length geo: 1.000000e-01
@@ -668,7 +668,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 37       Time: 0.74     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.046509e-07
+L2 error temperature : 8.394349e-04
 melt surface alge: 1.370631e-02
 melt surface geo: 1.213256e-02
 melt contour length geo: 1.000000e-01
@@ -686,7 +686,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 38       Time: 0.76     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.394831e-07
+L2 error temperature : 5.826518e-04
 melt surface alge: 1.386876e-02
 melt surface geo: 1.236048e-02
 melt contour length geo: 1.000000e-01
@@ -704,7 +704,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 39       Time: 0.78     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.950076e-07
+L2 error temperature : 8.336712e-04
 melt surface alge: 1.403056e-02
 melt surface geo: 1.256583e-02
 melt contour length geo: 1.000000e-01
@@ -722,7 +722,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 40       Time: 0.8      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.715422e-06
+L2 error temperature : 1.309741e-03
 melt surface alge: 1.419175e-02
 melt surface geo: 1.271091e-02
 melt contour length geo: 1.000000e-01
@@ -740,7 +740,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 41       Time: 0.82     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.906745e-06
+L2 error temperature : 1.704918e-03
 melt surface alge: 1.435191e-02
 melt surface geo: 1.284577e-02
 melt contour length geo: 1.000000e-01
@@ -758,7 +758,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 42       Time: 0.84     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.984977e-06
+L2 error temperature : 1.408892e-03
 melt surface alge: 1.450062e-02
 melt surface geo: 1.298223e-02
 melt contour length geo: 1.000000e-01
@@ -776,7 +776,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 43       Time: 0.86     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.086597e-06
+L2 error temperature : 1.042399e-03
 melt surface alge: 1.465105e-02
 melt surface geo: 1.305494e-02
 melt contour length geo: 1.000000e-01
@@ -794,7 +794,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 44       Time: 0.88     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.365820e-07
+L2 error temperature : 6.607435e-04
 melt surface alge: 1.480131e-02
 melt surface geo: 1.323143e-02
 melt contour length geo: 1.000000e-01
@@ -812,7 +812,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 45       Time: 0.9      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.725126e-07
+L2 error temperature : 6.103381e-04
 melt surface alge: 1.495097e-02
 melt surface geo: 1.346284e-02
 melt contour length geo: 1.000000e-01
@@ -830,7 +830,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 46       Time: 0.92     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 8.442030e-07
+L2 error temperature : 9.188052e-04
 melt surface alge: 1.510011e-02
 melt surface geo: 1.362477e-02
 melt contour length geo: 1.000000e-01
@@ -848,7 +848,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 47       Time: 0.94     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.794807e-06
+L2 error temperature : 1.339704e-03
 melt surface alge: 1.524875e-02
 melt surface geo: 1.374535e-02
 melt contour length geo: 1.000000e-01
@@ -866,7 +866,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 48       Time: 0.96     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.000316e-06
+L2 error temperature : 1.414325e-03
 melt surface alge: 1.539565e-02
 melt surface geo: 1.388965e-02
 melt contour length geo: 1.000000e-01
@@ -884,7 +884,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 49       Time: 0.98     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.701973e-06
+L2 error temperature : 1.304597e-03
 melt surface alge: 1.553378e-02
 melt surface geo: 1.398506e-02
 melt contour length geo: 1.000000e-01
@@ -902,7 +902,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 50       Time: 1        Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.013858e-06
+L2 error temperature : 1.006905e-03
 melt surface alge: 1.567343e-02
 melt surface geo: 1.406926e-02
 melt contour length geo: 1.000000e-01
@@ -920,7 +920,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 51       Time: 1.02     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.398348e-07
+L2 error temperature : 6.632004e-04
 melt surface alge: 1.581295e-02
 melt surface geo: 1.423285e-02
 melt contour length geo: 1.000000e-01
@@ -938,7 +938,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 52       Time: 1.04     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.392436e-07
+L2 error temperature : 5.824462e-04
 melt surface alge: 1.595195e-02
 melt surface geo: 1.444961e-02
 melt contour length geo: 1.000000e-01
@@ -956,7 +956,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 53       Time: 1.06     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.483556e-07
+L2 error temperature : 8.052053e-04
 melt surface alge: 1.609051e-02
 melt surface geo: 1.460477e-02
 melt contour length geo: 1.000000e-01
@@ -974,7 +974,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 54       Time: 1.08     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.329980e-06
+L2 error temperature : 1.153248e-03
 melt surface alge: 1.622864e-02
 melt surface geo: 1.472216e-02
 melt contour length geo: 1.000000e-01
@@ -992,7 +992,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 55       Time: 1.1      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.051718e-06
+L2 error temperature : 1.432382e-03
 melt surface alge: 1.636603e-02
 melt surface geo: 1.483662e-02
 melt contour length geo: 1.000000e-01
@@ -1010,7 +1010,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 56       Time: 1.12     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.011325e-06
+L2 error temperature : 1.418212e-03
 melt surface alge: 1.649476e-02
 melt surface geo: 1.497459e-02
 melt contour length geo: 1.000000e-01
@@ -1028,7 +1028,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 57       Time: 1.14     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.388736e-06
+L2 error temperature : 1.178446e-03
 melt surface alge: 1.662516e-02
 melt surface geo: 1.499937e-02
 melt contour length geo: 1.000000e-01
@@ -1046,7 +1046,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 58       Time: 1.16     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.946671e-07
+L2 error temperature : 8.334669e-04
 melt surface alge: 1.675550e-02
 melt surface geo: 1.515133e-02
 melt contour length geo: 1.000000e-01
@@ -1064,7 +1064,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 59       Time: 1.18     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.422984e-07
+L2 error temperature : 5.850627e-04
 melt surface alge: 1.688550e-02
 melt surface geo: 1.533567e-02
 melt contour length geo: 1.000000e-01
@@ -1082,7 +1082,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 60       Time: 1.2      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.818502e-07
+L2 error temperature : 6.179403e-04
 melt surface alge: 1.701509e-02
 melt surface geo: 1.551138e-02
 melt contour length geo: 1.000000e-01
@@ -1100,7 +1100,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 61       Time: 1.22     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.257106e-07
+L2 error temperature : 8.518865e-04
 melt surface alge: 1.714429e-02
 melt surface geo: 1.564279e-02
 melt contour length geo: 1.000000e-01
@@ -1118,7 +1118,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 62       Time: 1.24     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.351589e-06
+L2 error temperature : 1.162579e-03
 melt surface alge: 1.727313e-02
 melt surface geo: 1.574545e-02
 melt contour length geo: 1.000000e-01
@@ -1136,7 +1136,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 63       Time: 1.26     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.577277e-06
+L2 error temperature : 1.255897e-03
 melt surface alge: 1.740091e-02
 melt surface geo: 1.586701e-02
 melt contour length geo: 1.000000e-01
@@ -1154,7 +1154,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 64       Time: 1.28     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.780172e-06
+L2 error temperature : 1.334231e-03
 melt surface alge: 1.752161e-02
 melt surface geo: 1.597635e-02
 melt contour length geo: 1.000000e-01
@@ -1172,7 +1172,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 65       Time: 1.3      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.306273e-06
+L2 error temperature : 1.142923e-03
 melt surface alge: 1.764383e-02
 melt surface geo: 1.600584e-02
 melt contour length geo: 1.000000e-01
@@ -1190,7 +1190,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 66       Time: 1.32     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.976440e-07
+L2 error temperature : 8.352509e-04
 melt surface alge: 1.776601e-02
 melt surface geo: 1.615088e-02
 melt contour length geo: 1.000000e-01
@@ -1208,7 +1208,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 67       Time: 1.34     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.568706e-07
+L2 error temperature : 5.973865e-04
 melt surface alge: 1.788792e-02
 melt surface geo: 1.632181e-02
 melt contour length geo: 1.000000e-01
@@ -1226,7 +1226,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 68       Time: 1.36     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.425155e-07
+L2 error temperature : 5.852482e-04
 melt surface alge: 1.800945e-02
 melt surface geo: 1.649126e-02
 melt contour length geo: 1.000000e-01
@@ -1244,7 +1244,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 69       Time: 1.38     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.684967e-07
+L2 error temperature : 7.539872e-04
 melt surface alge: 1.813065e-02
 melt surface geo: 1.661969e-02
 melt contour length geo: 1.000000e-01
@@ -1262,7 +1262,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 70       Time: 1.4      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.019582e-06
+L2 error temperature : 1.009744e-03
 melt surface alge: 1.825153e-02
 melt surface geo: 1.672102e-02
 melt contour length geo: 1.000000e-01
@@ -1280,7 +1280,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 71       Time: 1.42     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.536776e-06
+L2 error temperature : 1.239668e-03
 melt surface alge: 1.837196e-02
 melt surface geo: 1.681535e-02
 melt contour length geo: 1.000000e-01
@@ -1298,7 +1298,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 72       Time: 1.44     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.026250e-06
+L2 error temperature : 1.423464e-03
 melt surface alge: 1.848542e-02
 melt surface geo: 1.696494e-02
 melt contour length geo: 1.000000e-01
@@ -1316,7 +1316,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 73       Time: 1.46     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.646683e-06
+L2 error temperature : 1.283231e-03
 melt surface alge: 1.860049e-02
 melt surface geo: 1.698968e-02
 melt contour length geo: 1.000000e-01
@@ -1334,7 +1334,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 74       Time: 1.48     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 9.723221e-07
+L2 error temperature : 9.860639e-04
 melt surface alge: 1.871556e-02
 melt surface geo: 1.708059e-02
 melt contour length geo: 1.000000e-01
@@ -1352,7 +1352,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 75       Time: 1.5      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.845607e-07
+L2 error temperature : 6.961040e-04
 melt surface alge: 1.883050e-02
 melt surface geo: 1.720796e-02
 melt contour length geo: 1.000000e-01
@@ -1370,7 +1370,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 76       Time: 1.52     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.248199e-07
+L2 error temperature : 5.699297e-04
 melt surface alge: 1.894507e-02
 melt surface geo: 1.739461e-02
 melt contour length geo: 1.000000e-01
@@ -1388,7 +1388,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 77       Time: 1.54     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.683048e-07
+L2 error temperature : 6.068812e-04
 melt surface alge: 1.905934e-02
 melt surface geo: 1.753724e-02
 melt contour length geo: 1.000000e-01
@@ -1406,7 +1406,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 78       Time: 1.56     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.973432e-07
+L2 error temperature : 7.728798e-04
 melt surface alge: 1.917333e-02
 melt surface geo: 1.764889e-02
 melt contour length geo: 1.000000e-01
@@ -1424,7 +1424,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 79       Time: 1.58     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.003309e-06
+L2 error temperature : 1.001653e-03
 melt surface alge: 1.928705e-02
 melt surface geo: 1.773918e-02
 melt contour length geo: 1.000000e-01
@@ -1442,7 +1442,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 80       Time: 1.6      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.285316e-06
+L2 error temperature : 1.133718e-03
 melt surface alge: 1.940020e-02
 melt surface geo: 1.783634e-02
 melt contour length geo: 1.000000e-01
@@ -1460,7 +1460,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 81       Time: 1.62     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.829408e-06
+L2 error temperature : 1.352556e-03
 melt surface alge: 1.950734e-02
 melt surface geo: 1.796562e-02
 melt contour length geo: 1.000000e-01
@@ -1478,7 +1478,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 82       Time: 1.64     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.559513e-06
+L2 error temperature : 1.248805e-03
 melt surface alge: 1.961599e-02
 melt surface geo: 1.799017e-02
 melt contour length geo: 1.000000e-01
@@ -1496,7 +1496,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 83       Time: 1.66     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 9.760836e-07
+L2 error temperature : 9.879694e-04
 melt surface alge: 1.972466e-02
 melt surface geo: 1.807840e-02
 melt contour length geo: 1.000000e-01
@@ -1514,7 +1514,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 84       Time: 1.68     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.126254e-07
+L2 error temperature : 7.159786e-04
 melt surface alge: 1.983322e-02
 melt surface geo: 1.819921e-02
 melt contour length geo: 1.000000e-01
@@ -1532,7 +1532,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 85       Time: 1.7      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.382824e-07
+L2 error temperature : 5.816205e-04
 melt surface alge: 1.994147e-02
 melt surface geo: 1.837206e-02
 melt contour length geo: 1.000000e-01
@@ -1550,7 +1550,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 86       Time: 1.72     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.367739e-07
+L2 error temperature : 5.803223e-04
 melt surface alge: 2.004945e-02
 melt surface geo: 1.851254e-02
 melt contour length geo: 1.000000e-01
@@ -1568,7 +1568,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 87       Time: 1.74     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.847828e-07
+L2 error temperature : 6.962635e-04
 melt surface alge: 2.015717e-02
 melt surface geo: 1.862336e-02
 melt contour length geo: 1.000000e-01
@@ -1586,7 +1586,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 88       Time: 1.76     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.764149e-07
+L2 error temperature : 8.811441e-04
 melt surface alge: 2.026466e-02
 melt surface geo: 1.871352e-02
 melt contour length geo: 1.000000e-01
@@ -1604,7 +1604,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 89       Time: 1.78     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.158914e-06
+L2 error temperature : 1.076528e-03
 melt surface alge: 2.037190e-02
 melt surface geo: 1.878874e-02
 melt contour length geo: 1.000000e-01
@@ -1622,7 +1622,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 90       Time: 1.8      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 2.034109e-06
+L2 error temperature : 1.426222e-03
 melt surface alge: 2.047331e-02
 melt surface geo: 1.895323e-02
 melt contour length geo: 1.000000e-01
@@ -1640,7 +1640,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 91       Time: 1.82     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.858555e-06
+L2 error temperature : 1.363288e-03
 melt surface alge: 2.057627e-02
 melt surface geo: 1.897803e-02
 melt contour length geo: 1.000000e-01
@@ -1658,7 +1658,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 92       Time: 1.84     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.249725e-06
+L2 error temperature : 1.117911e-03
 melt surface alge: 2.067928e-02
 melt surface geo: 1.900922e-02
 melt contour length geo: 1.000000e-01
@@ -1676,7 +1676,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 93       Time: 1.86     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.421945e-07
+L2 error temperature : 8.615071e-04
 melt surface alge: 2.078220e-02
 melt surface geo: 1.913181e-02
 melt contour length geo: 1.000000e-01
@@ -1694,7 +1694,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 94       Time: 1.88     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.205838e-07
+L2 error temperature : 6.485243e-04
 melt surface alge: 2.088496e-02
 melt surface geo: 1.926063e-02
 melt contour length geo: 1.000000e-01
@@ -1712,7 +1712,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 95       Time: 1.9      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.232624e-07
+L2 error temperature : 5.685617e-04
 melt surface alge: 2.098742e-02
 melt surface geo: 1.941947e-02
 melt contour length geo: 1.000000e-01
@@ -1730,7 +1730,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 96       Time: 1.92     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.521826e-07
+L2 error temperature : 5.934498e-04
 melt surface alge: 2.108965e-02
 melt surface geo: 1.954333e-02
 melt contour length geo: 1.000000e-01
@@ -1748,7 +1748,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 97       Time: 1.94     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.998543e-07
+L2 error temperature : 7.070037e-04
 melt surface alge: 2.119167e-02
 melt surface geo: 1.964316e-02
 melt contour length geo: 1.000000e-01
@@ -1766,7 +1766,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 98       Time: 1.96     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.630099e-07
+L2 error temperature : 8.735044e-04
 melt surface alge: 2.129346e-02
 melt surface geo: 1.972576e-02
 melt contour length geo: 1.000000e-01
@@ -1784,7 +1784,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 99       Time: 1.98     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.035605e-06
+L2 error temperature : 1.017647e-03
 melt surface alge: 2.139500e-02
 melt surface geo: 1.980083e-02
 melt contour length geo: 1.000000e-01
@@ -1802,7 +1802,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 100      Time: 2        Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.859925e-06
+L2 error temperature : 1.363791e-03
 melt surface alge: 2.149131e-02
 melt surface geo: 1.995281e-02
 melt contour length geo: 1.000000e-01
@@ -1820,7 +1820,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 101      Time: 2.02     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.768586e-06
+L2 error temperature : 1.329882e-03
 melt surface alge: 2.158909e-02
 melt surface geo: 1.997746e-02
 melt contour length geo: 1.000000e-01
@@ -1838,7 +1838,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 102      Time: 2.04     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.241679e-06
+L2 error temperature : 1.114306e-03
 melt surface alge: 2.168696e-02
 melt surface geo: 2.000494e-02
 melt contour length geo: 1.000000e-01
@@ -1856,7 +1856,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 103      Time: 2.06     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.674708e-07
+L2 error temperature : 8.760541e-04
 melt surface alge: 2.178473e-02
 melt surface geo: 2.012205e-02
 melt contour length geo: 1.000000e-01
@@ -1874,7 +1874,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 104      Time: 2.08     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.472461e-07
+L2 error temperature : 6.687646e-04
 melt surface alge: 2.188238e-02
 melt surface geo: 2.023685e-02
 melt contour length geo: 1.000000e-01
@@ -1892,7 +1892,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 105      Time: 2.1      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.370615e-07
+L2 error temperature : 5.805700e-04
 melt surface alge: 2.197976e-02
 melt surface geo: 2.039360e-02
 melt contour length geo: 1.000000e-01
@@ -1910,7 +1910,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 106      Time: 2.12     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.310329e-07
+L2 error temperature : 5.753546e-04
 melt surface alge: 2.207693e-02
 melt surface geo: 2.051671e-02
 melt contour length geo: 1.000000e-01
@@ -1928,7 +1928,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 107      Time: 2.14     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.220003e-07
+L2 error temperature : 6.496155e-04
 melt surface alge: 2.217391e-02
 melt surface geo: 2.061646e-02
 melt contour length geo: 1.000000e-01
@@ -1946,7 +1946,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 108      Time: 2.16     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.078881e-07
+L2 error temperature : 7.796718e-04
 melt surface alge: 2.227068e-02
 melt surface geo: 2.069936e-02
 melt contour length geo: 1.000000e-01
@@ -1964,7 +1964,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 109      Time: 2.18     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 8.367573e-07
+L2 error temperature : 9.147444e-04
 melt surface alge: 2.236728e-02
 melt surface geo: 2.076968e-02
 melt contour length geo: 1.000000e-01
@@ -1982,7 +1982,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 110      Time: 2.2      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.469937e-07
+L2 error temperature : 7.395902e-04
 melt surface alge: 2.246261e-02
 melt surface geo: 2.088493e-02
 melt contour length geo: 1.000000e-01
@@ -2000,7 +2000,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 111      Time: 2.22     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.548269e-06
+L2 error temperature : 1.244294e-03
 melt surface alge: 2.255459e-02
 melt surface geo: 2.096445e-02
 melt contour length geo: 1.000000e-01
@@ -2018,7 +2018,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 112      Time: 2.24     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.432140e-06
+L2 error temperature : 1.196720e-03
 melt surface alge: 2.264769e-02
 melt surface geo: 2.098843e-02
 melt contour length geo: 1.000000e-01
@@ -2036,7 +2036,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 113      Time: 2.26     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.012135e-06
+L2 error temperature : 1.006049e-03
 melt surface alge: 2.274085e-02
 melt surface geo: 2.105794e-02
 melt contour length geo: 1.000000e-01
@@ -2054,7 +2054,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 114      Time: 2.28     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.169255e-07
+L2 error temperature : 7.854461e-04
 melt surface alge: 2.283393e-02
 melt surface geo: 2.116406e-02
 melt contour length geo: 1.000000e-01
@@ -2072,7 +2072,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 115      Time: 2.3      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.047120e-07
+L2 error temperature : 6.361698e-04
 melt surface alge: 2.292683e-02
 melt surface geo: 2.129317e-02
 melt contour length geo: 1.000000e-01
@@ -2090,7 +2090,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 116      Time: 2.32     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.309875e-07
+L2 error temperature : 5.753151e-04
 melt surface alge: 2.301952e-02
 melt surface geo: 2.143109e-02
 melt contour length geo: 1.000000e-01
@@ -2108,7 +2108,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 117      Time: 2.34     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.399890e-07
+L2 error temperature : 5.830858e-04
 melt surface alge: 2.311202e-02
 melt surface geo: 2.154173e-02
 melt contour length geo: 1.000000e-01
@@ -2126,7 +2126,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 118      Time: 2.36     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.277547e-07
+L2 error temperature : 6.540296e-04
 melt surface alge: 2.320434e-02
 melt surface geo: 2.163290e-02
 melt contour length geo: 1.000000e-01
@@ -2144,7 +2144,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 119      Time: 2.38     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.933017e-07
+L2 error temperature : 7.702608e-04
 melt surface alge: 2.329649e-02
 melt surface geo: 2.170970e-02
 melt contour length geo: 1.000000e-01
@@ -2162,7 +2162,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 120      Time: 2.4      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.673841e-07
+L2 error temperature : 8.760046e-04
 melt surface alge: 2.338847e-02
 melt surface geo: 2.177559e-02
 melt contour length geo: 1.000000e-01
@@ -2180,7 +2180,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 121      Time: 2.42     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.064362e-07
+L2 error temperature : 6.375235e-04
 melt surface alge: 2.347876e-02
 melt surface geo: 2.189995e-02
 melt contour length geo: 1.000000e-01
@@ -2198,7 +2198,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 122      Time: 2.44     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.544213e-06
+L2 error temperature : 1.242664e-03
 melt surface alge: 2.356672e-02
 melt surface geo: 2.196336e-02
 melt contour length geo: 1.000000e-01
@@ -2216,7 +2216,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 123      Time: 2.46     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.425415e-06
+L2 error temperature : 1.193907e-03
 melt surface alge: 2.365560e-02
 melt surface geo: 2.198712e-02
 melt contour length geo: 1.000000e-01
@@ -2234,7 +2234,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 124      Time: 2.48     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.032182e-06
+L2 error temperature : 1.015964e-03
 melt surface alge: 2.374452e-02
 melt surface geo: 2.204886e-02
 melt contour length geo: 1.000000e-01
@@ -2252,7 +2252,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 125      Time: 2.5      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.582171e-07
+L2 error temperature : 8.113058e-04
 melt surface alge: 2.383338e-02
 melt surface geo: 2.215114e-02
 melt contour length geo: 1.000000e-01
@@ -2270,7 +2270,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 126      Time: 2.52     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.340340e-07
+L2 error temperature : 6.588126e-04
 melt surface alge: 2.392210e-02
 melt surface geo: 2.226583e-02
 melt contour length geo: 1.000000e-01
@@ -2288,7 +2288,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 127      Time: 2.54     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.479115e-07
+L2 error temperature : 5.898402e-04
 melt surface alge: 2.401061e-02
 melt surface geo: 2.240337e-02
 melt contour length geo: 1.000000e-01
@@ -2306,7 +2306,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 128      Time: 2.56     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.313738e-07
+L2 error temperature : 5.756508e-04
 melt surface alge: 2.409895e-02
 melt surface geo: 2.251421e-02
 melt contour length geo: 1.000000e-01
@@ -2324,7 +2324,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 129      Time: 2.58     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.798585e-07
+L2 error temperature : 6.163266e-04
 melt surface alge: 2.418713e-02
 melt surface geo: 2.260587e-02
 melt contour length geo: 1.000000e-01
@@ -2342,7 +2342,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 130      Time: 2.6      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.927885e-07
+L2 error temperature : 7.019889e-04
 melt surface alge: 2.427516e-02
 melt surface geo: 2.268328e-02
 melt contour length geo: 1.000000e-01
@@ -2360,7 +2360,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 131      Time: 2.62     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.193488e-07
+L2 error temperature : 7.869872e-04
 melt surface alge: 2.436303e-02
 melt surface geo: 2.274983e-02
 melt contour length geo: 1.000000e-01
@@ -2378,7 +2378,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 132      Time: 2.64     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.060196e-07
+L2 error temperature : 8.402497e-04
 melt surface alge: 2.445058e-02
 melt surface geo: 2.282421e-02
 melt contour length geo: 1.000000e-01
@@ -2396,7 +2396,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 133      Time: 2.66     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.552127e-06
+L2 error temperature : 1.245844e-03
 melt surface alge: 2.453429e-02
 melt surface geo: 2.294949e-02
 melt contour length geo: 1.000000e-01
@@ -2414,7 +2414,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 134      Time: 2.68     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.617970e-06
+L2 error temperature : 1.271994e-03
 melt surface alge: 2.461927e-02
 melt surface geo: 2.297371e-02
 melt contour length geo: 1.000000e-01
@@ -2432,7 +2432,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 135      Time: 2.7      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.264569e-06
+L2 error temperature : 1.124531e-03
 melt surface alge: 2.470436e-02
 melt surface geo: 2.299675e-02
 melt contour length geo: 1.000000e-01
@@ -2450,7 +2450,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 136      Time: 2.72     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 8.675805e-07
+L2 error temperature : 9.314400e-04
 melt surface alge: 2.478940e-02
 melt surface geo: 2.308867e-02
 melt contour length geo: 1.000000e-01
@@ -2468,7 +2468,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 137      Time: 2.74     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.637193e-07
+L2 error temperature : 7.508124e-04
 melt surface alge: 2.487437e-02
 melt surface geo: 2.318286e-02
 melt contour length geo: 1.000000e-01
@@ -2486,7 +2486,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 138      Time: 2.76     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.091130e-07
+L2 error temperature : 6.396195e-04
 melt surface alge: 2.495916e-02
 melt surface geo: 2.330891e-02
 melt contour length geo: 1.000000e-01
@@ -2504,7 +2504,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 139      Time: 2.78     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.452599e-07
+L2 error temperature : 5.875882e-04
 melt surface alge: 2.504378e-02
 melt surface geo: 2.343241e-02
 melt contour length geo: 1.000000e-01
@@ -2522,7 +2522,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 140      Time: 2.8      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.373977e-07
+L2 error temperature : 5.808594e-04
 melt surface alge: 2.512825e-02
 melt surface geo: 2.353361e-02
 melt contour length geo: 1.000000e-01
@@ -2540,7 +2540,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 141      Time: 2.82     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.831040e-07
+L2 error temperature : 6.189540e-04
 melt surface alge: 2.521258e-02
 melt surface geo: 2.361844e-02
 melt contour length geo: 1.000000e-01
@@ -2558,7 +2558,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 142      Time: 2.84     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.788526e-07
+L2 error temperature : 6.919918e-04
 melt surface alge: 2.529676e-02
 melt surface geo: 2.369089e-02
 melt contour length geo: 1.000000e-01
@@ -2576,7 +2576,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 143      Time: 2.86     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.703520e-07
+L2 error temperature : 7.552165e-04
 melt surface alge: 2.538081e-02
 melt surface geo: 2.375375e-02
 melt contour length geo: 1.000000e-01
@@ -2594,7 +2594,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 144      Time: 2.88     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.291303e-07
+L2 error temperature : 7.931774e-04
 melt surface alge: 2.546454e-02
 melt surface geo: 2.382675e-02
 melt contour length geo: 1.000000e-01
@@ -2612,7 +2612,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 145      Time: 2.9      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.489178e-06
+L2 error temperature : 1.220319e-03
 melt surface alge: 2.554475e-02
 melt surface geo: 2.394739e-02
 melt contour length geo: 1.000000e-01
@@ -2630,7 +2630,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 146      Time: 2.92     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.589979e-06
+L2 error temperature : 1.260944e-03
 melt surface alge: 2.562617e-02
 melt surface geo: 2.397151e-02
 melt contour length geo: 1.000000e-01
@@ -2648,7 +2648,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 147      Time: 2.94     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.279765e-06
+L2 error temperature : 1.131267e-03
 melt surface alge: 2.570771e-02
 melt surface geo: 2.399442e-02
 melt contour length geo: 1.000000e-01
@@ -2666,7 +2666,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 148      Time: 2.96     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 9.045563e-07
+L2 error temperature : 9.510817e-04
 melt surface alge: 2.578922e-02
 melt surface geo: 2.407511e-02
 melt contour length geo: 1.000000e-01
@@ -2684,7 +2684,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 149      Time: 2.98     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.099690e-07
+L2 error temperature : 7.810051e-04
 melt surface alge: 2.587066e-02
 melt surface geo: 2.416663e-02
 melt contour length geo: 1.000000e-01
@@ -2702,7 +2702,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 150      Time: 3        Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.379049e-07
+L2 error temperature : 6.617438e-04
 melt surface alge: 2.595197e-02
 melt surface geo: 2.427721e-02
 melt contour length geo: 1.000000e-01
@@ -2720,7 +2720,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 151      Time: 3.02     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.644657e-07
+L2 error temperature : 6.037099e-04
 melt surface alge: 2.603310e-02
 melt surface geo: 2.440172e-02
 melt contour length geo: 1.000000e-01
@@ -2738,7 +2738,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 152      Time: 3.04     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.391734e-07
+L2 error temperature : 5.823860e-04
 melt surface alge: 2.611409e-02
 melt surface geo: 2.450400e-02
 melt contour length geo: 1.000000e-01
@@ -2756,7 +2756,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 153      Time: 3.06     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.584534e-07
+L2 error temperature : 5.987098e-04
 melt surface alge: 2.619496e-02
 melt surface geo: 2.458989e-02
 melt contour length geo: 1.000000e-01
@@ -2774,7 +2774,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 154      Time: 3.08     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.222863e-07
+L2 error temperature : 6.498356e-04
 melt surface alge: 2.627569e-02
 melt surface geo: 2.466334e-02
 melt contour length geo: 1.000000e-01
@@ -2792,7 +2792,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 155      Time: 3.1      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.815101e-07
+L2 error temperature : 6.939093e-04
 melt surface alge: 2.635630e-02
 melt surface geo: 2.472715e-02
 melt contour length geo: 1.000000e-01
@@ -2810,7 +2810,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 156      Time: 3.12     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.837880e-07
+L2 error temperature : 7.640602e-04
 melt surface alge: 2.643678e-02
 melt surface geo: 2.478331e-02
 melt contour length geo: 1.000000e-01
@@ -2828,7 +2828,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 157      Time: 3.14     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.226494e-07
+L2 error temperature : 7.890814e-04
 melt surface alge: 2.651495e-02
 melt surface geo: 2.491587e-02
 melt contour length geo: 1.000000e-01
@@ -2846,7 +2846,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 158      Time: 3.16     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.560358e-06
+L2 error temperature : 1.249143e-03
 melt surface alge: 2.659267e-02
 melt surface geo: 2.495706e-02
 melt contour length geo: 1.000000e-01
@@ -2864,7 +2864,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 159      Time: 3.18     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.440851e-06
+L2 error temperature : 1.200355e-03
 melt surface alge: 2.667091e-02
 melt surface geo: 2.498026e-02
 melt contour length geo: 1.000000e-01
@@ -2882,7 +2882,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 160      Time: 3.2      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.110640e-06
+L2 error temperature : 1.053869e-03
 melt surface alge: 2.674918e-02
 melt surface geo: 2.501269e-02
 melt contour length geo: 1.000000e-01
@@ -2900,7 +2900,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 161      Time: 3.22     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.896561e-07
+L2 error temperature : 8.886260e-04
 melt surface alge: 2.682741e-02
 melt surface geo: 2.510602e-02
 melt contour length geo: 1.000000e-01
@@ -2918,7 +2918,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 162      Time: 3.24     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.455596e-07
+L2 error temperature : 7.386201e-04
 melt surface alge: 2.690557e-02
 melt surface geo: 2.519130e-02
 melt contour length geo: 1.000000e-01
@@ -2936,7 +2936,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 163      Time: 3.26     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.227049e-07
+L2 error temperature : 6.501576e-04
 melt surface alge: 2.698357e-02
 melt surface geo: 2.531091e-02
 melt contour length geo: 1.000000e-01
@@ -2954,7 +2954,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 164      Time: 3.28     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.642897e-07
+L2 error temperature : 6.035642e-04
 melt surface alge: 2.706143e-02
 melt surface geo: 2.542453e-02
 melt contour length geo: 1.000000e-01
@@ -2972,7 +2972,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 165      Time: 3.3      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.448028e-07
+L2 error temperature : 5.871991e-04
 melt surface alge: 2.713916e-02
 melt surface geo: 2.551914e-02
 melt contour length geo: 1.000000e-01
@@ -2990,7 +2990,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 166      Time: 3.32     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.623741e-07
+L2 error temperature : 6.019752e-04
 melt surface alge: 2.721677e-02
 melt surface geo: 2.559947e-02
 melt contour length geo: 1.000000e-01
@@ -3008,7 +3008,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 167      Time: 3.34     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.074512e-07
+L2 error temperature : 6.383191e-04
 melt surface alge: 2.729427e-02
 melt surface geo: 2.566880e-02
 melt contour length geo: 1.000000e-01
@@ -3026,7 +3026,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 168      Time: 3.36     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.490402e-07
+L2 error temperature : 6.701046e-04
 melt surface alge: 2.737165e-02
 melt surface geo: 2.572950e-02
 melt contour length geo: 1.000000e-01
@@ -3044,7 +3044,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 169      Time: 3.38     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.336637e-07
+L2 error temperature : 7.305229e-04
 melt surface alge: 2.744893e-02
 melt surface geo: 2.578328e-02
 melt contour length geo: 1.000000e-01
@@ -3062,7 +3062,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 170      Time: 3.4      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.941525e-07
+L2 error temperature : 7.708129e-04
 melt surface alge: 2.752410e-02
 melt surface geo: 2.591153e-02
 melt contour length geo: 1.000000e-01
@@ -3080,7 +3080,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 171      Time: 3.42     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.518972e-06
+L2 error temperature : 1.232466e-03
 melt surface alge: 2.759879e-02
 melt surface geo: 2.595399e-02
 melt contour length geo: 1.000000e-01
@@ -3098,7 +3098,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 172      Time: 3.44     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.441738e-06
+L2 error temperature : 1.200724e-03
 melt surface alge: 2.767402e-02
 melt surface geo: 2.597710e-02
 melt contour length geo: 1.000000e-01
@@ -3116,7 +3116,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 173      Time: 3.46     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.138319e-06
+L2 error temperature : 1.066920e-03
 melt surface alge: 2.774928e-02
 melt surface geo: 2.599963e-02
 melt contour length geo: 1.000000e-01
@@ -3134,7 +3134,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 174      Time: 3.48     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 8.345979e-07
+L2 error temperature : 9.135633e-04
 melt surface alge: 2.782450e-02
 melt surface geo: 2.608941e-02
 melt contour length geo: 1.000000e-01
@@ -3152,7 +3152,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 175      Time: 3.5      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.939665e-07
+L2 error temperature : 7.706922e-04
 melt surface alge: 2.789967e-02
 melt surface geo: 2.617278e-02
 melt contour length geo: 1.000000e-01
@@ -3170,7 +3170,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 176      Time: 3.52     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.511072e-07
+L2 error temperature : 6.716452e-04
 melt surface alge: 2.797472e-02
 melt surface geo: 2.627610e-02
 melt contour length geo: 1.000000e-01
@@ -3188,7 +3188,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 177      Time: 3.54     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.855083e-07
+L2 error temperature : 6.208931e-04
 melt surface alge: 2.804962e-02
 melt surface geo: 2.639156e-02
 melt contour length geo: 1.000000e-01
@@ -3206,7 +3206,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 178      Time: 3.56     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.543802e-07
+L2 error temperature : 5.952985e-04
 melt surface alge: 2.812440e-02
 melt surface geo: 2.648781e-02
 melt contour length geo: 1.000000e-01
@@ -3224,7 +3224,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 179      Time: 3.58     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.543319e-07
+L2 error temperature : 5.952579e-04
 melt surface alge: 2.819908e-02
 melt surface geo: 2.656959e-02
 melt contour length geo: 1.000000e-01
@@ -3242,7 +3242,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 180      Time: 3.6      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.854446e-07
+L2 error temperature : 6.208419e-04
 melt surface alge: 2.827364e-02
 melt surface geo: 2.664021e-02
 melt contour length geo: 1.000000e-01
@@ -3260,7 +3260,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 181      Time: 3.62     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.005701e-07
+L2 error temperature : 6.329061e-04
 melt surface alge: 2.834810e-02
 melt surface geo: 2.670205e-02
 melt contour length geo: 1.000000e-01
@@ -3278,7 +3278,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 182      Time: 3.64     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.516537e-07
+L2 error temperature : 6.720519e-04
 melt surface alge: 2.842246e-02
 melt surface geo: 2.675685e-02
 melt contour length geo: 1.000000e-01
@@ -3296,7 +3296,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 183      Time: 3.66     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.887472e-07
+L2 error temperature : 6.991046e-04
 melt surface alge: 2.849659e-02
 melt surface geo: 2.682043e-02
 melt contour length geo: 1.000000e-01
@@ -3314,7 +3314,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 184      Time: 3.68     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.356220e-06
+L2 error temperature : 1.164569e-03
 melt surface alge: 2.856784e-02
 melt surface geo: 2.693835e-02
 melt contour length geo: 1.000000e-01
@@ -3332,7 +3332,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 185      Time: 3.7      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.539699e-06
+L2 error temperature : 1.240846e-03
 melt surface alge: 2.864019e-02
 melt surface geo: 2.696224e-02
 melt contour length geo: 1.000000e-01
@@ -3350,7 +3350,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 186      Time: 3.72     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.322903e-06
+L2 error temperature : 1.150175e-03
 melt surface alge: 2.871267e-02
 melt surface geo: 2.698479e-02
 melt contour length geo: 1.000000e-01
@@ -3368,7 +3368,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 187      Time: 3.74     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.019698e-06
+L2 error temperature : 1.009801e-03
 melt surface alge: 2.878514e-02
 melt surface geo: 2.702872e-02
 melt contour length geo: 1.000000e-01
@@ -3386,7 +3386,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 188      Time: 3.76     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.546043e-07
+L2 error temperature : 8.686796e-04
 melt surface alge: 2.885756e-02
 melt surface geo: 2.711386e-02
 melt contour length geo: 1.000000e-01
@@ -3404,7 +3404,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 189      Time: 3.78     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.487077e-07
+L2 error temperature : 7.407481e-04
 melt surface alge: 2.892993e-02
 melt surface geo: 2.719225e-02
 melt contour length geo: 1.000000e-01
@@ -3422,7 +3422,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 190      Time: 3.8      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.419545e-07
+L2 error temperature : 6.647966e-04
 melt surface alge: 2.900216e-02
 melt surface geo: 2.730264e-02
 melt contour length geo: 1.000000e-01
@@ -3440,7 +3440,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 191      Time: 3.82     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.872850e-07
+L2 error temperature : 6.223222e-04
 melt surface alge: 2.907426e-02
 melt surface geo: 2.740946e-02
 melt contour length geo: 1.000000e-01
@@ -3458,7 +3458,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 192      Time: 3.84     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.606498e-07
+L2 error temperature : 6.005413e-04
 melt surface alge: 2.914626e-02
 melt surface geo: 2.749947e-02
 melt contour length geo: 1.000000e-01
@@ -3476,7 +3476,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 193      Time: 3.86     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.600081e-07
+L2 error temperature : 6.000068e-04
 melt surface alge: 2.921816e-02
 melt surface geo: 2.757666e-02
 melt contour length geo: 1.000000e-01
@@ -3494,7 +3494,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 194      Time: 3.88     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.717976e-07
+L2 error temperature : 6.097521e-04
 melt surface alge: 2.928996e-02
 melt surface geo: 2.764383e-02
 melt contour length geo: 1.000000e-01
@@ -3512,7 +3512,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 195      Time: 3.9      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.810060e-07
+L2 error temperature : 6.172568e-04
 melt surface alge: 2.936166e-02
 melt surface geo: 2.770303e-02
 melt contour length geo: 1.000000e-01
@@ -3530,7 +3530,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 196      Time: 3.92     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.210395e-07
+L2 error temperature : 6.488756e-04
 melt surface alge: 2.943328e-02
 melt surface geo: 2.775579e-02
 melt contour length geo: 1.000000e-01
@@ -3548,7 +3548,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 197      Time: 3.94     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.586629e-07
+L2 error temperature : 6.772465e-04
 melt surface alge: 2.950469e-02
 melt surface geo: 2.781499e-02
 melt contour length geo: 1.000000e-01
@@ -3566,7 +3566,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 198      Time: 3.96     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.325203e-06
+L2 error temperature : 1.151175e-03
 melt surface alge: 2.957339e-02
 melt surface geo: 2.793447e-02
 melt contour length geo: 1.000000e-01
@@ -3584,7 +3584,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 199      Time: 3.98     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.530389e-06
+L2 error temperature : 1.237089e-03
 melt surface alge: 2.964314e-02
 melt surface geo: 2.795831e-02
 melt contour length geo: 1.000000e-01
@@ -3602,7 +3602,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 200      Time: 4        Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.339957e-06
+L2 error temperature : 1.157565e-03
 melt surface alge: 2.971303e-02
 melt surface geo: 2.798077e-02
 melt contour length geo: 1.000000e-01
@@ -3620,7 +3620,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 201      Time: 4.02     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.058418e-06
+L2 error temperature : 1.028794e-03
 melt surface alge: 2.978292e-02
 melt surface geo: 2.801164e-02
 melt contour length geo: 1.000000e-01
@@ -3638,7 +3638,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 202      Time: 4.04     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 8.035757e-07
+L2 error temperature : 8.964238e-04
 melt surface alge: 2.985276e-02
 melt surface geo: 2.809508e-02
 melt contour length geo: 1.000000e-01
@@ -3656,7 +3656,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 203      Time: 4.06     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.984352e-07
+L2 error temperature : 7.735860e-04
 melt surface alge: 2.992256e-02
 melt surface geo: 2.817209e-02
 melt contour length geo: 1.000000e-01
@@ -3674,7 +3674,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 204      Time: 4.08     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.703143e-07
+L2 error temperature : 6.857947e-04
 melt surface alge: 2.999226e-02
 melt surface geo: 2.826561e-02
 melt contour length geo: 1.000000e-01
@@ -3692,7 +3692,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 205      Time: 4.1      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.101294e-07
+L2 error temperature : 6.404135e-04
 melt surface alge: 3.006183e-02
 melt surface geo: 2.837476e-02
 melt contour length geo: 1.000000e-01
@@ -3710,7 +3710,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 206      Time: 4.12     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.758187e-07
+L2 error temperature : 6.130405e-04
 melt surface alge: 3.013129e-02
 melt surface geo: 2.846676e-02
 melt contour length geo: 1.000000e-01
@@ -3728,7 +3728,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 207      Time: 4.14     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.635520e-07
+L2 error temperature : 6.029528e-04
 melt surface alge: 3.020066e-02
 melt surface geo: 2.854565e-02
 melt contour length geo: 1.000000e-01
@@ -3746,7 +3746,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 208      Time: 4.16     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.684461e-07
+L2 error temperature : 6.069976e-04
 melt surface alge: 3.026994e-02
 melt surface geo: 2.861429e-02
 melt contour length geo: 1.000000e-01
@@ -3764,7 +3764,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 209      Time: 4.18     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.599237e-07
+L2 error temperature : 5.999364e-04
 melt surface alge: 3.033913e-02
 melt surface geo: 2.867478e-02
 melt contour length geo: 1.000000e-01
@@ -3782,7 +3782,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 210      Time: 4.2      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.773347e-07
+L2 error temperature : 6.142757e-04
 melt surface alge: 3.040824e-02
 melt surface geo: 2.872867e-02
 melt contour length geo: 1.000000e-01
@@ -3800,7 +3800,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 211      Time: 4.22     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.213799e-07
+L2 error temperature : 6.491378e-04
 melt surface alge: 3.047726e-02
 melt surface geo: 2.877715e-02
 melt contour length geo: 1.000000e-01
@@ -3818,7 +3818,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 212      Time: 4.24     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.596034e-07
+L2 error temperature : 5.996694e-04
 melt surface alge: 3.054548e-02
 melt surface geo: 2.886882e-02
 melt contour length geo: 1.000000e-01
@@ -3836,7 +3836,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 213      Time: 4.26     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.283087e-06
+L2 error temperature : 1.132734e-03
 melt surface alge: 3.061205e-02
 melt surface geo: 2.894206e-02
 melt contour length geo: 1.000000e-01
@@ -3854,7 +3854,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 214      Time: 4.28     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.411854e-06
+L2 error temperature : 1.188215e-03
 melt surface alge: 3.067941e-02
 melt surface geo: 2.896528e-02
 melt contour length geo: 1.000000e-01
@@ -3872,7 +3872,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 215      Time: 4.3      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.213121e-06
+L2 error temperature : 1.101418e-03
 melt surface alge: 3.074688e-02
 melt surface geo: 2.898749e-02
 melt contour length geo: 1.000000e-01
@@ -3890,7 +3890,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 216      Time: 4.32     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 9.667280e-07
+L2 error temperature : 9.832232e-04
 melt surface alge: 3.081434e-02
 melt surface geo: 2.903595e-02
 melt contour length geo: 1.000000e-01
@@ -3908,7 +3908,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 217      Time: 4.34     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.445573e-07
+L2 error temperature : 8.628774e-04
 melt surface alge: 3.088176e-02
 melt surface geo: 2.911466e-02
 melt contour length geo: 1.000000e-01
@@ -3926,7 +3926,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 218      Time: 4.36     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.655331e-07
+L2 error temperature : 7.520194e-04
 melt surface alge: 3.094914e-02
 melt surface geo: 2.918759e-02
 melt contour length geo: 1.000000e-01
@@ -3944,7 +3944,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 219      Time: 4.38     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.650768e-07
+L2 error temperature : 6.819654e-04
 melt surface alge: 3.101641e-02
 melt surface geo: 2.928649e-02
 melt contour length geo: 1.000000e-01
@@ -3962,7 +3962,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 220      Time: 4.4      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.134021e-07
+L2 error temperature : 6.429635e-04
 melt surface alge: 3.108356e-02
 melt surface geo: 2.938862e-02
 melt contour length geo: 1.000000e-01
@@ -3980,7 +3980,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 221      Time: 4.42     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.829573e-07
+L2 error temperature : 6.188354e-04
 melt surface alge: 3.115062e-02
 melt surface geo: 2.947549e-02
 melt contour length geo: 1.000000e-01
@@ -3998,7 +3998,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 222      Time: 4.44     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.710244e-07
+L2 error temperature : 6.091177e-04
 melt surface alge: 3.121759e-02
 melt surface geo: 2.955054e-02
 melt contour length geo: 1.000000e-01
@@ -4016,7 +4016,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 223      Time: 4.46     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.613790e-07
+L2 error temperature : 6.011481e-04
 melt surface alge: 3.128448e-02
 melt surface geo: 2.961626e-02
 melt contour length geo: 1.000000e-01
@@ -4034,7 +4034,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 224      Time: 4.48     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.500402e-07
+L2 error temperature : 5.916419e-04
 melt surface alge: 3.135129e-02
 melt surface geo: 2.967450e-02
 melt contour length geo: 1.000000e-01
@@ -4052,7 +4052,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 225      Time: 4.5      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.608380e-07
+L2 error temperature : 6.006979e-04
 melt surface alge: 3.141802e-02
 melt surface geo: 2.972663e-02
 melt contour length geo: 1.000000e-01
@@ -4070,7 +4070,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 226      Time: 4.52     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.944797e-07
+L2 error temperature : 6.280762e-04
 melt surface alge: 3.148467e-02
 melt surface geo: 2.977372e-02
 melt contour length geo: 1.000000e-01
@@ -4088,7 +4088,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 227      Time: 4.54     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.636446e-07
+L2 error temperature : 6.030295e-04
 melt surface alge: 3.155082e-02
 melt surface geo: 2.985078e-02
 melt contour length geo: 1.000000e-01
@@ -4106,7 +4106,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 228      Time: 4.56     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.229130e-06
+L2 error temperature : 1.108661e-03
 melt surface alge: 3.161506e-02
 melt surface geo: 2.993730e-02
 melt contour length geo: 1.000000e-01
@@ -4124,7 +4124,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 229      Time: 4.58     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.402856e-06
+L2 error temperature : 1.184422e-03
 melt surface alge: 3.168015e-02
 melt surface geo: 2.996058e-02
 melt contour length geo: 1.000000e-01
@@ -4142,7 +4142,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 230      Time: 4.6      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.237380e-06
+L2 error temperature : 1.112376e-03
 melt surface alge: 3.174537e-02
 melt surface geo: 2.998270e-02
 melt contour length geo: 1.000000e-01
@@ -4160,7 +4160,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 231      Time: 4.62     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.009570e-06
+L2 error temperature : 1.004773e-03
 melt surface alge: 3.181059e-02
 melt surface geo: 3.001701e-02
 melt contour length geo: 1.000000e-01
@@ -4178,7 +4178,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 232      Time: 4.64     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.952246e-07
+L2 error temperature : 8.917537e-04
 melt surface alge: 3.187577e-02
 melt surface geo: 3.009446e-02
 melt contour length geo: 1.000000e-01
@@ -4196,7 +4196,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 233      Time: 4.66     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 6.162954e-07
+L2 error temperature : 7.850449e-04
 melt surface alge: 3.194091e-02
 melt surface geo: 3.016636e-02
 melt contour length geo: 1.000000e-01
@@ -4214,7 +4214,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 234      Time: 4.68     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.941004e-07
+L2 error temperature : 7.029228e-04
 melt surface alge: 3.200599e-02
 melt surface geo: 3.024825e-02
 melt contour length geo: 1.000000e-01
@@ -4232,7 +4232,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 235      Time: 4.7      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.379330e-07
+L2 error temperature : 6.617651e-04
 melt surface alge: 3.207093e-02
 melt surface geo: 3.035293e-02
 melt contour length geo: 1.000000e-01
@@ -4250,7 +4250,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 236      Time: 4.72     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.023883e-07
+L2 error temperature : 6.343409e-04
 melt surface alge: 3.213579e-02
 melt surface geo: 3.044192e-02
 melt contour length geo: 1.000000e-01
@@ -4268,7 +4268,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 237      Time: 4.74     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.828200e-07
+L2 error temperature : 6.187245e-04
 melt surface alge: 3.220057e-02
 melt surface geo: 3.051879e-02
 melt contour length geo: 1.000000e-01
@@ -4286,7 +4286,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 238      Time: 4.76     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.706322e-07
+L2 error temperature : 6.087957e-04
 melt surface alge: 3.226527e-02
 melt surface geo: 3.058607e-02
 melt contour length geo: 1.000000e-01
@@ -4304,7 +4304,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 239      Time: 4.78     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.476098e-07
+L2 error temperature : 5.895844e-04
 melt surface alge: 3.232989e-02
 melt surface geo: 3.064566e-02
 melt contour length geo: 1.000000e-01
@@ -4322,7 +4322,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 240      Time: 4.8      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.431580e-07
+L2 error temperature : 5.857969e-04
 melt surface alge: 3.239444e-02
 melt surface geo: 3.069898e-02
 melt contour length geo: 1.000000e-01
@@ -4340,7 +4340,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 241      Time: 4.82     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.579879e-07
+L2 error temperature : 5.983209e-04
 melt surface alge: 3.245892e-02
 melt surface geo: 3.074712e-02
 melt contour length geo: 1.000000e-01
@@ -4358,7 +4358,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 242      Time: 4.84     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.907931e-07
+L2 error temperature : 6.251345e-04
 melt surface alge: 3.252332e-02
 melt surface geo: 3.079245e-02
 melt contour length geo: 1.000000e-01
@@ -4376,7 +4376,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 243      Time: 4.86     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.259995e-06
+L2 error temperature : 1.122495e-03
 melt surface alge: 3.258533e-02
 melt surface geo: 3.092043e-02
 melt contour length geo: 1.000000e-01
@@ -4394,7 +4394,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 244      Time: 4.88     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.515757e-06
+L2 error temperature : 1.231161e-03
 melt surface alge: 3.264830e-02
 melt surface geo: 3.094422e-02
 melt contour length geo: 1.000000e-01
@@ -4412,7 +4412,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 245      Time: 4.9      Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.394849e-06
+L2 error temperature : 1.181037e-03
 melt surface alge: 3.271143e-02
 melt surface geo: 3.096639e-02
 melt contour length geo: 1.000000e-01
@@ -4430,7 +4430,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 246      Time: 4.92     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 1.172117e-06
+L2 error temperature : 1.082644e-03
 melt surface alge: 3.277457e-02
 melt surface geo: 3.098824e-02
 melt contour length geo: 1.000000e-01
@@ -4448,7 +4448,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 247      Time: 4.94     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 9.487639e-07
+L2 error temperature : 9.740451e-04
 melt surface alge: 3.283768e-02
 melt surface geo: 3.103560e-02
 melt contour length geo: 1.000000e-01
@@ -4466,7 +4466,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 248      Time: 4.96     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 7.526154e-07
+L2 error temperature : 8.675341e-04
 melt surface alge: 3.290075e-02
 melt surface geo: 3.110922e-02
 melt contour length geo: 1.000000e-01
@@ -4484,7 +4484,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 249      Time: 4.98     Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 5.917305e-07
+L2 error temperature : 7.692402e-04
 melt surface alge: 3.296379e-02
 melt surface geo: 3.117780e-02
 melt contour length geo: 1.000000e-01
@@ -4502,7 +4502,7 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 Transient iteration: 250      Time: 5        Time step: 0.02     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 4.899663e-07
+L2 error temperature : 6.999759e-04
 melt surface alge: 3.302674e-02
 melt surface geo: 3.126296e-02
 melt contour length geo: 1.000000e-01
@@ -4767,253 +4767,253 @@ At probe 2 (0.995, 0.05) - probe_middle_right
 4.9800   0.000000e+00 
 5.0000   0.000000e+00 
 cells error_temperature 
-  100      1.453714e-04 
-  100      1.180633e-04 
-  100      1.366417e-05 
-  100      4.572221e-05 
-  100      8.953926e-06 
-  100      2.532946e-05 
-  100      1.921684e-06 
-  100      1.219165e-05 
-  100      4.817090e-07 
-  100      1.470335e-06 
-  100      8.197659e-06 
-  100      2.245756e-06 
-  100      5.129918e-07 
-  100      2.945292e-06 
-  100      8.264441e-06 
-  100      1.229082e-06 
-  100      4.552492e-07 
-  100      2.159464e-06 
-  100      6.125737e-06 
-  100      1.975805e-06 
-  100      4.690340e-07 
-  100      7.661785e-07 
-  100      2.859574e-06 
-  100      5.197196e-06 
-  100      1.411323e-06 
-  100      4.541675e-07 
-  100      6.162370e-07 
-  100      2.063809e-06 
-  100      4.193140e-06 
-  100      1.963153e-06 
-  100      7.578363e-07 
-  100      3.543377e-07 
-  100      9.065873e-07 
-  100      2.348454e-06 
-  100      3.121266e-06 
-  100      1.572531e-06 
-  100      7.046509e-07 
-  100      3.394831e-07 
-  100      6.950076e-07 
-  100      1.715422e-06 
-  100      2.906745e-06 
-  100      1.984977e-06 
-  100      1.086597e-06 
-  100      4.365820e-07 
-  100      3.725126e-07 
-  100      8.442030e-07 
-  100      1.794807e-06 
-  100      2.000316e-06 
-  100      1.701973e-06 
-  100      1.013858e-06 
-  100      4.398348e-07 
-  100      3.392436e-07 
-  100      6.483556e-07 
-  100      1.329980e-06 
-  100      2.051718e-06 
-  100      2.011325e-06 
-  100      1.388736e-06 
-  100      6.946671e-07 
-  100      3.422984e-07 
-  100      3.818502e-07 
-  100      7.257106e-07 
-  100      1.351589e-06 
-  100      1.577277e-06 
-  100      1.780172e-06 
-  100      1.306273e-06 
-  100      6.976440e-07 
-  100      3.568706e-07 
-  100      3.425155e-07 
-  100      5.684967e-07 
-  100      1.019582e-06 
-  100      1.536776e-06 
-  100      2.026250e-06 
-  100      1.646683e-06 
-  100      9.723221e-07 
-  100      4.845607e-07 
-  100      3.248199e-07 
-  100      3.683048e-07 
-  100      5.973432e-07 
-  100      1.003309e-06 
-  100      1.285316e-06 
-  100      1.829408e-06 
-  100      1.559513e-06 
-  100      9.760836e-07 
-  100      5.126254e-07 
-  100      3.382824e-07 
-  100      3.367739e-07 
-  100      4.847828e-07 
-  100      7.764149e-07 
-  100      1.158914e-06 
-  100      2.034109e-06 
-  100      1.858555e-06 
-  100      1.249725e-06 
-  100      7.421945e-07 
-  100      4.205838e-07 
-  100      3.232624e-07 
-  100      3.521826e-07 
-  100      4.998543e-07 
-  100      7.630099e-07 
-  100      1.035605e-06 
-  100      1.859925e-06 
-  100      1.768586e-06 
-  100      1.241679e-06 
-  100      7.674708e-07 
-  100      4.472461e-07 
-  100      3.370615e-07 
-  100      3.310329e-07 
-  100      4.220003e-07 
-  100      6.078881e-07 
-  100      8.367573e-07 
-  100      5.469937e-07 
-  100      1.548269e-06 
-  100      1.432140e-06 
-  100      1.012135e-06 
-  100      6.169255e-07 
-  100      4.047120e-07 
-  100      3.309875e-07 
-  100      3.399890e-07 
-  100      4.277547e-07 
-  100      5.933017e-07 
-  100      7.673841e-07 
-  100      4.064362e-07 
-  100      1.544213e-06 
-  100      1.425415e-06 
-  100      1.032182e-06 
-  100      6.582171e-07 
-  100      4.340340e-07 
-  100      3.479115e-07 
-  100      3.313738e-07 
-  100      3.798585e-07 
-  100      4.927885e-07 
-  100      6.193488e-07 
-  100      7.060196e-07 
-  100      1.552127e-06 
-  100      1.617970e-06 
-  100      1.264569e-06 
-  100      8.675805e-07 
-  100      5.637193e-07 
-  100      4.091130e-07 
-  100      3.452599e-07 
-  100      3.373977e-07 
-  100      3.831040e-07 
-  100      4.788526e-07 
-  100      5.703520e-07 
-  100      6.291303e-07 
-  100      1.489178e-06 
-  100      1.589979e-06 
-  100      1.279765e-06 
-  100      9.045563e-07 
-  100      6.099690e-07 
-  100      4.379049e-07 
-  100      3.644657e-07 
-  100      3.391734e-07 
-  100      3.584534e-07 
-  100      4.222863e-07 
-  100      4.815101e-07 
-  100      5.837880e-07 
-  100      6.226494e-07 
-  100      1.560358e-06 
-  100      1.440851e-06 
-  100      1.110640e-06 
-  100      7.896561e-07 
-  100      5.455596e-07 
-  100      4.227049e-07 
-  100      3.642897e-07 
-  100      3.448028e-07 
-  100      3.623741e-07 
-  100      4.074512e-07 
-  100      4.490402e-07 
-  100      5.336637e-07 
-  100      5.941525e-07 
-  100      1.518972e-06 
-  100      1.441738e-06 
-  100      1.138319e-06 
-  100      8.345979e-07 
-  100      5.939665e-07 
-  100      4.511072e-07 
-  100      3.855083e-07 
-  100      3.543802e-07 
-  100      3.543319e-07 
-  100      3.854446e-07 
-  100      4.005701e-07 
-  100      4.516537e-07 
-  100      4.887472e-07 
-  100      1.356220e-06 
-  100      1.539699e-06 
-  100      1.322903e-06 
-  100      1.019698e-06 
-  100      7.546043e-07 
-  100      5.487077e-07 
-  100      4.419545e-07 
-  100      3.872850e-07 
-  100      3.606498e-07 
-  100      3.600081e-07 
-  100      3.717976e-07 
-  100      3.810060e-07 
-  100      4.210395e-07 
-  100      4.586629e-07 
-  100      1.325203e-06 
-  100      1.530389e-06 
-  100      1.339957e-06 
-  100      1.058418e-06 
-  100      8.035757e-07 
-  100      5.984352e-07 
-  100      4.703143e-07 
-  100      4.101294e-07 
-  100      3.758187e-07 
-  100      3.635520e-07 
-  100      3.684461e-07 
-  100      3.599237e-07 
-  100      3.773347e-07 
-  100      4.213799e-07 
-  100      3.596034e-07 
-  100      1.283087e-06 
-  100      1.411854e-06 
-  100      1.213121e-06 
-  100      9.667280e-07 
-  100      7.445573e-07 
-  100      5.655331e-07 
-  100      4.650768e-07 
-  100      4.134021e-07 
-  100      3.829573e-07 
-  100      3.710244e-07 
-  100      3.613790e-07 
-  100      3.500402e-07 
-  100      3.608380e-07 
-  100      3.944797e-07 
-  100      3.636446e-07 
-  100      1.229130e-06 
-  100      1.402856e-06 
-  100      1.237380e-06 
-  100      1.009570e-06 
-  100      7.952246e-07 
-  100      6.162954e-07 
-  100      4.941004e-07 
-  100      4.379330e-07 
-  100      4.023883e-07 
-  100      3.828200e-07 
-  100      3.706322e-07 
-  100      3.476098e-07 
-  100      3.431580e-07 
-  100      3.579879e-07 
-  100      3.907931e-07 
-  100      1.259995e-06 
-  100      1.515757e-06 
-  100      1.394849e-06 
-  100      1.172117e-06 
-  100      9.487639e-07 
-  100      7.526154e-07 
-  100      5.917305e-07 
-  100      4.899663e-07 
+  100      1.205700e-02 
+  100      1.086570e-02 
+  100      3.696508e-03 
+  100      6.761820e-03 
+  100      2.992311e-03 
+  100      5.032838e-03 
+  100      1.386248e-03 
+  100      3.491655e-03 
+  100      6.940526e-04 
+  100      1.212574e-03 
+  100      2.863155e-03 
+  100      1.498585e-03 
+  100      7.162344e-04 
+  100      1.716185e-03 
+  100      2.874794e-03 
+  100      1.108640e-03 
+  100      6.747215e-04 
+  100      1.469512e-03 
+  100      2.475023e-03 
+  100      1.405633e-03 
+  100      6.848605e-04 
+  100      8.753163e-04 
+  100      1.691028e-03 
+  100      2.279736e-03 
+  100      1.187991e-03 
+  100      6.739195e-04 
+  100      7.850077e-04 
+  100      1.436596e-03 
+  100      2.047716e-03 
+  100      1.401125e-03 
+  100      8.705379e-04 
+  100      5.952627e-04 
+  100      9.521488e-04 
+  100      1.532467e-03 
+  100      1.766711e-03 
+  100      1.254006e-03 
+  100      8.394349e-04 
+  100      5.826518e-04 
+  100      8.336712e-04 
+  100      1.309741e-03 
+  100      1.704918e-03 
+  100      1.408892e-03 
+  100      1.042399e-03 
+  100      6.607435e-04 
+  100      6.103381e-04 
+  100      9.188052e-04 
+  100      1.339704e-03 
+  100      1.414325e-03 
+  100      1.304597e-03 
+  100      1.006905e-03 
+  100      6.632004e-04 
+  100      5.824462e-04 
+  100      8.052053e-04 
+  100      1.153248e-03 
+  100      1.432382e-03 
+  100      1.418212e-03 
+  100      1.178446e-03 
+  100      8.334669e-04 
+  100      5.850627e-04 
+  100      6.179403e-04 
+  100      8.518865e-04 
+  100      1.162579e-03 
+  100      1.255897e-03 
+  100      1.334231e-03 
+  100      1.142923e-03 
+  100      8.352509e-04 
+  100      5.973865e-04 
+  100      5.852482e-04 
+  100      7.539872e-04 
+  100      1.009744e-03 
+  100      1.239668e-03 
+  100      1.423464e-03 
+  100      1.283231e-03 
+  100      9.860639e-04 
+  100      6.961040e-04 
+  100      5.699297e-04 
+  100      6.068812e-04 
+  100      7.728798e-04 
+  100      1.001653e-03 
+  100      1.133718e-03 
+  100      1.352556e-03 
+  100      1.248805e-03 
+  100      9.879694e-04 
+  100      7.159786e-04 
+  100      5.816205e-04 
+  100      5.803223e-04 
+  100      6.962635e-04 
+  100      8.811441e-04 
+  100      1.076528e-03 
+  100      1.426222e-03 
+  100      1.363288e-03 
+  100      1.117911e-03 
+  100      8.615071e-04 
+  100      6.485243e-04 
+  100      5.685617e-04 
+  100      5.934498e-04 
+  100      7.070037e-04 
+  100      8.735044e-04 
+  100      1.017647e-03 
+  100      1.363791e-03 
+  100      1.329882e-03 
+  100      1.114306e-03 
+  100      8.760541e-04 
+  100      6.687646e-04 
+  100      5.805700e-04 
+  100      5.753546e-04 
+  100      6.496155e-04 
+  100      7.796718e-04 
+  100      9.147444e-04 
+  100      7.395902e-04 
+  100      1.244294e-03 
+  100      1.196720e-03 
+  100      1.006049e-03 
+  100      7.854461e-04 
+  100      6.361698e-04 
+  100      5.753151e-04 
+  100      5.830858e-04 
+  100      6.540296e-04 
+  100      7.702608e-04 
+  100      8.760046e-04 
+  100      6.375235e-04 
+  100      1.242664e-03 
+  100      1.193907e-03 
+  100      1.015964e-03 
+  100      8.113058e-04 
+  100      6.588126e-04 
+  100      5.898402e-04 
+  100      5.756508e-04 
+  100      6.163266e-04 
+  100      7.019889e-04 
+  100      7.869872e-04 
+  100      8.402497e-04 
+  100      1.245844e-03 
+  100      1.271994e-03 
+  100      1.124531e-03 
+  100      9.314400e-04 
+  100      7.508124e-04 
+  100      6.396195e-04 
+  100      5.875882e-04 
+  100      5.808594e-04 
+  100      6.189540e-04 
+  100      6.919918e-04 
+  100      7.552165e-04 
+  100      7.931774e-04 
+  100      1.220319e-03 
+  100      1.260944e-03 
+  100      1.131267e-03 
+  100      9.510817e-04 
+  100      7.810051e-04 
+  100      6.617438e-04 
+  100      6.037099e-04 
+  100      5.823860e-04 
+  100      5.987098e-04 
+  100      6.498356e-04 
+  100      6.939093e-04 
+  100      7.640602e-04 
+  100      7.890814e-04 
+  100      1.249143e-03 
+  100      1.200355e-03 
+  100      1.053869e-03 
+  100      8.886260e-04 
+  100      7.386201e-04 
+  100      6.501576e-04 
+  100      6.035642e-04 
+  100      5.871991e-04 
+  100      6.019752e-04 
+  100      6.383191e-04 
+  100      6.701046e-04 
+  100      7.305229e-04 
+  100      7.708129e-04 
+  100      1.232466e-03 
+  100      1.200724e-03 
+  100      1.066920e-03 
+  100      9.135633e-04 
+  100      7.706922e-04 
+  100      6.716452e-04 
+  100      6.208931e-04 
+  100      5.952985e-04 
+  100      5.952579e-04 
+  100      6.208419e-04 
+  100      6.329061e-04 
+  100      6.720519e-04 
+  100      6.991046e-04 
+  100      1.164569e-03 
+  100      1.240846e-03 
+  100      1.150175e-03 
+  100      1.009801e-03 
+  100      8.686796e-04 
+  100      7.407481e-04 
+  100      6.647966e-04 
+  100      6.223222e-04 
+  100      6.005413e-04 
+  100      6.000068e-04 
+  100      6.097521e-04 
+  100      6.172568e-04 
+  100      6.488756e-04 
+  100      6.772465e-04 
+  100      1.151175e-03 
+  100      1.237089e-03 
+  100      1.157565e-03 
+  100      1.028794e-03 
+  100      8.964238e-04 
+  100      7.735860e-04 
+  100      6.857947e-04 
+  100      6.404135e-04 
+  100      6.130405e-04 
+  100      6.029528e-04 
+  100      6.069976e-04 
+  100      5.999364e-04 
+  100      6.142757e-04 
+  100      6.491378e-04 
+  100      5.996694e-04 
+  100      1.132734e-03 
+  100      1.188215e-03 
+  100      1.101418e-03 
+  100      9.832232e-04 
+  100      8.628774e-04 
+  100      7.520194e-04 
+  100      6.819654e-04 
+  100      6.429635e-04 
+  100      6.188354e-04 
+  100      6.091177e-04 
+  100      6.011481e-04 
+  100      5.916419e-04 
+  100      6.006979e-04 
+  100      6.280762e-04 
+  100      6.030295e-04 
+  100      1.108661e-03 
+  100      1.184422e-03 
+  100      1.112376e-03 
+  100      1.004773e-03 
+  100      8.917537e-04 
+  100      7.850449e-04 
+  100      7.029228e-04 
+  100      6.617651e-04 
+  100      6.343409e-04 
+  100      6.187245e-04 
+  100      6.087957e-04 
+  100      5.895844e-04 
+  100      5.857969e-04 
+  100      5.983209e-04 
+  100      6.251345e-04 
+  100      1.122495e-03 
+  100      1.231161e-03 
+  100      1.181037e-03 
+  100      1.082644e-03 
+  100      9.740451e-04 
+  100      8.675341e-04 
+  100      7.692402e-04 
+  100      6.999759e-04 

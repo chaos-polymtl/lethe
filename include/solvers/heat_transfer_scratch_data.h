@@ -384,8 +384,9 @@ public:
   std::vector<double> pressure_values;
 
   // Scratch for the face boundary condition
-  FEFaceValues<dim> fe_face_values_ht;
-  Table<2, double>  face_JxW;
+  FEFaceValues<dim>    fe_face_values_ht;
+  Table<2, double>     face_JxW;
+  Table<2, Point<dim>> face_quadrature_points;
 
   unsigned int n_faces;
   unsigned int n_faces_q_points;

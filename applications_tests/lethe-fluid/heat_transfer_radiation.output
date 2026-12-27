@@ -13,7 +13,7 @@ Temperature statistics on fluid:
 Transient iteration: 1        Time: 0.01     Time step: 0.01     CFL: 0       
 *******************************************************************************
 L2 error velocity: 0.000000e+00
-L2 error temperature : 3.384650e-04
+L2 error temperature : 1.839742e-02
 Temperature statistics on fluid: 
 	     Min: 9.790823e+02
 	     Max: 9.792316e+02
@@ -22,4 +22,4 @@ Temperature statistics on fluid:
  time  error_velocity 
 0.0100   0.000000e+00 
 cells error_temperature 
-    4      3.384650e-04 
+    4      1.839742e-02 

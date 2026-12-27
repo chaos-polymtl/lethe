@@ -1,0 +1,136 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+
+# Conduction with a convection coefficient and an environment temperature that
+# depend on space. The solution belongs to the finite element space.
+
+set dimension = 2
+
+subsection simulation control
+  set method            = steady
+  set number mesh adapt = 0
+  set output frequency  = 0
+end
+
+subsection FEM
+  set velocity degree    = 1
+  set pressure degree    = 1
+  set temperature degree = 1
+end
+
+subsection physical properties
+  set number of fluids = 1
+  subsection fluid 0
+    set thermal conductivity = 1
+  end
+end
+
+subsection mesh
+  set type               = dealii
+  set grid type          = hyper_rectangle
+  set grid arguments     = 0, 0 : 1, 1 : true
+  set initial refinement = 2
+end
+
+subsection mesh adaptation
+  set type = uniform
+end
+
+subsection multiphysics
+  set heat transfer  = true
+  set fluid dynamics = false
+end
+
+subsection boundary conditions
+  set number = 1
+  subsection bc 0
+    set id   = 0,1,2,3
+    set type = noslip
+  end
+end
+
+subsection boundary conditions heat transfer
+  set number = 4
+  subsection bc 0
+    set id   = 0
+    set type = temperature
+    subsection value
+      set Function expression = 0
+    end
+  end
+  subsection bc 1
+    set id   = 2
+    set type = temperature
+    subsection value
+      set Function expression = 0
+    end
+  end
+  subsection bc 2
+    set id   = 3
+    set type = temperature
+    subsection value
+      set Function expression = x
+    end
+  end
+  subsection bc 3
+    set id   = 1
+    set type = convection_radiation
+    subsection h
+      set Function expression = 1
+    end
+    subsection Tinf
+      set Function expression = 2*y
+    end
+    subsection emissivity
+      set Function expression = 0
+    end
+  end
+end
+
+subsection analytical solution
+  set enable    = true
+  set verbosity = verbose
+  subsection temperature
+    set Function expression = x*y
+  end
+end
+
+subsection non-linear solver
+  subsection heat transfer
+    set verbosity      = quiet
+    set tolerance      = 1e-12
+    set max iterations = 15
+  end
+  subsection fluid dynamics
+    set verbosity      = verbose
+    set tolerance      = 1e-12
+    set max iterations = 15
+  end
+end
+
+subsection linear solver
+  subsection heat transfer
+    set verbosity                             = quiet
+    set method                                = gmres
+    set max iters                             = 5000
+    set max krylov vectors                    = 500
+    set relative residual                     = 1e-6
+    set minimum residual                      = 1e-15
+    set preconditioner                        = ilu
+    set ilu preconditioner fill               = 1
+    set ilu preconditioner absolute tolerance = 1e-12
+    set ilu preconditioner relative tolerance = 1.00
+  end
+  subsection fluid dynamics
+    set verbosity                             = quiet
+    set method                                = gmres
+    set max iters                             = 5000
+    set max krylov vectors                    = 500
+    set relative residual                     = 1e-6
+    set minimum residual                      = 1e-15
+    set preconditioner                        = ilu
+    set ilu preconditioner fill               = 1
+    set ilu preconditioner absolute tolerance = 1e-12
+    set ilu preconditioner relative tolerance = 1.00
+  end
+end
