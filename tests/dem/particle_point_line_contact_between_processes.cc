@@ -208,7 +208,7 @@ main(int argc, char **argv)
     {
       Utilities::MPI::MPI_InitFinalize mpi_initialization(argc, argv, 1);
 
-      initlog();
+      mpi_initlog();
       test<3, DEM::DEMProperties::PropertiesIndex>();
     }
   catch (const std::exception &exc)
