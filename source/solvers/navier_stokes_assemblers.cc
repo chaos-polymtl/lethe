@@ -6,6 +6,8 @@
 #include <solvers/navier_stokes_assemblers.h>
 #include <solvers/stabilization.h>
 
+#include <utility>
+
 template <int dim>
 void
 PSPGSUPGNavierStokesAssemblerCore<dim>::assemble_matrix(
@@ -730,6 +732,7 @@ GLSNavierStokesAssemblerNonNewtonianCore<dim>::assemble_matrix(
 
       std::vector<Tensor<1, dim>> grad_phi_u_j_x_velocity(n_dofs);
       std::vector<Tensor<1, dim>> velocity_gradient_x_phi_u_j(n_dofs);
+      std::vector<double>         shear_rate_x_grad_phi_u(n_dofs);
 
 
       // We loop over the column first to prevent recalculation
@@ -755,13 +758,24 @@ GLSNavierStokesAssemblerNonNewtonianCore<dim>::assemble_matrix(
           // Store these temporary products in auxiliary variables for speed
           grad_phi_u_j_x_velocity[j]     = grad_phi_u_j * advective_velocity;
           velocity_gradient_x_phi_u_j[j] = velocity_gradient * phi_u_j;
+          shear_rate_x_grad_phi_u[j] = scalar_product(shear_rate, grad_phi_u_j);
         }
 
       shear_rate_magnitude =
         shear_rate_magnitude > 1e-3 ? shear_rate_magnitude : 1e-3;
 
+      // Coefficient of the Jacobian of the viscosity. The shear rate is
+      // symmetric, so that its contraction with the shear rate of a shape
+      // function is twice its contraction with the gradient of this function,
+      // which cancels the 0.5 of the derivative of the shear rate magnitude.
+      const double viscosity_jacobian_coefficient =
+        scratch_data.grad_kinematic_viscosity_shear_rate[q] /
+        shear_rate_magnitude;
+
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
+          const unsigned int component_i = scratch_data.components[i];
+
           const auto &phi_u_i      = scratch_data.phi_u[q][i];
           const auto &grad_phi_u_i = scratch_data.grad_phi_u[q][i];
           const auto &div_phi_u_i  = scratch_data.div_phi_u[q][i];
@@ -776,40 +790,56 @@ GLSNavierStokesAssemblerNonNewtonianCore<dim>::assemble_matrix(
 
           for (unsigned int j = 0; j < n_dofs; ++j)
             {
-              const auto &phi_u_j      = scratch_data.phi_u[q][j];
-              const auto &grad_phi_u_j = scratch_data.grad_phi_u[q][j];
-              const auto &div_phi_u_j  = scratch_data.div_phi_u[q][j];
+              const unsigned int component_j = scratch_data.components[j];
 
-              const auto &grad_phi_u_j_non_newtonian =
-                grad_phi_u_j + transpose(grad_phi_u_j);
-
-              const auto &phi_p_j =
-                pressure_scaling_factor * scratch_data.phi_p[q][j];
-
+              const auto &phi_u_j    = scratch_data.phi_u[q][j];
               const auto &strong_jac = strong_jacobian_vec[q][j];
 
-              double local_matrix_ij =
-                kinematic_viscosity *
-                  scalar_product(grad_phi_u_j_non_newtonian, grad_phi_u_i) +
-                0.5 * scratch_data.grad_kinematic_viscosity_shear_rate[q] /
-                  shear_rate_magnitude *
-                  scalar_product(grad_phi_u_j_non_newtonian, shear_rate) *
-                  scalar_product(shear_rate, grad_phi_u_i) +
-                velocity_gradient_x_phi_u_j[j] * phi_u_i +
-                grad_phi_u_j_x_velocity[j] * phi_u_i - div_phi_u_i * phi_p_j +
-                mass_source * phi_u_j * phi_u_i +
-                // Continuity
-                phi_p_i * div_phi_u_j;
+              double local_matrix_ij = 0;
 
-              // PSPG GLS term
-              local_matrix_ij += tau * (strong_jac * grad_phi_p_i);
+              if (std::cmp_equal(component_i, dim))
+                {
+                  // Continuity
+                  local_matrix_ij += phi_p_i * scratch_data.div_phi_u[q][j];
+
+                  // PSPG GLS term
+                  local_matrix_ij += tau * (strong_jac * grad_phi_p_i);
+                }
+              else if (std::cmp_equal(component_j, dim))
+                {
+                  local_matrix_ij -= div_phi_u_i * pressure_scaling_factor *
+                                     scratch_data.phi_p[q][j];
+                }
+              else
+                {
+                  const auto &grad_phi_u_j = scratch_data.grad_phi_u[q][j];
+
+                  // The gradient of a shape function only has one non-zero row,
+                  // the row of its component.
+                  local_matrix_ij +=
+                    kinematic_viscosity *
+                      (grad_phi_u_j[component_j][component_i] *
+                       grad_phi_u_i[component_i][component_j]) +
+                    viscosity_jacobian_coefficient *
+                      shear_rate_x_grad_phi_u[j] * shear_rate_x_grad_phi_u[i] +
+                    velocity_gradient_x_phi_u_j[j] * phi_u_i +
+                    grad_phi_u_j_x_velocity[j] * phi_u_i;
+
+                  if (component_i == component_j)
+                    {
+                      local_matrix_ij +=
+                        kinematic_viscosity * (grad_phi_u_j[component_j] *
+                                               grad_phi_u_i[component_i]) +
+                        mass_source * phi_u_j * phi_u_i;
+                    }
+                }
 
               // The jacobian matrix for the SUPG formulation
               // currently does not include the jacobian of the stabilization
               // parameter tau. Our experience has shown that does not alter the
               // number of newton iteration for convergence, but greatly
               // simplifies assembly.
-              if (SUPG)
+              if (SUPG && std::cmp_less(component_i, dim))
                 {
                   local_matrix_ij +=
                     tau * (strong_jac * grad_phi_u_i_x_velocity +
@@ -1185,12 +1215,20 @@ GLSNavierStokesAssemblerBDF<dim>::assemble_matrix(
 
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
-          const Tensor<1, dim> &phi_u_i = scratch_data.phi_u[q][i];
+          const unsigned int component_i = scratch_data.components[i];
+
+          // The time derivative only acts on the velocity
+          if (std::cmp_equal(component_i, dim))
+            continue;
+
+          const double mass_i =
+            scratch_data.phi_u[q][i][component_i] * bdf_coefs[0] * JxW[q];
+
           for (unsigned int j = 0; j < n_dofs; ++j)
             {
-              const Tensor<1, dim> &phi_u_j = scratch_data.phi_u[q][j];
-
-              local_matrix(i, j) += phi_u_j * phi_u_i * bdf_coefs[0] * JxW[q];
+              if (scratch_data.components[j] == component_i)
+                local_matrix(i, j) +=
+                  scratch_data.phi_u[q][j][component_i] * mass_i;
             }
         }
     }
@@ -2466,11 +2504,6 @@ PartialSlipDirichletBoundaryCondition<dim>::assemble_matrix(
     {
       identity[d][d] = 1;
     }
-  std::vector<std::vector<Tensor<1, dim>>> prescribed_velocity_values;
-  prescribed_velocity_values =
-    std::vector<std::vector<Tensor<1, dim>>>(scratch_data.n_faces,
-                                             std::vector<Tensor<1, dim>>(
-                                               scratch_data.n_faces_q_points));
   const FiniteElement<dim> &fe = scratch_data.fe_face_values.get_fe();
 
   const double penalty_parameter =
@@ -2498,68 +2531,32 @@ PartialSlipDirichletBoundaryCondition<dim>::assemble_matrix(
               // Assemble the matrix of the BC
               for (unsigned int q = 0; q < scratch_data.n_faces_q_points; ++q)
                 {
-                  const double JxW = scratch_data.face_JxW[f][q];
+                  const double          JxW    = scratch_data.face_JxW[f][q];
+                  const Tensor<1, dim> &normal = scratch_data.face_normal[f][q];
+
                   for (const unsigned int i :
                        scratch_data.fe_face_values.dof_indices())
                     {
-                      const auto comp_i = fe.system_to_component_index(i).first;
-                      if (comp_i < dim)
+                      const Tensor<1, dim> &phi_u_i =
+                        scratch_data.face_phi_u[f][q][i];
+                      const double normal_phi_u_i = phi_u_i * normal;
+
+                      for (const unsigned int j :
+                           scratch_data.fe_face_values.dof_indices())
                         {
-                          for (const unsigned int j :
-                               scratch_data.fe_face_values.dof_indices())
-                            {
-                              const auto comp_j =
-                                fe.system_to_component_index(j).first;
-                              if (comp_i == comp_j)
-                                {
-                                  double beta_terms_normal =
-                                    penalty_parameter * beta *
-                                    scratch_data.face_normal[f][q][comp_i] *
-                                    (scratch_data.face_normal[f][q][comp_i] *
-                                     scratch_data.face_phi_u[f][q][j][comp_i]) *
-                                    scratch_data.face_phi_u[f][q][i][comp_i] *
-                                    JxW;
-                                  double beta_terms_tangent =
-                                    beta_tangent *
-                                    (scratch_data.face_phi_u[f][q][j][comp_i] -
-                                     scratch_data.face_normal[f][q][comp_i] *
-                                       (scratch_data.face_normal[f][q][comp_i] *
-                                        scratch_data
-                                          .face_phi_u[f][q][j][comp_i])) *
-                                    scratch_data.face_phi_u[f][q][i][comp_i] *
-                                    JxW;
+                          const Tensor<1, dim> &phi_u_j =
+                            scratch_data.face_phi_u[f][q][j];
+                          const double normal_product =
+                            normal_phi_u_i * (phi_u_j * normal);
 
-                                  /* We don't use these terms has its
-                                   * seems they don't affect the
-                                   * solution for the normal component
-                                   */
-                                  /*
-                                                                            double
-                                     grad_phi_terms =
-                                                                              scratch_data.face_normal[f][q][comp_i]*((kinematic_viscosity
-                                     * scratch_data .face_phi_u[f][q][j]) *
-                                                                               (scratch_data
-                                                                                  .face_grad_phi_u[f][q][i] *
-                                                                                scratch_data.face_normal[f][q])) *
-                                                                              JxW;
-                                                                            double
-                                     surface_stress_term =
-                                                                              scratch_data.face_normal[f][q][comp_i]*
-                                     (kinematic_viscosity * scratch_data
-                                                                                 .face_grad_phi_u[f][q][j] *
-                                                                               scratch_data.face_normal[f][q]) *
-                                                                              scratch_data.face_phi_u[f][q][i]
-                                     * JxW;
-                                  */
-
-                                  local_matrix(i, j) +=
-                                    +beta_terms_normal +
-                                    beta_terms_tangent; //-
-                                                        // grad_phi_terms
-                                                        //-
-                                  // surface_stress_term;
-                                }
-                            }
+                          // The terms that depend on the velocity gradient do
+                          // not seem to affect the solution for the normal
+                          // component and are not assembled.
+                          local_matrix(i, j) +=
+                            (penalty_parameter * beta * normal_product +
+                             beta_tangent *
+                               (phi_u_i * phi_u_j - normal_product)) *
+                            JxW;
                         }
                     }
                 }
@@ -2586,11 +2583,6 @@ PartialSlipDirichletBoundaryCondition<dim>::assemble_rhs(
     {
       identity[d][d] = 1;
     }
-  std::vector<std::vector<Tensor<1, dim>>> prescribed_velocity_values =
-    std::vector<std::vector<Tensor<1, dim>>>(scratch_data.n_faces,
-                                             std::vector<Tensor<1, dim>>(
-                                               scratch_data.n_faces_q_points));
-
   const FiniteElement<dim> &fe = scratch_data.fe_face_values.get_fe();
 
   const double penalty_parameter =
@@ -2621,64 +2613,31 @@ PartialSlipDirichletBoundaryCondition<dim>::assemble_rhs(
                    ->w);
               for (unsigned int q = 0; q < scratch_data.n_faces_q_points; ++q)
                 {
-                  const double JxW = scratch_data.face_JxW[f][q];
+                  const double          JxW    = scratch_data.face_JxW[f][q];
+                  const Tensor<1, dim> &normal = scratch_data.face_normal[f][q];
+
+                  // Difference between the velocity and the velocity of the
+                  // boundary, and its projection on the normal of the boundary
+                  Tensor<1, dim> velocity_difference =
+                    scratch_data.face_velocity_values[f][q];
                   for (int d = 0; d < dim; ++d)
-                    {
-                      prescribed_velocity_values[f][q][d] = function_v.value(
-                        scratch_data.face_quadrature_points[f][q], d);
-                    }
+                    velocity_difference[d] -= function_v.value(
+                      scratch_data.face_quadrature_points[f][q], d);
+                  const Tensor<1, dim> normal_velocity_difference =
+                    (velocity_difference * normal) * normal;
+
+                  // The terms that depend on the velocity gradient do not seem
+                  // to affect the solution for the normal component and are not
+                  // assembled.
+                  const Tensor<1, dim> boundary_stress =
+                    penalty_parameter * beta * normal_velocity_difference +
+                    beta_tangent *
+                      (velocity_difference - normal_velocity_difference);
+
                   for (const unsigned int i :
                        scratch_data.fe_face_values.dof_indices())
-                    {
-                      const auto comp_i = fe.system_to_component_index(i).first;
-                      if (comp_i < dim)
-                        {
-                          double beta_terms_normal =
-                            scratch_data.face_normal[f][q][comp_i] *
-                            penalty_parameter * beta *
-                            (scratch_data.face_normal[f][q][comp_i] *
-                               scratch_data.face_velocity_values[f][q][comp_i] -
-                             scratch_data.face_normal[f][q][comp_i] *
-                               prescribed_velocity_values[f][q][comp_i]) *
-                            scratch_data.face_phi_u[f][q][i][comp_i] * JxW;
-                          double beta_terms_tangent =
-                            beta_tangent *
-                            (scratch_data.face_velocity_values[f][q][comp_i] -
-                             scratch_data.face_normal[f][q][comp_i] *
-                               (scratch_data.face_normal[f][q][comp_i] *
-                                scratch_data
-                                  .face_velocity_values[f][q][comp_i]) -
-                             (prescribed_velocity_values[f][q][comp_i] -
-                              scratch_data.face_normal[f][q][comp_i] *
-                                (scratch_data.face_normal[f][q][comp_i] *
-                                 prescribed_velocity_values[f][q][comp_i]))) *
-                            scratch_data.face_phi_u[f][q][i][comp_i] * JxW;
-                          /* We don't use these terms has its seems they
-                           * don't affect the solution for the normal
-                           * component */
-                          /*
-                          double grad_phi_terms =
-                            scratch_data.face_normal[f][q][comp_i]*((kinematic_viscosity
-                          * (scratch_data.face_velocity_values[f][q] -
-                               prescribed_velocity_values[f][q])) *
-                             (scratch_data.face_grad_phi_u[f][q][i] *
-                              scratch_data.face_normal[f][q])) *
-                            JxW;
-                          double surface_stress_term =
-                            scratch_data.face_normal[f][q][comp_i]*(kinematic_viscosity
-                          * scratch_data .face_velocity_gradients[f][q]
-                          * scratch_data.face_normal[f][q] *
-                             scratch_data.face_phi_u[f][q][i]) *
-                            JxW;*/
-
-
-
-                          local_rhs(i) +=
-                            -beta_terms_normal -
-                            beta_terms_tangent; //+ grad_phi_terms +
-                                                // surface_stress_term;
-                        }
-                    }
+                    local_rhs(i) -=
+                      boundary_stress * scratch_data.face_phi_u[f][q][i] * JxW;
                 }
             }
         }

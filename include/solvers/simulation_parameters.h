@@ -521,7 +521,29 @@ public:
             "The 'pressure scaling factor' parameter of the 'stabilization'\n "
             "subsection is not supported with a non-constant density model\n "
             "(isothermal_ideal_gas). Set it to 1."));
+
+        // The non-Newtonian assemblers are written for a constant density.
+        AssertThrow(
+          !multiphysics.fluid_dynamics ||
+            !physical_properties_manager.is_non_newtonian(),
+          ExcMessage(
+            "Inconsistency in .prm!\n "
+            "A non-Newtonian 'rheological model' is not supported with a\n "
+            "non-constant density model (isothermal_ideal_gas). Use a\n "
+            "'constant' density model or a 'newtonian' rheological model."));
       }
+
+    // The source terms of the single rotating frame are only assembled for the
+    // single-phase Navier-Stokes equations.
+    AssertThrow(
+      velocity_sources.rotating_frame_type !=
+          Parameters::VelocitySource::RotatingFrameType::srf ||
+        !(multiphysics.CLS || multiphysics.cahn_hilliard),
+      ExcMessage(
+        "Inconsistency in .prm!\n "
+        "The single rotating frame ('rotating frame type = srf' in the\n "
+        "'velocity source' subsection) is not supported for multiphase flows\n "
+        "('cls' or 'cahn hilliard' in the 'multiphysics' subsection)."));
 
     if (simulation_control.adapt_with_capillary_time_step_ratio)
       AssertThrow(

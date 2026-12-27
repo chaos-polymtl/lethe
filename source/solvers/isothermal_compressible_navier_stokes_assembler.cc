@@ -292,7 +292,7 @@ GLSIsothermalCompressibleNavierStokesAssemblerCore<dim>::assemble_rhs(
             (
               // Continuity
               -phi_p_i * density_psi * velocity * pressure_gradient -
-              phi_p_i * density * velocity_divergence - phi_p_i * mass_source -
+              phi_p_i * density * velocity_divergence + phi_p_i * mass_source -
               // Momentum
               phi_u_i * density * velocity_gradient * velocity +
               div_phi_u_i * pressure -
