@@ -158,7 +158,8 @@ namespace DEM
 
     // [[(cell iterator, periodic offset)]]
     // One vector per main cell. Its first element is the main cell itself, and
-    // the following ones are its neighbors.
+    // the following ones are its neighbors, possibly across periodic
+    // boundaries (zero offset for the non-periodic ones).
     using cells_neighbor_list = std::vector<std::vector<NeighborCell>>;
 
     // [[(solid volume cell iterator, [background cell iterator])]], one vector
