@@ -1,0 +1,119 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+
+# Slab of metal in a gas, lit from above by a laser. Only the upper surface is
+# heated: the average temperature is the absorbed energy, 0.05 then 0.1.
+
+set dimension = 2
+
+subsection simulation control
+  set method           = bdf1
+  set time step        = 0.05
+  set time end         = 0.1
+  set output frequency = 0
+end
+
+subsection multiphysics
+  set cls            = true
+  set heat transfer  = true
+  set fluid dynamics = false
+end
+
+subsection mesh
+  set type               = dealii
+  set grid type          = subdivided_hyper_rectangle
+  set grid arguments     = 1, 32 : 0, 0 : 1, 1 : true
+  set initial refinement = 0
+end
+
+subsection boundary conditions
+  set number = 1
+  subsection bc 0
+    set id   = 0,1,2,3
+    set type = none
+  end
+end
+
+subsection boundary conditions heat transfer
+  set number = 1
+  subsection bc 0
+    set id   = 0,1,2,3
+    set type = noflux
+  end
+end
+
+subsection boundary conditions CLS
+  set number = 1
+  subsection bc 0
+    set id   = 0,1,2,3
+    set type = none
+  end
+end
+
+subsection initial conditions
+  set type = nodal
+  subsection uvwp
+    set Function expression = 0; 0; 0
+  end
+  subsection CLS
+    set Function expression = if(y>0.24, if(y<0.76, 1, 0), 0)
+  end
+  subsection temperature
+    set Function expression = 0
+  end
+end
+
+subsection physical properties
+  set number of fluids = 2
+end
+
+subsection laser parameters
+  set enable                               = true
+  set type                                 = uniform_heat_flux_cls_interface
+  set enable angle of incidence dependence = true
+  set power                                = 3.141592653589793
+  set absorptivity                         = 1
+  set beam radius                          = 1
+  set start time                           = 0
+  set end time                             = 1
+  set beam orientation                     = y-
+  subsection path
+    set Function expression = 0.5; 1
+  end
+end
+
+subsection CLS
+  subsection phase filtration
+    set type = tanh
+    set beta = 40
+  end
+end
+
+subsection post-processing
+  set verbosity                        = verbose
+  set calculate temperature statistics = true
+end
+
+subsection non-linear solver
+  subsection heat transfer
+    set tolerance = 1e-10
+    set verbosity = quiet
+  end
+  subsection CLS
+    set tolerance = 1e-10
+    set verbosity = quiet
+  end
+end
+
+subsection linear solver
+  subsection heat transfer
+    set verbosity         = quiet
+    set relative residual = 1e-6
+    set minimum residual  = 1e-12
+  end
+  subsection CLS
+    set verbosity         = quiet
+    set relative residual = 1e-6
+    set minimum residual  = 1e-12
+  end
+end
