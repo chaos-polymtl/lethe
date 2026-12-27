@@ -6,6 +6,8 @@
 #include <solvers/navier_stokes_cls_assemblers.h>
 #include <solvers/stabilization.h>
 
+#include <utility>
+
 template <int dim>
 void
 GLSNavierStokesCLSAssemblerCore<dim>::assemble_matrix(
@@ -408,7 +410,7 @@ GLSNavierStokesCLSAssemblerBDF<dim>::assemble_matrix(
           const unsigned int component_i = scratch_data.components[i];
 
           // The time derivative only acts on the velocity
-          if (component_i == dim)
+          if (std::cmp_equal(component_i, dim))
             continue;
 
           const double mass_i = scratch_data.phi_u[q][i][component_i] *
