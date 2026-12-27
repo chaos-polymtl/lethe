@@ -77,7 +77,7 @@ find_cell_neighbors(
     const bool two_is_periodic = two.periodic_offset != Tensor<1, dim>();
     if (one_is_periodic != two_is_periodic)
       return two_is_periodic;
-    for (unsigned int d = 0; d < dim; ++d)
+    for (int d = 0; d < dim; ++d)
       if (one.periodic_offset[d] != two.periodic_offset[d])
         return one.periodic_offset[d] < two.periodic_offset[d];
     return false;
@@ -121,7 +121,7 @@ find_cell_neighbors(
               const Tensor<1, dim> translation =
                 vertices[vertex_index] - vertices[coinciding_vertex];
               Tensor<1, dim> offset;
-              for (unsigned int d = 0; d < dim; ++d)
+              for (int d = 0; d < dim; ++d)
                 if (periodic_offset_per_direction[d] != 0.)
                   offset[d] = std::round(translation[d] /
                                          periodic_offset_per_direction[d]) *
