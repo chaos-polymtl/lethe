@@ -41,7 +41,7 @@ Transient iteration: 32       Time: 6.212e-06 Time step: 2e-07    CFL: 9.90883e-
 Temperature statistics on fluid: 
 	     Min: 2.980000e+02
 	     Max: 1.464703e+03
-	 Average: 3.077863e+02
+	 Average: 3.077864e+02
 	 Std-Dev: 7.458390e+01
 
 ----------------------
@@ -82,7 +82,7 @@ Temperature statistics on fluid:
 	     Min: 2.980000e+02
 	     Max: 1.527486e+03
 	 Average: 3.084082e+02
-	 Std-Dev: 7.882919e+01
+	 Std-Dev: 7.882920e+01
 
 ----------------------
 CLS Mass Conservation
@@ -121,8 +121,8 @@ Transient iteration: 36       Time: 7.012e-06 Time step: 2e-07    CFL: 9.91893e-
 Temperature statistics on fluid: 
 	     Min: 2.980000e+02
 	     Max: 1.589017e+03
-	 Average: 3.090288e+02
-	 Std-Dev: 8.301761e+01
+	 Average: 3.090289e+02
+	 Std-Dev: 8.301762e+01
 
 ----------------------
 CLS Mass Conservation
@@ -167,7 +167,7 @@ Temperature statistics on fluid:
 	     Min: 2.980000e+02
 	     Max: 1.649333e+03
 	 Average: 3.096482e+02
-	 Std-Dev: 8.715064e+01
+	 Std-Dev: 8.715065e+01
 Isocontour 0: liquidus_isocontour
 x_min: 2.984858e-01
 x_max: 3.015145e-01
@@ -197,7 +197,7 @@ Temperature statistics on fluid:
 	     Min: 2.980000e+02
 	     Max: 1.679045e+03
 	 Average: 3.099574e+02
-	 Std-Dev: 8.919683e+01
+	 Std-Dev: 8.919684e+01
 Isocontour 0: liquidus_isocontour
 x_min: 2.960872e-01
 x_max: 3.039136e-01
@@ -227,7 +227,7 @@ Temperature statistics on fluid:
 	     Min: 2.980000e+02
 	     Max: 1.708467e+03
 	 Average: 3.102663e+02
-	 Std-Dev: 9.122971e+01
+	 Std-Dev: 9.122972e+01
 Isocontour 0: liquidus_isocontour
 x_min: 2.938093e-01
 x_max: 3.061919e-01
@@ -257,7 +257,7 @@ Temperature statistics on fluid:
 	     Min: 2.980000e+02
 	     Max: 1.737601e+03
 	 Average: 3.105749e+02
-	 Std-Dev: 9.324945e+01
+	 Std-Dev: 9.324946e+01
 Isocontour 0: liquidus_isocontour
 x_min: 2.916431e-01
 x_max: 3.083586e-01
