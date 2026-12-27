@@ -207,6 +207,7 @@ public:
 
   // First is face number, second quadrature point, third DOF
   Table<3, Tensor<1, dim>> grad_phi_face_phase;
+  Table<3, double>         phi_face_potential;
   // First vector is face number, second quadrature point
   std::vector<std::vector<Tensor<1, dim>>> face_phase_grad_values;
   // The normal vector is necessary for the free angle boundary condition
