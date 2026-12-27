@@ -14,7 +14,7 @@ using namespace dealii;
  *
  * If they are in contact, the normal overlap, normal vector of contact and
  * contact normal relative velocity are stored in a map which is the output of
- * this function.
+ * this function. The contacts found by the previous fine search are removed.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.
@@ -41,7 +41,7 @@ particle_point_fine_search(
  *
  * If they are in contact, the normal overlap, normal vector of contact and
  * contact normal relative velocity are stored in a map which is the output of
- * this function.
+ * this function. The contacts found by the previous fine search are removed.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions.
  * @tparam PropertiesIndex Index of the properties used within the ParticleHandler.

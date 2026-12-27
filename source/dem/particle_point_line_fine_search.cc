@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/dem_properties.h>
@@ -24,6 +24,12 @@ particle_point_fine_search(
   typename DEM::dem_data_structures<dim>::particle_point_in_contact
     &particle_point_pairs_in_contact)
 {
+  // The contacts found by the previous fine search are removed. They have no
+  // history to keep, and they may no longer be valid: the particle may have
+  // moved away from the point, or to another process. In the latter case, it
+  // can still be a ghost particle here, whose force is never reset.
+  particle_point_pairs_in_contact.clear();
+
   // Iterating over contact candidates from broad search. If a particle-point
   // pair is in contact (distance > 0) it is inserted into the output of this
   // function (particle_point_pairs_in_contact)
@@ -82,6 +88,12 @@ particle_line_fine_search(
   typename DEM::dem_data_structures<dim>::particle_line_in_contact
     &particle_line_pairs_in_contact)
 {
+  // The contacts found by the previous fine search are removed. They have no
+  // history to keep, and they may no longer be valid: the particle may have
+  // moved away from the line, or to another process. In the latter case, it can
+  // still be a ghost particle here, whose force is never reset.
+  particle_line_pairs_in_contact.clear();
+
   // Iterating over contact candidates from broad search. If a particle-line
   // pair is in contact (distance > 0) it is inserted into the output of this
   // function (particle_line_pairs_in_contact);

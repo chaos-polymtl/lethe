@@ -1,0 +1,10 @@
+
+DEAL::In contact on process 0
+DEAL::  Process 0: local particles = 1, ghost particles = 0, line contacts = 1, point contacts = 1, forces on local particles = 1, forces on ghost particles = 0
+DEAL::  Process 1: local particles = 0, ghost particles = 1, line contacts = 0, point contacts = 0, forces on local particles = 0, forces on ghost particles = 0
+DEAL::In contact on process 1
+DEAL::  Process 0: local particles = 0, ghost particles = 1, line contacts = 0, point contacts = 0, forces on local particles = 0, forces on ghost particles = 0
+DEAL::  Process 1: local particles = 1, ghost particles = 0, line contacts = 1, point contacts = 1, forces on local particles = 1, forces on ghost particles = 0
+DEAL::Without contact on process 1
+DEAL::  Process 0: local particles = 0, ghost particles = 1, line contacts = 0, point contacts = 0, forces on local particles = 0, forces on ghost particles = 0
+DEAL::  Process 1: local particles = 1, ghost particles = 0, line contacts = 0, point contacts = 0, forces on local particles = 0, forces on ghost particles = 0
