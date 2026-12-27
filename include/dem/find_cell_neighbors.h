@@ -16,18 +16,22 @@ using namespace dealii;
  * @brief Finds the neighbor list (without repetition) of all the active
  * cells in the triangulation, periodic neighbors included.
  *
- * It gets the vertices of the cells to get lists of the neighbor for each cell.
- * There is some check to prevent repetition of a cell in a list (up to 8
- * vertices can have the same cell in common in 3D). 2 types of container are
- * used for cell neighbors : local-local cells and local-ghost cells. In both of
- * them, the main cell is always a local cell.
+ * It uses the vertices of the cells to find the neighbors of each cell, i.e.
+ * the cells that share at least one vertex with it. A neighbor is found once
+ * per shared vertex (e.g. 4 times for a face neighbor in 3D), but it is added
+ * only once to the list of the cell. Unless reciprocal is true, a local cell
+ * that was already a main cell is not added as a neighbor either, since the
+ * pair is already in its own list. 2 types of container are used for cell
+ * neighbors : local-local cells and local-ghost cells. In both of them, the
+ * main cell is always a local cell.
  *
- * The periodic neighbors of a cell are the cells around the vertices that
- * coincide with its own vertices through the periodic boundaries. The
- * translation between the two vertices is the periodic offset of the neighbor.
- * In a small domain, a cell can be a neighbor more than once, with different
- * offsets. The neighbors which are not periodic come first, followed by the
- * periodic ones, grouped by offset.
+ * The periodic neighbors of a cell are the cells that share at least one
+ * vertex with it through a periodic boundary, i.e. one of their vertices is
+ * the periodic image of one of its vertices. The periodic offset of a neighbor
+ * is the translation that brings it next to the cell. In a small domain, a
+ * cell can be a neighbor more than once, with different offsets. The
+ * neighbors which are not periodic come first, followed by the periodic ones,
+ * grouped by offset.
  *
  * @tparam dim An integer that denotes the dimension of the space in which
  * the problem is solved.
