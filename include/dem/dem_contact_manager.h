@@ -280,8 +280,9 @@ public:
   }
 
 private:
-  // Locations and indices of the local and ghost particles, grouped by cell, to
-  // find the particle-particle pairs
+  // Copy of the locations and indices of the local and ghost particles,
+  // grouped by cell.
+  // It is rebuilt at each contact search to find the particle-particle pairs.
   ParticlesByCell<dim> particles_by_cell;
 
   // Container with the iterators to all local and ghost particles
