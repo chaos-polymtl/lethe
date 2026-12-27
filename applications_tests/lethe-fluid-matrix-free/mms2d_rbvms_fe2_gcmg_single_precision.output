@@ -1,0 +1,26 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       64
+   Number of degrees of freedom: 867
+   Volume of triangulation:      4.000000e+00
+
+*****************************
+Steady iteration:        1/3
+*****************************
+
+*****************************
+Steady iteration:        2/3
+*****************************
+   Number of active cells:       256
+   Number of degrees of freedom: 3267
+   Volume of triangulation:      4.000000e+00
+
+*****************************
+Steady iteration:        3/3
+*****************************
+   Number of active cells:       1024
+   Number of degrees of freedom: 12675
+   Volume of triangulation:      4.000000e+00
+cells  error_velocity    error_pressure   
+   64 1.247007e-02    - 3.252207e-02    - 
+  256 1.618889e-03 2.95 4.400184e-03 2.89 
+ 1024 2.050377e-04 2.98 1.491483e-03 1.56 

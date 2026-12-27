@@ -518,7 +518,9 @@ public:
    * of the time step is then u' = -tau_t (r_M + m'). This mirrors the time
    * derivative of the previous solutions of the coarse-scale velocity and must
    * be called at the beginning of every BDF time step, after the time step
-   * has been set. It does nothing if the history has not been allocated by
+   * has been set. Since linearization_data contains this memory, it must be
+   * called before evaluate_non_linear_term_and_calculate_tau(). It does nothing
+   * if the history has not been allocated by
    * initialize_fine_scale_velocity_history().
    */
   void
@@ -868,7 +870,8 @@ protected:
    *
    * The only term of the linearization point that these operators read from
    * another table is the LSIC stabilization parameter
-   * (stabilization_parameter_lsic), used with the GLS stabilization.
+   * (stabilization_parameter_lsic), used with the GLS and RBVMS
+   * stabilizations.
    *
    */
   bool use_linearization_data = false;
@@ -895,14 +898,22 @@ protected:
    * + \nabla p - \nu \nabla^2 \mathbf{u} - \mathbf{f}.
    * \f]
    *
+   * With the RBVMS stabilization, \f$\tau R_i = -u'_i\f$, with
+   * \f$\mathbf{u}'\f$ the fine-scale velocity. With the dynamic velocity
+   * subscale, the entry [i][dim] of the operator of the system also contains
+   * the memory \f$\mathbf{m}'\f$ of the fine-scale velocity
+   * (fine_scale_velocity_memory): it is
+   * \f$\tau (R_i + m'_i) = -u'_i\f$.
+   *
    */
   Table<2, Tensor<2, dim + 1, VectorizedArray<number>>> linearization_data;
 
   /**
    * @brief Flag indicating whether linearization_data accounts for the current
-   * source terms and time derivatives. Every function that changes one of them
-   * sets it to false, and evaluate_non_linear_term_and_calculate_tau(), which
-   * must hence be called last, sets it to true.
+   * source terms, time derivatives and memory of the fine-scale velocity. Every
+   * function that changes one of them sets it to false, and
+   * evaluate_non_linear_term_and_calculate_tau(), which must hence be called
+   * last, sets it to true.
    *
    */
   bool linearization_data_is_current = false;
@@ -1300,6 +1311,13 @@ protected:
    * depends on the linearization point: it is computed here, once per
    * linearization.
    *
+   * With the RBVMS stabilization, the terms of the residual are written with
+   * the fine-scale velocity \f$\mathbf{u}' = -\tau (\mathbf{R} +
+   * \mathbf{m}')\f$, with \f$\mathbf{m}'\f$ its memory, which is zero for the
+   * quasi-static velocity subscale. Its increment \f$\delta \mathbf{u}' =
+   * -\tau \, \delta \mathbf{R}\f$ is computed at every application of the
+   * Jacobian, and \f$-\mathbf{u}'\f$ is computed here.
+   *
    * @param[in] integrator FEEvaluation object with the values, the gradients
    * and, if enabled in the Jacobian, the hessians of the linearization point.
    */
@@ -1332,6 +1350,17 @@ protected:
    * \f[
    * - (\nu \nabla^2 \mathbf{v}, \tau \, \delta \mathbf{R})
    * + (\nabla \cdot \mathbf{v}, \tau' \, \nabla \cdot \delta \mathbf{u}).
+   * \f]
+   * With the RBVMS stabilization, \f$\tau \, \delta \mathbf{R}\f$ and
+   * \f$\tau \mathbf{R}\f$ are \f$-\delta \mathbf{u}'\f$ and
+   * \f$-\mathbf{u}'\f$, with \f$\mathbf{u}'\f$ the fine-scale velocity, and
+   * the Jacobian also contains the LSIC term and the linearization of the
+   * cross-stress and Reynolds-stress terms
+   * \f[
+   * - (\nabla \mathbf{v}, \delta \mathbf{u} \otimes \mathbf{u}'
+   * + \mathbf{u} \otimes \delta \mathbf{u}')
+   * - (\nabla \mathbf{v}, \delta \mathbf{u}' \otimes \mathbf{u}'
+   * + \mathbf{u}' \otimes \delta \mathbf{u}').
    * \f]
    * \f$\mathbf{R}\f$ and \f$\delta \mathbf{R}\f$ are given in the descriptions
    * of linearization_data and compute_linearization_data(). The terms \f$\nabla

@@ -1578,6 +1578,8 @@ NavierStokesOperatorBase<dim, number>::evaluate_fine_scale_velocity_memory()
   if (fine_scale_velocity_history.empty())
     return;
 
+  this->linearization_data_is_current = false;
+
   this->timer.enter_subsection("operator::evaluate_fine_scale_velocity_memory");
 
   const auto method = simulation_control->get_assembly_method();
@@ -1695,6 +1697,15 @@ NavierStokesOperatorBase<dim, number>::update_fine_scale_velocity_history(
           typename FECellIntegrator::gradient_type hessian_diagonal;
           if (this->enable_hessians_residual)
             hessian_diagonal = integrator.get_hessian_diagonal(q);
+
+          // Coriolis and centrifugal accelerations moved to the source term, as
+          // in the residual cell integral.
+          if (this->rotating_frame_type ==
+              Parameters::VelocitySource::RotatingFrameType::srf)
+            source_value -=
+              rotating_frame_acceleration(this->angular_velocity,
+                                          value,
+                                          integrator.quadrature_point(q));
 
           // Advecting velocity at the converged solution.
           Tensor<1, dim, VectorizedArray<number>> advective_velocity;
@@ -2306,6 +2317,10 @@ NavierStokesStabilizedOperator<dim, number>::NavierStokesStabilizedOperator()
  * - linearization_data[dim][dim] = τ, which multiplies the PSPG, SUPG and GLS
  *   Jacobians.
  *
+ * With the RBVMS stabilization, linearization_data[i][dim] = -u', with u' the
+ * fine-scale velocity. It includes the memory m' of the dynamic velocity
+ * subscale: u' = -τ((u_adv·∇)u - ν∆u + ∇p - f + ∂t u + m').
+ *
  * They are the same for all the applications of the Jacobian until the next
  * linearization. This is why they are calculated here, once per linearization,
  * and only read in do_cell_integral_local(). See this function for the complete
@@ -2447,7 +2462,7 @@ NavierStokesStabilizedOperator<dim, number>::compute_linearization_data(
  * that δu' = -τ_M δr_M. The PSPG and SUPG Jacobians become -(∇q, δu') and
  * -((u_adv·∇)v, δu') - ((δu·∇)v, u'), the LSIC term is added with the
  * metric-based τ_C, and the linearizations of the cross-stress term
- * -(∇v, u_adv ⊗ u') and of the Reynolds-stress term -(∇v, u' ⊗ u') are added.
+ * -(∇v, u ⊗ u') and of the Reynolds-stress term -(∇v, u' ⊗ u') are added.
  * The advective velocity u_adv is the same as the velocity u unless an ALE
  * simulation is performed. In this case, u_adv = u - u_ALE.
  * With a single rotating frame, f contains -(2ω×u + ω×(ω×r)) and 2ω×δu is
@@ -2465,6 +2480,9 @@ NavierStokesStabilizedOperator<dim, number>::compute_linearization_data(
  *   terms as ∇u, and in (u_adv·∇)v in the SUPG Jacobian Part 1;
  * - linearization_data[dim][dim] = τ, used in the PSPG, SUPG Part 1 and GLS
  *   Jacobians.
+ *
+ * With the RBVMS stabilization, linearization_data[i][dim] = -u', used in the
+ * SUPG Part 2, cross-stress and Reynolds-stress Jacobians.
  *
  * The only other quantity of the linearization point is τ', used in the LSIC
  * Jacobian and read from stabilization_parameter_lsic. All the terms that
@@ -2556,6 +2574,7 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
       //
       // linearization_data[i][k]     = ∇u
       // linearization_data[i][dim]   = τ((u_adv·∇)u - ν∆u + ∇p - f + ∂t u)
+      //                                (-u' with RBVMS)
       // linearization_data[dim][k]   = u_adv
       // linearization_data[dim][dim] = τ
       const auto &linearization_data = this->linearization_data(cell, q);
@@ -2807,7 +2826,7 @@ NavierStokesStabilizedOperator<dim, number>::do_cell_integral_local(
  * u' = -τ_M r_M, with the metric-based τ_M and r_M the strong momentum residual
  * (eq. 62). The PSPG and SUPG terms become -(∇q, u') and -((u_adv·∇)v, u'),
  * the LSIC term is added with the metric-based τ_C, and two further fine-scale
- * terms are added: the cross-stress term -(∇v, u_adv ⊗ u') and the
+ * terms are added: the cross-stress term -(∇v, u ⊗ u') and the
  * Reynolds-stress term -(∇v, u' ⊗ u').
  * The advective velocity u_adv is the same as the velocity u unless an ALE
  * simulation is performed. In this case, u_adv = u - u_ALE, and u_ALE is

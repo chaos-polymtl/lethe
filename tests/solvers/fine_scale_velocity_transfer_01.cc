@@ -99,11 +99,14 @@ namespace
     for (const auto &cell : triangulation.active_cell_iterators())
       if (cell->is_locally_owned())
         {
-          const Point<dim> center = cell->center();
-          const double     maximum_coordinate =
-            *std::max_element(center.begin_raw(), center.end_raw());
-          const double minimum_coordinate =
-            *std::min_element(center.begin_raw(), center.end_raw());
+          const Point<dim> center             = cell->center();
+          double           maximum_coordinate = center[0];
+          double           minimum_coordinate = center[0];
+          for (unsigned int d = 1; d < dim; ++d)
+            {
+              maximum_coordinate = std::max(maximum_coordinate, center[d]);
+              minimum_coordinate = std::min(minimum_coordinate, center[d]);
+            }
           if (maximum_coordinate < 0.5)
             cell->set_refine_flag();
           else if (minimum_coordinate > 0.5)
