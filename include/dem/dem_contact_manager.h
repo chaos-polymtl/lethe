@@ -259,7 +259,7 @@ public:
   }
 
   /**
-   * @brief Return the list of the contacts between two local particles.
+   * @brief Return the list of all the local-local particle-particle contacts.
    */
   inline ParticleParticleContactList<dim> &
   get_local_adjacent_particles()
@@ -268,7 +268,10 @@ public:
   }
 
   /**
-   * @brief Return the list of the contacts between a local and a ghost particle.
+   * @brief Return the list of all the local-ghost particle-particle contacts.
+   *
+   * In this list, particle one is always the local particle and particle two
+   * the ghost particle.
    */
   inline ParticleParticleContactList<dim> &
   get_ghost_adjacent_particles()
