@@ -1154,7 +1154,6 @@ public:
         gradient_m = gradient_m / (gradient_m.norm() + DBL_MIN);
         curvature += (gradient_p - gradient_m)[d] / (2 * epsilone);
       }
-    // Same formula as in local_curvature_radius()
     const double radius_of_curvature =
       (dim - 1.) / (std::abs(curvature) + DBL_MIN) -
       this->value_with_cell_guess(p, cell);
@@ -1548,8 +1547,7 @@ public:
   local_curvature_radius(Point<dim> p) override;
 
   /**
-   * @brief Return the curvature radius of the surface of the sphere, as
-   * local_curvature_radius().
+   * @brief Return the curvature radius of the surface of the sphere.
    * @param cell The cell that is likely to contain the evaluation point. (In this implementation, this parameter is void)
    * @param p The point where the curvature is evaluated. (In this implementation, this parameter is void)
    */
