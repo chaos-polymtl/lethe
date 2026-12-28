@@ -237,24 +237,34 @@ calculate_contact_thermal_conductance(
                                           thermal_conductivity_two,
                                           contact_radius_squared);
 
+  // A particle on a flat wall is the sphere-flat geometry of Bahrami et al.
+  // (2004), Eqs. (20) and (25), with the particle radius and the gas parameter
+  // of the particle and wall surfaces. The functions implemented in Lethe for
+  // the resistances of the interstitial gas are the two-sphere forms of Bahrami
+  // et al. (2006), Eqs. (13) and (14), which equal twice the sphere-flat
+  // resistances evaluated with half of the gas parameter. The sphere-flat
+  // resistances are thus half of the two-sphere ones evaluated with the
+  // particle radius and twice the gas parameter.
+  constexpr double gap_factor = is_particle_wall_contact ? 2. : 1.;
+  const double     macrogap_radius =
+    is_particle_wall_contact ? radius_one : harmonic_radius;
+
   const double resistance_gas_microgap =
     calculate_interstitial_gas_microgap_resistance(equivalent_surface_roughness,
                                                    contact_radius_squared,
-                                                   gas_parameter_m,
+                                                   gap_factor * gas_parameter_m,
                                                    thermal_conductivity_gas,
                                                    maximum_pressure,
-                                                   effective_microhardness);
+                                                   effective_microhardness) /
+    gap_factor;
 
-  double resistance_gas_macrogap =
-    calculate_interstitial_gas_macrogap_resistance(harmonic_radius,
+  const double resistance_gas_macrogap =
+    calculate_interstitial_gas_macrogap_resistance(macrogap_radius,
                                                    thermal_conductivity_gas,
                                                    contact_radius_squared,
-                                                   gas_parameter_m);
-
-  // For particle-wall contacts, there is only a macrogap around the particle
-  // and not the wall, so only half of the resistance is kept.
-  if constexpr (is_particle_wall_contact)
-    resistance_gas_macrogap *= 0.5;
+                                                   gap_factor *
+                                                     gas_parameter_m) /
+    gap_factor;
 
   // Calculation of the final thermal conductance (1 / total resistance)
   // conductance = 1 / resistance contact area pathway + 1 / resistance magrogap
