@@ -18,13 +18,16 @@
 #   4. a cross section of the bed at mid-length of the drum: the particles of a
 #      slab one diameter thick, drawn to scale and colored by their velocity or
 #      temperature, at a few times.
-# The figures and the time evolution (heating-time-series.dat) are written in
+# The figures are displayed. With --png, they are written as PNG files instead.
+# The time evolution (heating-time-series.dat) and the PNG files are written in
 # the folder where the script is launched.
 #
 # Usage, from the folder where the simulations were run:
 #   python3 heated-rotating-drum-postprocessing.py
 # or, from another folder:
 #   python3 heated-rotating-drum-postprocessing.py --folder path/to/run
+# To write the figures as PNG files:
+#   python3 heated-rotating-drum-postprocessing.py --png
 
 import argparse
 import os
@@ -40,7 +43,7 @@ from matplotlib.colors import LinearSegmentedColormap
 # Parameters
 
 # Output folder and .pvd file of the heating simulation, as in its parameter
-# file
+# file, here we give the default values.
 output_folder = "output"
 pvd_file = "out.pvd"
 
@@ -155,6 +158,9 @@ parser = argparse.ArgumentParser(
 parser.add_argument("-f", "--folder", type=str, default="./",
                     help="Folder where the simulations were run "
                          "(default: current folder)")
+parser.add_argument("--png", action="store_true",
+                    help="Write the figures as PNG files in the current "
+                         "folder instead of displaying them")
 args = parser.parse_args()
 output_path = os.path.join(args.folder, output_folder)
 
@@ -288,7 +294,8 @@ ax_energy.set_ylabel("Energy received (kJ)")
 ax.legend(handles=[power_line, average_power_line, energy_line],
           loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2,
           frameon=False)
-fig.savefig("heating-power.png")
+if args.png:
+    fig.savefig("heating-power.png")
 
 ######################################################################
 # Figure 2: temperature statistics
@@ -315,7 +322,8 @@ ax.legend(handles=[mean_line, band, extreme_line, wall_line],
           loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2,
           frameon=False)
 ax.grid()
-fig.savefig("temperature-statistics.png")
+if args.png:
+    fig.savefig("temperature-statistics.png")
 
 ######################################################################
 # Figure 3: temperature profiles, one column per time, so that the standard
@@ -388,7 +396,8 @@ fig.legend(handles=[mean_line, std_line], loc="lower center",
            bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False)
 fig.tight_layout()
 
-fig.savefig("temperature-profiles.png")
+if args.png:
+    fig.savefig("temperature-profiles.png")
 
 ######################################################################
 # Figure 4: cross section at mid-length of the drum, seen along its axis with
@@ -474,7 +483,9 @@ for column, (panel_time, field) in enumerate(cross_section_panels):
     fig.colorbar(particles, ax=ax, orientation="horizontal", fraction=0.05,
                  pad=0.02, ticks=color_ticks, label=color_label)
 
-fig.savefig("cross-section.png")
-
-print("Figures written: heating-power.png, temperature-statistics.png, "
-      "temperature-profiles.png, cross-section.png")
+if args.png:
+    fig.savefig("cross-section.png")
+    print("Figures written: heating-power.png, temperature-statistics.png, "
+          "temperature-profiles.png, cross-section.png")
+else:
+    plt.show()

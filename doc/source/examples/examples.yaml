@@ -649,6 +649,14 @@ examples:
     solvers: [lethe-particles]
     topics: [heat-transfer]
     thumbnail: dem-mp/heated-packed-bed/images/heated-steel-side.png
+  - doc: dem-mp/heated-rotating-drum/heated-rotating-drum
+    title: Heated Rotating Drum
+    description: Heating of SiC particles rolling in a drum whose walls are kept at a constant temperature.
+    category: dem-mp
+    dimension: [3D]
+    solvers: [lethe-particles]
+    topics: [heat-transfer, rotating-drums]
+    thumbnail: dem-mp/heated-rotating-drum/images/heated-rotating-drum-thumbnail.png
 
   # ---------------------------------------------------------------- Unresolved CFD-DEM
   - doc: unresolved-cfd-dem/single-particle-sedimentation/single-particle-sedimentation

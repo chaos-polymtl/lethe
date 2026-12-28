@@ -337,7 +337,7 @@ It also writes the time evolution of the energy, the powers and the temperature 
 
     python3 heated-rotating-drum-postprocessing.py
 
-From another folder, the folder of the simulations is given with ``--folder``.
+From another folder, the folder of the simulations is given with ``--folder``. The figures are displayed; with ``--png``, they are written as PNG files in the folder where the script is launched instead.
 
 It requires NumPy, Matplotlib and PyVista. The parameters at the top of the script set the number of outputs read, the times of the profiles, the times and fields of the cross sections, and the duration over which :math:`P_\mathrm{1s}` is averaged.
 

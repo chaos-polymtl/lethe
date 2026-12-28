@@ -4,10 +4,6 @@
 # Heating of the rotating drum in the rolling regime (Froude number 0.005). The
 # simulation restarts from the checkpoint written at the end of the loading
 # (t = 1 s) and heats the particles through the walls of the drum for 60 s.
-#
-# Launch it in the folder of the loading. Its own checkpoints have the same name
-# (dem_mp) and overwrite the one of the loading: keep a copy of the dem_mp*
-# files to run the heating again from the end of the loading.
 
 # Listing of Parameters
 #----------------------
