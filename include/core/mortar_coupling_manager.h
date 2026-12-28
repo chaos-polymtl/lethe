@@ -1158,7 +1158,11 @@ public:
                   Number *all_values_p) const override;
 
   /// Finite element that matches the components `n_components` components
-  /// starting at component with index `first_selected_component`.
+  /// starting at component with index `first_selected_component`. The velocity
+  /// element has an additional FE_Nothing component, which has no degrees of
+  /// freedom. Without it, FEPointEvaluation uses a code path specific to linear
+  /// elements, which adds the contributions of the velocity test functions to
+  /// the wrong degrees of freedom of FE_Q(1).
   const FESystem<dim> fe_sub_u;
   const FESystem<dim> fe_sub_p;
 
