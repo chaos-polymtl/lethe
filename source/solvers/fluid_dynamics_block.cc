@@ -28,7 +28,31 @@ FluidDynamicsBlock<dim>::FluidDynamicsBlock(
   SimulationParameters<dim> &p_nsparam)
   : NavierStokesBase<dim, GlobalBlockVectorType, std::vector<IndexSet>>(
       p_nsparam)
-{}
+{
+  // The CLS physics reads the monolithic solution vector of the fluid dynamics,
+  // which the block solver does not provide.
+  AssertThrow(!this->simulation_parameters.multiphysics.CLS,
+              ExcMessage("CLS multiphase flows are not supported by the block "
+                         "fluid dynamics solver (lethe-fluid-block). Use "
+                         "lethe-fluid instead."));
+
+  // The assemblers of the block solver are written for the single-phase
+  // Navier-Stokes equations with a constant density.
+  if (this->simulation_parameters.multiphysics.fluid_dynamics)
+    {
+      AssertThrow(!this->simulation_parameters.multiphysics.cahn_hilliard,
+                  ExcMessage(
+                    "The coupling with the Cahn-Hilliard equations is not "
+                    "supported by the block fluid dynamics solver "
+                    "(lethe-fluid-block). Use lethe-fluid instead."));
+      AssertThrow(this->simulation_parameters.physical_properties_manager
+                    .density_is_constant(),
+                  ExcMessage(
+                    "Flows with a variable density are not supported by the "
+                    "block fluid dynamics solver (lethe-fluid-block). Use "
+                    "lethe-fluid instead."));
+    }
+}
 
 template <int dim>
 FluidDynamicsBlock<dim>::~FluidDynamicsBlock()
@@ -266,6 +290,15 @@ FluidDynamicsBlock<dim>::assemble_system_matrix()
         this->simulation_parameters.multiphysics.cls_parameters.phase_filter);
     }
 
+  if (this->simulation_parameters.multiphysics.heat_transfer)
+    {
+      const DoFHandler<dim> &dof_handler_ht =
+        this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
+      scratch_data.enable_heat_transfer(dof_handler_ht.get_fe(),
+                                        *this->cell_quadrature,
+                                        *this->mapping);
+    }
+
 
   WorkStream::run(
     this->dof_handler->begin_active(),
@@ -314,6 +347,9 @@ FluidDynamicsBlock<dim>::assemble_local_system_matrix(
     this->forcing_function,
     this->flow_control.get_beta(),
     this->simulation_parameters.stabilization.pressure_scaling_factor);
+  if (this->simulation_parameters.ale.enabled())
+    scratch_data.reinit_ale(this->simulation_parameters.ale);
+
   if (this->simulation_parameters.multiphysics.CLS)
     {
       const DoFHandler<dim> &dof_handler_cls =
@@ -335,9 +371,17 @@ FluidDynamicsBlock<dim>::assemble_local_system_matrix(
     {
       const DoFHandler<dim> &dof_handler_ht =
         this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
-      scratch_data.enable_heat_transfer(dof_handler_ht.get_fe(),
-                                        *this->cell_quadrature,
-                                        *this->mapping);
+
+      typename DoFHandler<dim>::active_cell_iterator temperature_cell(
+        &(*(this->triangulation)),
+        cell->level(),
+        cell->index(),
+        &dof_handler_ht);
+
+      scratch_data.reinit_heat_transfer(
+        temperature_cell,
+        this->multiphysics->get_solution(PhysicsID::heat_transfer),
+        this->multiphysics->get_previous_solutions(PhysicsID::heat_transfer));
     }
 
   scratch_data.calculate_physical_properties();
@@ -465,6 +509,9 @@ FluidDynamicsBlock<dim>::assemble_local_system_rhs(
     this->forcing_function,
     this->flow_control.get_beta(),
     this->simulation_parameters.stabilization.pressure_scaling_factor);
+
+  if (this->simulation_parameters.ale.enabled())
+    scratch_data.reinit_ale(this->simulation_parameters.ale);
 
   if (this->simulation_parameters.multiphysics.CLS)
     {
@@ -662,16 +709,18 @@ FluidDynamicsBlock<dim>::setup_dofs_fd()
   for (auto const &[id, type] :
        this->simulation_parameters.boundary_conditions.type)
     {
-      if (type == BoundaryConditions::FluidDynamicsBoundaryType::pressure ||
-          type ==
-            BoundaryConditions::FluidDynamicsBoundaryType::function_weak ||
-          type == BoundaryConditions::FluidDynamicsBoundaryType::partial_slip)
-        {
-          Assert(
-            false,
-            ExcMessage(
-              "The following boundary conditions are not supported by the lethe-fluid-block application: pressure, function weak, partial slip and outlet."));
-        }
+      AssertThrow(
+        type != BoundaryConditions::FluidDynamicsBoundaryType::pressure &&
+          type !=
+            BoundaryConditions::FluidDynamicsBoundaryType::function_weak &&
+          type != BoundaryConditions::FluidDynamicsBoundaryType::partial_slip &&
+          type !=
+            BoundaryConditions::FluidDynamicsBoundaryType::neumann_traction,
+        ExcMessage(
+          "The boundary condition imposed on boundary " + std::to_string(id) +
+          " is not supported by the block fluid dynamics solver "
+          "(lethe-fluid-block): pressure, function weak, partial slip and "
+          "neumann traction are only available in lethe-fluid."));
     }
 
   // Zero constraints
