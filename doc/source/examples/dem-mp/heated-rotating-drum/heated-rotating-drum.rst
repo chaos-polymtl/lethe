@@ -2,7 +2,7 @@
 Heated Rotating Drum
 ====================
 
-This example simulates the heating of silicon carbide (SiC) particles in a rotating drum whose walls are kept at a constant temperature, using the discrete element method (DEM) with heat transfer. The drum uses the Lethe mesh :ref:`pipe_and_waveguide <pipe-waveguide>`, which is a drum joined to a rectangular waveguide. This setup is used for a future comparison to a microwave heating reactor. 
+This example simulates the heating of silicon carbide (SiC) particles in a rotating drum whose walls are kept at a constant temperature, using the discrete element method (DEM) with heat transfer. The drum uses the Lethe mesh :ref:`pipe_and_waveguide <pipe-waveguide>`, which is a drum joined to a rectangular waveguide.
 
 Additional information on the multiphysics DEM parameters and on the heat transfer model is given in the :doc:`DEM parameters <../../../parameters/dem/dem>` and in the :doc:`theory guide <../../../theory/multiphase/dem/dem>`.
 
@@ -76,28 +76,26 @@ Since the lateral wall is curved, ``expand particle-wall contact search`` is ena
 Simulation Control
 ~~~~~~~~~~~~~~~~~~
 
-The time step, :math:`7 \times 10^{-6}` s, is :math:`14.7\%` of the Rayleigh time step of the particles. Both stages end at an iteration number (``end control = iteration``) rather than at a time, so that the last iteration of the loading is a checkpoint iteration (see `Restart`_). The loading lasts :math:`142\,857` iterations (:math:`1` s):
+The time step, :math:`7 \times 10^{-6}` s, is :math:`14.7\%` of the Rayleigh time step of the particles. The loading lasts :math:`1` s:
 
 .. code-block:: text
 
     subsection simulation control
       set time step         = 7e-6
-      set end control       = iteration
-      set iteration end     = 142857
+      set time end          = 1
       set log frequency     = 2000
       set output frequency  = 2000
       set output path       = ./output_load/
       set output boundaries = true
     end
 
-and the heating lasts :math:`8\,571\,429` iterations (:math:`60`s), so that it ends at iteration :math:`142\,857 + 8\,571\,429 = 8\,714\,286`. The outputs of the heating are written in a different folder, every :math:`0.05` s of simulated time (``output control = time``), which gives :math:`1200` outputs.
+and the heating lasts :math:`60` s, until :math:`t = 61` s. The outputs of the heating are written in a different folder, every :math:`0.05` s of simulated time (``output control = time``), which gives :math:`1200` outputs.
 
 .. code-block:: text
 
     subsection simulation control
       set time step             = 7e-6
-      set end control           = iteration
-      set iteration end         = 8714286
+      set time end              = 61
       set log frequency         = 10000
       set output control        = time
       set output time frequency = 0.05
@@ -109,31 +107,29 @@ and the heating lasts :math:`8\,571\,429` iterations (:math:`60`s), so that it e
 Restart
 ~~~~~~~
 
-The heating restarts from the checkpoint written at the end of the loading. Lethe writes a checkpoint only at the iterations that are multiples of the checkpoint ``frequency``, so this frequency must divide the last iteration of the loading: a checkpoint is written every :math:`47\,619` iterations, three times during the loading (:math:`142\,857 = 3 \times 47\,619`). To resume an interrupted loading from its last checkpoint, ``restart`` is set to ``true`` and the same file is launched again.
+The heating restarts from the checkpoint written at the end of the loading. During the loading, a checkpoint is also written every :math:`0.25` s of simulated time (``checkpoint control = time``). To resume an interrupted loading from its last checkpoint, ``restart`` is set to ``true`` and the same file is launched again.
 
 .. code-block:: text
 
     subsection restart
-      set checkpoint = true
-      set frequency  = 47619
-      set restart    = false
-      set filename   = dem_mp
+      set checkpoint         = true
+      set checkpoint control = time
+      set time frequency     = 0.25
+      set restart            = false
+      set filename           = dem_mp
     end
 
-The heating reads the checkpoint of the loading, then writes its own checkpoints every :math:`250\,000` iterations (:math:`1.75` s) under the same name. If the heating is interrupted, or to split it into several jobs, the same file is launched again and the simulation resumes from its last checkpoint.
+The heating reads the checkpoint of the loading, then writes its own checkpoints every :math:`2` s under the same name.
 
 .. code-block:: text
 
     subsection restart
-      set checkpoint = true
-      set frequency  = 250000
-      set restart    = true
-      set filename   = dem_mp
+      set checkpoint         = true
+      set checkpoint control = time
+      set time frequency     = 2
+      set restart            = true
+      set filename           = dem_mp
     end
-
-.. note::
-
-    The checkpoints of the heating overwrite the checkpoint of the loading. Keep a copy of the ``dem_mp*`` files to run the heating again from the end of the loading.
 
 
 Lagrangian Physical Properties
@@ -259,6 +255,12 @@ DEM Boundary Conditions
 
 During the heating, the lateral wall (``3``) and the end caps (``1`` and ``2``) of the drum rotate around its axis at :math:`\omega = \sqrt{\mathrm{Fr} \, g / R} = 0.843131` rad/s, and their temperature is imposed with the ``temperature`` thermal boundary type (see :doc:`../../../parameters/dem/boundary_conditions`). The port (``0``) and the walls of the waveguide (``4``) are fixed and adiabatic, which is the default.
 
+The ``point on rotational vector`` is used to define the axis of rotation for the drum. It is on it's axis, which is shifted from the origin by the length of the waveguide and the radius of the drum. The lateral wall of the drum passes through the corners :math:`(L_w, 0)` and :math:`(L_w, W_w)` of the waveguide, where :math:`W_w = 43.18` mm and :math:`L_w = 50` mm are the width and the length of the waveguide. These two corners are at the distance :math:`R = 69` mm from the axis, so that the axis passes through the point
+
+    .. math::
+
+        x = L_w + \sqrt{R^2 - \left( \frac{W_w}{2} \right)^2} = 0.115535 \ \mathrm{m}, \qquad y = \frac{W_w}{2} = 0.02159 \ \mathrm{m}
+
 .. code-block:: text
 
     subsection DEM boundary conditions
@@ -275,17 +277,6 @@ During the heating, the lateral wall (``3``) and the end caps (``1`` and ``2``) 
         end
       end
     end
-
-.. warning::
-
-    The ``point on rotational vector`` must be on the axis of the drum, which is shifted from the origin by the length of the waveguide and the radius of the drum. The lateral wall of the drum passes through the corners :math:`(L_w, 0)` and :math:`(L_w, W_w)` of the waveguide, where :math:`W_w = 43.18` mm and :math:`L_w = 50` mm are the width and the length of the waveguide. These two corners are at the distance :math:`R = 69` mm from the axis, so that the axis passes through the point
-
-    .. math::
-
-        x = L_w + \sqrt{R^2 - \left( \frac{W_w}{2} \right)^2} = 0.115535 \ \mathrm{m}, \qquad y = \frac{W_w}{2} = 0.02159 \ \mathrm{m}
-
-    If the point is not on the axis, the walls get a spurious translational velocity.
-
 
 Floating Walls
 ~~~~~~~~~~~~~~

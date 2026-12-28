@@ -3,8 +3,7 @@
 
 # Heating of the rotating drum in the rolling regime (Froude number 0.005). The
 # simulation restarts from the checkpoint written at the end of the loading
-# (iteration 142857, t = 1 s) and heats the particles through the walls of the
-# drum for 60 s.
+# (t = 1 s) and heats the particles through the walls of the drum for 60 s.
 #
 # Launch it in the folder of the loading. Its own checkpoints have the same name
 # (dem_mp) and overwrite the one of the loading: keep a copy of the dem_mp*
@@ -19,15 +18,13 @@ set dimension = 3
 # Simulation Control
 #---------------------------------------------------
 
-# The heating lasts 8571429 iterations of 7e-6 s (60 s) after the end of the
-# loading (iteration 142857): it ends at iteration 142857 + 8571429 = 8714286,
-# at t = 61 s. The particles are written every 0.05 s (1200 outputs of
-# about 54 MB each, 65 GB in total).
+# The heating lasts 60 s after the end of the loading, until t = 61 s. The
+# particles are written every 0.05 s (1200 outputs of about 54 MB each, 65 GB in
+# total).
 
 subsection simulation control
   set time step             = 7e-6
-  set end control           = iteration
-  set iteration end         = 8714286
+  set time end              = 61
   set log frequency         = 10000
   set output control        = time
   set output time frequency = 0.05
@@ -133,15 +130,16 @@ subsection lagrangian physical properties
 end
 
 # The first launch restarts from the checkpoint of the loading. A checkpoint is
-# then written every 250000 iterations (1.75 s): if the simulation is
-# interrupted, or to split it into several jobs, launch the same file again and
-# it resumes from its last checkpoint.
+# then written every 2 s: if the simulation is interrupted, or to split it into
+# several jobs, launch the same file again and it resumes from its last
+# checkpoint.
 
 subsection restart
-  set checkpoint = true
-  set frequency  = 250000
-  set restart    = true
-  set filename   = dem_mp
+  set checkpoint         = true
+  set checkpoint control = time
+  set time frequency     = 2
+  set restart            = true
+  set filename           = dem_mp
 end
 
 #---------------------------------------------------

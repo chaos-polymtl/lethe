@@ -15,14 +15,9 @@ set dimension = 3
 # Simulation Control
 #---------------------------------------------------
 
-# The simulation ends at an iteration number rather than at a time, so that its
-# last iteration is a checkpoint iteration (see the restart subsection):
-# 142857 iterations of 7e-6 s last 1 s.
-
 subsection simulation control
   set time step         = 7e-6
-  set end control       = iteration
-  set iteration end     = 142857
+  set time end          = 1
   set log frequency     = 2000
   set output frequency  = 2000
   set output path       = ./output_load/
@@ -131,18 +126,16 @@ subsection lagrangian physical properties
   set molecular mean free path gas = 68.e-9
 end
 
-# A checkpoint is written every 47619 iterations, that is three times during the
-# loading (142857 = 3 x 47619), the last one at its end. Lethe only writes a
-# checkpoint at the iterations that are multiples of the frequency, so the
-# frequency must divide the iteration end for the heating to restart from the
-# end of the loading. To resume an interrupted loading from its last
+# A checkpoint is written every 0.25 s and at the last iteration, from which
+# the heating restarts. To resume an interrupted loading from its last
 # checkpoint, set restart = true and launch the same file again.
 
 subsection restart
-  set checkpoint = true
-  set frequency  = 47619
-  set restart    = false
-  set filename   = dem_mp
+  set checkpoint         = true
+  set checkpoint control = time
+  set time frequency     = 0.25
+  set restart            = false
+  set filename           = dem_mp
 end
 
 #---------------------------------------------------
