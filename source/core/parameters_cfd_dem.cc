@@ -285,6 +285,129 @@ namespace Parameters
     vans_model = string_to_enum<Parameters::VANSModel>(prm.get("vans model"));
     prm.leave_subsection();
   }
+
+  void
+  AndersonJacksonFilter::declare_parameters(ParameterHandler &prm)
+  {
+    const AndersonJacksonFilter defaults;
+    prm.enter_subsection("anderson jackson filter");
+    declare_enum_entry(prm,
+                       "kernel type",
+                       defaults.kernel_type,
+                       "Kernel of the filter.");
+    prm.declare_entry(
+      "filter width",
+      Patterns::Tools::Convert<double>::to_string(defaults.filter_width),
+      Patterns::Double(0.),
+      "Width of the filter. This is the standard deviation of the gaussian "
+      "kernel or the support radius of the top-hat and wendland kernels.");
+    prm.declare_entry(
+      "gaussian cutoff",
+      Patterns::Tools::Convert<double>::to_string(defaults.gaussian_cutoff),
+      Patterns::Double(0.),
+      "Truncation radius of the gaussian kernel, expressed in number of "
+      "standard deviations. The truncated kernel is renormalized to unit "
+      "mass.");
+    prm.declare_entry("output polynomial degree",
+                      Patterns::Tools::Convert<unsigned int>::to_string(
+                        defaults.output_degree),
+                      Patterns::Integer(0),
+                      "Polynomial degree of the FE_Q space on which the "
+                      "filtered fields are computed. If 0, the velocity "
+                      "degree of the fluid is used.");
+    prm.declare_entry("quadrature points",
+                      Patterns::Tools::Convert<unsigned int>::to_string(
+                        defaults.n_quadrature_points),
+                      Patterns::Integer(0),
+                      "Number of Gauss quadrature points per direction used "
+                      "to integrate the source cells. If 0, the velocity "
+                      "degree of the fluid plus one is used.");
+    prm.declare_entry("cut cell subdivisions",
+                      Patterns::Tools::Convert<unsigned int>::to_string(
+                        defaults.cut_cell_subdivisions),
+                      Patterns::Integer(1),
+                      "Number of subdivisions per direction of the "
+                      "quadrature used on the cells cut by an immersed "
+                      "solid.");
+    prm.declare_entry("filter pressure",
+                      Patterns::Tools::Convert<bool>::to_string(
+                        defaults.filter_pressure),
+                      Patterns::Bool(),
+                      "Filter the pressure in addition to the velocity.");
+    prm.declare_entry("minimum fluid fraction",
+                      Patterns::Tools::Convert<double>::to_string(
+                        defaults.minimum_fluid_fraction),
+                      Patterns::Double(0., 1.),
+                      "Fluid volume fraction, relative to the kernel mass, "
+                      "below which the phase-averaged velocity and pressure "
+                      "are not defined and are set to zero.");
+    prm.declare_entry("normalize at domain boundaries",
+                      Patterns::Tools::Convert<bool>::to_string(
+                        defaults.normalize_at_domain_boundaries),
+                      Patterns::Bool(),
+                      "Divide the fluid and solid volume fractions by the "
+                      "kernel mass where the kernel is truncated by a domain "
+                      "boundary. This renormalizes the kernel, which changes "
+                      "the definition of the filter near the boundaries. Away "
+                      "from the boundaries, the volume fractions are always "
+                      "divided by the kernel mass, which is exactly one up to "
+                      "its quadrature error.");
+    prm.declare_entry("extend velocity beyond walls",
+                      Patterns::Tools::Convert<bool>::to_string(
+                        defaults.extend_velocity_beyond_walls),
+                      Patterns::Bool(),
+                      "Fill the part of the kernel outside of the domain, "
+                      "beyond the walls where the velocity is imposed "
+                      "(noslip, function and function weak boundary "
+                      "conditions), with fluid moving at the velocity of the "
+                      "wall. This fluid is counted in the fluid volume "
+                      "fraction and in the phase-averaged velocity. If false, "
+                      "the kernel is truncated by the walls.");
+    prm.declare_entry("output folder",
+                      defaults.output_folder,
+                      Patterns::FileName(),
+                      "Folder in which the filtered fields are written.");
+    prm.declare_entry("output name",
+                      defaults.output_name,
+                      Patterns::FileName(),
+                      "Prefix of the files in which the filtered fields are "
+                      "written.");
+    declare_enum_entry(prm,
+                       "verbosity",
+                       defaults.verbosity,
+                       "Verbosity of the filter diagnostics.");
+    prm.leave_subsection();
+  }
+
+  void
+  AndersonJacksonFilter::parse_parameters(ParameterHandler &prm)
+  {
+    prm.enter_subsection("anderson jackson filter");
+    kernel_type     = string_to_enum<FilterKernelType>(prm.get("kernel type"));
+    filter_width    = prm.get_double("filter width");
+    gaussian_cutoff = prm.get_double("gaussian cutoff");
+    output_degree   = prm.get_integer("output polynomial degree");
+    n_quadrature_points    = prm.get_integer("quadrature points");
+    cut_cell_subdivisions  = prm.get_integer("cut cell subdivisions");
+    filter_pressure        = prm.get_bool("filter pressure");
+    minimum_fluid_fraction = prm.get_double("minimum fluid fraction");
+    normalize_at_domain_boundaries =
+      prm.get_bool("normalize at domain boundaries");
+    extend_velocity_beyond_walls = prm.get_bool("extend velocity beyond walls");
+    output_folder                = prm.get("output folder");
+    output_name                  = prm.get("output name");
+
+    verbosity = string_to_enum<Verbosity>(prm.get("verbosity"));
+    prm.leave_subsection();
+
+    AssertThrow(filter_width > 0.,
+                ExcMessage("The filter width of the Anderson-Jackson filter "
+                           "must be strictly positive."));
+    AssertThrow(kernel_type != FilterKernelType::gaussian ||
+                  gaussian_cutoff > 0.,
+                ExcMessage("The gaussian cutoff of the Anderson-Jackson filter "
+                           "must be strictly positive."));
+  }
 } // namespace Parameters
 // Pre-compile the 2D and 3D
 template class Parameters::VoidFractionParameters<2>;

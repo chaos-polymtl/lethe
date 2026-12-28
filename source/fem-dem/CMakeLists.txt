@@ -1,5 +1,6 @@
 add_library(lethe-fem-dem
   # Sources
+  anderson_jackson_filter.cc
   average_velocities_with_void_fraction.cc
   cfd_dem_coupling.cc
   cfd_dem_coupling_matrix_free.cc
@@ -14,6 +15,7 @@ add_library(lethe-fem-dem
   quadrature_points_data_out.cc
   vans_assemblers.cc
   # Headers
+  ../../include/fem-dem/anderson_jackson_filter.h
   ../../include/fem-dem/average_velocities_with_void_fraction.h
   ../../include/fem-dem/cfd_dem_coupling.h
   ../../include/fem-dem/cfd_dem_coupling_matrix_free.h
