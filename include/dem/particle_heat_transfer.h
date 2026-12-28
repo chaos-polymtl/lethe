@@ -134,9 +134,9 @@ calculate_interstitial_gas_macrogap_resistance(
  * @brief Calculate the total thermal conductance for particle-particle
  * or particle-wall contacts.
  *
- * The resistance_macrocontact, resistance_solid_macrogap and
- * resistance_gas_macrogap differ from particle-particle contacts to
- * particle-wall contacts.
+ * The resistance_macrocontact, resistance_solid_macrogap,
+ * resistance_gas_microgap and resistance_gas_macrogap differ from
+ * particle-particle contacts to particle-wall contacts.
  *
  * @tparam contact_type Type of contact.
  *

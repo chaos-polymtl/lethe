@@ -553,13 +553,14 @@ For the macrocontact and the solid layers resistances, they are only considered 
    R_L &= \frac{1}{4 k_j r_c } \\
    R_c &= R_{c,j} = \frac{L_j}{k_j A_j}
 
-For the interstitial gas macrogap, a particle on a flat wall is the sphere-flat geometry of Bahrami *et al.* [#bahrami2004]_, with the particle radius :math:`r_j` and the gas parameter :math:`M` of the particle and wall surfaces:
+For the resistances of the interstitial gas, a particle on a flat wall is the sphere-flat geometry of Bahrami *et al.* [#bahrami2004]_, with the particle radius :math:`r_j` and the gas parameter :math:`M` of the particle and wall surfaces:
 
 .. math::
 
-   R_G = \frac{1}{2 \pi k_g \left[S \ln\left(\frac{S}{S-A}\right) - A\right]}, \quad S = r_j - \frac{r_c^2}{2 r_j} + M, \quad A = \sqrt{r_j^2 - r_c^2}
+   R_g &= \frac{\sqrt{2}\sigma a_2}{\pi k_g r_c^2 \ln\left(1+\frac{a_2}{a_1+M/(\sqrt{2}\sigma)}\right)} \\
+   R_G &= \frac{1}{2 \pi k_g \left[S \ln\left(\frac{S}{S-A}\right) - A\right]}, \quad S = r_j - \frac{r_c^2}{2 r_j} + M, \quad A = \sqrt{r_j^2 - r_c^2}
 
-The particle-particle expression is twice this sphere-flat resistance evaluated with :math:`M/2`.
+The particle-particle expressions are twice these sphere-flat resistances evaluated with :math:`M/2`.
 
 As the radius of the wall can be seen as infinite, :math:`r_h` and :math:`R_{\mathrm{e}}` are taken equal to :math:`2r_j` and :math:`r_j` respectively in the contact mechanics.
 
