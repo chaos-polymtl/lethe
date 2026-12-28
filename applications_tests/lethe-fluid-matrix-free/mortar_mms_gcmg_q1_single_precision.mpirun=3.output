@@ -1,0 +1,45 @@
+Running on 3 MPI rank(s)...
+-----------------
+Mortar Interface
+-----------------
+Workload imbalance: 1.125000e+00
+Number of cells per process - Min.: 10
+                              Max.: 12
+Rotor grid angle:    4.700000e-01 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+   Number of active cells:       80
+   Number of degrees of freedom: 315
+   Volume of triangulation:      4.000000e+00
+
+*****************************
+Steady iteration:        1/2
+*****************************
+-----------------
+Mortar Interface
+-----------------
+Workload imbalance: 1.125000e+00
+Number of cells per process - Min.: 10
+                              Max.: 12
+Rotor grid angle:    4.700000e-01 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+
+*****************************
+Steady iteration:        2/2
+*****************************
+-----------------
+Mortar Interface
+-----------------
+Workload imbalance: 1.125000e+00
+Number of cells per process - Min.: 18
+                              Max.: 24
+Rotor grid angle:    4.700000e-01 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+   Number of active cells:       320
+   Number of degrees of freedom: 1107
+   Volume of triangulation:      4.000000e+00
+cells  error_velocity    error_pressure   
+   80 3.368377e-01    - 7.420201e-01    - 
+  320 1.348944e-01 1.32 5.525779e-01 0.43 

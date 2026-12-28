@@ -18,6 +18,7 @@
 
 #include <deal.II/fe/fe_q.h>
 #include <deal.II/fe/fe_q_bubbles.h>
+#include <deal.II/fe/fe_q_iso_q1.h>
 #include <deal.II/fe/fe_system.h>
 #include <deal.II/fe/mapping_q.h>
 #include <deal.II/fe/mapping_q_cache.h>
@@ -173,6 +174,10 @@ main(int argc, char **argv)
           // Finite elements of the matrix-free solver
           test<2>(FESystem<2>(FE_Q<2>(1), 3), 1, rotation_angle);
           test<2>(FESystem<2>(FE_Q<2>(2), 3), 2, rotation_angle);
+
+          // Element of the coarsest multigrid level with the parameter
+          // mg coarse grid use fe q iso q1
+          test<2>(FESystem<2>(FE_Q_iso_Q1<2>(2), 3), 2, rotation_angle);
         }
     }
   catch (const std::exception &exc)
