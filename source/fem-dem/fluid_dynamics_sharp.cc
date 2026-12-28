@@ -5049,10 +5049,14 @@ FluidDynamicsSharp<dim>::initialize_simulation()
 }
 
 template <int dim>
-void
-FluidDynamicsSharp<dim>::initialize_for_postprocessing()
+std::vector<std::shared_ptr<Shape<dim>>>
+FluidDynamicsSharp<dim>::get_particle_shapes() const
 {
-  initialize_simulation();
+  std::vector<std::shared_ptr<Shape<dim>>> shapes;
+  shapes.reserve(particles.size());
+  for (const auto &particle : particles)
+    shapes.push_back(particle.shape);
+  return shapes;
 }
 
 template <int dim>

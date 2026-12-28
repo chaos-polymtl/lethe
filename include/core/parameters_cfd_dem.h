@@ -10,9 +10,6 @@
 #include <deal.II/base/parameter_handler.h>
 #include <deal.II/base/parsed_function.h>
 
-#include <cstdint>
-#include <string>
-
 using namespace dealii;
 
 /**
@@ -336,93 +333,64 @@ namespace Parameters
   /**
    * @brief Kernel of the Anderson-Jackson filter.
    */
-  enum class FilterKernelType : std::uint8_t
+  enum class FilterKernelType
   {
-    /// Gaussian kernel truncated at a finite radius and renormalized to unit
-    /// mass.
+    /// Gaussian truncated at a finite radius and normalized to a unit mass.
     gaussian,
-    /// Top-hat kernel, i.e. the normalized indicator function of a ball.
-    top_hat,
+    /// Uniform weight in a ball.
+    spherical,
     /// Wendland C2 kernel, which vanishes smoothly at its support radius.
-    wendland
+    wendland_c2
   };
 
   /**
-   * @brief Parameters of the Anderson-Jackson filter used to compute
+   * @brief Parameters of the Anderson-Jackson filter, which computes
    * phase-averaged fields from a resolved CFD-DEM simulation.
-   *
-   * For a filter centered at \f$\mathbf{x}\f$, the fluid volume fraction is
-   * \f$\epsilon_f(\mathbf{x}) = \int_\Omega I_f(\mathbf{y})
-   * g(|\mathbf{x}-\mathbf{y}|) \mathrm{d}V_{\mathbf{y}}\f$ and the
-   * phase-averaged fluid velocity is \f$\bar{\mathbf{u}}_f(\mathbf{x}) =
-   * \int_\Omega I_f \mathbf{u} g \mathrm{d}V / \epsilon_f(\mathbf{x})\f$, where
-   * \f$I_f\f$ is the fluid indicator and \f$g\f$ is a kernel of unit mass.
    */
   struct AndersonJacksonFilter
   {
     /// Kernel of the filter.
     FilterKernelType kernel_type = FilterKernelType::gaussian;
 
-    /// Width of the filter. This is the standard deviation of the Gaussian
-    /// kernel or the support radius of the top-hat and Wendland kernels.
+    /// Standard deviation of the gaussian kernel or support radius of the other
+    /// kernels.
     double filter_width = 1.;
 
-    /// Truncation radius of the Gaussian kernel, expressed in number of
-    /// standard deviations.
+    /// Truncation radius of the gaussian kernel, in number of standard
+    /// deviations.
     double gaussian_cutoff = 3.;
 
-    /// Polynomial degree of the FE_Q space on which the filtered fields are
-    /// computed. A value of 0 uses the velocity degree of the fluid.
-    unsigned int output_degree = 0;
+    /// Number of Gauss quadrature points per direction in a cell. If it is 0,
+    /// the degree of the velocity plus one is used.
+    unsigned int quadrature_points = 0;
 
-    /// Number of Gauss quadrature points per direction used to integrate the
-    /// source cells. A value of 0 uses the velocity degree plus one.
-    unsigned int n_quadrature_points = 0;
-
-    /// Number of subdivisions per direction of the quadrature used on the
-    /// cells cut by an immersed solid.
+    /// Number of subdivisions per direction of the quadrature of the cells cut
+    /// by a solid.
     unsigned int cut_cell_subdivisions = 4;
 
-    /// Filter the pressure in addition to the velocity.
-    bool filter_pressure = true;
-
-    /// Fluid volume fraction, relative to the kernel mass, below which the
-    /// phase-averaged fields are not defined.
-    double minimum_fluid_fraction = 1e-12;
-
-    /// Divide the fluid and solid volume fractions by the kernel mass where
-    /// the kernel is truncated by a domain boundary, which renormalizes the
-    /// kernel. Away from the boundaries, where the kernel mass is exactly
-    /// one, the volume fractions are always divided by its discrete value.
+    /// Divide the volume fractions by their sum where the kernel reaches a
+    /// non-periodic boundary.
     bool normalize_at_domain_boundaries = false;
 
-    /// Fill the part of the kernel outside of the domain, beyond the walls
-    /// where the velocity is imposed, with fluid moving at the velocity of the
-    /// wall. This fluid is counted in the fluid volume fraction and in the
-    /// phase-averaged velocity.
+    /// Fill the part of the kernel beyond the walls with fluid moving at the
+    /// velocity of the walls.
     bool extend_velocity_beyond_walls = true;
 
-    /// Folder in which the filtered fields are written.
-    std::string output_folder = "./filter_output/";
-
-    /// Prefix of the files in which the filtered fields are written.
-    std::string output_name = "filtered";
-
-    /// Verbosity of the filter diagnostics.
+    /// Verbosity of the filter.
     Verbosity verbosity = Verbosity::quiet;
 
     /**
-     * @brief Declare the parameters in the parameter handler.
+     * @brief Declare the parameters.
      *
-     * @param[in,out] prm The parameter handler.
+     * @param[in,out] prm Parameter handler.
      */
     static void
     declare_parameters(ParameterHandler &prm);
 
     /**
-     * @brief Parse the parameters from the parameter handler.
+     * @brief Parse the parameters.
      *
-     * @param[in,out] prm The parameter handler.
+     * @param[in,out] prm Parameter handler.
      */
     void
     parse_parameters(ParameterHandler &prm);

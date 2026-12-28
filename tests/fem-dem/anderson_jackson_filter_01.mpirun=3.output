@@ -1,72 +1,46 @@
 
-DEAL::Gaussian kernel, dim = 2, velocity degree = 1
-DEAL::  number of filter centers             : 289
-DEAL::  number of fluid, solid and cut cells : 256 0 0
-DEAL::  minimum kernel mass                  : 1.000426e+00
-DEAL::  maximum kernel mass                  : 1.000426e+00
-DEAL::  kernel mass is uniform               : true
-DEAL::  fluid fraction is one                : true
-DEAL::  solid fraction is zero               : true
-DEAL::  velocity is recovered                : true
-DEAL::  pressure is recovered                : true
-DEAL::  undefined phase averages             : 0
-DEAL::  volume of the source cells is one    : true
-DEAL::Gaussian kernel, dim = 2, velocity degree = 2
-DEAL::  number of filter centers             : 289
-DEAL::  number of fluid, solid and cut cells : 64 0 0
-DEAL::  minimum kernel mass                  : 9.983439e-01
-DEAL::  maximum kernel mass                  : 9.996197e-01
-DEAL::  fluid fraction is one                : true
-DEAL::  solid fraction is zero               : true
-DEAL::  velocity is recovered                : true
-DEAL::  pressure is recovered                : true
-DEAL::  undefined phase averages             : 0
-DEAL::  volume of the source cells is one    : true
-DEAL::Gaussian kernel, dim = 3, velocity degree = 1
-DEAL::  number of filter centers             : 729
-DEAL::  number of fluid, solid and cut cells : 512 0 0
-DEAL::  minimum kernel mass                  : 9.988220e-01
-DEAL::  maximum kernel mass                  : 9.988220e-01
-DEAL::  kernel mass is uniform               : true
-DEAL::  fluid fraction is one                : true
-DEAL::  solid fraction is zero               : true
-DEAL::  velocity is recovered                : true
-DEAL::  pressure is recovered                : true
-DEAL::  undefined phase averages             : 0
-DEAL::  volume of the source cells is one    : true
-DEAL::Top-hat kernel, dim = 3, velocity degree = 1
-DEAL::  number of filter centers             : 729
-DEAL::  number of fluid, solid and cut cells : 512 0 0
-DEAL::  minimum kernel mass                  : 1.036165e+00
-DEAL::  maximum kernel mass                  : 1.036165e+00
-DEAL::  kernel mass is uniform               : true
-DEAL::  fluid fraction is one                : true
-DEAL::  solid fraction is zero               : true
-DEAL::  velocity is recovered                : true
-DEAL::  pressure is recovered                : true
-DEAL::  undefined phase averages             : 0
-DEAL::  volume of the source cells is one    : true
-DEAL::Wendland kernel, dim = 3, velocity degree = 1
-DEAL::  number of filter centers             : 729
-DEAL::  number of fluid, solid and cut cells : 512 0 0
-DEAL::  minimum kernel mass                  : 1.003081e+00
-DEAL::  maximum kernel mass                  : 1.003081e+00
-DEAL::  kernel mass is uniform               : true
-DEAL::  fluid fraction is one                : true
-DEAL::  solid fraction is zero               : true
-DEAL::  velocity is recovered                : true
-DEAL::  pressure is recovered                : true
-DEAL::  undefined phase averages             : 0
-DEAL::  volume of the source cells is one    : true
-DEAL::Gaussian kernel wider than the period, dim = 2, velocity degree = 1
-DEAL::  number of filter centers             : 289
-DEAL::  number of fluid, solid and cut cells : 256 0 0
-DEAL::  minimum kernel mass                  : 1.000032e+00
-DEAL::  maximum kernel mass                  : 1.000032e+00
-DEAL::  kernel mass is uniform               : true
-DEAL::  fluid fraction is one                : true
-DEAL::  solid fraction is zero               : true
-DEAL::  velocity is recovered                : true
-DEAL::  pressure is recovered                : true
-DEAL::  undefined phase averages             : 0
-DEAL::  volume of the source cells is one    : true
+DEAL::2D, degree 1, gaussian kernel, width 0.1000000, quadrature points 0, distortion 0.000000
+DEAL::  Kernel mass (min, max):   1.000426 1.000426
+DEAL::  Uniform fields recovered: yes
+DEAL::2D, degree 1, spherical kernel, width 0.3000000, quadrature points 0, distortion 0.000000
+DEAL::  Kernel mass (min, max):   1.008534 1.008534
+DEAL::  Uniform fields recovered: yes
+DEAL::2D, degree 1, wendland_c2 kernel, width 0.3000000, quadrature points 0, distortion 0.000000
+DEAL::  Kernel mass (min, max):   1.000078 1.000078
+DEAL::  Uniform fields recovered: yes
+DEAL::3D, degree 1, gaussian kernel, width 0.1000000, quadrature points 0, distortion 0.000000
+DEAL::  Kernel mass (min, max):   0.9988220 0.9988220
+DEAL::  Uniform fields recovered: yes
+DEAL::3D, degree 1, spherical kernel, width 0.3000000, quadrature points 0, distortion 0.000000
+DEAL::  Kernel mass (min, max):   1.036165 1.036165
+DEAL::  Uniform fields recovered: yes
+DEAL::3D, degree 1, wendland_c2 kernel, width 0.3000000, quadrature points 0, distortion 0.000000
+DEAL::  Kernel mass (min, max):   1.003081 1.003081
+DEAL::  Uniform fields recovered: yes
+DEAL::2D, degree 1, gaussian kernel, width 0.1000000, quadrature points 6, distortion 0.000000
+DEAL::  Kernel mass (min, max):   0.9995855 0.9995855
+DEAL::  Uniform fields recovered: yes
+DEAL::2D, degree 1, spherical kernel, width 0.3000000, quadrature points 6, distortion 0.000000
+DEAL::  Kernel mass (min, max):   0.9918202 0.9918202
+DEAL::  Uniform fields recovered: yes
+DEAL::2D, degree 1, wendland_c2 kernel, width 0.3000000, quadrature points 6, distortion 0.000000
+DEAL::  Kernel mass (min, max):   1.000000 1.000000
+DEAL::  Uniform fields recovered: yes
+DEAL::3D, degree 1, gaussian kernel, width 0.1000000, quadrature points 6, distortion 0.000000
+DEAL::  Kernel mass (min, max):   0.9999297 0.9999297
+DEAL::  Uniform fields recovered: yes
+DEAL::3D, degree 1, spherical kernel, width 0.3000000, quadrature points 6, distortion 0.000000
+DEAL::  Kernel mass (min, max):   0.9889835 0.9889835
+DEAL::  Uniform fields recovered: yes
+DEAL::3D, degree 1, wendland_c2 kernel, width 0.3000000, quadrature points 6, distortion 0.000000
+DEAL::  Kernel mass (min, max):   0.9999997 0.9999997
+DEAL::  Uniform fields recovered: yes
+DEAL::2D, degree 2, gaussian kernel, width 0.1000000, quadrature points 0, distortion 0.000000
+DEAL::  Kernel mass (min, max):   0.9983439 0.9996197
+DEAL::  Uniform fields recovered: yes
+DEAL::2D, degree 1, gaussian kernel, width 0.4000000, quadrature points 0, distortion 0.000000
+DEAL::  Kernel mass (min, max):   1.000032 1.000032
+DEAL::  Uniform fields recovered: yes
+DEAL::2D, degree 1, gaussian kernel, width 0.1000000, quadrature points 0, distortion 0.1000000
+DEAL::  Kernel mass (min, max):   0.9992904 0.9998744
+DEAL::  Uniform fields recovered: yes

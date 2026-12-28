@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
-#include <core/filter_kernels.h>
-#include <core/lethe_grid_tools.h>
+#include <core/pvd_handler.h>
 #include <core/solutions_output.h>
 #include <core/utilities.h>
 
@@ -12,7 +11,7 @@
 
 #include <deal.II/base/bounding_box.h>
 #include <deal.II/base/exceptions.h>
-#include <deal.II/base/function.h>
+#include <deal.II/base/index_set.h>
 #include <deal.II/base/quadrature.h>
 #include <deal.II/base/quadrature_lib.h>
 #include <deal.II/base/utilities.h>
@@ -29,1591 +28,805 @@
 
 #include <deal.II/numerics/data_component_interpretation.h>
 #include <deal.II/numerics/data_out.h>
+#include <deal.II/numerics/vector_tools_mean_value.h>
 
+#include <boost/geometry/algorithms/convert.hpp>
+#include <boost/geometry/index/adaptors/query.hpp>
 #include <boost/geometry/index/predicates.hpp>
 #include <boost/iterator/function_output_iterator.hpp>
 
 #include <algorithm>
-#include <array>
 #include <cmath>
 #include <cstddef>
 #include <iomanip>
 #include <iostream>
 #include <limits>
 #include <map>
-#include <memory>
+#include <numbers>
+#include <set>
 #include <string>
-#include <type_traits>
-#include <utility>
-#include <vector>
 
 using namespace dealii;
+namespace bgi = boost::geometry::index;
 
 namespace
 {
-  /// Maximum number of points of a batch of source points.
+  /// Number of points above which a batch is integrated.
   constexpr unsigned int maximum_batch_size = 1024;
 
-  /// Maximum extent of a batch of source points, relative to the support
-  /// radius of the kernel. The filter centers of a batch are searched within
-  /// the support radius of the bounding box of the batch, so the number of
-  /// kernel evaluations that return zero grows with the extent of the batch.
-  constexpr double maximum_batch_extent_fraction = 0.1;
+  /// Maximum distance between the first points of the cells of a batch,
+  /// relative to the support radius. The wider the batch, the more filter
+  /// centers are out of reach of some of its points.
+  constexpr double maximum_batch_extent = 0.1;
 
-  /// Number of bins per direction used to group the locally owned cells of a
-  /// process into a few bounding boxes.
-  constexpr unsigned int n_box_bins_per_direction = 4;
+  /// Relative margin added to the size of a cell. The bounding box given by the
+  /// mapping can slightly underestimate the extent of a curved cell.
+  constexpr double cell_size_margin = 0.01;
 
-  /// Relative enlargement of the bounding box of a cell given by the mapping.
-  /// This box is built from the support points of the mapping, which can
-  /// slightly underestimate the extent of a curved cell.
-  constexpr double cell_box_relative_margin = 0.01;
-
-  /// Number of digits after the decimal point of the printed statistics.
-  constexpr unsigned int statistics_precision = 6;
-
-  /// Width of the labels of the printed statistics, so that the values are
-  /// aligned.
-  constexpr std::size_t statistics_label_width = 42;
+  /// Volume of fluid in the kernel, relative to the kernel mass, below which
+  /// the filtered velocity and pressure are not defined.
+  constexpr double minimum_fluid_fraction = 1e-12;
 
   /**
-   * @brief Indent a label of the printed statistics and pad it with spaces so
-   * that the values are aligned.
-   *
-   * @param[in] label Label of a statistic.
-   *
-   * @return Indented and padded label.
-   */
-  std::string
-  statistics_label(const std::string &label)
-  {
-    const std::size_t n_spaces = (label.size() < statistics_label_width) ?
-                                   statistics_label_width - label.size() :
-                                   1;
-    return "   " + label + std::string(n_spaces, ' ');
-  }
-
-  /**
-   * @brief Request sent to a process to integrate a filter center.
+   * @brief Radial kernel of unit mass.
    *
    * @tparam dim Number of spatial dimensions.
+   *
+   * @tparam kernel_type Type of the kernel.
    */
-  template <int dim>
-  struct FilterTargetRequest
+  template <int dim, Parameters::FilterKernelType kernel_type>
+  class FilterKernel
   {
-    /// Location of the filter center, or of one of its periodic images.
-    std::array<double, dim> location;
-
-    /// Index of the filter center among the filter centers of its owner.
-    unsigned int owner_index;
+  public:
+    /**
+     * @brief Constructor.
+     *
+     * @param[in] width Standard deviation of the gaussian kernel or support
+     * radius of the other kernels.
+     *
+     * @param[in] support_radius Radius beyond which the kernel is zero.
+     */
+    FilterKernel(const double width, const double support_radius)
+      : inverse_squared_width(1. / (width * width))
+      , normalization(1. / (Utilities::fixed_power<dim>(width) *
+                            mass_of_unit_width(support_radius / width)))
+    {}
 
     /**
-     * @brief Serialize the request. The requests are trivially copyable and
-     * are sent bit for bit by Utilities::MPI::some_to_some(), but
-     * Utilities::pack() also compiles its serialization path.
+     * @brief Evaluate the kernel at a point of its support.
      *
-     * @tparam Archive Type of the archive.
+     * @param[in] squared_distance Squared distance to the center of the kernel.
      *
-     * @param[in,out] archive Archive.
-     *
-     * @param[in] version Version of the archive (unused).
+     * @return Value of the kernel.
      */
-    template <class Archive>
-    void
-    serialize(Archive &archive, const unsigned int /*version*/)
+    double
+    value(const double squared_distance) const
     {
-      for (double &coordinate : location)
-        archive &coordinate;
-      archive &owner_index;
+      if constexpr (kernel_type == Parameters::FilterKernelType::gaussian)
+        return normalization *
+               std::exp(-0.5 * squared_distance * inverse_squared_width);
+      else if constexpr (kernel_type ==
+                         Parameters::FilterKernelType::wendland_c2)
+        {
+          const double q = std::sqrt(squared_distance * inverse_squared_width);
+          return normalization * Utilities::fixed_power<4>(1. - q) *
+                 (1. + 4. * q);
+        }
+      else
+        return normalization;
     }
+
+  private:
+    /**
+     * @brief Integrate the kernel of unit width, before its normalization.
+     *
+     * @param[in] cutoff Support radius of the kernel divided by its width.
+     *
+     * @return Mass of the kernel over its support.
+     */
+    static double
+    mass_of_unit_width([[maybe_unused]] const double cutoff)
+    {
+      using std::numbers::pi;
+      if constexpr (kernel_type == Parameters::FilterKernelType::gaussian)
+        {
+          const double tail = std::exp(-0.5 * cutoff * cutoff);
+          if constexpr (dim == 2)
+            return 2. * pi * (1. - tail);
+          else
+            return std::pow(2. * pi, 1.5) *
+                   (std::erf(cutoff / std::numbers::sqrt2) -
+                    std::sqrt(2. / pi) * cutoff * tail);
+        }
+      else if constexpr (kernel_type ==
+                         Parameters::FilterKernelType::wendland_c2)
+        return (dim == 2) ? pi / 7. : 2. * pi / 21.;
+      else
+        return (dim == 2) ? pi : 4. * pi / 3.;
+    }
+
+    /// Inverse of the squared width of the kernel.
+    const double inverse_squared_width;
+
+    /// Factor that gives a unit mass to the kernel.
+    const double normalization;
   };
 
   /**
-   * @brief Partial moments of a filter center returned to its owner.
+   * @brief Find the period of the domain in each periodic direction.
    *
-   * @tparam dim Number of spatial dimensions.
-   */
-  template <int dim>
-  struct FilterTargetContribution
-  {
-    /// Index of the filter center among the filter centers of its owner.
-    unsigned int owner_index;
-
-    /// Partial integral of the kernel.
-    double kernel_mass;
-
-    /// Partial integral of the kernel times the fluid indicator.
-    double fluid_volume;
-
-    /// Partial integral of the kernel times the fluid indicator times the
-    /// velocity.
-    std::array<double, dim> velocity_moment;
-
-    /// Partial integral of the kernel times the fluid indicator times the
-    /// pressure.
-    double pressure_moment;
-
-    /// Partial integral of the kernel over the non-periodic boundaries.
-    double boundary_weight;
-
-    /// Partial integral of the kernel over the walls.
-    double wall_weight;
-
-    /// Partial integral of the kernel times the velocity imposed on the walls.
-    std::array<double, dim> wall_velocity_moment;
-
-    /**
-     * @brief Serialize the contribution. The contributions are trivially
-     * copyable and are sent bit for bit by Utilities::MPI::some_to_some(), but
-     * Utilities::pack() also compiles its serialization path.
-     *
-     * @tparam Archive Type of the archive.
-     *
-     * @param[in,out] archive Archive.
-     *
-     * @param[in] version Version of the archive (unused).
-     */
-    template <class Archive>
-    void
-    serialize(Archive &archive, const unsigned int /*version*/)
-    {
-      archive &owner_index;
-      archive &kernel_mass;
-      archive &fluid_volume;
-      for (double &component : velocity_moment)
-        archive &component;
-      archive &pressure_moment;
-      archive &boundary_weight;
-      archive &wall_weight;
-      for (double &component : wall_velocity_moment)
-        archive &component;
-    }
-  };
-
-  /**
-   * @brief Pack the partial moments of a filter center to return them to its
-   * owner.
-   *
-   * @tparam dim Number of spatial dimensions.
-   *
-   * @tparam MomentsType Type of the moments of the filter.
-   *
-   * @param[in] owner_index Index of the filter center among the filter
-   * centers of its owner.
-   *
-   * @param[in] moments Partial moments of the filter center.
-   *
-   * @return Contribution sent to the owner.
-   */
-  template <int dim, typename MomentsType>
-  FilterTargetContribution<dim>
-  make_contribution(const unsigned int owner_index, const MomentsType &moments)
-  {
-    FilterTargetContribution<dim> contribution;
-    contribution.owner_index     = owner_index;
-    contribution.kernel_mass     = moments.kernel_mass;
-    contribution.fluid_volume    = moments.fluid_volume;
-    contribution.pressure_moment = moments.pressure_moment;
-    contribution.boundary_weight = moments.boundary_weight;
-    contribution.wall_weight     = moments.wall_weight;
-    for (unsigned int d = 0; d < dim; ++d)
-      {
-        contribution.velocity_moment[d]      = moments.velocity_moment[d];
-        contribution.wall_velocity_moment[d] = moments.wall_velocity_moment[d];
-      }
-    return contribution;
-  }
-
-  /**
-   * @brief Unpack the partial moments of a filter center received from
-   * another process.
-   *
-   * @tparam dim Number of spatial dimensions.
-   *
-   * @tparam MomentsType Type of the moments of the filter.
-   *
-   * @param[in] contribution Contribution received from another process.
-   *
-   * @return Partial moments of the filter center.
-   */
-  template <typename MomentsType, int dim>
-  MomentsType
-  unpack_contribution(const FilterTargetContribution<dim> &contribution)
-  {
-    MomentsType moments;
-    moments.kernel_mass     = contribution.kernel_mass;
-    moments.fluid_volume    = contribution.fluid_volume;
-    moments.pressure_moment = contribution.pressure_moment;
-    moments.boundary_weight = contribution.boundary_weight;
-    moments.wall_weight     = contribution.wall_weight;
-    for (unsigned int d = 0; d < dim; ++d)
-      {
-        moments.velocity_moment[d]      = contribution.velocity_moment[d];
-        moments.wall_velocity_moment[d] = contribution.wall_velocity_moment[d];
-      }
-    return moments;
-  }
-
-  /**
-   * @brief Return the squared distance between a point and an axis-aligned
-   * box.
-   *
-   * @tparam dim Number of spatial dimensions.
-   *
-   * @param[in] point Point.
-   *
-   * @param[in] lower_corner Lower corner of the box.
-   *
-   * @param[in] upper_corner Upper corner of the box.
-   *
-   * @return Squared distance, which is zero if the point lies in the box.
-   */
-  template <int dim>
-  double
-  squared_distance_to_box(const Point<dim> &point,
-                          const Point<dim> &lower_corner,
-                          const Point<dim> &upper_corner)
-  {
-    double squared_distance = 0.;
-    for (unsigned int d = 0; d < dim; ++d)
-      {
-        const double distance = std::max(
-          {0., lower_corner[d] - point[d], point[d] - upper_corner[d]});
-        squared_distance += distance * distance;
-      }
-    return squared_distance;
-  }
-
-  /**
-   * @brief Check that a message can be sent by
-   * Utilities::MPI::some_to_some(), which sends the number of objects followed
-   * by the objects as a single buffer whose size is an int.
-   *
-   * @tparam T Type of the objects of the message.
-   *
-   * @param[in] message Objects to send.
-   */
-  template <typename T>
-  void
-  check_message_size(const std::vector<T> &message)
-  {
-    static_assert(std::is_trivially_copyable_v<T>,
-                  "The messages of the filter are copied bit for bit.");
-    const std::size_t message_size =
-      sizeof(std::size_t) + message.size() * sizeof(T);
-    AssertThrow(message_size <=
-                  static_cast<std::size_t>(std::numeric_limits<int>::max()),
-                ExcMessage(
-                  "A message exchanged by the Anderson-Jackson filter exceeds "
-                  "the 2 GB limit of MPI messages. Use more processes or a "
-                  "smaller filter width."));
-  }
-
-  /**
-   * @brief Describe the region covered by the locally owned cells with a few
-   * bounding boxes. The cells are grouped by the position of their center in
-   * a regular grid of bins covering the locally owned cells, and each bin is
-   * described by the bounding box of its cells.
+   * It is the distance between two matching faces of the coarse mesh, which
+   * every process knows.
    *
    * @tparam dim Number of spatial dimensions.
    *
    * @param[in] triangulation Triangulation.
    *
-   * @param[in] mapping Mapping of the triangulation.
+   * @param[in] periodic_boundaries Pairs of periodic boundaries.
    *
-   * @return Bounding boxes of the locally owned cells. It is empty if the
-   * process does not own any cell.
+   * @return Periods, keyed by direction.
    */
   template <int dim>
-  std::vector<BoundingBox<dim>>
-  compute_local_source_boxes(const Triangulation<dim> &triangulation,
-                             const Mapping<dim>       &mapping)
+  std::map<unsigned int, double>
+  find_periods(const Triangulation<dim>             &triangulation,
+               const Parameters::PeriodicBoundaries &periodic_boundaries)
   {
-    std::vector<BoundingBox<dim>> cell_boxes;
-    for (const auto &cell : triangulation.active_cell_iterators())
+    std::map<unsigned int, double> periods;
+    for (const auto &[id, periodic_boundary] : periodic_boundaries)
       {
-        if (!cell->is_locally_owned())
+        const unsigned int direction = periodic_boundary.direction;
+        std::vector<GridTools::PeriodicFacePair<
+          typename Triangulation<dim>::cell_iterator>>
+          face_pairs;
+        GridTools::collect_periodic_faces(triangulation,
+                                          id,
+                                          periodic_boundary.neighbor_id,
+                                          direction,
+                                          face_pairs);
+
+        // As in the solver, boundaries that are not in the mesh are ignored.
+        if (face_pairs.empty())
           continue;
 
-        BoundingBox<dim> cell_box = mapping.get_bounding_box(cell);
-        const double     margin   = cell_box_relative_margin *
-                              cell_box.get_boundary_points().first.distance(
-                                cell_box.get_boundary_points().second);
-        cell_box.extend(margin);
-        cell_boxes.push_back(cell_box);
+        const auto &pair = face_pairs.front();
+        periods[direction] =
+          std::abs(pair.cell[1]->face(pair.face_idx[1])->center()[direction] -
+                   pair.cell[0]->face(pair.face_idx[0])->center()[direction]);
       }
+    return periods;
+  }
 
-    if (cell_boxes.empty())
-      return {};
-
-    BoundingBox<dim> subdomain_box = cell_boxes.front();
-    for (const BoundingBox<dim> &cell_box : cell_boxes)
-      subdomain_box.merge_with(cell_box);
-    const auto &[subdomain_lower_corner, subdomain_upper_corner] =
-      subdomain_box.get_boundary_points();
-
-    const unsigned int n_bins =
-      Utilities::fixed_power<dim>(n_box_bins_per_direction);
-    std::vector<BoundingBox<dim>> bin_boxes(n_bins);
-    std::vector<bool>             bin_is_used(n_bins, false);
-    for (const BoundingBox<dim> &cell_box : cell_boxes)
+  /**
+   * @brief Return a filter center and its periodic images that are within reach
+   * of the domain.
+   *
+   * If the support radius exceeds the period, a filter center has several
+   * images per direction, which periodizes the kernel.
+   *
+   * @tparam dim Number of spatial dimensions.
+   *
+   * @param[in] center Filter center.
+   *
+   * @param[in] periods Periods of the domain, keyed by direction.
+   *
+   * @param[in] reach Box that contains the points within the support radius of
+   * the domain.
+   *
+   * @return Filter center and its images.
+   */
+  template <int dim>
+  std::vector<Point<dim>>
+  compute_periodic_images(const Point<dim>                     &center,
+                          const std::map<unsigned int, double> &periods,
+                          const BoundingBox<dim>               &reach)
+  {
+    std::vector<Point<dim>> images = {center};
+    for (const auto &[direction, period] : periods)
       {
-        const Point<dim> center = cell_box.center();
-        unsigned int     bin    = 0;
-        unsigned int     stride = 1;
-        for (unsigned int d = 0; d < dim; ++d)
-          {
-            const double relative_position =
-              (center[d] - subdomain_lower_corner[d]) /
-              (subdomain_upper_corner[d] - subdomain_lower_corner[d]);
-            const unsigned int bin_in_direction =
-              std::min(n_box_bins_per_direction - 1,
-                       static_cast<unsigned int>(n_box_bins_per_direction *
-                                                 relative_position));
-            bin += bin_in_direction * stride;
-            stride *= n_box_bins_per_direction;
-          }
+        const int first_image = static_cast<int>(std::ceil(
+          (reach.lower_bound(direction) - center[direction]) / period));
+        const int last_image  = static_cast<int>(std::floor(
+          (reach.upper_bound(direction) - center[direction]) / period));
 
-        if (bin_is_used[bin])
-          bin_boxes[bin].merge_with(cell_box);
-        else
-          {
-            bin_boxes[bin]   = cell_box;
-            bin_is_used[bin] = true;
-          }
+        // The images along the previous directions are translated too, to reach
+        // the edges and the corners of the domain.
+        std::vector<Point<dim>> translated_images;
+        for (const Point<dim> &image : images)
+          for (int k = first_image; k <= last_image; ++k)
+            {
+              translated_images.push_back(image);
+              translated_images.back()[direction] += k * period;
+            }
+        images = translated_images;
       }
-
-    std::vector<BoundingBox<dim>> source_boxes;
-    for (unsigned int bin = 0; bin < n_bins; ++bin)
-      if (bin_is_used[bin])
-        source_boxes.push_back(bin_boxes[bin]);
-    return source_boxes;
+    return images;
   }
 } // namespace
 
 template <int dim>
-typename AndersonJacksonFilter<dim>::FilterMoments &
-AndersonJacksonFilter<dim>::FilterMoments::operator+=(
-  const FilterMoments &other)
-{
-  kernel_mass += other.kernel_mass;
-  fluid_volume += other.fluid_volume;
-  velocity_moment += other.velocity_moment;
-  pressure_moment += other.pressure_moment;
-  boundary_weight += other.boundary_weight;
-  wall_weight += other.wall_weight;
-  wall_velocity_moment += other.wall_velocity_moment;
-  return *this;
-}
-
-template <int dim>
-void
-AndersonJacksonFilter<dim>::SourceBatch::clear()
-{
-  for (unsigned int d = 0; d < dim; ++d)
-    {
-      coordinates[d].clear();
-      velocity_moments[d].clear();
-    }
-  weights.clear();
-  fluid_weights.clear();
-  pressure_moments.clear();
-}
-
-template <int dim>
 AndersonJacksonFilter<dim>::AndersonJacksonFilter(
   const Parameters::AndersonJacksonFilter &filter_parameters,
-  const Parameters::Timer                 &timer_parameters,
-  const MPI_Comm                           mpi_communicator)
+  const DoFHandler<dim>                   &fluid_dof_handler,
+  const Mapping<dim>                      &mapping,
+  const BoundaryConditions::FluidDynamicsBoundaryConditions<dim>
+    &boundary_conditions)
   : filter_parameters(filter_parameters)
-  , timer_parameters(timer_parameters)
-  , mpi_communicator(mpi_communicator)
+  , support_radius(
+      filter_parameters.kernel_type == Parameters::FilterKernelType::gaussian ?
+        filter_parameters.gaussian_cutoff * filter_parameters.filter_width :
+        filter_parameters.filter_width)
+  , fluid_dof_handler(fluid_dof_handler)
+  , mapping(mapping)
+  , boundary_conditions(boundary_conditions)
+  , mpi_communicator(fluid_dof_handler.get_mpi_communicator())
   , pcout(std::cout, Utilities::MPI::this_mpi_process(mpi_communicator) == 0)
-  , computing_timer(mpi_communicator,
-                    pcout,
-                    TimerOutput::never,
-                    TimerOutput::wall_times)
 {}
 
 template <int dim>
 void
 AndersonJacksonFilter<dim>::apply(
-  const DoFHandler<dim>                &fluid_dof_handler,
-  const Mapping<dim>                   &mapping,
-  const GlobalVectorType               &fluid_solution,
-  const ImmersedSolidClassifier<dim>   &classifier,
-  const Parameters::PeriodicBoundaries &periodic_boundaries,
-  const WallVelocities                 &wall_velocities)
+  const GlobalVectorType                         &fluid_solution,
+  const std::vector<std::shared_ptr<Shape<dim>>> &solids)
 {
-  // The kernel is a template argument of the stages that evaluate it, so that
-  // the kernel evaluation in the innermost loop is not a runtime dispatch.
-  if (filter_parameters.kernel_type == Parameters::FilterKernelType::gaussian)
-    {
-      const GaussianFilterKernel<dim> kernel(filter_parameters.filter_width,
-                                             filter_parameters.gaussian_cutoff);
-      retained_mass_fraction = kernel.retained_mass_fraction();
-      apply_kernel(kernel,
-                   fluid_dof_handler,
-                   mapping,
-                   fluid_solution,
-                   classifier,
-                   periodic_boundaries,
-                   wall_velocities);
-    }
-  else if (filter_parameters.kernel_type ==
-           Parameters::FilterKernelType::top_hat)
-    {
-      const TopHatFilterKernel<dim> kernel(filter_parameters.filter_width);
-      retained_mass_fraction = 1.;
-      apply_kernel(kernel,
-                   fluid_dof_handler,
-                   mapping,
-                   fluid_solution,
-                   classifier,
-                   periodic_boundaries,
-                   wall_velocities);
-    }
-  else
-    {
-      const WendlandFilterKernel<dim> kernel(filter_parameters.filter_width);
-      retained_mass_fraction = 1.;
-      apply_kernel(kernel,
-                   fluid_dof_handler,
-                   mapping,
-                   fluid_solution,
-                   classifier,
-                   periodic_boundaries,
-                   wall_velocities);
-    }
-}
-
-template <int dim>
-template <typename KernelType>
-void
-AndersonJacksonFilter<dim>::apply_kernel(
-  const KernelType                     &kernel,
-  const DoFHandler<dim>                &fluid_dof_handler,
-  const Mapping<dim>                   &mapping,
-  const GlobalVectorType               &fluid_solution,
-  const ImmersedSolidClassifier<dim>   &classifier,
-  const Parameters::PeriodicBoundaries &periodic_boundaries,
-  const WallVelocities                 &wall_velocities)
-{
-  support_radius = kernel.support_radius();
-
-  {
-    TimerOutput::Scope t(computing_timer, "Setup filter space");
-    setup_filter_space(fluid_dof_handler);
-  }
-
-  {
-    TimerOutput::Scope t(computing_timer, "Generate filter centers");
-    generate_owned_targets(mapping);
-  }
-
-  {
-    TimerOutput::Scope t(computing_timer, "Distribute filter centers");
-    distribute_targets(mapping, periodic_boundaries);
-  }
-
-  TargetTree target_tree;
-  {
-    TimerOutput::Scope t(computing_timer, "Build spatial search");
-    target_tree = build_target_tree();
-  }
-
-  {
-    TimerOutput::Scope t(computing_timer, "Integrate source cells");
-    integrate_source_cells(kernel,
-                           target_tree,
-                           fluid_dof_handler,
-                           mapping,
-                           fluid_solution,
-                           classifier,
-                           wall_velocities);
-  }
-
-  {
-    TimerOutput::Scope t(computing_timer, "Return filter contributions");
-    exchange_partial_integrals();
-  }
-
-  {
-    TimerOutput::Scope t(computing_timer, "Normalize filter fields");
-    normalize_filtered_fields();
-    compute_statistics(mapping);
-  }
-
-  print_statistics();
-}
-
-template <int dim>
-void
-AndersonJacksonFilter<dim>::setup_filter_space(
-  const DoFHandler<dim> &fluid_dof_handler)
-{
-  const FiniteElement<dim> &fluid_fe = fluid_dof_handler.get_fe();
-  AssertThrow(fluid_fe.n_components() == dim + 1,
-              ExcMessage("The Anderson-Jackson filter requires a "
-                         "velocity-pressure finite element with dim velocity "
-                         "components followed by the pressure."));
-
   const Triangulation<dim> &triangulation =
     fluid_dof_handler.get_triangulation();
   AssertThrow(triangulation.all_reference_cells_are_hyper_cube(),
               ExcMessage("The Anderson-Jackson filter only supports "
                          "quadrilateral and hexahedral meshes."));
+  for (const auto &solid : solids)
+    AssertThrow(solid->additional_info_on_shape != "iges",
+                ExcMessage("The Anderson-Jackson filter does not support the "
+                           "shapes defined by IGES files, which have no inside "
+                           "and outside. Use another type of shape."));
 
-  const unsigned int velocity_degree = fluid_fe.get_sub_fe(0, 1).degree;
-  output_degree                      = (filter_parameters.output_degree > 0) ?
-                                         filter_parameters.output_degree :
-                                         velocity_degree;
-  n_quadrature_points = (filter_parameters.n_quadrature_points > 0) ?
-                          filter_parameters.n_quadrature_points :
-                          velocity_degree + 1;
-
-  fe = std::make_unique<FE_Q<dim>>(output_degree);
+  // The filtered fields have the degree of the velocity.
+  const FESystem<dim> fe(
+    FE_Q<dim>(fluid_dof_handler.get_fe().base_element(0).degree), n_components);
   dof_handler.reinit(triangulation);
-  dof_handler.distribute_dofs(*fe);
-
-  locally_owned_dofs    = dof_handler.locally_owned_dofs();
-  locally_relevant_dofs = DoFTools::extract_locally_relevant_dofs(dof_handler);
-
-  // Only the hanging nodes are constrained. The degrees of freedom on the
-  // periodic boundaries remain independent filter centers, which evaluate the
-  // same filtered values.
-  constraints.clear();
-  constraints.reinit(locally_owned_dofs, locally_relevant_dofs);
+  dof_handler.distribute_dofs(fe);
+  const IndexSet &locally_owned_dofs = dof_handler.locally_owned_dofs();
+  AffineConstraints<double> constraints(
+    locally_owned_dofs, DoFTools::extract_locally_relevant_dofs(dof_handler));
   DoFTools::make_hanging_node_constraints(dof_handler, constraints);
   constraints.close();
 
-  for (FieldVectorType *field : {&filtered_fields.fluid_volume_fraction,
-                                 &filtered_fields.solid_volume_fraction,
-                                 &filtered_fields.kernel_mass,
-                                 &filtered_fields.pressure,
-                                 &filtered_fields.valid})
-    field->reinit(locally_owned_dofs, locally_relevant_dofs, mpi_communicator);
-  for (FieldVectorType &velocity_component : filtered_fields.velocity)
-    velocity_component.reinit(locally_owned_dofs,
-                              locally_relevant_dofs,
-                              mpi_communicator);
-}
-
-template <int dim>
-void
-AndersonJacksonFilter<dim>::generate_owned_targets(const Mapping<dim> &mapping)
-{
-  owned_target_locations.clear();
-  owned_target_dofs.clear();
-
-  const Quadrature<dim> support_point_quadrature(fe->get_unit_support_points());
-  FEValues<dim>         fe_values(mapping,
-                          *fe,
-                          support_point_quadrature,
+  // The filter centers are the locally owned nodes, except the hanging nodes,
+  // whose values are interpolated.
+  const FiniteElement<dim>            &fe_node = fe.base_element(0);
+  FEValues<dim>                        fe_values(mapping,
+                          fe,
+                          Quadrature<dim>(fe_node.get_unit_support_points()),
                           update_quadrature_points);
-
-  std::vector<types::global_dof_index> local_dof_indices(fe->n_dofs_per_cell());
-  std::vector<bool> is_visited(locally_owned_dofs.n_elements(), false);
+  std::vector<types::global_dof_index> cell_dofs(fe.n_dofs_per_cell());
+  std::vector<bool>       is_visited(locally_owned_dofs.n_elements(), false);
+  std::vector<Point<dim>> centers;
+  std::vector<CenterDoFs> center_dofs;
   for (const auto &cell : dof_handler.active_cell_iterators())
     {
       if (!cell->is_locally_owned())
         continue;
 
       fe_values.reinit(cell);
-      cell->get_dof_indices(local_dof_indices);
-      for (unsigned int i = 0; i < local_dof_indices.size(); ++i)
+      cell->get_dof_indices(cell_dofs);
+      for (unsigned int node = 0; node < fe_node.n_dofs_per_cell(); ++node)
         {
-          // The constrained degrees of freedom (hanging nodes) are not filter
-          // centers: their values are interpolated from the constraints.
-          const types::global_dof_index dof = local_dof_indices[i];
-          if (!locally_owned_dofs.is_element(dof) ||
-              constraints.is_constrained(dof))
+          CenterDoFs dofs;
+          for (unsigned int c = 0; c < n_components; ++c)
+            dofs[c] = cell_dofs[fe.component_to_system_index(c, node)];
+
+          if (!locally_owned_dofs.is_element(dofs[0]) ||
+              constraints.is_constrained(dofs[0]))
             continue;
 
-          const auto index = locally_owned_dofs.index_within_set(dof);
-          if (is_visited[index])
-            continue;
-          is_visited[index] = true;
-
-          owned_target_locations.push_back(fe_values.quadrature_point(i));
-          owned_target_dofs.push_back(dof);
-        }
-    }
-}
-
-template <int dim>
-void
-AndersonJacksonFilter<dim>::distribute_targets(
-  const Mapping<dim>                   &mapping,
-  const Parameters::PeriodicBoundaries &periodic_boundaries)
-{
-  const Triangulation<dim> &triangulation = dof_handler.get_triangulation();
-  const unsigned int        this_process =
-    Utilities::MPI::this_mpi_process(mpi_communicator);
-  const double support_radius_squared = support_radius * support_radius;
-
-  // Every process describes the region covered by its source points with a
-  // few bounding boxes, which are gathered on every process. Processes that
-  // do not own any cell contribute no box, but still take part in the
-  // collective communications.
-  const std::vector<BoundingBox<dim>> local_boxes =
-    compute_local_source_boxes(triangulation, mapping);
-  const RTree<std::pair<BoundingBox<dim>, unsigned int>> global_boxes =
-    GridTools::build_global_description_tree(local_boxes, mpi_communicator);
-
-  // The periodic translations are computed from the coarse mesh, so that they
-  // are known on every process, including the processes that do not own
-  // cells at the periodic boundaries.
-  const std::vector<LetheGridTools::PeriodicTranslation<dim>> translations =
-    LetheGridTools::compute_periodic_translations(triangulation,
-                                                  periodic_boundaries);
-  for (const auto &translation : translations)
-    AssertThrow(std::abs(translation.offset[translation.direction]) > 0.,
-                ExcMessage(
-                  "The period of the domain in direction " +
-                  std::to_string(translation.direction) +
-                  " is zero. The Anderson-Jackson filter cannot build the "
-                  "periodic images of the filter centers."));
-
-  std::vector<std::pair<Point<dim>, unsigned int>>              local_targets;
-  std::map<unsigned int, std::vector<FilterTargetRequest<dim>>> requests;
-  std::vector<Point<dim>>                                       images;
-  std::vector<unsigned int>                                     processes;
-  for (unsigned int t = 0; t < owned_target_locations.size(); ++t)
-    {
-      const Point<dim> &location = owned_target_locations[t];
-
-      // A filter center also gathers the sources located across the periodic
-      // boundaries, through its images translated by a multiple of the
-      // period. An image is needed if it lies within the support radius of
-      // the domain. When the support radius exceeds half of the period, a
-      // source point contributes to a filter center through several of its
-      // images: this is the convolution with the periodized kernel, whose
-      // mass over the domain remains one. The images along several directions
-      // are combined to reach the edges and corners of the domain.
-      images.assign(1, location);
-      for (const auto &translation : translations)
-        {
-          const unsigned int n_images   = images.size();
-          const double       coordinate = location[translation.direction];
-          const double       lower_coordinate =
-            std::min(translation.principal_coordinate,
-                     translation.neighbor_coordinate);
-          const double upper_coordinate =
-            std::max(translation.principal_coordinate,
-                     translation.neighbor_coordinate);
-          const double   period = upper_coordinate - lower_coordinate;
-          Tensor<1, dim> shift;
-          shift[translation.direction] = period;
-
-          // The image translated by k periods upwards lies beyond the upper
-          // boundary, at the distance of the filter center to the lower
-          // boundary plus k - 1 periods.
-          for (unsigned int k = 1;
-               (coordinate - lower_coordinate) + (k - 1) * period <
-               support_radius;
-               ++k)
-            for (unsigned int i = 0; i < n_images; ++i)
-              images.push_back(images[i] + static_cast<double>(k) * shift);
-
-          // Likewise for the images translated downwards.
-          for (unsigned int k = 1;
-               (upper_coordinate - coordinate) + (k - 1) * period <
-               support_radius;
-               ++k)
-            for (unsigned int i = 0; i < n_images; ++i)
-              images.push_back(images[i] - static_cast<double>(k) * shift);
-        }
-
-      for (const Point<dim> &image : images)
-        {
-          // Processes owning cells within the support radius of the image.
-          processes.clear();
-          BoundingBox<dim> search_box(std::make_pair(image, image));
-          search_box.extend(support_radius);
-          global_boxes.query(
-            boost::geometry::index::intersects(search_box),
-            boost::make_function_output_iterator(
-              [&](const std::pair<BoundingBox<dim>, unsigned int> &box) {
-                const auto &[lower_corner, upper_corner] =
-                  box.first.get_boundary_points();
-                if (squared_distance_to_box(image, lower_corner, upper_corner) <
-                    support_radius_squared)
-                  processes.push_back(box.second);
-              }));
-          std::sort(processes.begin(), processes.end());
-          processes.erase(std::unique(processes.begin(), processes.end()),
-                          processes.end());
-
-          for (const unsigned int process : processes)
+          const auto index = locally_owned_dofs.index_within_set(dofs[0]);
+          if (!is_visited[index])
             {
-              if (process == this_process)
-                local_targets.emplace_back(image, t);
-              else
-                {
-                  FilterTargetRequest<dim> request;
-                  for (unsigned int d = 0; d < dim; ++d)
-                    request.location[d] = image[d];
-                  request.owner_index = t;
-                  requests[process].push_back(request);
-                }
+              is_visited[index] = true;
+              centers.push_back(fe_values.quadrature_point(node));
+              center_dofs.push_back(dofs);
             }
         }
     }
 
-  for (const auto &process_requests : requests)
-    check_message_size(process_requests.second);
-  const std::map<unsigned int, std::vector<FilterTargetRequest<dim>>>
-    received_requests =
-      Utilities::MPI::some_to_some(mpi_communicator, requests);
-
-  // The filter centers integrated by this process are stored in blocks sharing
-  // the same owner, starting with the filter centers owned by this process.
-  integration_target_locations.clear();
-  integration_target_owner_indices.clear();
-  owner_blocks.clear();
-
-  for (const auto &[location, owner_index] : local_targets)
-    {
-      integration_target_locations.push_back(location);
-      integration_target_owner_indices.push_back(owner_index);
-    }
-  owner_blocks.push_back(
-    OwnerBlock{this_process,
-               0,
-               static_cast<unsigned int>(integration_target_locations.size())});
-
-  for (const auto &[process, process_requests] : received_requests)
-    {
-      const unsigned int begin = integration_target_locations.size();
-      for (const FilterTargetRequest<dim> &request : process_requests)
-        {
-          Point<dim> location;
-          for (unsigned int d = 0; d < dim; ++d)
-            location[d] = request.location[d];
-          integration_target_locations.push_back(location);
-          integration_target_owner_indices.push_back(request.owner_index);
-        }
-      owner_blocks.push_back(OwnerBlock{
-        process,
-        begin,
-        static_cast<unsigned int>(integration_target_locations.size())});
-    }
-
-  integration_target_moments.assign(integration_target_locations.size(),
-                                    FilterMoments());
+  statistics = Statistics();
+  compute_filtered_fields(compute_moments(fluid_solution, solids, centers),
+                          center_dofs,
+                          constraints);
+  if (filter_parameters.verbosity != Parameters::Verbosity::quiet)
+    print_statistics();
 }
 
 template <int dim>
-typename AndersonJacksonFilter<dim>::TargetTree
-AndersonJacksonFilter<dim>::build_target_tree()
+std::vector<typename AndersonJacksonFilter<dim>::CenterMoments>
+AndersonJacksonFilter<dim>::compute_moments(
+  const GlobalVectorType                         &fluid_solution,
+  const std::vector<std::shared_ptr<Shape<dim>>> &solids,
+  const std::vector<Point<dim>>                  &centers)
 {
-  std::vector<std::pair<Point<dim>, unsigned int>> leaves;
-  leaves.reserve(integration_target_locations.size());
-  for (unsigned int i = 0; i < integration_target_locations.size(); ++i)
-    leaves.emplace_back(integration_target_locations[i], i);
+  // Every process describes its cells with a few boxes, known by all.
+  std::vector<BoundingBox<dim>> cell_boxes;
+  for (const auto &cell : fluid_dof_handler.active_cell_iterators())
+    if (cell->is_locally_owned())
+      {
+        const BoundingBox<dim> box = mapping.get_bounding_box(cell);
+        const auto &[lower, upper] = box.get_boundary_points();
+        cell_boxes.push_back(
+          box.create_extended(cell_size_margin * lower.distance(upper)));
+      }
+  std::vector<BoundingBox<dim>> subdomain_boxes;
+  if (!cell_boxes.empty())
+    subdomain_boxes = extract_rtree_level(pack_rtree(cell_boxes), 1);
+  const auto process_tree =
+    GridTools::build_global_description_tree(subdomain_boxes, mpi_communicator);
 
-  // The R-tree stores a copy of the locations, which are released to limit
-  // the peak memory when the halo of filter centers is large.
-  std::vector<Point<dim>>().swap(integration_target_locations);
+  // Every filter center and its periodic images are sent to the processes that
+  // own cells within the support radius, which can include this process.
+  const auto       periods = find_periods(fluid_dof_handler.get_triangulation(),
+                                    boundary_conditions.periodic_boundaries);
+  BoundingBox<dim> domain_box;
+  boost::geometry::convert(process_tree.bounds(), domain_box);
+  const BoundingBox<dim> reach = domain_box.create_extended(support_radius);
+  std::map<unsigned int, std::vector<Point<dim>>>   sent_centers;
+  std::map<unsigned int, std::vector<unsigned int>> sent_center_indices;
+  for (unsigned int i = 0; i < centers.size(); ++i)
+    for (const Point<dim> &image :
+         compute_periodic_images(centers[i], periods, reach))
+      {
+        const BoundingBox<dim> search_box =
+          BoundingBox<dim>(image).create_extended(support_radius);
+        std::set<unsigned int> processes;
+        for (const auto &[box, process] :
+             process_tree | bgi::adaptors::queried(bgi::intersects(search_box)))
+          if (box.signed_distance(image) < support_radius)
+            processes.insert(process);
 
-  return pack_rtree(leaves);
+        for (const unsigned int process : processes)
+          {
+            sent_centers[process].push_back(image);
+            sent_center_indices[process].push_back(i);
+          }
+      }
+
+  // The moments returned for the centers are the largest messages, and the size
+  // of an MPI message is an int.
+  std::size_t message_size = 0;
+  for (const auto &[process, process_centers] : sent_centers)
+    if (process != Utilities::MPI::this_mpi_process(mpi_communicator))
+      message_size =
+        std::max(message_size, process_centers.size() * sizeof(CenterMoments));
+  message_size = Utilities::MPI::max(message_size, mpi_communicator);
+  AssertThrow(message_size < std::numeric_limits<int>::max(),
+              ExcMessage("The Anderson-Jackson filter must exchange a message "
+                         "of " +
+                         std::to_string(message_size) +
+                         " bytes, above the limit of 2 GB of MPI. Use more "
+                         "processes or a smaller filter width."));
+
+  // Moments of the received centers, in the order in which they were received.
+  std::map<unsigned int, std::vector<CenterMoments>> partial_moments;
+  CenterTree                                         center_tree;
+  {
+    std::vector<std::pair<Point<dim>, CenterMoments *>> leaves;
+    for (const auto &[process, process_centers] :
+         Utilities::MPI::some_to_some(mpi_communicator, sent_centers))
+      {
+        std::vector<CenterMoments> &process_moments = partial_moments[process];
+        process_moments.resize(process_centers.size());
+        for (unsigned int i = 0; i < process_centers.size(); ++i)
+          leaves.emplace_back(process_centers[i], &process_moments[i]);
+      }
+    center_tree = pack_rtree(leaves);
+  }
+
+  switch (filter_parameters.kernel_type)
+    {
+      case Parameters::FilterKernelType::gaussian:
+        integrate_sources<Parameters::FilterKernelType::gaussian>(
+          fluid_solution, solids, center_tree);
+        break;
+      case Parameters::FilterKernelType::spherical:
+        integrate_sources<Parameters::FilterKernelType::spherical>(
+          fluid_solution, solids, center_tree);
+        break;
+      case Parameters::FilterKernelType::wendland_c2:
+        integrate_sources<Parameters::FilterKernelType::wendland_c2>(
+          fluid_solution, solids, center_tree);
+        break;
+      default:
+        AssertThrow(false,
+                    ExcMessage("Unhandled FilterKernelType in the "
+                               "Anderson-Jackson filter."));
+    }
+
+  // The partial moments are returned in the order in which the centers were
+  // sent.
+  std::vector<CenterMoments> moments(centers.size());
+  for (const auto &[process, process_moments] :
+       Utilities::MPI::some_to_some(mpi_communicator, partial_moments))
+    {
+      const std::vector<unsigned int> &indices =
+        sent_center_indices.at(process);
+      AssertDimension(process_moments.size(), indices.size());
+      for (unsigned int i = 0; i < indices.size(); ++i)
+        for (unsigned int region = 0; region < 2; ++region)
+          moments[indices[i]][region] += process_moments[i][region];
+    }
+  return moments;
 }
 
 template <int dim>
-template <typename KernelType>
+template <Parameters::FilterKernelType kernel_type>
 void
-AndersonJacksonFilter<dim>::integrate_source_cells(
-  const KernelType                   &kernel,
-  const TargetTree                   &target_tree,
-  const DoFHandler<dim>              &fluid_dof_handler,
-  const Mapping<dim>                 &mapping,
-  const GlobalVectorType             &fluid_solution,
-  const ImmersedSolidClassifier<dim> &classifier,
-  const WallVelocities               &wall_velocities)
+AndersonJacksonFilter<dim>::integrate_sources(
+  const GlobalVectorType                         &fluid_solution,
+  const std::vector<std::shared_ptr<Shape<dim>>> &solids,
+  const CenterTree                               &center_tree)
 {
+  using BoundaryConditions::FluidDynamicsBoundaryType;
+
+  const FilterKernel<dim, kernel_type> kernel(filter_parameters.filter_width,
+                                              support_radius);
+
   const FiniteElement<dim> &fluid_fe = fluid_dof_handler.get_fe();
-
-  // The cells cut by an immersed solid are integrated with an iterated Gauss
-  // quadrature, on which the discontinuous fluid indicator is evaluated point
-  // by point.
-  const QGauss<dim>    regular_quadrature(n_quadrature_points);
-  const QIterated<dim> cut_quadrature(QGauss<1>(n_quadrature_points),
-                                      filter_parameters.cut_cell_subdivisions);
-  const UpdateFlags    update_flags =
+  const unsigned int n_points_1d = (filter_parameters.quadrature_points > 0) ?
+                                     filter_parameters.quadrature_points :
+                                     fluid_fe.base_element(0).degree + 1;
+  const UpdateFlags  update_flags =
     update_values | update_quadrature_points | update_JxW_values;
-  FEValues<dim> regular_fe_values(mapping,
-                                  fluid_fe,
-                                  regular_quadrature,
-                                  update_flags);
-  FEValues<dim> cut_fe_values(mapping, fluid_fe, cut_quadrature, update_flags);
-
-  const FEValuesExtractors::Vector velocities(0);
-  const FEValuesExtractors::Scalar pressure(dim);
-
-  // The non-periodic boundary faces are integrated to identify the filter
-  // centers whose kernel is truncated by a boundary of the domain. The
-  // velocity imposed on the walls is only integrated to extend the velocity
-  // beyond the walls.
-  const bool extend_velocity_beyond_walls =
-    filter_parameters.extend_velocity_beyond_walls && !wall_velocities.empty();
-  FEFaceValues<dim>           face_fe_values(mapping,
+  FEValues<dim> uncut_fe_values(mapping,
+                                fluid_fe,
+                                QGauss<dim>(n_points_1d),
+                                update_flags);
+  FEValues<dim> cut_fe_values(
+    mapping,
+    fluid_fe,
+    QIterated<dim>(QGauss<1>(n_points_1d),
+                   filter_parameters.cut_cell_subdivisions),
+    update_flags);
+  FEFaceValues<dim> face_fe_values(mapping,
                                    fluid_fe,
-                                   QGauss<dim - 1>(n_quadrature_points),
+                                   QGauss<dim - 1>(n_points_1d),
                                    update_quadrature_points |
                                      update_JxW_values);
-  std::vector<Tensor<1, dim>> wall_velocity_values;
 
-  // The values are zero-initialized, so that the moments of the solid cells,
-  // whose values are not evaluated, are zero.
+  // Velocity, pressure and indicator at the points of a cell or of a face.
   std::vector<Tensor<1, dim>> velocity_values;
   std::vector<double>         pressure_values;
-  std::vector<double>         fluid_indicator;
-  std::vector<unsigned int>   cutting_solids;
+  std::vector<bool>           indicator_values;
 
-  SourceBatch        batch;
-  const unsigned int batch_capacity =
-    maximum_batch_size +
-    std::max(regular_quadrature.size(), cut_quadrature.size());
-  for (unsigned int d = 0; d < dim; ++d)
-    {
-      batch.coordinates[d].reserve(batch_capacity);
-      batch.velocity_moments[d].reserve(batch_capacity);
-    }
-  batch.weights.reserve(batch_capacity);
-  batch.fluid_weights.reserve(batch_capacity);
-  batch.pressure_moments.reserve(batch_capacity);
+  std::array<SourceBatch, 2> batches;
+  const auto add_to_batch = [&](const FEValuesBase<dim> &fe_values,
+                                const unsigned int       region) {
+    SourceBatch      &batch       = batches[region];
+    const Point<dim> &first_point = fe_values.quadrature_point(0);
+    if (batch.points.size() >= maximum_batch_size ||
+        (!batch.points.empty() && batch.points.front().distance(first_point) >
+                                    maximum_batch_extent * support_radius))
+      integrate_batch(kernel, center_tree, region, batch);
 
-  const double maximum_batch_extent =
-    maximum_batch_extent_fraction * kernel.support_radius();
+    for (const unsigned int q : fe_values.quadrature_point_indices())
+      {
+        const double JxW = fe_values.JxW(q);
+        Moments      weight;
+        weight[kernel_mass_component] = JxW;
+        if (indicator_values[q])
+          {
+            for (int d = 0; d < dim; ++d)
+              weight[d] = velocity_values[q][d] * JxW;
+            weight[pressure_component]              = pressure_values[q] * JxW;
+            weight[fluid_volume_fraction_component] = JxW;
+          }
+        batch.points.push_back(fe_values.quadrature_point(q));
+        batch.weights.push_back(weight);
+      }
+  };
 
-  n_local_fluid_cells       = 0;
-  n_local_solid_cells       = 0;
-  n_local_cut_cells         = 0;
-  local_source_volume       = 0.;
-  local_source_solid_volume = 0.;
-
-  // The locally owned cells are swept in the order of the triangulation,
-  // which follows a space-filling curve, so that consecutive cells, and thus
-  // the cells of a batch, are close to each other.
+  std::vector<const Shape<dim> *> cutting_solids;
   for (const auto &cell : fluid_dof_handler.active_cell_iterators())
     {
       if (!cell->is_locally_owned())
         continue;
 
-      const CellPhase phase =
-        classifier.classify_cell(cell, mapping, cutting_solids);
-      FEValues<dim> &fe_values =
-        (phase == CellPhase::cut) ? cut_fe_values : regular_fe_values;
+      // The signed distance to a solid varies by at most the distance between
+      // two points. If it is larger than the radius of the ball that encloses
+      // the cell, the cell is either outside or inside of the solid.
+      const BoundingBox<dim> cell_box = mapping.get_bounding_box(cell);
+      const auto &[lower, upper]      = cell_box.get_boundary_points();
+      const double cell_radius =
+        0.5 * (1. + cell_size_margin) * lower.distance(upper);
+      bool is_solid = false;
+      cutting_solids.clear();
+      for (const auto &solid : solids)
+        {
+          const double distance = solid->value(cell_box.center());
+          if (distance < -cell_radius)
+            is_solid = true;
+          else if (distance <= cell_radius)
+            cutting_solids.push_back(solid.get());
+        }
+      const bool is_cut = !is_solid && !cutting_solids.empty();
+      if (is_solid)
+        ++statistics.n_solid_cells;
+      else if (is_cut)
+        ++statistics.n_cut_cells;
+      else
+        ++statistics.n_fluid_cells;
+
+      FEValues<dim> &fe_values = is_cut ? cut_fe_values : uncut_fe_values;
       fe_values.reinit(cell);
-
-      const unsigned int             n_q_points = fe_values.n_quadrature_points;
-      const std::vector<Point<dim>> &quadrature_points =
-        fe_values.get_quadrature_points();
-      const std::vector<double> &JxW = fe_values.get_JxW_values();
-
+      const unsigned int n_q_points = fe_values.n_quadrature_points;
       velocity_values.resize(n_q_points);
       pressure_values.resize(n_q_points);
-      if (phase == CellPhase::fluid)
-        {
-          ++n_local_fluid_cells;
-          fluid_indicator.assign(n_q_points, 1.);
-        }
-      else if (phase == CellPhase::solid)
-        {
-          ++n_local_solid_cells;
-          fluid_indicator.assign(n_q_points, 0.);
-        }
-      else
-        {
-          ++n_local_cut_cells;
-          classifier.fill_fluid_indicator(cutting_solids,
-                                          quadrature_points,
-                                          fluid_indicator);
-        }
+      fe_values[FEValuesExtractors::Vector(0)].get_function_values(
+        fluid_solution, velocity_values);
+      fe_values[FEValuesExtractors::Scalar(dim)].get_function_values(
+        fluid_solution, pressure_values);
 
-      // The solid cells only contribute to the kernel mass.
-      if (phase != CellPhase::solid)
-        {
-          fe_values[velocities].get_function_values(fluid_solution,
-                                                    velocity_values);
-          if (filter_parameters.filter_pressure)
-            fe_values[pressure].get_function_values(fluid_solution,
-                                                    pressure_values);
-        }
-
-      // Bounding box of the quadrature points of the cell.
-      Point<dim> cell_lower_corner = quadrature_points[0];
-      Point<dim> cell_upper_corner = quadrature_points[0];
-      for (const Point<dim> &point : quadrature_points)
-        for (unsigned int d = 0; d < dim; ++d)
-          {
-            cell_lower_corner[d] = std::min(cell_lower_corner[d], point[d]);
-            cell_upper_corner[d] = std::max(cell_upper_corner[d], point[d]);
-          }
-
-      // The batch is processed before adding the cell if the cell would make
-      // it too large or too wide.
-      if (batch.size() > 0)
-        {
-          double merged_extent = 0.;
-          for (unsigned int d = 0; d < dim; ++d)
-            merged_extent =
-              std::max(merged_extent,
-                       std::max(batch.upper_corner[d], cell_upper_corner[d]) -
-                         std::min(batch.lower_corner[d], cell_lower_corner[d]));
-          if (batch.size() + n_q_points > maximum_batch_size ||
-              merged_extent > maximum_batch_extent)
-            accumulate_batch(kernel, target_tree, batch);
-        }
-
-      if (batch.size() == 0)
-        {
-          batch.lower_corner = cell_lower_corner;
-          batch.upper_corner = cell_upper_corner;
-        }
-      else
-        for (unsigned int d = 0; d < dim; ++d)
-          {
-            batch.lower_corner[d] =
-              std::min(batch.lower_corner[d], cell_lower_corner[d]);
-            batch.upper_corner[d] =
-              std::max(batch.upper_corner[d], cell_upper_corner[d]);
-          }
-
+      indicator_values.assign(n_q_points, !is_solid);
+      if (is_cut)
+        for (const Shape<dim> *solid : cutting_solids)
+          for (unsigned int q = 0; q < n_q_points; ++q)
+            if (solid->value(fe_values.quadrature_point(q)) <= 0.)
+              indicator_values[q] = false;
       for (unsigned int q = 0; q < n_q_points; ++q)
-        {
-          const double fluid_weight = fluid_indicator[q] * JxW[q];
-          for (unsigned int d = 0; d < dim; ++d)
-            {
-              batch.coordinates[d].push_back(quadrature_points[q][d]);
-              batch.velocity_moments[d].push_back(fluid_weight *
-                                                  velocity_values[q][d]);
-            }
-          batch.weights.push_back(JxW[q]);
-          batch.fluid_weights.push_back(fluid_weight);
-          batch.pressure_moments.push_back(fluid_weight * pressure_values[q]);
+        if (!indicator_values[q])
+          statistics.solid_volume += fe_values.JxW(q);
 
-          local_source_volume += JxW[q];
-          local_source_solid_volume += JxW[q] - fluid_weight;
-        }
+      add_to_batch(fe_values, 0);
 
-      if (!cell->at_boundary())
-        continue;
-
-      // The faces on the periodic boundaries are interior faces of the
-      // periodic domain and do not truncate the kernel.
+      // The faces of the periodic boundaries do not truncate the kernel.
       for (const unsigned int f : cell->face_indices())
         {
           if (!cell->at_boundary(f) || cell->has_periodic_neighbor(f))
             continue;
 
           face_fe_values.reinit(cell, f);
-          const std::vector<Point<dim>> &face_points =
-            face_fe_values.get_quadrature_points();
+          const unsigned int n_face_q_points =
+            face_fe_values.n_quadrature_points;
 
-          wall_velocity_values.clear();
-          const auto wall =
-            extend_velocity_beyond_walls ?
-              wall_velocities.find(cell->face(f)->boundary_id()) :
-              wall_velocities.end();
-          if (wall != wall_velocities.end())
+          // The walls are the boundaries where the velocity is imposed.
+          const types::boundary_id id   = cell->face(f)->boundary_id();
+          const auto               type = boundary_conditions.type.at(id);
+          const bool               has_velocity_function =
+            type == FluidDynamicsBoundaryType::function ||
+            type == FluidDynamicsBoundaryType::function_weak;
+          const bool is_wall =
+            has_velocity_function || type == FluidDynamicsBoundaryType::noslip;
+
+          indicator_values.assign(
+            n_face_q_points,
+            is_wall && filter_parameters.extend_velocity_beyond_walls);
+          velocity_values.assign(n_face_q_points, Tensor<1, dim>());
+          pressure_values.assign(n_face_q_points, 0.);
+          if (has_velocity_function)
             {
-              wall_velocity_values.resize(face_points.size());
-              for (unsigned int q = 0; q < face_points.size(); ++q)
-                for (unsigned int d = 0; d < dim; ++d)
-                  wall_velocity_values[q][d] =
-                    wall->second->value(face_points[q], d);
+              auto &functions =
+                *boundary_conditions.navier_stokes_functions.at(id);
+              const FluidDynamicsVelocityFunctionDefined<dim> wall_velocity(
+                &functions.u, &functions.v, &functions.w);
+              for (unsigned int q = 0; q < n_face_q_points; ++q)
+                for (int d = 0; d < dim; ++d)
+                  velocity_values[q][d] =
+                    wall_velocity.value(face_fe_values.quadrature_point(q), d);
             }
 
-          accumulate_boundary_face(kernel,
-                                   target_tree,
-                                   face_points,
-                                   face_fe_values.get_JxW_values(),
-                                   wall_velocity_values);
+          add_to_batch(face_fe_values, 1);
         }
     }
 
-  accumulate_batch(kernel, target_tree, batch);
+  for (unsigned int region = 0; region < 2; ++region)
+    integrate_batch(kernel, center_tree, region, batches[region]);
 }
 
 template <int dim>
 template <typename KernelType>
 void
-AndersonJacksonFilter<dim>::accumulate_boundary_face(
-  const KernelType                  &kernel,
-  const TargetTree                  &target_tree,
-  const std::vector<Point<dim>>     &points,
-  const std::vector<double>         &weights,
-  const std::vector<Tensor<1, dim>> &wall_velocity_values)
+AndersonJacksonFilter<dim>::integrate_batch(const KernelType  &kernel,
+                                            const CenterTree  &center_tree,
+                                            const unsigned int region,
+                                            SourceBatch       &batch) const
 {
-  const bool   is_wall                = !wall_velocity_values.empty();
-  const double support_radius_squared = kernel.support_radius_squared();
-
-  Point<dim> lower_corner = points[0];
-  Point<dim> upper_corner = points[0];
-  for (const Point<dim> &point : points)
-    for (unsigned int d = 0; d < dim; ++d)
-      {
-        lower_corner[d] = std::min(lower_corner[d], point[d]);
-        upper_corner[d] = std::max(upper_corner[d], point[d]);
-      }
-
-  // Accumulate the integrals of the kernel over the face at a filter center.
-  const auto accumulate_target =
-    [&](const std::pair<Point<dim>, unsigned int> &target) {
-      const Point<dim> &center = target.first;
-      if (squared_distance_to_box(center, lower_corner, upper_corner) >=
-          support_radius_squared)
-        return;
-
-      double         boundary_weight = 0.;
-      Tensor<1, dim> wall_velocity_moment;
-      for (unsigned int q = 0; q < points.size(); ++q)
-        {
-          const double weight = kernel.value_from_squared_distance(
-                                  center.distance_square(points[q])) *
-                                weights[q];
-          boundary_weight += weight;
-          if (is_wall)
-            wall_velocity_moment += weight * wall_velocity_values[q];
-        }
-
-      FilterMoments &moments = integration_target_moments[target.second];
-      moments.boundary_weight += boundary_weight;
-      if (is_wall)
-        {
-          moments.wall_weight += boundary_weight;
-          moments.wall_velocity_moment += wall_velocity_moment;
-        }
-    };
-
-  BoundingBox<dim> search_box(std::make_pair(lower_corner, upper_corner));
-  search_box.extend(kernel.support_radius());
-  target_tree.query(boost::geometry::index::intersects(search_box),
-                    boost::make_function_output_iterator(accumulate_target));
-}
-
-template <int dim>
-template <typename KernelType>
-void
-AndersonJacksonFilter<dim>::accumulate_batch(const KernelType &kernel,
-                                             const TargetTree &target_tree,
-                                             SourceBatch      &batch)
-{
-  const unsigned int n_points = batch.size();
-  if (n_points == 0)
+  if (batch.points.empty())
     return;
 
-  const double support_radius_squared = kernel.support_radius_squared();
-
-  std::array<const double *, dim> coordinates;
-  std::array<const double *, dim> velocity_moments;
-  for (unsigned int d = 0; d < dim; ++d)
-    {
-      coordinates[d]      = batch.coordinates[d].data();
-      velocity_moments[d] = batch.velocity_moments[d].data();
-    }
-  const double *weights          = batch.weights.data();
-  const double *fluid_weights    = batch.fluid_weights.data();
-  const double *pressure_moments = batch.pressure_moments.data();
-
-  // Accumulate the contribution of every point of the batch to a filter
-  // center.
-  const auto accumulate_target =
-    [&](const std::pair<Point<dim>, unsigned int> &target) {
-      const Point<dim> &center = target.first;
-
-      // The search box also contains filter centers near its corners, which
-      // lie beyond the support radius of every point of the batch.
-      if (squared_distance_to_box(center,
-                                  batch.lower_corner,
-                                  batch.upper_corner) >= support_radius_squared)
+  const BoundingBox<dim> batch_box(batch.points);
+  const double squared_support_radius = support_radius * support_radius;
+  const auto   add_to_center =
+    [&](const std::pair<Point<dim>, CenterMoments *> &center) {
+      // The filter centers near the corners of the search box are out of reach
+      // of the whole batch.
+      const auto &[location, center_moments] = center;
+      if (batch_box.signed_distance(location) >= support_radius)
         return;
 
-      double         kernel_mass     = 0.;
-      double         fluid_volume    = 0.;
-      double         pressure_moment = 0.;
-      Tensor<1, dim> velocity_moment;
-      for (unsigned int q = 0; q < n_points; ++q)
+      Moments moments;
+      for (unsigned int q = 0; q < batch.points.size(); ++q)
         {
-          double squared_distance = 0.;
-          for (unsigned int d = 0; d < dim; ++d)
-            {
-              const double difference = center[d] - coordinates[d][q];
-              squared_distance += difference * difference;
-            }
-          const double g = kernel.value_from_squared_distance(squared_distance);
-          kernel_mass += g * weights[q];
-          fluid_volume += g * fluid_weights[q];
-          for (unsigned int d = 0; d < dim; ++d)
-            velocity_moment[d] += g * velocity_moments[d][q];
-          pressure_moment += g * pressure_moments[q];
+          const double squared_distance =
+            location.distance_square(batch.points[q]);
+          if (squared_distance < squared_support_radius)
+            moments += kernel.value(squared_distance) * batch.weights[q];
         }
-
-      FilterMoments &moments = integration_target_moments[target.second];
-      moments.kernel_mass += kernel_mass;
-      moments.fluid_volume += fluid_volume;
-      moments.velocity_moment += velocity_moment;
-      moments.pressure_moment += pressure_moment;
+      (*center_moments)[region] += moments;
     };
+  center_tree.query(bgi::intersects(batch_box.create_extended(support_radius)),
+                    boost::make_function_output_iterator(add_to_center));
 
-  BoundingBox<dim> search_box(
-    std::make_pair(batch.lower_corner, batch.upper_corner));
-  search_box.extend(kernel.support_radius());
-  target_tree.query(boost::geometry::index::intersects(search_box),
-                    boost::make_function_output_iterator(accumulate_target));
-
-  batch.clear();
+  batch.points.clear();
+  batch.weights.clear();
 }
 
 template <int dim>
 void
-AndersonJacksonFilter<dim>::exchange_partial_integrals()
+AndersonJacksonFilter<dim>::compute_filtered_fields(
+  const std::vector<CenterMoments> &moments,
+  const std::vector<CenterDoFs>    &center_dofs,
+  const AffineConstraints<double>  &constraints)
 {
-  const unsigned int this_process =
-    Utilities::MPI::this_mpi_process(mpi_communicator);
-
-  owned_target_moments.assign(owned_target_locations.size(), FilterMoments());
-
-  std::map<unsigned int, std::vector<FilterTargetContribution<dim>>>
-    contributions;
-  for (const OwnerBlock &block : owner_blocks)
-    for (unsigned int i = block.begin; i < block.end; ++i)
-      {
-        // A filter center that received no contribution lies beyond the
-        // support of the kernel of every source point of this process.
-        const FilterMoments &moments = integration_target_moments[i];
-        if (moments.kernel_mass <= 0. && moments.boundary_weight <= 0.)
-          continue;
-
-        const unsigned int owner_index = integration_target_owner_indices[i];
-        if (block.process == this_process)
-          owned_target_moments[owner_index] += moments;
-        else
-          contributions[block.process].push_back(
-            make_contribution<dim>(owner_index, moments));
-      }
-
-  for (const auto &process_contributions : contributions)
-    check_message_size(process_contributions.second);
-  const std::map<unsigned int, std::vector<FilterTargetContribution<dim>>>
-    received_contributions =
-      Utilities::MPI::some_to_some(mpi_communicator, contributions);
-
-  // The contributions are summed in the order of the ranks of the processes,
-  // so that the result does not depend on the order of arrival of the
-  // messages.
-  for (const auto &process_contributions : received_contributions)
-    for (const FilterTargetContribution<dim> &contribution :
-         process_contributions.second)
-      {
-        AssertIndexRange(contribution.owner_index, owned_target_moments.size());
-        owned_target_moments[contribution.owner_index] +=
-          unpack_contribution<FilterMoments>(contribution);
-      }
-}
-
-template <int dim>
-void
-AndersonJacksonFilter<dim>::normalize_filtered_fields()
-{
-  // Setting the vectors to zero also zeroes their ghost values, which keeps
-  // them consistent while the owned values are written.
-  filtered_fields.fluid_volume_fraction = 0.;
-  filtered_fields.solid_volume_fraction = 0.;
-  filtered_fields.kernel_mass           = 0.;
-  filtered_fields.pressure              = 0.;
-  filtered_fields.valid                 = 0.;
-  for (FieldVectorType &velocity_component : filtered_fields.velocity)
-    velocity_component = 0.;
-
-  local_minimum_kernel_mass           = std::numeric_limits<double>::max();
-  local_maximum_kernel_mass           = std::numeric_limits<double>::lowest();
-  local_minimum_fluid_volume_fraction = std::numeric_limits<double>::max();
-  local_maximum_fluid_volume_fraction = std::numeric_limits<double>::lowest();
-  n_local_undefined_averages          = 0;
-
-  for (unsigned int t = 0; t < owned_target_dofs.size(); ++t)
+  const IndexSet  &locally_owned_dofs = dof_handler.locally_owned_dofs();
+  GlobalVectorType owned_fields(locally_owned_dofs, mpi_communicator);
+  for (unsigned int i = 0; i < moments.size(); ++i)
     {
-      const FilterMoments          &moments      = owned_target_moments[t];
-      const types::global_dof_index dof          = owned_target_dofs[t];
-      const double                  kernel_mass  = moments.kernel_mass;
-      const double                  fluid_volume = moments.fluid_volume;
+      const auto &[cell_moments, boundary_moments] = moments[i];
+      const double kernel_mass  = cell_moments[kernel_mass_component];
+      const double fluid_volume = cell_moments[fluid_volume_fraction_component];
+      const double boundary_weight = boundary_moments[kernel_mass_component];
 
-      const bool has_mass = kernel_mass > 0.;
+      // The part of the kernel beyond the boundaries is attributed to each of
+      // them in proportion to the integral of the kernel over it. The part
+      // beyond the walls is filled with fluid at the velocity of the walls, so
+      // that the product of the fluid volume fraction and of the velocity
+      // remains the flux of fluid seen by the kernel.
+      Moments extended_moments = cell_moments;
+      if (boundary_weight > 0.)
+        extended_moments +=
+          std::max(0., 1. - kernel_mass) / boundary_weight * boundary_moments;
+      const double extended_fluid_volume =
+        extended_moments[fluid_volume_fraction_component];
 
-      // The part of the kernel outside of the domain, of mass 1 - M, is
-      // attributed to the walls in proportion to the integral of the kernel
-      // over the walls and over all the non-periodic boundaries, and it is
-      // filled with fluid moving at the kernel-weighted average of the wall
-      // velocity. The wall integrals are only accumulated if the velocity is
-      // extended beyond the walls. This exterior fluid is counted in the
-      // fluid volume fraction and in the weight of the velocity, so that
-      // their product remains the flux of fluid seen by the kernel.
-      const double exterior_fluid_volume = (moments.wall_weight > 0.) ?
-                                             std::max(0., 1. - kernel_mass) *
-                                               moments.wall_weight /
-                                               moments.boundary_weight :
-                                             0.;
+      const double solid_volume  = kernel_mass - fluid_volume;
+      const double total_volume  = extended_fluid_volume + solid_volume;
+      double       normalization = 1.;
+      if (total_volume > 0. &&
+          (boundary_weight <= 0. || total_volume > 1. ||
+           filter_parameters.normalize_at_domain_boundaries))
+        normalization = total_volume;
 
-      // The fluid volume never exceeds the kernel mass, since both integrate
-      // the same non-negative terms and the fluid volume omits some of them.
-      const double extended_fluid_volume = fluid_volume + exterior_fluid_volume;
-      const double solid_volume          = kernel_mass - fluid_volume;
-      const double total_volume          = kernel_mass + exterior_fluid_volume;
-
-      // Where the support of the kernel does not reach a non-periodic
-      // boundary, the kernel mass is exactly one, and its discrete value only
-      // differs from one by the quadrature error of the kernel. Dividing the
-      // volume fractions by it removes this error without changing their
-      // definition. Likewise, the mass of the kernel never exceeds one, so
-      // that any excess is a quadrature error. Otherwise, where the kernel is
-      // truncated by a boundary, this division renormalizes the kernel and is
-      // left to the user.
-      const bool reaches_boundary      = moments.boundary_weight > 0.;
-      const bool exceeds_unit_mass     = total_volume > 1.;
-      double     fluid_volume_fraction = extended_fluid_volume;
-      double     solid_volume_fraction = solid_volume;
-      if (!reaches_boundary || exceeds_unit_mass ||
-          filter_parameters.normalize_at_domain_boundaries)
+      const double fluid_volume_fraction =
+        extended_fluid_volume / normalization;
+      std::array<double, n_components> values{};
+      if (fluid_volume > minimum_fluid_fraction * kernel_mass)
         {
-          fluid_volume_fraction =
-            has_mass ? extended_fluid_volume / total_volume : 0.;
-          solid_volume_fraction = has_mass ? solid_volume / total_volume : 0.;
-        }
-
-      filtered_fields.kernel_mass(dof)           = kernel_mass;
-      filtered_fields.fluid_volume_fraction(dof) = fluid_volume_fraction;
-      filtered_fields.solid_volume_fraction(dof) = solid_volume_fraction;
-
-      // The phase averages are only defined where the kernel contains enough
-      // fluid, relative to its mass.
-      const bool is_defined =
-        has_mass && fluid_volume > 0. &&
-        fluid_volume >= filter_parameters.minimum_fluid_fraction * kernel_mass;
-      if (is_defined)
-        {
-          const double   velocity_weight = extended_fluid_volume;
-          Tensor<1, dim> velocity_moment = moments.velocity_moment;
-          if (moments.wall_weight > 0.)
-            velocity_moment += (exterior_fluid_volume / moments.wall_weight) *
-                               moments.wall_velocity_moment;
-
-          for (unsigned int d = 0; d < dim; ++d)
-            filtered_fields.velocity[d](dof) =
-              velocity_moment[d] / velocity_weight;
-          if (filter_parameters.filter_pressure)
-            filtered_fields.pressure(dof) =
-              moments.pressure_moment / fluid_volume;
-          filtered_fields.valid(dof) = 1.;
+          for (int d = 0; d < dim; ++d)
+            values[d] = extended_moments[d] / extended_fluid_volume;
+          values[pressure_component] =
+            cell_moments[pressure_component] / fluid_volume;
+          values[valid_component] = 1.;
         }
       else
-        ++n_local_undefined_averages;
+        ++statistics.n_undefined_averages;
+      values[fluid_volume_fraction_component] = fluid_volume_fraction;
+      values[kernel_mass_component]           = kernel_mass;
+      values[solid_volume_fraction_component] = solid_volume / normalization;
+      for (unsigned int c = 0; c < n_components; ++c)
+        owned_fields(center_dofs[i][c]) = values[c];
 
-      local_minimum_kernel_mass =
-        std::min(local_minimum_kernel_mass, kernel_mass);
-      local_maximum_kernel_mass =
-        std::max(local_maximum_kernel_mass, kernel_mass);
-      local_minimum_fluid_volume_fraction =
-        std::min(local_minimum_fluid_volume_fraction, fluid_volume_fraction);
-      local_maximum_fluid_volume_fraction =
-        std::max(local_maximum_fluid_volume_fraction, fluid_volume_fraction);
+      statistics.minimum_kernel_mass =
+        std::min(statistics.minimum_kernel_mass, kernel_mass);
+      statistics.maximum_kernel_mass =
+        std::max(statistics.maximum_kernel_mass, kernel_mass);
+      statistics.minimum_fluid_volume_fraction =
+        std::min(statistics.minimum_fluid_volume_fraction,
+                 fluid_volume_fraction);
+      statistics.maximum_fluid_volume_fraction =
+        std::max(statistics.maximum_fluid_volume_fraction,
+                 fluid_volume_fraction);
     }
+  owned_fields.compress(VectorOperation::insert);
+  constraints.distribute(owned_fields);
+  filtered_fields.reinit(locally_owned_dofs,
+                         DoFTools::extract_locally_relevant_dofs(dof_handler),
+                         mpi_communicator);
+  filtered_fields = owned_fields;
 
-  // The values of the hanging nodes are interpolated from the constraints.
-  for (FieldVectorType *field : {&filtered_fields.fluid_volume_fraction,
-                                 &filtered_fields.solid_volume_fraction,
-                                 &filtered_fields.kernel_mass,
-                                 &filtered_fields.pressure,
-                                 &filtered_fields.valid})
-    {
-      constraints.distribute(*field);
-      field->update_ghost_values();
-    }
-  for (FieldVectorType &velocity_component : filtered_fields.velocity)
-    {
-      constraints.distribute(velocity_component);
-      velocity_component.update_ghost_values();
-    }
-}
-
-template <int dim>
-void
-AndersonJacksonFilter<dim>::compute_statistics(const Mapping<dim> &mapping)
-{
-  statistics.n_filter_centers =
-    Utilities::MPI::sum(static_cast<types::global_dof_index>(
-                          owned_target_dofs.size()),
-                        mpi_communicator);
   statistics.n_fluid_cells =
-    Utilities::MPI::sum(n_local_fluid_cells, mpi_communicator);
+    Utilities::MPI::sum(statistics.n_fluid_cells, mpi_communicator);
   statistics.n_solid_cells =
-    Utilities::MPI::sum(n_local_solid_cells, mpi_communicator);
+    Utilities::MPI::sum(statistics.n_solid_cells, mpi_communicator);
   statistics.n_cut_cells =
-    Utilities::MPI::sum(n_local_cut_cells, mpi_communicator);
+    Utilities::MPI::sum(statistics.n_cut_cells, mpi_communicator);
   statistics.n_undefined_averages =
-    Utilities::MPI::sum(n_local_undefined_averages, mpi_communicator);
+    Utilities::MPI::sum(statistics.n_undefined_averages, mpi_communicator);
   statistics.minimum_kernel_mass =
-    Utilities::MPI::min(local_minimum_kernel_mass, mpi_communicator);
+    Utilities::MPI::min(statistics.minimum_kernel_mass, mpi_communicator);
   statistics.maximum_kernel_mass =
-    Utilities::MPI::max(local_maximum_kernel_mass, mpi_communicator);
+    Utilities::MPI::max(statistics.maximum_kernel_mass, mpi_communicator);
   statistics.minimum_fluid_volume_fraction =
-    Utilities::MPI::min(local_minimum_fluid_volume_fraction, mpi_communicator);
+    Utilities::MPI::min(statistics.minimum_fluid_volume_fraction,
+                        mpi_communicator);
   statistics.maximum_fluid_volume_fraction =
-    Utilities::MPI::max(local_maximum_fluid_volume_fraction, mpi_communicator);
-  statistics.source_volume =
-    Utilities::MPI::sum(local_source_volume, mpi_communicator);
-  statistics.source_solid_volume =
-    Utilities::MPI::sum(local_source_solid_volume, mpi_communicator);
-
-  // Integral of the solid volume fraction. For a periodic domain, it equals
-  // the volume of the solids up to discretization errors, since the kernel
-  // has unit mass, which verifies that every source point reached every
-  // filter center within its support.
-  const QGauss<dim>   quadrature(output_degree + 1);
-  FEValues<dim>       fe_values(mapping,
-                          *fe,
-                          quadrature,
-                          update_values | update_JxW_values);
-  std::vector<double> solid_volume_fraction_values(quadrature.size());
-  double              local_integral = 0.;
-  for (const auto &cell : dof_handler.active_cell_iterators())
-    {
-      if (!cell->is_locally_owned())
-        continue;
-
-      fe_values.reinit(cell);
-      fe_values.get_function_values(filtered_fields.solid_volume_fraction,
-                                    solid_volume_fraction_values);
-      for (const unsigned int q : fe_values.quadrature_point_indices())
-        local_integral += solid_volume_fraction_values[q] * fe_values.JxW(q);
-    }
+    Utilities::MPI::max(statistics.maximum_fluid_volume_fraction,
+                        mpi_communicator);
+  statistics.solid_volume =
+    Utilities::MPI::sum(statistics.solid_volume, mpi_communicator);
   statistics.solid_volume_fraction_integral =
-    Utilities::MPI::sum(local_integral, mpi_communicator);
+    GridTools::volume(dof_handler.get_triangulation(), mapping) *
+    VectorTools::compute_mean_value(mapping,
+                                    dof_handler,
+                                    QGauss<dim>(dof_handler.get_fe().degree +
+                                                1),
+                                    filtered_fields,
+                                    solid_volume_fraction_component);
 }
 
 template <int dim>
 void
 AndersonJacksonFilter<dim>::print_statistics() const
 {
-  if (filter_parameters.verbosity == Parameters::Verbosity::quiet)
-    return;
-
   announce_string(pcout, "Anderson-Jackson filter");
-  pcout << std::scientific << std::setprecision(statistics_precision);
-  if (filter_parameters.kernel_type == Parameters::FilterKernelType::gaussian)
-    {
-      pcout << statistics_label("Kernel:") << "gaussian" << std::endl;
-      pcout << statistics_label("Standard deviation:")
-            << filter_parameters.filter_width << std::endl;
-      pcout << statistics_label("Support radius:") << support_radius
-            << std::endl;
-      pcout << statistics_label("Retained mass of the gaussian:")
-            << retained_mass_fraction << std::endl;
-    }
-  else
-    {
-      pcout << statistics_label("Kernel:")
-            << ((filter_parameters.kernel_type ==
-                 Parameters::FilterKernelType::top_hat) ?
-                  "top-hat" :
-                  "wendland")
-            << std::endl;
-      pcout << statistics_label("Support radius:") << support_radius
-            << std::endl;
-    }
-  pcout << statistics_label("Polynomial degree of the filtered fields:")
-        << output_degree << std::endl;
-  pcout << statistics_label("Quadrature points per direction:")
-        << n_quadrature_points << std::endl;
-  pcout << statistics_label("Cut cell subdivisions:")
-        << filter_parameters.cut_cell_subdivisions << std::endl;
-  pcout << statistics_label("Number of filter centers:")
-        << statistics.n_filter_centers << std::endl;
-  pcout << statistics_label("Number of fluid, solid and cut cells:")
+  pcout << std::scientific << std::setprecision(6);
+  pcout << "   Number of fluid, solid and cut cells:  "
         << statistics.n_fluid_cells << " " << statistics.n_solid_cells << " "
         << statistics.n_cut_cells << std::endl;
-  pcout << statistics_label("Kernel mass (min, max):")
+  pcout << "   Kernel mass (min, max):                "
         << statistics.minimum_kernel_mass << " "
         << statistics.maximum_kernel_mass << std::endl;
-  pcout << statistics_label("Fluid volume fraction (min, max):")
+  pcout << "   Fluid volume fraction (min, max):      "
         << statistics.minimum_fluid_volume_fraction << " "
         << statistics.maximum_fluid_volume_fraction << std::endl;
-  pcout << statistics_label("Number of undefined phase averages:")
+  pcout << "   Number of undefined phase averages:    "
         << statistics.n_undefined_averages << std::endl;
-  pcout << statistics_label("Volume of the source cells:")
-        << statistics.source_volume << std::endl;
-  pcout << statistics_label("Solid volume of the source cells:")
-        << statistics.source_solid_volume << std::endl;
-  pcout << statistics_label("Integral of the solid volume fraction:")
+  pcout << "   Volume of the solids:                  "
+        << statistics.solid_volume << std::endl;
+  pcout << "   Integral of the solid volume fraction: "
         << statistics.solid_volume_fraction_integral << std::endl;
-
-  if (filter_parameters.verbosity == Parameters::Verbosity::extra_verbose)
-    {
-      // Distribution of the work among the processes: the owned filter
-      // centers, and the integrated filter centers, which include the
-      // periodic images and the halo of filter centers of the other
-      // processes.
-      const Utilities::MPI::MinMaxAvg owned_statistics =
-        Utilities::MPI::min_max_avg(
-          static_cast<double>(owned_target_dofs.size()), mpi_communicator);
-      const Utilities::MPI::MinMaxAvg integrated_statistics =
-        Utilities::MPI::min_max_avg(static_cast<double>(
-                                      integration_target_moments.size()),
-                                    mpi_communicator);
-      pcout << std::defaultfloat;
-      pcout << statistics_label("Owned filter centers per process:") << "min "
-            << owned_statistics.min << ", max " << owned_statistics.max
-            << ", average " << owned_statistics.avg << std::endl;
-      pcout << statistics_label("Integrated filter centers per process:")
-            << "min " << integrated_statistics.min << ", max "
-            << integrated_statistics.max << ", average "
-            << integrated_statistics.avg << std::endl;
-      pcout << std::scientific;
-    }
 }
 
 template <int dim>
 void
-AndersonJacksonFilter<dim>::write_output(const Mapping<dim> &mapping,
-                                         const double        time,
-                                         const unsigned int  group_files)
+AndersonJacksonFilter<dim>::write_output(
+  const SimulationControl &simulation_control) const
 {
-  TimerOutput::Scope t(computing_timer, "Write output");
+  std::vector<std::string> names(dim, "filtered_velocity");
+  names.insert(names.end(),
+               {"filtered_pressure",
+                "fluid_volume_fraction",
+                "kernel_mass",
+                "solid_volume_fraction",
+                "valid"});
+  std::vector<DataComponentInterpretation::DataComponentInterpretation>
+    interpretation(n_components,
+                   DataComponentInterpretation::component_is_scalar);
+  std::fill_n(interpretation.begin(),
+              dim,
+              DataComponentInterpretation::component_is_part_of_vector);
 
-  // The velocity is copied to a vector-valued space so that it is visualized
-  // as a vector.
-  const FESystem<dim> velocity_fe(*fe, dim);
-  DoFHandler<dim>     velocity_dof_handler(dof_handler.get_triangulation());
-  velocity_dof_handler.distribute_dofs(velocity_fe);
-  const IndexSet velocity_owned_dofs =
-    velocity_dof_handler.locally_owned_dofs();
-  FieldVectorType velocity(velocity_owned_dofs,
-                           DoFTools::extract_locally_relevant_dofs(
-                             velocity_dof_handler),
-                           mpi_communicator);
-
-  std::vector<types::global_dof_index> scalar_dof_indices(
-    fe->n_dofs_per_cell());
-  std::vector<types::global_dof_index> vector_dof_indices(
-    velocity_fe.n_dofs_per_cell());
-  for (const auto &cell : dof_handler.active_cell_iterators())
-    {
-      if (!cell->is_locally_owned())
-        continue;
-
-      cell->get_dof_indices(scalar_dof_indices);
-      cell->as_dof_handler_iterator(velocity_dof_handler)
-        ->get_dof_indices(vector_dof_indices);
-      for (unsigned int i = 0; i < scalar_dof_indices.size(); ++i)
-        for (unsigned int d = 0; d < dim; ++d)
-          {
-            const types::global_dof_index vector_dof =
-              vector_dof_indices[velocity_fe.component_to_system_index(d, i)];
-            if (velocity_owned_dofs.is_element(vector_dof))
-              velocity(vector_dof) =
-                filtered_fields.velocity[d](scalar_dof_indices[i]);
-          }
-    }
-  velocity.update_ghost_values();
-
-  // The gradient of the filtered velocity is the gradient of its finite
-  // element interpolant. The postprocessor is declared before the DataOut
-  // object, which refers to it until it is destroyed.
-  const GradientPostprocessor<dim> velocity_gradient(
-    "filtered_velocity_gradient");
-
-  DataOut<dim> data_out;
+  // The postprocessor is declared before the DataOut object that refers to it.
+  const GradientPostprocessor<dim> velocity_gradient;
+  DataOut<dim>                     data_out;
+  DataOutBase::VtkFlags            flags;
+  flags.write_higher_order_cells = dof_handler.get_fe().degree > 1;
+  data_out.set_flags(flags);
   data_out.attach_dof_handler(dof_handler);
-  data_out.add_data_vector(filtered_fields.fluid_volume_fraction,
-                           "fluid_volume_fraction");
-  data_out.add_data_vector(filtered_fields.solid_volume_fraction,
-                           "solid_volume_fraction");
-  data_out.add_data_vector(filtered_fields.kernel_mass, "kernel_mass");
-  if (filter_parameters.filter_pressure)
-    data_out.add_data_vector(filtered_fields.pressure, "filtered_pressure");
-  data_out.add_data_vector(filtered_fields.valid, "valid");
-  data_out.add_data_vector(
-    velocity_dof_handler,
-    velocity,
-    std::vector<std::string>(dim, "filtered_velocity"),
-    std::vector<DataComponentInterpretation::DataComponentInterpretation>(
-      dim, DataComponentInterpretation::component_is_part_of_vector));
-  data_out.add_data_vector(velocity_dof_handler, velocity, velocity_gradient);
+  data_out.add_data_vector(filtered_fields,
+                           names,
+                           DataOut<dim>::type_dof_data,
+                           interpretation);
+  data_out.add_data_vector(filtered_fields, velocity_gradient);
   data_out.build_patches(mapping,
-                         output_degree,
+                         simulation_control.get_number_subdivision(),
                          DataOut<dim>::curved_inner_cells);
 
-  // The output folder is created by the first process before any process
-  // writes in it.
-  if (Utilities::MPI::this_mpi_process(mpi_communicator) == 0)
-    create_output_folder(filter_parameters.output_folder);
-  const int ierr = MPI_Barrier(mpi_communicator);
-  AssertThrowMPI(ierr);
-
+  PVDHandler pvd_handler;
   write_vtu_and_pvd<dim>(pvd_handler,
                          data_out,
-                         filter_parameters.output_folder,
-                         filter_parameters.output_name,
-                         time,
-                         n_outputs,
-                         group_files,
+                         simulation_control.get_output_path(),
+                         simulation_control.get_output_name() + "_filtered",
+                         simulation_control.get_current_time(),
+                         simulation_control.get_iteration_number(),
+                         simulation_control.get_group_files(),
                          mpi_communicator);
-  ++n_outputs;
-}
-
-template <int dim>
-void
-AndersonJacksonFilter<dim>::print_timer_summary() const
-{
-  if (timer_parameters.type == Parameters::Timer::Type::none)
-    return;
-
-  announce_string(pcout, "Anderson-Jackson filter");
-  pcout << std::defaultfloat;
-  computing_timer.print_summary();
-  pcout << std::scientific;
-}
-
-template <int dim>
-typename AndersonJacksonFilter<dim>::WallVelocities
-make_wall_velocities(
-  BoundaryConditions::FluidDynamicsBoundaryConditions<dim> &boundary_conditions,
-  const double                                              time)
-{
-  typename AndersonJacksonFilter<dim>::WallVelocities wall_velocities;
-  for (const auto &[id, type] : boundary_conditions.type)
-    {
-      if (type == BoundaryConditions::FluidDynamicsBoundaryType::noslip)
-        wall_velocities[id] =
-          std::make_shared<Functions::ZeroFunction<dim>>(dim);
-      else if (type ==
-                 BoundaryConditions::FluidDynamicsBoundaryType::function ||
-               type ==
-                 BoundaryConditions::FluidDynamicsBoundaryType::function_weak)
-        {
-          BoundaryConditions::NavierStokesBoundaryFunctions<dim> &functions =
-            *boundary_conditions.navier_stokes_functions.at(id);
-          functions.u.set_time(time);
-          functions.v.set_time(time);
-          functions.w.set_time(time);
-          wall_velocities[id] =
-            std::make_shared<FluidDynamicsVelocityFunctionDefined<dim>>(
-              &functions.u, &functions.v, &functions.w);
-        }
-    }
-  return wall_velocities;
 }
 
 template class AndersonJacksonFilter<2>;
 template class AndersonJacksonFilter<3>;
-
-template AndersonJacksonFilter<2>::WallVelocities
-make_wall_velocities(
-  BoundaryConditions::FluidDynamicsBoundaryConditions<2> &boundary_conditions,
-  const double                                            time);
-template AndersonJacksonFilter<3>::WallVelocities
-make_wall_velocities(
-  BoundaryConditions::FluidDynamicsBoundaryConditions<3> &boundary_conditions,
-  const double                                            time);

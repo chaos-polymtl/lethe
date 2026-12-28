@@ -1,10 +1,8 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
-#include <core/immersed_solid_classifier.h>
 #include <core/parameters.h>
 #include <core/parameters_cfd_dem.h>
-#include <core/shape.h>
 #include <core/utilities.h>
 
 #include <fem-dem/anderson_jackson_filter.h>
@@ -18,89 +16,104 @@
 #include <deal.II/base/timer.h>
 
 #include <cstdlib>
-#include <filesystem>
+#include <exception>
 #include <iostream>
-#include <memory>
 #include <string>
-#include <vector>
 
 using namespace dealii;
 
-namespace
+/**
+ * @brief Anderson-Jackson filter of a snapshot of FluidDynamicsSharp.
+ *
+ * @tparam dim Number of spatial dimensions.
+ */
+template <int dim>
+class FluidDynamicsSharpFilter : public FluidDynamicsSharp<dim>
 {
+public:
   /**
-   * @brief Restore a lethe-fluid-sharp snapshot, filter it with the
-   * Anderson-Jackson filter and write the filtered fields.
+   * @brief Constructor.
    *
-   * @tparam dim Number of spatial dimensions.
+   * @param[in] simulation_parameters Parameters of the simulation.
    *
-   * @param[in] file_name Name of the parameter file.
-   *
-   * @param[in] pcout Output stream of the first process.
+   * @param[in] filter_parameters Parameters of the filter.
    */
-  template <int dim>
+  FluidDynamicsSharpFilter(
+    CFDDEMSimulationParameters<dim>         &simulation_parameters,
+    const Parameters::AndersonJacksonFilter &filter_parameters)
+    : FluidDynamicsSharp<dim>(simulation_parameters)
+    , filter_parameters(filter_parameters)
+  {}
+
+  /**
+   * @brief Restore the snapshot, filter it and write the filtered fields,
+   * without advancing the simulation in time.
+   */
   void
-  run(const std::string &file_name, const ConditionalOStream &pcout)
+  solve() override
   {
-    ParameterHandler                  prm;
-    CFDDEMSimulationParameters<dim>   NSparam;
-    Parameters::AndersonJacksonFilter filter_parameters;
-    NSparam.declare(prm, Parameters::get_size_of_subsections(file_name));
-    Parameters::AndersonJacksonFilter::declare_parameters(prm);
+    this->initialize_simulation();
 
-    prm.parse_input(file_name);
-    NSparam.parse(prm);
-    filter_parameters.parse_parameters(prm);
+    // The filter uses the velocity of the walls at the time of the snapshot.
+    this->update_boundary_conditions();
 
-    if (Utilities::MPI::this_mpi_process(MPI_COMM_WORLD) == 0)
-      {
-        print_comment_to_output_file(pcout, prm);
-        print_parameters_to_output_file(pcout, prm, file_name);
-      }
-
-    // The filtered fields must not overwrite the output of the simulation. The
-    // output files are named by concatenating the folder and the name.
-    const auto &simulation_control = NSparam.cfd_parameters.simulation_control;
-    AssertThrow(
-      std::filesystem::weakly_canonical(filter_parameters.output_folder +
-                                        filter_parameters.output_name) !=
-        std::filesystem::weakly_canonical(simulation_control.output_folder +
-                                          simulation_control.output_name),
-      ExcMessage("The output folder and name of the "
-                 "Anderson-Jackson filter must differ from those "
-                 "of the simulation."));
-
-    FluidDynamicsSharp<dim>    problem(NSparam);
-    AndersonJacksonFilter<dim> filter(filter_parameters,
-                                      NSparam.cfd_parameters.timer,
-                                      MPI_COMM_WORLD);
+    AndersonJacksonFilter<dim> filter(
+      filter_parameters,
+      *this->dof_handler,
+      *this->get_mapping(),
+      this->simulation_parameters.boundary_conditions);
     {
-      TimerOutput::Scope t(filter.get_computing_timer(), "Load restart");
-      problem.initialize_for_postprocessing();
+      TimerOutput::Scope timer(this->computing_timer,
+                               "Anderson-Jackson filter");
+      filter.apply(*this->present_solution, this->get_particle_shapes());
+    }
+    filter.write_output(*this->simulation_control);
+
+    if (this->simulation_parameters.timer.type != Parameters::Timer::Type::none)
+      {
+        this->pcout << std::defaultfloat;
+        this->computing_timer.print_summary();
+      }
+  }
+
+private:
+  /// Parameters of the filter.
+  const Parameters::AndersonJacksonFilter filter_parameters;
+};
+
+/**
+ * @brief Read the parameters and filter the snapshot.
+ *
+ * @tparam dim Number of spatial dimensions.
+ *
+ * @param[in] file_name Name of the parameter file.
+ *
+ * @param[in] pcout Output stream of the first process.
+ */
+template <int dim>
+void
+run(const std::string &file_name, const ConditionalOStream &pcout)
+{
+  ParameterHandler                  prm;
+  CFDDEMSimulationParameters<dim>   simulation_parameters;
+  Parameters::AndersonJacksonFilter filter_parameters;
+  simulation_parameters.declare(prm,
+                                Parameters::get_size_of_subsections(file_name));
+  Parameters::AndersonJacksonFilter::declare_parameters(prm);
+  prm.parse_input(file_name);
+  simulation_parameters.parse(prm);
+  filter_parameters.parse_parameters(prm);
+
+  if (Utilities::MPI::this_mpi_process(MPI_COMM_WORLD) == 0)
+    {
+      print_comment_to_output_file(pcout, prm);
+      print_parameters_to_output_file(pcout, prm, file_name);
     }
 
-    std::vector<std::shared_ptr<Shape<dim>>> shapes;
-    for (const auto &particle : problem.get_particles())
-      shapes.push_back(particle.shape);
-    const ShapesImmersedSolidClassifier<dim> classifier(shapes);
-
-    // Velocity imposed on the walls, at the time of the snapshot.
-    const auto wall_velocities =
-      make_wall_velocities(NSparam.cfd_parameters.boundary_conditions,
-                           problem.get_current_time());
-
-    filter.apply(problem.get_dof_handler(),
-                 problem.get_fluid_mapping(),
-                 problem.get_fluid_solution(),
-                 classifier,
-                 NSparam.cfd_parameters.boundary_conditions.periodic_boundaries,
-                 wall_velocities);
-    filter.write_output(problem.get_fluid_mapping(),
-                        problem.get_current_time(),
-                        simulation_control.group_files);
-    filter.print_timer_summary();
-  }
-} // namespace
+  FluidDynamicsSharpFilter<dim> problem(simulation_parameters,
+                                        filter_parameters);
+  problem.solve();
+}
 
 int
 main(int argc, char *argv[])

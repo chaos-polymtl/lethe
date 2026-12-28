@@ -43,28 +43,6 @@ public:
   solve() override;
 
   /**
-   * @brief Restore the simulation state without entering the time loop. The
-   * mesh, the degrees of freedom, the velocity-pressure solution and the
-   * immersed-boundary particles are restored from the checkpoint when the
-   * simulation is restarted, and are otherwise established from the initial
-   * conditions, exactly as solve() does before its first time step. This is
-   * meant for post-processing applications that consume a Sharp-IB snapshot.
-   */
-  void
-  initialize_for_postprocessing();
-
-  /**
-   * @brief Return the immersed-boundary particles in their current state.
-   *
-   * @return Constant reference to the vector of immersed-boundary particles.
-   */
-  const std::vector<IBParticle<dim>> &
-  get_particles() const
-  {
-    return particles;
-  }
-
-  /**
    * @brief Call for the assembly of the matrix.
    */
   void
@@ -84,16 +62,23 @@ public:
   }
 
 
-private:
+protected:
   /**
-   * @brief Initialize the simulation up to, but excluding, the time loop. The
-   * mesh is read, the particles are defined, the degrees of freedom are set up
-   * and the initial condition is set (or the checkpoint is read). This is
-   * shared by solve() and initialize_for_postprocessing().
+   * @brief Read the mesh, define the particles, set up the degrees of freedom
+   * and set the initial condition or read the checkpoint.
    */
   void
   initialize_simulation();
 
+  /**
+   * @brief Return the shapes of the particles.
+   *
+   * @return Shapes of the particles, in the order of the particles.
+   */
+  std::vector<std::shared_ptr<Shape<dim>>>
+  get_particle_shapes() const;
+
+private:
   /**
    * @brief Assemble the local matrix for a given cell.
    *

@@ -1,39 +1,82 @@
 
-DEAL::Gaussian kernel, dim = 2
-DEAL::  kernel mass at the middle            : 1.000426e+00
-DEAL::  face to middle kernel mass ratio     : 5.000000e-01
-DEAL::  corner to middle kernel mass ratio   : 2.500000e-01
-DEAL::  velocity is recovered                : true
-DEAL::  pressure is recovered                : true
-DEAL::  undefined phase averages             : 0
-DEAL::  renormalized fluid fraction is one   : true
-DEAL::  renormalized solid fraction is zero  : true
-DEAL::Top-hat kernel, dim = 2
-DEAL::  kernel mass at the middle            : 1.008534e+00
-DEAL::  face to middle kernel mass ratio     : 5.000000e-01
-DEAL::  corner to middle kernel mass ratio   : 2.500000e-01
-DEAL::  velocity is recovered                : true
-DEAL::  pressure is recovered                : true
-DEAL::  undefined phase averages             : 0
-DEAL::  renormalized fluid fraction is one   : true
-DEAL::  renormalized solid fraction is zero  : true
-DEAL::Gaussian kernel, dim = 3
-DEAL::  kernel mass at the middle            : 9.988220e-01
-DEAL::  face to middle kernel mass ratio     : 5.000000e-01
-DEAL::  edge to middle kernel mass ratio     : 2.500000e-01
-DEAL::  corner to middle kernel mass ratio   : 1.250000e-01
-DEAL::  velocity is recovered                : true
-DEAL::  pressure is recovered                : true
-DEAL::  undefined phase averages             : 0
-DEAL::  renormalized fluid fraction is one   : true
-DEAL::  renormalized solid fraction is zero  : true
-DEAL::Top-hat kernel, dim = 3
-DEAL::  kernel mass at the middle            : 1.036165e+00
-DEAL::  face to middle kernel mass ratio     : 5.000000e-01
-DEAL::  edge to middle kernel mass ratio     : 2.500000e-01
-DEAL::  corner to middle kernel mass ratio   : 1.250000e-01
-DEAL::  velocity is recovered                : true
-DEAL::  pressure is recovered                : true
-DEAL::  undefined phase averages             : 0
-DEAL::  renormalized fluid fraction is one   : true
-DEAL::  renormalized solid fraction is zero  : true
+DEAL::2D, sphere, spherical kernel, cut cell subdivisions 1
+DEAL::  Fluid, solid and cut cells:        204 16 36
+DEAL::  Volume of the solid (exact):       0.1210938 (0.1256637)
+DEAL::  Integral of the solid fraction:    0.1210938
+DEAL::  Solid fraction at 0.000000 (exact): 0.3163265 (0.3265306)
+DEAL::  Solid fraction at 0.2500000 (exact): 0.2397959 (0.2460507)
+DEAL::  Undefined averages:                0
+DEAL::  Velocity and pressure recovered:   yes
+DEAL::2D, rotated box, spherical kernel, cut cell subdivisions 1
+DEAL::  Fluid, solid and cut cells:        198 22 36
+DEAL::  Volume of the solid (exact):       0.1484375 (0.1500000)
+DEAL::  Integral of the solid fraction:    0.1484375
+DEAL::  Solid fraction at 0.000000 (exact): 0.3877551 (0.3897672)
+DEAL::  Undefined averages:                0
+DEAL::  Velocity and pressure recovered:   yes
+DEAL::2D, sphere, spherical kernel, cut cell subdivisions 4
+DEAL::  Fluid, solid and cut cells:        204 16 36
+DEAL::  Volume of the solid (exact):       0.1254883 (0.1256637)
+DEAL::  Integral of the solid fraction:    0.1257882
+DEAL::  Solid fraction at 0.000000 (exact): 0.3278061 (0.3265306)
+DEAL::  Solid fraction at 0.2500000 (exact): 0.2468979 (0.2460507)
+DEAL::  Undefined averages:                0
+DEAL::  Velocity and pressure recovered:   yes
+DEAL::2D, rotated box, spherical kernel, cut cell subdivisions 4
+DEAL::  Fluid, solid and cut cells:        198 22 36
+DEAL::  Volume of the solid (exact):       0.1500244 (0.1500000)
+DEAL::  Integral of the solid fraction:    0.1503133
+DEAL::  Solid fraction at 0.000000 (exact): 0.3924010 (0.3897672)
+DEAL::  Undefined averages:                0
+DEAL::  Velocity and pressure recovered:   yes
+DEAL::2D, sphere, gaussian kernel, cut cell subdivisions 4
+DEAL::  Fluid, solid and cut cells:        204 16 36
+DEAL::  Volume of the solid (exact):       0.1254883 (0.1256637)
+DEAL::  Integral of the solid fraction:    0.1254905
+DEAL::  Solid fraction at 0.000000 (exact): 0.8661815 (0.8665603)
+DEAL::  Undefined averages:                0
+DEAL::  Velocity and pressure recovered:   yes
+DEAL::3D, sphere, spherical kernel, cut cell subdivisions 1
+DEAL::  Fluid, solid and cut cells:        456 0 56
+DEAL::  Volume of the solid (exact):       0.03320312 (0.03351032)
+DEAL::  Integral of the solid fraction:    0.03320313
+DEAL::  Solid fraction at 0.000000 (exact): 0.1954023 (0.1865889)
+DEAL::  Solid fraction at 0.2500000 (exact): 0.1436782 (0.1416910)
+DEAL::  Undefined averages:                0
+DEAL::  Velocity and pressure recovered:   yes
+DEAL::3D, rotated box, spherical kernel, cut cell subdivisions 1
+DEAL::  Fluid, solid and cut cells:        436 0 76
+DEAL::  Volume of the solid (exact):       0.02929688 (0.03000000)
+DEAL::  Integral of the solid fraction:    0.02929687
+DEAL::  Solid fraction at 0.000000 (exact): 0.1724138 (0.1670431)
+DEAL::  Undefined averages:                0
+DEAL::  Velocity and pressure recovered:   yes
+DEAL::3D, sphere, spherical kernel, cut cell subdivisions 4
+DEAL::  Fluid, solid and cut cells:        456 0 56
+DEAL::  Volume of the solid (exact):       0.03344727 (0.03351032)
+DEAL::  Integral of the solid fraction:    0.03485690
+DEAL::  Solid fraction at 0.000000 (exact): 0.1974775 (0.1865889)
+DEAL::  Solid fraction at 0.2500000 (exact): 0.1473293 (0.1416910)
+DEAL::  Undefined averages:                0
+DEAL::  Velocity and pressure recovered:   yes
+DEAL::3D, rotated box, spherical kernel, cut cell subdivisions 4
+DEAL::  Fluid, solid and cut cells:        436 0 76
+DEAL::  Volume of the solid (exact):       0.02999878 (0.03000000)
+DEAL::  Integral of the solid fraction:    0.03118570
+DEAL::  Solid fraction at 0.000000 (exact): 0.1700251 (0.1670431)
+DEAL::  Undefined averages:                0
+DEAL::  Velocity and pressure recovered:   yes
+DEAL::3D, sphere, gaussian kernel, cut cell subdivisions 4
+DEAL::  Fluid, solid and cut cells:        456 0 56
+DEAL::  Volume of the solid (exact):       0.03344727 (0.03351032)
+DEAL::  Integral of the solid fraction:    0.03347297
+DEAL::  Solid fraction at 0.000000 (exact): 0.7440823 (0.7434232)
+DEAL::  Undefined averages:                0
+DEAL::  Velocity and pressure recovered:   yes
+DEAL::2D, large sphere, spherical kernel, cut cell subdivisions 4
+DEAL::  Fluid, solid and cut cells:        92 96 68
+DEAL::  Volume of the solid (exact):       0.5034180 (0.5026548)
+DEAL::  Integral of the solid fraction:    0.5036853
+DEAL::  Solid fraction at 0.000000 (exact): 1.000000 (1.000000)
+DEAL::  Undefined averages:                69
+DEAL::  Velocity, pressure and valid at the center: 0.000000 0.000000 0.000000
