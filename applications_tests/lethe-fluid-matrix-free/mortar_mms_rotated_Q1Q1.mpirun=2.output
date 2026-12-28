@@ -1,0 +1,50 @@
+Running on 2 MPI rank(s)...
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    3.200000e-01 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+   Number of active cells:       320
+   Number of degrees of freedom: 1107
+   Volume of triangulation:      4.000000e+00
+
+*****************************
+Steady iteration:        1/3
+*****************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    3.200000e-01 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+
+*****************************
+Steady iteration:        2/3
+*****************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    3.200000e-01 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+   Number of active cells:       1280
+   Number of degrees of freedom: 4131
+   Volume of triangulation:      4.000000e+00
+
+*****************************
+Steady iteration:        3/3
+*****************************
+-----------------
+Mortar Interface
+-----------------
+Rotor grid angle:    3.200000e-01 rad 
+Rotor grid velocity: 0.000000e+00 rad/time 
+
+   Number of active cells:       5120
+   Number of degrees of freedom: 15939
+   Volume of triangulation:      4.000000e+00
+cells  error_velocity    error_pressure   
+  320 1.348406e-01    - 5.515455e-01    - 
+ 1280 3.649400e-02 1.89 2.091261e-01 1.40 
+ 5120 9.361255e-03 1.96 7.117970e-02 1.55 

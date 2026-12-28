@@ -1780,21 +1780,6 @@ MFNavierStokesPreconditionGMGBase<dim, MGNumber>::reinit(
 
           this->create_level_operator(level);
 
-          // On the coarsest level, if the level is discretized with Q1
-          // elements, skip the mortar coupling and assemble the operator as if
-          // mortar was not enabled. The mortar contribution is therefore only
-          // neglected on this particular level.
-          const bool coarsest_level_uses_q1_interpolation =
-            (level == this->minlevel) &&
-            (levels[level].second == 1 ||
-             this->simulation_parameters.linear_solver
-               .at(PhysicsID::fluid_dynamics)
-               .mg_use_fe_q_iso_q1);
-
-          const bool enable_mortar_on_level =
-            this->simulation_parameters.mortar_parameters.enable &&
-            !coarsest_level_uses_q1_interpolation;
-
           this->mg_operators[level]->reinit(
             *level_mapping,
             level_dof_handler,
@@ -1812,14 +1797,19 @@ MFNavierStokesPreconditionGMGBase<dim, MGNumber>::reinit(
               .mg_enable_hessians_jacobian,
             // The residual is never evaluated on the multigrid levels
             false,
-            enable_mortar_on_level);
+            this->simulation_parameters.mortar_parameters.enable);
 
           this->mg_setup_timer.leave_subsection("Set up operators");
 
           // If enabled, create mortar operators
-          if (enable_mortar_on_level)
+          if (this->simulation_parameters.mortar_parameters.enable)
             {
               this->mg_setup_timer.enter_subsection("Set up mortar operators");
+
+              // The mortar interface is always integrated with a Gauss
+              // quadrature, also when the level uses FE_Q_iso_Q1 elements
+              const QGauss<dim> mortar_quadrature(
+                level_dof_handler.get_fe().degree + 1);
 
               // Manager
               if (this->simulation_parameters.mortar_parameters
@@ -1827,7 +1817,7 @@ MFNavierStokesPreconditionGMGBase<dim, MGNumber>::reinit(
                   Parameters::Mortar<dim>::InterfaceType::circular)
                 this->mg_operators[level]->mortar_manager_mf =
                   std::make_shared<MortarManagerCircle<dim>>(
-                    quadrature_mg,
+                    mortar_quadrature,
                     *level_mapping,
                     level_dof_handler,
                     this->simulation_parameters.mortar_parameters);
@@ -1836,7 +1826,7 @@ MFNavierStokesPreconditionGMGBase<dim, MGNumber>::reinit(
                        Parameters::Mortar<dim>::InterfaceType::linear)
                 this->mg_operators[level]->mortar_manager_mf =
                   std::make_shared<MortarManagerLinear<dim>>(
-                    quadrature_mg,
+                    mortar_quadrature,
                     *level_mapping,
                     level_dof_handler,
                     this->simulation_parameters.mortar_parameters);

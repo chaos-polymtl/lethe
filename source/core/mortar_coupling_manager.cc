@@ -1927,7 +1927,9 @@ NavierStokesCouplingEvaluationSIPG<dim, Number>::
                                      const double           kinematic_viscosity)
   : fe_sub_u(dof_handler.get_fe().base_element(
                dof_handler.get_fe().component_to_base_index(0).first),
-             dim)
+             dim,
+             FE_Nothing<dim>(),
+             1)
   , fe_sub_p(dof_handler.get_fe().base_element(
                dof_handler.get_fe().component_to_base_index(dim).first),
              1)
