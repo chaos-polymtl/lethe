@@ -348,7 +348,7 @@ The cross section of the cylinder is a structured O-grid, designed so that its c
 
 The following figure shows the coarse cross section of the middle section, for the ``grid arguments`` given above, and the arguments that set each of its parts. The dotted circle is the lateral wall: the faces of the coarse mesh that lie on it are flat, and they follow the wall once the mesh is refined.
 
-.. figure:: images/mesh_pipe_waveguide_cross_section.png
+.. figure:: images/mesh_pipe_waveguide_cross_section.svg
     :alt: Cross section of the pipe_and_waveguide mesh, with its O-grid and its grid arguments
     :align: center
     :width: 90%
