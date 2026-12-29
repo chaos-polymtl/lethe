@@ -8,8 +8,8 @@ In unresolved CFD-DEM simulations with thermal particles (``lethe-fluid-particle
 
 The effective properties depend on the void fraction and on the temperature. Since the energy equation of the fluid is not solved, both phases are evaluated at the temperature of the particles projected on the mesh with the Quadrature Centered Method (QCM).
 
-Particles Contributions at the Quadrature Points
-------------------------------------------------------
+Particle Contributions at the Quadrature Points
+-----------------------------------------------
 
 The power is shared at the quadrature points :math:`\mathbf{x}_q` of the QCM (see :ref:`unresolved-cfd-dem-void-fraction`). The figure below shows the quantities involved.
 
@@ -19,7 +19,7 @@ The power is shared at the quadrature points :math:`\mathbf{x}_q` of the QCM (se
 
    Left: cell :math:`K`, the cells :math:`\mathcal{N}(K)` that share a vertex with it, and the averaging sphere :math:`\Omega_g` of radius :math:`r_0` (the kernel length) centered at a quadrature point :math:`\mathbf{x}_q` of :math:`K`. Right: zoom on :math:`K`, with its :math:`2 \times 2` Gauss points and the volume :math:`J_q` that :math:`\mathbf{x}_q` represents. Particle :math:`i` is cut by the sphere and particle :math:`j` lies entirely inside it.
 
-The kernel value :math:`\mathcal{V}_{iq}` of particle :math:`i` at :math:`\mathbf{x}_q` is the weighted volume of the particle inside the averaging sphere for the kernel (:math:`\mathcal{V}_{jq} = V_{\mathrm{p},j} g(\lVert \mathbf{x}_q - \mathbf{x}_j \rVert)` in the figure). With :math:`J_q = w_q|J|`, the weighted Jacobi determinant of the transformation from the reference element to the physical element, the contribution of particle :math:`i` to the solid fraction at :math:`\mathbf{x}_q` is:
+The kernel value :math:`\mathcal{V}_{iq}` of particle :math:`i` at :math:`\mathbf{x}_q` is the weighted volume of the particle inside the averaging sphere for the kernel (:math:`\mathcal{V}_{jq} = V_{\mathrm{p},j} g(\lVert \mathbf{x}_q - \mathbf{x}_j \rVert)` in the figure, with :math:`g` being the kernel function). With :math:`J_q = w_q|J|`, the weighted Jacobian determinant of the transformation from the reference element to the physical element, the contribution of particle :math:`i` to the solid fraction at :math:`\mathbf{x}_q` is:
 
 .. math::
     \phi_{iq} = \frac{V_{\mathrm{p},i}\, \mathcal{V}_{iq}}{\sum_{q'} \mathcal{V}_{iq'} J_{q'}} = V_{\mathrm{p},i}\, k_r(\lVert \mathbf{x}_q - \mathbf{x}_i \rVert)
@@ -67,7 +67,7 @@ The heat sources are calculated at every CFD time step, after the void fraction 
 
 #. For each quadrature point of the locally owned cells, :math:`P_q` and :math:`W_q` are calculated. The powers per unit weight:
 
-   .. :math::
+   .. math::
        R^E_q = \varepsilon_0 |\mathbf{E}(\mathbf{x}_q)|^2 P_q / W_q, \qquad \text{and} \qquad R^H_q = \mu_0 |\mathbf{H}(\mathbf{x}_q)|^2 P_q / W_q,
 
    are stored, and are zero if :math:`W_q = 0`.
@@ -77,7 +77,7 @@ The heat sources are calculated at every CFD time step, after the void fraction 
    .. math::
        Q_i = \varepsilon''_i \sum_q \phi_{iq} R^E_q + \mu''_i \sum_q \phi_{iq} R^H_q
 
-   where the sums run over the quadrature points of the cell of the particle and of its neighboring cells. 
+   where the sums run over the quadrature points of the cell of the particle and of its neighboring cells.
 
 #. :math:`Q_i` is added to the heat source of the particle, which the DEM integrates at each DEM time step of the CFD time step.
 
