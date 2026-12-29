@@ -1771,19 +1771,19 @@ ParticleProjector<dim, PropertiesIndex>::
 
       // The power dissipated by the electromagnetic fields around each QCM
       // quadrature point x_q is shared between the particles whose filter
-      // covers x_q. Particle j receives the fraction w_jq / D_q, where its
+      // covers x_q. Particle j receives the fraction w_jq / W_q, where its
       // weight w_jq = (Im eps_j e_q + Im mu_j h_q) phi_jq is proportional to
       // the power per unit volume its material would dissipate in the fields at
       // x_q (e_q = eps_0 |E|^2, h_q = mu_0 |H|^2, the electromagnetic energy
       // densities), times its contribution phi_jq to the solid fraction at x_q,
-      // and D_q = sum_j w_jq. phi_jq is the term summed by the QCM void
+      // and W_q = sum_j w_jq. phi_jq is the term summed by the QCM void
       // fraction, 1 - eps_q = sum_j phi_jq. It equals V_jq / J_q, where V_jq is
       // the volume of particle j attributed to x_q and J_q = JxW(q). Since J_q
       // is the same for all the particles at x_q, weighting by phi_jq or by
-      // V_jq gives the same fraction w_jq / D_q. Since the material properties
+      // V_jq gives the same fraction w_jq / W_q. Since the material properties
       // of a particle do not depend on x_q, its share is calculated in a second
       // pass from the electric and magnetic powers per unit weight
-      // R^E_q = e_q P_q / D_q and R^H_q = h_q P_q / D_q. This first pass
+      // R^E_q = e_q P_q / W_q and R^H_q = h_q P_q / W_q. This first pass
       // calculates R^E_q and R^H_q on the locally owned cells.
       const unsigned int n_q_points = quadrature->size();
 
@@ -1968,7 +1968,7 @@ ParticleProjector<dim, PropertiesIndex>::
                 fe_values_electromagnetics.JxW(q);
               dissipated_power += point_dissipated_power;
 
-              // D_q, the sum of the weights of the particles, locally owned or
+              // W_q, the sum of the weights of the particles, locally owned or
               // ghost, whose filter covers the quadrature point
               double total_weight = 0.;
               for (const auto &neighbor : active_neighbors)
@@ -2045,16 +2045,15 @@ ParticleProjector<dim, PropertiesIndex>::
       // dissipated power,
       // Q_i = Im eps_i sum_q phi_iq R^E_q + Im mu_i sum_q phi_iq R^H_q,
       // where the sums run over the quadrature points of the cells around the
-      // cell of the particle. These are the quadrature points whose D_q
+      // cell of the particle. These are the quadrature points whose W_q
       // includes the particle, since a cell is around another one if and only
       // if the latter is around the former. The filter length, the solid
       // fraction contribution phi_iq and the imaginary parts of the
       // permittivity and permeability of the particle are calculated exactly
-      // as in the first pass, so that
-      // the powers given to the particles sum to the power dissipated at the
-      // quadrature points covered by particles. Ghost particles are not
-      // written, since each process integrates the temperature of its own
-      // particles.
+      // as in the first pass, so that the powers given to the particles sum
+      // to the power dissipated at the quadrature points covered by
+      // particles. Ghost particles are not written, since each process
+      // integrates the temperature of its own particles.
       double power_given_to_particles = 0.;
 
       FEValues<dim> fe_values_quadrature_points(*mapping,

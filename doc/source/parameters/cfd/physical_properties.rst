@@ -393,7 +393,7 @@ In the fluid region (``material_id=0``), the time-harmonic Maxwell solver then u
 
 .. warning::
   * The ``bruggeman`` model depends on the void fraction, which is only available with the volume-averaged Navier-Stokes (VANS) solvers.
-  * Temperature-dependent electromagnetic properties (``polynomial`` models) are not supported yet for the fluid and the unresolved dispersed phase of a ``fluid_dispersed_phase`` interaction.
+  * Temperature-dependent electromagnetic properties (``polynomial`` models) of the fluid and of the unresolved dispersed phase of a ``fluid_dispersed_phase`` interaction are only supported in ``lethe-fluid-particles`` and ``lethe-fluid-particles-matrix-free`` with thermal particles (``solver type = dem_mp``). They are then evaluated at the projected temperature of the particles (see :ref:`particle-microwave-heating`).
 
 .. _immersed solid models:
 

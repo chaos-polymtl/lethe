@@ -560,10 +560,12 @@ public:
    * it to its heat source term property. It is the reverse operation of the QCM
    * projection: the power dissipated by the electromagnetic fields at each QCM
    * quadrature point is shared between the particles whose filter covers that
-   * point, in proportion to the power their material would dissipate in the
-   * fields at that point. The sum of the heat
-   * sources of the particles is therefore the power dissipated in the mixture.
-   * Only thermal particles (solver type = dem_mp) have a heat source term.
+   * point, in proportion to the power per unit volume their material would
+   * dissipate in the fields at that point, times their contribution to the
+   * solid fraction there. The sum of the heat sources of the particles is
+   * therefore the power dissipated in the mixture, except at the quadrature
+   * points that no particle covers, where it is lost. Only thermal particles
+   * (solver type = dem_mp) have a heat source term.
    *
    * @param[in] electromagnetics_dof_handler DoFHandler of the interior
    * electromagnetic fields of the time-harmonic Maxwell solver.
