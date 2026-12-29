@@ -350,7 +350,7 @@ The following animation shows what to expect for the temperature of the particle
 .. raw:: html
 
     <div style="display: flex; justify-content: center;">
-      <iframe width="560" height="450" src="https://www.youtube.com/embed/JqO7VupJA4g" frameborder="0" allowfullscreen></iframe>
+      <iframe width="560" height="450" src="https://www.youtube.com/embed/KR8s5RLqT7c?si=mjMJLYKAsNToX1AA" frameborder="0" allowfullscreen></iframe>
     </div>
 
 
