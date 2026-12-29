@@ -43,24 +43,24 @@ Powers in W, positive net powers enter the domain.
 Boundaries:
 boundary  type                              incident              outgoing                 cross          net entering
 0         pec                                      -                     -                     -    0.000000000000e+00
-1         pec                                      -                     -                     -   -2.030892212355e-16
+1         pec                                      -                     -                     -   -2.032130985964e-16
 2         pec                                      -                     -                     -    0.000000000000e+00
-3         pec                                      -                     -                     -    5.168169099913e-18
-4         waveguide_port          1.000000000000e+03    2.930391096044e-02   -6.953571550957e-06    9.999706891355e+02
-5         impedance_boundary      0.000000000000e+00    9.998007614656e+02    0.000000000000e+00   -9.998007614656e+02
+3         pec                                      -                     -                     -    3.870199753435e-18
+4         waveguide_port          1.000000000000e+03    2.880493741401e-02   -8.037263020814e-09    9.999711950545e+02
+5         impedance_boundary      0.000000000000e+00    9.998104784795e+02    0.000000000000e+00   -9.998104784795e+02
 
 Materials:
 material                absorbed         % of incident
-0             6.430254875029e-01                 0.064 %
+0             6.340577550144e-01                 0.063 %
 
 Balance (percentages of the incident power):
   incident                                            1.000000000000e+03  100.000 %
-  reflected (outgoing, excited Robin boundaries)      2.930391096044e-02  0.003 %
-  transmitted (outgoing, other Robin boundaries)      9.998007614656e+02  99.980 %
-  cross power (lossy Robin boundaries)               -6.953571550957e-06  -0.000 %
-  imposed (non-Robin boundaries)                     -1.979210521355e-16  -0.000 %
-  absorbed                                            6.430254875029e-01  0.064 %
-  imbalance                                          -4.730978176812e-01  -0.047 %
+  reflected (outgoing, excited Robin boundaries)      2.880493741401e-02  0.003 %
+  transmitted (outgoing, other Robin boundaries)      9.998104784795e+02  99.981 %
+  cross power (lossy Robin boundaries)               -8.037263020814e-09  -0.000 %
+  imposed (non-Robin boundaries)                     -1.993428988429e-16  -0.000 %
+  absorbed                                            6.340577550144e-01  0.063 %
+  imbalance                                          -4.733411799558e-01  -0.047 %
 
 ----
 DEM
@@ -81,11 +81,11 @@ Finished 20 DEM iterations
 Particle energy balance
 ------------------------
 | Quantity                                        | Value              | 
-| Electromagnetic power dissipated in the mixture | 6.430254874736e-01 | 
-| Electromagnetic power lost                      | 3.894918646504e-03 | 
-| Electromagnetic power given to the particles    | 6.391305688271e-01 | 
-| Sum of the particle heat sources                | 6.391305688271e-01 | 
-| Rate of change of the particle thermal energy   | 6.391305688283e-01 | 
+| Electromagnetic power dissipated in the mixture | 6.340577549856e-01 | 
+| Electromagnetic power lost                      | 6.543054834519e-03 | 
+| Electromagnetic power given to the particles    | 6.275147001511e-01 | 
+| Sum of the particle heat sources                | 6.275147001511e-01 | 
+| Rate of change of the particle thermal energy   | 6.275147001524e-01 | 
 ---------------------------------------------------------------
 Global continuity equation error: 0.000000000000e+00 s^-1
 Max local continuity error: 0.000000000000e+00 s^-1
@@ -117,11 +117,11 @@ Finished 20 DEM iterations
 Particle energy balance
 ------------------------
 | Quantity                                        | Value              | 
-| Electromagnetic power dissipated in the mixture | 6.434866217983e-01 | 
-| Electromagnetic power lost                      | 3.881368217563e-03 | 
-| Electromagnetic power given to the particles    | 6.396052535807e-01 | 
-| Sum of the particle heat sources                | 6.396052535807e-01 | 
-| Rate of change of the particle thermal energy   | 6.396052535820e-01 | 
+| Electromagnetic power dissipated in the mixture | 6.342270882673e-01 | 
+| Electromagnetic power lost                      | 7.046945642899e-03 | 
+| Electromagnetic power given to the particles    | 6.271801426244e-01 | 
+| Sum of the particle heat sources                | 6.271801426244e-01 | 
+| Rate of change of the particle thermal energy   | 6.271801426259e-01 | 
 ---------------------------------------------------------------
 Global continuity equation error: 0.000000000000e+00 s^-1
 Max local continuity error: 0.000000000000e+00 s^-1

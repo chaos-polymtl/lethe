@@ -1726,6 +1726,14 @@ ParticleProjector<dim, PropertiesIndex>::
                                                angular_frequency,
                                                vacuum_permittivity,
                                                vacuum_permeability);
+      case Parameters::QCMFilterType::wendland_c2:
+        return calculate_particle_electromagnetic_heat_source_impl<
+          Parameters::QCMFilterType::wendland_c2>(electromagnetics_dof_handler,
+                                                  electromagnetics_solution,
+                                                  physical_properties_manager,
+                                                  angular_frequency,
+                                                  vacuum_permittivity,
+                                                  vacuum_permeability);
       default:
         AssertThrow(
           false,
@@ -1764,14 +1772,19 @@ ParticleProjector<dim, PropertiesIndex>::
       // The power dissipated by the electromagnetic fields around each QCM
       // quadrature point x_q is shared between the particles whose filter
       // covers x_q. Particle j receives the fraction w_jq / D_q, where its
-      // weight w_jq = (Im eps_j e_q + Im mu_j h_q) V_jq is the power its
-      // material would dissipate in the fields at x_q (e_q = eps_0 |E|^2,
-      // h_q = mu_0 |H|^2, the electromagnetic energy densities) times its
-      // volume share V_jq, and D_q = sum_j w_jq. Since the material properties
+      // weight w_jq = (Im eps_j e_q + Im mu_j h_q) phi_jq is proportional to
+      // the power per unit volume its material would dissipate in the fields at
+      // x_q (e_q = eps_0 |E|^2, h_q = mu_0 |H|^2, the electromagnetic energy
+      // densities), times its contribution phi_jq to the solid fraction at x_q,
+      // and D_q = sum_j w_jq. phi_jq is the term summed by the QCM void
+      // fraction, 1 - eps_q = sum_j phi_jq. It equals V_jq / J_q, where V_jq is
+      // the volume of particle j attributed to x_q and J_q = JxW(q). Since J_q
+      // is the same for all the particles at x_q, weighting by phi_jq or by
+      // V_jq gives the same fraction w_jq / D_q. Since the material properties
       // of a particle do not depend on x_q, its share is calculated in a second
-      // pass from the electric and magnetic powers per unit weight R^E_q = E_q
-      // P_q / D_q and R^H_q = H_q P_q / D_q. This first pass calculates R^E_q
-      // and R^H_q on the locally owned cells.
+      // pass from the electric and magnetic powers per unit weight
+      // R^E_q = e_q P_q / D_q and R^H_q = h_q P_q / D_q. This first pass
+      // calculates R^E_q and R^H_q on the locally owned cells.
       const unsigned int n_q_points = quadrature->size();
 
       // The mapping and the quadrature of the QCM are used for all fields, so
@@ -1976,11 +1989,10 @@ ParticleProjector<dim, PropertiesIndex>::
                       if (filter_value == 0.)
                         continue;
 
-                      // V_jq: the filter value normalized by the volumetric
-                      // contribution of the particle, so that the volume
-                      // shares of a particle sum to its volume (as in the
-                      // calculation of the void fraction)
-                      const double particle_volume_ratio =
+                      // phi_jq: the contribution of the particle to the solid
+                      // fraction at x_q, calculated as in the QCM void
+                      // fraction (solid_fraction_in_kernel)
+                      const double solid_fraction_contribution =
                         (M_PI * Utilities::fixed_power<dim>(r_particle * 2.0) /
                          (2 * dim)) /
                         particle_properties
@@ -1999,7 +2011,7 @@ ParticleProjector<dim, PropertiesIndex>::
                       total_weight +=
                         (particle_permittivity_imag * electric_energy_density +
                          particle_permeability_imag * magnetic_energy_density) *
-                        particle_volume_ratio;
+                        solid_fraction_contribution;
                     }
                 }
 
@@ -2031,13 +2043,14 @@ ParticleProjector<dim, PropertiesIndex>::
 
       // Second pass: each locally owned particle i receives its share of the
       // dissipated power,
-      // Q_i = Im eps_i sum_q V_iq R^E_q + Im mu_i sum_q V_iq R^H_q,
+      // Q_i = Im eps_i sum_q phi_iq R^E_q + Im mu_i sum_q phi_iq R^H_q,
       // where the sums run over the quadrature points of the cells around the
       // cell of the particle. These are the quadrature points whose D_q
       // includes the particle, since a cell is around another one if and only
-      // if the latter is around the former. The filter length, the volume
-      // share V_iq and the imaginary parts of the permittivity and permeability
-      // of the particle are calculated exactly as in the first pass, so that
+      // if the latter is around the former. The filter length, the solid
+      // fraction contribution phi_iq and the imaginary parts of the
+      // permittivity and permeability of the particle are calculated exactly
+      // as in the first pass, so that
       // the powers given to the particles sum to the power dissipated at the
       // quadrature points covered by particles. Ghost particles are not
       // written, since each process integrates the temperature of its own
@@ -2083,7 +2096,7 @@ ParticleProjector<dim, PropertiesIndex>::
               const double particle_permeability_imag =
                 permeability_model->phase_2_value(particle_field_values).imag();
 
-              // sum_q V_iq R^E_q and sum_q V_iq R^H_q, the electric and
+              // sum_q phi_iq R^E_q and sum_q phi_iq R^H_q, the electric and
               // magnetic powers given to the particle per unit imaginary part
               // of its relative permittivity and permeability
               double electric_power_per_permittivity_imag = 0.;
@@ -2110,8 +2123,8 @@ ParticleProjector<dim, PropertiesIndex>::
                       if (filter_value == 0.)
                         continue;
 
-                      // V_iq, with the same expression as in the first pass
-                      const double particle_volume_ratio =
+                      // phi_iq, with the same expression as in the first pass
+                      const double solid_fraction_contribution =
                         (M_PI * Utilities::fixed_power<dim>(r_particle * 2.0) /
                          (2 * dim)) /
                         particle_properties
@@ -2119,10 +2132,10 @@ ParticleProjector<dim, PropertiesIndex>::
                         filter_value;
 
                       electric_power_per_permittivity_imag +=
-                        particle_volume_ratio *
+                        solid_fraction_contribution *
                         electric_power_per_weight(first_point_index + q);
                       magnetic_power_per_permeability_imag +=
-                        particle_volume_ratio *
+                        solid_fraction_contribution *
                         magnetic_power_per_weight(first_point_index + q);
                     }
                 }
