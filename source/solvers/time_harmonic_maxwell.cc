@@ -8,6 +8,7 @@
 #include <deal.II/base/work_stream.h>
 
 #include <deal.II/dofs/dof_renumbering.h>
+#include <deal.II/dofs/dof_tools.h>
 
 #include <deal.II/fe/fe_system.h>
 
@@ -699,8 +700,6 @@ TimeHarmonicMaxwell<dim>::scale_solution_components(
   const DoFHandler<dim> &dof_handler,
   GlobalVectorType      &solution)
 {
-  const auto &fe = dof_handler.get_fe();
-
   if (this->simulation_parameters.multiphysics.time_harmonic_maxwell_parameters
         .electromagnetic_scaling_type ==
       Parameters::ElectromagneticScalingType::none)
@@ -716,66 +715,35 @@ TimeHarmonicMaxwell<dim>::scale_solution_components(
     this->electromagnetic_scaling / void_impedance *
     this->simulation_parameters.dimensionality.magnetic_amplitude_scaling;
 
-  const IndexSet   &locally_owned_dofs = solution.locally_owned_elements();
-  std::vector<bool> dof_scaled(locally_owned_dofs.n_elements(), false);
-  std::vector<types::global_dof_index> local_dof_indices(fe.n_dofs_per_cell());
+  // Locally owned degrees of freedom of the electric field (real and imaginary
+  // parts) and of the magnetic field. The extractors select the same
+  // components in the finite elements of the interior and of the skeleton.
+  const auto    &fe = dof_handler.get_fe();
+  const IndexSet electric_field_dofs =
+    DoFTools::extract_dofs(dof_handler,
+                           fe.component_mask(this->extractor_E_real) |
+                             fe.component_mask(this->extractor_E_imag));
+  const IndexSet magnetic_field_dofs =
+    DoFTools::extract_dofs(dof_handler,
+                           fe.component_mask(this->extractor_H_real) |
+                             fe.component_mask(this->extractor_H_imag));
 
-  // We loop over all the cells and apply the correct scaling to the electric
-  // and magnetic field components of the solution. We need to do so because the
-  // solution is stored as a single vector but contains different physical
-  // fields (electric and magnetic) that need to be scaled differently and the
-  // system_to_base_index function which allows us to identify which
-  // component of the solution corresponds to which dof is based on the local
-  // dof index and not the global one. Therefore, we need to loop over all the
-  // cells and their local dofs to apply the correct scaling to each component
-  // of the solution.
-  for (const auto &cell : dof_handler.active_cell_iterators())
-    {
-      if (cell->is_locally_owned())
-        {
-          // Get the global dof indices for the current cell
-          cell->get_dof_indices(local_dof_indices);
+  // The solution is a ghosted vector, which is read-only. Its locally owned
+  // entries are therefore scaled in a vector without ghost entries, which is
+  // then copied back into the solution so that its ghost entries are updated
+  // as well.
+  GlobalVectorType locally_owned_solution(
+    solution.locally_owned_elements(),
+    this->triangulation->get_mpi_communicator());
+  locally_owned_solution = solution;
 
-          // Loop over the local dofs of the cell
-          for (unsigned int local_dof = 0; local_dof < local_dof_indices.size();
-               ++local_dof)
-            {
-              // Get the global dof index corresponding to the local dof index
-              const types::global_dof_index global_dof =
-                local_dof_indices[local_dof];
+  for (const types::global_dof_index dof : electric_field_dofs)
+    locally_owned_solution[dof] *= electric_scale;
+  for (const types::global_dof_index dof : magnetic_field_dofs)
+    locally_owned_solution[dof] *= magnetic_scale;
 
-              // Check if the global dof index is locally owned. If not, we skip
-              // it since we only want to scale the locally owned part of the
-              // solution vector.
-              if (!locally_owned_dofs.is_element(global_dof))
-                continue;
-
-              const unsigned int locally_owned_position =
-                locally_owned_dofs.index_within_set(global_dof);
-
-              // Since we loop over all the cells, we will encounter each dof
-              // multiple times (once for each cell it belongs to). We only want
-              // to apply the scaling once for each dof, so we keep track of
-              // which dofs have already been scaled using the dof_scaled
-              // vector. If a dof has already been scaled, we skip it.
-              if (dof_scaled[locally_owned_position])
-                continue;
-
-              dof_scaled[locally_owned_position] = true;
-
-              // Get the base element of the current dof. Remember that the
-              // convention for the FE system we are using is [E_real, E_imag,
-              // H_real, H_imag].
-              const unsigned int base_element =
-                fe.system_to_base_index(local_dof).first.first;
-
-              if (base_element == 0 || base_element == 1)
-                solution[global_dof] *= electric_scale;
-              else if (base_element == 2 || base_element == 3)
-                solution[global_dof] *= magnetic_scale;
-            }
-        }
-    }
+  locally_owned_solution.compress(VectorOperation::insert);
+  solution = locally_owned_solution;
 }
 
 template <int dim>

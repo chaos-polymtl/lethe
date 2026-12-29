@@ -1419,13 +1419,13 @@ CFDDEMSolver<dim, PropertiesIndex>::postprocess_particle_energy_balance(
           std::vector<std::string> power_columns;
           if (electromagnetics)
             {
-              power_columns.push_back("electromagnetic-dissipated-power");
-              power_columns.push_back("electromagnetic-power-lost");
-              power_columns.push_back(
+              power_columns.emplace_back("electromagnetic-dissipated-power");
+              power_columns.emplace_back("electromagnetic-power-lost");
+              power_columns.emplace_back(
                 "electromagnetic-power-given-to-particles");
             }
-          power_columns.push_back("particle-heat-sources");
-          power_columns.push_back("particle-thermal-energy-rate");
+          power_columns.emplace_back("particle-heat-sources");
+          power_columns.emplace_back("particle-thermal-energy-rate");
 
           this->table_particle_energy_balance.set_precision("time", 12);
           for (const std::string &column : power_columns)
