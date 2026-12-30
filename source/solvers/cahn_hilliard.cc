@@ -1072,6 +1072,11 @@ CahnHilliard<dim>::setup_dofs()
 {
   verify_consistency_of_boundary_conditions();
 
+  // Clear the preconditioners before the matrix they are associated with is
+  // reinitialized
+  amg_preconditioner.reset();
+  ilu_preconditioner.reset();
+
   dof_handler->distribute_dofs(*fe);
   DoFRenumbering::Cuthill_McKee(*this->dof_handler);
 

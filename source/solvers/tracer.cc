@@ -1302,6 +1302,11 @@ Tracer<dim>::setup_dofs()
 {
   verify_consistency_of_boundary_conditions();
 
+  // Clear the preconditioners before the matrix they are associated with is
+  // reinitialized
+  amg_preconditioner.reset();
+  ilu_preconditioner.reset();
+
   dof_handler->distribute_dofs(*fe);
   DoFRenumbering::Cuthill_McKee(*this->dof_handler);
 
@@ -1845,6 +1850,11 @@ Tracer<dim>::update_mortar_configuration()
       this->simulation_parameters.mesh_adaptation.type ==
         Parameters::MeshAdaptation::Type::none)
     {
+      // Clear the preconditioners before the matrix they are associated with
+      // is cleared
+      amg_preconditioner.reset();
+      ilu_preconditioner.reset();
+
       // Now reset system matrix
       this->system_matrix.clear();
 
