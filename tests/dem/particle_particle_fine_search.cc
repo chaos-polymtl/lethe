@@ -105,15 +105,15 @@ test()
   // Output
   const auto &contact_list = contact_manager.get_local_adjacent_particles();
 
-  for (unsigned int i = 0; i < contact_list.particle_one.size(); ++i)
+  for (unsigned int entry = 0; entry < contact_list.particle_i.size(); ++entry)
     for (unsigned int contact_candidate =
-           contact_list.first_contact_candidate[i];
-         contact_candidate < contact_list.first_contact_candidate[i + 1];
+           contact_list.first_contact_candidate[entry];
+         contact_candidate < contact_list.first_contact_candidate[entry + 1];
          ++contact_candidate)
       {
         deallog << "The particle pair in contact are particles: "
-                << contact_list.particle_one_id[i] << " and "
-                << contact_list.particle_two_id[contact_candidate] << std::endl;
+                << contact_list.particle_i_id[entry] << " and "
+                << contact_list.particle_j_id[contact_candidate] << std::endl;
         deallog << "Tangential displacement at the beginning of contact is: "
                 << contact_list.tangential_displacement[contact_candidate]
                 << std::endl;

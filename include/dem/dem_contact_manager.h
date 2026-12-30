@@ -272,7 +272,7 @@ public:
    * @brief Return the list of all the local-ghost particle-particle contact
    * candidates.
    *
-   * In this list, particle one is always the local particle and particle two
+   * In this list, particle i is always the local particle and particle j
    * the ghost particle.
    */
   inline ParticleParticleContactList<dim> &

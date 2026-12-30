@@ -196,7 +196,7 @@ private:
     std::vector<double>                    &normal_forces_vector)
   {
     // No contact calculation if no adjacent particles
-    if (contact_list.particle_two.empty())
+    if (contact_list.particle_j.empty())
       return;
 
     const double force_calculation_threshold_distance =
@@ -214,15 +214,15 @@ private:
 
     auto &particle_storage = *contact_list.particle_storage;
 
-    for (unsigned int i = 0; i < contact_list.particle_one.size(); ++i)
+    for (unsigned int i = 0; i < contact_list.particle_i.size(); ++i)
       {
         // Gather information about particle 1, which is shared by all its
         // contact candidates. For the periodic ones, the location is the one of
         // its image next to the particles 2.
         const ArrayView<const double> particle_one_properties =
-          particle_storage.get_properties(contact_list.particle_one[i]);
+          particle_storage.get_properties(contact_list.particle_i[i]);
         const Point<3> particle_one_location =
-          this->get_location(particle_storage, contact_list.particle_one[i]) -
+          this->get_location(particle_storage, contact_list.particle_i[i]) -
           tensor_nd_to_3d(contact_list.periodic_offset[i]);
 
         for (unsigned int contact_candidate =
@@ -234,18 +234,18 @@ private:
               {
                 // We create an arbitrary rule so that forces between
                 // local-ghost particle are not written twice by each processor.
-                if (contact_list.particle_one_id[i] <
-                    contact_list.particle_two_id[contact_candidate])
+                if (contact_list.particle_i_id[i] <
+                    contact_list.particle_j_id[contact_candidate])
                   continue;
               }
 
             // Getting information (location and properties) of particle 2
             const ArrayView<const double> particle_two_properties =
               particle_storage.get_properties(
-                contact_list.particle_two[contact_candidate]);
+                contact_list.particle_j[contact_candidate]);
             const Point<3> particle_two_location =
               this->get_location(particle_storage,
-                                 contact_list.particle_two[contact_candidate]);
+                                 contact_list.particle_j[contact_candidate]);
 
             // Calculation of normal overlap
             double normal_overlap =

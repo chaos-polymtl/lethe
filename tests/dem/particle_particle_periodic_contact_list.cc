@@ -38,11 +38,10 @@ using namespace dealii;
 // History given to the contact between two particles. It has to change sign if
 // the particles are swapped.
 Tensor<1, 3>
-contact_history(const double id_one, const double id_two)
+contact_history(const double id_i, const double id_j)
 {
-  return Tensor<1, 3>({id_one - id_two,
-                       id_one * id_one - id_two * id_two,
-                       std::sin(id_one) - std::sin(id_two)});
+  return Tensor<1, 3>(
+    {id_i - id_j, id_i * id_i - id_j * id_j, std::sin(id_i) - std::sin(id_j)});
 }
 
 template <int dim, typename PropertiesIndex>
@@ -124,7 +123,7 @@ test(const std::string               &name,
             cell);
   particle_handler.update_cached_numbers();
 
-  // Offset of particle two, as a number of periods in each direction
+  // Offset of particle j, as a number of periods in each direction
   using Image = std::array<int, dim>;
   using Pair  = std::pair<types::particle_index, types::particle_index>;
 
@@ -155,21 +154,24 @@ test(const std::string               &name,
       // Reference pairs of the particles owned by this process
       std::set<std::tuple<types::particle_index, types::particle_index, Image>>
         reference_pairs;
-      for (const auto &one : particle_handler)
-        for (unsigned int two = 0; two < n_particles; ++two)
-          for (unsigned int i = 0; i < Utilities::pow(3U, dim); ++i)
+      for (const auto &particle_i : particle_handler)
+        for (unsigned int id_j = 0; id_j < n_particles; ++id_j)
+          for (unsigned int image_index = 0;
+               image_index < Utilities::pow(3U, dim);
+               ++image_index)
             {
               Image image;
-              bool  exists = (two != one.get_id());
+              bool  exists = (id_j != particle_i.get_id());
               for (int d = 0; d < dim; ++d)
                 {
                   image[d] =
-                    static_cast<int>(i / Utilities::pow(3U, d) % 3) - 1;
+                    static_cast<int>(image_index / Utilities::pow(3U, d) % 3) -
+                    1;
                   exists = exists && (is_periodic[d] || image[d] == 0);
                 }
-              if (exists && one.get_location().distance_square(
-                              image_location(two, image)) < threshold_squared)
-                reference_pairs.emplace(one.get_id(), two, image);
+              if (exists && particle_i.get_location().distance_square(
+                              image_location(id_j, image)) < threshold_squared)
+                reference_pairs.emplace(particle_i.get_id(), id_j, image);
             }
 
       unsigned int n_wrong_pairs       = 0;
@@ -200,60 +202,59 @@ test(const std::string               &name,
           // The particles of a local-local pair can be swapped from a search to
           // the next one, thus its first particle is the one with the smallest
           // id. The first particle of a local-ghost pair is the local one.
-          auto get_pair = [&](const types::particle_index id_one,
-                              const types::particle_index id_two) -> Pair {
-            if (is_local && id_two < id_one)
-              return {id_two, id_one};
-            return {id_one, id_two};
+          auto get_pair = [&](const types::particle_index id_i,
+                              const types::particle_index id_j) -> Pair {
+            if (is_local && id_j < id_i)
+              return {id_j, id_i};
+            return {id_i, id_j};
           };
 
           // Check the pairs
-          for (unsigned int i = 0; i < contact_list.particle_one.size(); ++i)
+          for (unsigned int entry = 0; entry < contact_list.particle_i.size();
+               ++entry)
             for (unsigned int contact_candidate =
-                   contact_list.first_contact_candidate[i];
+                   contact_list.first_contact_candidate[entry];
                  contact_candidate <
-                 contact_list.first_contact_candidate[i + 1];
+                 contact_list.first_contact_candidate[entry + 1];
                  ++contact_candidate)
               {
-                const auto id_one = contact_list.particle_one_id[i];
-                const auto id_two =
-                  contact_list.particle_two_id[contact_candidate];
+                const auto id_i = contact_list.particle_i_id[entry];
+                const auto id_j = contact_list.particle_j_id[contact_candidate];
                 const Image image =
-                  offset_to_image(contact_list.periodic_offset[i], 1);
+                  offset_to_image(contact_list.periodic_offset[entry], 1);
                 const Image opposite_image =
-                  offset_to_image(contact_list.periodic_offset[i], -1);
+                  offset_to_image(contact_list.periodic_offset[entry], -1);
 
                 // The contact is applied on both particles if they are local
                 n_wrong_pairs +=
-                  !reference_pairs.contains({id_one, id_two, image}) ||
-                  !pairs.emplace(id_one, id_two, image).second;
+                  !reference_pairs.contains({id_i, id_j, image}) ||
+                  !pairs.emplace(id_i, id_j, image).second;
                 if (is_local)
                   n_wrong_pairs +=
-                    !reference_pairs.contains(
-                      {id_two, id_one, opposite_image}) ||
-                    !pairs.emplace(id_two, id_one, opposite_image).second;
+                    !reference_pairs.contains({id_j, id_i, opposite_image}) ||
+                    !pairs.emplace(id_j, id_i, opposite_image).second;
 
                 n_periodic_contacts += (image != Image{});
-                const Pair pair = get_pair(id_one, id_two);
-                current[pair].insert(pair.first == id_one ? image :
-                                                            opposite_image);
+                const Pair pair = get_pair(id_i, id_j);
+                current[pair].insert(pair.first == id_i ? image :
+                                                          opposite_image);
               }
 
           // Check the history of the contacts, then change it
-          for (unsigned int i = 0; i < contact_list.particle_one.size(); ++i)
+          for (unsigned int entry = 0; entry < contact_list.particle_i.size();
+               ++entry)
             for (unsigned int contact_candidate =
-                   contact_list.first_contact_candidate[i];
+                   contact_list.first_contact_candidate[entry];
                  contact_candidate <
-                 contact_list.first_contact_candidate[i + 1];
+                 contact_list.first_contact_candidate[entry + 1];
                  ++contact_candidate)
               {
-                const auto id_one = contact_list.particle_one_id[i];
-                const auto id_two =
-                  contact_list.particle_two_id[contact_candidate];
-                const Pair  pair = get_pair(id_one, id_two);
+                const auto id_i = contact_list.particle_i_id[entry];
+                const auto id_j = contact_list.particle_j_id[contact_candidate];
+                const Pair pair = get_pair(id_i, id_j);
                 const Image image =
-                  offset_to_image(contact_list.periodic_offset[i],
-                                  pair.first == id_one ? 1 : -1);
+                  offset_to_image(contact_list.periodic_offset[entry],
+                                  pair.first == id_i ? 1 : -1);
 
                 bool is_closest_image = true;
                 for (const Image &other_image : current[pair])
@@ -273,8 +274,7 @@ test(const std::string               &name,
                   has_history && !previous_pair->second.contains(image);
 
                 const Tensor<1, 3> expected_history =
-                  has_history ? contact_history(id_one, id_two) :
-                                Tensor<1, 3>();
+                  has_history ? contact_history(id_i, id_j) : Tensor<1, 3>();
                 n_wrong_histories +=
                   (contact_list.tangential_displacement[contact_candidate] -
                    expected_history)
@@ -285,7 +285,7 @@ test(const std::string               &name,
                 contact_list.contact_status[contact_candidate] =
                   ContactStatus::interacting;
                 contact_list.tangential_displacement[contact_candidate] =
-                  contact_history(id_one, id_two);
+                  contact_history(id_i, id_j);
               }
           previous = current;
         }

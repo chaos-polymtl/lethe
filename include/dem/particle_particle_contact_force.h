@@ -1945,7 +1945,7 @@ private:
     ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome)
   {
     // No contact calculation if there are no pairs
-    if (contact_list.particle_two.empty())
+    if (contact_list.particle_j.empty())
       return;
 
     // Only the EPSD rolling resistance model has a history
@@ -1954,17 +1954,17 @@ private:
       Parameters::Lagrangian::RollingResistanceMethod::epsd;
     if constexpr (has_rolling_history)
       contact_list.rolling_resistance_spring_torque.resize(
-        contact_list.particle_two.size());
+        contact_list.particle_j.size());
 
     auto &particle_storage = *contact_list.particle_storage;
 
-    for (unsigned int i = 0; i < contact_list.particle_one.size(); ++i)
+    for (unsigned int i = 0; i < contact_list.particle_i.size(); ++i)
       {
         // Gather information about particle 1, which is shared by all its
         // contact candidates. For the periodic ones, the location is the one of
         // its image next to the particles 2.
         const types::particle_index particle_one_index =
-          contact_list.particle_one[i];
+          contact_list.particle_i[i];
         const ArrayView<const double> particle_one_properties =
           particle_storage.get_properties(particle_one_index);
         const Point<3> particle_one_location =
@@ -1981,7 +1981,7 @@ private:
              ++contact_candidate)
           {
             const types::particle_index particle_two_index =
-              contact_list.particle_two[contact_candidate];
+              contact_list.particle_j[contact_candidate];
             const ArrayView<const double> particle_two_properties =
               particle_storage.get_properties(particle_two_index);
 

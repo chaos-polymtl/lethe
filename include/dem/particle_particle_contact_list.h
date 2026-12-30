@@ -122,18 +122,19 @@ enum class ContactStatus : unsigned char
  * Whether the particles of a contact candidate interact is only known when the
  * forces are calculated, which sets its ContactStatus.
  *
- * The contact candidates of a particle (particle one) are stored one after the
- * other. The contact candidates of particle_one[i] are at the positions
- * first_contact_candidate[i] to first_contact_candidate[i + 1] - 1 of the
- * vectors that have one element per contact candidate, such as particle_two.
+ * The contact candidates of a particle (particle i) are stored one after the
+ * other. The contact candidates of particle_i[entry] are at the positions
+ * first_contact_candidate[entry] to first_contact_candidate[entry + 1] - 1 of
+ * the vectors that have one element per contact candidate, such as particle_j.
  *
  * The contact candidates across periodic boundaries are in the same list. For
- * them, particle two is close to the image of particle one located at
- * \f$\mathbf{x}_1 - \mathbf{T}\f$, where \f$\mathbf{T}\f$ is the periodic
+ * them, particle j is close to the image of particle i located at
+ * \f$\mathbf{x}_i - \mathbf{T}\f$, where \f$\mathbf{T}\f$ is the periodic
  * offset. This offset is stored once for all the contact candidates of
- * particle_one[i], and is zero for those that are not periodic. A particle with
- * contact candidates on both sides of the domain is therefore several times in
- * particle_one, once for each offset, and these entries follow each other.
+ * particle_i[entry], and is zero for those that are not periodic. A particle
+ * with contact candidates on both sides of the domain is therefore several
+ * times in particle_i, once for each offset, and these entries follow each
+ * other.
  *
  * The particles are identified by their local index, which gives a direct
  * access to their location, properties, force and torque. The history of the
@@ -154,14 +155,14 @@ struct ParticleParticleContactList
    * particles closer than the neighborhood threshold, and keep the history of
    * the persisting contacts.
    *
-   * If a particle one becomes a particle two, or the opposite, the history of
+   * If a particle i becomes a particle j, or the opposite, the history of
    * their contact changes sign, since the tangential displacement and the
-   * rolling resistance spring torque are those of particle one relative to
-   * particle two. The history does not depend on the periodic offset, thus it
+   * rolling resistance spring torque are those of particle i relative to
+   * particle j. The history does not depend on the periodic offset, thus it
    * is also kept when a particle of the pair crosses a periodic boundary.
    *
    * @tparam local_contacts True for the local-local contact candidates, false
-   * for the local-ghost ones. In the latter case, particle one is always the
+   * for the local-ghost ones. In the latter case, particle i is always the
    * local particle and there is no pair within a cell.
    *
    * @param[in] particles Particles of each cell.
@@ -183,47 +184,47 @@ struct ParticleParticleContactList
    * @brief Add a contact candidate, which is not periodic and whose particles
    * interact, at the end of the list.
    *
-   * The contact candidates of a particle one must be added one after the other.
+   * The contact candidates of a particle i must be added one after the other.
    *
-   * @param[in] one_index Local index of particle one.
-   * @param[in] one_id Id of particle one.
-   * @param[in] two_index Local index of particle two.
-   * @param[in] two_id Id of particle two.
+   * @param[in] index_i Local index of particle i.
+   * @param[in] id_i Id of particle i.
+   * @param[in] index_j Local index of particle j.
+   * @param[in] id_j Id of particle j.
    * @param[in] displacement Tangential displacement of the contact.
    */
   void
-  add_contact_candidate(const types::particle_index one_index,
-                        const types::particle_index one_id,
-                        const types::particle_index two_index,
-                        const types::particle_index two_id,
+  add_contact_candidate(const types::particle_index index_i,
+                        const types::particle_index id_i,
+                        const types::particle_index index_j,
+                        const types::particle_index id_j,
                         const Tensor<1, 3>         &displacement);
 
-  /// Local index of the particles one, i.e., their position in the property
+  /// Local index of the particles i, i.e., their position in the property
   /// pool, which is valid until the particles are sorted again
-  std::vector<types::particle_index> particle_one;
+  std::vector<types::particle_index> particle_i;
 
-  /// Global id of the particles one, which does not change when the particles
+  /// Global id of the particles i, which does not change when the particles
   /// are sorted or change subdomain. It is used to match the contact
   /// candidates of two successive lists
-  std::vector<types::particle_index> particle_one_id;
+  std::vector<types::particle_index> particle_i_id;
 
-  /// Position of the first contact candidate of each particle one. The last
+  /// Position of the first contact candidate of each particle i. The last
   /// element is the number of contact candidates
   std::vector<unsigned int> first_contact_candidate = {0};
 
-  /// Periodic offset of the contact candidates of each particle one, to
+  /// Periodic offset of the contact candidates of each particle i, to
   /// subtract from its location
   std::vector<Tensor<1, dim>> periodic_offset;
 
-  /// Local index of the particle two of each contact candidate, i.e., its
+  /// Local index of the particle j of each contact candidate, i.e., its
   /// position in the property pool, which is valid until the particles are
   /// sorted again
-  std::vector<types::particle_index> particle_two;
+  std::vector<types::particle_index> particle_j;
 
-  /// Global id of the particle two of each contact candidate, which does not
+  /// Global id of the particle j of each contact candidate, which does not
   /// change when the particles are sorted or change subdomain. It is used to
   /// match the contact candidates of two successive lists
-  std::vector<types::particle_index> particle_two_id;
+  std::vector<types::particle_index> particle_j_id;
 
   /// Status of the contact candidates at the last calculation of the forces.
   /// The history of those that do not interact is zero

@@ -101,14 +101,14 @@ test()
   // Output
   const auto &contact_list = contact_manager.get_local_adjacent_particles();
 
-  for (unsigned int i = 0; i < contact_list.particle_one.size(); ++i)
+  for (unsigned int entry = 0; entry < contact_list.particle_i.size(); ++entry)
     for (unsigned int contact_candidate =
-           contact_list.first_contact_candidate[i];
-         contact_candidate < contact_list.first_contact_candidate[i + 1];
+           contact_list.first_contact_candidate[entry];
+         contact_candidate < contact_list.first_contact_candidate[entry + 1];
          ++contact_candidate)
       deallog << "A pair is detected: particle "
-              << contact_list.particle_one_id[i] << " and particle "
-              << contact_list.particle_two_id[contact_candidate] << std::endl;
+              << contact_list.particle_i_id[entry] << " and particle "
+              << contact_list.particle_j_id[contact_candidate] << std::endl;
 }
 
 int

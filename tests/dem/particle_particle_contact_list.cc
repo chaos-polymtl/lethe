@@ -33,11 +33,10 @@ using namespace dealii;
 // History given to the contact between two particles. It has to change sign if
 // the particles are swapped.
 Tensor<1, 3>
-contact_history(const double id_one, const double id_two)
+contact_history(const double id_i, const double id_j)
 {
-  return Tensor<1, 3>({id_one - id_two,
-                       id_one * id_one - id_two * id_two,
-                       std::sin(id_one) - std::sin(id_two)});
+  return Tensor<1, 3>(
+    {id_i - id_j, id_i * id_i - id_j * id_j, std::sin(id_i) - std::sin(id_j)});
 }
 
 template <int dim, typename PropertiesIndex>
@@ -79,7 +78,7 @@ test()
         GridTools::find_active_cell_around_point(triangulation, location));
     }
 
-  // Pairs of the previous list, as (particle one, particle two)
+  // Pairs of the previous list, as (particle i, particle j)
   std::set<std::pair<types::particle_index, types::particle_index>>
     previous_pairs;
 
@@ -95,12 +94,12 @@ test()
       // Reference pairs, with the smallest id first
       std::set<std::pair<types::particle_index, types::particle_index>>
         reference_pairs;
-      for (const auto &one : particle_handler)
-        for (const auto &two : particle_handler)
-          if (one.get_id() < two.get_id() &&
-              one.get_location().distance(two.get_location()) <
+      for (const auto &particle_i : particle_handler)
+        for (const auto &particle_j : particle_handler)
+          if (particle_i.get_id() < particle_j.get_id() &&
+              particle_i.get_location().distance(particle_j.get_location()) <
                 neighborhood_threshold)
-            reference_pairs.emplace(one.get_id(), two.get_id());
+            reference_pairs.emplace(particle_i.get_id(), particle_j.get_id());
 
       auto &contact_list = contact_manager.get_local_adjacent_particles();
       unsigned int n_wrong_pairs      = 0;
@@ -109,29 +108,31 @@ test()
       unsigned int n_contacts         = 0;
       std::set<std::pair<types::particle_index, types::particle_index>> pairs;
 
-      for (unsigned int i = 0; i < contact_list.particle_one.size(); ++i)
+      for (unsigned int entry = 0; entry < contact_list.particle_i.size();
+           ++entry)
         for (unsigned int contact_candidate =
-               contact_list.first_contact_candidate[i];
-             contact_candidate < contact_list.first_contact_candidate[i + 1];
+               contact_list.first_contact_candidate[entry];
+             contact_candidate <
+             contact_list.first_contact_candidate[entry + 1];
              ++contact_candidate)
           {
-            const auto id_one = contact_list.particle_one_id[i];
-            const auto id_two = contact_list.particle_two_id[contact_candidate];
+            const auto id_i = contact_list.particle_i_id[entry];
+            const auto id_j = contact_list.particle_j_id[contact_candidate];
             ++n_contacts;
 
             // Each pair must be in the list once
-            if (!reference_pairs.contains(std::minmax(id_one, id_two)) ||
-                pairs.contains({id_two, id_one}) ||
-                !pairs.insert({id_one, id_two}).second)
+            if (!reference_pairs.contains(std::minmax(id_i, id_j)) ||
+                pairs.contains({id_j, id_i}) ||
+                !pairs.insert({id_i, id_j}).second)
               ++n_wrong_pairs;
 
-            const bool is_swapped = previous_pairs.contains({id_two, id_one});
+            const bool is_swapped = previous_pairs.contains({id_j, id_i});
             const bool is_persisting =
-              is_swapped || previous_pairs.contains({id_one, id_two});
+              is_swapped || previous_pairs.contains({id_i, id_j});
             n_swapped_contacts += is_swapped;
 
             const Tensor<1, 3> expected_history =
-              is_persisting ? contact_history(id_one, id_two) : Tensor<1, 3>();
+              is_persisting ? contact_history(id_i, id_j) : Tensor<1, 3>();
             if ((contact_list.tangential_displacement[contact_candidate] -
                  expected_history)
                   .norm() > 1e-12)
@@ -140,7 +141,7 @@ test()
             contact_list.contact_status[contact_candidate] =
               ContactStatus::interacting;
             contact_list.tangential_displacement[contact_candidate] =
-              contact_history(id_one, id_two);
+              contact_history(id_i, id_j);
           }
 
       deallog << "Search " << search << std::endl
