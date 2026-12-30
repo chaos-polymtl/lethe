@@ -257,8 +257,7 @@ namespace DEM
       /// Particle specific heat
       specific_heat = 24,
       /// Particle heat source term [W]: sum of the external heat sources of
-      /// the particle, calculated once per CFD time step and constant over
-      /// the DEM time steps in between
+      /// the particle
       heat_source_term = 25,
       /// Number of properties
       n_properties = 26,

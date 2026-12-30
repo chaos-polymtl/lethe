@@ -9,22 +9,6 @@
 # their temperature. The mixture is modelled with the Bruggeman effective
 # medium, and the time-harmonic Maxwell equations are solved again with the
 # threshold coupling strategy.
-#
-# The simulation restarts at time 0.002 from the checkpoint of a simulation
-# started at time 0, and runs two time steps. The checkpoint files were written
-# by this parameter file with restart = false, checkpoint = true and
-# time end = 0.002. The output checks:
-# - the restart: the results are those of the simulation without restart, to
-#   the tolerance of the linear solver of the electromagnetics;
-# - the threshold coupling: the change of the electromagnetic properties is
-#   computed from the void fraction and the temperature of the last solve, read
-#   from the checkpoint. The time-harmonic Maxwell equations, last solved at
-#   time 0.001, are solved again at time 0.003 but not at time 0.004;
-# - the power given to the particles: the power dissipated by the field equals
-#   the power lost plus the power given to the particles. It also equals the
-#   power absorbed computed by the time-harmonic Maxwell solver;
-# - the energy balance of the particles: the rate of change of their thermal
-#   energy equals the sum of their heat sources.
 
 set dimension = 3
 
