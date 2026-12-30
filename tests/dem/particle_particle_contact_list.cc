@@ -102,20 +102,21 @@ test()
                 neighborhood_threshold)
             reference_pairs.emplace(one.get_id(), two.get_id());
 
-      auto        &contacts = contact_manager.get_local_adjacent_particles();
+      auto &contact_list = contact_manager.get_local_adjacent_particles();
       unsigned int n_wrong_pairs      = 0;
       unsigned int n_wrong_histories  = 0;
       unsigned int n_swapped_contacts = 0;
       unsigned int n_contacts         = 0;
       std::set<std::pair<types::particle_index, types::particle_index>> pairs;
 
-      for (unsigned int i = 0; i < contacts.particle_one.size(); ++i)
-        for (unsigned int contact = contacts.first_contact[i];
-             contact < contacts.first_contact[i + 1];
-             ++contact)
+      for (unsigned int i = 0; i < contact_list.particle_one.size(); ++i)
+        for (unsigned int contact_candidate =
+               contact_list.first_contact_candidate[i];
+             contact_candidate < contact_list.first_contact_candidate[i + 1];
+             ++contact_candidate)
           {
-            const auto id_one = contacts.particle_one_id[i];
-            const auto id_two = contacts.particle_two_id[contact];
+            const auto id_one = contact_list.particle_one_id[i];
+            const auto id_two = contact_list.particle_two_id[contact_candidate];
             ++n_contacts;
 
             // Each pair must be in the list once
@@ -131,12 +132,14 @@ test()
 
             const Tensor<1, 3> expected_history =
               is_persisting ? contact_history(id_one, id_two) : Tensor<1, 3>();
-            if ((contacts.tangential_displacement[contact] - expected_history)
+            if ((contact_list.tangential_displacement[contact_candidate] -
+                 expected_history)
                   .norm() > 1e-12)
               ++n_wrong_histories;
 
-            contacts.contact_status[contact] = ContactStatus::in_contact;
-            contacts.tangential_displacement[contact] =
+            contact_list.contact_status[contact_candidate] =
+              ContactStatus::interacting;
+            contact_list.tangential_displacement[contact_candidate] =
               contact_history(id_one, id_two);
           }
 

@@ -183,19 +183,20 @@ private:
    * The force chain of a periodic contact is written next to particle two.
    *
    * @tparam contact_type The type of contact to be calculated.
-   * @param[in] contacts List of the contacts.
+   * @param[in] contact_list List of the contact candidates.
    * @param[out] vertices the vector of positions of touching particles.
    * @param[out] normal_forces_vector the vector of normal forces between each
    * touching particles.
    */
   template <ContactType contact_type>
   inline void
-  execute_contact_calculation(const ParticleParticleContactList<dim> &contacts,
-                              std::vector<Point<3>>                  &vertices,
-                              std::vector<double> &normal_forces_vector)
+  execute_contact_calculation(
+    const ParticleParticleContactList<dim> &contact_list,
+    std::vector<Point<3>>                  &vertices,
+    std::vector<double>                    &normal_forces_vector)
   {
     // No contact calculation if no adjacent particles
-    if (contacts.particle_two.empty())
+    if (contact_list.particle_two.empty())
       return;
 
     const double force_calculation_threshold_distance =
@@ -211,39 +212,40 @@ private:
     double       normal_relative_velocity_value;
     Tensor<1, 3> tangential_relative_velocity;
 
-    auto &particle_storage = *contacts.particle_storage;
+    auto &particle_storage = *contact_list.particle_storage;
 
-    for (unsigned int i = 0; i < contacts.particle_one.size(); ++i)
+    for (unsigned int i = 0; i < contact_list.particle_one.size(); ++i)
       {
         // Gather information about particle 1, which is shared by all its
-        // contacts. For the periodic contacts, the location is the one of its
-        // image next to the particles 2.
+        // contact candidates. For the periodic ones, the location is the one of
+        // its image next to the particles 2.
         const ArrayView<const double> particle_one_properties =
-          particle_storage.get_properties(contacts.particle_one[i]);
+          particle_storage.get_properties(contact_list.particle_one[i]);
         const Point<3> particle_one_location =
-          this->get_location(particle_storage, contacts.particle_one[i]) -
-          tensor_nd_to_3d(contacts.periodic_offset[i]);
+          this->get_location(particle_storage, contact_list.particle_one[i]) -
+          tensor_nd_to_3d(contact_list.periodic_offset[i]);
 
-        for (unsigned int contact = contacts.first_contact[i];
-             contact < contacts.first_contact[i + 1];
-             ++contact)
+        for (unsigned int contact_candidate =
+               contact_list.first_contact_candidate[i];
+             contact_candidate < contact_list.first_contact_candidate[i + 1];
+             ++contact_candidate)
           {
             if constexpr (contact_type == ghost_particle_particle)
               {
                 // We create an arbitrary rule so that forces between
                 // local-ghost particle are not written twice by each processor.
-                if (contacts.particle_one_id[i] <
-                    contacts.particle_two_id[contact])
+                if (contact_list.particle_one_id[i] <
+                    contact_list.particle_two_id[contact_candidate])
                   continue;
               }
 
-            // Getting information (location and properties) of particle 2 in
-            // contact with particle 1
+            // Getting information (location and properties) of particle 2
             const ArrayView<const double> particle_two_properties =
-              particle_storage.get_properties(contacts.particle_two[contact]);
+              particle_storage.get_properties(
+                contact_list.particle_two[contact_candidate]);
             const Point<3> particle_two_location =
               this->get_location(particle_storage,
-                                 contacts.particle_two[contact]);
+                                 contact_list.particle_two[contact_candidate]);
 
             // Calculation of normal overlap
             double normal_overlap =
@@ -265,7 +267,7 @@ private:
                 // output
                 particle_particle_contact_info contact_info;
                 contact_info.tangential_displacement =
-                  contacts.tangential_displacement[contact];
+                  contact_list.tangential_displacement[contact_candidate];
 
                 this->calculate_contact(
                   contact_info,

@@ -99,15 +99,16 @@ test()
     std::numeric_limits<double>::max());
 
   // Output
-  const auto &contacts = contact_manager.get_local_adjacent_particles();
+  const auto &contact_list = contact_manager.get_local_adjacent_particles();
 
-  for (unsigned int i = 0; i < contacts.particle_one.size(); ++i)
-    for (unsigned int contact = contacts.first_contact[i];
-         contact < contacts.first_contact[i + 1];
-         ++contact)
-      deallog << "A pair is detected: particle " << contacts.particle_one_id[i]
-              << " and particle " << contacts.particle_two_id[contact]
-              << std::endl;
+  for (unsigned int i = 0; i < contact_list.particle_one.size(); ++i)
+    for (unsigned int contact_candidate =
+           contact_list.first_contact_candidate[i];
+         contact_candidate < contact_list.first_contact_candidate[i + 1];
+         ++contact_candidate)
+      deallog << "A pair is detected: particle "
+              << contact_list.particle_one_id[i] << " and particle "
+              << contact_list.particle_two_id[contact_candidate] << std::endl;
 }
 
 int

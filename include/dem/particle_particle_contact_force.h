@@ -43,10 +43,10 @@ public:
    * @brief Calculate the contact outcomes using the contact pair information
    * obtained in the contact search and physical properties of particles.
    *
-   * @param local_adjacent_particles List of the contacts between two local
-   * particles, periodic contacts included.
-   * @param ghost_adjacent_particles List of the contacts between a local and a
-   * ghost particle, periodic contacts included.
+   * @param local_adjacent_particles List of the contact candidates between two
+   * local particles, periodic ones included.
+   * @param ghost_adjacent_particles List of the contact candidates between a
+   * local and a ghost particle, periodic ones included.
    * @param dt DEM time step.
    * @param contact_outcome Interaction outcomes.
    */
@@ -113,10 +113,10 @@ public:
    * @brief Calculate the contact outcomes using the contact pair information
    * obtained in the contact search and physical properties of particles.
    *
-   * @param local_adjacent_particles List of the contacts between two local
-   * particles, periodic contacts included.
-   * @param ghost_adjacent_particles List of the contacts between a local and a
-   * ghost particle, periodic contacts included.
+   * @param local_adjacent_particles List of the contact candidates between two
+   * local particles, periodic ones included.
+   * @param ghost_adjacent_particles List of the contact candidates between a
+   * local and a ghost particle, periodic ones included.
    * @param dt DEM time step.
    * @param[out] contact_outcome Interaction outcomes.
    */
@@ -1930,7 +1930,7 @@ private:
    *
    * @tparam contact_type The type of contact.
    *
-   * @param[in,out] contacts List of the contacts.
+   * @param[in,out] contact_list List of the contact candidates.
    * @param[in] dt DEM time step.
    * @param[in] force_calculation_threshold_distance Minimum overlap at which
    * the contact force is computed.
@@ -1939,13 +1939,13 @@ private:
   template <ContactType contact_type>
   inline void
   execute_contact_calculation(
-    ParticleParticleContactList<dim> &contacts,
+    ParticleParticleContactList<dim> &contact_list,
     const double                      dt,
     const double                      force_calculation_threshold_distance,
     ParticleInteractionOutcomes<PropertiesIndex> &contact_outcome)
   {
     // No contact calculation if there are no pairs
-    if (contacts.particle_two.empty())
+    if (contact_list.particle_two.empty())
       return;
 
     // Only the EPSD rolling resistance model has a history
@@ -1953,34 +1953,35 @@ private:
       rolling_friction_model ==
       Parameters::Lagrangian::RollingResistanceMethod::epsd;
     if constexpr (has_rolling_history)
-      contacts.rolling_resistance_spring_torque.resize(
-        contacts.particle_two.size());
+      contact_list.rolling_resistance_spring_torque.resize(
+        contact_list.particle_two.size());
 
-    auto &particle_storage = *contacts.particle_storage;
+    auto &particle_storage = *contact_list.particle_storage;
 
-    for (unsigned int i = 0; i < contacts.particle_one.size(); ++i)
+    for (unsigned int i = 0; i < contact_list.particle_one.size(); ++i)
       {
         // Gather information about particle 1, which is shared by all its
-        // contacts. For the periodic contacts, the location is the one of its
-        // image next to the particles 2.
+        // contact candidates. For the periodic ones, the location is the one of
+        // its image next to the particles 2.
         const types::particle_index particle_one_index =
-          contacts.particle_one[i];
+          contact_list.particle_one[i];
         const ArrayView<const double> particle_one_properties =
           particle_storage.get_properties(particle_one_index);
         const Point<3> particle_one_location =
           get_location(particle_storage, particle_one_index) -
-          tensor_nd_to_3d(contacts.periodic_offset[i]);
+          tensor_nd_to_3d(contact_list.periodic_offset[i]);
         Tensor<1, 3> particle_one_force =
           contact_outcome.force[particle_one_index];
         Tensor<1, 3> particle_one_torque =
           contact_outcome.torque[particle_one_index];
 
-        for (unsigned int contact = contacts.first_contact[i];
-             contact < contacts.first_contact[i + 1];
-             ++contact)
+        for (unsigned int contact_candidate =
+               contact_list.first_contact_candidate[i];
+             contact_candidate < contact_list.first_contact_candidate[i + 1];
+             ++contact_candidate)
           {
             const types::particle_index particle_two_index =
-              contacts.particle_two[contact];
+              contact_list.particle_two[contact_candidate];
             const ArrayView<const double> particle_two_properties =
               particle_storage.get_properties(particle_two_index);
 
@@ -1994,11 +1995,11 @@ private:
               0.5 * (particle_one_properties[PropertiesIndex::dp] +
                      particle_two_properties[PropertiesIndex::dp]);
 
-            // The pair is in contact if its normal overlap, the sum of the
+            // The particles interact if their normal overlap, the sum of the
             // radii minus the distance, exceeds the threshold distance. Since
             // this threshold is not positive, the check is done on the squared
-            // distance, and the distance is only computed for the pairs in
-            // contact.
+            // distance, and the distance is only computed for the pairs that
+            // interact.
             const double maximum_contact_distance =
               sum_of_radii - force_calculation_threshold_distance;
 
@@ -2007,10 +2008,11 @@ private:
               {
                 particle_particle_contact_info contact_info;
                 contact_info.tangential_displacement =
-                  contacts.tangential_displacement[contact];
+                  contact_list.tangential_displacement[contact_candidate];
                 if constexpr (has_rolling_history)
                   contact_info.rolling_resistance_spring_torque =
-                    contacts.rolling_resistance_spring_torque[contact];
+                    contact_list
+                      .rolling_resistance_spring_torque[contact_candidate];
 
                 execute_pair_calculation<contact_type>(particle_one_index,
                                                        particle_two_index,
@@ -2025,21 +2027,26 @@ private:
                                                        particle_one_torque,
                                                        contact_outcome);
 
-                contacts.contact_status[contact] = ContactStatus::in_contact;
-                contacts.tangential_displacement[contact] =
+                contact_list.contact_status[contact_candidate] =
+                  ContactStatus::interacting;
+                contact_list.tangential_displacement[contact_candidate] =
                   contact_info.tangential_displacement;
                 if constexpr (has_rolling_history)
-                  contacts.rolling_resistance_spring_torque[contact] =
+                  contact_list
+                    .rolling_resistance_spring_torque[contact_candidate] =
                     contact_info.rolling_resistance_spring_torque;
               }
-            else if (contacts.contact_status[contact] ==
-                     ContactStatus::in_contact)
+            else if (contact_list.contact_status[contact_candidate] ==
+                     ContactStatus::interacting)
               {
-                // Forget the history of the contacts that just ended
-                contacts.contact_status[contact] = ContactStatus::separated;
-                contacts.tangential_displacement[contact].clear();
+                // Forget the history of the pairs that just stopped interacting
+                contact_list.contact_status[contact_candidate] =
+                  ContactStatus::not_interacting;
+                contact_list.tangential_displacement[contact_candidate].clear();
                 if constexpr (has_rolling_history)
-                  contacts.rolling_resistance_spring_torque[contact].clear();
+                  contact_list
+                    .rolling_resistance_spring_torque[contact_candidate]
+                    .clear();
               }
           }
 

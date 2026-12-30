@@ -106,34 +106,40 @@ struct ParticlesByCell
  */
 enum class ContactStatus : unsigned char
 {
-  /// The particles did not overlap at the last calculation of the forces, and
-  /// the history of the pair is zero
-  separated = 0,
-  /// The particles overlapped at the last calculation of the forces, and the
-  /// pair has a history
-  in_contact = 1
+  /// The particles were too far from each other to interact at the last
+  /// calculation of the forces, and the history of the pair is zero
+  not_interacting = 0,
+  /// The particles interacted at the last calculation of the forces: they
+  /// overlapped or, with the DMT model, were close enough for a non-contact
+  /// force. The history of the pair is zero without overlap
+  interacting = 1
 };
 
 /**
- * @brief List of the pairs of particles that are in contact, or that may come
- * into contact before the next contact search.
+ * @brief List of the contact candidates, i.e., the pairs of particles that are
+ * potentially in contact until the next contact search.
  *
- * The contacts of a particle (particle one) are stored one after the other. The
- * contacts of particle_one[i] are the contacts first_contact[i] to
- * first_contact[i + 1] - 1.
+ * Whether the particles of a contact candidate interact is only known when the
+ * forces are calculated, which sets its ContactStatus.
  *
- * The contacts across periodic boundaries are in the same list. For these
- * contacts, particle two is close to the image of particle one located at
+ * The contact candidates of a particle (particle one) are stored one after the
+ * other. The contact candidates of particle_one[i] are at the positions
+ * first_contact_candidate[i] to first_contact_candidate[i + 1] - 1 of the
+ * vectors that have one element per contact candidate, such as particle_two.
+ *
+ * The contact candidates across periodic boundaries are in the same list. For
+ * them, particle two is close to the image of particle one located at
  * \f$\mathbf{x}_1 - \mathbf{T}\f$, where \f$\mathbf{T}\f$ is the periodic
- * offset. This offset is stored once for all the contacts of
- * particle_one[i], and is zero for the ordinary contacts. A particle with
- * contacts on both sides of the domain is therefore several times in
+ * offset. This offset is stored once for all the contact candidates of
+ * particle_one[i], and is zero for those that are not periodic. A particle with
+ * contact candidates on both sides of the domain is therefore several times in
  * particle_one, once for each offset, and these entries follow each other.
  *
  * The particles are identified by their local index, which gives a direct
  * access to their location, properties, force and torque. The history of the
- * contacts is stored in separate vectors. Thus, a pair which is not in contact
- * only needs the index of its second particle at each time step.
+ * contacts is stored in separate vectors. Thus, a contact candidate whose
+ * particles do not interact only needs the index of its second particle at each
+ * time step.
  *
  * The local indices change when the particles are sorted into subdomains and
  * cells. The list must be rebuilt before it is used again.
@@ -144,8 +150,9 @@ template <int dim>
 struct ParticleParticleContactList
 {
   /**
-   * @brief Rebuild the list with the pairs of particles closer than the
-   * neighborhood threshold, and keep the history of the persisting contacts.
+   * @brief Rebuild the list with the contact candidates, which are the pairs of
+   * particles closer than the neighborhood threshold, and keep the history of
+   * the persisting contacts.
    *
    * If a particle one becomes a particle two, or the opposite, the history of
    * their contact changes sign, since the tangential displacement and the
@@ -153,9 +160,9 @@ struct ParticleParticleContactList
    * particle two. The history does not depend on the periodic offset, thus it
    * is also kept when a particle of the pair crosses a periodic boundary.
    *
-   * @tparam local_contacts True for the local-local contacts, false for the
-   * local-ghost contacts. In the latter case, particle one is always the local
-   * particle and there is no pair within a cell.
+   * @tparam local_contacts True for the local-local contact candidates, false
+   * for the local-ghost ones. In the latter case, particle one is always the
+   * local particle and there is no pair within a cell.
    *
    * @param[in] particles Particles of each cell.
    * @param[in] cells_neighbor_list Vector of vectors, whose first element is a
@@ -173,9 +180,10 @@ struct ParticleParticleContactList
           const bool   keep_history);
 
   /**
-   * @brief Add a contact, which is not periodic, at the end of the list.
+   * @brief Add a contact candidate, which is not periodic and whose particles
+   * interact, at the end of the list.
    *
-   * The contacts of a particle one must be added one after the other.
+   * The contact candidates of a particle one must be added one after the other.
    *
    * @param[in] one_index Local index of particle one.
    * @param[in] one_id Id of particle one.
@@ -184,40 +192,41 @@ struct ParticleParticleContactList
    * @param[in] displacement Tangential displacement of the contact.
    */
   void
-  add_contact(const types::particle_index one_index,
-              const types::particle_index one_id,
-              const types::particle_index two_index,
-              const types::particle_index two_id,
-              const Tensor<1, 3>         &displacement);
+  add_contact_candidate(const types::particle_index one_index,
+                        const types::particle_index one_id,
+                        const types::particle_index two_index,
+                        const types::particle_index two_id,
+                        const Tensor<1, 3>         &displacement);
 
   /// Local index of the particles one, i.e., their position in the property
   /// pool, which is valid until the particles are sorted again
   std::vector<types::particle_index> particle_one;
 
   /// Global id of the particles one, which does not change when the particles
-  /// are sorted or change subdomain. It is used to match the contacts of two
-  /// successive lists
+  /// are sorted or change subdomain. It is used to match the contact
+  /// candidates of two successive lists
   std::vector<types::particle_index> particle_one_id;
 
-  /// Position of the first contact of each particle one. The last element is
-  /// the number of contacts
-  std::vector<unsigned int> first_contact = {0};
+  /// Position of the first contact candidate of each particle one. The last
+  /// element is the number of contact candidates
+  std::vector<unsigned int> first_contact_candidate = {0};
 
-  /// Periodic offset of the contacts of each particle one, to subtract from its
-  /// location
+  /// Periodic offset of the contact candidates of each particle one, to
+  /// subtract from its location
   std::vector<Tensor<1, dim>> periodic_offset;
 
-  /// Local index of the particle two of each contact, i.e., its position in the
-  /// property pool, which is valid until the particles are sorted again
+  /// Local index of the particle two of each contact candidate, i.e., its
+  /// position in the property pool, which is valid until the particles are
+  /// sorted again
   std::vector<types::particle_index> particle_two;
 
-  /// Global id of the particle two of each contact, which does not change when
-  /// the particles are sorted or change subdomain. It is used to match the
-  /// contacts of two successive lists
+  /// Global id of the particle two of each contact candidate, which does not
+  /// change when the particles are sorted or change subdomain. It is used to
+  /// match the contact candidates of two successive lists
   std::vector<types::particle_index> particle_two_id;
 
-  /// Status of the pairs at the last calculation of the forces. The history of
-  /// the separated pairs is zero
+  /// Status of the contact candidates at the last calculation of the forces.
+  /// The history of those that do not interact is zero
   std::vector<ContactStatus> contact_status;
 
   /// History of the contacts. The rolling resistance spring torque is only
@@ -233,9 +242,9 @@ struct ParticleParticleContactList
 private:
   /**
    * @brief Copy the history of the contacts of the previous list that are still
-   * in this list.
+   * contact candidates in this list.
    *
-   * @tparam local_contacts True for the local-local contacts.
+   * @tparam local_contacts True for the local-local contact candidates.
    *
    * @param[in] previous Previous list.
    */

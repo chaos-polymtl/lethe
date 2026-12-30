@@ -3148,15 +3148,16 @@ FluidDynamicsSharp<dim>::build_contact_containers(
           // Keep the same convention as for DEM, contacts between two owned
           // particles stay in the local list, while contacts involving a ghost
           // neighbor go in the ghost list.
-          auto &contacts = (local_particle_ids.find(particle_two_id) !=
-                            local_particle_ids.end()) ?
-                             local_adjacent_particles :
-                             ghost_adjacent_particles;
-          contacts.add_contact(particle_one_it->second->get_local_index(),
-                               particle_id,
-                               particle_two_it->second->get_local_index(),
-                               particle_two_id,
-                               contact_info.tangential_displacement);
+          auto &contact_list = (local_particle_ids.find(particle_two_id) !=
+                                local_particle_ids.end()) ?
+                                 local_adjacent_particles :
+                                 ghost_adjacent_particles;
+          contact_list.add_contact_candidate(
+            particle_one_it->second->get_local_index(),
+            particle_id,
+            particle_two_it->second->get_local_index(),
+            particle_two_id,
+            contact_info.tangential_displacement);
         }
     }
 }
