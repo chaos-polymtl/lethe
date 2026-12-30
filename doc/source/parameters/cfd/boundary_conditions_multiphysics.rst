@@ -244,6 +244,7 @@ For Cahn-Hilliard boundary conditions, the available ``types`` are ``none`` (def
       set id          = 3
       set type        = angle_of_contact
       set angle value = 90 # The angle is given in degrees (°)
+      set angle model = geometric
     end
     subsection bc 4
       set id   = 4
@@ -263,6 +264,12 @@ For Cahn-Hilliard boundary conditions, the available ``types`` are ``none`` (def
     * ``noflux``: no phase leaves the simulation domain.
     * ``dirichlet``: Imposes a given phase order parameter function on the boundary. This function can depend on position (:math:`x,y,z`) and on time (:math:`t`).
     * ``angle_of_contact``: Imposes a given angle of contact ``angle value`` between the two phases at the boundary. It refers to the inner angle of contact, in degrees (°).
+      The boundary condition is :math:`\nabla \phi \cdot \mathbf{n} = -g\cos{\alpha_c}`, with :math:`\alpha_c` the angle of contact and :math:`g` the norm of the gradient of the phase order, which is given by ``angle model``:
+
+      * ``geometric`` (default): :math:`g=|\nabla \phi|`, calculated on the boundary. The angle is imposed whatever the profile of the interface, but its accuracy depends on the resolution of the interface, especially far from 90°.
+      * ``wall_energy``: :math:`g=(1-\phi^2)/(\sqrt{2}\varepsilon)`, the value for an interface at equilibrium. It is the derivative of a cubic energy of the wall [#yue2010]_, and does not depend on the gradient calculated on the boundary. The angle is the prescribed one at equilibrium, but it can differ from it while the contact line moves.
+
+      The :doc:`Jurin's law example <../../examples/multiphysics/jurins-law/jurins-law>` compares the two models.
     * ``free_angle``: Leaves the angle as a free variable to be solved.
     * ``periodic``: Imposes periodicity between boundaries. ``periodic id`` and ``periodic direction`` specify the id and direction of the matching periodic boundary condition. For example, if boundary id 0 (located at xmin) is matched with boundary id 1 (located at xmax), we would set ``id = 0``, ``periodic id = 1`` and ``periodic direction = 0``.
 
@@ -460,4 +467,8 @@ For Time-Harmonic Maxwell boundary conditions, the possible ``types`` are ``pec`
 
         For more information on how to specify the waveguide port, see the :doc:`./time_harmonic_maxwell` section.
 
+-----------
+References
+-----------
 
+.. [#yue2010] \P. Yue, C. Zhou, and J. J. Feng, “Sharp-interface limit of the Cahn-Hilliard model for moving contact lines,” *J. Fluid Mech.*, vol. 645, pp. 279–294, 2010.

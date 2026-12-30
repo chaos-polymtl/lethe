@@ -11,7 +11,7 @@ Features
 
 - Solver: ``lethe-fluid`` (Q1-Q1)
 - Two phase flow handled by the Cahn-Hilliard-Navier-Stokes (CHNS) approach
-- Angle of contact boundary condition
+- Angle of contact boundary condition, with a comparison of its two models
 - Dimensionality of the length
 - Parametric sweep on the value of the angle of contact
 - Post-processing of the height difference between the outside fluid and the meniscus
@@ -25,8 +25,11 @@ All files mentioned below are located in the example's folder (``examples/multip
 
 - Pointwise mesh file: ``mesh/jurins-law-2d-dimensioned.pw``
 - Mesh file: ``mesh/jurins-law-2d-mesh-dimensioned.msh``
-- Parameter file: ``jurins-law-2d.prm``
-- Postprocessing Python script: ``jurins_law_multiple_folders.py`` (using the functions of ``postprocessing_jurins_law_dimensioned.py``)
+- Parameter file with the ``wall_energy`` model of the angle of contact: ``jurins-law-2d.prm``
+- Parameter file with the ``geometric`` model of the angle of contact: ``jurins-law-2d-geometric.prm``
+- Postprocessing Python script for the height difference: ``jurins_law_multiple_folders.py`` (using the functions of ``postprocessing_jurins_law_dimensioned.py``)
+- Postprocessing Python script for the pressure fields: ``jurins_law_pressure_fields.py``
+- Postprocessing Python script for the comparison of the angle of contact models: ``jurins_law_angle_models.py``
 
 
 -------------------------
@@ -49,12 +52,15 @@ The computational domain is described in the following figure (not to scale):
 |                                                                                                                   |
 +-------------------------------------------------------------------------------------------------------------------+
 
-The quantity of interest of this problem is the difference in height (:math:`\Delta H` in the figure above) between the tip of the meniscus and the surface of the fluid outside of the central part. The Jurin's law [#liu2018]_ gives an asymptotic value of :math:`\Delta H`:
+The quantity of interest of this problem is the difference in height (:math:`\Delta H` in the figure above) between the meniscus, measured on the wall, and the surface of the fluid outside of the central part. The Jurin's law [#liu2018]_ gives an asymptotic value of the mean height :math:`H` of the meniscus:
 
 .. math::
-    \Delta H = \frac{\sigma\cos{\alpha_c}}{\rho_1gR}
+    H = \frac{\sigma\cos{\alpha_c}}{\rho_1gR}
 
-with :math:`\sigma` the surface tension coefficient, :math:`\alpha_c` the angle of contact imposed on the wall, :math:`\rho_1` the density of the denser fluid, :math:`g` the gravitational acceleration and :math:`R` the half-distance between the walls.
+with :math:`\sigma` the surface tension coefficient, :math:`\alpha_c` the angle of contact imposed on the wall, :math:`\rho_1` the density of the denser fluid, :math:`g` the gravitational acceleration and :math:`R` the half-distance between the walls. On the wall, a meniscus shaped as a circular arc is higher than its mean height (lower if :math:`\alpha_c>90^\circ`), so that:
+
+.. math::
+    \Delta H = \frac{\sigma\cos{\alpha_c}}{\rho_1gR} + \frac{R}{2\cos{\alpha_c}}\left(\frac{\arcsin{(\cos{\alpha_c})}}{\cos{\alpha_c}} - \sin{\alpha_c}\right)
 
 -----------------
 Parameter File
@@ -71,7 +77,7 @@ Time integration is handled by a 1st order backward differentiation scheme (`bdf
       set method                         = bdf1
       set output name                    = jurins-law-2d
       set output frequency               = 10
-      set output path                    = ./outputs/50/
+      set output path                    = ./outputs/wall_energy/50/
       set max time step                  = 5e-4
       set adapt time step to respect CFL = true
       set max cfl                        = 0.8
@@ -144,7 +150,7 @@ Physical Properties
 
 The ``physical properties`` subsection defines the physical properties of the fluids. In this example, we need first to define the properties of the fluid rising due to the capillary effects. We set :math:`\rho_1 = 2000 \ \text{kg}\cdot\text{m}^{-3}` and :math:`\nu_1 = 10^{-4} \ \text{m}^2\cdot\text{s}^{-1}`. The upper fluid should be much lighter, hence the choice of :math:`\rho_0 = 1 \ \text{kg}\cdot\text{m}^{-3}`. The surface tension coefficient was chosen equal to that of the water-air interface : :math:`\sigma = 0.073 \ \text{N}\cdot\text{m}^{-1}`. 
 
-.. Note:: When using the Cahn-Hilliard solver, the mobility constant (:math:`D`) is usually set proportionnal to :math:`\epsilon^2`, with :math:`\epsilon` the interface thickness. This example does not follow this rule of thumb, and :math:`D` had to be fine-tuned to get results coherent with the theory.
+.. Note:: When using the Cahn-Hilliard solver, the mobility constant (:math:`D`) is usually set proportionnal to :math:`\epsilon^2`, with :math:`\epsilon` the interface thickness. This example does not follow this rule of thumb, and :math:`D` was fine-tuned before the correction of the angle of contact boundary condition (`#2322 <https://github.com/chaos-polymtl/lethe/pull/2322>`_).
 
 .. code-block:: text
 
@@ -201,7 +207,12 @@ In the ``initial conditions`` subsection, we only need to initialize the phase f
 Boundary Conditions
 ~~~~~~~~~~~~~~~~~~~
 
-We need to set boundary conditions both for the fluid dynamics solver and the Cahn-Hilliard solver. For the latter, we constrain the angle of contact between the left side of the plate and the fluid using the ``angle_of_contact`` boundary condition of the Cahn-Hilliard solver.
+We need to set boundary conditions both for the fluid dynamics solver and the Cahn-Hilliard solver. For the latter, we constrain the angle of contact between the left side of the plate and the fluid using the ``angle_of_contact`` boundary condition of the Cahn-Hilliard solver. It imposes :math:`\nabla \phi \cdot \mathbf{n} = -g\cos{\alpha_c}`, where the norm of the gradient of the phase order :math:`g` is given by the ``angle model`` (see :doc:`../../../parameters/cfd/boundary_conditions_multiphysics`):
+
+- the ``geometric`` model, which is the default, uses the gradient calculated on the wall, :math:`g=|\nabla \phi|`;
+- the ``wall_energy`` model uses the gradient of an interface at equilibrium, :math:`g=(1-\phi^2)/(\sqrt{2}\epsilon)`.
+
+This example compares the two models. The two parameter files only differ by the ``angle model`` and the ``output path``. The boundary conditions of ``jurins-law-2d.prm`` are:
 
 .. code-block:: text
 
@@ -211,6 +222,7 @@ We need to set boundary conditions both for the fluid dynamics solver and the Ca
         set id          = 2
         set type        = angle_of_contact
         set angle value = 50
+        set angle model = wall_energy
       end
       subsection bc 1
         set id   = 3
@@ -273,50 +285,84 @@ We call ``lethe-fluid`` by invoking:
   :class: copy-button
   
    mpirun -np 10 lethe-fluid jurins-law-2d.prm
-   
-to run the simulation using ten CPU cores. Feel free to use more CPU cores.
+
+to run the simulation with the ``wall_energy`` model using ten CPU cores, and:
+
+.. code-block:: text
+  :class: copy-button
+
+   mpirun -np 10 lethe-fluid jurins-law-2d-geometric.prm
+
+to run it with the ``geometric`` model. Feel free to use more CPU cores.
 
 .. warning::
-    Make sure to compile Lethe in `Release` mode and run in parallel using ``mpirun``. The simulation should take 3-4 minutes for 10 processors.
+    Make sure to compile Lethe in `Release` mode and run in parallel using ``mpirun``. Each simulation should take 3-4 minutes for 10 processors.
 
 -----------------
 Results
 -----------------
 
-The height difference is computed for different values of :math:`\alpha_c` and compared to the Jurin's law in the following figure, which shows an excellent agreement.
+The height difference is computed for different values of :math:`\alpha_c` with the two models of the angle of contact. The parameter files write the results of the simulations with :math:`\alpha_c=50^\circ` in ``./outputs/wall_energy/50/`` and ``./outputs/geometric/50/``. To add other angles, change the ``angle value`` and the ``output path`` of the parameter files accordingly: each output folder is named after its angle of contact in degrees. The Python packages required by the scripts are listed in ``requirements.txt``.
 
-The script ``jurins_law_multiple_folders.py`` plots one curve per simulation. It takes as argument the folder which contains one sub-folder per simulation, each sub-folder being named after its angle of contact in degrees. For example, the parameter file writes the results of the simulation with :math:`\alpha_c=50^\circ` in ``./outputs/50/``. To add other curves, change the ``angle value`` and the ``output path`` of the parameter file accordingly. Once the simulations are complete, the figure can be generated by launching the following command from the folder of the example:
+Once the simulations are complete, the evolution of the height difference is plotted by launching the following command from the folder of the example:
 
 .. code-block:: text
   :class: copy-button
 
   python3 jurins_law_multiple_folders.py outputs/
 
-The Python packages required by this script are listed in ``requirements.txt``.
-
 +-------------------------------------------------------------------------------------------------------------------+
 |  .. figure:: images/results_delta_h.png                                                                           |
-|     :alt: Plots of the height difference for different angles of contact with respect to time. The numerical      |
-|            results reach the expected asymptotical value after half a second.                                     |
+|     :alt: Height difference with respect to time for different angles of contact, with one panel per model.       |
+|      The height reaches a steady value after half a second. Far from 90°, this value is further from the          |
+|      analytical one with the geometric model than with the wall_energy model.                                     |
 |     :align: center                                                                                                |
 |     :name: Height differences for different angles of contact with respect to time.                               |
 |                                                                                                                   |
-|     Height difference evolution for different angles of contact (>90° and <90°) with respect to time.             |
+|     Height difference evolution for different angles of contact (>90° and <90°) with respect to time, with the    |
+|     ``geometric`` model (left) and the ``wall_energy`` model (right).                                             |
 |                                                                                                                   |
 +-------------------------------------------------------------------------------------------------------------------+
 
-Furthermore, by visualizing the pressure fields in the vicinity of the meniscus at the end of the simulation, we observe in the following figure that they correspond well qualitatively to the pressure jumps predicted by Young-Laplace's law. We conclude that the contact angle boundary condition is adequately coupled with the Navier-Stokes equations.
+With both models, the height difference reaches a steady value after half a second. The following command compares this value with the analytical one:
+
+.. code-block:: text
+  :class: copy-button
+
+  python3 jurins_law_angle_models.py outputs/
+
++-------------------------------------------------------------------------------------------------------------------+
+|  .. figure:: images/angle_models.png                                                                              |
+|     :alt: Height difference and its relative error as a function of the angle of contact for the two models. The  |
+|      error of the geometric model increases far from 90°, whereas the one of the wall_energy model stays small.   |
+|     :align: center                                                                                                |
+|     :name: Comparison of the angle of contact models                                                              |
+|                                                                                                                   |
+|     Height difference at the end of the simulation (left) and its relative error (right) for the two models.      |
+|                                                                                                                   |
++-------------------------------------------------------------------------------------------------------------------+
+
+The ``wall_energy`` model is within 3 % of the analytical value for all the angles. The ``geometric`` model is within 1 % at :math:`70^\circ` and :math:`110^\circ`, but its error increases to 7-8 % at :math:`50^\circ` and :math:`130^\circ`, and to 17 % at :math:`40^\circ` and :math:`140^\circ`. At :math:`30^\circ` and :math:`150^\circ`, the interface reaches the end of the wall with this model, which is why these results are not shown.
+
+The error of the ``geometric`` model comes from the resolution of the interface, since this model uses the gradient calculated on the wall. With one more level of refinement and the same interface thickness (``method = manual``), it decreases from 7 % to 5 % at :math:`50^\circ`, and from 17 % to 9 % at :math:`40^\circ`. With ``method = automatic``, the interface thickness decreases with the size of the cells, so that refining the mesh does not improve the resolution of the interface.
+
+Furthermore, by visualizing the pressure fields in the vicinity of the meniscus at the end of the simulation, we observe in the following figure that they correspond well qualitatively to the pressure jumps predicted by Young-Laplace's law. We conclude that the contact angle boundary condition is adequately coupled with the Navier-Stokes equations. The figure shows the results of the ``wall_energy`` model, and is generated with the following command:
+
+.. code-block:: text
+  :class: copy-button
+
+  python3 jurins_law_pressure_fields.py outputs/wall_energy/
 
 +-------------------------------------------------------------------------------------------------------------------+
 |  .. figure:: images/pressure_difference.png                                                                       |
-|     :alt: Representation of the pressure field at the last time step of the simulation (t = 0.498212 s). The      |
+|     :alt: Representation of the pressure field at the last time step of the simulation (t = 0.5 s). The           |
 |      pressure gradient at the vicinity of the interface corresponds to that expected by the Young-Laplace         |
 |       equation,                                                                                                   |
 |      with an overpressure at positive curvature interfaces and depressions at negative curvature interfaces.      |
 |     :align: center                                                                                                |
 |     :name: Pressure field at the end of the simulation                                                            |
 |                                                                                                                   |
-|     Pressure fields at the end of the simulation for different angles of contact.                                 |
+|     Pressure fields at the end of the simulation for different angles of contact. The black line is the interface.|
 |                                                                                                                   |
 +-------------------------------------------------------------------------------------------------------------------+
 

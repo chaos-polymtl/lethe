@@ -223,7 +223,12 @@ CahnHilliardScratchData<dim>::reinit(
 
       face_JxW.reinit(n_faces, n_faces_q_points);
       this->grad_phi_face_phase.reinit(n_faces, n_faces_q_points, n_dofs);
+      this->phi_face_phase.reinit(n_faces, n_faces_q_points, n_dofs);
       this->phi_face_potential.reinit(n_faces, n_faces_q_points, n_dofs);
+
+      this->face_phase_values =
+        std::vector<std::vector<double>>(n_faces,
+                                         std::vector<double>(n_faces_q_points));
 
       this->face_phase_grad_values = std::vector<std::vector<Tensor<1, dim>>>(
         n_faces, std::vector<Tensor<1, dim>>(n_faces_q_points));
@@ -240,6 +245,10 @@ CahnHilliardScratchData<dim>::reinit(
               boundary_face_id[face] = cell->face(face)->boundary_id();
 
               this->fe_face_values_cahn_hilliard[phase_order]
+                .get_function_values(current_solution,
+                                     this->face_phase_values[face]);
+
+              this->fe_face_values_cahn_hilliard[phase_order]
                 .get_function_gradients(current_solution,
                                         this->face_phase_grad_values[face]);
 
@@ -254,6 +263,9 @@ CahnHilliardScratchData<dim>::reinit(
                       this->grad_phi_face_phase[face][q][k] =
                         this->fe_face_values_cahn_hilliard[phase_order]
                           .gradient(k, q);
+                      this->phi_face_phase[face][q][k] =
+                        this->fe_face_values_cahn_hilliard[phase_order].value(
+                          k, q);
                       this->phi_face_potential[face][q][k] =
                         this->fe_face_values_cahn_hilliard[chemical_potential]
                           .value(k, q);

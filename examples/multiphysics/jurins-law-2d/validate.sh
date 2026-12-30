@@ -11,7 +11,7 @@
 plots="height_differences.pdf"
 
 # Store filenames of all data files in a variable (space-seperated)
-data="solution-height-difference-50.dat"
+data="solution-height-difference-geometric-50.dat solution-height-difference-wall_energy-50.dat"
 
 # Default path
 output_root="./"
@@ -22,7 +22,6 @@ n_proc=16
 parse_command_line "$@"
 
 folder="$output_root/jurins-law-2d"
-action="mpirun -np $n_proc lethe-fluid jurins-law-2d.prm"
 
 recreate_folder "$folder"
 
@@ -30,11 +29,15 @@ recreate_folder "$folder"
 # if this run fails. This must be done before the simulation, which writes
 # some of these files.
 rm -f $plots $data
-rm -f outputs/50/jurins-law-2d*
+rm -f outputs/geometric/50/jurins-law-2d* outputs/wall_energy/50/jurins-law-2d*
 
-{ time $action ; } &> "$folder/log"
+# Run the simulation with each model of the angle of contact
+for case in jurins-law-2d-geometric jurins-law-2d; do
+  action="mpirun -np $n_proc lethe-fluid $case.prm"
+  { time $action ; } &> "$folder/log-$case"
+done
 
-# Process the simulation
+# Process the simulations
 python3 ./jurins_law_multiple_folders.py outputs/ --validate
 
 # Copy the information to the log folder

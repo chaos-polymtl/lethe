@@ -32,6 +32,18 @@ namespace BoundaryConditions
     periodic_neighbor
   };
 
+  /// Models of the angle of contact boundary condition of the Cahn-Hilliard
+  /// equations. Both impose \f$\nabla \phi \cdot \mathbf{n} = -\cos(\theta)
+  /// g\f$ and differ by the norm of the gradient of the phase order \f$g\f$:
+  /// geometric uses \f$g = |\nabla \phi|\f$ and wall_energy uses its value for
+  /// an interface at equilibrium,
+  /// \f$g = (1 - \phi^2) / (\sqrt{2} \varepsilon)\f$.
+  enum class CahnHilliardAngleModel
+  {
+    geometric,
+    wall_energy
+  };
+
   /// Boundary condition types of the Cahn-Hilliard equations which can be
   /// selected in the parameter file
   inline const std::vector<CahnHilliardBoundaryType>
@@ -66,8 +78,9 @@ namespace BoundaryConditions
     : public BoundaryConditions<CahnHilliardBoundaryType>
   {
   public:
-    std::map<types::boundary_id, double> angle_of_contact;
-    std::map<types::boundary_id, double> phase_dirichlet_value;
+    std::map<types::boundary_id, double>                 angle_of_contact;
+    std::map<types::boundary_id, CahnHilliardAngleModel> angle_model;
+    std::map<types::boundary_id, double>                 phase_dirichlet_value;
     std::map<types::boundary_id,
              std::shared_ptr<CahnHilliardBoundaryFunctions<dim>>>
       bcFunctions;

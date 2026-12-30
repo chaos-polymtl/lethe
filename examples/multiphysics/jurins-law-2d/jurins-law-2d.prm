@@ -13,7 +13,7 @@ subsection simulation control
   set method                         = bdf1
   set output name                    = jurins-law-2d
   set output frequency               = 10
-  set output path                    = ./outputs/50/
+  set output path                    = ./outputs/wall_energy/50/
   set max time step                  = 5e-4
   set adapt time step to respect CFL = true
   set max cfl                        = 0.8
@@ -112,6 +112,7 @@ subsection boundary conditions cahn hilliard
     set id          = 2
     set type        = angle_of_contact
     set angle value = 50
+    set angle model = wall_energy
   end
   subsection bc 1
     set id   = 3

@@ -76,7 +76,8 @@ public:
 
 /**
  * @brief Class that assembles the boundary condition on the angle of contact in the
- * Cahn-Hilliard equations.
+ * Cahn-Hilliard equations. The norm of the gradient of the phase order is given
+ * by the BoundaryConditions::CahnHilliardAngleModel of each boundary.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
