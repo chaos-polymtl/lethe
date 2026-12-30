@@ -20,13 +20,13 @@ ParticlesByCell<dim>::gather_particles_within_cells(
   using Status = AdaptiveSparseContacts<dim, PropertiesIndex>;
 
   particle_storage = &particle_handler.get_property_pool();
-  cells.assign(triangulation.n_active_cells(), Cell());
+  cells.assign(triangulation.n_active_cells(), CellParticleRange());
   locations.clear();
   local_indices.clear();
   ids.clear();
 
   typename Triangulation<dim>::active_cell_iterator current_cell;
-  Cell                                             *cell = nullptr;
+  CellParticleRange                                *cell = nullptr;
 
   auto add_particle = [&](const Particles::ParticleAccessor<dim> &particle) {
     const Point<dim> &location = particle.get_location();
@@ -123,8 +123,8 @@ ParticleParticleContactList<dim>::rebuild(
   // Particles of a neighbor cell and its periodic offset
   struct NeighborParticles
   {
-    const typename ParticlesByCell<dim>::Cell *cell;
-    Tensor<1, dim>                             periodic_offset;
+    const typename ParticlesByCell<dim>::CellParticleRange *cell;
+    Tensor<1, dim>                                          periodic_offset;
   };
   std::vector<NeighborParticles> neighbor_cells;
 

@@ -31,14 +31,23 @@ template <int dim>
 struct ParticlesByCell
 {
   /**
-   * @brief Range of the particles of a cell in the vectors below.
+   * @brief Range of the particles of a cell in the vectors locations,
+   * local_indices and ids, with the bounding box of these particles and the
+   * mobility status of the cell.
    */
-  struct Cell
+  struct CellParticleRange
   {
+    /// Position of the first particle of the cell in the vectors locations,
+    /// local_indices and ids
     unsigned int begin = 0;
-    unsigned int end   = 0;
 
-    /// Bounding box of the centers of the particles of the cell
+    /// Position after the last particle of the cell in the same vectors. It is
+    /// equal to begin if the cell has no particles
+    unsigned int end = 0;
+
+    /// Corners of the smallest box, aligned with the axes, that contains the
+    /// centers of all the particles of the cell. The search uses it to skip
+    /// the neighbor cells whose particles are all too far
     Point<dim> lower_corner;
     Point<dim> upper_corner;
 
@@ -72,9 +81,11 @@ struct ParticlesByCell
     const Particles::ParticleHandler<dim>              &particle_handler,
     const AdaptiveSparseContacts<dim, PropertiesIndex> *sparse_contacts_object);
 
-  /// Range and bounding box of the particles of each active cell, by active
-  /// cell index
-  std::vector<Cell> cells;
+  /// Range of the particles of each cell. The vector has one element per active
+  /// cell known by the process (locally owned, ghost and artificial), at the
+  /// position cell->active_cell_index(). The range of a cell without particles,
+  /// such as an artificial cell, is empty
+  std::vector<CellParticleRange> cells;
 
   /// Location, local index and id of the particles, cell by cell
   std::vector<Point<dim>>            locations;
