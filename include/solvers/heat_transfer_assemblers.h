@@ -37,6 +37,12 @@ using HeatTransferAssemblerBase =
  * \f$ - k * \nabla^2 T + \rho * cp * \mathbf{u} * \nabla T - f - \tau :
  * \nabla \mathbf{u} =0 \f$
  *
+ * With the volume-averaged Navier-Stokes (VANS) solvers, it assembles the
+ * volume-averaged form, in which \f$\varepsilon\f$ is the void fraction and
+ * \f$\mathbf{u}\f$ the interstitial velocity:
+ * \f$ - \nabla \cdot (\varepsilon k \nabla T) + \varepsilon \rho c_p
+ * \mathbf{u} \cdot \nabla T - \varepsilon f = 0 \f$
+ *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *
  * @param simulation_control Shared pointer of the SimulationControl object
@@ -79,6 +85,9 @@ public:
 /**
  * @brief Class that assembles the transient term arising from BDF time
  * integration for the heat transfer solver.
+ *
+ * With the volume-averaged Navier-Stokes (VANS) solvers, this term is
+ * multiplied by the void fraction.
  *
  * @tparam dim An integer that denotes the number of spatial dimensions
  *

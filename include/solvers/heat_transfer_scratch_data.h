@@ -257,6 +257,42 @@ public:
     const typename DoFHandler<dim>::active_cell_iterator &cell,
     const VectorType                                     &current_solution);
 
+  /**
+   * @brief Enable the collection of the void fraction by the scratch.
+   *
+   * Used with the volume-averaged Navier-Stokes (VANS) solvers, for which the
+   * heat equation is volume-averaged. Otherwise, the void fraction is equal to
+   * 1 and its gradient to 0.
+   *
+   * @param[in] fe FiniteElement associated with the void fraction.
+   *
+   * @param[in] quadrature Quadrature rule of the heat transfer problem
+   * assembly.
+   *
+   * @param[in] mapping Mapping used for the heat transfer problem assembly.
+   */
+  void
+  enable_void_fraction(const FiniteElement<dim> &fe,
+                       const Quadrature<dim>    &quadrature,
+                       const Mapping<dim>       &mapping);
+
+  /**
+   * @brief Reinitialize the void fraction and its gradient at the quadrature
+   * points of a cell.
+   *
+   * @tparam VectorType The Vector type used for the solvers.
+   *
+   * @param[in] cell The cell over which the assembly is being carried. This
+   * cell must be compatible with the void fraction FE.
+   *
+   * @param[in] current_solution The present solution for the void fraction.
+   */
+  template <typename VectorType>
+  void
+  reinit_void_fraction(
+    const typename DoFHandler<dim>::active_cell_iterator &cell,
+    const VectorType                                     &current_solution);
+
   /** @brief Calculates the physical properties.
    *
    * This method calculates the physical properties that may be required by the
@@ -369,6 +405,17 @@ public:
 
   // Stored as shared_ptr because only instantiated when EM is active
   std::shared_ptr<FEValues<dim>> fe_values_time_harmonic_maxwell;
+
+  /**
+   * Scratch component for the void fraction of the VANS equations. When it is
+   * not gathered, the void fraction is 1 and its gradient is 0.
+   */
+  bool                        gather_void_fraction;
+  std::vector<double>         void_fraction_values;
+  std::vector<Tensor<1, dim>> void_fraction_gradient_values;
+
+  // Stored as shared_ptr because only instantiated with the VANS solvers
+  std::shared_ptr<FEValues<dim>> fe_values_void_fraction;
 
   /**
    * Scratch component for the Navier-Stokes components

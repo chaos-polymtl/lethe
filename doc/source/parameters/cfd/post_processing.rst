@@ -287,7 +287,7 @@ Multiphysics Post-processing
 
         The output files will have a suffix depending on the ``postprocessed fluid``: ``fluid_0``, ``fluid_1`` and ``all_domain``.
 
-* ``calculate temperature statistics``: controls if calculation of temperature statistics is enabled. Statistics include: minimum, maximum, average and standard-deviation.
+* ``calculate temperature statistics``: controls if calculation of temperature statistics is enabled. Statistics include: minimum, maximum, average and standard-deviation. With the solvers of the volume-averaged Navier-Stokes equations, the average and the standard-deviation are calculated over the volume of the domain and are not weighted by the void fraction.
 
     * ``temperature statistics name``: output filename for temperature statistics calculations.
 

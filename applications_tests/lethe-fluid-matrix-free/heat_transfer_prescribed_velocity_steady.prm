@@ -1,0 +1,198 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+
+# Verify the spatial convergence of the heat equation solved by the matrix-free
+# solver with a prescribed velocity (fluid dynamics = false), with the method of
+# manufactured solutions. The velocity and the temperature are:
+#   u = [sin(pi*x)*cos(pi*y), -cos(pi*x)*sin(pi*y)]
+#   T = sin(pi*x)*cos(pi*y)
+# The source term is that of the steady heat equation, with the density rho = 1,
+# the specific heat cp = 2 and the thermal conductivity k = 0.1:
+#   Q = rho*cp*u.grad(T) - k*laplacian(T)
+# The temperature is Q2 and must converge at third order. It does not converge if
+# the velocity is not provided to the heat transfer.
+
+# Listing of Parameters
+#----------------------
+
+set dimension = 2
+
+#---------------------------------------------------
+# Simulation Control
+#---------------------------------------------------
+
+subsection simulation control
+  set method            = steady
+  set number mesh adapt = 2
+  set output frequency  = 0
+end
+
+#---------------------------------------------------
+# FEM
+#---------------------------------------------------
+
+subsection FEM
+  set velocity degree    = 2
+  set pressure degree    = 2
+  set temperature degree = 2
+end
+
+#---------------------------------------------------
+# Physical Properties
+#---------------------------------------------------
+
+subsection physical properties
+  subsection fluid 0
+    set density              = 1
+    set specific heat        = 2
+    set thermal conductivity = 0.1
+    set kinematic viscosity  = 1
+  end
+end
+
+#---------------------------------------------------
+# Mesh
+#---------------------------------------------------
+
+subsection mesh
+  set type               = dealii
+  set grid type          = hyper_cube
+  set grid arguments     = 0 : 1 : false
+  set initial refinement = 3
+end
+
+#---------------------------------------------------
+# Mesh Adaptation Control
+#---------------------------------------------------
+
+subsection mesh adaptation
+  set type = uniform
+end
+
+#---------------------------------------------------
+# Multiphysics
+#---------------------------------------------------
+
+subsection multiphysics
+  set fluid dynamics = false
+  set heat transfer  = true
+end
+
+#---------------------------------------------------
+# Initial Conditions
+#---------------------------------------------------
+
+subsection initial conditions
+  set type = nodal
+  subsection uvwp
+    set Function expression = sin(pi*x)*cos(pi*y); -sin(pi*y)*cos(pi*x); 0
+  end
+  subsection temperature
+    set Function expression = 0
+  end
+end
+
+#---------------------------------------------------
+# Boundary Conditions
+#---------------------------------------------------
+
+subsection boundary conditions
+  set number = 1
+  subsection bc 0
+    set id   = 0
+    set type = function
+    subsection u
+      set Function expression = sin(pi*x)*cos(pi*y)
+    end
+    subsection v
+      set Function expression = -sin(pi*y)*cos(pi*x)
+    end
+  end
+end
+
+#---------------------------------------------------
+# Boundary Conditions Heat Transfer
+#---------------------------------------------------
+
+subsection boundary conditions heat transfer
+  set number         = 1
+  set time dependent = false
+  subsection bc 0
+    set id   = 0
+    set type = temperature
+    subsection value
+      set Function expression = sin(pi*x)*cos(pi*y)
+    end
+  end
+end
+
+#---------------------------------------------------
+# Source Term
+#---------------------------------------------------
+
+subsection source term
+  subsection heat transfer
+    set Function expression = pi^2*sin(pi*x)*cos(pi*y)/5 + 2*pi*sin(pi*x)*cos(pi*x)
+  end
+end
+
+#---------------------------------------------------
+# Analytical Solution
+#---------------------------------------------------
+
+subsection analytical solution
+  set enable    = true
+  set verbosity = verbose
+  subsection uvwp
+    set Function expression = sin(pi*x)*cos(pi*y); -sin(pi*y)*cos(pi*x); 0
+  end
+  subsection temperature
+    set Function expression = sin(pi*x)*cos(pi*y)
+  end
+end
+
+#---------------------------------------------------
+# Non-Linear Solver Control
+#---------------------------------------------------
+
+subsection non-linear solver
+  subsection fluid dynamics
+    set tolerance      = 1e-10
+    set max iterations = 10
+    set verbosity      = quiet
+  end
+  subsection heat transfer
+    set tolerance      = 1e-10
+    set max iterations = 10
+    set verbosity      = quiet
+  end
+end
+
+#---------------------------------------------------
+# Linear Solver Control
+#---------------------------------------------------
+
+subsection linear solver
+  subsection fluid dynamics
+    set method                                = gmres
+    set max iters                             = 1000
+    set relative residual                     = 1e-6
+    set minimum residual                      = 1e-12
+    set preconditioner                        = ilu
+    set ilu preconditioner fill               = 1
+    set ilu preconditioner absolute tolerance = 1e-12
+    set ilu preconditioner relative tolerance = 1.00
+    set verbosity                             = quiet
+  end
+  subsection heat transfer
+    set method                                = gmres
+    set max iters                             = 1000
+    set relative residual                     = 1e-6
+    set minimum residual                      = 1e-12
+    set preconditioner                        = ilu
+    set ilu preconditioner fill               = 1
+    set ilu preconditioner absolute tolerance = 1e-12
+    set ilu preconditioner relative tolerance = 1.00
+    set verbosity                             = quiet
+  end
+end

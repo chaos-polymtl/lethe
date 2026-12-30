@@ -727,14 +727,6 @@ NavierStokesBase<dim, VectorType, DofsType>::iterate()
           update_multi_stage_solution(time_step);
           this->update_forcing_and_boundary_conditions();
         }
-
-      // If the physics need to be solved after the physics, the matrix free
-      // solver requires to update the value here. This is due to the
-      // different type of vectors.
-      if (this->multiphysics->get_active_physics().size() > 1)
-        {
-          this->update_solutions_for_multiphysics();
-        }
     }
   else
     {
@@ -742,6 +734,12 @@ NavierStokesBase<dim, VectorType, DofsType>::iterate()
       // condition and move on.
       this->set_specified_fluid_dynamics_solution();
     }
+
+  // If the physics need to be solved after the fluid dynamics, the matrix free
+  // solver requires to update the value here, whether the fluid dynamics is
+  // solved or specified. This is due to the different type of vectors.
+  if (this->multiphysics->get_active_physics().size() > 1)
+    this->update_solutions_for_multiphysics();
 
   // Solve and percolate the auxiliary physics that should be treated
   // AFTER the fluid dynamics
@@ -1292,7 +1290,10 @@ NavierStokesBase<dim, VectorType, DofsType>::transfer_solution(
 
   // Only needed if other physics apart from fluid dynamics are enabled.
   if (this->multiphysics->get_active_physics().size() > 1)
-    this->update_multiphysics_time_average_solution();
+    {
+      this->update_solutions_for_multiphysics();
+      this->update_multiphysics_time_average_solution();
+    }
 }
 
 template <int dim, typename VectorType, typename DofsType>

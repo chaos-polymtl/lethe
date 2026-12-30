@@ -39,6 +39,7 @@ HeatTransferScratchData<dim>::HeatTransferScratchData(
 
   gather_cls                   = false;
   gather_time_harmonic_maxwell = false;
+  gather_void_fraction         = false;
 
   allocate();
 }
@@ -71,6 +72,7 @@ HeatTransferScratchData<dim>::HeatTransferScratchData(
 
   gather_cls                   = sd.gather_cls;
   gather_time_harmonic_maxwell = sd.gather_time_harmonic_maxwell;
+  gather_void_fraction         = sd.gather_void_fraction;
   allocate();
   if (gather_cls)
     enable_cls(sd.fe_values_cls->get_fe(),
@@ -83,6 +85,11 @@ HeatTransferScratchData<dim>::HeatTransferScratchData(
       sd.fe_values_time_harmonic_maxwell->get_fe(),
       sd.fe_values_time_harmonic_maxwell->get_quadrature(),
       sd.fe_values_time_harmonic_maxwell->get_mapping());
+
+  if (gather_void_fraction)
+    enable_void_fraction(sd.fe_values_void_fraction->get_fe(),
+                         sd.fe_values_void_fraction->get_quadrature(),
+                         sd.fe_values_void_fraction->get_mapping());
 }
 
 template <int dim>
@@ -111,6 +118,11 @@ HeatTransferScratchData<dim>::allocate()
   this->present_temperature_values = std::vector<double>(n_q_points);
   this->temperature_gradients      = std::vector<Tensor<1, dim>>(n_q_points);
   this->present_temperature_laplacians = std::vector<double>(n_q_points);
+
+  // The void fraction is 1 everywhere, unless it is gathered from the VANS
+  // solvers
+  this->void_fraction_values          = std::vector<double>(n_q_points, 1.);
+  this->void_fraction_gradient_values = std::vector<Tensor<1, dim>>(n_q_points);
 
   // Initial arrays for physical properties
   this->specific_heat                        = std::vector<double>(n_q_points);
@@ -663,6 +675,32 @@ HeatTransferScratchData<dim>::calculate_physical_properties()
     }
 }
 
+template <int dim>
+void
+HeatTransferScratchData<dim>::enable_void_fraction(
+  const FiniteElement<dim> &fe,
+  const Quadrature<dim>    &quadrature,
+  const Mapping<dim>       &mapping)
+{
+  gather_void_fraction    = true;
+  fe_values_void_fraction = std::make_shared<FEValues<dim>>(
+    mapping, fe, quadrature, update_values | update_gradients);
+}
+
+template <int dim>
+template <typename VectorType>
+void
+HeatTransferScratchData<dim>::reinit_void_fraction(
+  const typename DoFHandler<dim>::active_cell_iterator &cell,
+  const VectorType                                     &current_solution)
+{
+  fe_values_void_fraction->reinit(cell);
+  fe_values_void_fraction->get_function_values(current_solution,
+                                               void_fraction_values);
+  fe_values_void_fraction->get_function_gradients(
+    current_solution, void_fraction_gradient_values);
+}
+
 template class HeatTransferScratchData<2>;
 template class HeatTransferScratchData<3>;
 
@@ -697,6 +735,11 @@ HeatTransferScratchData<2>::reinit_time_harmonic_maxwell<GlobalVectorType>(
   const GlobalVectorType                             &current_solution);
 
 template void
+HeatTransferScratchData<2>::reinit_void_fraction<GlobalVectorType>(
+  const typename DoFHandler<2>::active_cell_iterator &cell,
+  const GlobalVectorType                             &current_solution);
+
+template void
 HeatTransferScratchData<3>::reinit<GlobalVectorType>(
   const typename DoFHandler<3>::active_cell_iterator &cell,
   const GlobalVectorType                             &current_solution,
@@ -723,5 +766,10 @@ HeatTransferScratchData<3>::reinit_cls<GlobalVectorType>(
 
 template void
 HeatTransferScratchData<3>::reinit_time_harmonic_maxwell<GlobalVectorType>(
+  const typename DoFHandler<3>::active_cell_iterator &cell,
+  const GlobalVectorType                             &current_solution);
+
+template void
+HeatTransferScratchData<3>::reinit_void_fraction<GlobalVectorType>(
   const typename DoFHandler<3>::active_cell_iterator &cell,
   const GlobalVectorType                             &current_solution);

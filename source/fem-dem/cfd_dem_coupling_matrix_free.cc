@@ -814,6 +814,10 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::load_balance()
   if (this->average_velocities_are_enabled())
     this->average_velocities->prepare_for_mesh_adaptation();
 
+  // The solutions of the auxiliary physics (e.g., the temperature of the fluid)
+  // are also reset by the setup_dofs below, and must be transferred.
+  this->multiphysics->prepare_for_mesh_adaptation();
+
   // Now do the same process for the void fraction
   // Void Fraction
   std::vector<const VectorType *> vf_set_transfer;
@@ -933,6 +937,9 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::load_balance()
   // transferred sums.
   if (this->average_velocities_are_enabled())
     this->average_velocities->post_mesh_adaptation();
+
+  // Restore the solutions of the auxiliary physics on the new partition
+  this->multiphysics->post_mesh_adaptation();
 
   x_system.clear();
 
