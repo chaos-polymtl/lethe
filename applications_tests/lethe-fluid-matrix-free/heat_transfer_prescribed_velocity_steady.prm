@@ -4,7 +4,7 @@
 # Verify the spatial convergence of the heat equation solved by the matrix-free
 # solver with a prescribed velocity (fluid dynamics = false), with the method of
 # manufactured solutions. The velocity and the temperature are:
-#   u = [1, 0]
+#   u = [sin(pi*x)*cos(pi*y), -cos(pi*x)*sin(pi*y)]
 #   T = sin(pi*x)*cos(pi*y)
 # The source term is that of the steady heat equation, with the density rho = 1,
 # the specific heat cp = 2 and the thermal conductivity k = 0.1:
@@ -32,8 +32,8 @@ end
 #---------------------------------------------------
 
 subsection FEM
-  set velocity degree    = 1
-  set pressure degree    = 1
+  set velocity degree    = 2
+  set pressure degree    = 2
   set temperature degree = 2
 end
 
@@ -85,7 +85,7 @@ end
 subsection initial conditions
   set type = nodal
   subsection uvwp
-    set Function expression = 1; 0; 0
+    set Function expression = sin(pi*x)*cos(pi*y); -sin(pi*y)*cos(pi*x); 0
   end
   subsection temperature
     set Function expression = 0
@@ -102,10 +102,10 @@ subsection boundary conditions
     set id   = 0
     set type = function
     subsection u
-      set Function expression = 1
+      set Function expression = sin(pi*x)*cos(pi*y)
     end
     subsection v
-      set Function expression = 0
+      set Function expression = -sin(pi*y)*cos(pi*x)
     end
   end
 end
@@ -132,7 +132,7 @@ end
 
 subsection source term
   subsection heat transfer
-    set Function expression = pi^2*sin(pi*x)*cos(pi*y)/5 + 2*pi*cos(pi*x)*cos(pi*y)
+    set Function expression = pi^2*sin(pi*x)*cos(pi*y)/5 + 2*pi*sin(pi*x)*cos(pi*x)
   end
 end
 
@@ -144,7 +144,7 @@ subsection analytical solution
   set enable    = true
   set verbosity = verbose
   subsection uvwp
-    set Function expression = 1; 0; 0
+    set Function expression = sin(pi*x)*cos(pi*y); -sin(pi*y)*cos(pi*x); 0
   end
   subsection temperature
     set Function expression = sin(pi*x)*cos(pi*y)

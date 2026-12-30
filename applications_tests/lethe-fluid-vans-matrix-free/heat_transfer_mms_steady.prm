@@ -2,16 +2,19 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 # Verify the spatial convergence of the volume-averaged heat equation with the
-# matrix-free solver and the method of manufactured solutions. The void fraction,
-# the velocity and the temperature are:
-#   e = 0.6 + 0.3*sin(pi*y)
-#   u = [1, 0]
+# matrix-free solver and the method of manufactured solutions. This is the same
+# case as the test heat_transfer_mms_steady of lethe-fluid-vans. The void
+# fraction, the velocity (which is prescribed and satisfies div(e*u) = 0) and the
+# temperature are:
+#   e = 0.6 + 0.3*sin(pi*x)*sin(pi*y)
+#   u = [sin(pi*x)*cos(pi*y), -cos(pi*x)*sin(pi*y)]/e
 #   T = sin(pi*x)*cos(pi*y)
-# The uniform velocity is an exact solution of the volume-averaged Navier-Stokes
-# equations, which are solved without any source term.
 # The source term is that of the volume-averaged heat equation, with the void
 # fraction e, density rho = 1, specific heat cp = 2 and thermal conductivity
 # k = 0.1: Q = rho*cp*(dT/dt + u.grad(T)) - k*laplacian(T) - k*grad(e).grad(T)/e
+# The temperature is Q2 and must converge at third order. The order drops to 2 if
+# the gradient of the void fraction is missing from the SUPG strong residual,
+# which Q1 elements do not detect.
 
 # Listing of Parameters
 #----------------------
@@ -33,8 +36,8 @@ end
 #---------------------------------------------------
 
 subsection FEM
-  set velocity degree      = 1
-  set pressure degree      = 1
+  set velocity degree      = 2
+  set pressure degree      = 2
   set temperature degree   = 2
   set void fraction degree = 2
 end
@@ -76,7 +79,7 @@ end
 #---------------------------------------------------
 
 subsection multiphysics
-  set fluid dynamics = true
+  set fluid dynamics = false
   set heat transfer  = true
 end
 
@@ -87,7 +90,7 @@ end
 subsection void fraction
   set mode = function
   subsection function
-    set Function expression = 3*sin(pi*y)/10 + 3/5
+    set Function expression = 3*sin(pi*x)*sin(pi*y)/10 + 3/5
   end
 end
 
@@ -108,7 +111,7 @@ end
 subsection initial conditions
   set type = nodal
   subsection uvwp
-    set Function expression = 1; 0; 0
+    set Function expression = sin(pi*x)*cos(pi*y)/(3*sin(pi*x)*sin(pi*y)/10 + 3/5); -sin(pi*y)*cos(pi*x)/(3*sin(pi*x)*sin(pi*y)/10 + 3/5); 0
   end
   subsection temperature
     set Function expression = 0
@@ -125,10 +128,10 @@ subsection boundary conditions
     set id   = 0
     set type = function
     subsection u
-      set Function expression = 1
+      set Function expression = sin(pi*x)*cos(pi*y)/(3*sin(pi*x)*sin(pi*y)/10 + 3/5)
     end
     subsection v
-      set Function expression = 0
+      set Function expression = -sin(pi*y)*cos(pi*x)/(3*sin(pi*x)*sin(pi*y)/10 + 3/5)
     end
   end
 end
@@ -155,7 +158,7 @@ end
 
 subsection source term
   subsection heat transfer
-    set Function expression = pi^2*sin(pi*x)*cos(pi*y)/5 - 3*pi*(-80*sin(pi*y)*cos(pi*x)*cos(pi*y) - 160*cos(pi*x)*cos(pi*y) - pi*cos(pi*x - 2*pi*y) + pi*cos(pi*x + 2*pi*y))/(400*(3*sin(pi*y)/10 + 3/5))
+    set Function expression = pi^2*sin(pi*x)*cos(pi*y)/5 - pi*(-400*sin(2*pi*x) - 3*pi*sin(2*pi*x - 2*pi*y) + 3*pi*sin(2*pi*x + 2*pi*y))/(400*(3*sin(pi*x)*sin(pi*y)/10 + 3/5))
   end
 end
 
@@ -167,7 +170,7 @@ subsection analytical solution
   set enable    = true
   set verbosity = verbose
   subsection uvwp
-    set Function expression = 1; 0; 0
+    set Function expression = sin(pi*x)*cos(pi*y)/(3*sin(pi*x)*sin(pi*y)/10 + 3/5); -sin(pi*y)*cos(pi*x)/(3*sin(pi*x)*sin(pi*y)/10 + 3/5); 0
   end
   subsection temperature
     set Function expression = sin(pi*x)*cos(pi*y)
@@ -197,14 +200,15 @@ end
 
 subsection linear solver
   subsection fluid dynamics
-    set method                   = gmres
-    set relative residual        = 1e-3
-    set minimum residual         = 1e-11
-    set preconditioner           = gcmg
-    set verbosity                = quiet
-    set mg verbosity             = quiet
-    set eig estimation verbosity = quiet
-    set mg coarse grid solver    = direct
+    set method                                = gmres
+    set max iters                             = 1000
+    set relative residual                     = 1e-6
+    set minimum residual                      = 1e-12
+    set preconditioner                        = ilu
+    set ilu preconditioner fill               = 1
+    set ilu preconditioner absolute tolerance = 1e-12
+    set ilu preconditioner relative tolerance = 1.00
+    set verbosity                             = quiet
   end
   subsection heat transfer
     set method                                = gmres
