@@ -1778,11 +1778,9 @@ ParticleProjector<dim, PropertiesIndex>::
       // densities), times its contribution phi_jq to the solid fraction at x_q,
       // and W_q = sum_j w_jq. phi_jq is the term summed by the QCM void
       // fraction, 1 - eps_q = sum_j phi_jq. It equals V_jq / J_q, where V_jq is
-      // the volume of particle j attributed to x_q and J_q = JxW(q). Since J_q
-      // is the same for all the particles at x_q, weighting by phi_jq or by
-      // V_jq gives the same fraction w_jq / W_q. Since the material properties
-      // of a particle do not depend on x_q, its share is calculated in a second
-      // pass from the electric and magnetic powers per unit weight
+      // the volume of particle j attributed to x_q and J_q = JxW(q). Since the 
+      // material properties of a particle do not depend on x_q, its share is 
+      // calculated in a second pass from the electric and magnetic powers per unit weight
       // R^E_q = e_q P_q / W_q and R^H_q = h_q P_q / W_q. This first pass
       // calculates R^E_q and R^H_q on the locally owned cells.
       const unsigned int n_q_points = quadrature->size();
@@ -2036,24 +2034,19 @@ ParticleProjector<dim, PropertiesIndex>::
       // cells. The powers per unit weight of a cell can only be calculated by
       // its owner, since the particles around a ghost cell are not all known
       // locally. They are therefore sent to the ghost entries of the processes
-      // on which the cell is a ghost cell. These are collective calls, so every
-      // process must reach them, even without particles.
+      // on which the cell is a ghost cell.
       electric_power_per_weight.update_ghost_values();
       magnetic_power_per_weight.update_ghost_values();
 
       // Second pass: each locally owned particle i receives its share of the
-      // dissipated power,
-      // Q_i = Im eps_i sum_q phi_iq R^E_q + Im mu_i sum_q phi_iq R^H_q,
+      // dissipated power, Q_i = Im eps_i sum_q phi_iq R^E_q + Im mu_i sum_q phi_iq R^H_q,
       // where the sums run over the quadrature points of the cells around the
-      // cell of the particle. These are the quadrature points whose W_q
-      // includes the particle, since a cell is around another one if and only
-      // if the latter is around the former. The filter length, the solid
+      // cell of the particle. The filter length, the solid
       // fraction contribution phi_iq and the imaginary parts of the
       // permittivity and permeability of the particle are calculated exactly
       // as in the first pass, so that the powers given to the particles sum
       // to the power dissipated at the quadrature points covered by
-      // particles. Ghost particles are not written, since each process
-      // integrates the temperature of its own particles.
+      // particles.
       double power_given_to_particles = 0.;
 
       FEValues<dim> fe_values_quadrature_points(*mapping,

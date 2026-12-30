@@ -471,7 +471,7 @@ private:
    * cells, once with the temperature and void fraction fields of the last solve
    * and once with the current ones. The relative change of a property is the
    * magnitude of the difference of the two values divided by the magnitude of
-   * the value of the last solve. Used by the threshold time coupling strategy.
+   * the value of the last solve.
    *
    * @return Square of the maximum relative change, over all the quadrature
    * points, both properties and all the processes.

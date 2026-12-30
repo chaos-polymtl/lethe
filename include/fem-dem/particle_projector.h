@@ -331,11 +331,8 @@ public:
 };
 
 /**
- * @brief Electromagnetic powers of the heat source of the particles, summed
- * over all the processes. The power dissipated at the quadrature points that
- * no particle covers is lost: it is given to no particle. The power given to
- * the particles is therefore the dissipated power minus the lost power, up to
- * round-off.
+ * @brief Electromagnetic powers of the heat source of the particles to compute
+ * the energy balance of the system.
  */
 struct ParticleElectromagneticPowers
 {
@@ -562,9 +559,7 @@ public:
    * quadrature point is shared between the particles whose filter covers that
    * point, in proportion to the power per unit volume their material would
    * dissipate in the fields at that point, times their contribution to the
-   * solid fraction there. The sum of the heat sources of the particles is
-   * therefore the power dissipated in the mixture, except at the quadrature
-   * points that no particle covers, where it is lost. Only thermal particles
+   * solid fraction there. Only thermal particles
    * (solver type = dem_mp) have a heat source term.
    *
    * @param[in] electromagnetics_dof_handler DoFHandler of the interior
