@@ -703,6 +703,13 @@ template <int dim>
 void
 QMOM<dim>::setup_dofs()
 {
+  // Clear the preconditioners before the matrices they are associated with are
+  // reinitialized
+  for (auto &amg_preconditioner : amg_preconditioners)
+    amg_preconditioner.reset();
+  for (auto &ilu_preconditioner : ilu_preconditioners)
+    ilu_preconditioner.reset();
+
   dof_handler->distribute_dofs(*fe);
 
   const MPI_Comm mpi_communicator = triangulation->get_mpi_communicator();
