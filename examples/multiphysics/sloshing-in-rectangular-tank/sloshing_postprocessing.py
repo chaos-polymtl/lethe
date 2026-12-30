@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Copyright (c) 2023-2024 The Lethe Authors
+# SPDX-FileCopyrightText: Copyright (c) 2023-2026 The Lethe Authors
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #############################################################################
@@ -17,6 +17,7 @@ import matplotlib.pyplot as plt
 from tqdm import tqdm
 
 
+import argparse
 import sys
 sys.path.append("$LETHE_PATH/contrib/postprocessing/")
 from lethe_pyvista_tools import *
@@ -27,8 +28,14 @@ from lethe_pyvista_tools import *
 # Run script : python3 path_to_sloshing_postprocessing.py path_to_case prm_file_name
 
 #Take case path as argument
-simulation_path = sys.argv[1]
-prm_file_name = sys.argv[2]
+parser = argparse.ArgumentParser(description='Arguments for the post-processing of the sloshing in a rectangular tank')
+parser.add_argument("simulation_path", type=str, help="Path to the case")
+parser.add_argument("prm_file_name", type=str, help="Name of the parameter file")
+parser.add_argument("--validate", action="store_true", help="Launches the script in validation mode. This will log the content of the graph and prevent the display of figures", default=False)
+args, leftovers=parser.parse_known_args()
+
+simulation_path = args.simulation_path
+prm_file_name = args.prm_file_name
 
 # Name of the pvd file
 Re = int(prm_file_name[31:-4])
@@ -57,10 +64,12 @@ for i in tqdm(range(len(fluids.list_vtu))):
     # Store results in 'df'
     df = fluids.get_df(i)
 
-    # Extract phase values and points over the center line
+    # Extract phase values and points over the center line. The pyvista
+    # arrays are converted to plain numpy arrays, since pandas otherwise uses
+    # their name (if any) as the column label
     sampled_data = df.sample_over_line(H_a, H_b, resolution=5000)
-    phase_over_line = pd.DataFrame(sampled_data["phase"].copy())
-    points_over_line = pd.DataFrame(sampled_data.points.copy())
+    phase_over_line = pd.DataFrame(np.array(sampled_data["phase"]))
+    points_over_line = pd.DataFrame(np.array(sampled_data.points))
 
     # Find highest point of fluid 1
     fluid1_points = points_over_line[phase_over_line[0] > phase_limit].values
@@ -108,8 +117,23 @@ plt.xlabel('Time')
 plt.ylabel('Relative amplitude')
 plt.legend(loc="best")
 plt.tight_layout()
-plt.savefig(f'{simulation_path}/figure_' + figure_name + '.png')
-plt.show()
+if (not args.validate):
+    plt.savefig(f'{simulation_path}/figure_' + figure_name + '.png')
+    plt.show()
+else:
+    plt.savefig(f"sloshing-amplitude-Re{Re}.pdf")
+    # Store the relative amplitude and the analytical solution so that they can
+    # be compared between validation runs. The time step is adaptive, so the
+    # number of outputs can change from one run to another. The values are thus
+    # interpolated at fixed times (every 0.1 time unit), and are not a number
+    # after the last output.
+    time_end = fluids.prm_dict["time end"]
+    fixed_time = np.linspace(0, time_end, round(10*time_end)+1)
+    np.savetxt(f"solution-amplitude-Re{Re}.dat",
+               np.column_stack((fixed_time,
+                                np.interp(fixed_time, time_list, relative_amplitude, right=np.nan),
+                                np.interp(fixed_time, analytical_time, analytical_solution, right=np.nan))),
+               header="t relative_amplitude relative_amplitude_analytical")
 
 # REFERENCE
 # G. X. Wu, R. Eatock Taylor, and D. M. Greaves, “The effect of viscosity on the transient free-surface waves

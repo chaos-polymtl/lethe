@@ -23,6 +23,7 @@ examples/multiphysics/water-injection-in-a-closed-cell          128 lethe-fluid
 examples/multiphysics/jurins-law-2d                              64 lethe-fluid
 examples/multiphysics/melting-cavity                            128 lethe-fluid
 examples/multiphysics/capillary-wave                            128 lethe-fluid
+examples/multiphysics/sloshing-in-rectangular-tank              128 lethe-fluid
 examples/multiphysics/dam-break                                 128 lethe-fluid
 examples/multiphysics/warming-up-viscous-fluid                    1 lethe-fluid
 examples/multiphysics/cooling_fin                               128 lethe-fluid
