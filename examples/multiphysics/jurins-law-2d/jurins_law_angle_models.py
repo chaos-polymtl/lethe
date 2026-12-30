@@ -47,7 +47,8 @@ prm = parametres()
 plt.rcParams.update({"font.size": 13, "lines.linewidth": 2, "lines.markersize": 8})
 fig, (ax_height, ax_error) = plt.subplots(1, 2, figsize=(11, 4.5), layout="constrained")
 
-all_angles = set()
+# The analytical solution is plotted at least from 30 to 150 degrees
+all_angles = {30, 150}
 for label, color, marker in (("geometric", "#1b9e77", "o"), ("wall_energy", "#d95f02", "s")):
     rootdir = f"{args.rootdir}/{label}"
     # The height difference is zero at 90 degrees, for which the relative error is not defined

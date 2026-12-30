@@ -60,7 +60,11 @@ if not angles:
 
 # An angle has the same color in all the panels
 all_angles = os_sorted(set().union(*angles.values()))
-colors = dict(zip(all_angles, plt.cm.seismic(np.linspace(0, 1, len(all_angles)))))
+n_colors = len(all_angles)
+# The middle color is white, and is only reached with an odd number of colors. It can only be used for 90 degrees, which is black
+if all_angles[n_colors // 2] != "90":
+    n_colors += n_colors % 2
+colors = dict(zip(all_angles, plt.cm.seismic(np.linspace(0, 1, n_colors))))
 colors["90"] = "k"
 
 plt.rcParams.update({"font.size": 13, "lines.linewidth": 2})
