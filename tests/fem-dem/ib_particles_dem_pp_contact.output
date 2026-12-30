@@ -4,7 +4,13 @@ DEAL::Sphere-sphere contact force is the Hertz force of the full overlap: true
 DEAL::Sphere-sphere contact forces are opposite: true
 DEAL::Sphere-box contact force is the Hertz force of the full overlap: true
 DEAL::Sphere-box contact force does not depend on the order of the particles: true
+DEAL::Default contact radius of a sphere is its radius: true
+DEAL::Default contact radius of a flat face is capped: true
 DEAL::Ellipsoid-ellipsoid contact force is the Hertz force: true
+DEAL::Default contact radius of equal round ellipsoids is their radius: true
+DEAL::Default contact radius of different round ellipsoids is their radius: true
+DEAL::Thickened spheres behave as spheres of the thickened radius: true
+DEAL::Thickened ellipsoids behave as ellipsoids of the thickened radius: true
 DEAL::No force without overlap: true
 DEAL::Contact is found far from the origin after a miss: true
 DEAL::Dimension 3
@@ -12,6 +18,12 @@ DEAL::Sphere-sphere contact force is the Hertz force of the full overlap: true
 DEAL::Sphere-sphere contact forces are opposite: true
 DEAL::Sphere-box contact force is the Hertz force of the full overlap: true
 DEAL::Sphere-box contact force does not depend on the order of the particles: true
+DEAL::Default contact radius of a sphere is its radius: true
+DEAL::Default contact radius of a flat face is capped: true
 DEAL::Ellipsoid-ellipsoid contact force is the Hertz force: true
+DEAL::Default contact radius of equal round ellipsoids is their radius: true
+DEAL::Default contact radius of different round ellipsoids is their radius: true
+DEAL::Thickened spheres behave as spheres of the thickened radius: true
+DEAL::Thickened ellipsoids behave as ellipsoids of the thickened radius: true
 DEAL::No force without overlap: true
 DEAL::Contact is found far from the origin after a miss: true

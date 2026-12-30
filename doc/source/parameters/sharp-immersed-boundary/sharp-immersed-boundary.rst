@@ -375,8 +375,8 @@ to define a conformal mesh for the fluid between the particles.
        requires a constant viscosity and density of the fluid.
 
        The model treats every particle as a sphere, whose radius is its
-       effective radius. This is also the case in 2D, where the force is thus
-       not a force per unit length.
+       effective radius plus its ``layer thickening``. This is also the case in
+       2D, where the force is thus not a force per unit length.
 
   * The ``particle nonlinear tolerance`` parameter controls particle dynamics'
     nonlinear tolerance. The nonlinear solver won't have converged until the
@@ -404,8 +404,10 @@ to define a conformal mesh for the fluid between the particles.
   * The ``approximate radius for contact`` parameter enables or disables the
     use of the approximate contact radius for contact calculation. When this
     parameter is true, the contact radius used in the contact force calculation
-    is obtained through the effective contact radius. Otherwise, the curvature
-    radius of the shape is evaluated at the contact point. In the case of a
+    is obtained through the effective contact radius, to which the
+    ``layer thickening`` is added. Otherwise, the mean curvature radius of the
+    surface of the shape is evaluated close to the contact point. For a sphere,
+    it is its radius plus its ``layer thickening``. In the case of a
     flat surface contact point, the contact radius is limited to 100 times the
     effective radius of the particle.
 
@@ -660,7 +662,9 @@ The following parameter and subsection are all inside the subsection
 
 * The ``layer thickening`` is used to artificially inflate (positive value) or
   deflate (negative value) a particle. It can be used, for example, to evaluate
-  the impact of uniform coating on a particle.
+  the impact of uniform coating on a particle. The fluid, the contacts and the
+  lubrication force see the thickened surface. The mass, the volume and the
+  inertia of the particle are not modified.
 
 * The subsection ``position`` defines the initial value of the particle
   position if the parameter ``integrate motion=true``. Otherwise, it defines

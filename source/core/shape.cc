@@ -358,24 +358,22 @@ Sphere<dim>::distance_to_shape_with_cell_guess(
   double         distance = DBL_MAX;
   Tensor<1, dim> normal;
   Point<dim>     contact_point;
+  const double   radius = this->effective_radius + this->layer_thickening;
   if (typeid(shape) == typeid(Sphere<dim>))
     {
       Tensor<1, dim> center_to_center_vector =
         shape.get_position() - this->position;
-      distance = center_to_center_vector.norm() - this->effective_radius -
-                 shape.effective_radius;
+      distance = center_to_center_vector.norm() - radius -
+                 (shape.effective_radius + shape.get_layer_thickening());
       normal = center_to_center_vector / center_to_center_vector.norm();
       // The contact point is located halfway between the two surfaces.
-      contact_point =
-        this->position + normal * (this->effective_radius + 0.5 * distance);
+      contact_point = this->position + normal * (radius + 0.5 * distance);
     }
   else
     {
-      distance = shape.value_with_cell_guess(this->position, cell) -
-                 this->effective_radius;
-      normal = -shape.gradient_with_cell_guess(this->position, cell);
-      contact_point =
-        this->position + normal * (this->effective_radius + 0.5 * distance);
+      distance = shape.value_with_cell_guess(this->position, cell) - radius;
+      normal   = -shape.gradient_with_cell_guess(this->position, cell);
+      contact_point = this->position + normal * (radius + 0.5 * distance);
     }
 
   return std::make_tuple(distance, normal, contact_point);
@@ -394,23 +392,22 @@ Sphere<dim>::distance_to_shape(Shape<dim>              &shape,
   double         distance = DBL_MAX;
   Tensor<1, dim> normal;
   Point<dim>     contact_point;
+  const double   radius = this->effective_radius + this->layer_thickening;
   if (typeid(shape) == typeid(Sphere<dim>))
     {
       Tensor<1, dim> center_to_center_vector =
         shape.get_position() - this->position;
-      distance = center_to_center_vector.norm() - this->effective_radius -
-                 shape.effective_radius;
+      distance = center_to_center_vector.norm() - radius -
+                 (shape.effective_radius + shape.get_layer_thickening());
       normal = center_to_center_vector / center_to_center_vector.norm();
       // The contact point is located halfway between the two surfaces.
-      contact_point =
-        this->position + normal * (this->effective_radius + 0.5 * distance);
+      contact_point = this->position + normal * (radius + 0.5 * distance);
     }
   else
     {
-      distance = shape.value(this->position) - this->effective_radius;
-      normal   = -shape.gradient(this->position);
-      contact_point =
-        this->position + normal * (this->effective_radius + 0.5 * distance);
+      distance      = shape.value(this->position) - radius;
+      normal        = -shape.gradient(this->position);
+      contact_point = this->position + normal * (radius + 0.5 * distance);
     }
 
   return std::make_tuple(distance, normal, contact_point);
@@ -418,19 +415,18 @@ Sphere<dim>::distance_to_shape(Shape<dim>              &shape,
 
 template <int dim>
 double
-Sphere<dim>::local_curvature_radius(Point<dim> p)
+Sphere<dim>::local_curvature_radius(Point<dim> /*p*/)
 {
-  return (this->position - p).norm();
+  return this->effective_radius + this->layer_thickening;
 }
 
 template <int dim>
 double
 Sphere<dim>::local_curvature_radius_with_cell_guess(
-  const Point<dim>                                     &p,
-  const typename DoFHandler<dim>::active_cell_iterator &cell)
+  const Point<dim> & /*p*/,
+  const typename DoFHandler<dim>::active_cell_iterator & /*cell*/)
 {
-  (void)cell;
-  return (this->position - p).norm();
+  return this->effective_radius + this->layer_thickening;
 }
 
 
