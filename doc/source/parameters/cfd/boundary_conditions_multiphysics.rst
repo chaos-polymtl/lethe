@@ -81,6 +81,10 @@ The default parameters for ``temperature`` and ``convection_radiation`` are show
 
       The flux represented by the ``convection_radiation`` BC follow the direction of the normal vector to the boundary, i.e., pointing outwards the boundary. As consequence, a positive value for ``heat_flux``, for example, will result on heat being extracted from the boundary.
 
+    .. note::
+
+      With the solvers of the volume-averaged Navier-Stokes equations, the flux of the ``convection_radiation`` BC is defined per unit area of the boundary and is entirely applied to the fluid: it is not multiplied by the void fraction.
+
 .. seealso::
 
   The :doc:`../../examples/multiphysics/warming-up-a-viscous-fluid/warming-up-a-viscous-fluid` example uses heat transfer boundary conditions.

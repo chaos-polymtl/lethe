@@ -56,6 +56,15 @@ HeatTransferAssemblerCore<dim>::assemble_matrix(
       const double rho_cp = density[q] * specific_heat[q];
       const double alpha  = thermal_conductivity[q] / (rho_cp + DBL_MIN);
 
+      // Properties weighted by the void fraction, for the volume-averaged heat
+      // equation of the VANS solvers. The void fraction is 1 otherwise.
+      const double void_fraction   = scratch_data.void_fraction_values[q];
+      const double weighted_rho_cp = void_fraction * rho_cp;
+      const double weighted_conductivity =
+        void_fraction * thermal_conductivity[q];
+      const Tensor<1, dim> conductivity_gradient =
+        thermal_conductivity[q] * scratch_data.void_fraction_gradient_values[q];
+
       const auto method = this->simulation_control->get_assembly_method();
 
       // Store JxW in local variable for faster access
@@ -81,8 +90,9 @@ HeatTransferAssemblerCore<dim>::assemble_matrix(
       for (unsigned int j = 0; j < n_dofs; ++j)
         {
           strong_jacobian_vec[q][j] +=
-            rho_cp * velocity * scratch_data.grad_phi_T[q][j] -
-            thermal_conductivity[q] * scratch_data.laplacian_phi_T[q][j];
+            weighted_rho_cp * velocity * scratch_data.grad_phi_T[q][j] -
+            weighted_conductivity * scratch_data.laplacian_phi_T[q][j] -
+            conductivity_gradient * scratch_data.grad_phi_T[q][j];
         }
 
       for (unsigned int i = 0; i < n_dofs; ++i)
@@ -101,8 +111,8 @@ HeatTransferAssemblerCore<dim>::assemble_matrix(
               // so tau:grad(u) =
               // mu*(grad(u)+transpose(grad(u)).transpose(grad(u))
               local_matrix(i, j) +=
-                (thermal_conductivity[q] * grad_phi_T_i * grad_phi_T_j +
-                 rho_cp * phi_T_i * velocity * grad_phi_T_j) *
+                (weighted_conductivity * grad_phi_T_i * grad_phi_T_j +
+                 weighted_rho_cp * phi_T_i * velocity * grad_phi_T_j) *
                 JxW;
 
               // Addition to the cell matrix for SUPG stabilization
@@ -154,6 +164,16 @@ HeatTransferAssemblerCore<dim>::assemble_rhs(
       double rho_cp = density[q] * specific_heat[q];
       double alpha  = thermal_conductivity[q] / (rho_cp + DBL_MIN);
 
+      // Properties weighted by the void fraction, for the volume-averaged heat
+      // equation of the VANS solvers. The void fraction is 1 otherwise.
+      const double void_fraction   = scratch_data.void_fraction_values[q];
+      const double weighted_rho_cp = void_fraction * rho_cp;
+      const double weighted_conductivity =
+        void_fraction * thermal_conductivity[q];
+      const Tensor<1, dim> conductivity_gradient =
+        thermal_conductivity[q] * scratch_data.void_fraction_gradient_values[q];
+      const double weighted_source = void_fraction * scratch_data.source[q];
+
       // Store JxW in local variable for faster access
       const double JxW = scratch_data.fe_values_T.JxW(q);
 
@@ -176,9 +196,9 @@ HeatTransferAssemblerCore<dim>::assemble_rhs(
 
       // Calculate the strong residual for GLS stabilization
       strong_residual_vec[q] +=
-        rho_cp * velocity * temperature_gradient -
-        thermal_conductivity[q] * temperature_laplacian -
-        scratch_data.source[q];
+        weighted_rho_cp * velocity * temperature_gradient -
+        weighted_conductivity * temperature_laplacian -
+        conductivity_gradient * temperature_gradient - weighted_source;
 
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
@@ -188,9 +208,9 @@ HeatTransferAssemblerCore<dim>::assemble_rhs(
           // rhs for : - k * laplacian T + rho * cp * u * grad T - f
           // -grad(u)*grad(u) = 0
           local_rhs(i) -=
-            (thermal_conductivity[q] * grad_phi_T_i * temperature_gradient +
-             rho_cp * phi_T_i * velocity * temperature_gradient -
-             scratch_data.source[q] * phi_T_i) *
+            (weighted_conductivity * grad_phi_T_i * temperature_gradient +
+             weighted_rho_cp * phi_T_i * velocity * temperature_gradient -
+             weighted_source * phi_T_i) *
             JxW;
 
           // Apply SUPG
@@ -236,7 +256,9 @@ HeatTransferAssemblerBDF<dim>::assemble_matrix(
   // Loop over the quadrature points
   for (unsigned int q = 0; q < n_q_points; ++q)
     {
-      const double rho    = density[q];
+      // The density is weighted by the void fraction, which is 1 unless the
+      // heat equation is volume-averaged (VANS solvers)
+      const double rho    = scratch_data.void_fraction_values[q] * density[q];
       const double rho_cp = rho * specific_heat[q];
 
       // The time term is assembled in enthalpy form: rho * sum_p b_p H(T_p)
@@ -319,7 +341,9 @@ HeatTransferAssemblerBDF<dim>::assemble_rhs(
   // Loop over the quadrature points
   for (unsigned int q = 0; q < n_q_points; ++q)
     {
-      const double rho    = density[q];
+      // The density is weighted by the void fraction, which is 1 unless the
+      // heat equation is volume-averaged (VANS solvers)
+      const double rho    = scratch_data.void_fraction_values[q] * density[q];
       const double rho_cp = rho * specific_heat[q];
 
       const double tau_ggls =
@@ -680,7 +704,10 @@ HeatTransferAssemblerDCDDstabilization<dim>::assemble_matrix(
   // assembling local matrix and right hand side
   for (unsigned int q = 0; q < n_q_points; ++q)
     {
-      const double rho_cp = density[q] * specific_heat[q];
+      // The void fraction is 1 unless the heat equation is volume-averaged
+      // (VANS solvers)
+      const double rho_cp =
+        scratch_data.void_fraction_values[q] * density[q] * specific_heat[q];
 
       const auto method = this->simulation_control->get_assembly_method();
 
@@ -772,7 +799,10 @@ HeatTransferAssemblerDCDDstabilization<dim>::assemble_rhs(
 
       // Gather physical properties in case of mono fluids simulations (to be
       // modified by cell in case of multiple fluids simulations)
-      double rho_cp = density[q] * specific_heat[q];
+      // The void fraction is 1 unless the heat equation is volume-averaged
+      // (VANS solvers)
+      const double rho_cp =
+        scratch_data.void_fraction_values[q] * density[q] * specific_heat[q];
 
       // Store JxW in local variable for faster access
       const double JxW = scratch_data.fe_values_T.JxW(q);

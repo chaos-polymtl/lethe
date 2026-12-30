@@ -99,6 +99,16 @@ DeclException1(
      "or use a solver of the standard Navier-Stokes equations "
      "(e.g. lethe-fluid).");
 
+DeclException2(
+  HeatTransferOptionNotSupportedWithVANSError,
+  std::string,
+  std::string,
+  << "Heat transfer is enabled with a VANS (volume-averaged Navier-Stokes) "
+     "fluid dynamics solver, which does not support "
+  << arg1 << ": " << arg2 << std::endl
+  << "Disable this option, or use a solver of the standard Navier-Stokes "
+     "equations (e.g. lethe-fluid).");
+
 template <int dim>
 MultiphysicsInterface<dim>::MultiphysicsInterface(
   const SimulationParameters<dim> &nsparam,
@@ -126,9 +136,6 @@ MultiphysicsInterface<dim>::MultiphysicsInterface(
   }
   if (multiphysics_parameters.heat_transfer)
     {
-      AssertThrow(fluid_dynamics_formulation ==
-                    FluidDynamicsFormulation::standard,
-                  PhysicsVANSFormNotImplementedError("Heat transfer"));
       verbosity[PhysicsID::heat_transfer] =
         (nsparam.physics_solving_strategy.at(PhysicsID::heat_transfer)
              .verbosity != Parameters::Verbosity::quiet ||
@@ -419,6 +426,44 @@ MultiphysicsInterface<dim>::inspect_multiphysics_models_dependencies(
     !(microwave_heating_enabled == true &&
       (electromagnetics_enabled == false || heat_transfer_enabled == false)),
     MicrowaveHeatingWithoutElectromagneticsError(microwave_heating_enabled));
+
+  // Options of the heat transfer that are not supported by its volume-averaged
+  // form
+  if (heat_transfer_enabled &&
+      fluid_dynamics_formulation == FluidDynamicsFormulation::VANS)
+    {
+      AssertThrow(!thermal_buoyancy_force_enabled,
+                  HeatTransferOptionNotSupportedWithVANSError(
+                    "the thermal buoyancy force",
+                    "the volume-averaged momentum equation does not include "
+                    "this force."));
+      AssertThrow(!nsparam.multiphysics.viscous_dissipation,
+                  HeatTransferOptionNotSupportedWithVANSError(
+                    "viscous dissipation",
+                    "this source term is not implemented for the "
+                    "volume-averaged heat equation."));
+      AssertThrow(!microwave_heating_enabled,
+                  HeatTransferOptionNotSupportedWithVANSError(
+                    "microwave heating",
+                    "the power is dissipated in the mixture of fluid and "
+                    "particles, and not only in the fluid."));
+      AssertThrow(!nsparam.laser_parameters->activate_laser,
+                  HeatTransferOptionNotSupportedWithVANSError(
+                    "the laser heat source",
+                    "the absorption of the laser by the particles is not "
+                    "modeled."));
+      AssertThrow(!nsparam.post_processing.calculate_heat_flux,
+                  HeatTransferOptionNotSupportedWithVANSError(
+                    "the calculation of the heat fluxes",
+                    "the heat fluxes and the thermal energy are not weighted "
+                    "by the void fraction."));
+      AssertThrow(!nsparam.physical_properties_manager.get_rheology()
+                     ->depends_on(field::temperature),
+                  HeatTransferOptionNotSupportedWithVANSError(
+                    "a temperature-dependent viscosity",
+                    "the temperature is not available in the volume-averaged "
+                    "momentum equation."));
+    }
 }
 
 template <int dim>

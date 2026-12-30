@@ -6,7 +6,15 @@ DEAL::Active physics (expected: fluid)
 DEAL::0
 DEAL::Active physics (expected: fluid, which should always be on)
 DEAL::0
-DEAL::Heat transfer correctly threw under VANS
+DEAL::Active physics under VANS (expected: fluid, heat)
+DEAL::0
+DEAL::1
+DEAL::the thermal buoyancy force correctly threw under VANS
+DEAL::viscous dissipation correctly threw under VANS
+DEAL::microwave heating correctly threw under VANS
+DEAL::the laser heat source correctly threw under VANS
+DEAL::the calculation of the heat fluxes correctly threw under VANS
+DEAL::a temperature-dependent viscosity correctly threw under VANS
 DEAL::Tracer correctly threw under VANS
 DEAL::CLS correctly threw under VANS
 DEAL::Cahn-Hilliard correctly threw under VANS
@@ -20,7 +28,15 @@ DEAL::0
 DEAL::Active physics under VANS (expected: fluid, electromagnetics)
 DEAL::0
 DEAL::6
-DEAL::Heat transfer correctly threw under VANS
+DEAL::Active physics under VANS (expected: fluid, heat)
+DEAL::0
+DEAL::1
+DEAL::the thermal buoyancy force correctly threw under VANS
+DEAL::viscous dissipation correctly threw under VANS
+DEAL::microwave heating correctly threw under VANS
+DEAL::the laser heat source correctly threw under VANS
+DEAL::the calculation of the heat fluxes correctly threw under VANS
+DEAL::a temperature-dependent viscosity correctly threw under VANS
 DEAL::Tracer correctly threw under VANS
 DEAL::CLS correctly threw under VANS
 DEAL::Cahn-Hilliard correctly threw under VANS

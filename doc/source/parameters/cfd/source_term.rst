@@ -69,7 +69,7 @@ If the problem being simulated has a source, it can be added in this section. Th
 
 	If you are using the ``lethe-fluid-matrix-free`` application the usage of a source term significantly affects performance, since it is evaluated at every quadrature point at each time step. If you are not using it, we advise you to disable it explicitly by setting ``enable = false``.
 
-* ``subsection heat transfer``: defines the parameters for a heat source term. This source term is defined by a ``Function expression`` and can depend on both space (``x``, ``y`` and, if 3D, ``z``) and time (``t``). See :ref:`ex function`.
+* ``subsection heat transfer``: defines the parameters for a heat source term. This source term is defined by a ``Function expression`` and can depend on both space (``x``, ``y`` and, if 3D, ``z``) and time (``t``). See :ref:`ex function`. With the solvers of the volume-averaged Navier-Stokes equations, it is the heat source per unit volume of fluid: it is multiplied by the void fraction.
 
 * ``subsection tracer``: defines the parameters for the a source term for a tracer. This source term is defined by a ``Function expression`` and can depend on both space (``x``, ``y`` and, if 3D, ``z``) and time (``t``). See :ref:`ex function`.
 

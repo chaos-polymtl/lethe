@@ -132,6 +132,8 @@ To mitigate this issue, Lethe also supports filtering of solid–fluid interacti
 
 Lethe is capable of simulating unresolved CFD-DEM cases with both Models A and B (see the :doc:`../../../parameters/unresolved-cfd-dem/cfd-dem` page of this guide).
 
+The temperature of the fluid can also be calculated, with the :ref:`volume-averaged heat equation <volume-averaged heat equation>`.
+
 Weak Formulation of Model A
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

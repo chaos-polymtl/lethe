@@ -1,0 +1,183 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       256
+   Number of degrees of freedom: 2467
+   Volume of triangulation:      1.000000e+00
+   Number of thermal degrees of freedom: 1089
+
+*******************************************************************************
+Transient iteration: 1        Time: 0.01     Time step: 0.01     CFL: 1.16807 
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 3.917795e-05
+L2 error temperature : 9.104047e-04
+Global continuity equation error: 0.000000e+00 s^-1
+Max local continuity error: 0.000000e+00 s^-1
+
+*******************************************************************************
+Transient iteration: 2        Time: 0.025    Time step: 0.015    CFL: 0.467239
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 3.935212e-05
+L2 error temperature : 1.354879e-03
+Global continuity equation error: -1.340798e-01 s^-1
+Max local continuity error: 9.966480e-05 s^-1
+
+*******************************************************************************
+Transient iteration: 3        Time: 0.05     Time step: 0.025    CFL: 0.700937
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 3.996638e-05
+L2 error temperature : 1.492760e-03
+Global continuity equation error: -2.371286e-01 s^-1
+Max local continuity error: 1.762634e-04 s^-1
+
+*******************************************************************************
+Transient iteration: 4        Time: 0.075    Time step: 0.025    CFL: 1.1687  
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 4.095992e-05
+L2 error temperature : 1.331424e-03
+Global continuity equation error: -3.489947e-01 s^-1
+Max local continuity error: 2.594162e-04 s^-1
+
+*******************************************************************************
+Transient iteration: 5        Time: 0.1      Time step: 0.025    CFL: 1.16946 
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 4.228413e-05
+L2 error temperature : 1.042982e-03
+Global continuity equation error: -4.521003e-01 s^-1
+Max local continuity error: 3.360571e-04 s^-1
+
+*******************************************************************************
+Transient iteration: 6        Time: 0.125    Time step: 0.025    CFL: 1.17052 
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 4.388715e-05
+L2 error temperature : 7.069930e-04
+Global continuity equation error: -5.440737e-01 s^-1
+Max local continuity error: 4.044232e-04 s^-1
+
+*******************************************************************************
+Transient iteration: 7        Time: 0.15     Time step: 0.025    CFL: 1.17183 
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 4.576081e-05
+L2 error temperature : 4.397770e-04
+Global continuity equation error: -6.226502e-01 s^-1
+Max local continuity error: 4.628310e-04 s^-1
+
+*******************************************************************************
+Transient iteration: 8        Time: 0.175    Time step: 0.025    CFL: 1.17337 
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 4.800923e-05
+L2 error temperature : 5.327468e-04
+Global continuity equation error: -6.858950e-01 s^-1
+Max local continuity error: 5.098424e-04 s^-1
+
+*******************************************************************************
+Transient iteration: 9        Time: 0.2      Time step: 0.025    CFL: 1.1751  
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 5.091253e-05
+L2 error temperature : 9.131291e-04
+Global continuity equation error: -7.322508e-01 s^-1
+Max local continuity error: 5.442998e-04 s^-1
+
+*******************************************************************************
+Transient iteration: 10       Time: 0.225    Time step: 0.025    CFL: 1.17699 
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 5.494631e-05
+L2 error temperature : 1.361272e-03
+Global continuity equation error: -7.605762e-01 s^-1
+Max local continuity error: 5.653547e-04 s^-1
+
+*******************************************************************************
+Transient iteration: 11       Time: 0.25     Time step: 0.025    CFL: 1.17899 
+*******************************************************************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 6.071991e-05
+L2 error temperature : 1.815684e-03
+Global continuity equation error: -7.701736e-01 s^-1
+Max local continuity error: 5.724887e-04 s^-1
+ time  error_velocity 
+0.0100   3.917795e-05 
+0.0250   3.935212e-05 
+0.0500   3.996638e-05 
+0.0750   4.095992e-05 
+0.1000   4.228413e-05 
+0.1250   4.388715e-05 
+0.1500   4.576081e-05 
+0.1750   4.800923e-05 
+0.2000   5.091253e-05 
+0.2250   5.494631e-05 
+0.2500   6.071991e-05 
+cells error_temperature 
+  256      9.104047e-04 
+  256      1.354879e-03 
+  256      1.492760e-03 
+  256      1.331424e-03 
+  256      1.042982e-03 
+  256      7.069930e-04 
+  256      4.397770e-04 
+  256      5.327468e-04 
+  256      9.131291e-04 
+  256      1.361272e-03 
+  256      1.815684e-03 

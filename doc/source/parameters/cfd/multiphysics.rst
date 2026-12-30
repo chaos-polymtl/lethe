@@ -50,6 +50,12 @@ This subsection defines the multiphysics interface of Lethe and enables the solu
 
    * ``thermal buoyancy force``: controls if the thermal buoyancy force is taken into account in the Navier-Stokes equations. The thermal buoyancy force is calculated using the Boussinesq approximation.
 
+  With the solvers of the volume-averaged Navier-Stokes (VANS) equations (``lethe-fluid-vans``, ``lethe-fluid-vans-matrix-free``, ``lethe-fluid-particles`` and ``lethe-fluid-particles-matrix-free``), the :ref:`volume-averaged heat equation <volume-averaged heat equation>` is solved. It does not support ``viscous dissipation``, ``thermal buoyancy force``, ``microwave heating``, the laser heat source, ``calculate heat flux`` in the :doc:`post_processing`, nor a viscosity that depends on the temperature. The simulation stops with an error message if one of them is used.
+
+.. warning::
+
+  In the unresolved CFD-DEM solvers (``lethe-fluid-particles`` and ``lethe-fluid-particles-matrix-free``), the fluid and the particles do not exchange heat yet. The temperature of the fluid is only affected by the particles through the void fraction and the velocity.
+
 .. seealso::
 
   The heat transfer solver is used in the example :doc:`../../examples/multiphysics/warming-up-a-viscous-fluid/warming-up-a-viscous-fluid`.

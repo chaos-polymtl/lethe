@@ -468,6 +468,17 @@ HeatTransfer<dim>::assemble_system_matrix()
                                                 *this->temperature_mapping);
     }
 
+  // The heat equation is volume-averaged with the VANS solvers
+  if (this->multiphysics->get_fluid_dynamics_formulation() ==
+      FluidDynamicsFormulation::VANS)
+    {
+      const DoFHandler<dim> &dof_handler_void_fraction =
+        this->multiphysics->get_dof_handler(PhysicsID::void_fraction);
+      scratch_data.enable_void_fraction(dof_handler_void_fraction.get_fe(),
+                                        *this->cell_quadrature,
+                                        *this->temperature_mapping);
+    }
+
   WorkStream::run(this->dof_handler->begin_active(),
                   this->dof_handler->end(),
                   *this,
@@ -593,6 +604,22 @@ HeatTransfer<dim>::assemble_local_system_matrix(
         this->multiphysics->get_solution(PhysicsID::electromagnetics));
     }
 
+  if (this->multiphysics->get_fluid_dynamics_formulation() ==
+      FluidDynamicsFormulation::VANS)
+    {
+      const DoFHandler<dim> &dof_handler_void_fraction =
+        this->multiphysics->get_dof_handler(PhysicsID::void_fraction);
+      typename DoFHandler<dim>::active_cell_iterator void_fraction_cell(
+        &(*(this->triangulation)),
+        cell->level(),
+        cell->index(),
+        &dof_handler_void_fraction);
+
+      scratch_data.reinit_void_fraction(void_fraction_cell,
+                                        this->multiphysics->get_solution(
+                                          PhysicsID::void_fraction));
+    }
+
   scratch_data.calculate_physical_properties();
 
   copy_data.reset();
@@ -662,6 +689,17 @@ HeatTransfer<dim>::assemble_system_rhs()
       scratch_data.enable_time_harmonic_maxwell(dof_handler_thm.get_fe(),
                                                 *this->cell_quadrature,
                                                 *this->temperature_mapping);
+    }
+
+  // The heat equation is volume-averaged with the VANS solvers
+  if (this->multiphysics->get_fluid_dynamics_formulation() ==
+      FluidDynamicsFormulation::VANS)
+    {
+      const DoFHandler<dim> &dof_handler_void_fraction =
+        this->multiphysics->get_dof_handler(PhysicsID::void_fraction);
+      scratch_data.enable_void_fraction(dof_handler_void_fraction.get_fe(),
+                                        *this->cell_quadrature,
+                                        *this->temperature_mapping);
     }
 
   WorkStream::run(this->dof_handler->begin_active(),
@@ -792,6 +830,22 @@ HeatTransfer<dim>::assemble_local_system_rhs(
       scratch_data.reinit_time_harmonic_maxwell(
         thm_cell,
         this->multiphysics->get_solution(PhysicsID::electromagnetics));
+    }
+
+  if (this->multiphysics->get_fluid_dynamics_formulation() ==
+      FluidDynamicsFormulation::VANS)
+    {
+      const DoFHandler<dim> &dof_handler_void_fraction =
+        this->multiphysics->get_dof_handler(PhysicsID::void_fraction);
+      typename DoFHandler<dim>::active_cell_iterator void_fraction_cell(
+        &(*(this->triangulation)),
+        cell->level(),
+        cell->index(),
+        &dof_handler_void_fraction);
+
+      scratch_data.reinit_void_fraction(void_fraction_cell,
+                                        this->multiphysics->get_solution(
+                                          PhysicsID::void_fraction));
     }
 
   scratch_data.calculate_physical_properties();

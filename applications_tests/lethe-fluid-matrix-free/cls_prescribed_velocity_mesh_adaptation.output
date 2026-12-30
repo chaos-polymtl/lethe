@@ -1,0 +1,113 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       1024
+   Number of degrees of freedom: 3267
+   Volume of triangulation:      1.600000e+01
+   Number of CLS degrees of freedom: 1089
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+0.000000e+00    1.423437e+01              1.442652e+01            1.423437e+02   4.455961e+00       1.423437e+01       0.000000e+00    1.765625e+00              1.573476e+00            1.765625e+01   4.455961e+00       1.765625e+00       0.000000e+00         5.000000e-01 
+
+---------------
+CLS Barycenter
+---------------
+    time         x_cls         y_cls        vx_cls       vy_cls     x_cls_geo    y_cls_geo    vx_cls_geo   vy_cls_geo  
+0.000000e+00 -1.882696e-13 -2.091115e-13 1.000000e-01 0.000000e+00 2.790142e-14 5.911884e-11 1.000000e-01 0.000000e+00 
+
+*******************************************************************************
+Transient iteration: 1        Time: 1        Time step: 1        CFL: 0.708982
+*******************************************************************************
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+1.000000e+00    1.423446e+01              1.446070e+01            1.423446e+02   4.404713e+00       1.423446e+01       0.000000e+00    1.765540e+00              1.539301e+00            1.765540e+01   4.404713e+00       1.765540e+00       0.000000e+00         5.000000e-01 
+
+---------------
+CLS Barycenter
+---------------
+    time        x_cls        y_cls        vx_cls       vy_cls     x_cls_geo    y_cls_geo    vx_cls_geo   vy_cls_geo  
+1.000000e+00 1.009034e-01 4.370843e-12 1.000000e-01 0.000000e+00 9.522423e-02 3.735818e-11 1.000000e-01 0.000000e+00 
+
+*******************************************************************************
+Transient iteration: 2        Time: 2        Time step: 1        CFL: 0.708982
+*******************************************************************************
+   Number of active cells:       3934
+   Number of degrees of freedom: 12189
+   Volume of triangulation:      1.600000e+01
+   Number of CLS degrees of freedom: 4063
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+2.000000e+00    1.423472e+01              1.448170e+01            1.423472e+02   4.370987e+00       1.423472e+01       0.000000e+00    1.765276e+00              1.518305e+00            1.765276e+01   4.370987e+00       1.765276e+00       0.000000e+00         5.000000e-01 
+
+---------------
+CLS Barycenter
+---------------
+    time        x_cls        y_cls        vx_cls       vy_cls     x_cls_geo    y_cls_geo    vx_cls_geo   vy_cls_geo  
+2.000000e+00 2.006767e-01 1.109220e-09 1.000000e-01 0.000000e+00 1.914932e-01 1.152632e-09 1.000000e-01 0.000000e+00 
+
+*******************************************************************************
+Transient iteration: 3        Time: 3        Time step: 1        CFL: 1.41796 
+*******************************************************************************
+   Number of active cells:       4024
+   Number of degrees of freedom: 12501
+   Volume of triangulation:      1.600000e+01
+   Number of CLS degrees of freedom: 4167
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+3.000000e+00    1.423534e+01              1.450203e+01            1.423534e+02   4.341777e+00       1.423534e+01       0.000000e+00    1.764661e+00              1.497969e+00            1.764661e+01   4.341777e+00       1.764661e+00       0.000000e+00         5.000000e-01 
+
+---------------
+CLS Barycenter
+---------------
+    time        x_cls        y_cls        vx_cls       vy_cls     x_cls_geo    y_cls_geo    vx_cls_geo   vy_cls_geo  
+3.000000e+00 3.001439e-01 1.287987e-09 1.000000e-01 0.000000e+00 2.888282e-01 1.287112e-09 1.000000e-01 0.000000e+00 
+
+*******************************************************************************
+Transient iteration: 4        Time: 4        Time step: 1        CFL: 1.41796 
+*******************************************************************************
+   Number of active cells:       4024
+   Number of degrees of freedom: 12495
+   Volume of triangulation:      1.600000e+01
+   Number of CLS degrees of freedom: 4165
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+4.000000e+00    1.423663e+01              1.452132e+01            1.423663e+02   4.313943e+00       1.423663e+01       0.000000e+00    1.763372e+00              1.478676e+00            1.763372e+01   4.313943e+00       1.763372e+00       0.000000e+00         5.000000e-01 
+
+---------------
+CLS Barycenter
+---------------
+    time        x_cls        y_cls        vx_cls       vy_cls     x_cls_geo    y_cls_geo    vx_cls_geo   vy_cls_geo  
+4.000000e+00 3.990354e-01 1.738242e-09 1.000000e-01 0.000000e+00 3.866286e-01 1.686207e-09 1.000000e-01 0.000000e+00 
+
+*******************************************************************************
+Transient iteration: 5        Time: 5        Time step: 1        CFL: 1.41796 
+*******************************************************************************
+   Number of active cells:       4012
+   Number of degrees of freedom: 12453
+   Volume of triangulation:      1.600000e+01
+   Number of CLS degrees of freedom: 4151
+
+----------------------
+CLS Mass Conservation
+----------------------
+    time     surface_fluid_0 geometric_surface_fluid_0 mass_per_length_fluid_0 length_fluid_0 momentum-x_fluid_0 momentum-y_fluid_0 surface_fluid_1 geometric_surface_fluid_1 mass_per_length_fluid_1 length_fluid_1 momentum-x_fluid_1 momentum-y_fluid_1 sharpening_threshold 
+5.000000e+00    1.423914e+01              1.453990e+01            1.423914e+02   4.287184e+00       1.423914e+01       0.000000e+00    1.760856e+00              1.460100e+00            1.760856e+01   4.287184e+00       1.760856e+00       0.000000e+00         5.000000e-01 
+
+---------------
+CLS Barycenter
+---------------
+    time        x_cls        y_cls        vx_cls       vy_cls     x_cls_geo    y_cls_geo    vx_cls_geo   vy_cls_geo  
+5.000000e+00 4.969238e-01 1.877165e-09 1.000000e-01 0.000000e+00 4.847262e-01 1.958550e-09 1.000000e-01 0.000000e+00 

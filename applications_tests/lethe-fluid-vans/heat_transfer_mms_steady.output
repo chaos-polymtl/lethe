@@ -1,0 +1,63 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       64
+   Number of degrees of freedom: 659
+   Volume of triangulation:      1.000000e+00
+   Number of thermal degrees of freedom: 289
+
+*****************************
+Steady iteration:        1/3
+*****************************
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 3.112287e-04
+L2 error temperature : 2.090216e-04
+Global continuity equation error: 0.000000e+00 s^-1
+Max local continuity error: 0.000000e+00 s^-1
+
+*****************************
+Steady iteration:        2/3
+*****************************
+   Number of active cells:       256
+   Number of degrees of freedom: 2467
+   Volume of triangulation:      1.000000e+00
+   Number of thermal degrees of freedom: 1089
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 3.914468e-05
+L2 error temperature : 2.585666e-05
+Global continuity equation error: 0.000000e+00 s^-1
+Max local continuity error: 0.000000e+00 s^-1
+
+*****************************
+Steady iteration:        3/3
+*****************************
+   Number of active cells:       1024
+   Number of degrees of freedom: 9539
+   Volume of triangulation:      1.000000e+00
+   Number of thermal degrees of freedom: 4225
+--------------
+Void Fraction
+--------------
+-------------------------------
+Volume-Averaged Fluid Dynamics
+-------------------------------
+L2 error velocity: 4.900131e-06
+L2 error temperature : 3.222507e-06
+Global continuity equation error: 0.000000e+00 s^-1
+Max local continuity error: 0.000000e+00 s^-1
+cells  error_velocity    error_pressure  
+   64 3.112287e-04    - 0.000000e+00   - 
+  256 3.914468e-05 2.99 0.000000e+00 nan 
+ 1024 4.900131e-06 3.00 0.000000e+00 nan 
+cells error_temperature 
+   64 2.090216e-04    - 
+  256 2.585666e-05 3.02 
+ 1024 3.222507e-06 3.00 

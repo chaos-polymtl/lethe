@@ -16,11 +16,13 @@
 // Lethe
 #include <core/multiphysics.h>
 #include <core/parameters.h>
+#include <core/rheological_model.h>
 #include <core/simulation_control.h>
 
 #include <solvers/multiphysics_interface.h>
 #include <solvers/simulation_parameters.h>
 
+#include <sstream>
 #include <string>
 
 // Tests
@@ -122,9 +124,9 @@ test()
 
   // Electromagnetics does not depend on the fluid velocity or the void
   // fraction (TimeHarmonicMaxwell never reads the fluid dynamics solution),
-  // so it is the only auxiliary physics that is NOT guarded against VANS:
-  // it must still construct successfully. TimeHarmonicMaxwell is only
-  // implemented for dim = 3, hence the constexpr guard.
+  // so it is NOT guarded against VANS: it must still construct successfully.
+  // TimeHarmonicMaxwell is only implemented for dim = 3, hence the constexpr
+  // guard.
   if constexpr (dim == 3)
     {
       solver_parameters.multiphysics.electromagnetics = true;
@@ -148,15 +150,99 @@ test()
       solver_parameters.multiphysics.electromagnetics = false;
     }
 
-  // Heat transfer, tracer, CLS and Cahn-Hilliard all read the fluid
+  // Heat transfer has a volume-averaged (VANS) form: it must construct
+  // successfully.
+  solver_parameters.multiphysics.heat_transfer = true;
+  {
+    MultiphysicsInterface<dim> multiphysics(solver_parameters,
+                                            tria,
+                                            simulation_control,
+                                            pcout,
+                                            FluidDynamicsFormulation::VANS);
+    std::vector<PhysicsID> active_physics = multiphysics.get_active_physics();
+
+    deallog << "Active physics under VANS (expected: fluid, heat)" << std::endl;
+    for (const auto &iphys : active_physics)
+      {
+        deallog << static_cast<int>(iphys) << std::endl;
+      }
+  }
+
+  // Some options of the heat transfer are not supported by its volume-averaged
+  // form. Each of them must throw the error dedicated to these options, instead
+  // of being silently ignored.
+  const auto check_heat_transfer_option_throws_under_vans =
+    [&](const std::string &name) {
+      try
+        {
+          MultiphysicsInterface<dim> multiphysics(
+            solver_parameters,
+            tria,
+            simulation_control,
+            pcout,
+            FluidDynamicsFormulation::VANS);
+          deallog << name << " did NOT throw under VANS (unexpected)"
+                  << std::endl;
+        }
+      catch (const std::exception &exc)
+        {
+          // deal.II wraps the message: put it back on a single line
+          std::istringstream message_stream(exc.what());
+          std::string        message;
+          for (std::string word; message_stream >> word;)
+            message += word + " ";
+
+          const bool is_expected_error =
+            message.find("which does not support " + name) != std::string::npos;
+          deallog << name
+                  << (is_expected_error ? " correctly threw under VANS" :
+                                          " threw an unexpected error")
+                  << std::endl;
+        }
+    };
+
+  solver_parameters.multiphysics.thermal_buoyancy_force = true;
+  check_heat_transfer_option_throws_under_vans("the thermal buoyancy force");
+  solver_parameters.multiphysics.thermal_buoyancy_force = false;
+
+  solver_parameters.multiphysics.viscous_dissipation = true;
+  check_heat_transfer_option_throws_under_vans("viscous dissipation");
+  solver_parameters.multiphysics.viscous_dissipation = false;
+
+  solver_parameters.multiphysics.electromagnetics  = true;
+  solver_parameters.multiphysics.microwave_heating = true;
+  check_heat_transfer_option_throws_under_vans("microwave heating");
+  solver_parameters.multiphysics.electromagnetics  = false;
+  solver_parameters.multiphysics.microwave_heating = false;
+
+  solver_parameters.laser_parameters->activate_laser = true;
+  check_heat_transfer_option_throws_under_vans("the laser heat source");
+  solver_parameters.laser_parameters->activate_laser = false;
+
+  solver_parameters.post_processing.calculate_heat_flux = true;
+  check_heat_transfer_option_throws_under_vans(
+    "the calculation of the heat fluxes");
+  solver_parameters.post_processing.calculate_heat_flux = false;
+
+  const std::shared_ptr<RheologicalModel> constant_rheology =
+    solver_parameters.physical_properties_manager.get_rheology();
+  solver_parameters.physical_properties_manager.set_rheology(
+    std::make_shared<PhaseChangeRheology>(Parameters::PhaseChange()));
+  check_heat_transfer_option_throws_under_vans(
+    "a temperature-dependent viscosity");
+  solver_parameters.physical_properties_manager.set_rheology(constant_rheology);
+
+  solver_parameters.multiphysics.heat_transfer = false;
+
+  // Tracer, CLS and Cahn-Hilliard all read the fluid
   // velocity to assemble their advection term, but none of them has a
   // volume-averaged (VANS) form implemented yet. MultiphysicsInterface's
-  // constructor guards each of these four with
+  // constructor guards each of these three with
   // AssertThrow(fluid_dynamics_formulation ==
   // FluidDynamicsFormulation::standard,
   // PhysicsVANSFormNotImplementedError(...)), so enabling any one of them
   // together with a VANS fluid dynamics solver must throw instead of
-  // silently solving the wrong, non-averaged equation. This checks all four
+  // silently solving the wrong, non-averaged equation. This checks all three
   // guarded physics, one at a time, so that a future physics added to that
   // guarded set without a matching test here would be caught by this test
   // failing to compile/find the flag.
@@ -180,8 +266,6 @@ test()
     physics_flag = false;
   };
 
-  check_throws_under_vans(solver_parameters.multiphysics.heat_transfer,
-                          "Heat transfer");
   check_throws_under_vans(solver_parameters.multiphysics.tracer, "Tracer");
   check_throws_under_vans(solver_parameters.multiphysics.CLS, "CLS");
   check_throws_under_vans(solver_parameters.multiphysics.cahn_hilliard,

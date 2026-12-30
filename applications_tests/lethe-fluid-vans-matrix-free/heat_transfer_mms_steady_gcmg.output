@@ -1,0 +1,51 @@
+Running on 1 MPI rank(s)...
+   Number of active cells:       64
+   Number of degrees of freedom: 243
+   Volume of triangulation:      1.000000e+00
+   Number of thermal degrees of freedom: 289
+--------------
+Void Fraction
+--------------
+
+*****************************
+Steady iteration:        1/3
+*****************************
+--------------
+Void Fraction
+--------------
+L2 error velocity: 5.551115e-17
+L2 error temperature : 2.113855e-04
+
+*****************************
+Steady iteration:        2/3
+*****************************
+   Number of active cells:       256
+   Number of degrees of freedom: 867
+   Volume of triangulation:      1.000000e+00
+   Number of thermal degrees of freedom: 1089
+--------------
+Void Fraction
+--------------
+L2 error velocity: 5.551115e-17
+L2 error temperature : 2.597938e-05
+
+*****************************
+Steady iteration:        3/3
+*****************************
+   Number of active cells:       1024
+   Number of degrees of freedom: 3267
+   Volume of triangulation:      1.000000e+00
+   Number of thermal degrees of freedom: 4225
+--------------
+Void Fraction
+--------------
+L2 error velocity: 5.551115e-17
+L2 error temperature : 3.226858e-06
+cells  error_velocity    error_pressure  
+   64 5.551115e-17    - 0.000000e+00   - 
+  256 5.551115e-17 0.00 0.000000e+00 nan 
+ 1024 5.551115e-17 0.00 0.000000e+00 nan 
+cells error_temperature 
+   64 2.113855e-04    - 
+  256 2.597938e-05 3.02 
+ 1024 3.226858e-06 3.01 

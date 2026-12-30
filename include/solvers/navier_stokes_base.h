@@ -262,6 +262,12 @@ protected:
           this->refine_mesh();
 
         set_initial_condition_fd(initial_condition_type, restart);
+
+        // Provide the initial velocity to the other physics, some of which are
+        // solved before the fluid dynamics in the first time step
+        if (multiphysics->get_active_physics().size() > 1)
+          this->update_solutions_for_multiphysics();
+
         if (!restart)
           {
             multiphysics->set_initial_conditions();
@@ -335,7 +341,13 @@ protected:
   update_multiphysics_time_average_solution() = 0;
 
   /**
-   * @brief  Required only for the matrix-free solver to update solutions within iterate function.
+   * @brief Provide the present and previous solutions of the fluid dynamics to
+   * the other physics.
+   *
+   * Required only for the matrix-free solver, whose vectors are converted to
+   * the vector type of the other physics. It must be called before the other
+   * physics use the solution, each time it is initialized, solved, specified or
+   * transferred to a new mesh.
    */
   virtual void
   update_solutions_for_multiphysics()
