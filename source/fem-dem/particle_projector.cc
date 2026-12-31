@@ -1778,11 +1778,11 @@ ParticleProjector<dim, PropertiesIndex>::
       // densities), times its contribution phi_jq to the solid fraction at x_q,
       // and W_q = sum_j w_jq. phi_jq is the term summed by the QCM void
       // fraction, 1 - eps_q = sum_j phi_jq. It equals V_jq / J_q, where V_jq is
-      // the volume of particle j attributed to x_q and J_q = JxW(q). Since the 
-      // material properties of a particle do not depend on x_q, its share is 
-      // calculated in a second pass from the electric and magnetic powers per unit weight
-      // R^E_q = e_q P_q / W_q and R^H_q = h_q P_q / W_q. This first pass
-      // calculates R^E_q and R^H_q on the locally owned cells.
+      // the volume of particle j attributed to x_q and J_q = JxW(q). Since the
+      // material properties of a particle do not depend on x_q, its share is
+      // calculated in a second pass from the electric and magnetic powers per
+      // unit weight R^E_q = e_q P_q / W_q and R^H_q = h_q P_q / W_q. This first
+      // pass calculates R^E_q and R^H_q on the locally owned cells.
       const unsigned int n_q_points = quadrature->size();
 
       // The mapping and the quadrature of the QCM are used for all fields, so
@@ -2039,9 +2039,9 @@ ParticleProjector<dim, PropertiesIndex>::
       magnetic_power_per_weight.update_ghost_values();
 
       // Second pass: each locally owned particle i receives its share of the
-      // dissipated power, Q_i = Im eps_i sum_q phi_iq R^E_q + Im mu_i sum_q phi_iq R^H_q,
-      // where the sums run over the quadrature points of the cells around the
-      // cell of the particle. The filter length, the solid
+      // dissipated power, Q_i = Im eps_i sum_q phi_iq R^E_q + Im mu_i sum_q
+      // phi_iq R^H_q, where the sums run over the quadrature points of the
+      // cells around the cell of the particle. The filter length, the solid
       // fraction contribution phi_iq and the imaginary parts of the
       // permittivity and permeability of the particle are calculated exactly
       // as in the first pass, so that the powers given to the particles sum
