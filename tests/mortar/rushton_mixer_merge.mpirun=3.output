@@ -1,0 +1,39 @@
+
+DEAL::Grid arguments: "number of angular cells = 12"
+DEAL::Number of stator cells : 2560
+DEAL::Number of rotor cells : 6552
+DEAL::Boundary id 0 face count : 768
+DEAL::Boundary id 1 face count : 512
+DEAL::Boundary id 2 face count : 768
+DEAL::Boundary id 3 face count : 80
+DEAL::Boundary id 4 face count : 80
+DEAL::Boundary id 5 face count : 564
+DEAL::Boundary id 6 face count : 168
+DEAL::Boundary id 7 face count : 456
+DEAL::Boundary id 8 face count : 276
+DEAL::Boundary id 9 face count : 192
+DEAL::Boundary id 10 face count : 768
+DEAL::Circumferential subdivisions : 24
+DEAL::Axial subdivisions : 32
+DEAL::Interface radius : 0.283333
+DEAL::Interface height : 1.00000
+DEAL::Grid arguments: "number of angular cells = 12 : number of baffles = 0"
+DEAL::Number of stator cells : 1536
+DEAL::Number of rotor cells : 6552
+DEAL::Boundary id 0 face count : 768
+DEAL::Boundary id 1 face count : 768
+DEAL::Boundary id 2 face count : 0
+DEAL::Boundary id 3 face count : 48
+DEAL::Boundary id 4 face count : 48
+DEAL::Boundary id 5 face count : 564
+DEAL::Boundary id 6 face count : 168
+DEAL::Boundary id 7 face count : 456
+DEAL::Boundary id 8 face count : 276
+DEAL::Boundary id 9 face count : 192
+DEAL::Boundary id 10 face count : 768
+DEAL::Circumferential subdivisions : 24
+DEAL::Axial subdivisions : 32
+DEAL::Interface radius : 0.333333
+DEAL::Interface height : 1.00000
+
+

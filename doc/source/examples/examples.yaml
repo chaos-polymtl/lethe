@@ -282,11 +282,11 @@ examples:
     thumbnail: incompressible-flow/3d-turbulent-channel-Re-180/images/turbulent-channel.svg
   - doc: incompressible-flow/3d-rushton-mixer-mortar/3d-rushton-mixer-mortar
     title: Rushton Mixer Using the Mortar Method
-    description: A baffled tank stirred by a Rushton turbine, coupled through a sliding mortar interface; torque.
+    description: A baffled tank stirred by a Rushton turbine at Re = 1000, with a sliding mortar interface; torque and power number.
     category: incompressible-flow
     subcategory: 3d
     dimension: [3D]
-    solvers: [lethe-fluid, lethe-fluid-matrix-free]
+    solvers: [lethe-fluid-matrix-free]
     topics: [mixing]
     thumbnail: incompressible-flow/3d-rushton-mixer-mortar/images/geometry-description.png
 

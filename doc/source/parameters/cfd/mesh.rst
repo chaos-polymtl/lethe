@@ -285,47 +285,89 @@ Rushton Mixer
 
   subsection mesh
     set type            = lethe
-    # Rushton mixer half. Choices are <rushton_rotor | rushton_stator>
-    set grid type       = rushton_rotor
-    set grid arguments  = tank_diameter : liquid_height : impeller_diameter : disc_diameter : disc_thickness : blade_height : shaft_diameter : impeller_clearance : baffle_width : interface_diameter : n_blades : n_baffles : n_theta : n_blade_cells : n_baffle_cells : target_cell_size
+    # Part of the Rushton mixer. Choices are <rushton_rotor | rushton_stator>
+    set grid type       = rushton_stator
+    set grid arguments  = impeller diameter = 0.4 : impeller clearance = 0.25 : number of baffles = 3
+  end
 
-If one of these grid types is chosen, a 3D mesh of one half of a baffled stirred tank agitated by a Rushton turbine is created.
-The two halves are separated by a cylindrical mortar interface coaxial with the tank, and are meant to be used together with the :doc:`../cfd/mortar` method:
+If one of these grid types is chosen, a 3D mesh of one part of a stirred tank agitated by a Rushton turbine is created. The two parts are separated by a cylindrical mortar interface around the impeller, and are meant to be used with the :doc:`../cfd/mortar` method:
 
-* ``rushton_rotor`` meshes the fluid inside that interface, that is the annular region between the shaft and the interface, from which the disc and the blades are carved out;
-* ``rushton_stator`` meshes the fluid outside it, that is the annular region between the interface and the tank wall, from which the baffles are carved out.
+* ``rushton_rotor`` is the fluid inside the interface, around the shaft, the disc and the blades;
+* ``rushton_stator`` is the fluid outside the interface, up to the baffles and the tank wall.
 
-The tank axis is the :math:`z` axis, its floor lies at :math:`z = 0` and its free surface at :math:`z = H`.
+The tank axis is the :math:`z` axis, the floor lies at :math:`z = 0` and the free surface at :math:`z = H`.
+
+The ``grid arguments`` are ``name = value`` pairs separated by colons, in any order. All of them are optional: a dimension that is not given follows the proportions of the standard Rushton configuration. For example, the blades and the disc are scaled when only the ``impeller diameter`` is changed. An empty string gives the standard configuration for a tank diameter of 1.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 25 50
+
+   * - Name
+     - Default
+     - Description
+   * - ``tank diameter``
+     - :math:`T = 1`
+     - Inner diameter of the tank
+   * - ``liquid height``
+     - :math:`H = T`
+     - Height of the liquid
+   * - ``impeller diameter``
+     - :math:`D = T/3`
+     - Diameter of the circle swept by the blade tips
+   * - ``impeller clearance``
+     - :math:`C = T/3`
+     - Distance between the floor and the middle of the disc
+   * - ``number of blades``
+     - 6
+     - Number of blades
+   * - ``blade length``
+     - :math:`D/4`
+     - Radial length of a blade
+   * - ``blade height``
+     - :math:`D/5`
+     - Axial height of a blade
+   * - ``blade thickness``
+     - :math:`0.03D`
+     - Thickness of a blade
+   * - ``disc diameter``
+     - :math:`3D/4`
+     - Diameter of the disc
+   * - ``disc thickness``
+     - :math:`0.03D`
+     - Thickness of the disc
+   * - ``shaft diameter``
+     - :math:`0.3D`
+     - Diameter of the shaft
+   * - ``shaft end``
+     - ``impeller``
+     - ``impeller`` if the shaft stops at the bottom of the blades, ``floor`` if it continues to the floor of the tank
+   * - ``number of baffles``
+     - 4
+     - Number of baffles, 0 for an unbaffled tank
+   * - ``baffle width``
+     - :math:`T/10`
+     - Radial width of a baffle
+   * - ``baffle thickness``
+     - :math:`T/100`
+     - Thickness of a baffle
+   * - ``interface diameter``
+     - Halfway
+     - Diameter of the mortar interface. By default, it is halfway between the blade tips and the baffles, or the tank wall without baffles
+   * - ``number of angular cells``
+     - Automatic
+     - Number of cells around the tank in the coarse mesh. It must be even and a multiple of the numbers of blades and baffles. By default, it is the smallest such number that is at least 20 and gives at least three cells per blade and per baffle
 
 .. important::
-  The rotor and the stator must be given **exactly the same** ``grid arguments``, and differ only by their ``grid type``. This is what guarantees that the two sides of the interface carry the same number of faces and discretize the height identically, as required by the mortar implementation, which reads the number of circumferential cells from the rotor side of the interface and the axial levels from the stator side.
+  The rotor and the stator must have the same ``grid arguments``, and differ only by their ``grid type``; the simulation is aborted otherwise. The faces of the two sides of the interface then have the same angles and heights, as required by the mortar method.
 
-The ``grid arguments`` accepts either an empty string (which uses the default dimensions) or exactly sixteen colon-separated values, in the order listed above:
-
-* ``tank_diameter`` is the inner diameter of the vessel, :math:`T`
-* ``liquid_height`` is the height of the liquid, :math:`H`
-* ``impeller_diameter`` is the impeller diameter :math:`D`, so that the blade tips lie at :math:`D/2`
-* ``blade_root_diameter`` is the diameter at which the blades start. On a real Rushton turbine it is smaller than the disc diameter, so that the blades reach further inwards than the disc and protrude immediately above and below it; it may also be placed on the disc rim or outside it
-* ``disc_diameter`` and ``disc_thickness`` are the diameter and the axial thickness of the Rushton disc
-* ``blade_height`` is the axial height of a blade
-* ``shaft_diameter`` is the diameter of the agitation shaft
-* ``impeller_clearance`` is the height of the disc mid-plane above the floor
-* ``baffle_width`` is the radial width of a baffle
-* ``interface_diameter`` is the diameter of the mortar interface
-* ``n_blades`` and ``n_baffles`` are the numbers of blades and of baffles
-* ``n_theta`` is the number of angular cells over the full circle, and must be a multiple of both ``n_blades`` and ``n_baffles``
-* ``n_blade_cells`` and ``n_baffle_cells`` are the numbers of angular cells occupied by one blade and by one baffle
-* ``target_cell_size`` is the cell size used to subdivide the radial and axial segments; a value of :math:`0` derives it from the circumferential size of an interface cell, which yields a near-isotropic mesh
-
-The default dimensions are ``1 : 1 : 0.3333333333333333 : 0.16666666666666666 : 0.25 : 0.02 : 0.06666666666666667 : 0.1 : 0.3333333333333333 : 0.1 : 0.5 : 6 : 4 : 48 : 1 : 1 : 0``, which is the standard Rushton configuration normalized by the tank diameter: :math:`H = T`, :math:`D = T/3`, a disc of diameter :math:`0.75 D`, six blades spanning radially from :math:`D/4` to :math:`D/2` and of height :math:`D/5`, an off-bottom clearance of :math:`T/3` and four baffles of width :math:`T/10`.
-
-The radii of the geometric features must be strictly increasing, from the shaft to the disc rim, the blade tips, the mortar interface, the baffle roots and finally the tank wall; the blade root must lie between the shaft and the blade tips, and the blades must lie strictly between the floor and the free surface.
-
-Boundary IDs are, for the rotor: 0 for the shaft, 1 for the disc, 2 for the blades, 3 for the floor, 4 for the free surface and 5 for the mortar interface; and for the stator: 0 for the mortar interface, 1 for the tank wall, 2 for the baffles, 3 for the floor and 4 for the free surface.
-Since the stator carries five distinct boundary IDs, the rotor IDs are shifted by five when the two halves are merged, so that the solver sees: 0 stator interface, 1 tank wall, 2 baffles, 3 stator floor, 4 stator free surface, 5 shaft, 6 disc, 7 blades, 8 rotor floor, 9 rotor free surface and 10 rotor interface.
+The ``number of angular cells`` controls the resolution of the coarse mesh, since the radial and axial cell sizes are derived from it. The default coarse mesh is small (3398 cells for the standard configuration), and is meant to be refined with ``initial refinement``. The refinement preserves the cylindrical surfaces and the thickness of the blades and baffles. To keep good aspect ratios with thin plates, the cells are not aligned with the cylindrical coordinates everywhere: they follow the sides of the blades and baffles, grow away from the impeller, and form a square block around the axis below the shaft.
 
 .. note::
-  The mesh is structured in cylindrical coordinates, and the blades and the baffles occupy whole cells of that grid. They are therefore bounded by surfaces of constant angle and taper slightly from root to tip, instead of being parallel-sided plates. In exchange every cell is a polar-extruded hexahedron, for which the cylindrical manifold attached to the mesh is exact, so the geometry is preserved under refinement.
+  The blades, the disc and the baffles have a single coarse cell over their thickness, so the smallest cells of the mesh are proportional to these thicknesses. Very thin plates reduce the time step of simulations with a limited CFL number.
+
+Boundary IDs are, for the rotor: 0 for the shaft, 1 for the disc, 2 for the blades, 3 for the floor, 4 for the free surface and 5 for the mortar interface; and for the stator: 0 for the mortar interface, 1 for the tank wall, 2 for the baffles, 3 for the floor and 4 for the free surface.
+The rotor IDs are shifted by five when the two parts are merged, so that the solver sees: 0 stator interface, 1 tank wall, 2 baffles, 3 stator floor, 4 stator free surface, 5 shaft, 6 disc, 7 blades, 8 rotor floor, 9 rotor free surface and 10 rotor interface. These IDs are the same without baffles, in which case the ID 2 is not used.
 
 .. _cylinder:
 

@@ -17,6 +17,7 @@
 #include <deal.II/base/conditional_ostream.h>
 #include <deal.II/base/mpi.h>
 #include <deal.II/base/types.h>
+#include <deal.II/base/utilities.h>
 
 #include <deal.II/grid/grid_generator.h>
 #include <deal.II/grid/grid_in.h>
@@ -28,6 +29,7 @@
 #include <iostream>
 #include <numbers>
 #include <string>
+#include <vector>
 
 
 /**
@@ -535,6 +537,35 @@ read_mesh_and_manifolds_for_stator_and_rotor(
     ExcMessage(
       "The mesh types for the rotor and stator geometries must be the same."));
 
+  // The two halves of the Rushton mixer only match at the interface when they
+  // are generated from the same dimensions. The comparison of the number of
+  // interface faces made below does not detect axial levels that differ.
+  const std::string &stator_grid_type = mesh_parameters.grid_type;
+  const std::string &rotor_grid_type  = mortar_parameters.rotor_mesh->grid_type;
+  if (mesh_parameters.type == Parameters::Mesh<dim, spacedim>::Type::lethe &&
+      (stator_grid_type.starts_with("rushton_") ||
+       rotor_grid_type.starts_with("rushton_")))
+    {
+      AssertThrow(
+        stator_grid_type == "rushton_stator" &&
+          rotor_grid_type == "rushton_rotor",
+        ExcMessage(
+          "The Rushton mixer requires the grid type 'rushton_stator' in the "
+          "mesh subsection and 'rushton_rotor' in the mesh subsection of the "
+          "mortar subsection, but they are '" +
+          stator_grid_type + "' and '" + rotor_grid_type + "'."));
+      AssertThrow(
+        Utilities::split_string_list(mesh_parameters.grid_arguments, ':') ==
+          Utilities::split_string_list(
+            mortar_parameters.rotor_mesh->grid_arguments, ':'),
+        ExcMessage(
+          "The stator and the rotor of the Rushton mixer must have the same "
+          "grid arguments, but they are '" +
+          mesh_parameters.grid_arguments + "' and '" +
+          mortar_parameters.rotor_mesh->grid_arguments +
+          "'. Copy the grid arguments of the stator to the rotor."));
+    }
+
   // Since the rotor and stator meshes are read separately, a dummy
   // triangulation is created for each part of the domain and then merged
 
@@ -555,34 +586,47 @@ read_mesh_and_manifolds_for_stator_and_rotor(
   for (const auto &cell : stator_temp_tria.active_cell_iterators())
     cell->set_material_id(0);
 
-  // Lethe grids are handled like deal.II ones: in both cases the generator has
-  // already attached the manifolds to the triangulation, so the boundary and
-  // manifold ids only need to be shifted before the two halves are merged.
+  // The generators of the deal.II and Lethe grids have already attached the
+  // manifolds to the triangulations, so only the boundary and manifold ids of
+  // the rotor have to be shifted before the merge.
   if (mesh_parameters.type == Parameters::Mesh<dim, spacedim>::Type::dealii ||
       mesh_parameters.type == Parameters::Mesh<dim, spacedim>::Type::lethe)
     {
-      // Get stator manifold ids without flat id
-      unsigned int stator_ids_no_flat = 0;
-      for (const auto &id : stator_temp_tria.get_manifold_ids())
-        {
-          if (id != numbers::flat_manifold_id)
-            stator_ids_no_flat++;
-        }
-
-      // Get rotor manifold ids without flat id
-      unsigned int rotor_ids_no_flat = 0;
-      for (const auto &id : rotor_temp_tria.get_manifold_ids())
-        {
-          if (id != numbers::flat_manifold_id)
-            rotor_ids_no_flat++;
-        }
+      // Count the manifold ids without the flat id. The shift of the rotor ids
+      // and the attachment of the manifolds below assume that they are numbered
+      // from zero without gaps; otherwise, a wrong manifold would be attached.
+      const auto count_non_flat_manifold_ids =
+        [](const Triangulation<dim> &part, const std::string &part_name) {
+          const std::vector<types::manifold_id> manifold_ids =
+            part.get_manifold_ids();
+          const unsigned int n_non_flat_ids =
+            manifold_ids.size() -
+            std::ranges::count(manifold_ids, numbers::flat_manifold_id);
+          for (const types::manifold_id id : manifold_ids)
+            AssertThrow(
+              id == numbers::flat_manifold_id || id < n_non_flat_ids,
+              ExcMessage(
+                "The manifold ids of the " + part_name +
+                " mesh of a mortar simulation must be numbered from 0 without "
+                "gaps, but it has " +
+                std::to_string(n_non_flat_ids) +
+                " manifold(s) and one of them has the id " +
+                std::to_string(id) + ". Use another grid type."));
+          return n_non_flat_ids;
+        };
+      const unsigned int stator_ids_no_flat =
+        count_non_flat_manifold_ids(stator_temp_tria, "stator");
+      const unsigned int rotor_ids_no_flat =
+        count_non_flat_manifold_ids(rotor_temp_tria, "rotor");
 
       // Shift rotor boundary IDs #
-      unsigned int n_boundary_ids_stator =
-        stator_temp_tria.get_boundary_ids().size();
+      // The shift starts after the largest stator id and not from the number of
+      // ids, since the stator ids may have gaps (e.g. a tank without baffles)
+      const types::boundary_id boundary_id_shift =
+        std::ranges::max(stator_temp_tria.get_boundary_ids()) + 1;
       for (const auto &face : rotor_temp_tria.active_face_iterators())
         if (face->at_boundary())
-          face->set_boundary_id(face->boundary_id() + n_boundary_ids_stator);
+          face->set_boundary_id(face->boundary_id() + boundary_id_shift);
 
       // Keep track of modified IDs in faces and lines
       std::vector<bool> changed_manifold_ids_faces(
