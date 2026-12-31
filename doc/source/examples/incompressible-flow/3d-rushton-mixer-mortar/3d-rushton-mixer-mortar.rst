@@ -223,6 +223,24 @@ The results are written at the first time step that reaches each output time. Th
 .. note::
   Each output takes about 120 MB with this mesh, so the ten revolutions require about 140 GB. Another level of ``initial refinement`` multiplies this size by eight. Use ``set output time interval = 9, 10`` to write only the last revolution.
 
+Restart and Timer
+~~~~~~~~~~~~~~~~~
+
+A checkpoint is written every 500 time steps in the output folder. If the simulation is interrupted, launch it again with ``set restart = true`` to continue from the last checkpoint. The time spent in each part of the solver is printed at every time step.
+
+.. code-block:: text
+
+  subsection restart
+    set checkpoint = true
+    set frequency  = 500
+    set filename   = restart
+    set restart    = false
+  end
+
+  subsection timer
+    set type = iteration
+  end
+
 Forces
 ~~~~~~
 
@@ -238,7 +256,7 @@ The torque on each boundary is calculated at every time step:
 Linear Solver
 ~~~~~~~~~~~~~
 
-The linear system is preconditioned by a global-coarsening multigrid (``gcmg``) with three levels: the coarse mesh and its two refinements. The coarse level is solved with ``amg``, which is faster than the default ``direct`` solver for this case. Using single precision in the preconditioner, and keeping the same preconditioner for all the Newton iterations of a time step with ``set reuse preconditioner = true`` in the ``non-linear solver`` subsection, reduces the calculation time.
+The linear system is preconditioned by a global-coarsening multigrid (``gcmg``) with three levels: the coarse mesh and its two refinements. The coarse level is solved with ``amg``, which is faster than the default ``direct`` solver for this case. The preconditioner uses double precision, since single precision hinders the convergence of the linear solver for this case.
 
 .. code-block:: text
 
@@ -255,7 +273,7 @@ The linear system is preconditioned by a global-coarsening multigrid (``gcmg``) 
       # Multigrid parameters
       set mg verbosity                   = quiet
       set mg enable hessians in jacobian = false
-      set mg precision                   = single_precision
+      set mg precision                   = double_precision
 
       # Smoother
       set mg smoother iterations     = 5
@@ -283,7 +301,7 @@ The simulation is launched on 8 processes with:
 
   mpirun -np 8 lethe-fluid-matrix-free rushton-mixer-mortar.prm
 
-The simulation takes roughly half a day on 8 processes.
+The simulation takes between 12 and 24 hours on 8 processes.
 
 
 ---------

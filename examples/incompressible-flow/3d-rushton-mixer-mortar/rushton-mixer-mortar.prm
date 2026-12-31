@@ -37,6 +37,28 @@ subsection simulation control
 end
 
 #---------------------------------------------------
+# Restart
+#---------------------------------------------------
+
+# To continue the simulation from its last checkpoint, launch it again with
+# "set restart = true"
+
+subsection restart
+  set checkpoint = true
+  set frequency  = 500
+  set filename   = restart
+  set restart    = false
+end
+
+#---------------------------------------------------
+# Timer
+#---------------------------------------------------
+
+subsection timer
+  set type = iteration
+end
+
+#---------------------------------------------------
 # FEM
 #---------------------------------------------------
 
@@ -164,7 +186,7 @@ subsection non-linear solver
     set verbosity            = verbose
     set tolerance            = 1e-5
     set max iterations       = 10
-    set reuse preconditioner = true
+    set reuse preconditioner = false
   end
 end
 
@@ -185,7 +207,7 @@ subsection linear solver
     # Multigrid parameters
     set mg verbosity                   = quiet
     set mg enable hessians in jacobian = false
-    set mg precision                   = single_precision
+    set mg precision                   = double_precision
 
     # Smoother
     set mg smoother iterations     = 5
