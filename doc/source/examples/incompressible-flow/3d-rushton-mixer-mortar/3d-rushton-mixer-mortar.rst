@@ -83,13 +83,17 @@ The ``mesh`` subsection describes the stator. The ``grid arguments`` give the ma
 .. code-block:: text
 
   subsection mesh
-    set type               = lethe
-    set grid type          = rushton_stator
-    set grid arguments     = tank diameter = 1 : impeller diameter = 0.3333333333333333 : impeller clearance = 0.3333333333333333 : number of blades = 6 : number of baffles = 4
-    set initial refinement = 2
+    set type                        = lethe
+    set grid type                   = rushton_stator
+    set grid arguments              = tank diameter = 1 : impeller diameter = 0.3333333333333333 : impeller clearance = 0.3333333333333333 : number of blades = 6 : number of baffles = 4
+    set initial refinement          = 2
+    set initial boundary refinement = 0
+    set boundaries refined          = 5, 6, 7
   end
 
 The coarse mesh has 3398 cells. It is refined twice, which gives 217 472 cells, 949 444 degrees of freedom and 12 cells over the height of the blades. The figure below shows the coarse mesh around the impeller: the cells follow the blades and grow away from the impeller.
+
+The cells next to the shaft, the disc and the blades, whose boundary ids are ``5``, ``6`` and ``7``, can be refined further with ``initial boundary refinement``, which is disabled by default. One level gives 277 952 cells and 1 304 456 degrees of freedom.
 
 .. image:: images/impeller-mesh.png
     :alt: The coarse mesh around the impeller
@@ -100,7 +104,7 @@ The coarse mesh has 3398 cells. It is refined twice, which gives 217 472 cells, 
 Mortar
 ~~~~~~
 
-The ``mortar`` subsection contains a second ``mesh`` subsection, which describes the rotor. Its ``grid arguments`` must be the same as those of the stator. The refinement of the stator also applies to the rotor.
+The ``mortar`` subsection contains a second ``mesh`` subsection, which describes the rotor. Its ``grid arguments`` must be the same as those of the stator. The refinements given for the stator also apply to the rotor.
 
 .. code-block:: text
 
@@ -196,21 +200,28 @@ No boundary condition sets the level of the pressure, so ``fix pressure constant
 Simulation Control
 ~~~~~~~~~~~~~~~~~~
 
-Ten revolutions of the impeller are simulated with the second-order ``bdf2`` scheme. The time step is adapted to keep the CFL number below 1.
+Ten revolutions of the impeller are simulated with the second-order ``bdf2`` scheme. The results are written 120 times per revolution, i.e. every 3 degrees, which is suitable for an animation.
 
 .. code-block:: text
 
   subsection simulation control
     set method                         = bdf2
-    set time step                      = 0.002
+    set time step                      = 0.004166666666666667
+    set max time step                  = 0.004166666666666667
     set time end                       = 10
     set adapt time step to respect CFL = true
     set max cfl                        = 1
-    set output frequency               = 20
+    set output control                 = time
+    set output time frequency          = 0.008333333333333333
     set output path                    = ./output/
     set output name                    = rushton-mixer
     set output boundaries              = true
   end
+
+The results are written at the first time step that reaches each output time. The ``max time step`` is therefore half of the ``output time frequency``, so that the outputs are evenly spaced. The time step is only reduced if the CFL number exceeds 1, in which case the spacing becomes irregular. Since each additional level of ``initial refinement`` or ``initial boundary refinement`` doubles the CFL number, ``time step`` and ``max time step`` should be divided by two for each of them.
+
+.. note::
+  Each output takes about 120 MB with this mesh, so the ten revolutions require about 140 GB. Another level of ``initial refinement`` multiplies this size by eight. Use ``set output time interval = 9, 10`` to write only the last revolution.
 
 Forces
 ~~~~~~
@@ -272,7 +283,7 @@ The simulation is launched on 8 processes with:
 
   mpirun -np 8 lethe-fluid-matrix-free rushton-mixer-mortar.prm
 
-The simulation takes several hours on 8 processes.
+The simulation takes roughly half a day on 8 processes.
 
 
 ---------
@@ -294,7 +305,7 @@ Possibilities for Extension
 ---------------------------
 
 - **Change the mixer:** modify the ``impeller diameter``, the ``impeller clearance``, the ``number of blades`` or the ``number of baffles`` in both ``grid arguments``, and compare the power numbers.
-- **Change the mesh:** use ``initial refinement = 1`` for a faster and less accurate simulation, or ``initial refinement = 3`` to verify that the power number does not depend on the mesh.
+- **Change the mesh:** use ``initial refinement = 1`` for a faster and less accurate simulation, or ``initial refinement = 3`` to verify that the power number does not depend on the mesh. Refine the cells next to the impeller with ``initial boundary refinement = 1``. Adapt the time step to the refinement.
 - **Vary the Reynolds number:** change the kinematic viscosity to obtain the power curve of the impeller, and compare it with the literature.
 - **Increase the order of the elements:** use Q2-Q2 elements with ``set mg coarsening type = hp``.
 - **Study the mixing time:** add a tracer to the tank.
