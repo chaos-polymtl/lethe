@@ -137,7 +137,7 @@ end
 # and slip conditions below remain those of a fixed vessel.
 
 subsection boundary conditions
-  set number = 6
+  set number                = 6
   set fix pressure constant = true
   subsection bc 0
     set type = none

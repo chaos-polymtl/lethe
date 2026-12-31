@@ -25,7 +25,7 @@ subsection simulation control
   set time step                      = 0.002
   set time end                       = 5
   set output frequency               = 1
-  set output path                     = ./output-matrix-free/
+  set output path                    = ./output-matrix-free/
   set output name                    = rushton-mixer
   set adapt time step to respect CFL = true
   set max cfl                        = 1
@@ -81,10 +81,10 @@ end
 # per baffle : target cell size.
 
 subsection mesh
-  set type               = lethe
-  set grid type          = rushton_stator
-  set grid arguments     = 1 : 1 : 0.3333333333333333 : 0.16666666666666666 : 0.25 : 0.02 : 0.06666666666666667 : 0.1 : 0.3333333333333333 : 0.1 : 0.5 : 6 : 4 : 48 : 1 : 1 : 0
-  set initial refinement = 0
+  set type                        = lethe
+  set grid type                   = rushton_stator
+  set grid arguments              = 1 : 1 : 0.3333333333333333 : 0.16666666666666666 : 0.25 : 0.02 : 0.06666666666666667 : 0.1 : 0.3333333333333333 : 0.1 : 0.5 : 6 : 4 : 48 : 1 : 1 : 0
+  set initial refinement          = 0
   set initial boundary refinement = 1
   set boundaries refined          = 5,6,7
 end
@@ -191,7 +191,6 @@ end
 subsection timer
   set type = iteration
 end
-
 
 #---------------------------------------------------
 # Linear Solver Control
