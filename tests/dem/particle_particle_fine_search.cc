@@ -1,9 +1,9 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief In this test, the performance of particle-particle fine search class
- * is evaluated.
+ * @brief Check that the contact search finds two particles in contact, and that
+ * their new contact has no tangential displacement.
  */
 
 // Deal.II

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2022-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2022-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_periodic_boundaries_manipulator_h
@@ -163,13 +163,12 @@ private:
   std::unordered_map<types::boundary_id, Tensor<1, dim>> periodic_offsets;
 
   /**
-   * @brief Signed periodic distance associated with each periodic boundary
-   * pairs.
+   * @brief Signed periodic offset for every direction.
    *
-   * The component d of this array returns the distance, in absolute value,
-   * between the two boundaries facing in that d direction (x,y,z). If the
-   * associated d direction is not periodic, the array returns a 0. This array
-   * is used to find the periodic neighbors of the cells.
+   * The component d of this array is the offset from the principal boundary
+   * (periodic id 0) to its neighbor (periodic id 1) in the direction d (x, y or
+   * z), or 0 if this direction is not periodic. This array is used to find the
+   * periodic neighbors of the cells.
    */
   std::array<double, dim> periodic_offset_per_direction{};
 };

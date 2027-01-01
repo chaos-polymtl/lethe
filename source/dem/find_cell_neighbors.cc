@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <dem/find_cell_neighbors.h>
@@ -135,6 +135,8 @@ find_cell_neighbors(
             }
         }
 
+      // The main cell remains the first element of each vector, as the contact
+      // search expects: its offset is zero and the sort is stable
       std::stable_sort(local_neighbor_vector.begin(),
                        local_neighbor_vector.end(),
                        compare_offsets);

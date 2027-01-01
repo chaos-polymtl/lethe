@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2025-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2025-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/grids.h>
@@ -1424,7 +1424,7 @@ CFDDEMMatrixFree<dim, PropertiesIndex>::dem_iterator()
   const double dem_time_step = this->dem_simulation_control->get_time_step();
 
   // dem_contact_build carries out the particle-particle and particle-wall
-  // broad and fine searches, sort_particles_into_subdomains_and_cells, and
+  // contact searches, sort_particles_into_subdomains_and_cells, and
   // exchange_ghost
   dem_contact_build();
 

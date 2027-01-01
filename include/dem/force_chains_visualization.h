@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2024-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2024-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_force_chains_visualization_h
@@ -214,32 +214,36 @@ private:
 
     auto &particle_storage = *contact_list.particle_storage;
 
-    for (unsigned int i = 0; i < contact_list.particle_i.size(); ++i)
+    // Particles i and j of the contact list are particles one and two of the
+    // contact models
+    for (unsigned int entry = 0; entry < contact_list.particle_i.size();
+         ++entry)
       {
-        // Gather information about particle 1, which is shared by all its
+        // Gather information about particle one, which is shared by all its
         // contact candidates. For the periodic ones, the location is the one of
-        // its image next to the particles 2.
+        // its image next to particle two.
         const ArrayView<const double> particle_one_properties =
-          particle_storage.get_properties(contact_list.particle_i[i]);
+          particle_storage.get_properties(contact_list.particle_i[entry]);
         const Point<3> particle_one_location =
-          this->get_location(particle_storage, contact_list.particle_i[i]) -
-          tensor_nd_to_3d(contact_list.periodic_offset[i]);
+          this->get_location(particle_storage, contact_list.particle_i[entry]) -
+          tensor_nd_to_3d(contact_list.periodic_offset[entry]);
 
         for (unsigned int contact_candidate =
-               contact_list.first_contact_candidate[i];
-             contact_candidate < contact_list.first_contact_candidate[i + 1];
+               contact_list.first_contact_candidate[entry];
+             contact_candidate <
+             contact_list.first_contact_candidate[entry + 1];
              ++contact_candidate)
           {
             if constexpr (contact_type == ghost_particle_particle)
               {
                 // We create an arbitrary rule so that forces between
                 // local-ghost particle are not written twice by each processor.
-                if (contact_list.particle_i_id[i] <
+                if (contact_list.particle_i_id[entry] <
                     contact_list.particle_j_id[contact_candidate])
                   continue;
               }
 
-            // Getting information (location and properties) of particle 2
+            // Getting information (location and properties) of particle two
             const ArrayView<const double> particle_two_properties =
               particle_storage.get_properties(
                 contact_list.particle_j[contact_candidate]);

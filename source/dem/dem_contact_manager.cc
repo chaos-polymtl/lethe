@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2022-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2022-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <dem/dem_action_manager.h>
@@ -123,8 +123,10 @@ DEMContactManager<dim, PropertiesIndex>::
 {
   auto *action_manager = DEMActionManager::get_action_manager();
 
-  // The mobility status of the cells is only used with sparse contacts. The
-  // first search is the default one, since this status is not known yet.
+  // The mobility status of the cells is only used with adaptive sparse
+  // contacts. It is not known at the first search and, in CFD-DEM, it is reset
+  // at the first DEM step of each CFD time step. All the cells are then
+  // considered mobile.
   particles_by_cell.gather_particles_within_cells(
     triangulation,
     particle_handler,
@@ -137,16 +139,18 @@ DEMContactManager<dim, PropertiesIndex>::
   const bool keep_history =
     !action_manager->check_clear_tangential_displacement();
 
-  local_adjacent_particles.template rebuild<true>(
-    particles_by_cell,
-    cells_local_neighbor_list,
-    neighborhood_threshold_squared,
-    keep_history);
-  ghost_adjacent_particles.template rebuild<false>(
-    particles_by_cell,
-    cells_ghost_neighbor_list,
-    neighborhood_threshold_squared,
-    keep_history);
+  local_adjacent_particles
+    .template rebuild<ContactType::local_particle_particle>(
+      particles_by_cell,
+      cells_local_neighbor_list,
+      neighborhood_threshold_squared,
+      keep_history);
+  ghost_adjacent_particles
+    .template rebuild<ContactType::ghost_particle_particle>(
+      particles_by_cell,
+      cells_ghost_neighbor_list,
+      neighborhood_threshold_squared,
+      keep_history);
 }
 
 template <int dim, typename PropertiesIndex>

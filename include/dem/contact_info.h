@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2022-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2022-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_contact_info_h
@@ -12,12 +12,11 @@
 using namespace dealii;
 
 /**
- * @brief Handle the information related to the calculation of the
- * particle-particle contact force.
+ * @brief History of a particle-particle contact, read and updated by the
+ * contact models.
  *
- * Notably it is responsible for storing information that has to be preserved
- * over multiple iterations of a contact, namely everything related to
- * tangential displacements.
+ * It is a working copy: ParticleParticleContactList stores the history between
+ * time steps.
  */
 struct particle_particle_contact_info
 {

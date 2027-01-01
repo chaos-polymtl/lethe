@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_particle_particle_contact_force_h
@@ -207,12 +207,8 @@ protected:
       contact_relative_velocity -
       (normal_relative_velocity_value * normal_unit_vector);
 
-    // Calculation of new tangential_displacement, since this value is
-    // history-dependent, it needs the value at a previous time step. This
-    // variable is the main reason that we have iteration over two different
-    // vectors: tangential_displacement of the particles which were already in
-    // contact needs to be modified using its history, while the
-    // tangential_displacements of new particles are equal to zero
+    // The tangential displacement is incremented from its value at the previous
+    // time step, which is zero for a new contact
     // delta_t_new = delta_t_old + v_rt*dt
     contact_info.tangential_displacement += tangential_relative_velocity * dt;
     contact_info.tangential_displacement -=
@@ -1958,26 +1954,30 @@ private:
 
     auto &particle_storage = *contact_list.particle_storage;
 
-    for (unsigned int i = 0; i < contact_list.particle_i.size(); ++i)
+    // Particles i and j of the contact list are particles one and two of the
+    // contact models
+    for (unsigned int entry = 0; entry < contact_list.particle_i.size();
+         ++entry)
       {
-        // Gather information about particle 1, which is shared by all its
+        // Gather information about particle one, which is shared by all its
         // contact candidates. For the periodic ones, the location is the one of
-        // its image next to the particles 2.
+        // its image next to particle two.
         const types::particle_index particle_one_index =
-          contact_list.particle_i[i];
+          contact_list.particle_i[entry];
         const ArrayView<const double> particle_one_properties =
           particle_storage.get_properties(particle_one_index);
         const Point<3> particle_one_location =
           get_location(particle_storage, particle_one_index) -
-          tensor_nd_to_3d(contact_list.periodic_offset[i]);
+          tensor_nd_to_3d(contact_list.periodic_offset[entry]);
         Tensor<1, 3> particle_one_force =
           contact_outcome.force[particle_one_index];
         Tensor<1, 3> particle_one_torque =
           contact_outcome.torque[particle_one_index];
 
         for (unsigned int contact_candidate =
-               contact_list.first_contact_candidate[i];
-             contact_candidate < contact_list.first_contact_candidate[i + 1];
+               contact_list.first_contact_candidate[entry];
+             contact_candidate <
+             contact_list.first_contact_candidate[entry + 1];
              ++contact_candidate)
           {
             const types::particle_index particle_two_index =

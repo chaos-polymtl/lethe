@@ -80,7 +80,7 @@ Lethe defines two contact detection methods: ``dynamic`` and ``constant``
 ``contact detection method = dynamic``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Lethe rebuilds the contact lists automatically. In this mode, Lethe stores the displacements of each particle in the simulation since the last contact detection. If the maximum displacement of a particle exceeds the smallest contact search criterion, then the iteration is a contact search iteration and the contact list is rebuilt. The smallest contact search criterion is the minimum of the smallest cell size in the triangulation or the radius of the spherical region in fine search, and it is defined as:
+Lethe rebuilds the contact lists automatically. In this mode, Lethe stores the displacements of each particle in the simulation since the last contact detection. If the maximum displacement of a particle exceeds the smallest contact search criterion, then the iteration is a contact search iteration and the contact list is rebuilt. The smallest contact search criterion is the distance that a particle can travel before the contact list must be rebuilt. It is limited by the smallest cell size in the triangulation and by the ``neighborhood threshold``, and it is defined as:
  
 .. math::
   \phi=\min({d_c^{min}-r_p^{max},\epsilon(\alpha-1)r_p^{max}})

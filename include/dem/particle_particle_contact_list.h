@@ -1,10 +1,11 @@
-// SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2026-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_particle_particle_contact_list_h
 #define lethe_particle_particle_contact_list_h
 
 #include <dem/adaptive_sparse_contacts.h>
+#include <dem/contact_type.h>
 #include <dem/data_containers.h>
 
 #include <deal.II/base/point.h>
@@ -72,7 +73,9 @@ struct ParticlesByCell
    * @param[in] triangulation Triangulation in which the particles are located.
    * @param[in] particle_handler Storage of the particles.
    * @param[in] sparse_contacts_object Mobility status of the cells. It is a
-   * null pointer if adaptive sparse contacts are not used.
+   * null pointer if all the cells are considered mobile: without adaptive
+   * sparse contacts, or when the mobility status is not known, i.e., at the
+   * first search and, in CFD-DEM, at the first DEM step of each CFD time step.
    */
   template <typename PropertiesIndex>
   void
@@ -98,20 +101,20 @@ struct ParticlesByCell
 };
 
 /**
- * @brief Status of a pair of particles of the contact list.
+ * @brief Status of a contact candidate at the last calculation of the forces.
  *
- * It is stored for each pair, thus on one byte. A dedicated type is used since
- * the compiler has to assume that writing an unsigned char can change any other
- * variable, which slows down the loop over the contacts.
+ * There is one per contact candidate, so it is stored on one byte. It is not a
+ * plain unsigned char, because the compiler must assume that writing one can
+ * change any other variable, which slows down the loop over the contacts.
  */
 enum class ContactStatus : unsigned char
 {
-  /// The particles were too far from each other to interact at the last
-  /// calculation of the forces, and the history of the pair is zero
+  /// The particles were too far from each other to interact, or the contact
+  /// candidate is new. The history of the pair is zero
   not_interacting = 0,
-  /// The particles interacted at the last calculation of the forces: they
-  /// overlapped or, with the DMT model, were close enough for a non-contact
-  /// force. The history of the pair is zero without overlap
+  /// The particles interacted: they overlapped or, with the DMT model, were
+  /// close enough for a non-contact force. The history of the pair is zero
+  /// without overlap
   interacting = 1
 };
 
@@ -127,6 +130,14 @@ enum class ContactStatus : unsigned char
  * first_contact_candidate[entry] to first_contact_candidate[entry + 1] - 1 of
  * the vectors that have one element per contact candidate, such as particle_j.
  *
+ * For instance, if particle 4 is paired with particles 5, 8 and 12, particle 7
+ * with particle 9, and particle 9 with particles 10 and 11:
+ * @code
+ * particle_i              = {4,        7, 9     }
+ * first_contact_candidate = {0,        3, 4,    6}
+ * particle_j              = {5, 8, 12, 9, 10, 11}
+ * @endcode
+ *
  * The contact candidates across periodic boundaries are in the same list. For
  * them, particle j is close to the image of particle i located at
  * \f$\mathbf{x}_i - \mathbf{T}\f$, where \f$\mathbf{T}\f$ is the periodic
@@ -139,8 +150,8 @@ enum class ContactStatus : unsigned char
  * The particles are identified by their local index, which gives a direct
  * access to their location, properties, force and torque. The history of the
  * contacts is stored in separate vectors. Thus, a contact candidate whose
- * particles do not interact only needs the index of its second particle at each
- * time step.
+ * particles do not interact only needs the index of particle j and its status
+ * at each time step.
  *
  * The local indices change when the particles are sorted into subdomains and
  * cells. The list must be rebuilt before it is used again.
@@ -161,9 +172,9 @@ struct ParticleParticleContactList
    * particle j. The history does not depend on the periodic offset, thus it
    * is also kept when a particle of the pair crosses a periodic boundary.
    *
-   * @tparam local_contacts True for the local-local contact candidates, false
-   * for the local-ghost ones. In the latter case, particle i is always the
-   * local particle and there is no pair within a cell.
+   * @tparam contact_type Type of the contact candidates, either
+   * local_particle_particle or ghost_particle_particle. In the latter case,
+   * particle i is always the local particle and there is no pair within a cell.
    *
    * @param[in] particles Particles of each cell.
    * @param[in] cells_neighbor_list Vector of vectors, whose first element is a
@@ -172,7 +183,7 @@ struct ParticleParticleContactList
    * between the centers of two particles of a pair.
    * @param[in] keep_history Whether the history of the contacts is kept.
    */
-  template <bool local_contacts>
+  template <ContactType contact_type>
   void
   rebuild(const ParticlesByCell<dim> &particles,
           const typename DEM::dem_data_structures<dim>::cells_neighbor_list
@@ -184,7 +195,10 @@ struct ParticleParticleContactList
    * @brief Add a contact candidate, which is not periodic and whose particles
    * interact, at the end of the list.
    *
-   * The contact candidates of a particle i must be added one after the other.
+   * It builds a list from contacts that are already known, such as those of the
+   * sharp-immersed boundary particles, without a call to rebuild(). The contact
+   * candidates of a particle i must be added one after the other, and
+   * particle_storage must be set by the caller.
    *
    * @param[in] index_i Local index of particle i.
    * @param[in] id_i Id of particle i.
@@ -245,11 +259,12 @@ private:
    * @brief Copy the history of the contacts of the previous list that are still
    * contact candidates in this list.
    *
-   * @tparam local_contacts True for the local-local contact candidates.
+   * @tparam contact_type Type of the contact candidates, either
+   * local_particle_particle or ghost_particle_particle.
    *
    * @param[in] previous Previous list.
    */
-  template <bool local_contacts>
+  template <ContactType contact_type>
   void
   recover_history(const ParticleParticleContactList<dim> &previous);
 };

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2022-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2022-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <dem/dem_action_manager.h>
@@ -281,11 +281,11 @@ PeriodicBoundariesManipulator<dim>::compute_periodic_offset_per_direction()
   // coordinates (x,y,z), each entry of periodic_offsets is nonzero in exactly
   // one component (the direction of the associated periodic boundary pair).
   // Further more, Lethe does not support multiple PBC in the same direction.
-  // Instead of storing the entire Tensor<1,dim>, we only store the norm of that
-  // tensor, which is equivalent to the distance between linked periodic
-  // boundaries, or period of the domain for a given direction. Since the PBC
-  // can be declare in any order (not necessarily x first, y second and z last)
-  // we use the += instead of .norm()
+  // Instead of storing the entire Tensor<1,dim>, we only store this component,
+  // which is the signed offset from the principal boundary (periodic id 0) to
+  // its neighbor (periodic id 1). Since the PBC can be declared in any order
+  // (not necessarily x first, y second and z last), the components are summed
+  // over all the PBC.
   for (auto const &[id, offset] : this->periodic_offsets)
     for (int d = 0; d < dim; ++d)
       offset_per_direction[d] += offset[d];

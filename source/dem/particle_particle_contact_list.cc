@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2026-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/dem_properties.h>
@@ -6,7 +6,6 @@
 #include <dem/particle_particle_contact_list.h>
 
 #include <algorithm>
-#include <limits>
 #include <utility>
 
 template <int dim>
@@ -45,8 +44,9 @@ ParticlesByCell<dim>::gather_particles_within_cells(
         cell->lower_corner = location;
         cell->upper_corner = location;
 
-        // If adaptive sparse contacts (ASC) are enabled and the mobility status
-        // of the cells is known, which is not the case at the first search
+        // Without adaptive sparse contacts, or as long as the mobility status
+        // of the cells is not known, the cell keeps its default status: mobile
+        // and not skipped
         if (sparse_contacts_object != nullptr)
           {
             const unsigned int status =
@@ -105,7 +105,7 @@ ParticleParticleContactList<dim>::add_contact_candidate(
 }
 
 template <int dim>
-template <bool local_contacts>
+template <ContactType contact_type>
 void
 ParticleParticleContactList<dim>::rebuild(
   const ParticlesByCell<dim> &particles,
@@ -188,7 +188,8 @@ ParticleParticleContactList<dim>::rebuild(
               }
           };
 
-          if (local_contacts && main_cell.is_mobile)
+          if (contact_type == ContactType::local_particle_particle &&
+              main_cell.is_mobile)
             store_close_particles(i + 1, main_cell.end);
 
           for (const auto &neighbor : neighbor_cells)
@@ -225,11 +226,11 @@ ParticleParticleContactList<dim>::rebuild(
     rolling_resistance_spring_torque.assign(particle_j.size(), Tensor<1, 3>());
 
   if (keep_history)
-    recover_history<local_contacts>(previous);
+    recover_history<contact_type>(previous);
 }
 
 template <int dim>
-template <bool local_contacts>
+template <ContactType contact_type>
 void
 ParticleParticleContactList<dim>::recover_history(
   const ParticleParticleContactList<dim> &previous)
@@ -300,7 +301,7 @@ ParticleParticleContactList<dim>::recover_history(
 
         // Particles i and j may be swapped in the new list. For the
         // local-ghost candidates, particle i is always the local particle.
-        if (local_contacts &&
+        if (contact_type == ContactType::local_particle_particle &&
             contact_candidate == numbers::invalid_unsigned_int)
           {
             sign              = -1.;
@@ -346,13 +347,13 @@ ParticlesByCell<2>::gather_particles_within_cells(
   const Particles::ParticleHandler<2> &,
   const AdaptiveSparseContacts<2, DEM::CFDDEMMPProperties::PropertiesIndex> *);
 template void
-ParticleParticleContactList<2>::rebuild<true>(
+ParticleParticleContactList<2>::rebuild<ContactType::local_particle_particle>(
   const ParticlesByCell<2> &,
   const DEM::dem_data_structures<2>::cells_neighbor_list &,
   const double,
   const bool);
 template void
-ParticleParticleContactList<2>::rebuild<false>(
+ParticleParticleContactList<2>::rebuild<ContactType::ghost_particle_particle>(
   const ParticlesByCell<2> &,
   const DEM::dem_data_structures<2>::cells_neighbor_list &,
   const double,
@@ -378,13 +379,13 @@ ParticlesByCell<3>::gather_particles_within_cells(
   const Particles::ParticleHandler<3> &,
   const AdaptiveSparseContacts<3, DEM::CFDDEMMPProperties::PropertiesIndex> *);
 template void
-ParticleParticleContactList<3>::rebuild<true>(
+ParticleParticleContactList<3>::rebuild<ContactType::local_particle_particle>(
   const ParticlesByCell<3> &,
   const DEM::dem_data_structures<3>::cells_neighbor_list &,
   const double,
   const bool);
 template void
-ParticleParticleContactList<3>::rebuild<false>(
+ParticleParticleContactList<3>::rebuild<ContactType::ghost_particle_particle>(
   const ParticlesByCell<3> &,
   const DEM::dem_data_structures<3>::cells_neighbor_list &,
   const double,

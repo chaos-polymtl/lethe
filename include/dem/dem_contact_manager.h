@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2022-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2022-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_dem_contact_manager_h
@@ -124,7 +124,8 @@ public:
     const Particles::ParticleHandler<dim> &particle_handler);
 
   /**
-   * @brief Find the particle-particle contacts, periodic contacts included.
+   * @brief Find the particle-particle contact candidates, periodic ones
+   * included.
    *
    * The local-local and local-ghost contact lists are rebuilt with all the
    * pairs of particles of neighbor cells that are closer than the neighborhood
@@ -291,10 +292,13 @@ private:
   typename dem_data_structures<dim>::particle_index_iterator_map
     particle_container;
 
-  // Container that shows the local/ghost neighbor cells of all local cells in
-  // the triangulation, periodic neighbors included
+  // Local neighbor cells of each local cell, without the periodic ones, used
+  // for the solid surfaces
   typename dem_data_structures<dim>::cells_total_neighbor_list
     total_neighbor_list;
+
+  // Local and ghost neighbor cells of each local cell, periodic ones included,
+  // used for the particle-particle contact search
   typename dem_data_structures<dim>::cells_neighbor_list
     cells_local_neighbor_list;
   typename dem_data_structures<dim>::cells_neighbor_list
@@ -338,8 +342,8 @@ private:
   typename dem_data_structures<dim>::particle_point_candidates
     particle_points_in_contact;
 
-  // Lists of the local-local and local-ghost particle-particle contacts,
-  // periodic contacts included, for the contact force calculation
+  // Lists of the local-local and local-ghost particle-particle contact
+  // candidates, periodic ones included, for the contact force calculation
   ParticleParticleContactList<dim> local_adjacent_particles;
   ParticleParticleContactList<dim> ghost_adjacent_particles;
 };

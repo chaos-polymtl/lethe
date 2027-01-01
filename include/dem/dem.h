@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_dem_h
@@ -210,7 +210,7 @@ private:
    * @brief Check if a contact detection is required at the current iteration and,
    * if it is, map the solid objects in the background triangulation, sort the
    * particles into subdomains and cells and execute the particle-particle and
-   * particle-wall broad and fine searches.
+   * particle-wall contact searches.
    *
    * Otherwise, only update the ghost particles.
    */
