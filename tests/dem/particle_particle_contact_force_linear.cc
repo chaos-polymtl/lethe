@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
@@ -48,15 +48,14 @@ test()
   Particles::ParticleHandler<dim> particle_handler(
     triangulation, mapping, PropertiesIndex::n_properties);
 
-  // Creating containers manager for finding cell neighbor and also broad and
-  // fine particle-particle search objects
+  // Creating containers manager for finding cell neighbor and also
+  // particle-particle contacts
   DEMContactManager<dim, PropertiesIndex> contact_manager;
 
-  // Finding cell neighbors list, it is required for finding the broad search
-  // pairs in the contact_manager
-  typename dem_data_structures<dim>::periodic_boundaries_cells_info
-    dummy_pbc_info;
-  contact_manager.execute_cell_neighbors_search(triangulation, dummy_pbc_info);
+  // Finding cell neighbors list, it is required for finding the
+  // particle-particle contacts in the contact_manager
+  contact_manager.execute_cell_neighbors_search(triangulation,
+                                                std::array<double, dim>{});
 
   // Inserting two particles in contact
   Point<dim> position1 = {0.4, 0, 0};
@@ -94,15 +93,13 @@ test()
   for (auto &moi_val : MOI)
     moi_val = 1;
 
-  contact_manager.update_local_particles_in_cells(particle_handler);
-
-  // Dummy Adaptive sparse contacts object and particle-particle broad search
+  // Dummy Adaptive sparse contacts object and particle-particle contact search
   AdaptiveSparseContacts<dim, PropertiesIndex> dummy_adaptive_sparse_contacts;
-  contact_manager.execute_particle_particle_broad_search(
-    particle_handler, dummy_adaptive_sparse_contacts);
-
-  // Calling fine search
-  contact_manager.execute_particle_particle_fine_search(neighborhood_threshold);
+  contact_manager.execute_particle_particle_contact_search(
+    triangulation,
+    particle_handler,
+    dummy_adaptive_sparse_contacts,
+    neighborhood_threshold);
 
   // Calling linear force
   ParticleParticleContactForce<
@@ -114,9 +111,6 @@ test()
   linear_force_object.calculate_particle_particle_contact(
     contact_manager.get_local_adjacent_particles(),
     contact_manager.get_ghost_adjacent_particles(),
-    contact_manager.get_local_local_periodic_adjacent_particles(),
-    contact_manager.get_local_ghost_periodic_adjacent_particles(),
-    contact_manager.get_ghost_local_periodic_adjacent_particles(),
     dt,
     contact_outcome);
 

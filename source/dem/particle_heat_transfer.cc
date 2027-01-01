@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2025-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2025-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/auxiliary_math_functions.h>
@@ -329,61 +329,6 @@ calculate_contact_thermal_conductance<ContactType::local_particle_particle>(
 
 template void
 calculate_contact_thermal_conductance<ContactType::ghost_particle_particle>(
-  const double                  radius_one,
-  [[maybe_unused]] const double radius_two,
-  const double                  effective_youngs_modulus,
-  const double                  effective_real_youngs_modulus,
-  const double                  equivalent_surface_roughness,
-  const double                  equivalent_surface_slope,
-  const double                  effective_microhardness,
-  const double                  thermal_conductivity_one,
-  const double                  thermal_conductivity_two,
-  const double                  thermal_conductivity_gas,
-  const double                  gas_parameter_m,
-  const double                  normal_overlap,
-  const double                  normal_force_norm,
-  double                       &thermal_conductance);
-
-template void
-calculate_contact_thermal_conductance<
-  ContactType::local_periodic_particle_particle>(
-  const double                  radius_one,
-  [[maybe_unused]] const double radius_two,
-  const double                  effective_youngs_modulus,
-  const double                  effective_real_youngs_modulus,
-  const double                  equivalent_surface_roughness,
-  const double                  equivalent_surface_slope,
-  const double                  effective_microhardness,
-  const double                  thermal_conductivity_one,
-  const double                  thermal_conductivity_two,
-  const double                  thermal_conductivity_gas,
-  const double                  gas_parameter_m,
-  const double                  normal_overlap,
-  const double                  normal_force_norm,
-  double                       &thermal_conductance);
-
-
-template void
-calculate_contact_thermal_conductance<
-  ContactType::ghost_periodic_particle_particle>(
-  const double                  radius_one,
-  [[maybe_unused]] const double radius_two,
-  const double                  effective_youngs_modulus,
-  const double                  effective_real_youngs_modulus,
-  const double                  equivalent_surface_roughness,
-  const double                  equivalent_surface_slope,
-  const double                  effective_microhardness,
-  const double                  thermal_conductivity_one,
-  const double                  thermal_conductivity_two,
-  const double                  thermal_conductivity_gas,
-  const double                  gas_parameter_m,
-  const double                  normal_overlap,
-  const double                  normal_force_norm,
-  double                       &thermal_conductance);
-
-template void
-calculate_contact_thermal_conductance<
-  ContactType::ghost_local_periodic_particle_particle>(
   const double                  radius_one,
   [[maybe_unused]] const double radius_two,
   const double                  effective_youngs_modulus,

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2024-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2024-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_adaptive_sparse_contacts_h
@@ -36,8 +36,8 @@ template class LinearAlgebra::distributed::Vector<int>;
  * It uses the granular temperature to determinate if particles in a cell are
  * sufficiently mobile that the contact forces are worth computation.
  * A cell having a granular temperature under a threshold (default is 1e-4) will
- * have an inactive or advected status which makes them rejected in the broad
- * search step. There is also an extra layer of mobile cells around the current
+ * have an inactive or advected status which makes them rejected in the contact
+ * search. There is also an extra layer of mobile cells around the current
  * mobile cells to propagate the motion of particles. Additionally, there is
  * another layer of cells around those mobile cells that are flagged as
  * static_active or advected_active cells.
@@ -50,13 +50,13 @@ template class LinearAlgebra::distributed::Vector<int>;
  * update of the hydrodynamic forces). Those forces are reapplied after each
  * DEM time step.
  *
- * Particles in cells with an inactive status results in skipping the fine
- * contact search, the p-p & p-w forces computation and the velocity and
+ * Particles in cells with an inactive status results in skipping the contact
+ * search, the p-p & p-w forces computation and the velocity and
  * position update. It reduces the computational cost of the simulation when
  * particles are not moving.
  *
- * Particles in cells with an advected status results in skipping the fine
- * contact search, the p-p & p-w forces computations, but they do have a
+ * Particles in cells with an advected status results in skipping the contact
+ * search, the p-p & p-w forces computations, but they do have a
  * velocity and position update through the advection term. This is critical for
  * CFD-DEM.
  *
@@ -112,13 +112,13 @@ public:
    * inactive (0)
    * The motion of particles in the cell is considered as negligible,
    * particles within this cell are not considered in the contact detection
-   * (rejected at the broad search step), so no force calculation or
+   * (rejected by the contact search), so no force calculation or
    * integration is applied
    *
    * static_active (1)
    * The motion of particles in the cell is considered as negligible, but
    * there's at least one neighbor cell that is flagged as mobile, meaning that
-   * particles need to be in contact candidates lists at the broad search step,
+   * particles need to be in contact candidates lists after the contact search,
    * particles directly in contact with the mobile cell are also considered in
    * force calculation, but none of the particles in the cell are integrated.
    *
@@ -140,7 +140,7 @@ public:
    * The motion of particles in the cell is significant or there is at least
    * one cell neighbor that is mobile by criteria (see the
    * identify_mobility_status() description), particles need to be in contact
-   * candidate lists at the broad search step and particles are treated as
+   * candidate lists after the contact search and particles are treated as
    * usual (force calculation and integration)
    *
    * empty (5)

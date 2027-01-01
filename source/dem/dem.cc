@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/grids.h>
@@ -380,19 +380,6 @@ DEMSolver<dim, PropertiesIndex>::setup_triangulation_dependent_parameters()
   periodic_boundaries_object.map_periodic_cells(
     triangulation, periodic_boundaries_cells_information);
 
-  // Set the periodic offset per direction to the contact manager for
-  // periodic contact detection (if PBC enabled)
-  contact_manager.set_periodic_offset_per_direction(
-    periodic_boundaries_object.get_periodic_offset_per_direction());
-
-  // Set the periodic offsets of the periodic boundary pairs for other classes
-  for (const auto &pb_id :
-       periodic_boundaries_object.get_periodic_boundaries() | std::views::keys)
-    {
-      particle_particle_contact_force_object->set_periodic_offset(
-        periodic_boundaries_object.get_periodic_offset_distance(pb_id), pb_id);
-    }
-
   // Set up the local and ghost cells (if ASC enabled)
   sparse_contacts_object.update_local_and_ghost_cell_set(background_dh);
 }
@@ -484,8 +471,9 @@ DEMSolver<dim, PropertiesIndex>::load_balance()
   sparse_contacts_object.update_local_and_ghost_cell_set(background_dh);
 
   // Update neighbors of cells after load balance
-  contact_manager.update_cell_neighbors(triangulation,
-                                        periodic_boundaries_cells_information);
+  contact_manager.update_cell_neighbors(
+    triangulation,
+    periodic_boundaries_object.get_periodic_offset_per_direction());
 
   boundary_cell_object.build(
     triangulation,
@@ -782,12 +770,15 @@ DEMSolver<dim, PropertiesIndex>::execute_contact_detection_and_search()
         triangulation.n_active_cells(),
         mpi_communicator);
 
-      // Execute the broad search by filling the particle-particle containers of
-      // contact pair candidates and the containers of particle-wall
-      // contact pair candidates
-      contact_manager.execute_particle_particle_broad_search(
-        particle_handler, sparse_contacts_object);
+      // Rebuild the lists of the particle-particle contacts
+      contact_manager.execute_particle_particle_contact_search(
+        triangulation,
+        particle_handler,
+        sparse_contacts_object,
+        neighborhood_threshold_squared);
 
+      // Execute the broad search by filling the containers of particle-wall
+      // contact pair candidates
       contact_manager.execute_particle_wall_broad_search(
         particle_handler,
         boundary_cell_object,
@@ -795,19 +786,12 @@ DEMSolver<dim, PropertiesIndex>::execute_contact_detection_and_search()
         simulation_control->get_current_time(),
         sparse_contacts_object);
 
-      // Update contacts by removing duplicates and adding new contact pairs
-      // when particles are exchanged between processors.
+      // Update the particle-wall contacts by removing duplicates and adding new
+      // contact pairs when particles are exchanged between processors.
       contact_manager.update_contacts();
 
-      // Update the particle iterators in local-local contact
-      // containers
+      // Update the particle iterators in the particle-wall contact containers
       contact_manager.update_local_particles_in_cells(particle_handler);
-
-      // Execute particle-particle fine search and update contact pairs
-      // within the neighborhood threshold
-
-      contact_manager.execute_particle_particle_fine_search(
-        neighborhood_threshold_squared);
 
       // Execute the particle-wall fine search and update the contact
       // pairs within the neighborhood threshold
@@ -839,9 +823,6 @@ DEMSolver<dim, PropertiesIndex>::compute_contact_forces()
   particle_particle_contact_force_object->calculate_particle_particle_contact(
     contact_manager.get_local_adjacent_particles(),
     contact_manager.get_ghost_adjacent_particles(),
-    contact_manager.get_local_local_periodic_adjacent_particles(),
-    contact_manager.get_local_ghost_periodic_adjacent_particles(),
-    contact_manager.get_ghost_local_periodic_adjacent_particles(),
     simulation_control->get_time_step(),
     contact_outcome);
 
@@ -1272,7 +1253,8 @@ DEMSolver<dim, PropertiesIndex>::solve()
 
   // Build the mapping of the cell neighbors
   contact_manager.execute_cell_neighbors_search(
-    triangulation, periodic_boundaries_cells_information);
+    triangulation,
+    periodic_boundaries_object.get_periodic_offset_per_direction());
 
   // Find boundary cells with faces
   boundary_cell_object.build(
@@ -1302,7 +1284,7 @@ DEMSolver<dim, PropertiesIndex>::solve()
       load_balance();
 
       // Check if a contact detection is required and, if so, execute the
-      // particle-particle and particle-wall broad and fine searches
+      // particle-particle and particle-wall contact searches
       execute_contact_detection_and_search();
 
       // Move solid objects

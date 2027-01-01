@@ -1,17 +1,17 @@
-// SPDX-FileCopyrightText: Copyright (c) 2024-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2024-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_force_chains_visualization_h
 #define lethe_force_chains_visualization_h
 
 #include <core/pvd_handler.h>
+#include <core/tensors_and_points_dimension_manipulation.h>
 
 #include <dem/contact_type.h>
 #include <dem/data_containers.h>
 #include <dem/dem_solver_parameters.h>
 #include <dem/particle_particle_contact_force.h>
-
-#include <boost/range/adaptor/map.hpp>
+#include <dem/particle_particle_contact_list.h>
 
 #include <vector>
 
@@ -50,12 +50,10 @@ protected:
    */
   virtual void
   calculate_force_chains(
-    typename dem_data_structures<dim>::adjacent_particle_pairs
-      &local_adjacent_particles,
-    typename dem_data_structures<dim>::adjacent_particle_pairs
-                          &ghost_adjacent_particles,
-    std::vector<Point<3>> &vertices,
-    std::vector<double>   &normal_forces_vector) = 0;
+    const ParticleParticleContactList<dim> &local_adjacent_particles,
+    const ParticleParticleContactList<dim> &ghost_adjacent_particles,
+    std::vector<Point<3>>                  &vertices,
+    std::vector<double>                    &normal_forces_vector) = 0;
 
 public:
   virtual ~ParticlesForceChainsBase() = default;
@@ -78,16 +76,15 @@ public:
    * candidates information for calculation of the local-ghost particle-particle
    */
   virtual void
-  write_force_chains(const DEMSolverParameters<dim> &dem_parameters,
-                     PVDHandler                     &pvd_handler,
-                     const MPI_Comm                  mpi_communicator,
-                     const std::string               folder,
-                     const unsigned int              iter,
-                     const double                    time,
-                     typename dem_data_structures<dim>::adjacent_particle_pairs
-                       &local_adjacent_particles,
-                     typename dem_data_structures<dim>::adjacent_particle_pairs
-                       &ghost_adjacent_particles) = 0;
+  write_force_chains(
+    const DEMSolverParameters<dim>         &dem_parameters,
+    PVDHandler                             &pvd_handler,
+    const MPI_Comm                          mpi_communicator,
+    const std::string                       folder,
+    const unsigned int                      iter,
+    const double                            time,
+    const ParticleParticleContactList<dim> &local_adjacent_particles,
+    const ParticleParticleContactList<dim> &ghost_adjacent_particles) = 0;
 };
 
 /**
@@ -142,16 +139,15 @@ public:
    * contact forces.
    */
   void
-  write_force_chains(const DEMSolverParameters<dim> &dem_parameters,
-                     PVDHandler                     &pvd_handler,
-                     const MPI_Comm                  mpi_communicator,
-                     const std::string               folder,
-                     const unsigned int              iter,
-                     const double                    time,
-                     typename dem_data_structures<dim>::adjacent_particle_pairs
-                       &local_adjacent_particles,
-                     typename dem_data_structures<dim>::adjacent_particle_pairs
-                       &ghost_adjacent_particles) override;
+  write_force_chains(
+    const DEMSolverParameters<dim>         &dem_parameters,
+    PVDHandler                             &pvd_handler,
+    const MPI_Comm                          mpi_communicator,
+    const std::string                       folder,
+    const unsigned int                      iter,
+    const double                            time,
+    const ParticleParticleContactList<dim> &local_adjacent_particles,
+    const ParticleParticleContactList<dim> &ghost_adjacent_particles) override;
 
 private:
   /**
@@ -172,36 +168,35 @@ private:
    */
   void
   calculate_force_chains(
-    typename dem_data_structures<dim>::adjacent_particle_pairs
-      &local_adjacent_particles,
-    typename dem_data_structures<dim>::adjacent_particle_pairs
-                          &ghost_adjacent_particles,
-    std::vector<Point<3>> &vertices,
-    std::vector<double>   &normal_forces_vector) override;
+    const ParticleParticleContactList<dim> &local_adjacent_particles,
+    const ParticleParticleContactList<dim> &ghost_adjacent_particles,
+    std::vector<Point<3>>                  &vertices,
+    std::vector<double>                    &normal_forces_vector) override;
 
   /**
-   * @brief Execute the contact calculation step for the particle-particle
-   * contact only for local-local and local-ghost contacts with no periodicity.
+   * @brief Execute the contact calculation step for the local-local or
+   * local-ghost particle-particle contacts.
    *
    * This is a simplified version of the contact calculation of the
    * particle-particle contact forces class, without the other contact types and
    * the update of the particles forces, torques and tangential displacement.
+   * The force chain of a periodic contact is written next to particle two.
    *
    * @tparam contact_type The type of contact to be calculated.
-   * @param[in] adjacent_particles_list Container of the adjacent particles of a
-   * particles.
+   * @param[in] contact_list List of the contact candidates.
    * @param[out] vertices the vector of positions of touching particles.
    * @param[out] normal_forces_vector the vector of normal forces between each
    * touching particles.
    */
-  template <ContactType contact_type, typename ContactInfoContainer>
+  template <ContactType contact_type>
   inline void
-  execute_contact_calculation(ContactInfoContainer  &adjacent_particles_list,
-                              std::vector<Point<3>> &vertices,
-                              std::vector<double>   &normal_forces_vector)
+  execute_contact_calculation(
+    const ParticleParticleContactList<dim> &contact_list,
+    std::vector<Point<3>>                  &vertices,
+    std::vector<double>                    &normal_forces_vector)
   {
     // No contact calculation if no adjacent particles
-    if (adjacent_particles_list.second_particles.empty())
+    if (contact_list.particle_j.empty())
       return;
 
     const double force_calculation_threshold_distance =
@@ -217,69 +212,87 @@ private:
     double       normal_relative_velocity_value;
     Tensor<1, 3> tangential_relative_velocity;
 
-    // Gather information about particle 1 and set it up. The iterator to
-    // particle 1 is shared by all its contacts and stored once in the adjacency
-    // value.
-    auto particle_one            = adjacent_particles_list.particle_one;
-    auto particle_one_properties = particle_one->get_properties();
+    auto &particle_storage = *contact_list.particle_storage;
 
-    // Fix particle one location for 2d and 3d
-    Point<3> particle_one_location = this->get_location(particle_one);
-
-    for (auto &&contact_info :
-         adjacent_particles_list.second_particles | boost::adaptors::map_values)
+    // Particles i and j of the contact list are particles one and two of the
+    // contact models
+    for (unsigned int entry = 0; entry < contact_list.particle_i.size();
+         ++entry)
       {
-        // Getting information (location and properties) of particle 2 in
-        // contact with particle 1
-        auto particle_two            = contact_info.particle_two;
-        auto particle_two_properties = particle_two->get_properties();
+        // Gather information about particle one, which is shared by all its
+        // contact candidates. For the periodic ones, the location is the one of
+        // its image next to particle two.
+        const ArrayView<const double> particle_one_properties =
+          particle_storage.get_properties(contact_list.particle_i[entry]);
+        const Point<3> particle_one_location =
+          this->get_location(particle_storage, contact_list.particle_i[entry]) -
+          tensor_nd_to_3d(contact_list.periodic_offset[entry]);
 
-        if constexpr (contact_type == ghost_particle_particle)
+        for (unsigned int contact_candidate =
+               contact_list.first_contact_candidate[entry];
+             contact_candidate <
+             contact_list.first_contact_candidate[entry + 1];
+             ++contact_candidate)
           {
-            // We create an arbitrary rule so that forces between local-ghost
-            // particle are not written twice by each processor.
-            if (particle_one->get_id() < particle_two->get_id())
-              continue;
-          }
+            if constexpr (contact_type == ghost_particle_particle)
+              {
+                // We create an arbitrary rule so that forces between
+                // local-ghost particle are not written twice by each processor.
+                if (contact_list.particle_i_id[entry] <
+                    contact_list.particle_j_id[contact_candidate])
+                  continue;
+              }
 
-        // Get particle 2 location in dimension independent way
-        Point<3> particle_two_location = this->get_location(particle_two);
+            // Getting information (location and properties) of particle two
+            const ArrayView<const double> particle_two_properties =
+              particle_storage.get_properties(
+                contact_list.particle_j[contact_candidate]);
+            const Point<3> particle_two_location =
+              this->get_location(particle_storage,
+                                 contact_list.particle_j[contact_candidate]);
 
-        // Calculation of normal overlap
-        double normal_overlap =
-          0.5 * (particle_one_properties[PropertiesIndex::dp] +
-                 particle_two_properties[PropertiesIndex::dp]) -
-          particle_one_location.distance(particle_two_location);
+            // Calculation of normal overlap
+            double normal_overlap =
+              0.5 * (particle_one_properties[PropertiesIndex::dp] +
+                     particle_two_properties[PropertiesIndex::dp]) -
+              particle_one_location.distance(particle_two_location);
 
-        if (normal_overlap > force_calculation_threshold_distance)
-          {
-            update_contact_information(tangential_relative_velocity,
-                                       normal_relative_velocity_value,
-                                       normal_unit_vector,
-                                       particle_one_properties,
-                                       particle_two_properties,
-                                       particle_one_location,
-                                       particle_two_location);
+            if (normal_overlap > force_calculation_threshold_distance)
+              {
+                update_contact_information(tangential_relative_velocity,
+                                           normal_relative_velocity_value,
+                                           normal_unit_vector,
+                                           particle_one_properties,
+                                           particle_two_properties,
+                                           particle_one_location,
+                                           particle_two_location);
 
-            this->calculate_contact(
-              contact_info,
-              tangential_relative_velocity,
-              normal_relative_velocity_value,
-              normal_unit_vector,
-              normal_overlap,
-              0., // dt is not required for the force chains
-              particle_one_properties,
-              particle_two_properties,
-              normal_force,
-              tangential_force,
-              particle_one_tangential_torque,
-              particle_two_tangential_torque,
-              rolling_resistance_torque);
+                // The history is copied, since it must not be changed by an
+                // output
+                particle_particle_contact_info contact_info;
+                contact_info.tangential_displacement =
+                  contact_list.tangential_displacement[contact_candidate];
 
-            vertices.push_back(particle_one_location);
-            vertices.push_back(particle_two_location);
-            normal_forces_vector.push_back(
-              scalar_product(normal_force, normal_unit_vector));
+                this->calculate_contact(
+                  contact_info,
+                  tangential_relative_velocity,
+                  normal_relative_velocity_value,
+                  normal_unit_vector,
+                  normal_overlap,
+                  0., // dt is not required for the force chains
+                  particle_one_properties,
+                  particle_two_properties,
+                  normal_force,
+                  tangential_force,
+                  particle_one_tangential_torque,
+                  particle_two_tangential_torque,
+                  rolling_resistance_torque);
+
+                vertices.push_back(particle_one_location);
+                vertices.push_back(particle_two_location);
+                normal_forces_vector.push_back(
+                  scalar_product(normal_force, normal_unit_vector));
+              }
           }
       }
   }

@@ -70,7 +70,7 @@ The last parameter is the ``initial refinement`` of the grid. Most deal.ii grid 
 
 
 .. note:: 
-	The computational complexity of the functions in Lethe-DEM is either a function of the number of particles or a function of the number of cells. As the number of refinement increases, the number of cells in the triangulation increases, while the number of particles in each cell decreases. This is in favor of particle-based functions (such as fine search), whereas cell-based functions (such as sorting particles in the cells) become more computationally expensive. Hence, we recommend the users choose an ``initial refinement`` to reach an average cell size equal to 3-4 times the particle diameter.
+	The computational complexity of the functions in Lethe-DEM is either a function of the number of particles or a function of the number of cells. As the number of refinement increases, the number of cells in the triangulation increases, while the number of particles in each cell decreases. This is in favor of particle-based functions (such as the contact search), whereas cell-based functions (such as sorting particles in the cells) become more computationally expensive. Hence, we recommend the users choose an ``initial refinement`` to reach an average cell size equal to 3-4 times the particle diameter.
 
 
 Insertion Info
@@ -152,7 +152,7 @@ In the ``model parameters`` subsection, DEM simulation parameters are defined.
 
 These parameters include ``contact detection method`` and  the ``dynamic contact search size coefficient``, ``neighborhood threshold`` (which defines the contact neighbor list size: ``neighborhood threshold`` * ``particle diameter``), ``particle particle contact force method``, ``particle wall contact force method`` and ``integration method``. All the concepts, models, and choices are explained in `DEM parameters <../../../parameters/dem/dem.html>`_.
 
-By setting ``contact detection method = dynamic``, the contact lists is automatically rebuilt. In this mode, Lethe stores the displacements of each particle in the simulation since the last contact detection. If the maximum displacement of a particle exceeds the smallest contact search criterion, then the contact list is rebuilt during the time step. The smallest contact search criterion is the minimum of the smallest cell size in the triangulation or the radius of the spherical region in the fine search and it is defined as:
+By setting ``contact detection method = dynamic``, the contact lists is automatically rebuilt. In this mode, Lethe stores the displacements of each particle in the simulation since the last contact detection. If the maximum displacement of a particle exceeds the smallest contact search criterion, then the contact list is rebuilt during the time step. The smallest contact search criterion is the distance that a particle can travel before the contact list must be rebuilt. It is limited by the smallest cell size in the triangulation and by the ``neighborhood threshold``, and it is defined as:
  
 .. math::
     \phi=\min({d_c^{min}-r_p^{max},\epsilon(\alpha-1)r_p^{max}})

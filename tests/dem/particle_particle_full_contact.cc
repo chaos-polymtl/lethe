@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2025-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2025-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 
@@ -83,9 +83,8 @@ test()
   DEMContactManager<dim, PropertiesIndex> contact_manager;
 
   // Finding cell neighbors list
-  typename dem_data_structures<dim>::periodic_boundaries_cells_info
-    dummy_pbc_info;
-  contact_manager.execute_cell_neighbors_search(triangulation, dummy_pbc_info);
+  contact_manager.execute_cell_neighbors_search(triangulation,
+                                                std::array<double, dim>{});
 
   // Setting initial properties of particle 0 and 1
   Point<dim>                       position_0 = {0.4, 0, 0};

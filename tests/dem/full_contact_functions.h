@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2025-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 
@@ -192,26 +192,20 @@ simulate_full_contact(parallel::distributed::Triangulation<dim> &triangulation,
       reinitialize_contact_outcomes<dim, PropertiesIndex>(particle_handler,
                                                           contact_outcome);
 
-      contact_manager.update_local_particles_in_cells(particle_handler);
-
-      // Dummy Adaptive sparse contacts object and particle-particle broad
+      // Dummy Adaptive sparse contacts object and particle-particle contact
       // search
       AdaptiveSparseContacts<dim, PropertiesIndex>
         dummy_adaptive_sparse_contacts;
-      contact_manager.execute_particle_particle_broad_search(
-        particle_handler, dummy_adaptive_sparse_contacts);
-
-      // Calling fine search
-      contact_manager.execute_particle_particle_fine_search(
+      contact_manager.execute_particle_particle_contact_search(
+        triangulation,
+        particle_handler,
+        dummy_adaptive_sparse_contacts,
         neighborhood_threshold);
 
       // Calling force calculation
       force_object.calculate_particle_particle_contact(
         contact_manager.get_local_adjacent_particles(),
         contact_manager.get_ghost_adjacent_particles(),
-        contact_manager.get_local_local_periodic_adjacent_particles(),
-        contact_manager.get_local_ghost_periodic_adjacent_particles(),
-        contact_manager.get_ghost_local_periodic_adjacent_particles(),
         dt,
         contact_outcome);
 
@@ -285,8 +279,6 @@ simulate_full_contact(parallel::distributed::Triangulation<dim> &triangulation,
                                   contact_outcome.force,
                                   MOI);
 
-      // Update contacts
-      contact_manager.update_contacts();
 
       time += dt;
     }

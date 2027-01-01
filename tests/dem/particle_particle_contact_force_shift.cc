@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2026-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
@@ -78,9 +78,8 @@ test()
   DEMContactManager<dim, PropertiesIndex> contact_manager;
 
   // Finding cell neighbors
-  typename DEM::dem_data_structures<dim>::periodic_boundaries_cells_info
-    dummy_pbc_info;
-  contact_manager.execute_cell_neighbors_search(triangulation, dummy_pbc_info);
+  contact_manager.execute_cell_neighbors_search(triangulation,
+                                                std::array<double, dim>{});
 
   // Creating the shift particle-particle contact model
   ParticleParticleContactForce<
@@ -134,20 +133,18 @@ test()
 
   // Contact search
   particle_handler.exchange_ghost_particles(true);
-  contact_manager.update_local_particles_in_cells(particle_handler);
   AdaptiveSparseContacts<dim, PropertiesIndex> dummy_adaptive_sparse_contacts;
-  contact_manager.execute_particle_particle_broad_search(
-    particle_handler, dummy_adaptive_sparse_contacts);
-  contact_manager.execute_particle_particle_fine_search(neighborhood_threshold);
+  contact_manager.execute_particle_particle_contact_search(
+    triangulation,
+    particle_handler,
+    dummy_adaptive_sparse_contacts,
+    neighborhood_threshold);
 
   // Evaluate the contacts with the shift model
   auto evaluate_contacts = [&]() {
     shift_force_object.calculate_particle_particle_contact(
       contact_manager.get_local_adjacent_particles(),
       contact_manager.get_ghost_adjacent_particles(),
-      contact_manager.get_local_local_periodic_adjacent_particles(),
-      contact_manager.get_local_ghost_periodic_adjacent_particles(),
-      contact_manager.get_ghost_local_periodic_adjacent_particles(),
       dt,
       contact_outcome);
   };

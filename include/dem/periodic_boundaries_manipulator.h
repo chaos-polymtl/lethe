@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2022-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2022-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_periodic_boundaries_manipulator_h
@@ -79,43 +79,6 @@ public:
     const Particles::ParticleHandler<dim> &particle_handler,
     const typename DEM::dem_data_structures<dim>::periodic_boundaries_cells_info
       &periodic_boundaries_cells_information);
-
-  /**
-   * @brief Return the periodic offset distance for a specific pb0 boundary ID.
-   *
-   * All pairs of cells on that pair of periodic boundaries are assumed to have
-   * the same offset. If no periodic offset has been identified for the boundary
-   * id, a zero tensor is inserted as a default value.
-   *
-   * @param[in] boundary_id ID of the boundary to query.
-   *
-   * @return Offset distance between periodic boundaries.
-   */
-  inline const Tensor<1, dim> &
-  get_periodic_offset_distance(const types::boundary_id boundary_id)
-  {
-    // If no offset was identified during looping over the cell, a zero
-    // tensor is returned as a default offset.
-    if (!periodic_offsets.contains(boundary_id))
-      {
-        Tensor<1, dim> zero_tensor;
-        periodic_offsets.insert(std::make_pair(boundary_id, zero_tensor));
-      }
-    return periodic_offsets.at(boundary_id);
-  }
-
-  /**
-   * @brief Return the periodic boundary pairs, keyed by the principal periodic
-   * boundary id (periodic id 0).
-   *
-   * @return Map of periodic boundary pairs keyed by principal periodic
-   * boundary id.
-   */
-  inline const Parameters::PeriodicBoundaries &
-  get_periodic_boundaries() const
-  {
-    return periodic_boundaries;
-  }
 
   /**
    * @brief Return the signed periodic offset for every direction.
@@ -200,14 +163,12 @@ private:
   std::unordered_map<types::boundary_id, Tensor<1, dim>> periodic_offsets;
 
   /**
-   * @brief Signed periodic distance associated with each periodic boundary
-   * pairs.
+   * @brief Signed periodic offset for every direction.
    *
-   * The component d of this array returns the distance, in absolute value,
-   * between the two boundaries facing in that d direction (x,y,z). If the
-   * associated d direction is not periodic, the array returns a 0. This array
-   * is used by the particle-particle fine search to find the nearest periodic
-   * image of a particle.
+   * The component d of this array is the offset from the principal boundary
+   * (periodic id 0) to its neighbor (periodic id 1) in the direction d (x, y or
+   * z), or 0 if this direction is not periodic. This array is used to find the
+   * periodic neighbors of the cells.
    */
   std::array<double, dim> periodic_offset_per_direction{};
 };

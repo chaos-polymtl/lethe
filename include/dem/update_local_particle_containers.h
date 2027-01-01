@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2025 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020, 2022-2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_update_local_particle_containers_h
@@ -18,8 +18,9 @@ using namespace dealii;
  * @tparam dim Dimensionality of the geometry which contains the particles
  *
  * @param particle_container A map of particles which is used to update
- * the iterators to particles in particle-particle and particle-wall fine search
- * outputs after calling sort particles into cells function
+ * the iterators to particles in the particle-wall, particle-line and
+ * particle-point fine search outputs after calling sort particles into cells
+ * function
  * @param particle_handler Particle handler to access all the particles in the
  * system
  */

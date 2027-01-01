@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020, 2024 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020, 2024, 2026 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
@@ -34,12 +34,13 @@ test()
   triangulation.refine_global(refinement_number);
 
   // Finding the cell neighbors
-  std::vector<std::vector<typename Triangulation<dim>::active_cell_iterator>>
+  typename DEM::dem_data_structures<dim>::cells_neighbor_list
     cells_local_neighbor_list;
-  std::vector<std::vector<typename Triangulation<dim>::active_cell_iterator>>
+  typename DEM::dem_data_structures<dim>::cells_neighbor_list
     cells_ghost_neighbor_list;
 
   find_cell_neighbors<dim, reciprocal>(triangulation,
+                                       std::array<double, dim>{},
                                        cells_local_neighbor_list,
                                        cells_ghost_neighbor_list);
 
@@ -54,7 +55,7 @@ test()
            iterator != cells_local_neighbor_list[i].end();
            ++iterator)
         {
-          deallog << " " << *iterator;
+          deallog << " " << iterator->cell;
         }
       deallog << std::endl;
 

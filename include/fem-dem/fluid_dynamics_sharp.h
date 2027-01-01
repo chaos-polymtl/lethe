@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_gls_sharp_h
@@ -12,6 +12,7 @@
 #include <solvers/postprocessors.h>
 
 #include <dem/data_containers.h>
+#include <dem/particle_particle_contact_list.h>
 #include <fem-dem/cfd_dem_simulation_parameters.h>
 #include <fem-dem/ib_particles_dem.h>
 
@@ -321,10 +322,8 @@ private:
     const typename DEM::dem_data_structures<dim>::particle_index_iterator_map
                                            &particle_container,
     const std::unordered_set<unsigned int> &local_particle_ids,
-    typename DEM::dem_data_structures<dim>::adjacent_particle_pairs
-      &local_adjacent_particles,
-    typename DEM::dem_data_structures<dim>::adjacent_particle_pairs
-      &ghost_adjacent_particles) const;
+    ParticleParticleContactList<dim>       &local_adjacent_particles,
+    ParticleParticleContactList<dim>       &ghost_adjacent_particles) const;
 
   /**
    * @brief Fill DEM particle properties from a Sharp-IB particle state.

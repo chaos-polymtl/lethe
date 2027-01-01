@@ -1,9 +1,9 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
- * @brief In this test, the performance of particle-particle fine search class
- * is evaluated.
+ * @brief Check that the contact search finds two particles in contact, and that
+ * their new contact has no tangential displacement.
  */
 
 // Deal.II
@@ -49,9 +49,8 @@ test()
   DEMContactManager<dim, PropertiesIndex> contact_manager;
 
   // Finding cell neighbors
-  typename dem_data_structures<dim>::periodic_boundaries_cells_info
-    dummy_pbc_info;
-  contact_manager.execute_cell_neighbors_search(triangulation, dummy_pbc_info);
+  contact_manager.execute_cell_neighbors_search(triangulation,
+                                                std::array<double, dim>{});
 
   // Inserting two particles in contact
   Point<3> position1 = {0.4, 0, 0};
@@ -95,46 +94,30 @@ test()
   pit2->get_properties()[PropertiesIndex::omega_z] = 0;
   pit2->get_properties()[PropertiesIndex::mass]    = 1;
 
-  contact_manager.update_local_particles_in_cells(particle_handler);
-
-  // Dummy Adaptive sparse contacts object and particle-particle broad search
+  // Dummy Adaptive sparse contacts object and particle-particle contact search
   AdaptiveSparseContacts<dim, PropertiesIndex> dummy_adaptive_sparse_contacts;
-  contact_manager.execute_particle_particle_broad_search(
-    particle_handler, dummy_adaptive_sparse_contacts);
-
-  // Calling fine search
-  contact_manager.execute_particle_particle_fine_search(neighborhood_threshold);
+  contact_manager.execute_particle_particle_contact_search(
+    triangulation,
+    particle_handler,
+    dummy_adaptive_sparse_contacts,
+    neighborhood_threshold);
 
   // Output
-  typename dem_data_structures<dim>::adjacent_particle_pairs
-    local_adjacent_particles = contact_manager.get_local_adjacent_particles();
+  const auto &contact_list = contact_manager.get_local_adjacent_particles();
 
-  for (auto adjacent_particles_iterator = local_adjacent_particles.begin();
-       adjacent_particles_iterator != local_adjacent_particles.end();
-       ++adjacent_particles_iterator)
-    {
-      // The iterator to particle one is shared by all its contacts and stored
-      // once in the adjacency value, alongside the second_particles map.
-      auto &particle_one = adjacent_particles_iterator->second.particle_one;
-      auto &second_particles =
-        adjacent_particles_iterator->second.second_particles;
-      auto information_iterator = second_particles.begin();
-      while (information_iterator != second_particles.end())
-        {
-          deallog << "The particle pair in contact are particles: "
-                  << particle_one->get_id() << " and "
-                  << information_iterator->second.particle_two->get_id()
-                  << std::endl;
-          deallog << "Tangential displacement at the beginning of contact is: "
-                  << information_iterator->second.tangential_displacement[0]
-                  << " "
-                  << information_iterator->second.tangential_displacement[1]
-                  << " "
-                  << information_iterator->second.tangential_displacement[2]
-                  << std::endl;
-          ++information_iterator;
-        }
-    }
+  for (unsigned int entry = 0; entry < contact_list.particle_i.size(); ++entry)
+    for (unsigned int contact_candidate =
+           contact_list.first_contact_candidate[entry];
+         contact_candidate < contact_list.first_contact_candidate[entry + 1];
+         ++contact_candidate)
+      {
+        deallog << "The particle pair in contact are particles: "
+                << contact_list.particle_i_id[entry] << " and "
+                << contact_list.particle_j_id[contact_candidate] << std::endl;
+        deallog << "Tangential displacement at the beginning of contact is: "
+                << contact_list.tangential_displacement[contact_candidate]
+                << std::endl;
+      }
 }
 
 int

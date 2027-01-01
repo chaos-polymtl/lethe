@@ -29,10 +29,9 @@ add_library(lethe-dem
   output_force_torque_calculation.cc
   particle_handler_conversion.cc
   particle_heat_transfer.cc
-  particle_particle_broad_search.cc
   particle_particle_contact_force_2d.cc
   particle_particle_contact_force_3d.cc
-  particle_particle_fine_search.cc
+  particle_particle_contact_list.cc
   particle_point_line_broad_search.cc
   particle_point_line_contact_force.cc
   particle_point_line_fine_search.cc
@@ -84,10 +83,9 @@ add_library(lethe-dem
   ../../include/dem/output_force_torque_calculation.h
   ../../include/dem/particle_handler_conversion.h
   ../../include/dem/particle_heat_transfer.h
-  ../../include/dem/particle_particle_broad_search.h
   ../../include/dem/particle_particle_contact_force.h
   ../../include/dem/particle_particle_contact_force.templates.h
-  ../../include/dem/particle_particle_fine_search.h
+  ../../include/dem/particle_particle_contact_list.h
   ../../include/dem/particle_point_line_broad_search.h
   ../../include/dem/particle_point_line_contact_force.h
   ../../include/dem/particle_point_line_fine_search.h

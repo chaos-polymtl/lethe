@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2020-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2020-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /**
@@ -47,11 +47,10 @@ test()
   DEMContactManager<dim, DEM::DEMProperties::PropertiesIndex> contact_manager;
   Particles::ParticleHandler<dim> particle_handler(triangulation, mapping);
 
-  // Finding cell neighbors list, it is required for finding the broad search
-  // pairs in the contact_manager
-  typename dem_data_structures<dim>::periodic_boundaries_cells_info
-    dummy_pbc_info;
-  contact_manager.execute_cell_neighbors_search(triangulation, dummy_pbc_info);
+  // Finding cell neighbors list, it is required for finding the
+  // particle-particle contacts in the contact_manager
+  contact_manager.execute_cell_neighbors_search(triangulation,
+                                                std::array<double, dim>{});
 
   // inserting three particles at x = -0.4 , x = 0.4 and x = 0.8
   // which means they are inserted in three adjacent cells in x direction
@@ -91,42 +90,25 @@ test()
   AdaptiveSparseContacts<dim, DEM::DEMProperties::PropertiesIndex>
     dummy_adaptive_sparse_contacts;
 
-  // Calling broad search function
-  contact_manager.execute_particle_particle_broad_search(
-    particle_handler, dummy_adaptive_sparse_contacts);
+  // Find the contacts. The distance between the particles does not matter in
+  // this test
+  contact_manager.execute_particle_particle_contact_search(
+    triangulation,
+    particle_handler,
+    dummy_adaptive_sparse_contacts,
+    std::numeric_limits<double>::max());
 
   // Output
-  typename dem_data_structures<dim>::particle_particle_candidates
-    local_contact_pair_candidates =
-      contact_manager.get_local_contact_pair_candidates();
+  const auto &contact_list = contact_manager.get_local_adjacent_particles();
 
-  for (auto pairs_iterator = local_contact_pair_candidates.begin();
-       pairs_iterator != local_contact_pair_candidates.end();
-       ++pairs_iterator)
-    {
-      unsigned int first_particle_id = pairs_iterator->first;
-      auto         candidates        = &pairs_iterator->second;
-      for (auto candidate_iterator = candidates->begin();
-           candidate_iterator != candidates->end();
-           ++candidate_iterator)
-        if (first_particle_id == 0)
-          deallog << "A pair is detected: particle " << first_particle_id
-                  << " and particle " << *candidate_iterator << std::endl;
-    }
-
-  for (auto pairs_iterator = local_contact_pair_candidates.begin();
-       pairs_iterator != local_contact_pair_candidates.end();
-       ++pairs_iterator)
-    {
-      unsigned int first_particle_id = pairs_iterator->first;
-      auto         candidates        = &pairs_iterator->second;
-      for (auto candidate_iterator = candidates->begin();
-           candidate_iterator != candidates->end();
-           ++candidate_iterator)
-        if (first_particle_id == 1)
-          deallog << "A pair is detected: particle " << first_particle_id
-                  << " and particle " << *candidate_iterator << std::endl;
-    }
+  for (unsigned int entry = 0; entry < contact_list.particle_i.size(); ++entry)
+    for (unsigned int contact_candidate =
+           contact_list.first_contact_candidate[entry];
+         contact_candidate < contact_list.first_contact_candidate[entry + 1];
+         ++contact_candidate)
+      deallog << "A pair is detected: particle "
+              << contact_list.particle_i_id[entry] << " and particle "
+              << contact_list.particle_j_id[contact_candidate] << std::endl;
 }
 
 int
