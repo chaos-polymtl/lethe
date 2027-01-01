@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Copyright (c) 2023-2024 The Lethe Authors
+# SPDX-FileCopyrightText: Copyright (c) 2023-2024, 2026 The Lethe Authors
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 """
@@ -100,7 +100,7 @@ def get_deltaH(output_path,prm):
     return deltaH, time_list
         
         
-# Returns the theoretical asymptotical value of DeltaH.
+# Returns the theoretical asymptotical value of DeltaH, measured on the wall.
 def analytical_solution(prm,angle):
     g = prm.g
     mu = prm.mu
@@ -110,9 +110,12 @@ def analytical_solution(prm,angle):
     
     angle = np.pi*angle/180 #given in degrees in the prm file
     
-    angle_correction = (r/2*cos(angle))*(2-sin(angle)-asin(cos(angle))/cos(angle)) 
+    # Jurin's law gives the mean height of the meniscus. DeltaH is measured on the
+    # wall, where a meniscus shaped as a circular arc is higher than its mean height
+    # (lower if the angle is above 90 degrees)
+    angle_correction = r/(2*cos(angle))*(asin(cos(angle))/cos(angle)-sin(angle))
     
-    analytical_deltaH = (sigma*cos(angle))/(rho_l*g*r) - angle_correction
+    analytical_deltaH = (sigma*cos(angle))/(rho_l*g*r) + angle_correction
     print(analytical_deltaH)
     
     return analytical_deltaH*1000

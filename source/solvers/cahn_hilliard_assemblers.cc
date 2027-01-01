@@ -194,8 +194,14 @@ CahnHilliardAssemblerAngleOfContact<dim>::assemble_matrix(
               const double angle_of_contact =
                 this->cahn_hilliard_boundary_conditions.angle_of_contact.at(
                   scratch_data.boundary_face_id[f]);
+              const bool use_wall_energy =
+                this->cahn_hilliard_boundary_conditions.angle_model.at(
+                  scratch_data.boundary_face_id[f]) ==
+                BoundaryConditions::CahnHilliardAngleModel::wall_energy;
               for (unsigned int q = 0; q < scratch_data.n_faces_q_points; ++q)
                 {
+                  const double face_phase_value =
+                    scratch_data.face_phase_values[f][q];
                   const Tensor<1, dim> face_phase_grad_value =
                     scratch_data.face_phase_grad_values[f][q];
                   const double lambda = 3 * epsilon *
@@ -211,16 +217,25 @@ CahnHilliardAssemblerAngleOfContact<dim>::assemble_matrix(
 
                       for (unsigned int j = 0; j < scratch_data.n_dofs; ++j)
                         {
+                          const double phi_face_phase_j =
+                            scratch_data.phi_face_phase[f][q][j];
                           const Tensor<1, dim> grad_phi_face_phase_j =
                             scratch_data.grad_phi_face_phase[f][q][j];
 
+                          // Derivative of the norm of the gradient of the
+                          // phase order
+                          const double phase_grad_norm_derivative_j =
+                            use_wall_energy ?
+                              -std::numbers::sqrt2 * face_phase_value *
+                                phi_face_phase_j / epsilon :
+                              grad_phi_face_phase_j * face_phase_grad_value /
+                                (face_phase_grad_value.norm() +
+                                 std::numeric_limits<double>::min());
+
                           local_matrix(i, j) -=
-                            lambda * phi_potential_i * grad_phi_face_phase_j *
-                            face_phase_grad_value *
+                            lambda * phi_potential_i *
                             std::cos(angle_of_contact * M_PI / 180.0) *
-                            (1.0 / (face_phase_grad_value.norm() +
-                                    std::numeric_limits<double>::min())) *
-                            JxW_face;
+                            phase_grad_norm_derivative_j * JxW_face;
                         }
                     }
                 }
@@ -255,10 +270,22 @@ CahnHilliardAssemblerAngleOfContact<dim>::assemble_rhs(
               const double angle_of_contact =
                 this->cahn_hilliard_boundary_conditions.angle_of_contact.at(
                   scratch_data.boundary_face_id[f]);
+              const bool use_wall_energy =
+                this->cahn_hilliard_boundary_conditions.angle_model.at(
+                  scratch_data.boundary_face_id[f]) ==
+                BoundaryConditions::CahnHilliardAngleModel::wall_energy;
               for (unsigned int q = 0; q < scratch_data.n_faces_q_points; ++q)
                 {
-                  const Tensor<1, dim> face_phase_grad_value =
-                    scratch_data.face_phase_grad_values[f][q];
+                  const double face_phase_value =
+                    scratch_data.face_phase_values[f][q];
+
+                  // Norm of the gradient of the phase order. With the wall
+                  // energy model, it is the one of an interface at equilibrium.
+                  const double phase_grad_norm =
+                    use_wall_energy ?
+                      (1 - face_phase_value * face_phase_value) /
+                        (std::numbers::sqrt2 * epsilon) :
+                      scratch_data.face_phase_grad_values[f][q].norm();
 
                   const double lambda = 3 * epsilon *
                                         scratch_data.surface_tension[q] /
@@ -274,7 +301,7 @@ CahnHilliardAssemblerAngleOfContact<dim>::assemble_rhs(
                       local_rhs(i) +=
                         lambda * phi_potential_i *
                         std::cos(angle_of_contact * M_PI / 180.0) *
-                        (face_phase_grad_value.norm()) * JxW_face;
+                        phase_grad_norm * JxW_face;
                     }
                 }
             }

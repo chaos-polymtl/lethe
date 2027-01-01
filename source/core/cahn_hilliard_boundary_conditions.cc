@@ -44,6 +44,12 @@ namespace BoundaryConditions
       Patterns::Double(),
       "Inner angle of contact between the fluid 1 and the boundary (in degrees)");
 
+    declare_enum_entry(
+      prm,
+      "angle model",
+      CahnHilliardAngleModel::geometric,
+      "Model used to impose the angle of contact. It uses the gradient of the phase order on the boundary (geometric) or its value for an interface at equilibrium (wall_energy).");
+
     Functions::ParsedFunction<dim> temporary_function;
     prm.enter_subsection("phi");
     temporary_function.declare_parameters(prm);
@@ -121,6 +127,8 @@ namespace BoundaryConditions
 
         // Do the same with the angle of contact
         this->angle_of_contact[boundary_id] = prm.get_double("angle value");
+        this->angle_model[boundary_id] =
+          string_to_enum<CahnHilliardAngleModel>(prm.get("angle model"));
 
         const CahnHilliardBoundaryType boundary_type =
           string_to_enum<CahnHilliardBoundaryType>(prm.get("type"));
