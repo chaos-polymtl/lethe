@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2021-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2021-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <deal.II/base/enable_observer_pointer.h>
@@ -143,20 +143,18 @@ hyper_cube_with_cylindrical_hole_with_tolerance(const double radius,
   GridGenerator::hyper_cube_with_cylindrical_hole(
     tria_1, radius, outer_radius, 5.0, 1.0, true);
 
-  // shift boundary IDs # in outer grid
+  // shift boundary IDs # in outer grid. The manifold IDs are not shifted: the
+  // faces at the interface are merged, hence they must have the same manifold
+  // ID in both grids.
   for (const auto &face : tria_1.active_face_iterators())
     if (face->at_boundary())
-      {
-        face->set_boundary_id(face->boundary_id() + 1);
-        face->set_manifold_id(face->manifold_id() + 2);
-      }
+      face->set_boundary_id(face->boundary_id() + 1);
 
   // crete unique triangulation
   GridGenerator::merge_triangulations(tria_0, tria_1, tria, 1e-9, true, false);
   // store manifolds in merged triangulaiton
   tria.set_manifold(0, SphericalManifold<dim>(Point<dim>()));
   tria.set_manifold(1, FlatManifold<dim>());
-  tria.set_manifold(2, SphericalManifold<dim>(Point<dim>()));
 }
 
 /**
