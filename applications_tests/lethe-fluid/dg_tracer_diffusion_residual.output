@@ -13,8 +13,8 @@ Tracer
 Newton iteration: 0  - Residual:  2.226363e+00
 	alpha =      1	res = 1.007986e-15	  ||dx||_L2 = 2.105923e+00	  ||dx||_Linfty = 1.052962e+00
 L2 error velocity: 0.000000e+00
-L2 error tracer: 6.515100e-04
+L2 error tracer: 2.552469e-02
 cells error_velocity error_pressure 
    16 0.000000e+00 - 0.000000e+00 - 
 cells  error_tracer  
-   16 6.515100e-04 - 
+   16 2.552469e-02 - 

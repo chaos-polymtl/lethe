@@ -60,6 +60,9 @@ public:
    * only required by the stabilization of the continuous formulation, are then
    * not computed.
    *
+   * @param dcdd_tracer_reference Reference tracer concentration of the DCDD
+   * shock capturing scheme. It is only used by the continuous formulation.
+   *
    */
   TracerScratchData(const PhysicalPropertiesManager &properties_manager,
                     const FiniteElement<dim>        &fe_tracer,
@@ -67,7 +70,8 @@ public:
                     const Quadrature<dim - 1>       &face_quadrature,
                     const Mapping<dim>              &mapping,
                     const FiniteElement<dim>        &fe_fd,
-                    const bool                       uses_dg);
+                    const bool                       uses_dg,
+                    const double                     dcdd_tracer_reference);
 
   /**
    * @brief Copy constructor (same as main constructor).
@@ -265,6 +269,9 @@ public:
 
   // True if the scratch is used for the discontinuous Galerkin formulation
   const bool uses_dg;
+
+  // Reference tracer concentration of the DCDD shock capturing scheme
+  const double dcdd_tracer_reference;
 
   // Physical properties
   PhysicalPropertiesManager            properties_manager;
