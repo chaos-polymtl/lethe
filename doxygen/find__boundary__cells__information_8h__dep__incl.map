@@ -1,0 +1,35 @@
+<map id="/home/runner/work/lethe/lethe/include/dem/find_boundary_cells_information.h" name="/home/runner/work/lethe/lethe/include/dem/find_boundary_cells_information.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="389,5,611,67"/>
+<area shape="rect" id="Node000002" href="$dem_8h.html" title=" " alt="" coords="6,343,194,388"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="377,74,318,100,254,134,194,175,142,226,125,255,113,286,104,343,98,342,108,285,120,252,138,223,190,171,252,129,316,96,381,71"/>
+<area shape="rect" id="Node000008" href="$dem__contact__manager_8h.html" title=" " alt="" coords="409,115,591,177"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="501,80,503,115,497,114,499,85"/>
+<area shape="rect" id="Node000015" href="$find__boundary__cells__information_8cc.html" title=" " alt="" coords="614,115,842,177"/>
+<area shape="poly" id="edge18_Node000001_Node000015" title=" " alt="" coords="578,71,667,114,661,115,578,77"/>
+<area shape="rect" id="Node000003" href="$cfd__dem__coupling_8h.html" title=" " alt="" coords="776,444,957,506"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="185,389,206,393,362,420,518,440,778,467,773,468,518,446,361,425,205,399,186,394"/>
+<area shape="rect" id="Node000005" href="$cfd__dem__coupling__matrix__free_8h.html" title=" " alt="" coords="268,444,506,506"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="172,391,308,442,304,445,172,396"/>
+<area shape="rect" id="Node000007" href="$dem_8cc.html" title=" " alt="" coords="5,452,195,497"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="101,401,103,452,97,451,99,406"/>
+<area shape="rect" id="Node000004" href="$cfd__dem__coupling_8cc.html" title=" " alt="" coords="776,562,957,624"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="869,519,869,563,865,560,865,523"/>
+<area shape="rect" id="Node000006" href="$cfd__dem__coupling__matrix__free_8cc.html" title=" " alt="" coords="290,554,483,632"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="388,519,389,555,384,552,385,523"/>
+<area shape="poly" id="edge8_Node000008_Node000002" title=" " alt="" coords="392,159,348,170,299,183,251,202,207,227,176,253,149,285,113,344,108,341,145,282,172,250,204,222,249,197,298,178,347,165,396,156"/>
+<area shape="poly" id="edge14_Node000008_Node000003" title=" " alt="" coords="605,174,661,178,725,178,869,175,939,177,1002,184,1053,199,1074,209,1090,223,1107,244,1118,265,1125,287,1126,308,1123,330,1116,352,1090,398,1063,425,1031,446,994,460,958,469,957,463,993,455,1028,441,1060,421,1086,394,1111,350,1118,329,1121,308,1119,288,1113,268,1102,247,1086,227,1071,214,1051,204,1001,190,938,183,869,181,725,183,660,183,607,179"/>
+<area shape="poly" id="edge15_Node000008_Node000005" title=" " alt="" coords="478,189,464,226,436,310,413,397,398,445,394,442,408,395,431,309,459,224,475,193"/>
+<area shape="rect" id="Node000009" href="$log__collision__data_8h.html" title=" " alt="" coords="217,225,399,286"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="431,186,363,226,360,222,435,183"/>
+<area shape="rect" id="Node000011" href="$ray__tracing_8h.html" title=" " alt="" coords="895,225,1076,286"/>
+<area shape="poly" id="edge12_Node000008_Node000011" title=" " alt="" coords="606,175,685,190,746,198,807,207,883,222,897,227,892,228,882,227,806,212,745,204,684,195,606,180"/>
+<area shape="rect" id="Node000013" href="$dem__contact__manager_8cc.html" title=" " alt="" coords="473,225,655,286"/>
+<area shape="poly" id="edge16_Node000008_Node000013" title=" " alt="" coords="526,187,549,225,543,224,525,193"/>
+<area shape="rect" id="Node000014" href="$particle__particle__broad__search_8cc.html" title=" " alt="" coords="679,225,870,286"/>
+<area shape="poly" id="edge17_Node000008_Node000014" title=" " alt="" coords="591,180,700,224,695,225,591,185"/>
+<area shape="poly" id="edge10_Node000009_Node000002" title=" " alt="" coords="235,296,143,345,140,340,238,292"/>
+<area shape="rect" id="Node000010" href="$log__collision__data_8cc.html" title=" " alt="" coords="217,334,399,396"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="309,299,311,335,305,333,307,304"/>
+<area shape="rect" id="Node000012" href="$ray__tracing_8cc.html" title=" " alt="" coords="895,334,1076,396"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="987,300,988,335,983,332,984,304"/>
+</map>

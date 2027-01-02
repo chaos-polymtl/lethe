@@ -1,0 +1,5 @@
+<map id="QMOMLipidNanoparticleNucleation" name="QMOMLipidNanoparticleNucleation">
+<area shape="rect" id="Node000001" title="Classical nucleation of the lipid nanoparticles." alt="" coords="5,81,255,109"/>
+<area shape="rect" id="Node000002" href="$classQMOMNucleationModelBase.html" title="Base class of the nucleation models." alt="" coords="26,5,234,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,47,132,82,128,79,128,51"/>
+</map>

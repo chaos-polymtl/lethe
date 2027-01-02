@@ -1,0 +1,11 @@
+<map id="CFDDEMSolver&lt; dim, PropertiesIndex &gt;" name="CFDDEMSolver&lt; dim, PropertiesIndex &gt;">
+<area shape="rect" id="Node000001" title="Solver class for coupled Computational Fluid Dynamics and Discrete Element Method (CFD&#45;DEM) simulatio..." alt="" coords="33,376,196,421"/>
+<area shape="rect" id="Node000002" href="$classFluidDynamicsVANS.html" title="Solver class for Volume&#45;Averaged Navier&#45;Stokes (VANS) equations with GLS stabilization." alt="" coords="27,283,202,328"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,342,117,377,112,375,113,346"/>
+<area shape="rect" id="Node000003" href="$classFluidDynamicsMatrixBased.html" title="A solver class for the Navier&#45;Stokes equation using GLS stabilization." alt="" coords="14,191,215,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="116,248,117,284,112,283,113,253"/>
+<area shape="rect" id="Node000004" href="$classNavierStokesBase.html" title=" " alt="" coords="5,98,224,143"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="115,156,117,191,112,190,114,161"/>
+<area shape="rect" id="Node000005" href="$classPhysicsSolver.html" title=" " alt="" coords="10,5,219,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="115,63,117,98,112,97,114,68"/>
+</map>

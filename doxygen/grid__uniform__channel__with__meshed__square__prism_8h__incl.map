@@ -1,0 +1,9 @@
+<map id="/home/runner/work/lethe/lethe/include/core/grid_uniform_channel_with_meshed_square_prism.h" name="/home/runner/work/lethe/lethe/include/core/grid_uniform_channel_with_meshed_square_prism.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="140,5,371,84"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,132,151,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,84,116,127,113,122,183,85"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="175,132,336,160"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="257,82,258,118,253,115,253,86"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="360,132,489,160"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="322,82,392,124,386,124,321,87"/>
+</map>

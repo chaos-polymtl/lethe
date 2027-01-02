@@ -1,0 +1,9 @@
+<map id="MFNavierStokesPreconditionGMGBase&lt; dim, MGNumber &gt;" name="MFNavierStokesPreconditionGMGBase&lt; dim, MGNumber &gt;">
+<area shape="rect" id="Node000001" title="A geometric multigrid preconditioner compatible with the matrix&#45;free solver." alt="" coords="16,98,238,143"/>
+<area shape="rect" id="Node000003" href="$classMFNavierStokesPreconditionGMG.html" title="A geometric multigrid preconditioner implementation for incompressible flow." alt="" coords="23,191,231,235"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="128,156,130,191,124,190,126,161"/>
+<area shape="rect" id="Node000002" href="$classMFNavierStokesPreconditionBase.html" title="Interface of the geometric multigrid preconditioners of the matrix&#45;free solver, which is independent ..." alt="" coords="23,5,231,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,63,130,98,124,97,126,68"/>
+<area shape="rect" id="Node000004" href="$classMFNavierStokesVANSPreconditionGMG.html" title="A geometric multigrid preconditioner implementation for incompressible VANS equations." alt="" coords="5,283,249,328"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="129,249,129,284,125,282,125,253"/>
+</map>

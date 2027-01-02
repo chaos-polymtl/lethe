@@ -1,0 +1,13 @@
+<map id="/home/runner/work/lethe/lethe/include/core/boundary_conditions.h" name="/home/runner/work/lethe/lethe/include/core/boundary_conditions.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="104,5,311,67"/>
+<area shape="rect" id="Node000002" href="$periodic__boundary_8h.html" title=" " alt="" coords="52,115,235,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,66,164,104,160,100,184,69"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,191,154,218"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="102,66,69,87,42,116,37,131,40,147,58,178,53,179,35,148,32,131,37,114,66,83,105,62"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="181,191,231,218"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="231,65,249,102,253,123,250,143,230,180,226,176,245,142,247,123,244,104,229,70"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="310,115,401,143"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="257,65,324,106,319,107,256,70"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="134,142,103,181,99,177,130,144"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="156,141,188,179,183,179,154,146"/>
+</map>

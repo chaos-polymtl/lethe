@@ -1,0 +1,36 @@
+<map id="/home/runner/work/lethe/lethe/source/core/grid_pipe_and_waveguide.cc" name="/home/runner/work/lethe/lethe/source/core/grid_pipe_and_waveguide.cc">
+<area shape="rect" id="Node000001" title=" " alt="" coords="1016,5,1200,67"/>
+<area shape="rect" id="Node000002" href="$grid__pipe__and__waveguide_8h.html" title=" " alt="" coords="335,115,479,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1013,47,784,77,506,118,495,120,494,114,505,112,783,72,1019,47"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,208,134,235"/>
+<area shape="poly" id="edge11_Node000001_Node000005" title=" " alt="" coords="1013,38,880,45,706,57,514,80,417,97,324,118,263,136,204,158,108,203,106,198,202,153,262,131,322,112,416,92,513,75,705,52,879,40,1019,37"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="499,208,557,235"/>
+<area shape="poly" id="edge16_Node000001_Node000006" title=" " alt="" coords="1014,42,904,52,778,66,664,87,619,101,587,117,570,133,556,153,537,195,534,191,551,150,566,130,584,113,617,96,662,82,777,60,903,47,1019,41"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="581,208,643,235"/>
+<area shape="poly" id="edge18_Node000001_Node000007" title=" " alt="" coords="1014,38,904,45,780,57,722,67,671,80,630,97,604,117,595,134,593,153,602,194,597,192,588,153,590,132,599,113,628,92,669,75,721,62,779,52,903,40,1019,37"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="613,124,774,151"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1019,59,764,122,763,117,1014,60"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="799,124,999,151"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1047,67,941,119,939,114,1042,68"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="1023,124,1193,151"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1110,66,1110,109,1106,106,1106,70"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="1217,115,1370,160"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1165,65,1242,108,1237,107,1164,70"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="1394,124,1601,151"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="1201,58,1434,119,1429,119,1200,63"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="1625,124,1709,151"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="1200,43,1393,67,1504,87,1614,112,1626,118,1621,118,1613,118,1503,92,1392,72,1200,48"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="1733,124,1795,151"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="1200,37,1308,43,1439,56,1582,79,1722,112,1730,117,1725,117,1721,118,1581,84,1439,62,1307,49,1200,42"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="1820,124,1898,151"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="1200,37,1322,43,1474,56,1642,79,1807,112,1819,118,1814,118,1806,118,1641,84,1474,62,1322,49,1200,42"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="1922,124,1982,151"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="1200,40,1574,66,1769,87,1849,99,1910,112,1918,117,1913,117,1909,118,1848,104,1768,92,1573,71,1200,45"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="330,208,476,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="408,158,406,194,402,190,404,162"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="158,208,306,235"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="363,160,275,203,273,198,358,161"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="335,159,139,206,138,201,333,154"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="439,158,499,199,493,198,438,163"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="462,158,569,202,564,202,461,163"/>
+</map>

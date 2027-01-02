@@ -1,0 +1,13 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classPhysicsAssemblerBase.html" title=" " alt="" coords="5,127,232,206"/>
+<area shape="rect" id="Node000001" href="$classTracerAssemblerBDF.html" title="Assemble the transient term arising from BDF time integration for the tracer equations." alt="" coords="326,5,482,50"/>
+<area shape="poly" id="edge219_Node000000_Node000001" title=" " alt="" coords="183,116,229,86,279,60,328,44,324,47,281,65,232,91,186,120"/>
+<area shape="rect" id="Node000002" href="$classTracerAssemblerCore.html" title="Assemble the core of the tracer equation." alt="" coords="325,75,484,119"/>
+<area shape="poly" id="edge220_Node000000_Node000002" title=" " alt="" coords="246,133,327,115,322,118,248,138"/>
+<area shape="rect" id="Node000003" href="$classTracerAssemblerDCDDStabilization.html" title="Assemble the Discontinuity&#45;Capturing Directional Dissipation (DCDD) shock capturing term of the trace..." alt="" coords="280,144,529,189"/>
+<area shape="poly" id="edge221_Node000000_Node000003" title=" " alt="" coords="247,164,282,165,277,167,248,169"/>
+<area shape="rect" id="Node000004" href="$classTracerAssemblerDGCore.html" title="Assemble the core (cells) of the tracer equation for DG elements." alt="" coords="315,213,494,258"/>
+<area shape="poly" id="edge222_Node000000_Node000004" title=" " alt="" coords="247,195,317,213,312,215,247,200"/>
+<area shape="rect" id="Node000005" href="$classTracerAssemblerReaction.html" title="Assemble the reaction source term of the tracer equation." alt="" coords="311,283,498,327"/>
+<area shape="poly" id="edge223_Node000000_Node000005" title=" " alt="" coords="185,212,232,242,281,268,314,283,308,282,279,273,229,247,184,218"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="FluidDynamicsSharp&lt; dim &gt;" name="FluidDynamicsSharp&lt; dim &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="37,283,192,328"/>
+<area shape="rect" id="Node000002" href="$classFluidDynamicsMatrixBased.html" title="A solver class for the Navier&#45;Stokes equation using GLS stabilization." alt="" coords="14,191,215,235"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,249,117,284,112,282,113,253"/>
+<area shape="rect" id="Node000003" href="$classNavierStokesBase.html" title=" " alt="" coords="5,98,224,143"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="116,156,117,191,112,190,113,161"/>
+<area shape="rect" id="Node000004" href="$classPhysicsSolver.html" title=" " alt="" coords="10,5,219,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="115,63,117,98,112,97,114,68"/>
+</map>

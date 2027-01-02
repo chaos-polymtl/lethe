@@ -1,0 +1,5 @@
+<map id="SignedDistanceTransformationTanh" name="SignedDistanceTransformationTanh">
+<area shape="rect" id="Node000001" title="Transforms the signed distance to the phase indicator with a hyperbolic tangent function." alt="" coords="6,81,257,109"/>
+<area shape="rect" id="Node000002" href="$classSignedDistanceTransformationBase.html" title="Abstract class for the transformation of the signed distance to the phase indicator for the CLS solve..." alt="" coords="5,5,258,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,47,134,82,129,79,130,51"/>
+</map>

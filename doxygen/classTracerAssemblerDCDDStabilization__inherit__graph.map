@@ -1,0 +1,5 @@
+<map id="TracerAssemblerDCDDStabilization&lt; dim &gt;" name="TracerAssemblerDCDDStabilization&lt; dim &gt;">
+<area shape="rect" id="Node000001" title="Assemble the Discontinuity&#45;Capturing Directional Dissipation (DCDD) shock capturing term of the trace..." alt="" coords="5,98,255,143"/>
+<area shape="rect" id="Node000002" href="$classPhysicsAssemblerBase.html" title=" " alt="" coords="49,5,211,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,64,132,99,128,97,128,68"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="CLSAssemblerSIPG&lt; dim &gt;" name="CLSAssemblerSIPG&lt; dim &gt;">
+<area shape="rect" id="Node000001" title="Assembles the symmetric interior penalty Galerkin (SIPG) method (or Nitsche&#39;s method) for internal fa..." alt="" coords="5,98,206,126"/>
+<area shape="rect" id="Node000002" href="$classPhysicsFaceAssemblerBase.html" title=" " alt="" coords="18,5,193,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,64,108,98,103,96,104,68"/>
+</map>
