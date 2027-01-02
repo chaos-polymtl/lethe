@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2021-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2021-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 #ifndef lethe_tracer_h
 #define lethe_tracer_h
@@ -411,7 +411,8 @@ private:
    * simulation is transient, the solution being evaluated otherwise. The
    * viscosity is then independent of the unit of the concentration.
    *
-   * @return Reference concentration, which is always positive.
+   * @return Reference concentration, which is always positive. It is 1 if the
+   * DCDD scheme is disabled, since it is then not used.
    */
   double
   calculate_dcdd_tracer_reference() const;

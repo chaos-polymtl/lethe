@@ -16,6 +16,7 @@ To solve the Navier-Stokes equations (and other), Lethe uses stabilization techn
     set heat transfer dcdd stabilization = false
     set cls dcdd stabilization           = true
     set cls dcdd diffusion factor        = 0.5
+    set tracer dcdd stabilization        = true
 
     # Pressure scaling factor
     set pressure scaling factor          = 1
@@ -40,6 +41,8 @@ There are three choices of stabilization strategy:
 * ``cls dcdd stabilization`` applies the DCDD stabilization term on the :doc:`CLS equation<../../theory/multiphase/cfd/cls>`. For more information, see `Tezduyar, T. E. (2003) <https://doi.org/10.1002/fld.505>`_\.
 
 * ``cls dcdd diffusion factor`` is the diffusion coefficient applied to the DCDD stabilization term in the :doc:`CLS equation<../../theory/multiphase/cfd/cls>`.
+
+* ``tracer dcdd stabilization`` applies the DCDD stabilization term on the :doc:`tracer equation<../../theory/multiphysics/passive_tracer/passive_tracer_equations>`. It only affects the Continuous Galerkin (CG) formulation, since the Discontinuous Galerkin (DG) formulation of the tracer does not use this term. For more information, see `Tezduyar, T. E. (2003) <https://doi.org/10.1002/fld.505>`_\.
 
 * ``pressure scaling factor`` used as a multiplier for the pressure in the momentum equation; the inverse of the factor is applied to the pressure after solving. It helps the convergence of the linear solver by decreasing the condition number for cases where pressure and velocity have very different scales. This parameter is not supported by the matrix-free solvers nor with a non-constant density model (``isothermal_ideal_gas``), in which case it must be left to 1.
 

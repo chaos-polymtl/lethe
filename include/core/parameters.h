@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2019-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2019-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 /*
@@ -1003,6 +1003,11 @@ namespace Parameters
 
     // Diffusion factor scaling the DCDD stabilization term in the CLS equation
     double dcdd_diffusion_coeff = 0.5;
+
+    /// Boolean indicating if the DCDD stabilization term for the tracer should
+    /// be assembled (@p true) or not (@p false). It is only used by the
+    /// continuous Galerkin formulation.
+    bool tracer_dcdd_stabilization = true;
 
     // Pressure scaling factor used to facilitate the linear solving when
     // pressure and velocity have very different scales

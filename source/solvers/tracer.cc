@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2021-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2021-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/lethe_grid_tools.h>
@@ -81,6 +81,12 @@ Tracer<dim>::setup_assemblers()
     {
       this->assemblers.emplace_back(
         std::make_shared<TracerAssemblerCore<dim>>(this->simulation_control));
+
+      // DCDD shock-capturing assembler
+      if (this->simulation_parameters.stabilization.tracer_dcdd_stabilization)
+        this->assemblers.emplace_back(
+          std::make_shared<TracerAssemblerDCDDStabilization<dim>>(
+            this->simulation_control));
     }
 }
 
@@ -723,6 +729,11 @@ template <int dim>
 double
 Tracer<dim>::calculate_dcdd_tracer_reference() const
 {
+  // The reference is not used if the DCDD scheme is disabled, so the reduction
+  // is avoided
+  if (!this->simulation_parameters.stabilization.tracer_dcdd_stabilization)
+    return 1.;
+
   // The DCDD scheme uses the gradient of the previous solution if the
   // simulation is transient
   const GlobalVectorType &tracer_solution =

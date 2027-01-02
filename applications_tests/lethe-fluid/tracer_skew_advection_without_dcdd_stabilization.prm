@@ -1,0 +1,101 @@
+# SPDX-FileCopyrightText: Copyright (c) 2027 The Lethe Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+
+# Steady skew advection of a front without the DCDD shock capturing scheme. The
+# problem is then linear: the simulation is aborted if a single Newton iteration
+# is not enough, which is the case when the DCDD scheme is enabled.
+
+set dimension = 2
+
+subsection simulation control
+  set method           = steady
+  set output frequency = 0
+end
+
+subsection stabilization
+  set tracer dcdd stabilization = false
+end
+
+subsection multiphysics
+  set tracer         = true
+  set fluid dynamics = false
+end
+
+subsection initial conditions
+  set type = nodal
+  subsection uvwp
+    set Function expression = 0.8660254037844387; 0.49999999999999994; 0
+  end
+end
+
+subsection physical properties
+  set number of fluids = 1
+  subsection fluid 0
+    set tracer diffusivity = 1e-06
+  end
+end
+
+subsection mesh
+  set type               = dealii
+  set grid type          = hyper_rectangle
+  set grid arguments     = 0, 0 : 1, 1 : true
+  set initial refinement = 4
+end
+
+subsection boundary conditions
+  set number = 1
+  subsection bc 0
+    set id   = 0,1,2,3
+    set type = none
+  end
+end
+
+subsection boundary conditions tracer
+  set number = 4
+  subsection bc 0
+    set id   = 0
+    set type = dirichlet
+    subsection dirichlet
+      set Function expression = if(y>0.2,1,0)
+    end
+  end
+  subsection bc 1
+    set id   = 1
+    set type = outlet
+  end
+  subsection bc 2
+    set id   = 2
+    set type = dirichlet
+    subsection dirichlet
+      set Function expression = 0
+    end
+  end
+  subsection bc 3
+    set id   = 3
+    set type = outlet
+  end
+end
+
+subsection post-processing
+  set verbosity                   = verbose
+  set calculate tracer statistics = true
+end
+
+subsection non-linear solver
+  subsection tracer
+    set verbosity                    = quiet
+    set tolerance                    = 1e-9
+    set max iterations               = 1
+    set abort at convergence failure = true
+  end
+end
+
+subsection linear solver
+  subsection tracer
+    set verbosity               = quiet
+    set relative residual       = 1e-13
+    set minimum residual        = 1e-13
+    set max iters               = 2000
+    set ilu preconditioner fill = 1
+  end
+end
