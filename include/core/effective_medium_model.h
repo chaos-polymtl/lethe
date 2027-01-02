@@ -141,6 +141,68 @@ public:
                   std::vector<double> &jacobian_vector) override;
 
   /**
+   * @brief Calculates the complex property of phase 1 of the mixture, alone,
+   * before the mixing law. Phase 1 is the phase whose volume fraction is the
+   * void fraction (the fluid of a fluid-dispersed phase interaction). Its real
+   * part is the sum of the real part models and its imaginary part the sum of
+   * the imaginary part models (e.g., eps' + i (eps'' + sigma) for the
+   * permittivity). The full complex value is returned, whatever the part
+   * selected for the model.
+   *
+   * @param[in] field_values Values of the fields on which the models of phase
+   * 1 depend.
+   *
+   * @return Complex property of phase 1.
+   */
+  std::complex<double>
+  phase_1_value(const std::map<field, double> &field_values) const;
+
+  /**
+   * @brief Calculates the complex property of phase 1 of the mixture at
+   * multiple points, alone, before the mixing law. See phase_1_value().
+   *
+   * @param[in] field_vectors Values of the fields on which the models of phase
+   * 1 depend at each point.
+   * @param[in,out] phase_1_property Complex property of phase 1 at each point.
+   * Its size sets the number of points.
+   */
+  void
+  phase_1_vector_value(
+    const std::map<field, std::vector<double>> &field_vectors,
+    std::vector<std::complex<double>>          &phase_1_property) const;
+
+  /**
+   * @brief Calculates the complex property of phase 2 of the mixture, alone,
+   * before the mixing law. Phase 2 is the other phase of the mixture (the
+   * dispersed phase of a fluid-dispersed phase interaction). Its real part is
+   * the sum of the real part models and its imaginary part the sum of the
+   * imaginary part models (e.g., eps' + i (eps'' + sigma) for the
+   * permittivity). The full complex value is returned, whatever the part
+   * selected for the model.
+   *
+   * @param[in] field_values Values of the fields on which the models of phase
+   * 2 depend.
+   *
+   * @return Complex property of phase 2.
+   */
+  std::complex<double>
+  phase_2_value(const std::map<field, double> &field_values) const;
+
+  /**
+   * @brief Calculates the complex property of phase 2 of the mixture at
+   * multiple points, alone, before the mixing law. See phase_2_value().
+   *
+   * @param[in] field_vectors Values of the fields on which the models of phase
+   * 2 depend at each point.
+   * @param[in,out] phase_2_property Complex property of phase 2 at each point.
+   * Its size sets the number of points.
+   */
+  void
+  phase_2_vector_value(
+    const std::map<field, std::vector<double>> &field_vectors,
+    std::vector<std::complex<double>>          &phase_2_property) const;
+
+  /**
    * @brief Mixing law of the effective medium model.
    *
    * @param[in] field_values Values of the fields on which the mixing law

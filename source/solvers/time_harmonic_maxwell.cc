@@ -8,6 +8,7 @@
 #include <deal.II/base/work_stream.h>
 
 #include <deal.II/dofs/dof_renumbering.h>
+#include <deal.II/dofs/dof_tools.h>
 
 #include <deal.II/fe/fe_system.h>
 
@@ -142,21 +143,11 @@ TimeHarmonicMaxwell<dim>::TimeHarmonicMaxwell(
   for (unsigned int material_id = 0; material_id <= number_of_material_ids;
        ++material_id)
     {
-      const bool material_needs_temperature =
+      needs_temperature =
+        needs_temperature ||
         electromagnetic_properties_depend_on(physical_properties_manager,
                                              material_id,
                                              field::temperature);
-
-      // The temperature of an effective medium (e.g., the temperature of the
-      // particles in unresolved CFD-DEM simulations) is not available yet, so
-      // its electromagnetic properties must not depend on the temperature.
-      AssertThrow(
-        !(material_needs_temperature &&
-          physical_properties_manager.is_effective_medium(0, material_id)),
-        ExcMessage(
-          "Temperature-dependent electromagnetic properties are not supported yet for an effective medium (fluid-dispersed phase interaction). Use temperature-independent electromagnetic property models for the fluid and the unresolved dispersed phase."));
-
-      needs_temperature = needs_temperature || material_needs_temperature;
       needs_void_fraction =
         needs_void_fraction ||
         electromagnetic_properties_depend_on(physical_properties_manager,
@@ -166,15 +157,32 @@ TimeHarmonicMaxwell<dim>::TimeHarmonicMaxwell(
 
   if (needs_temperature)
     {
-      // If temperature-dependent electromagnetic properties are requested,
-      // heat transfer must be enabled.
-      const std::vector<PhysicsID> active_physics_ids =
-        multiphysics->get_active_physics();
-      AssertThrow(
-        std::ranges::find(active_physics_ids, PhysicsID::heat_transfer) !=
-          active_physics_ids.end(),
-        ExcMessage(
-          "User-defined temperature-dependent electromagnetic properties requested without heat transfer physics. Enable heat transfer in the multiphysics subsection."));
+      // If the temperature is needed, we determine which physics provides it:
+      // the heat transfer solution when the heat equation is solved, otherwise
+      // the projected particle temperature of CFD-DEM. The latter is only
+      // available with the volume-averaged Navier-Stokes (VANS) formulation of
+      // the fluid dynamics, which is the only formulation that provides the
+      // void fraction.
+      temperature_physics_id = multiphysics->get_fluid_dynamics_formulation() ==
+                                   FluidDynamicsFormulation::VANS ?
+                                 PhysicsID::particle_temperature :
+                                 PhysicsID::heat_transfer;
+
+      // If the heat transfer physics is not active, we throw an exception. The
+      // projected particle temperature is not an active physics. Its
+      // availability is checked at first use by get_dof_handler() and
+      // get_solution().
+      if (temperature_physics_id == PhysicsID::heat_transfer)
+        {
+          const std::vector<PhysicsID> active_physics_ids =
+            multiphysics->get_active_physics();
+
+          AssertThrow(
+            std::ranges::find(active_physics_ids, PhysicsID::heat_transfer) !=
+              active_physics_ids.end(),
+            ExcMessage(
+              "User-defined temperature-dependent electromagnetic properties requested without heat transfer physics. Enable heat transfer in the multiphysics subsection."));
+        }
     }
 
   if (needs_void_fraction)
@@ -188,16 +196,6 @@ TimeHarmonicMaxwell<dim>::TimeHarmonicMaxwell(
           FluidDynamicsFormulation::VANS,
         ExcMessage(
           "Void fraction-dependent electromagnetic properties (fluid-dispersed phase interaction) require the volume-averaged Navier-Stokes (VANS) formulation, which provides the void fraction."));
-
-      // The threshold coupling strategy compares the electromagnetic
-      // properties with those of the last solve, which are only stored for
-      // the temperature field.
-      AssertThrow(
-        simulation_parameters.multiphysics.time_harmonic_maxwell_parameters
-            .time_coupling_strategy !=
-          Parameters::TimeHarmonicMaxwellCouplingStrategy::threshold,
-        ExcMessage(
-          "The threshold time coupling strategy of the time-harmonic Maxwell solver is not supported with void fraction-dependent electromagnetic properties at the moment."));
     }
 }
 
@@ -444,14 +442,14 @@ TimeHarmonicMaxwell<dim>::compute_electromagnetic_scaling(
       if (needs_temperature)
         {
           dof_handler_temperature =
-            &this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
+            &this->multiphysics->get_dof_handler(temperature_physics_id);
           fe_face_values_temperature = std::make_unique<FEFaceValues<dim>>(
             *this->mapping,
             dof_handler_temperature->get_fe(),
             *this->face_quadrature,
             update_values | update_quadrature_points);
           temperature_solution =
-            &this->multiphysics->get_solution(PhysicsID::heat_transfer);
+            &this->multiphysics->get_solution(temperature_physics_id);
         }
 
       // Likewise, the void fraction field is only needed when at least one
@@ -702,8 +700,6 @@ TimeHarmonicMaxwell<dim>::scale_solution_components(
   const DoFHandler<dim> &dof_handler,
   GlobalVectorType      &solution)
 {
-  const auto &fe = dof_handler.get_fe();
-
   if (this->simulation_parameters.multiphysics.time_harmonic_maxwell_parameters
         .electromagnetic_scaling_type ==
       Parameters::ElectromagneticScalingType::none)
@@ -719,66 +715,35 @@ TimeHarmonicMaxwell<dim>::scale_solution_components(
     this->electromagnetic_scaling / void_impedance *
     this->simulation_parameters.dimensionality.magnetic_amplitude_scaling;
 
-  const IndexSet   &locally_owned_dofs = solution.locally_owned_elements();
-  std::vector<bool> dof_scaled(locally_owned_dofs.n_elements(), false);
-  std::vector<types::global_dof_index> local_dof_indices(fe.n_dofs_per_cell());
+  // Locally owned degrees of freedom of the electric field (real and imaginary
+  // parts) and of the magnetic field. The extractors select the same
+  // components in the finite elements of the interior and of the skeleton.
+  const auto    &fe = dof_handler.get_fe();
+  const IndexSet electric_field_dofs =
+    DoFTools::extract_dofs(dof_handler,
+                           fe.component_mask(this->extractor_E_real) |
+                             fe.component_mask(this->extractor_E_imag));
+  const IndexSet magnetic_field_dofs =
+    DoFTools::extract_dofs(dof_handler,
+                           fe.component_mask(this->extractor_H_real) |
+                             fe.component_mask(this->extractor_H_imag));
 
-  // We loop over all the cells and apply the correct scaling to the electric
-  // and magnetic field components of the solution. We need to do so because the
-  // solution is stored as a single vector but contains different physical
-  // fields (electric and magnetic) that need to be scaled differently and the
-  // system_to_base_index function which allows us to identify which
-  // component of the solution corresponds to which dof is based on the local
-  // dof index and not the global one. Therefore, we need to loop over all the
-  // cells and their local dofs to apply the correct scaling to each component
-  // of the solution.
-  for (const auto &cell : dof_handler.active_cell_iterators())
-    {
-      if (cell->is_locally_owned())
-        {
-          // Get the global dof indices for the current cell
-          cell->get_dof_indices(local_dof_indices);
+  // The solution is a ghosted vector, which is read-only. Its locally owned
+  // entries are therefore scaled in a vector without ghost entries, which is
+  // then copied back into the solution so that its ghost entries are updated
+  // as well.
+  GlobalVectorType locally_owned_solution(
+    solution.locally_owned_elements(),
+    this->triangulation->get_mpi_communicator());
+  locally_owned_solution = solution;
 
-          // Loop over the local dofs of the cell
-          for (unsigned int local_dof = 0; local_dof < local_dof_indices.size();
-               ++local_dof)
-            {
-              // Get the global dof index corresponding to the local dof index
-              const types::global_dof_index global_dof =
-                local_dof_indices[local_dof];
+  for (const types::global_dof_index dof : electric_field_dofs)
+    locally_owned_solution[dof] *= electric_scale;
+  for (const types::global_dof_index dof : magnetic_field_dofs)
+    locally_owned_solution[dof] *= magnetic_scale;
 
-              // Check if the global dof index is locally owned. If not, we skip
-              // it since we only want to scale the locally owned part of the
-              // solution vector.
-              if (!locally_owned_dofs.is_element(global_dof))
-                continue;
-
-              const unsigned int locally_owned_position =
-                locally_owned_dofs.index_within_set(global_dof);
-
-              // Since we loop over all the cells, we will encounter each dof
-              // multiple times (once for each cell it belongs to). We only want
-              // to apply the scaling once for each dof, so we keep track of
-              // which dofs have already been scaled using the dof_scaled
-              // vector. If a dof has already been scaled, we skip it.
-              if (dof_scaled[locally_owned_position])
-                continue;
-
-              dof_scaled[locally_owned_position] = true;
-
-              // Get the base element of the current dof. Remember that the
-              // convention for the FE system we are using is [E_real, E_imag,
-              // H_real, H_imag].
-              const unsigned int base_element =
-                fe.system_to_base_index(local_dof).first.first;
-
-              if (base_element == 0 || base_element == 1)
-                solution[global_dof] *= electric_scale;
-              else if (base_element == 2 || base_element == 3)
-                solution[global_dof] *= magnetic_scale;
-            }
-        }
-    }
+  locally_owned_solution.compress(VectorOperation::insert);
+  solution = locally_owned_solution;
 }
 
 template <int dim>
@@ -859,7 +824,7 @@ TimeHarmonicMaxwell<dim>::compute_power_balance()
   if (needs_temperature)
     {
       dof_handler_temperature =
-        &this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
+        &this->multiphysics->get_dof_handler(temperature_physics_id);
       fe_values_temperature =
         std::make_unique<FEValues<dim>>(*this->mapping,
                                         dof_handler_temperature->get_fe(),
@@ -871,7 +836,7 @@ TimeHarmonicMaxwell<dim>::compute_power_balance()
                                             *this->face_quadrature,
                                             update_values);
       temperature_solution =
-        &this->multiphysics->get_solution(PhysicsID::heat_transfer);
+        &this->multiphysics->get_solution(temperature_physics_id);
     }
 
   // Likewise, the void fraction field is only needed when at least one
@@ -1602,7 +1567,12 @@ TimeHarmonicMaxwell<dim>::update_material_properties_dependencies()
   if (needs_temperature)
     {
       this->temperature_last_solved_solution =
-        this->multiphysics->get_solution(PhysicsID::heat_transfer);
+        this->multiphysics->get_solution(temperature_physics_id);
+    }
+  if (needs_void_fraction)
+    {
+      this->void_fraction_last_solved_solution =
+        this->multiphysics->get_solution(PhysicsID::void_fraction);
     }
 }
 
@@ -1745,13 +1715,31 @@ TimeHarmonicMaxwell<dim>::write_checkpoint(
 
       temperature_last_solved_solution_transfer =
         std::make_shared<SolutionTransfer<dim, GlobalVectorType>>(
-          this->multiphysics->get_dof_handler(PhysicsID::heat_transfer));
+          this->multiphysics->get_dof_handler(temperature_physics_id));
 
       temperature_sol_set_transfer.emplace_back(
         &temperature_last_solved_solution);
 
       temperature_last_solved_solution_transfer->prepare_for_serialization(
         temperature_sol_set_transfer);
+    }
+
+  // When void fraction-dependent electromagnetic properties are used by the
+  // simulation, we need to checkpoint the last void fraction solution vector.
+  // It is read back after the temperature, in the same order.
+  if (needs_void_fraction)
+    {
+      std::vector<const GlobalVectorType *> void_fraction_sol_set_transfer;
+
+      void_fraction_last_solved_solution_transfer =
+        std::make_shared<SolutionTransfer<dim, GlobalVectorType>>(
+          this->multiphysics->get_dof_handler(PhysicsID::void_fraction));
+
+      void_fraction_sol_set_transfer.emplace_back(
+        &void_fraction_last_solved_solution);
+
+      void_fraction_last_solved_solution_transfer->prepare_for_serialization(
+        void_fraction_sol_set_transfer);
     }
 
   // Serialize all post-processing tables that are currently used with the
@@ -1787,7 +1775,7 @@ TimeHarmonicMaxwell<dim>::read_checkpoint(
   if (needs_temperature)
     {
       const auto &temperature_dof_handler =
-        this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
+        this->multiphysics->get_dof_handler(temperature_physics_id);
 
       const IndexSet locally_relevant_temperature_dofs =
         DoFTools::extract_locally_relevant_dofs(temperature_dof_handler);
@@ -1811,6 +1799,37 @@ TimeHarmonicMaxwell<dim>::read_checkpoint(
         temperature_input_vectors);
 
       temperature_last_solved_solution = distributed_temperature_last_solved;
+    }
+
+  // Void fraction solution
+  if (needs_void_fraction)
+    {
+      const auto &void_fraction_dof_handler =
+        this->multiphysics->get_dof_handler(PhysicsID::void_fraction);
+
+      const IndexSet locally_relevant_void_fraction_dofs =
+        DoFTools::extract_locally_relevant_dofs(void_fraction_dof_handler);
+      void_fraction_last_solved_solution.reinit(
+        void_fraction_dof_handler.locally_owned_dofs(),
+        locally_relevant_void_fraction_dofs,
+        mpi_communicator);
+
+      GlobalVectorType distributed_void_fraction_last_solved(
+        void_fraction_dof_handler.locally_owned_dofs(), mpi_communicator);
+
+      void_fraction_last_solved_solution_transfer =
+        std::make_shared<SolutionTransfer<dim, GlobalVectorType>>(
+          void_fraction_dof_handler);
+
+      std::vector<GlobalVectorType *> void_fraction_input_vectors(1);
+
+      void_fraction_input_vectors[0] = &distributed_void_fraction_last_solved;
+
+      void_fraction_last_solved_solution_transfer->deserialize(
+        void_fraction_input_vectors);
+
+      void_fraction_last_solved_solution =
+        distributed_void_fraction_last_solved;
     }
 
   // Deserialize all post-processing tables that are currently used with the
@@ -2633,135 +2652,11 @@ TimeHarmonicMaxwell<dim>::should_solve_auxiliary_physics()
             }
           case Parameters::TimeHarmonicMaxwellCouplingStrategy::threshold:
             {
-              auto mpi_communicator = triangulation->get_mpi_communicator();
-              // Initialize the temporary variables to determine if the physical
-              // properties have changed by more than the specified threshold
-              // since the last time the electromagnetics were solved.
-              unsigned int                     material_id;
-              const PhysicalPropertiesManager &physical_properties_manager =
-                this->simulation_parameters.physical_properties_manager;
-              std::vector<std::complex<double>>
-                effective_electric_permittivities_last_solved;
-              std::vector<std::complex<double>>
-                effective_magnetic_permeabilities_last_solved;
-              std::map<field, std::vector<double>>
-                                  field_values_vector_last_solved;
-              std::vector<double> temperature_last_solved_values;
-              std::vector<std::complex<double>>
-                effective_electric_permittivities_current;
-              std::vector<std::complex<double>>
-                effective_magnetic_permeabilities_current;
-              std::map<field, std::vector<double>> field_values_vector_current;
-              std::vector<double>                  temperature_current_values;
-              double                               max_relative_change = 0.0;
-              unsigned int                         n_q_points          = 0;
-
-              // The temperature field is only needed when at least one
-              // electromagnetic property depends on temperature.
-              std::unique_ptr<FEValues<dim>> fe_values_temperature;
-              const DoFHandler<dim>         *dof_handler_temperature = nullptr;
-              const GlobalVectorType *temperature_current_solution   = nullptr;
-
-
-              if (needs_temperature)
-                {
-                  dof_handler_temperature =
-                    &this->multiphysics->get_dof_handler(
-                      PhysicsID::heat_transfer);
-                  const QGauss<dim> temperature_quadrature(
-                    dof_handler_temperature->get_fe().degree + 1);
-                  n_q_points = temperature_quadrature.size();
-                  temperature_current_solution =
-                    &this->multiphysics->get_solution(PhysicsID::heat_transfer);
-
-                  fe_values_temperature = std::make_unique<FEValues<dim>>(
-                    *this->mapping,
-                    dof_handler_temperature->get_fe(),
-                    temperature_quadrature,
-                    update_values | update_quadrature_points);
-
-                  temperature_last_solved_values.resize(n_q_points);
-                  temperature_current_values.resize(n_q_points);
-
-                  // Loop over all cell quadrature points and check if the
-                  // physical properties have changed by more than the specified
-                  // threshold since the last time the electromagnetics were
-                  // solved according to the temperature field. If so, we need
-                  // to solve the electromagnetics again.
-                  for (const auto &cell :
-                       dof_handler_temperature->active_cell_iterators())
-                    {
-                      if (cell->is_locally_owned())
-                        {
-                          fe_values_temperature->reinit(cell);
-                          fe_values_temperature->get_function_values(
-                            *temperature_current_solution,
-                            temperature_current_values);
-
-                          fe_values_temperature->get_function_values(
-                            this->temperature_last_solved_solution,
-                            temperature_last_solved_values);
-
-                          field_values_vector_last_solved[field::temperature] =
-                            temperature_last_solved_values;
-                          field_values_vector_current[field::temperature] =
-                            temperature_current_values;
-
-                          material_id = cell->material_id();
-
-                          compute_effective_electromagnetic_properties(
-                            physical_properties_manager,
-                            field_values_vector_last_solved,
-                            material_id,
-                            effective_electric_permittivities_last_solved,
-                            effective_magnetic_permeabilities_last_solved);
-
-                          compute_effective_electromagnetic_properties(
-                            physical_properties_manager,
-                            field_values_vector_current,
-                            material_id,
-                            effective_electric_permittivities_current,
-                            effective_magnetic_permeabilities_current);
-
-                          for (unsigned int q = 0; q < n_q_points; ++q)
-                            {
-                              // Here we check if the magnitude of the complex
-                              // property difference normalized by the magnitude
-                              // of the last solved property is greater than the
-                              // threshold. We start by computing only the
-                              // absolute square to do the comparison, and then
-                              // we perform the square root to get the actual
-                              // threshold value to have a faster computation.
-                              double relative_change_electric_permittivity =
-                                std::norm(
-                                  effective_electric_permittivities_current[q] -
-                                  effective_electric_permittivities_last_solved
-                                    [q]) /
-                                std::norm(
-                                  effective_electric_permittivities_last_solved
-                                    [q]);
-                              double relative_change_magnetic_permeability =
-                                std::norm(
-                                  effective_magnetic_permeabilities_current[q] -
-                                  effective_magnetic_permeabilities_last_solved
-                                    [q]) /
-                                std::norm(
-                                  effective_magnetic_permeabilities_last_solved
-                                    [q]);
-                              max_relative_change =
-                                std::max({relative_change_electric_permittivity,
-                                          relative_change_magnetic_permeability,
-                                          max_relative_change});
-                            }
-                        }
-                    }
-                }
-
-
-
-              // Reduce the maximum relative change across all MPI ranks
-              max_relative_change =
-                Utilities::MPI::max(max_relative_change, mpi_communicator);
+              // Solve if the effective electromagnetic properties have changed
+              // by more than the specified threshold since the last time the
+              // electromagnetics were solved.
+              const double max_squared_relative_change =
+                calculate_maximum_squared_relative_property_change();
 
               if (simulation_parameters.linear_solver
                     .at(PhysicsID::electromagnetics)
@@ -2769,15 +2664,15 @@ TimeHarmonicMaxwell<dim>::should_solve_auxiliary_physics()
                 {
                   this->pcout
                     << "  - The maximum relative change in the electromagnetics physical properties since the last time the time-harmonic Maxwell equations were solved is "
-                    << std::sqrt(max_relative_change) << std::endl;
+                    << std::sqrt(max_squared_relative_change) << std::endl;
                 }
 
               // Return the threshold comparison result. We take the square
               // of the coupling_threshold to get the actual relative change,
-              // because max_relative_change is already square and it is more
-              // efficient to elevate to the power 2 rather than computing a
-              // square root.
-              if (max_relative_change >
+              // because max_squared_relative_change is already square and it is
+              // more efficient to elevate to the power 2 rather than computing
+              // a square root.
+              if (max_squared_relative_change >
                   Utilities::fixed_power<2>(thm_parameters.coupling_threshold))
                 {
                   return true;
@@ -2794,6 +2689,188 @@ TimeHarmonicMaxwell<dim>::should_solve_auxiliary_physics()
             return false;
         }
     }
+}
+
+template <int dim>
+double
+TimeHarmonicMaxwell<dim>::calculate_maximum_squared_relative_property_change()
+{
+  // Constant electromagnetic properties never change
+  if (!needs_temperature && !needs_void_fraction)
+    return 0.;
+
+  auto mpi_communicator = triangulation->get_mpi_communicator();
+  const PhysicalPropertiesManager &physical_properties_manager =
+    this->simulation_parameters.physical_properties_manager;
+
+  // The temperature and the void fraction are only evaluated if at least one
+  // electromagnetic property depends on them. Both are evaluated at the
+  // quadrature points of a Gauss rule with the degree of the field of highest
+  // degree plus one.
+  const DoFHandler<dim>  *dof_handler_temperature        = nullptr;
+  const GlobalVectorType *temperature_current_solution   = nullptr;
+  const DoFHandler<dim>  *dof_handler_void_fraction      = nullptr;
+  const GlobalVectorType *void_fraction_current_solution = nullptr;
+  unsigned int            highest_field_degree           = 0;
+
+  if (needs_temperature)
+    {
+      dof_handler_temperature =
+        &this->multiphysics->get_dof_handler(temperature_physics_id);
+      temperature_current_solution =
+        &this->multiphysics->get_solution(temperature_physics_id);
+      highest_field_degree = std::max(highest_field_degree,
+                                      dof_handler_temperature->get_fe().degree);
+    }
+  if (needs_void_fraction)
+    {
+      dof_handler_void_fraction =
+        &this->multiphysics->get_dof_handler(PhysicsID::void_fraction);
+      void_fraction_current_solution =
+        &this->multiphysics->get_solution(PhysicsID::void_fraction);
+      highest_field_degree =
+        std::max(highest_field_degree,
+                 dof_handler_void_fraction->get_fe().degree);
+    }
+
+  const QGauss<dim>  field_quadrature(highest_field_degree + 1);
+  const unsigned int n_q_points = field_quadrature.size();
+
+  std::unique_ptr<FEValues<dim>> fe_values_temperature;
+  if (needs_temperature)
+    fe_values_temperature =
+      std::make_unique<FEValues<dim>>(*this->mapping,
+                                      dof_handler_temperature->get_fe(),
+                                      field_quadrature,
+                                      update_values);
+
+  std::unique_ptr<FEValues<dim>> fe_values_void_fraction;
+  if (needs_void_fraction)
+    fe_values_void_fraction =
+      std::make_unique<FEValues<dim>>(*this->mapping,
+                                      dof_handler_void_fraction->get_fe(),
+                                      field_quadrature,
+                                      update_values);
+
+  // Fields of the last solve and current fields at the quadrature points. The
+  // models of a material never read the fields that its properties do not
+  // depend on, so these fields are neither evaluated nor reset from one cell to
+  // the next. They are only initialized to zero (temperature) and one (void
+  // fraction), as in the assembly.
+  std::map<field, std::vector<double>> field_values_last_solved;
+  std::map<field, std::vector<double>> field_values_current;
+  std::vector<double>                 &temperature_last_solved_values =
+    field_values_last_solved[field::temperature];
+  std::vector<double> &temperature_current_values =
+    field_values_current[field::temperature];
+  std::vector<double> &void_fraction_last_solved_values =
+    field_values_last_solved[field::void_fraction];
+  std::vector<double> &void_fraction_current_values =
+    field_values_current[field::void_fraction];
+  temperature_last_solved_values.resize(n_q_points, 0.);
+  temperature_current_values.resize(n_q_points, 0.);
+  void_fraction_last_solved_values.resize(n_q_points, 1.);
+  void_fraction_current_values.resize(n_q_points, 1.);
+
+  std::vector<std::complex<double>>
+    effective_electric_permittivities_last_solved;
+  std::vector<std::complex<double>>
+    effective_magnetic_permeabilities_last_solved;
+  std::vector<std::complex<double>> effective_electric_permittivities_current;
+  std::vector<std::complex<double>> effective_magnetic_permeabilities_current;
+
+  double max_squared_relative_change = 0.;
+
+  // The dependencies of the material of a cell are only evaluated again when
+  // the material differs from the one of the previous cell
+  unsigned int previous_material_id            = numbers::invalid_unsigned_int;
+  bool         cell_material_needs_temperature = false;
+  bool         cell_material_needs_void_fraction = false;
+
+  for (const auto &cell : this->triangulation->active_cell_iterators())
+    {
+      if (!cell->is_locally_owned())
+        continue;
+
+      const unsigned int material_id = cell->material_id();
+      if (material_id != previous_material_id)
+        {
+          cell_material_needs_temperature =
+            needs_temperature &&
+            electromagnetic_properties_depend_on(physical_properties_manager,
+                                                 material_id,
+                                                 field::temperature);
+          cell_material_needs_void_fraction =
+            needs_void_fraction &&
+            electromagnetic_properties_depend_on(physical_properties_manager,
+                                                 material_id,
+                                                 field::void_fraction);
+          previous_material_id = material_id;
+        }
+
+      // The properties of a material that depends neither on the temperature
+      // nor on the void fraction do not change
+      if (!cell_material_needs_temperature &&
+          !cell_material_needs_void_fraction)
+        continue;
+
+      if (cell_material_needs_temperature)
+        {
+          fe_values_temperature->reinit(
+            cell->as_dof_handler_iterator(*dof_handler_temperature));
+          fe_values_temperature->get_function_values(
+            this->temperature_last_solved_solution,
+            temperature_last_solved_values);
+          fe_values_temperature->get_function_values(
+            *temperature_current_solution, temperature_current_values);
+        }
+
+      if (cell_material_needs_void_fraction)
+        {
+          fe_values_void_fraction->reinit(
+            cell->as_dof_handler_iterator(*dof_handler_void_fraction));
+          fe_values_void_fraction->get_function_values(
+            this->void_fraction_last_solved_solution,
+            void_fraction_last_solved_values);
+          fe_values_void_fraction->get_function_values(
+            *void_fraction_current_solution, void_fraction_current_values);
+        }
+
+      compute_effective_electromagnetic_properties(
+        physical_properties_manager,
+        field_values_last_solved,
+        material_id,
+        effective_electric_permittivities_last_solved,
+        effective_magnetic_permeabilities_last_solved);
+
+      compute_effective_electromagnetic_properties(
+        physical_properties_manager,
+        field_values_current,
+        material_id,
+        effective_electric_permittivities_current,
+        effective_magnetic_permeabilities_current);
+
+      for (unsigned int q = 0; q < n_q_points; ++q)
+        {
+          // Squared magnitude of the property difference normalized by the
+          // squared magnitude of the property of the last solve. The square
+          // root is only taken once, by the caller.
+          const double squared_relative_change_electric_permittivity =
+            std::norm(effective_electric_permittivities_current[q] -
+                      effective_electric_permittivities_last_solved[q]) /
+            std::norm(effective_electric_permittivities_last_solved[q]);
+          const double squared_relative_change_magnetic_permeability =
+            std::norm(effective_magnetic_permeabilities_current[q] -
+                      effective_magnetic_permeabilities_last_solved[q]) /
+            std::norm(effective_magnetic_permeabilities_last_solved[q]);
+          max_squared_relative_change =
+            std::max({squared_relative_change_electric_permittivity,
+                      squared_relative_change_magnetic_permeability,
+                      max_squared_relative_change});
+        }
+    }
+
+  return Utilities::MPI::max(max_squared_relative_change, mpi_communicator);
 }
 
 template <int dim>
@@ -2887,7 +2964,7 @@ TimeHarmonicMaxwell<dim>::assemble_system_matrix()
   if (needs_temperature)
     {
       const DoFHandler<dim> &dof_handler_ht =
-        this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
+        this->multiphysics->get_dof_handler(temperature_physics_id);
       scratch_data.enable_temperature(dof_handler_ht.get_fe(),
                                       *this->cell_quadrature,
                                       *this->face_quadrature,
@@ -2952,9 +3029,9 @@ TimeHarmonicMaxwell<dim>::assemble_local_dpg_system(
   if (scratch_data.cell_material_needs_temperature)
     {
       cell_temperature = cell->as_dof_handler_iterator(
-        this->multiphysics->get_dof_handler(PhysicsID::heat_transfer));
+        this->multiphysics->get_dof_handler(temperature_physics_id));
       temperature_solution =
-        &this->multiphysics->get_solution(PhysicsID::heat_transfer);
+        &this->multiphysics->get_solution(temperature_physics_id);
       scratch_data.reinit_temperature(cell_temperature, *temperature_solution);
     }
 
@@ -3263,7 +3340,7 @@ TimeHarmonicMaxwell<dim>::reconstruct_interior_solution()
   if (needs_temperature)
     {
       const DoFHandler<dim> &dof_handler_ht =
-        this->multiphysics->get_dof_handler(PhysicsID::heat_transfer);
+        this->multiphysics->get_dof_handler(temperature_physics_id);
       scratch_data.enable_temperature(dof_handler_ht.get_fe(),
                                       *this->cell_quadrature,
                                       *this->face_quadrature,

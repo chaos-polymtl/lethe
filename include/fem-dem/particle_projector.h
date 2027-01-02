@@ -331,6 +331,22 @@ public:
 };
 
 /**
+ * @brief Electromagnetic powers of the heat source of the particles to compute
+ * the energy balance of the system.
+ */
+struct ParticleElectromagneticPowers
+{
+  /// Power dissipated by the electromagnetic fields in the mixture
+  double dissipated_power = 0.;
+
+  /// Power dissipated at the quadrature points that no particle covers
+  double dissipated_power_lost = 0.;
+
+  /// Sum of the electromagnetic heat sources of the particles
+  double power_given_to_particles = 0.;
+};
+
+/**
  * @brief Manage the calculation
  * of the projection of the particle fields onto a triangulation.
  *
@@ -535,6 +551,41 @@ public:
    */
   void
   calculate_particle_temperature_projection();
+
+  /**
+   * @brief Calculate the electromagnetic heat source of each particle and add
+   * it to its heat source term property. It is the reverse operation of the QCM
+   * projection: the power dissipated by the electromagnetic fields at each QCM
+   * quadrature point is shared between the particles whose filter covers that
+   * point, in proportion to the power per unit volume their material would
+   * dissipate in the fields at that point, times their contribution to the
+   * solid fraction there. Only thermal particles
+   * (solver type = dem_mp) have a heat source term.
+   *
+   * @param[in] electromagnetics_dof_handler DoFHandler of the interior
+   * electromagnetic fields of the time-harmonic Maxwell solver.
+   * @param[in] electromagnetics_solution Interior electromagnetic fields (real
+   * and imaginary parts of E and H), in the units of the simulation (not
+   * dimensionless).
+   * @param[in] physical_properties_manager Physical properties manager. It
+   * provides the effective electromagnetic properties of the mixture and those
+   * of the dispersed phase (the material of the particles).
+   * @param[in] angular_frequency Angular frequency of the electromagnetic
+   * fields.
+   * @param[in] vacuum_permittivity Vacuum permittivity.
+   * @param[in] vacuum_permeability Vacuum permeability.
+   *
+   * @return Electromagnetic powers dissipated in the mixture, lost and given
+   * to the particles, summed over all the processes.
+   */
+  ParticleElectromagneticPowers
+  calculate_particle_electromagnetic_heat_source(
+    const DoFHandler<dim>           &electromagnetics_dof_handler,
+    const GlobalVectorType          &electromagnetics_solution,
+    const PhysicalPropertiesManager &physical_properties_manager,
+    const double                     angular_frequency,
+    const double                     vacuum_permittivity,
+    const double                     vacuum_permeability);
 
   /**
    * @brief Calculate all the necessary information for the particle-fluid coupling.
@@ -896,6 +947,38 @@ private:
   void
   calculate_field_projection_impl(
     ParticleFieldQCM<dim, n_components, property_start_index> &field_qcm);
+
+  /**
+   * @brief Templated implementation of
+   * calculate_particle_electromagnetic_heat_source.
+   *
+   * @tparam filter_type The QCM filter type used to weigh particle
+   * contributions. Selected at runtime by the public dispatcher.
+   *
+   * @param[in] electromagnetics_dof_handler See
+   * calculate_particle_electromagnetic_heat_source().
+   * @param[in] electromagnetics_solution See
+   * calculate_particle_electromagnetic_heat_source().
+   * @param[in] physical_properties_manager See
+   * calculate_particle_electromagnetic_heat_source().
+   * @param[in] angular_frequency See
+   * calculate_particle_electromagnetic_heat_source().
+   * @param[in] vacuum_permittivity See
+   * calculate_particle_electromagnetic_heat_source().
+   * @param[in] vacuum_permeability See
+   * calculate_particle_electromagnetic_heat_source().
+   *
+   * @return See calculate_particle_electromagnetic_heat_source().
+   */
+  template <Parameters::QCMFilterType filter_type>
+  ParticleElectromagneticPowers
+  calculate_particle_electromagnetic_heat_source_impl(
+    const DoFHandler<dim>           &electromagnetics_dof_handler,
+    const GlobalVectorType          &electromagnetics_solution,
+    const PhysicalPropertiesManager &physical_properties_manager,
+    const double                     angular_frequency,
+    const double                     vacuum_permittivity,
+    const double                     vacuum_permeability);
 
   /**
    * @brief Solve the linear system resulting from the assemblies.

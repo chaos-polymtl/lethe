@@ -91,10 +91,8 @@ EffectiveMediumModel::model_cast(
 double
 EffectiveMediumModel::value(const std::map<field, double> &field_values)
 {
-  const std::complex<double> phase_1_property =
-    phase_value(phase_1_models, field_values);
-  const std::complex<double> phase_2_property =
-    phase_value(phase_2_models, field_values);
+  const std::complex<double> phase_1_property = phase_1_value(field_values);
+  const std::complex<double> phase_2_property = phase_2_value(field_values);
 
   return get_complex_component(
     this->apply_mixing_law(field_values, phase_1_property, phase_2_property));
@@ -113,8 +111,8 @@ EffectiveMediumModel::vector_value(
   std::vector<std::complex<double>> phase_2_property(n_points);
   std::vector<std::complex<double>> mixture_property(n_points);
 
-  phase_vector_value(phase_1_models, field_vectors, phase_1_property);
-  phase_vector_value(phase_2_models, field_vectors, phase_2_property);
+  phase_1_vector_value(field_vectors, phase_1_property);
+  phase_2_vector_value(field_vectors, phase_2_property);
 
   this->vector_apply_mixing_law(field_vectors,
                                 phase_1_property,
@@ -240,6 +238,36 @@ EffectiveMediumModel::get_complex_component(
   return (complex_component == ComplexComponent::real) ?
            std::real(mixture_property) :
            std::imag(mixture_property);
+}
+
+std::complex<double>
+EffectiveMediumModel::phase_1_value(
+  const std::map<field, double> &field_values) const
+{
+  return phase_value(phase_1_models, field_values);
+}
+
+void
+EffectiveMediumModel::phase_1_vector_value(
+  const std::map<field, std::vector<double>> &field_vectors,
+  std::vector<std::complex<double>>          &phase_1_property) const
+{
+  phase_vector_value(phase_1_models, field_vectors, phase_1_property);
+}
+
+std::complex<double>
+EffectiveMediumModel::phase_2_value(
+  const std::map<field, double> &field_values) const
+{
+  return phase_value(phase_2_models, field_values);
+}
+
+void
+EffectiveMediumModel::phase_2_vector_value(
+  const std::map<field, std::vector<double>> &field_vectors,
+  std::vector<std::complex<double>>          &phase_2_property) const
+{
+  phase_vector_value(phase_2_models, field_vectors, phase_2_property);
 }
 
 Parameters::MaterialInteractions::EffectiveMediumModelType

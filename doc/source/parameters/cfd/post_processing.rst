@@ -117,6 +117,8 @@ This subsection controls the post-processing other than the forces and torque on
     # CFD-DEM postprocessing
     set calculate volume phases = false
     set phase volumes name      = phase_volumes
+    set calculate particle energy balance = false
+    set particle energy balance name      = particle_energy_balance
 
     #---------------------------------------------------
     # Isocontour bounding box
@@ -399,7 +401,7 @@ Multiphysics Post-processing
 
       P_\text{abs} = \frac{\omega}{2}\int_{\Omega_m} \left((\varepsilon_r'' + \sigma_r)|\mathbf{E}|^2 + \mu_r''|\mathbf{H}|^2\right) \mathrm{d}\Omega
 
-  where :math:`\omega` is the non-dimensional angular frequency, :math:`\varepsilon_r''` and :math:`\mu_r''` are the imaginary parts of the relative electric permittivity and magnetic permeability, and :math:`\sigma_r` is the dimensionless electric conductivity (see :doc:`physical properties <physical_properties>`). The output table is appended with one column per material, named ``absorbed_power_material_i``, where ``i`` is the material id (``0`` for the fluid and ``i`` for the i-th solid). With an effective medium (e.g., the ``bruggeman`` model of the unresolved CFD-DEM solvers), the fluid and the unresolved dispersed phase form a single mixture, so the power absorbed by the particles is included in the power of the fluid (material ``0``).
+  where :math:`\omega` is the non-dimensional angular frequency, :math:`\varepsilon_r''` and :math:`\mu_r''` are the imaginary parts of the relative electric permittivity and magnetic permeability, and :math:`\sigma_r` is the dimensionless electric conductivity (see :doc:`physical properties <physical_properties>`). The output table is appended with one column per material, named ``absorbed_power_material_i``, where ``i`` is the material id (``0`` for the fluid and ``i`` for the i-th solid). With an effective medium (e.g., the ``bruggeman`` model of the unresolved CFD-DEM solvers), the fluid and the unresolved dispersed phase form a single mixture, so the power absorbed by the particles is included in the power of the fluid (material ``0``). With thermal particles, this power is given to the particles as a heat source (see :ref:`particle-microwave-heating`).
 
   If ``verbosity = verbose``, a summary is also printed in the terminal. It lists the powers of all the boundaries, the power absorbed in each material and the power balance, with the labels of the summary:
 
@@ -527,6 +529,20 @@ Multiphase Post-processing
 
 
 * ``phase volumes name``: name of the output file containing phase energies from Cahn-Hilliard simulations. The default file name is ``phase_volumes``.
+
+* ``calculate particle energy balance``: outputs the energy balance of the thermal particles (``solver type = dem_mp``) at every CFD time step in CFD-DEM simulations. The rate of change of the thermal energy of the particles over the DEM iterations of the time step is compared with the sum of their heat sources:
+
+  .. math::
+
+     \frac{1}{\Delta t} \sum_i m_i c_{p,i} \left( T_i^{n+1} - T_i^{n} \right) = \sum_i Q_i
+
+  where :math:`m_i`, :math:`c_{p,i}`, :math:`T_i` and :math:`Q_i` are the mass, specific heat, temperature and heat source of particle :math:`i`, and :math:`\Delta t` is the CFD time step. When the electromagnetics are solved, the balance also contains the electromagnetic power dissipated in the mixture, the power lost (dissipated at the quadrature points that no particle covers) and the power given to the particles, which is the difference of the first two. The balance is printed when ``verbosity = verbose``, with the number of digits set by ``log precision`` in the simulation control.
+
+  .. warning ::
+
+      ``calculate particle energy balance = true`` only works with the ``lethe-fluid-particles`` and ``lethe-fluid-particles-matrix-free`` solvers and thermal particles.
+
+* ``particle energy balance name``: name of the output file containing the energy balance of the particles in CFD-DEM simulations. The file is stored in the output folder. The default file name is ``particle_energy_balance``.
 
 Isocontour Bounding Box
 ~~~~~~~~~~~~~~~~~~~~~~~

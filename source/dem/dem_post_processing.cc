@@ -85,6 +85,25 @@ namespace DEM
             variable = omega.norm();
           }
 
+        if constexpr (var == dem_statistic_variable::thermal_energy)
+          {
+            static_assert(DEM::has_thermal_properties<PropertiesIndex>,
+                          "The thermal energy requires thermal particles.");
+
+            // Thermal energy is m*c_p*T, relative to T = 0
+            variable = particle_properties[PropertiesIndex::mass] *
+                       particle_properties[PropertiesIndex::specific_heat] *
+                       particle_properties[PropertiesIndex::T];
+          }
+
+        if constexpr (var == dem_statistic_variable::heat_source)
+          {
+            static_assert(DEM::has_thermal_properties<PropertiesIndex>,
+                          "The heat source requires thermal particles.");
+
+            variable = particle_properties[PropertiesIndex::heat_source_term];
+          }
+
         total_variable += variable;
 
         max_variable = std::max(variable, max_variable);
@@ -344,6 +363,62 @@ namespace DEM
   calculate_granular_statistics<3,
                                 DEM::CFDDEMMPProperties::PropertiesIndex,
                                 dem_statistic_variable::omega>(
+    const Particles::ParticleHandler<3, 3> &particle_handler,
+    const MPI_Comm                         &mpi_communicator);
+
+  template statistics
+  calculate_granular_statistics<2,
+                                DEM::DEMMPProperties::PropertiesIndex,
+                                dem_statistic_variable::thermal_energy>(
+    const Particles::ParticleHandler<2, 2> &particle_handler,
+    const MPI_Comm                         &mpi_communicator);
+
+  template statistics
+  calculate_granular_statistics<3,
+                                DEM::DEMMPProperties::PropertiesIndex,
+                                dem_statistic_variable::thermal_energy>(
+    const Particles::ParticleHandler<3, 3> &particle_handler,
+    const MPI_Comm                         &mpi_communicator);
+
+  template statistics
+  calculate_granular_statistics<2,
+                                DEM::CFDDEMMPProperties::PropertiesIndex,
+                                dem_statistic_variable::thermal_energy>(
+    const Particles::ParticleHandler<2, 2> &particle_handler,
+    const MPI_Comm                         &mpi_communicator);
+
+  template statistics
+  calculate_granular_statistics<3,
+                                DEM::CFDDEMMPProperties::PropertiesIndex,
+                                dem_statistic_variable::thermal_energy>(
+    const Particles::ParticleHandler<3, 3> &particle_handler,
+    const MPI_Comm                         &mpi_communicator);
+
+  template statistics
+  calculate_granular_statistics<2,
+                                DEM::DEMMPProperties::PropertiesIndex,
+                                dem_statistic_variable::heat_source>(
+    const Particles::ParticleHandler<2, 2> &particle_handler,
+    const MPI_Comm                         &mpi_communicator);
+
+  template statistics
+  calculate_granular_statistics<3,
+                                DEM::DEMMPProperties::PropertiesIndex,
+                                dem_statistic_variable::heat_source>(
+    const Particles::ParticleHandler<3, 3> &particle_handler,
+    const MPI_Comm                         &mpi_communicator);
+
+  template statistics
+  calculate_granular_statistics<2,
+                                DEM::CFDDEMMPProperties::PropertiesIndex,
+                                dem_statistic_variable::heat_source>(
+    const Particles::ParticleHandler<2, 2> &particle_handler,
+    const MPI_Comm                         &mpi_communicator);
+
+  template statistics
+  calculate_granular_statistics<3,
+                                DEM::CFDDEMMPProperties::PropertiesIndex,
+                                dem_statistic_variable::heat_source>(
     const Particles::ParticleHandler<3, 3> &particle_handler,
     const MPI_Comm                         &mpi_communicator);
 
