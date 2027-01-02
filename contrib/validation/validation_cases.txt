@@ -14,6 +14,7 @@ examples/multiphysics/rising-bubble                     16 lethe-fluid
 
 # lethe-fluid-matrix-free
 examples/incompressible-flow/3d-taylor-green-vortex     16 lethe-fluid-matrix-free
+examples/multiphysics/taylor-aris-dispersion             4 lethe-fluid-matrix-free
 
 # lethe-particles
 examples/dem/3d-rectangular-hopper                      16 lethe-particles

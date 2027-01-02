@@ -448,6 +448,15 @@ examples:
     thumbnail: multiphysics/cylinder-cooling/images/results.png
 
   # ---------------------------------------------------------------- Multiphysics: tracer
+  - doc: multiphysics/taylor-aris-dispersion/taylor-aris-dispersion
+    title: Taylor-Aris Dispersion
+    description: Dispersion of a tracer in a channel flow, with CG and DG; exact solution.
+    category: multiphysics
+    subcategory: tracer
+    dimension: [2D]
+    solvers: [lethe-fluid-matrix-free]
+    topics: [tracer, canonical-flows]
+    thumbnail: multiphysics/taylor-aris-dispersion/images/taylor-aris-dispersion-field.png
   - doc: multiphysics/tracer-in-static-mixer/tracer-in-static-mixer
     title: Tracer in a Static Mixer
     description: Residence time of a tracer through a static mixer modeled from an STL.
