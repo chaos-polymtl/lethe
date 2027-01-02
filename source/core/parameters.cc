@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2019-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2019-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/parameters.h>
@@ -943,6 +943,15 @@ namespace Parameters
         "equation");
 
       prm.declare_entry(
+        "tracer dcdd stabilization",
+        Patterns::Tools::Convert<bool>::to_string(
+          defaults.tracer_dcdd_stabilization),
+        Patterns::Bool(),
+        "Apply Discontinuity-Capturing Directional Dissipation (DCDD) "
+        "stabilization term on the tracer when the continuous Galerkin "
+        "formulation is used <true|false>");
+
+      prm.declare_entry(
         "pressure scaling factor",
         Patterns::Tools::Convert<double>::to_string(
           defaults.pressure_scaling_factor),
@@ -975,8 +984,9 @@ namespace Parameters
       // DCDD stabilization activation parameters
       heat_transfer_dcdd_stabilization =
         prm.get_bool("heat transfer dcdd stabilization");
-      cls_dcdd_stabilization = prm.get_bool("cls dcdd stabilization");
-      dcdd_diffusion_coeff   = prm.get_double("cls dcdd diffusion factor");
+      cls_dcdd_stabilization    = prm.get_bool("cls dcdd stabilization");
+      dcdd_diffusion_coeff      = prm.get_double("cls dcdd diffusion factor");
+      tracer_dcdd_stabilization = prm.get_bool("tracer dcdd stabilization");
 
       pressure_scaling_factor = prm.get_double("pressure scaling factor");
     }

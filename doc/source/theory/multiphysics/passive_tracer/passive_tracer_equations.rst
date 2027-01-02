@@ -69,5 +69,7 @@ The second stabilization term is a Discontinuity-Capturing Directional Dissipati
 
 where :math:`h` is the element size, :math:`p` is the degree of the tracer elements, and :math:`C_{\text{max}}` and :math:`C_{\text{min}}` are the maximum and the minimum concentrations in the domain, so that the viscosity does not depend on the unit of the concentration. In transient simulations, :math:`v_{\text{DCDD}}`, :math:`\mathbf{r}`, :math:`C_{\text{max}}` and :math:`C_{\text{min}}` are evaluated with the solution of the previous time step.
 
+This second term is enabled by default. It can be disabled with the ``tracer dcdd stabilization`` parameter of the :doc:`stabilization <../../../parameters/cfd/stabilization>` subsection.
+
 .. seealso::
     The DCDD shock-capturing scheme is also used in the `CLS <../../multiphase/cfd/cls.html>`_ and `Heat Transfer <../heat_transfer/heat_transfer.html>`_ modules. The CLS DCDD implementation is detailed in `this publication <https://doi.org/10.1016/j.cpc.2025.109880>`_, and it is analogous to the tracer module.

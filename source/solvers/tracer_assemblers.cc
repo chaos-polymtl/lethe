@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2021-2024, 2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2021-2024, 2026-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #include <core/bdf.h>
@@ -39,59 +39,16 @@ TracerAssemblerCore<dim>::assemble_matrix(
   for (unsigned int q = 0; q < n_q_points; ++q)
     {
       // Gather into local variables the relevant fields
-      const double          diffusivity     = diffusivity_vector[q];
-      const Tensor<1, dim> &tracer_gradient = scratch_data.tracer_gradients[q];
-      const Tensor<1, dim> &velocity        = scratch_data.velocity_values[q];
+      const double          diffusivity = diffusivity_vector[q];
+      const Tensor<1, dim> &velocity    = scratch_data.velocity_values[q];
 
       // Store JxW in local variable for faster access;
       const double JxW = JxW_vec[q];
 
-      // Implementation of a Discontinuity-Capturing Directional Dissipation
-      // (DCDD) shock capturing scheme. For more information see Tezduyar,
-      // T. E. (2003). Computation of moving boundaries and interfaces and
-      // stabilization parameters. International Journal for Numerical
-      // Methods in Fluids, 43(5), 555-575. Our implementation is based on
-      // equations (70) and (79), which are adapted for the tracer solver.
-
-      // We use the previous concentration for the shock capture if the
-      // simulation is transient. The gradient is divided by the reference
-      // concentration.
-      const Tensor<1, dim> tracer_gradient_for_dcdd =
-        (is_steady(method) ? tracer_gradient :
-                             scratch_data.previous_tracer_gradients[q]) /
-        scratch_data.dcdd_tracer_reference;
-      const double tracer_gradient_for_dcdd_norm =
-        tracer_gradient_for_dcdd.norm();
-
-      // Shock capturing viscosity term
-      const double order = scratch_data.fe_values_tracer.get_fe().degree;
-
-      const double vdcdd = (0.5 * h) * velocity.norm() *
-                           pow(tracer_gradient_for_dcdd.norm() * h, order);
-
-      const double   tolerance = 1e-12;
-      Tensor<1, dim> s         = velocity / (velocity.norm() + tolerance);
-      Tensor<1, dim> r =
-        tracer_gradient_for_dcdd / (tracer_gradient_for_dcdd_norm + tolerance);
-
-      const Tensor<2, dim> k_corr =
-        Utilities::fixed_power<2>(r * s) * outer_product(s, s);
-      const Tensor<2, dim> rr          = outer_product(r, r);
-      const Tensor<2, dim> dcdd_factor = rr - k_corr;
-
-      // If the method is not steady, we use the previous gradient to calculate
-      // the DCDD schock capture term and consequently we do not need an
-      // estimation of the derivative of the vdcdd term.
-      const double d_vdcdd =
-        is_steady(method) ?
-          order * (0.5 * h * h) * velocity.norm() *
-            pow(tracer_gradient_for_dcdd_norm * h, order - 1) /
-            scratch_data.dcdd_tracer_reference :
-          0;
-
       // Calculation of the magnitude of the velocity for the
       // stabilization parameter
-      const double u_mag = std::max(velocity.norm(), tolerance);
+      const double tolerance = 1e-12;
+      const double u_mag     = std::max(velocity.norm(), tolerance);
 
       // Calculation of the GLS stabilization parameter. The
       // stabilization parameter used is different if the simulation is
@@ -117,9 +74,6 @@ TracerAssemblerCore<dim>::assemble_matrix(
           const double         &phi_C_i      = scratch_data.phi[q][i];
           const Tensor<1, dim> &grad_phi_C_i = scratch_data.grad_phi[q][i];
 
-          // The directionality tensor is symmetric
-          const Tensor<1, dim> dcdd_grad_phi_C_i = dcdd_factor * grad_phi_C_i;
-
           for (unsigned int j = 0; j < n_dofs; ++j)
             {
               const Tensor<1, dim> &grad_phi_C_j = scratch_data.grad_phi[q][j];
@@ -132,13 +86,6 @@ TracerAssemblerCore<dim>::assemble_matrix(
               // GLS stabilization
               local_matrix(i, j) += tau * strong_jacobian_vec[q][j] *
                                     (grad_phi_C_i * velocity) * JxW;
-
-              // DCDD shock-capturing
-              local_matrix(i, j) +=
-                (vdcdd * (dcdd_grad_phi_C_i * grad_phi_C_j) +
-                 d_vdcdd * (grad_phi_C_j * r) *
-                   (dcdd_grad_phi_C_i * tracer_gradient)) *
-                JxW;
             }
         }
     } // end loop on quadrature points
@@ -178,43 +125,16 @@ TracerAssemblerCore<dim>::assemble_rhs(
       // Gather into local variables the relevant fields
       const double          diffusivity     = diffusivity_vector[q];
       const Tensor<1, dim> &tracer_gradient = scratch_data.tracer_gradients[q];
-      const Tensor<1, dim> &previous_tracer_gradient =
-        scratch_data.previous_tracer_gradients[q];
-      const double &tracer_laplacian = scratch_data.tracer_laplacians[q];
-      const Tensor<1, dim> &velocity = scratch_data.velocity_values[q];
+      const double &tracer_laplacian        = scratch_data.tracer_laplacians[q];
+      const Tensor<1, dim> &velocity        = scratch_data.velocity_values[q];
 
       // Store JxW in local variable for faster access;
       const double JxW = JxW_vec[q];
 
-      // We use the previous concentration for the shock capture if the
-      // simulation is transient. The gradient is divided by the reference
-      // concentration.
-      const Tensor<1, dim> tracer_gradient_for_dcdd =
-        (is_steady(method) ? tracer_gradient : previous_tracer_gradient) /
-        scratch_data.dcdd_tracer_reference;
-      const double tracer_gradient_for_dcdd_norm =
-        tracer_gradient_for_dcdd.norm();
-
-      // Shock capturing viscosity term
-      const double order = scratch_data.fe_values_tracer.get_fe().degree;
-
-
-      const double vdcdd = (0.5 * h) * velocity.norm() *
-                           pow(tracer_gradient_for_dcdd_norm * h, order);
-
-      const double   tolerance = 1e-12;
-      Tensor<1, dim> s         = velocity / (velocity.norm() + tolerance);
-      Tensor<1, dim> r =
-        tracer_gradient_for_dcdd / (tracer_gradient_for_dcdd_norm + tolerance);
-
-      const Tensor<2, dim> k_corr =
-        Utilities::fixed_power<2>(r * s) * outer_product(s, s);
-      const Tensor<2, dim> rr          = outer_product(r, r);
-      const Tensor<2, dim> dcdd_factor = rr - k_corr;
-
       // Calculation of the magnitude of the velocity for the
       // stabilization parameter
-      const double u_mag = std::max(velocity.norm(), tolerance);
+      const double tolerance = 1e-12;
+      const double u_mag     = std::max(velocity.norm(), tolerance);
 
       // Calculation of the GLS stabilization parameter. The
       // stabilization parameter used is different if the simulation is
@@ -246,17 +166,180 @@ TracerAssemblerCore<dim>::assemble_rhs(
           // GLS stabilization
           local_rhs(i) -=
             tau * (strong_residual_vec[q] * (grad_phi_C_i * velocity)) * JxW;
-
-          // DCDD shock-capturing
-          local_rhs(i) -=
-            vdcdd *
-            scalar_product(grad_phi_C_i, dcdd_factor * tracer_gradient) * JxW;
         }
     } // end loop on quadrature points
 }
 
 template class TracerAssemblerCore<2>;
 template class TracerAssemblerCore<3>;
+
+template <int dim>
+void
+TracerAssemblerDCDDStabilization<dim>::assemble_matrix(
+  const TracerScratchData<dim> &scratch_data,
+  StabilizedMethodsCopyData    &copy_data)
+{
+  // Scheme
+  const auto method = this->simulation_control->get_assembly_method();
+
+  // Loop and quadrature information
+  const auto        &JxW_vec    = scratch_data.JxW;
+  const unsigned int n_q_points = scratch_data.n_q_points;
+  const unsigned int n_dofs     = scratch_data.n_dofs;
+  const double       h          = scratch_data.cell_size;
+  const double       order      = scratch_data.fe_values_tracer.get_fe().degree;
+
+  // Copy data elements
+  auto &local_matrix = copy_data.local_matrix;
+
+  // Assembling local matrix
+  for (unsigned int q = 0; q < n_q_points; ++q)
+    {
+      // Gather into local variables the relevant fields
+      const Tensor<1, dim> &tracer_gradient = scratch_data.tracer_gradients[q];
+      const Tensor<1, dim> &velocity        = scratch_data.velocity_values[q];
+      const double          velocity_norm   = velocity.norm();
+
+      // Store JxW in local variable for faster access;
+      const double JxW = JxW_vec[q];
+
+      // We use the previous concentration for the shock capture if the
+      // simulation is transient. The gradient is divided by the reference
+      // concentration.
+      const Tensor<1, dim> tracer_gradient_for_dcdd =
+        (is_steady(method) ? tracer_gradient :
+                             scratch_data.previous_tracer_gradients[q]) /
+        scratch_data.dcdd_tracer_reference;
+      const double tracer_gradient_for_dcdd_norm =
+        tracer_gradient_for_dcdd.norm();
+
+      // Shock capturing viscosity term
+      const double nu_dcdd = (0.5 * h) * velocity_norm *
+                             std::pow(tracer_gradient_for_dcdd_norm * h, order);
+
+      // Directions of the concentration gradient and of the velocity, denoted r
+      // and s in equation (67) of Tezduyar (2003). The tolerance avoids a
+      // division by zero.
+      const double         tolerance = 1e-12;
+      const Tensor<1, dim> gradient_unit_vector =
+        tracer_gradient_for_dcdd / (tracer_gradient_for_dcdd_norm + tolerance);
+      const Tensor<1, dim> velocity_unit_vector =
+        velocity / (velocity_norm + tolerance);
+
+      // Directionality tensor [rr - (r.s)^2 ss], which removes the dissipation
+      // along the streamlines
+      const Tensor<2, dim> directionality_tensor =
+        outer_product(gradient_unit_vector, gradient_unit_vector) -
+        Utilities::fixed_power<2>(gradient_unit_vector * velocity_unit_vector) *
+          outer_product(velocity_unit_vector, velocity_unit_vector);
+
+      // If the method is not steady, we use the previous gradient to calculate
+      // the DCDD shock capture term and consequently we do not need an
+      // estimation of the derivative of the nu_dcdd term.
+      const double d_nu_dcdd =
+        is_steady(method) ?
+          order * (0.5 * h * h) * velocity_norm *
+            std::pow(tracer_gradient_for_dcdd_norm * h, order - 1) /
+            scratch_data.dcdd_tracer_reference :
+          0;
+
+      for (unsigned int i = 0; i < n_dofs; ++i)
+        {
+          // The directionality tensor is symmetric
+          const Tensor<1, dim> dcdd_grad_phi_C_i =
+            directionality_tensor * scratch_data.grad_phi[q][i];
+
+          for (unsigned int j = 0; j < n_dofs; ++j)
+            {
+              const Tensor<1, dim> &grad_phi_C_j = scratch_data.grad_phi[q][j];
+
+              local_matrix(i, j) +=
+                (nu_dcdd * (dcdd_grad_phi_C_i * grad_phi_C_j) +
+                 d_nu_dcdd * (grad_phi_C_j * gradient_unit_vector) *
+                   (dcdd_grad_phi_C_i * tracer_gradient)) *
+                JxW;
+            }
+        }
+    } // end loop on quadrature points
+}
+
+
+template <int dim>
+void
+TracerAssemblerDCDDStabilization<dim>::assemble_rhs(
+  const TracerScratchData<dim> &scratch_data,
+  StabilizedMethodsCopyData    &copy_data)
+{
+  // Scheme
+  const auto method = this->simulation_control->get_assembly_method();
+
+  // Loop and quadrature information
+  const auto        &JxW_vec    = scratch_data.JxW;
+  const unsigned int n_q_points = scratch_data.n_q_points;
+  const unsigned int n_dofs     = scratch_data.n_dofs;
+  const double       h          = scratch_data.cell_size;
+  const double       order      = scratch_data.fe_values_tracer.get_fe().degree;
+
+  // Copy data elements
+  auto &local_rhs = copy_data.local_rhs;
+
+  // Assembling local right hand side
+  for (unsigned int q = 0; q < n_q_points; ++q)
+    {
+      // Gather into local variables the relevant fields
+      const Tensor<1, dim> &tracer_gradient = scratch_data.tracer_gradients[q];
+      const Tensor<1, dim> &velocity        = scratch_data.velocity_values[q];
+      const double          velocity_norm   = velocity.norm();
+
+      // Store JxW in local variable for faster access;
+      const double JxW = JxW_vec[q];
+
+      // We use the previous concentration for the shock capture if the
+      // simulation is transient. The gradient is divided by the reference
+      // concentration.
+      const Tensor<1, dim> tracer_gradient_for_dcdd =
+        (is_steady(method) ? tracer_gradient :
+                             scratch_data.previous_tracer_gradients[q]) /
+        scratch_data.dcdd_tracer_reference;
+      const double tracer_gradient_for_dcdd_norm =
+        tracer_gradient_for_dcdd.norm();
+
+      // Shock capturing viscosity term
+      const double nu_dcdd = (0.5 * h) * velocity_norm *
+                             std::pow(tracer_gradient_for_dcdd_norm * h, order);
+
+      // Directions of the concentration gradient and of the velocity, denoted r
+      // and s in equation (67) of Tezduyar (2003). The tolerance avoids a
+      // division by zero.
+      const double         tolerance = 1e-12;
+      const Tensor<1, dim> gradient_unit_vector =
+        tracer_gradient_for_dcdd / (tracer_gradient_for_dcdd_norm + tolerance);
+      const Tensor<1, dim> velocity_unit_vector =
+        velocity / (velocity_norm + tolerance);
+
+      // Directionality tensor [rr - (r.s)^2 ss], which removes the dissipation
+      // along the streamlines
+      const Tensor<2, dim> directionality_tensor =
+        outer_product(gradient_unit_vector, gradient_unit_vector) -
+        Utilities::fixed_power<2>(gradient_unit_vector * velocity_unit_vector) *
+          outer_product(velocity_unit_vector, velocity_unit_vector);
+
+      for (unsigned int i = 0; i < n_dofs; ++i)
+        {
+          const Tensor<1, dim> &grad_phi_C_i = scratch_data.grad_phi[q][i];
+
+          local_rhs(i) -=
+            nu_dcdd *
+            scalar_product(grad_phi_C_i,
+                           directionality_tensor * tracer_gradient) *
+            JxW;
+        }
+    } // end loop on quadrature points
+}
+
+template class TracerAssemblerDCDDStabilization<2>;
+template class TracerAssemblerDCDDStabilization<3>;
+
 
 template <int dim>
 void

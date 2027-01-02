@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2021-2026 The Lethe Authors
+// SPDX-FileCopyrightText: Copyright (c) 2021-2027 The Lethe Authors
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
 
 #ifndef lethe_tracer_assemblers_h
@@ -55,6 +55,65 @@ class TracerAssemblerCore : public TracerAssemblerBase<dim>
 {
 public:
   TracerAssemblerCore(
+    const std::shared_ptr<SimulationControl> &simulation_control)
+    : simulation_control(simulation_control)
+  {}
+
+  /**
+   * @brief Assembles the matrix.
+   * @param[in] scratch_data (see base class)
+   * @param[in,out] copy_data (see base class)
+   */
+  virtual void
+  assemble_matrix(const TracerScratchData<dim> &scratch_data,
+                  StabilizedMethodsCopyData    &copy_data) override;
+
+  /**
+   * @brief Assembles the rhs.
+   * @param[in] scratch_data (see base class)
+   * @param[in,out] copy_data (see base class)
+   */
+  virtual void
+  assemble_rhs(const TracerScratchData<dim> &scratch_data,
+               StabilizedMethodsCopyData    &copy_data) override;
+
+  const std::shared_ptr<SimulationControl> simulation_control;
+};
+
+
+/**
+ * @brief Assemble the Discontinuity-Capturing Directional Dissipation (DCDD)
+ * shock capturing term of the tracer equation.
+ *
+ * This class assembles the weak form of:
+ * \f$- \nabla \cdot \left( \nu_{DCDD} \left[ \mathbf{r} \otimes \mathbf{r} -
+ * (\mathbf{r} \cdot \mathbf{s})^2 \mathbf{s} \otimes \mathbf{s} \right] \nabla
+ * C \right)\f$
+ * where \f$\mathbf{r}\f$ and \f$\mathbf{s}\f$ are the directions of the
+ * concentration gradient and of the velocity. In transient simulations,
+ * \f$\nu_{DCDD}\f$ and \f$\mathbf{r}\f$ are calculated with the previous
+ * solution.
+ *
+ * For more information see Tezduyar, T. E. (2003). Computation of moving
+ * boundaries and interfaces and stabilization parameters. International Journal
+ * for Numerical Methods in Fluids, 43(5), 555-575. The implementation is based
+ * on equations (70) and (79), which are adapted for the tracer solver.
+ *
+ * @tparam dim An integer that denotes the number of spatial dimensions
+ *
+ * @ingroup assemblers
+ */
+template <int dim>
+class TracerAssemblerDCDDStabilization : public TracerAssemblerBase<dim>
+{
+public:
+  /**
+   * @brief Constructor of the assembler.
+   *
+   * @param[in] simulation_control SimulationControl object that gives the time
+   * integration method, which determines if the previous solution is used.
+   */
+  TracerAssemblerDCDDStabilization(
     const std::shared_ptr<SimulationControl> &simulation_control)
     : simulation_control(simulation_control)
   {}
