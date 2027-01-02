@@ -6,6 +6,8 @@
 #include <solvers/navier_stokes_cls_assemblers.h>
 #include <solvers/stabilization.h>
 
+#include <utility>
+
 template <int dim>
 void
 GLSNavierStokesCLSAssemblerCore<dim>::assemble_matrix(
@@ -151,10 +153,7 @@ GLSNavierStokesCLSAssemblerCore<dim>::assemble_matrix(
             {
               const int component_j = scratch_data.components[j];
 
-              const auto &phi_u_j      = scratch_data.phi_u[q][j];
-              const auto &grad_phi_u_j = scratch_data.grad_phi_u[q][j];
-              // const auto &div_phi_u_j  = scratch_data.div_phi_u[q][j];
-              const auto shear_rate_j = grad_phi_u_j + transpose(grad_phi_u_j);
+              const auto &phi_u_j = scratch_data.phi_u[q][j];
 
               const auto &phi_p_j =
                 scratch_data.phi_p[q][j] * pressure_scaling_factor;
@@ -176,11 +175,23 @@ GLSNavierStokesCLSAssemblerCore<dim>::assemble_matrix(
 
               if (component_i < dim && component_j < dim)
                 {
+                  const auto &grad_phi_u_j = scratch_data.grad_phi_u[q][j];
+
+                  // The gradient of a shape function only has one non-zero row,
+                  // the row of its component.
                   local_matrix_ij +=
                     dynamic_viscosity_eq *
-                      scalar_product(shear_rate_j, grad_phi_u_i) +
+                      (grad_phi_u_j[component_j][component_i] *
+                       grad_phi_u_i[component_i][component_j]) +
                     density_eq * velocity_gradient_x_phi_u_j[j] * phi_u_i +
                     density_eq * grad_phi_u_j_x_velocity[j] * phi_u_i;
+
+                  if (component_i == component_j)
+                    {
+                      local_matrix_ij +=
+                        dynamic_viscosity_eq *
+                        (grad_phi_u_j[component_j] * grad_phi_u_i[component_i]);
+                    }
                 }
 
               if (component_i < dim)
@@ -396,13 +407,20 @@ GLSNavierStokesCLSAssemblerBDF<dim>::assemble_matrix(
 
       for (unsigned int i = 0; i < n_dofs; ++i)
         {
-          const Tensor<1, dim> &phi_u_i = scratch_data.phi_u[q][i];
+          const unsigned int component_i = scratch_data.components[i];
+
+          // The time derivative only acts on the velocity
+          if (std::cmp_equal(component_i, dim))
+            continue;
+
+          const double mass_i = scratch_data.phi_u[q][i][component_i] *
+                                density * bdf_coefs[0] * JxW[q];
+
           for (unsigned int j = 0; j < n_dofs; ++j)
             {
-              const Tensor<1, dim> &phi_u_j = scratch_data.phi_u[q][j];
-
-              local_matrix(i, j) +=
-                phi_u_j * phi_u_i * density * bdf_coefs[0] * JxW[q];
+              if (scratch_data.components[j] == component_i)
+                local_matrix(i, j) +=
+                  scratch_data.phi_u[q][j][component_i] * mass_i;
             }
         }
     }
@@ -1303,7 +1321,8 @@ GLSNavierStokesCLSAssemblerNonNewtonianCore<dim>::assemble_matrix(
               double local_matrix_ij =
                 dynamic_viscosity_eq *
                   scalar_product(grad_phi_u_j_non_newtonian, grad_phi_u_i) +
-                0.5 * scratch_data.grad_kinematic_viscosity_shear_rate[q] /
+                0.5 * density_eq *
+                  scratch_data.grad_kinematic_viscosity_shear_rate[q] /
                   shear_rate_magnitude *
                   scalar_product(grad_phi_u_j_non_newtonian, shear_rate) *
                   scalar_product(shear_rate, grad_phi_u_i) +
@@ -1315,7 +1334,7 @@ GLSNavierStokesCLSAssemblerNonNewtonianCore<dim>::assemble_matrix(
               local_matrix_ij += phi_p_i * div_phi_u_j;
 
               // PSPG GLS term
-              local_matrix_ij += tau * (strong_jac * grad_phi_p_i);
+              local_matrix_ij += tau / density_eq * (strong_jac * grad_phi_p_i);
 
               // The jacobian matrix for the SUPG formulation
               // currently does not include the jacobian of the stabilization
@@ -1463,7 +1482,8 @@ GLSNavierStokesCLSAssemblerNonNewtonianCore<dim>::assemble_rhs(
           local_rhs(i) += -(velocity_divergence * phi_p_i) * JxW;
 
           // PSPG GLS term
-          local_rhs(i) += -tau * (strong_residual * grad_phi_p_i) * JxW;
+          local_rhs(i) +=
+            -tau / density_eq * (strong_residual * grad_phi_p_i) * JxW;
 
           // SUPG GLS term
           if (SUPG)
